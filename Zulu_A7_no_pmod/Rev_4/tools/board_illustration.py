@@ -84,7 +84,7 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'Zulu_a7_no_pmod.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '5349dc06835f32c7d8233800ee5c15d6'    # Rev 4, + LED labels LD0/CHRG/RXTX (2026-11-26); colour swap ec5c0379, LD6 658cf76c
+RELEASED_MD5 = '64aee8b3a6bc2bf5fe5d0e99d551f16d'    # Rev 4 release after the routing clean-up (2026-11-27); title 2.5 1214130c, LED labels 5349dc06, colour swap ec5c0379, LD6 658cf76c
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'
@@ -159,7 +159,7 @@ def fallback_silk(pads):
         w = (len(s) - 1) * h + 0.667 * h
         out.append(dict(text=s, kind='free', x=p['x'] - w / 2, y=p['y'] - 3.19 if top else p['y'] + 2.39, h=h, rot=0,
                         stroke=0.15))
-    out.append(dict(text='ZULU A7 2.4', kind='free', x=37.7, y=3.77, h=1.3, rot=0, stroke=0.18))
+    out.append(dict(text='ZULU A7 2.5', kind='free', x=37.7, y=3.77, h=1.3, rot=0, stroke=0.18))
     return out
 
 

@@ -1,0 +1,38 @@
+candidates: 31 nets
+r0 CHAN27           route failed (budget)
+r0 CHAN19           route failed (budget)
+r0 LED0_R           route failed (budget)
+r0 FT-PWREN#        route failed (budget)
+r0 CHAN28           route failed (budget)
+r0 CHAN22           route failed (budget)
+r0 CHAN11           route failed (budget)
+r0 CHAN24           route failed (budget)
+r0 CHAN23           route failed (budget)
+r0 DONE             route failed (budget)
+r0 LED0_G           route failed (nopath)
+r0 PROG#            route failed (budget)
+r0 UART_FT_RTS#     route failed (budget)
+r0 CHAN21           route failed (budget)
+r0 TMS              route failed (budget)
+r0 SD-CLK           route failed (budget)
+r0 LED0_B           sites 15 ->  8  len  41.45 ->  40.22  KEEP
+r0 FPGA-TMS         sites 14 ->  7  len  32.25 ->  23.96  collide
+r0 FPGA-TDI         sites 12 ->  5  len  30.26 ->  27.07  KEEP
+r0 N$LD1A           sites 11 ->  5  len  24.39 ->  22.30  collide
+r0 CLK-12M-FPGA     sites  9 ->  5  len  14.13 ->  16.03  too long
+r0 N$LD0R           sites  8 ->  4  len  19.71 ->  21.06  KEEP
+r0 CLK-12M-FT       sites 12 ->  9  len  38.13 ->  37.73  KEEP
+r0 N$LD0G           sites 10 ->  7  len  28.66 ->  32.83  too long
+r0 FT-RESETN        sites  8 ->  5  len  23.93 ->  18.92  collide
+r0 CHAN2            sites  8 ->  5  len  17.02 ->  14.43  collide
+r0 FPGA-TDO         sites  9 ->  7  len  29.24 ->  28.83  collide
+r0 CHAN7            sites  8 ->  6  len  19.94 ->  25.71  too long
+r0 UART_FT_TXD      sites  8 ->  7  len  39.01 ->  38.24  KEEP
+r0 LED2             sites 12 -> 13  len  39.22 ->  50.95  no via gain
+r0 LED1             sites 11 -> 13  len  31.14 ->  55.10  no via gain
+r1 FPGA-TMS         sites 14 ->  8  len  32.25 ->  25.75  KEEP
+r1 N$LD1A           sites 11 ->  6  len  24.39 ->  21.43  KEEP
+r1 FT-RESETN        sites  8 ->  4  len  23.93 ->  18.99  KEEP
+r1 CHAN2            sites  8 ->  8  len  17.02 ->  15.54  no via gain
+r1 FPGA-TDO         sites  9 -> 11  len  29.24 ->  33.49  no via gain
+kept 8 nets; via sites on them 88 -> 51; plan -> reroute_plan.json

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build and validate the Zulu A7 no-PMOD Rev 3 PCBWay fabrication ZIP.
+"""Build and validate the Zulu A7 no-PMOD Rev 4 PCBWay fabrication ZIP.
 
     python tools/package_fabrication_release.py
 
@@ -40,6 +40,17 @@ identical apart from comment lines, except the GTO (tools/fab_notes.py checks th
 DRR differs only in its date line. RELEASE_DATE, the expected PCB hashes and this paragraph changed; every drill
 expectation below is unchanged and still equals tools/fab_facts.json (re-measured on the new board).
 
+NO-PMOD REV 4 (2026-11-27): Rev 3 plus the 3M 2908-05WB-MG microSD socket X3 at the west edge, the JTAG holes
+JP3/JP4 in one row under X2, LD5/R135 (DONE LED) and LD6/R136 (UART LED), the LED labels and the title ZULU A7 2.5.
+Board saved 2026-11-27 08:49:18 (MD5 1214130c, SHA-256 8B29AE3E...), DRC 08:57:27 0/0 with Component Clearance,
+Gerbers 08:58:13, NC drill 08:58:52 (G85 slots, unsplit). Every expected number below was re-read from the Rev 4
+DRR and equals tools/fab_facts.json (drill_vs_board 0 missing / 0 extra). Rev 3 (2026-11-24, MD5 66148256): TXT T02
+315, TX3 402, TX6 351, TX7 311, TX9 296, TX10 317, 1,275 microvias. Slot centres, tool sizes, layer map and
+entry count are unchanged.
+Re-issued the same day after the routing clean-up (docs/routing_cleanup.md): board saved 12:29:40 (MD5 64aee8b3,
+SHA-256 C0CB80CA...), DRC 12:29:50 0/0 with Component Clearance, Gerbers 12:31:11, NC drill 12:31:48 (G85). The
+1214130c board above had TXT T02 312, TX3 409, TX6 363, TX7 325, TX9 310, TX10 331 and 1,329 microvias.
+
 Earlier no-PMOD Rev 2 release (2026-11-13): board 24de4472, LQFP U2, top-entry X4, TXT T02 339, TX6 319,
 TX7 304, TX3 403, TX9 282, TX10 301, 1,206 microvias.
 """
@@ -58,9 +69,9 @@ PROJECT = os.path.join(ROOT, "Imported zulu_a7.PrjPcb")
 OUTPUTS = os.path.join(PROJECT, "Project Outputs for Zulu_a7_no_pmod")
 FABRICATION = os.path.join(ROOT, "fabrication")
 PCB = os.path.join(PROJECT, "Zulu_a7_no_pmod.PcbDoc")
-RELEASE_PREFIX = "Zulu_A7_no_pmod_Rev_3"
-RELEASE_NAME = "Zulu A7 no-PMOD Rev 3"
-RELEASE_DATE = "2026-11-24"
+RELEASE_PREFIX = "Zulu_A7_no_pmod_Rev_4"
+RELEASE_NAME = "Zulu A7 no-PMOD Rev 4"
+RELEASE_DATE = "2026-11-27"
 DEFAULT_NOTE = os.path.join(FABRICATION, f"{RELEASE_PREFIX}_PCBWay_FAB_NOTES.txt")
 DEFAULT_ARCHIVE = os.path.join(
     FABRICATION, f"{RELEASE_PREFIX}_PCBWay_Fabrication_{RELEASE_DATE}.zip"
@@ -76,6 +87,9 @@ def names_order(data):
     if isinstance(data, str):
         data = data.encode("latin-1", "replace")
     return any(hashlib.sha256(t.upper()).hexdigest() in ORDER_SHA256 for t in ORDER_TOKEN.findall(data))
+# no-PMOD Rev 4 Zulu_a7_no_pmod.PcbDoc after the routing clean-up, saved 2026-11-27 12:29:40, DRC 0 with Component
+# Clearance (before it: 08:49:18, title ZULU A7 2.5, SHA-256 8B29AE3E..., MD5 1214130c).
+# Rev 3 final: SHA-256 511482C3..., MD5 66148256.
 # no-PMOD Rev 3 Zulu_a7_no_pmod.PcbDoc, saved 2026-11-24 09:47:44 after the X2 / U1 / U4 silkscreen change, DRC 0 with
 # Component Clearance (2026-11-21 13:55:37 board: SHA-256 346D121C..., MD5 8ba56533).
 # no-PMOD Rev 3 Zulu_a7_no_pmod.PcbDoc, saved 2026-11-21 13:55:37 (STEMMA QT X5, title ZULU A7 2.4), DRC 0 with
@@ -86,9 +100,9 @@ def names_order(data):
 # CD502C40..., MD5 24de4472; Fab B Rev 2: 2026-11-12 00:16:55, title ZULU A7 2.2)
 # (Rev 1: SHA-256 C439E0F5...0382, MD5 830b1744)
 EXPECTED_PCB_SHA256 = (
-    "511482C364416DC0C1E819D11C09D4A56D0ED8A34367C5BF557A8F98034E6A1F"
+    "C0CB80CAD579962E208F78450C2A7F13B6D4221008047294813D50ED57607EE9"
 )
-EXPECTED_PCB_MD5 = "661482566444257d69feddf68a83f94e"
+EXPECTED_PCB_MD5 = "64aee8b3a6bc2bf5fe5d0e99d551f16d"
 BASE = "Zulu_a7_no_pmod"
 OUTLINE = (0.0, 0.0, 60.96, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
@@ -107,18 +121,20 @@ GERBER_EXTENSIONS = [
     "GM",
 ]
 ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
+# no-PMOD Rev 4 after the routing clean-up (2026-11-27 12:31:48 DRR): TXT T02 313, TX3 383, TX6 350, TX7 313, TX9 303,
+# TX10 324. Before it (08:58:52 DRR): TXT T02 312, TX3 409, TX6 363, TX7 325, TX9 310, TX10 331.
 # no-PMOD Rev 3 (2026-11-21 DRR): TXT T02 315, TX3 402, TX6 351, TX7 311, TX9 296, TX10 317.
 # hits per tool, from the no-PMOD Rev 2 Zulu_a7_no_pmod.DRR (2026-11-19 20:21:29; 09:32:48 export: TXT T02 322, TX3 400,
 # TX6 336, TX9 301), equal to
 # fab_facts.json drill_hits_per_tool and to the PcbDoc via counts per span
 # (2026-11-13: TXT T02 339 / T05 46, TX3 403, TX6 319, TX7 304, TX9 282, TX10 301)
 EXPECTED_ROUND_DRILLS = {
-    "TXT": {"02": 315, "04": 2, "05": 46},
-    "TX3": {"01": 402},
-    "TX6": {"01": 351},
-    "TX7": {"01": 311},
-    "TX9": {"01": 296},
-    "TX10": {"01": 317},
+    "TXT": {"02": 313, "04": 2, "05": 46},
+    "TX3": {"01": 383},
+    "TX6": {"01": 350},
+    "TX7": {"01": 313},
+    "TX9": {"01": 303},
+    "TX10": {"01": 324},
 }
 EXPECTED_TOOL_SIZES = {
     "TXT": {"02": 0.20, "04": 0.85, "05": 1.016},
@@ -128,10 +144,11 @@ EXPECTED_TOOL_SIZES = {
     "TX9": {"01": 0.15},
     "TX10": {"01": 0.15},
 }
+# no-PMOD Rev 4 after the clean-up: 350 + 313 + 303 + 324 = 1290 (before it: 363 + 325 + 310 + 331 = 1329).
 # no-PMOD Rev 3: 351 + 311 + 296 + 317 = 1275.
 # no-PMOD Rev 2: TX6 + TX7 + TX9 + TX10 = 337 + 302 + 300 + 321 = 1260 (2026-11-13: 1206; Fab B Rev 2: 321 + 307 + 281 + 295);
 # the DRR's "MicroVia Totals" agrees.  Rev 1: 1161.
-EXPECTED_MICROVIA_TOTAL = 1275
+EXPECTED_MICROVIA_TOTAL = 1290
 # The .LDP (2026-11-19 09:32:48) maps the same seven drill files to the same layers as
 # Fab B's; only its header path changed.  So do EXPECTED_ENTRIES and the extensions.
 EXPECTED_LAYER_MAP = {
@@ -418,7 +435,7 @@ def parse_args():
     )
     parser.add_argument(
         "--pass-label",
-        default="NO_PMOD_REV_3_PCBWAY_FABRICATION_RELEASE",
+        default="NO_PMOD_REV_4_PCBWAY_FABRICATION_RELEASE",
         help="label printed after successful validation",
     )
     return parser.parse_args()

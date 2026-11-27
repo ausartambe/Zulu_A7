@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Write the Zulu A7 no-PMOD Rev 3 PCBWay FAB NOTES from tools/fab_facts.json (2026-11-21: Rev 2 + STEMMA QT X5).
+"""Write the Zulu A7 no-PMOD Rev 4 PCBWay FAB NOTES from tools/fab_facts.json (2026-11-27: Rev 3 + 3M microSD X3,
+JTAG row, DONE / UART LEDs, title ZULU A7 2.5).
 
     python tools/fab_facts.py      # measure the saved PcbDoc and the exported drill files first
-    python tools/fab_notes.py      # -> fabrication/Zulu_A7_no_pmod_Rev_3_PCBWay_FAB_NOTES.txt
+    python tools/fab_notes.py      # -> fabrication/Zulu_A7_no_pmod_Rev_4_PCBWay_FAB_NOTES.txt
 
 Every board-derived number in the note (drill counts, via-in-pad sites and their stacks, mask reach over
 through vias, hole sizes, slot centres, USB geometry, trace and space minimums, outline) is read from
@@ -11,14 +12,10 @@ engineering questions) is the Fab B Rev 2 note's, edited for this board; the eng
 docs/dq_series_resistors.md (decisions 9, 12, 14, 15 and the CHAN7 / SDRAM-D14 advisory).
 The export times of the Gerbers, drills and DRC are read from the files in Project Outputs.
 
-SILKSCREEN RE-ISSUE (2026-11-24): the board (saved 2026-11-24 09:47:44, MD5 2b655383) changed on the Top Overlay
-only: the X2 pin numbers are gone and the X2 pin names sit in the row where the numbers were ('2 CLK' -> 'CLK',
-'30 C20' -> 'C20', pin 21 now prints 'GND'), the title moved 1.23 mm south into the freed row, and free 'U1' / 'U4'
-labels were added (U1's designator is hidden); later the same day R4's label left the pin-name row (it read as pin
-1's name) for a free 'R4' under the R4 array, R4's designator hidden (board 66148256). RELEASE_DATE is 2026-11-24; the note gains a SUPERSEDES section, and
-changed_from_previous() holds it to the files: against the superseded 2026-11-21 package (PREV_PACKAGES) only the
-GTO may differ once comment lines are ignored, or the note is not written. The Rev 2 changes paragraph no longer says
-the pin-21 label reads "21".
+NO-PMOD REV 4 (2026-11-27): retargeted from the Rev 3 copy (Rev_3/tools/fab_notes.py, release 2026-11-24). Rev 4 is a
+new revision, not a re-issue, so the SUPERSEDES section and its only-the-GTO-changed gate are gone; the note gains
+CHANGES FROM NO-PMOD REV 3 (via counts against REV3_VIAS, Rev 3's fab_facts.json), the Rev 2 -> Rev 3 paragraph keeps
+Rev 3's own counts, and the JTAG / panel / EQ wording follows the Rev 4 board (JTAG row under X2, X3 at the west edge).
 """
 import collections
 import datetime
@@ -31,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'Project Outputs for Zulu_a7_no_pmod')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'Zulu_a7_no_pmod.PcbDoc')
-NOTE = os.path.join(ROOT, 'fabrication', 'Zulu_A7_no_pmod_Rev_3_PCBWay_FAB_NOTES.txt')
+NOTE = os.path.join(ROOT, 'fabrication', 'Zulu_A7_no_pmod_Rev_4_PCBWay_FAB_NOTES.txt')
 DRC = os.path.join(OUT, 'Design Rule Check - Zulu_a7_no_pmod.drc')
 # Fab B Rev 2 as released 2026-11-12 (title ZULU A7 2.2, MD5 33023787), out of git: the live Fab B board took the
 # no-PMOD sync on 2026-11-20, so comparing against it would hide the parts this board moved
@@ -40,14 +37,13 @@ FABB_GIT = ('eb0fbfe', 'Zulu_A7_Fab_B/Rev_2/Imported zulu_a7.PrjPcb/zulu_a7_fab_
 MOVES = os.path.join(HERE, 'route', 'vip2', 'plan1b.json')
 FABB_FACTS = os.path.join(HERE, 'fab_facts_fabb_rev2.json')
 BASE = 'Zulu_a7_no_pmod'
-RELEASE_NAME = 'Zulu A7 no-PMOD Rev 3'
-RELEASE_DATE = '2026-11-24'
-# 2026-11-24: this package supersedes the 2026-11-21 package of the same revision (silkscreen change only). The old ZIP
-# is in fabrication/ until the new package passes, then in backups/ under its _silk-swap_superseded name.
-PREV_DATE = '2026-11-21'
-PREV_PACKAGES = [os.path.join(ROOT, 'fabrication', 'Zulu_A7_no_pmod_Rev_3_PCBWay_Fabrication_%s.zip' % PREV_DATE),
-                 os.path.join(ROOT, 'backups', 'Zulu_A7_no_pmod_Rev_3_PCBWay_Fabrication_%s_silk-swap_superseded.zip'
-                              % PREV_DATE)]
+RELEASE_NAME = 'Zulu A7 no-PMOD Rev 4'
+RELEASE_DATE = '2026-11-27'
+# no-PMOD Rev 3 as released 2026-11-24 (title ZULU A7 2.4, MD5 66148256; Rev_3/tools/fab_facts.json): its via counts
+# per span, for CHANGES FROM NO-PMOD REV 3
+REV3_VIAS = {'Top-Bottom': 315, 'Top-L2-GND': 351, 'L2-GND-L3-SIG': 311, 'L3-SIG-L4-SIG': 402,
+             'L4-SIG-L5-VCC3V3': 296, 'L5-VCC3V3-Bottom': 317}
+REV3_VIA_TOTAL, REV3_VIP_SITES = 1992, 151
 CAM_FILES = (['%s.%s' % (BASE, e) for e in ('GTL', 'G1', 'G2', 'G3', 'G4', 'GBL', 'GTS', 'GBS', 'GTO', 'GBO', 'GTP',
                                             'GBP', 'GM')]
              + ['%s-RoundHoles.%s' % (BASE, e) for e in ('TXT', 'TX3', 'TX6', 'TX7', 'TX9', 'TX10')]
@@ -100,22 +96,6 @@ def from_git_history(path):
         if got.returncode == 0:
             return io.BytesIO(got.stdout)
     return None
-
-
-def changed_from_previous():
-    """(the superseded package's path, the CAM files whose content differs from that package's)."""
-    import zipfile
-    prev = next((p for p in PREV_PACKAGES if os.path.isfile(p)), None)
-    source = prev
-    if prev is None:
-        source, prev = from_git_history(PREV_PACKAGES[0]), PREV_PACKAGES[0] + ' (git history)'
-    if source is None:
-        raise SystemExit('the superseded %s package is in neither %s nor git history'
-                         % (PREV_DATE, ' nor '.join(PREV_PACKAGES)))
-    with zipfile.ZipFile(source) as archive:
-        changed = [name for name in CAM_FILES
-                   if cam_lines(archive.read(name)) != cam_lines(open(os.path.join(OUT, name), 'rb').read())]
-    return prev, changed
 
 
 def mtime(path):
@@ -236,29 +216,14 @@ def main():
         raise SystemExit('the DRC did not run Component Clearance (tick it under Rules To Check > Placement > Batch)')
     gerb_t, drill_t = mtime(os.path.join(OUT, BASE + '.GTL')), mtime(os.path.join(OUT, BASE + '-RoundHoles.TXT'))
     pcb_t = mtime(PCB)
-    # 2026-11-24: the SUPERSEDES section says only the top silkscreen changed; hold that to the files
-    prev_zip, changed = changed_from_previous()
-    if changed != [BASE + '.GTO']:
-        raise SystemExit('against %s the changed CAM files are %s, not only the GTO' % (os.path.basename(prev_zip), changed))
 
     L = []
     A = L.append
-    A('ZULU A7 NO-PMOD REV 3 - PCBWAY FABRICATION NOTES')
-    A('Revision: %s  (silkscreen title "ZULU A7 2.4"; no-PMOD Rev 2 reads "ZULU A7 2.3")' % RELEASE_NAME)
+    A('ZULU A7 NO-PMOD REV 4 - PCBWAY FABRICATION NOTES')
+    A('Revision: %s  (silkscreen title "ZULU A7 2.5"; no-PMOD Rev 3 reads "ZULU A7 2.4")' % RELEASE_NAME)
     A('Release date: %s' % RELEASE_DATE)
     A('PCB SHA-256: %s' % sha)
     A('Source: %s.PcbDoc (MD5 %s)' % (BASE, md5))
-    A('')
-    A('SUPERSEDES THE %s PACKAGE OF THIS REVISION (SILKSCREEN ONLY)' % PREV_DATE)
-    L += wrap('This package supersedes the Zulu A7 no-PMOD Rev 3 fabrication package dated %s; please use these '
-              'files in its place and do not mix files of the two packages. Only the top silkscreen (%s.GTO) '
-              'changed: the X2 pin numbers are no longer printed and the X2 pin names now sit in the row next to '
-              'the pins where the numbers were ("2 CLK" and "30 C20" now read "CLK" and "C20", and pin 21 reads '
-              '"GND" instead of "21"); the board title moved 1.23 mm south into the freed row, and new "U1" and "U4" '
-              'labels sit under the FPGA and beside U4; the "R4" label moved from the pin-name row to just below the R4 '
-              'resistor array. Every other Gerber and every drill file is identical to the '
-              '%s package apart from export comment lines, so copper, solder mask, paste, bottom silkscreen, '
-              'outline, drills, via counts and stack are unchanged.' % (PREV_DATE, BASE, PREV_DATE))
     A('')
     A('ORDER AND CAM GATE')
     L += wrap('This is a bare-board, six-layer, two-step sequential HDI release. It is a smaller derivative of '
@@ -266,12 +231,14 @@ def main():
               'rules. What changed: the Pmod header and its parts were removed, the board was cut to %.2f x %.2f '
               'mm, the JTAG holes moved, 16 SDRAM series resistors were added, U2 is now an FT2232HQ in a QFN-64 '
               'package, X4 is now a side-entry SMT header at the south edge (see CHANGES FROM FAB B REV 2). Rev 3 '
-              'adds a STEMMA QT I2C connector on Top at the east edge, moves four capacitors to the Bottom, and '
-              'the title is ZULU A7 2.4 (see CHANGES FROM NO-PMOD REV 2). The drill and via counts below are new '
-              'against Rev 2 and unchanged from the %s Rev 3 package. '
-              'This is a NEW REVISION, not a replacement file set for the no-PMOD Rev 2 package (title ZULU A7 2.3); '
+              'added a STEMMA QT I2C connector on Top at the east edge (see CHANGES FROM NO-PMOD REV 2). Rev 4 '
+              'replaces the microSD socket X3 with a larger push-push socket at the west edge, moves the JTAG '
+              'header holes into one row under X2, adds two indicator LEDs, and the title is ZULU A7 2.5 (see '
+              'CHANGES FROM NO-PMOD REV 3). The drill and via counts below are new against Rev 3. '
+              'This is a NEW REVISION, not a replacement file set for the no-PMOD Rev 3 package (title ZULU A7 2.4) '
+              'or any earlier package; '
               'do not mix files of different packages. Microvias sit in SMD pads, and TWO through vias also sit in SMD pads (GND, in '
-              'the U2 exposed pad and in X4 pad 2): both must be filled and capped (see VIA-IN-PAD).' % (w, h, PREV_DATE))
+              'the U2 exposed pad and in X4 pad 2): both must be filled and capped (see VIA-IN-PAD).' % (w, h))
     L += wrap('Route it to PCBWay HDI engineering/CAM review. Do not release fabrication as a standard six-layer '
               'prototype without confirming every blind/buried drill pair, the via-in-pad list and the '
               'ENGINEERING QUESTIONS below.')
@@ -279,7 +246,7 @@ def main():
     A('CHANGES FROM FAB B REV 2')
     L += wrap('Outline: 69.85 x 25.40 mm -> %.2f x %.2f mm (2.4 x 1.0 in). The Pmod header J1 (12 plated holes) '
               'and its series resistors R26-R33 left the design. The JTAG header holes JP3/JP4 (3 + 3, not '
-              'fitted) now sit in one column at the west short edge. Sixteen 0201 SDRAM data series resistors '
+              'fitted) left the east end (in Rev 4 they sit in one row under X2, see CHANGES FROM NO-PMOD REV 3). Sixteen 0201 SDRAM data series resistors '
               'R119-R134 were placed and routed (7 of their pads carry an in-pad microvia, listed below). U2 is '
               'now the FT2232HQ in a QFN-64 (9 x 9 mm body, 0.5 mm pitch, 4.20 x 4.20 mm exposed pad, which is '
               'GND) instead of the LQFP-64, and X4 is the JST S2B-PH-SM4-TB 2 mm side-entry SMT battery header '
@@ -297,8 +264,9 @@ def main():
               'hole sizes, X1 and its slots, and every design rule are unchanged. Parts placed differently from '
               'Fab B Rev 2 (same origin): %s. Silkscreen (2026-11-20): a 0.40 mm dot beside pin 1 (A1 on U1) of '
               'U1, U2, U3, U4, U8, Q1, BTN and X4 and beside each LED cathode (LD0-LD4), 0.30 mm beside U7 pin 1 '
-              '(Rev 3 adds one beside X5 pin 1). '
-              'The via counts and part list in this paragraph are those of Rev 3 (they include the Rev 3 changes below).'
+              '(Rev 3 adds one beside X5 pin 1, Rev 4 one beside each new LED cathode, LD5 and LD6). '
+              'The via counts and part list in this paragraph are those of Rev 4 (they include the Rev 3 and Rev 4 '
+              'changes below).'
               % (w, h, ', '.join(r['pads'][0] for r in moved_rep), min(moves), max(moves), format(F['via_total'], ','), n['Top-Bottom'], n['Top-L2-GND'], n['L2-GND-L3-SIG'],
                  n['L3-SIG-L4-SIG'], n['L4-SIG-L5-VCC3V3'], n['L5-VCC3V3-Bottom'],
                  ', '.join('%s (%.2f, %.2f) -> (%.2f, %.2f)%s%s' % (r, a[0], a[1], b[0], b[1],
@@ -314,13 +282,41 @@ def main():
               'Via objects %s -> %s: through vias %d -> %d, Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried %d -> %d, '
               'L4-L5 %d -> %d, L5-Bottom %d -> %d; via-in-pad sites %d -> %d. Silkscreen: the board title reads '
               'ZULU A7 2.4 (was 2.3), X5 brings its outline and a pin-1 dot (its designator is not printed), and '
-              'the X2 pin labels and the U1 / U4 labels changed on %s (see SUPERSEDES above). Stack, '
+              'on 2026-11-24 the X2 pin names moved into the pin-number row and U1 / U4 / R4 labels were added. Stack, '
               'finish, layer use, via and hole sizes, outline, X1 and its slots, and every design rule are unchanged.'
-              % (format(REV2_VIA_TOTAL, ','), format(F['via_total'], ','),
-                 REV2_VIAS['Top-Bottom'], n['Top-Bottom'], REV2_VIAS['Top-L2-GND'], n['Top-L2-GND'],
-                 REV2_VIAS['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'], REV2_VIAS['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'],
-                 REV2_VIAS['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'], REV2_VIAS['L5-VCC3V3-Bottom'], n['L5-VCC3V3-Bottom'],
-                 REV2_VIP_SITES, vs['via_sites'], RELEASE_DATE))
+              % (format(REV2_VIA_TOTAL, ','), format(REV3_VIA_TOTAL, ','),
+                 REV2_VIAS['Top-Bottom'], REV3_VIAS['Top-Bottom'], REV2_VIAS['Top-L2-GND'], REV3_VIAS['Top-L2-GND'],
+                 REV2_VIAS['L2-GND-L3-SIG'], REV3_VIAS['L2-GND-L3-SIG'], REV2_VIAS['L3-SIG-L4-SIG'], REV3_VIAS['L3-SIG-L4-SIG'],
+                 REV2_VIAS['L4-SIG-L5-VCC3V3'], REV3_VIAS['L4-SIG-L5-VCC3V3'], REV2_VIAS['L5-VCC3V3-Bottom'],
+                 REV3_VIAS['L5-VCC3V3-Bottom'], REV2_VIP_SITES, REV3_VIP_SITES))
+    A('')
+    A('CHANGES FROM NO-PMOD REV 3')
+    jp = [p for p in F['pad_holes'] if p['ref'] in ('JP3', 'JP4')]
+    if len({round(p['hole'], 3) for p in jp}) != 1 or sum(p['count'] for p in jp) != 6:
+        raise SystemExit('JP3/JP4 holes changed: %s' % jp)
+    if any(p['ref'] == 'X3' for p in F['pad_holes']):
+        raise SystemExit('X3 has plated holes; the Rev 4 paragraph says it adds none')
+    L += wrap('The microSD socket X3 is now a 3M 2908-05WB-MG push-push socket (14.0 x 14.2 x 1.85 mm, SMT, '
+              'replacing the Hirose DM3D-SF) on Top at the west short edge, card opening facing west. All its pads '
+              'are SMT: contacts 1-8 and the four GND shell pads G1-G4 (lock pins at the card opening, shell tabs '
+              'at the rear); it adds no holes. The copper-prohibition strip 3M specifies under the shell flange is '
+              'kept free of copper. The JTAG header holes JP3/JP4 (6 x %.3f mm plated, not fitted) moved from the '
+              'column at the west short edge to one row at y 21.00 mm under X2 pins 15-20, at 2.54 mm pitch (0.01 mm west of the X2 columns). '
+              'New parts: LD5 (orange DONE LED) with R135 and LD6 (yellow UART activity LED) with R136, 0603 LEDs '
+              'and 0201 resistors on Top. BTN and the Bottom parts C11, C12, C13, R34 and R35 moved. The '
+              'copper around X3, the JTAG row and the LEDs was re-routed, and the signal routing was then cleaned up '
+              'board-wide (45/90 degree geometry, duplicate and redundant track segments removed, eight nets '
+              're-routed with fewer layer changes; same nets, rules and widths). Via objects %s -> %s: through vias '
+              '%d -> %d, Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried %d -> %d, L4-L5 %d -> %d, L5-Bottom '
+              '%d -> %d; via-in-pad sites %d -> %d. Silkscreen: the board title reads ZULU A7 2.5 (was 2.4); new '
+              'labels LD0, CHRG and RXTX next to their LEDs; cathode dots beside LD5 and LD6; the X3 and R34 '
+              'designators are no longer printed. Stack, finish, layer '
+              'use, via and hole sizes, outline, X1 and its slots, and every design rule are unchanged.'
+              % (jp[0]['hole'], format(REV3_VIA_TOTAL, ','), format(F['via_total'], ','),
+                 REV3_VIAS['Top-Bottom'], n['Top-Bottom'], REV3_VIAS['Top-L2-GND'], n['Top-L2-GND'],
+                 REV3_VIAS['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'], REV3_VIAS['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'],
+                 REV3_VIAS['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'], REV3_VIAS['L5-VCC3V3-Bottom'],
+                 n['L5-VCC3V3-Bottom'], REV3_VIP_SITES, vs['via_sites']))
     A('')
     A('BOARD')
     A('Finished outline: %.2f mm x %.2f mm (rectangle, from the GM profile)' % (w, h))
@@ -521,8 +517,8 @@ def main():
     L += wrap('Drawn geometry: 0.15 mm trace / 0.15 mm pair gap (measured on the board: both nets %s mm wide and '
               '%.2f / %.2f mm long, %.2f mm of parallel run at a 0.15 mm gap; the rest is the breakout at X1 and '
               'U2, where the other coupled gaps are %.4f-%.4f mm; no vias on the pair; the parallel run is the overlap '
-              'of facing segments at exactly 0.15 mm). The pair was rebuilt on Top only for the QFN U2 in this '
-              'revision, so the Fab B Rev 2 pair length and coupled length do not apply.'
+              'of facing segments at exactly 0.15 mm). The pair was rebuilt on Top only for the QFN U2 in no-PMOD '
+              'Rev 2 and is unchanged since, so the Fab B Rev 2 pair length and coupled length do not apply.'
               % ('/'.join('%.2f' % x for x in F['usb_widths']['Top']), usb['USB_D_P'], usb['USB_D_N'], coupled,
                  min(g for g in other_gaps), max(g for g in other_gaps)))
     L += wrap('This is the ONLY impedance-controlled structure. The SDRAM nets on L3/L4 are not impedance '
@@ -536,7 +532,8 @@ def main():
               'Zulu A7 board (69.85 mm long). This %.2f mm board has not had a panel agreed: please confirm it or '
               'propose one for approval. Copper to the board edge, measured on the copper Gerbers: the L2 and L5 '
               'plane polygons %.3f mm from every edge; Top/L3/L4/Bottom copper %.3f mm from the long (north and '
-              'south) edges, %.3f mm from the west short edge (JP3/JP4 lands) and %.3f mm from the east short edge '
+              'south) edges, %.3f mm from the west short edge (the lock-pin pads of the microSD socket X3, whose card '
+              'opening faces that edge, and the JP4 lands) and %.3f mm from the east short edge '
               '(the metal hold-down tabs of the STEMMA QT connector X5 on Top; Bottom copper %.3f mm). In a 1 x 4 array the long edges are V-cut or routed too, so please '
               'confirm the V-cut keep-out, or propose a routed/tab panel, before CAM.'
               % (w, min(min(cte[l].values()) for l in ('L2-GND', 'L5-VCC3V3')),
@@ -564,9 +561,10 @@ def main():
         'in plan view (%d of them exactly coaxial). Each pair is listed below by the two drills that overlap, '
         'net span (x, y) / net span (x, y), hole overlap; the other drills of each column sit at the same XY. '
         'Please confirm the sequential build accepts these as drawn.' % (len(proj), sum(1 for e in proj if e['centre_distance'] == 0)),
-        'Confirm the panel (see PANEL; new in Rev 3: the STEMMA QT connector X5 has its metal tabs 0.30 mm '
-        'from the east short edge and its housing ends about 0.5 mm from it, so a rail or V-cut there must not '
-        'touch it) and the via plugging method (see VIA TENTING).']):
+        'Confirm the panel (see PANEL: the STEMMA QT connector X5 has its metal tabs 0.30 mm from the east '
+        'short edge and its housing ends about 0.5 mm from it; new in Rev 4, the microSD socket X3 has its '
+        'lock-pin pads at the west short edge and its housing about 0.8 mm inside it. A rail or V-cut on '
+        'either short edge must not touch them) and the via plugging method (see VIA TENTING).']):
         first = wrap('%d. %s' % (i + 1, q), 73)
         L += [first[0]] + ['   ' + x for x in first[1:]]
         if q.startswith('Solder-mask cover'):

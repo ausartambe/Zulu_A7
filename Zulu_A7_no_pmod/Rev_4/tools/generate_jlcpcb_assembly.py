@@ -136,20 +136,18 @@ from collections import defaultdict
 import olefile
 import pymupdf as fitz
 
-# ---- No-PMOD Rev 3 (2026-11-21: Rev 2 + STEMMA QT X5); constants first set for Rev 2 (2026-11-13) ----
-# Names: the no-PMOD Rev 2 release names (Fab B Rev 2: "Zulu A7 Fab B Rev 2", 2026-11-11).
-# FAB_ARCHIVE and FAB_NOTES are the names the no-PMOD fabrication release (tools/package_fabrication_release.py)
-# writes into Rev_2/fabrication/; these notes point PCBWay at them.
-RELEASE_PREFIX = "Zulu_A7_no_pmod_Rev_3"
-RELEASE_NAME = "Zulu A7 no-PMOD Rev 3"
-# 2026-11-21: also the date of the headers-shipped-loose re-issue (same day). 2026-11-24: the silkscreen re-issue; the
-# fabrication package was re-issued too, so FAB_ARCHIVE names the 2026-11-24 ZIP tools/package_fabrication_release.py wrote
-RELEASE_DATE = "2026-11-24"
+# ---- No-PMOD Rev 4 (2026-11-27: Rev 3 + 3M microSD X3, JTAG row, LD5/R135 DONE LED, LD6/R136 UART LED, LD1-LD4
+# colour swap, title ZULU A7 2.5); constants first set for Rev 2 (2026-11-13), Rev 3 2026-11-21/24 ----
+# FAB_ARCHIVE and FAB_NOTES are the names tools/package_fabrication_release.py writes into Rev_4/fabrication/;
+# these notes point PCBWay at them.
+RELEASE_PREFIX = "Zulu_A7_no_pmod_Rev_4"
+RELEASE_NAME = "Zulu A7 no-PMOD Rev 4"
+RELEASE_DATE = "2026-11-27"
 BOARD_WIDTH = 60.96            # Board6 VX/VY outline 2400 x 1000 mil (2.4 x 1.0 in); check_outline() holds it to the PcbDoc
 BOARD_HEIGHT = 25.40
-FAB_ARCHIVE = "Zulu_A7_no_pmod_Rev_3_PCBWay_Fabrication_2026-11-24.zip"
-FAB_NOTES = "Zulu_A7_no_pmod_Rev_3_PCBWay_FAB_NOTES.txt"
-ASSEMBLY_ARCHIVE = "Zulu_A7_no_pmod_Rev_3_PCBWay_Assembly_2026-11-24.zip"
+FAB_ARCHIVE = "Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_2026-11-27.zip"
+FAB_NOTES = "Zulu_A7_no_pmod_Rev_4_PCBWay_FAB_NOTES.txt"
+ASSEMBLY_ARCHIVE = "Zulu_A7_no_pmod_Rev_4_PCBWay_Assembly_2026-11-27.zip"
 FINISHED_THICKNESS = "1.60 +/- 0.16 mm"   # PCBWay's agreed stack (Shengyi S1000-2M), see FAB_NOTES
 PANEL = "1x4"                              # PROPOSAL only, to confirm with PCBWay: Fab B's basis, 5 mm V-cut rails at the two short ends
 RAIL_MM = 5.0
@@ -936,8 +934,9 @@ def series_r_vippo():
 
 
 def jtag_edge_text(geometry):
-    """No-PMOD: the DNS JTAG holes JP3/JP4 in their west-edge column: 'JP3, JP4 (DNS, bare plated holes) at X 1.10 mm,
-    pad copper 0.34 mm from the left edge', from the board."""
+    """No-PMOD: where the DNS JTAG holes JP3/JP4 sit, from the board. Rev 3: one column at the west edge ('... in one
+    column at X 1.10 mm, pad copper 0.34 mm from the left edge'). Rev 4 (2026-11-27 review): one row at Y 21.00 under
+    X2 ('... in one row at Y 21.00 mm, X 1.26-13.96 mm, under X2 pins 15-20')."""
     refs = [ref for ref in ("JP3", "JP4") if ref in geometry]
     pads = [pad for ref in refs for pad in geometry[ref]["pads"]]
     xs = sorted({round(pad["x"], 2) for pad in pads})
@@ -945,6 +944,10 @@ def jtag_edge_text(geometry):
     edge = "left" if gap < BOARD_WIDTH / 2 else "right"
     if edge == "right":
         gap = min(BOARD_WIDTH - pad["x"] - pad["sx"] / 2 for pad in pads)
+    ys = sorted({round(pad["y"], 2) for pad in pads})
+    if len(ys) == 1 and len(xs) > 1:
+        return (f"{', '.join(refs)} (DNS, bare plated holes) in one row at Y {ys[0]:.2f} mm, X {xs[0]:.2f}-{xs[-1]:.2f} "
+                f"mm, under X2 pins 15-20")
     where = f"X {xs[0]:.2f} mm" if len(xs) == 1 else f"X {xs[0]:.2f}-{xs[-1]:.2f} mm"
     return f"{', '.join(refs)} (DNS, bare plated holes) in one column at {where}, pad copper {gap:.2f} mm from the {edge} edge"
 
@@ -1396,7 +1399,7 @@ def write_notes_pcbway(parts, geometry, bom_rows):
             78),
         "- JP3 and JP4 are intentional DNS flying-lead/pogo positions (DNS rows in",
         "  the BOM): bare plated holes, no paste, leave empty. They form the JTAG",
-        "  column along the left (west) board edge.",
+        "  row of six holes just below the X2 holes at the top-left (north-west).",
         *textwrap.wrap(
             f"- {series_refs[0]}-{series_refs[-1]} "
             f"({SERIES_R_MPN}, 22 ohm 0201, {len(series_bottom)} bottom: {', '.join(series_bottom)}; "
