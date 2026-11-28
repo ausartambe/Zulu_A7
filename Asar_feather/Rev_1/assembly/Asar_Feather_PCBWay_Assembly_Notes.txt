@@ -1,8 +1,8 @@
 ASAR FEATHER - PCBWAY ASSEMBLY NOTES
 *** PROVISIONAL RELEASE - NOT FOR PRODUCTION UNTIL CONFIRMED ***
-Release date: 2026-11-23
+Release date: 2026-11-28
 Source: untracked working copy (the PCB SHA-256 below identifies it)
-PCB SHA-256: CD3E56C794CC895E2B418B49D47C5F2D73A9778383D7B2AA9BE2F1D4CBBCD983
+PCB SHA-256: 6A294CC70339C575FE10ED5E5CB9B89C9E2EFA1D13B3D355DD9E95DB9C7B8C5B
 
 PROVISIONAL STATUS
 This release is provisional. You answered our enquiry about laser via-in-pad
@@ -20,17 +20,17 @@ A. Via-in-pad on U1 (0.5 mm BGA, 238 round lands of 0.25 mm): 258 laser microvia
    Top-L2 0.15/0.30, 4 Top-L2 0.10/0.25). All filled with copper and capped flat.
 B. 0.10 mm laser microvias (0.25 mm land), lasered at 0.10 mm through the 0.1016 mm
    outer and 0.071 mm inner prepregs: 412 in all, 154 not on a U1 ball (52 of them
-   under U1). Other lasers 0.15 / 0.30 mm: 947. Totals: 1359 lasers, 311 buried L3-L4,
-   109 through vias (0.20 / 0.35 mm).
+   under U1). Other lasers 0.15 / 0.30 mm: 957. Totals: 1369 lasers, 315 buried L3-L4,
+   110 through vias (0.20 / 0.35 mm).
 C. 3/3 mil on all six layers: 0.0762 mm tracks; smallest track-to-copper gap 0.0784
    mm; one 0.0762 mm track passes between two U1 lands on Top, with the mask opening
    1:1 on the lands.
-D. Via-in-pad on other parts: 342 laser via-to-pad contacts on SMD pads of other parts
-   (305 0.15 mm, 37 0.1 mm hole), filled and capped. No through via (0.20 / 0.35 mm)
+D. Via-in-pad on other parts: 346 laser via-to-pad contacts on SMD pads of other parts
+   (309 0.15 mm, 37 0.1 mm hole), filled and capped. No through via (0.20 / 0.35 mm)
    is in or touches an SMD pad: all through vias are tented, not plugged (fabrication
    notes Q8).
-E. Stacking: 282 Top-L2 lasers stacked on L2-L3, 141 L2-L3 and 108 L4-L5 lasers on
-   buried vias, 64 L2-to-L5 columns (5 running Top to Bottom); no mechanical L2-L5
+E. Stacking: 286 Top-L2 lasers stacked on L2-L3, 142 L2-L3 and 109 L4-L5 lasers on
+   buried vias, 65 L2-to-L5 columns (5 running Top to Bottom); no mechanical L2-L5
    drill.
 F. Mechanical vias as drawn (buried 0.15 / 0.27 mm, through 0.20 / 0.35 mm), not
    enlarged; smallest hole-to-hole edge gap 0.241 mm; hole wall to other-net copper
@@ -44,7 +44,7 @@ If any of A-G changes, this assembly release is re-issued.
 
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
-- PCB: Asar_Feather_PCBWay_Fabrication_2026-11-23_PROVISIONAL.zip
+- PCB: Asar_Feather_PCBWay_Fabrication_2026-11-28_PROVISIONAL.zip
   (Gerbers incl. the GTP/GBP paste layers, drill files and
   Asar_Feather_PCBWay_FAB_NOTES.txt),
   ordered as "HDI (Buried/blind vias)" per Asar_Feather_PCBWay_FAB_NOTES.txt.
@@ -58,7 +58,7 @@ email this file to Service@pcbway.com with the quote number.
 
 RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
 - Assembly: Service = Turnkey; Assembly side(s) = Both sides.
-- Number of Unique Parts = 69; Number of SMD Parts = 174;
+- Number of Unique Parts = 71; Number of SMD Parts = 178;
   Number of BGA/QFP Parts = 2 BGA (U1 CPG236, U3 FBGA-54); also 4 leadless
   parts with exposed pads (U2 QFN-64, U8 QFN-28, U4 WSON-8, U10 TDFN-8);
   Number of Through-Hole Parts = 0 (the X2 headers are shipped loose, not
@@ -82,30 +82,30 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
   Assembly Board type = Panelized PCBs; Depanel the boards to delivery = Yes.
 
 ASSEMBLY SCOPE
-Fitted PCB designators: 174
-Top-side fitted designators: 46
+Fitted PCB designators: 178
+Top-side fitted designators: 50
 Bottom-side fitted designators: 128
-Physical parts placed per board: 174; plus 2 shipped loose (X2 headers)
-BOM purchase lines: 69 (67 placed + 2 ship-loose); DNS lines: 2 (JP3, JP4)
+Physical parts placed per board: 178; plus 2 shipped loose (X2 headers)
+BOM purchase lines: 71 (69 placed + 2 ship-loose); DNS lines: 2 (JP3, JP4)
 Assembly is required on both sides: SMT bottom, SMT top, then hand soldering of X1's
 shell legs.
 BGAs (top side): U1 XC7A35T-2CPG236I, 0.5 mm pitch, 238 round lands of 0.25 mm; U3
 AS4C32M16SB-7BIN, 0.8 mm pitch, 54 round lands of 0.40 mm.
 Other 0.5 mm pitch: U2 FT2232HQ-REEL QFN-64 (top), U8 LTC3556EUFD#PBF QFN-28 (bottom),
 U10 93LC46BT-I/MNY TDFN-8 (top).
-Smallest package 0201: 79 parts (16 on top).
+Smallest package 0201: 81 parts (18 on top).
 Board: 50.80 x 22.86 mm (Adafruit Feather outline), six-layer two-step sequential HDI,
 finished 1.60 +/- 0.16 mm on the stack you agreed for the earlier Zulu A7 HDI order
 (Asar_Feather_PCBWay_FAB_NOTES.txt).
 
 VIA-IN-PAD AND ASSEMBLY
 Via-in-pad is used throughout this board, by design (see PROVISIONAL STATUS A and D):
-- Mask openings on pads expose 289 via lands on the top side and 219 on the bottom
+- Mask openings on pads expose 293 via lands on the top side and 219 on the bottom
   (fabrication census). Every laser microvia in a pad must be copper-filled and capped
   flat (no through via is in a pad; through vias are tented), so that no via wicks
   solder or traps flux. Please confirm the dimple/planarity you guarantee on the
   capped lands.
-- 148 parts carry a laser via in or on a pad; no through via touches a pad.
+- 151 parts carry a laser via in or on a pad; no through via touches a pad.
 - If you cannot plug and cap a via in a pad, send an engineering query before
   building; do not tent, mask or leave it open.
 
@@ -204,9 +204,10 @@ SPECIAL COMPONENT INSTRUCTIONS
   are usually unmarked: L1, L2, L9 = DFE252012F-2R2M=P2 (2.2 uH), L3 =
   DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each
   position from its own reel and check the reels on the first article.
-- 0603 LEDs: LD1, LD2: cathode (pad K) on the WEST side (X 31.20, 34.40 mm); LD3, LD4:
-  cathode (pad K) on the EAST side (X 6.33 mm). The two pairs face opposite ways; the
-  drawings mark each cathode with a red bar, the silkscreen with a dot beside pad K.
+- 0603 LEDs: LD1, LD2: cathode (pad K) on the WEST side (X 31.20, 34.40 mm); LD3, LD4,
+  LD5, LD6: cathode (pad K) on the EAST side (X 3.58, 6.33 mm). The two groups face
+  opposite ways; the drawings mark each cathode with a red bar, the silkscreen with a
+  dot beside pad K.
 - LD0 (Everlight 19-337/R6GHBHC-A01/2T, 1.6 x 1.6 mm): cathodes are on the WEST side,
   the cathode-mark column (board footprint pads 2, 4, 6), anodes opposite (pads 1, 3,
   5). The drawing's red bar and the silkscreen dot mark that cathode column. The land

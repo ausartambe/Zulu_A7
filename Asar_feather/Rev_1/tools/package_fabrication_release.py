@@ -5,8 +5,8 @@ Asar A7 Feather PCBWay fabrication ZIP.
     python tools/package_fabrication_release.py
 
 Adapted from Zulu_A7_Fab_B/tools/package_fabrication_release.py.  The expected
-drill counts below are the Altium export of 2026-11-23 21:33:53
-(asar_feather.DRR / .LDP, after the no-plug via plan, docs/thru_via_noplug.md);
+drill counts below are the Altium export of 2026-11-27 15:52:40
+(asar_feather.DRR / .LDP, after the DONE / UART LED port, docs/led_port.md);
 every other figure in the notes is measured from the
 PcbDoc, the drill files and the mask Gerbers by tools/fab_facts.py at run time,
 except the release-history sentences (the "replaces" paragraph and Q8's "earlier
@@ -41,8 +41,15 @@ PCB = os.path.join(PROJECT, "asar_feather.PcbDoc")
 DRC = os.path.join(OUTPUTS, "Design Rule Check - asar_feather.drc")
 DEFAULT_NOTE = os.path.join(FABRICATION, "Asar_Feather_PCBWay_FAB_NOTES.txt")
 DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_VIA_IN_PAD.csv")
-# asar_feather.PcbDoc with no through via in or near an SMD pad (docs/thru_via_noplug.md; plan final5c), saved
-# 2026-11-23 21:32:21 after the clean DRC, 1359 microvias verified. Before it: the six JTAG test pads in one 2x3 block
+# asar_feather.PcbDoc with the Top silkscreen labels DONE (above LD5) and RXTX (west of LD6) at 0.8 / 0.15 mm
+# (docs/led_labels.md; top silkscreen only, copper identical), saved 2026-11-28 09:10:42, DRC 0/0 at 09:10:57.
+# Before it: the DONE LED LD5 + R135 and the UART activity LED LD6 + R136 (docs/led_port.md) and R4's
+# SPEC/NOTE parameters corrected (G+H are the DONE pull-up, not spare; no geometry change; NOTE second pass after
+# review wf_9127feb0-c1f), saved 2026-11-27 19:45:18, DRC 0/0 at 19:45:36 (first pass: 19:19:15, MD5 3dce1706).
+# Before it: the same copper saved 15:50:28 (SHA-256 B897B49A...0790A5E3, MD5 d1127c45), 1369
+# microvias verified. Before that: no through via in or
+# near an SMD pad (docs/thru_via_noplug.md; plan final5c), saved 2026-11-23 21:32:21 (SHA-256 CD3E56C7...BCD983,
+# MD5 2d0736f2), 1359 microvias verified. Before that: the six JTAG test pads in one 2x3 block
 # (docs/jtag_block.md), saved 2026-11-21 16:21:41 (SHA-256 7EEBABAA...67080EF1, MD5 682cd9d3)
 # after the clean DRC (the 15:54:49 save, MD5 7490c9ef, still held the first DRC's JP3/JP4 marker), 1174 microvias verified (pin-1 / LED-cathode silkscreen dots, U7's under its body, stale ratsnest line cleared
 # (docs/pin1_silk_dots.md) 2026-11-21 08:38:08: SHA-256 C7A5AB32...B5CC698, MD5 9be75ad9; top-side dots only, 2026-11-20
@@ -54,10 +61,10 @@ DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_VIA_IN_PAD.csv")
 #  X4 side-entry conversion 2026-11-16 15:31:03: SHA-256 2029B59E...6BA, MD5 5a39625c;
 #  NPTH clearance fix 2026-11-16 09:32:36: SHA-256 0B547312...98D3, MD5 f8dba4ec;
 #  2026-11-11 release: SHA-256 4A9A9714...BBA1D, MD5 d22906e1; 2026-11-11 15:16 save: MD5 e214e57b)
-EXPECTED_PCB_SHA256 = "CD3E56C794CC895E2B418B49D47C5F2D73A9778383D7B2AA9BE2F1D4CBBCD983"
-EXPECTED_PCB_MD5 = "2d0736f200d2ee47d43653ea173fddb0"
+EXPECTED_PCB_SHA256 = "6A294CC70339C575FE10ED5E5CB9B89C9E2EFA1D13B3D355DD9E95DB9C7B8C5B"
+EXPECTED_PCB_MD5 = "6169774b4ead5c026696c608dab7d9af"
 REVISION = "Asar A7 Feather"
-RELEASE_DATE = "2026-11-23"
+RELEASE_DATE = "2026-11-28"
 DEFAULT_ARCHIVE = os.path.join(FABRICATION, "Asar_Feather_PCBWay_Fabrication_%s_PROVISIONAL.zip" % RELEASE_DATE)
 # order/quote numbers never go into a packaged file name or the note (public repo). The number itself stays out of
 # this file: SHA-256 of each order number, matched against every token that looks like a PCBWay order number
@@ -82,24 +89,26 @@ BASE = "asar_feather"
 OUTLINE = (0.0, 0.0, 50.80, 22.86)  # GM profile, mm
 CORNER_R = 2.54
 GERBER_EXTENSIONS = ["GTL", "G1", "G2", "G3", "G4", "GBL", "GTS", "GBS", "GTO", "GBO", "GTP", "GBP", "GM"]
-# file suffix -> {tool: (diameter mm, hits)}, from asar_feather.DRR 2026-11-23 21:33:53 (no through via in a pad,
+# file suffix -> {tool: (diameter mm, hits)}, from asar_feather.DRR 2026-11-27 15:52:40 (DONE / UART LED port,
+# docs/led_port.md: through 109 -> 110, buried L3-L4 311 -> 315, Top-L2 0.15 219 -> 224, L2-L3 0.15 201 -> 205,
+# L4-L5 0.15 241 -> 242). Before: asar_feather.DRR 2026-11-23 21:33:53 (no through via in a pad,
 # docs/thru_via_noplug.md: through 153 -> 109, buried L3-L4 254 -> 311, Top-L2 173/210 -> 177/219, L2-L3 105/174 ->
 # 125/201, L4-L5 47/199 -> 64/241, L5-Bot 23/243 -> 46/286). Before: asar_feather.DRR 2026-11-21 15:56:06 (JTAG 2x3
 # block, docs/jtag_block.md: through 155 -> 153, buried L3-L4 252 -> 254, Top-L2 0.15 209 -> 210, L2-L3 0.15
 # 173 -> 174, L4-L5 0.15 197 -> 199, L5-Bot 0.15 241 -> 243)
 EXPECTED_DRILLS = {
-    "RoundHoles-Plated.TXT": {"03": (0.20, 109), "05": (1.00, 28)},
+    "RoundHoles-Plated.TXT": {"03": (0.20, 110), "05": (1.00, 28)},
     "RoundHoles-NonPlated.TXT": {"06": (2.50, 4)},
     "SlotHoles-Plated.TXT": {"04": (0.50, 2)},
-    "RoundHoles-Plated.TX3": {"02": (0.15, 311)},
-    "RoundHoles-Plated.TX6": {"01": (0.10, 177), "02": (0.15, 219)},
-    "RoundHoles-Plated.TX7": {"01": (0.10, 125), "02": (0.15, 201)},
-    "RoundHoles-Plated.TX9": {"01": (0.10, 64), "02": (0.15, 241)},
+    "RoundHoles-Plated.TX3": {"02": (0.15, 315)},
+    "RoundHoles-Plated.TX6": {"01": (0.10, 177), "02": (0.15, 224)},
+    "RoundHoles-Plated.TX7": {"01": (0.10, 125), "02": (0.15, 205)},
+    "RoundHoles-Plated.TX9": {"01": (0.10, 64), "02": (0.15, 242)},
     "RoundHoles-Plated.TX10": {"01": (0.10, 46), "02": (0.15, 286)},
 }
 FILE_TYPE = {"RoundHoles-NonPlated.TXT": "NON_PLATED"}
 MICROVIA_FILES = ("RoundHoles-Plated.TX6", "RoundHoles-Plated.TX7", "RoundHoles-Plated.TX9", "RoundHoles-Plated.TX10")
-EXPECTED_MICROVIA_TOTAL = 1359  # 1174 before the 2026-11-23 no-plug via plan, 1168 before the 2026-11-21 JTAG block, 1187 before the X1 micro-B conversion, 1176 before the X4 side-entry conversion
+EXPECTED_MICROVIA_TOTAL = 1369  # 1359 before the 2026-11-27 LED port, 1174 before the 2026-11-23 no-plug via plan, 1168 before the 2026-11-21 JTAG block, 1187 before the X1 micro-B conversion, 1176 before the X4 side-entry conversion
 EXPECTED_LAYER_MAP = {
     "RoundHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
     "SlotHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
@@ -414,17 +423,22 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          "Please answer each numbered item, or confirm it, before fabrication is "
          "released.")
     P("")
-    para("This data set replaces the 2026-11-21 Asar packages; do not mix files of "
-         "different packages. It takes every through via out of the SMD pads, so no "
-         "through via needs resin plugging (Q8): the 102 through vias that sat in or on "
-         "a pad were moved out to a dog-bone (land at least 0.076 mm from pad copper, "
-         "hole at least 0.10 mm from the mask opening) or replaced by filled laser vias "
-         "in the pad. Through vias 153 -> 109, laser microvias 1174 -> 1359, buried "
-         "L3-L4 vias 254 -> 311; six small parts moved by 0.17 mm or less (C78, C121, "
-         "C124, L1, L2, L9; all on the bottom side). Copper on all six layers, the bottom "
-         "solder mask and bottom paste (the 12 pads of the moved parts) and the plated drill "
-         "files TXT, TX3, TX6, TX7, TX9 and TX10 change; the top mask and paste, the "
-         "non-plated and slot drill files, the board outline, stack-up and silkscreen do not.")
+    para("This data set replaces the 2026-11-27 Asar packages; do not mix files of "
+         "different packages. It adds two top silkscreen labels, DONE above LD5 and "
+         "RXTX beside LD6, at 0.8 mm height and 0.15 mm stroke (your published minimum). Only "
+         "the top silkscreen (GTO) changes: copper, mask, paste, drill files, outline "
+         "and stack-up are identical to the 2026-11-27 package. The 2026-11-27 package "
+         "replaced the 2026-11-23 one. It added two top-side indicator LEDs with their 0201 "
+         "resistors at the west end, between X1 and U2: LD5 (orange, FPGA configured) "
+         "with R135, and LD6 (yellow, USB-UART traffic) with R136. Through vias "
+         "109 -> 110, laser microvias 1359 -> 1369, buried L3-L4 vias 311 -> 315; still "
+         "no through via in or on an SMD pad (Q8). Copper on all six layers, the top "
+         "solder mask and top paste (the 8 new pads), the top silkscreen (the two new "
+         "cathode dots) and the plated drill files TXT, TX3, TX6, TX7 and TX9 change; the "
+         "bottom mask, paste and silkscreen, TX10, the non-plated and slot drill files, "
+         "the board outline and stack-up do not. The 2026-11-23 package itself replaced "
+         "the 2026-11-21 one by taking every through via out of the SMD pads (102 vias, "
+         "through 153 -> 109).")
     P("")
     P("ASSUMPTIONS PENDING PCBWAY CONFIRMATION (one per enquiry question)")
     P("")

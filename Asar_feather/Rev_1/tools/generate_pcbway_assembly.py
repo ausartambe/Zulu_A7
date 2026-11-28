@@ -22,7 +22,7 @@ retargeted to the Asar Feather. Changes from Fab B: the board constants; the Asa
 plated shell slots, FT2232HQ QFN-64, AS4C32M16SB-7BIN FBGA, W25Q128JVPIQ WSON, 93LC46BT-I/MNY TDFN, STEMMA QT X5,
 RESET button, SMD test pads JP3/JP4); X2 (the Feather 1x16 + 1x12 headers) is bought by PCBWay and SHIPPED
 LOOSE, not soldered (LOOSE_PARTS, user decision 2026-11-11: two BOM purchase lines, X2 not in the CPL, its
-holes left empty); LED polarity per LED (LD1/LD2 and LD3/LD4 face opposite ways here);
+holes left empty); LED polarity per LED (LD1/LD2 face the opposite way to LD3-LD6 here);
 the panel is left to PCBWay's proposal; MPN sanity checks (package vs footprint, value code vs Comment);
 the PROVISIONAL banner tied to docs/pcbway_vip_enquiry.md. Fab B's JLCPCB/neutral modes and LCSC table are
 not carried over. Helpers are in tools/pcbway_inputs.py (cut-down copies of Fab B's bom_audit.py,
@@ -54,7 +54,7 @@ from pcbway_inputs import LAYER, U, kvs
 # ---- Asar Feather board-specific constants (2026-11-11) ----
 RELEASE_PREFIX = "Asar_Feather"
 RELEASE_NAME = "Asar Feather"
-RELEASE_DATE = "2026-11-23"
+RELEASE_DATE = "2026-11-28"
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
@@ -147,7 +147,8 @@ STALE_MPNS = {
     "BQ24232RGTR", "TPS63802DLAR", "SC189ZSKTRT", "SC189LSKTRT", "PRPC009SAAN-RC", "PRPC011SAAN-RC",
     "TYPE-C-31-M-12",
 }
-STALE_REFS = {"J1", "R29", "R30", "R31", "R32", "R33", "U5", "U6", "LD5", "R78", "C162", "R27", "R28"}
+# LD5 was the Zulu charger LED; the designator is reused since 2026-11-27 for the DONE LED (docs/led_port.md).
+STALE_REFS = {"J1", "R29", "R30", "R31", "R32", "R33", "U5", "U6", "R78", "C162", "R27", "R28"}
 
 LD0_NUMBERING = {
     "19-337/R6GHBHC-A01/2T": [
@@ -538,6 +539,8 @@ DESCRIPTION_OVERRIDES = {
     "SC189ASKTRT": "1.5 A synchronous buck regulator, fixed 1.0 V output, SOT-23-5",
     "LTST-C191KGKT": "green 0603 SMD indicator LED",
     "LTST-C191KRKT": "red 0603 SMD indicator LED",
+    "LTST-C191KFKT": "orange 0603 SMD indicator LED",
+    "LTST-C191KSKT": "yellow 0603 SMD indicator LED",
     "742C163101JP": "8 x 100 ohm +-5% isolated concave resistor array, 6.4 x 1.6 mm, 0.8 mm pitch",
     "MSASJ105BB5475MFNA01": "4.7uF X5R 6.3V +-20% 0402 MLCC, 0.65 mm max",
     "10118193-0001LF": "Micro-USB 2.0 type B receptacle, right angle, SMT, flanged, 2 through-hole shell legs",
@@ -967,7 +970,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "  are usually unmarked: L1, L2, L9 = DFE252012F-2R2M=P2 (2.2 uH), L3 =",
         "  DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each",
         "  position from its own reel and check the reels on the first article.",
-        "- 0603 LEDs: " + "; ".join(led_lines) + ". The two pairs face opposite ways; the drawings mark "
+        "- 0603 LEDs: " + "; ".join(led_lines) + ". The two groups face opposite ways; the drawings mark "
         "each cathode with a red bar, the silkscreen with a dot beside pad K.",
         f"- LD0 ({parts['LD0']['params'].get('MANF')} {mpn['LD0']}, 1.6 x 1.6 mm): cathodes are on the "
         f"{ld0_side} side, the cathode-mark column (board footprint pads 2, 4, 6), anodes opposite "

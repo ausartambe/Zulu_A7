@@ -244,9 +244,71 @@
 22.86
 ]
 ],
-"md5": "2d0736f200d2ee47d43653ea173fddb0"
+"md5": "6169774b4ead5c026696c608dab7d9af"
 },
 "parts": [
+{
+"ref": "R136",
+"value": "1K",
+"footprint": "R0201",
+"side": "top",
+"x": 1.98,
+"y": 5.51,
+"rot": 90.0,
+"body": [
+1.7821,
+2.1779,
+5.21,
+5.81
+],
+"body_poly": null,
+"court": null,
+"flange": null
+},
+{
+"ref": "R135",
+"value": "1K",
+"footprint": "R0201",
+"side": "top",
+"x": 4.73,
+"y": 5.51,
+"rot": 90.0,
+"body": [
+4.5321,
+4.9279,
+5.21,
+5.81
+],
+"body_poly": null,
+"court": null,
+"flange": null
+},
+{
+"ref": "LD6",
+"value": "yellow",
+"footprint": "LED0603",
+"side": "top",
+"x": 2.7801,
+"y": 6.76,
+"rot": 0.0,
+"body": null,
+"body_poly": null,
+"court": null,
+"flange": null
+},
+{
+"ref": "LD5",
+"value": "orange",
+"footprint": "LED0603",
+"side": "top",
+"x": 5.5301,
+"y": 6.76,
+"rot": 0.0,
+"body": null,
+"body_poly": null,
+"court": null,
+"flange": null
+},
 {
 "ref": "X1",
 "value": "Micro-USB B receptacle, USB 2.0 (LCSC C132562)",
@@ -1904,7 +1966,7 @@
 },
 {
 "ref": "LD4",
-"value": "green",
+"value": "red",
 "footprint": "LED0603",
 "side": "top",
 "x": 5.53,
@@ -1917,7 +1979,7 @@
 },
 {
 "ref": "LD3",
-"value": "green",
+"value": "red",
 "footprint": "LED0603",
 "side": "top",
 "x": 5.53,
@@ -1930,7 +1992,7 @@
 },
 {
 "ref": "LD2",
-"value": "red",
+"value": "green",
 "footprint": "LED0603",
 "side": "top",
 "x": 35.1999,
@@ -1943,7 +2005,7 @@
 },
 {
 "ref": "LD1",
-"value": "red",
+"value": "green",
 "footprint": "LED0603",
 "side": "top",
 "x": 31.9999,
@@ -3586,6 +3648,254 @@
 }
 ],
 "pads": [
+{
+"ref": "R136",
+"pad": "2",
+"net": "NetLD6_A",
+"side": "top",
+"x": 1.98,
+"y": 5.81,
+"poly": [
+[
+[
+1.83,
+5.66
+],
+[
+1.83,
+5.9599
+],
+[
+2.13,
+5.9599
+],
+[
+2.13,
+5.66
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "R136",
+"pad": "1",
+"net": "VCC3V3",
+"side": "top",
+"x": 1.98,
+"y": 5.21,
+"poly": [
+[
+[
+1.83,
+5.06
+],
+[
+1.83,
+5.36
+],
+[
+2.13,
+5.36
+],
+[
+2.13,
+5.06
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "R135",
+"pad": "2",
+"net": "NetLD5_A",
+"side": "top",
+"x": 4.73,
+"y": 5.81,
+"poly": [
+[
+[
+4.58,
+5.66
+],
+[
+4.58,
+5.9599
+],
+[
+4.88,
+5.9599
+],
+[
+4.88,
+5.66
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "R135",
+"pad": "1",
+"net": "DONE",
+"side": "top",
+"x": 4.73,
+"y": 5.21,
+"poly": [
+[
+[
+4.58,
+5.06
+],
+[
+4.58,
+5.36
+],
+[
+4.88,
+5.36
+],
+[
+4.88,
+5.06
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "LD6",
+"pad": "K",
+"net": "FT-RXTX-LED",
+"side": "top",
+"x": 3.5802,
+"y": 6.76,
+"poly": [
+[
+[
+3.1302,
+7.21
+],
+[
+4.0302,
+7.21
+],
+[
+4.0302,
+6.31
+],
+[
+3.1302,
+6.31
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "LD6",
+"pad": "A",
+"net": "NetLD6_A",
+"side": "top",
+"x": 1.98,
+"y": 6.76,
+"poly": [
+[
+[
+1.53,
+7.21
+],
+[
+2.43,
+7.21
+],
+[
+2.43,
+6.31
+],
+[
+1.53,
+6.31
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "LD5",
+"pad": "K",
+"net": "GND",
+"side": "top",
+"x": 6.3302,
+"y": 6.76,
+"poly": [
+[
+[
+5.8802,
+7.21
+],
+[
+6.7802,
+7.21
+],
+[
+6.7802,
+6.31
+],
+[
+5.8802,
+6.31
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
+{
+"ref": "LD5",
+"pad": "A",
+"net": "NetLD5_A",
+"side": "top",
+"x": 4.73,
+"y": 6.76,
+"poly": [
+[
+[
+4.28,
+7.21
+],
+[
+5.18,
+7.21
+],
+[
+5.18,
+6.31
+],
+[
+4.28,
+6.31
+]
+]
+],
+"drill": 0,
+"slot": null,
+"plated": false
+},
 {
 "ref": "X1",
 "pad": "MP4",
@@ -18379,7 +18689,7 @@
 {
 "ref": "U2",
 "pad": "55",
-"net": "",
+"net": "FT-RXTX-LED",
 "side": "top",
 "x": 14.45,
 "y": 11.825,
@@ -18503,7 +18813,7 @@
 {
 "ref": "U2",
 "pad": "54",
-"net": "",
+"net": "FT-RXTX-LED",
 "side": "top",
 "x": 14.95,
 "y": 11.825,
@@ -49240,6 +49550,54 @@
 "tracks": [
 {
 "layer": "top",
+"w": 0.0762,
+"x1": 1.98,
+"y1": 5.81,
+"x2": 1.98,
+"y2": 6.76
+},
+{
+"layer": "top",
+"w": 0.0762,
+"x1": 4.73,
+"y1": 5.81,
+"x2": 4.73,
+"y2": 6.76
+},
+{
+"layer": "top",
+"w": 0.0762,
+"x1": 14.55,
+"y1": 11.525,
+"x2": 14.85,
+"y2": 11.525
+},
+{
+"layer": "top",
+"w": 0.0762,
+"x1": 4.825,
+"y1": 5.325,
+"x2": 5.075,
+"y2": 5.575
+},
+{
+"layer": "top",
+"w": 0.0762,
+"x1": 5.075,
+"y1": 5.575,
+"x2": 7.45,
+"y2": 5.575
+},
+{
+"layer": "top",
+"w": 0.0762,
+"x1": 10.525,
+"y1": 5.775,
+"x2": 10.6,
+"y2": 5.85
+},
+{
+"layer": "top",
 "w": 0.4,
 "x1": 10.175,
 "y1": 20.825,
@@ -68304,6 +68662,126 @@
 }
 ],
 "vias": [
+{
+"x": 1.875,
+"y": 5.1,
+"size": 0.3,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 1.875,
+"y": 5.1,
+"size": 0.27,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 1.875,
+"y": 5.1,
+"size": 0.3,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 1.875,
+"y": 5.1,
+"size": 0.3,
+"hole": 0.15,
+"top": true,
+"bottom": false
+},
+{
+"x": 5.975,
+"y": 6.4,
+"size": 0.3,
+"hole": 0.15,
+"top": true,
+"bottom": false
+},
+{
+"x": 3.925,
+"y": 7.1,
+"size": 0.3,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 3.925,
+"y": 7.1,
+"size": 0.3,
+"hole": 0.15,
+"top": true,
+"bottom": false
+},
+{
+"x": 6.1,
+"y": 9.55,
+"size": 0.27,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 13.65,
+"y": 11.225,
+"size": 0.27,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 14.35,
+"y": 11.525,
+"size": 0.3,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 14.35,
+"y": 11.525,
+"size": 0.3,
+"hole": 0.15,
+"top": true,
+"bottom": false
+},
+{
+"x": 7.45,
+"y": 5.575,
+"size": 0.35,
+"hole": 0.2,
+"top": true,
+"bottom": true
+},
+{
+"x": 10.075,
+"y": 5.3,
+"size": 0.27,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 10.525,
+"y": 5.775,
+"size": 0.3,
+"hole": 0.15,
+"top": false,
+"bottom": false
+},
+{
+"x": 10.525,
+"y": 5.775,
+"size": 0.3,
+"hole": 0.15,
+"top": true,
+"bottom": false
+},
 {
 "x": 10.3,
 "y": 20.31,

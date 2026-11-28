@@ -65,6 +65,7 @@ BOARD, COPPER, PAD, SILK, DRILL, VIA = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff
 IC, IC_EDGE, METAL, METAL_EDGE, CREAM = '#1c1c1c', '#555555', '#c3c7cb', '#6d7378', '#efe9d4'
 PART, PART_EDGE, BUTTON = '#161616', '#4a4a4a', '#b9b9b9'
 RED_LED, GREEN_LED, NOTE, RING, GREY = '#ff4040', '#37e05a', '#c02020', '#ff5050', '#a9a9a9'
+ORANGE_LED, YELLOW_LED = '#ff9a2e', '#ffe040'
 FB = FontProperties(family='DejaVu Sans', weight='bold')
 FN = FontProperties(family='DejaVu Sans')
 U = 2.54e-6                                   # Altium internal unit (1/10000 mil) in mm
@@ -348,7 +349,8 @@ def draw_side(ax, D, parts, names, side, labels, pts_per_mm):
             ax.add_patch(Circle((vx((b[0] + b[1]) / 2), (b[2] + b[3]) / 2), 0.45, fc='#c0c8ff', ec='#6070ff',
                                 lw=0.6, zorder=5))
         elif r.startswith('LD'):
-            colour = RED_LED if 'red' in c['value'].lower() else GREEN_LED
+            v = c['value'].lower()   # the PCB comment: red / green / orange (LD5, DONE) / yellow (LD6, UART)
+            colour = RED_LED if 'red' in v else ORANGE_LED if 'orange' in v else YELLOW_LED if 'yellow' in v else GREEN_LED
             xs = [q['x'] for q in c['pads']]
             cx, cy = sum(xs) / len(xs), sum(q['y'] for q in c['pads']) / len(xs)
             w, h = (1.6, 0.8) if max(xs) - min(xs) > 0.5 else (0.8, 1.6)
