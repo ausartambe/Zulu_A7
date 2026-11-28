@@ -50,6 +50,10 @@ entry count are unchanged.
 Re-issued the same day after the routing clean-up (docs/routing_cleanup.md): board saved 12:29:40 (MD5 64aee8b3,
 SHA-256 C0CB80CA...), DRC 12:29:50 0/0 with Component Clearance, Gerbers 12:31:11, NC drill 12:31:48 (G85). The
 1214130c board above had TXT T02 312, TX3 409, TX6 363, TX7 325, TX9 310, TX10 331 and 1,329 microvias.
+Re-issued again the same day after R4's SPEC/NOTE parameters were corrected (G+H are the DONE pull-up, not spare;
+parameters only, copper identical): board saved 19:41:16 after the NOTE's second pass (MD5 f13a8769, SHA-256
+716B51AD...), DRC 19:41:37 0/0 with Component Clearance, Gerbers 19:42:32, NC drill 19:43:15 (G85). First pass:
+19:28:00, MD5 40fb4480. Drill expectations unchanged.
 
 Earlier no-PMOD Rev 2 release (2026-11-13): board 24de4472, LQFP U2, top-entry X4, TXT T02 339, TX6 319,
 TX7 304, TX3 403, TX9 282, TX10 301, 1,206 microvias.
@@ -87,8 +91,11 @@ def names_order(data):
     if isinstance(data, str):
         data = data.encode("latin-1", "replace")
     return any(hashlib.sha256(t.upper()).hexdigest() in ORDER_SHA256 for t in ORDER_TOKEN.findall(data))
-# no-PMOD Rev 4 Zulu_a7_no_pmod.PcbDoc after the routing clean-up, saved 2026-11-27 12:29:40, DRC 0 with Component
-# Clearance (before it: 08:49:18, title ZULU A7 2.5, SHA-256 8B29AE3E..., MD5 1214130c).
+# no-PMOD Rev 4 Zulu_a7_no_pmod.PcbDoc with R4's SPEC/NOTE parameters corrected (G+H are the DONE pull-up, not
+# spare; no geometry change; NOTE second pass after review wf_9127feb0-c1f), saved 2026-11-27 19:41:16, DRC 0/0
+# 19:41:37 with Component Clearance (first pass: 19:28:00, SHA-256 54A79262..., MD5 40fb4480). Copper as the
+# routing clean-up board saved 12:29:40 (SHA-256 C0CB80CA..., MD5 64aee8b3; before it: 08:49:18, title ZULU A7 2.5,
+# SHA-256 8B29AE3E..., MD5 1214130c).
 # Rev 3 final: SHA-256 511482C3..., MD5 66148256.
 # no-PMOD Rev 3 Zulu_a7_no_pmod.PcbDoc, saved 2026-11-24 09:47:44 after the X2 / U1 / U4 silkscreen change, DRC 0 with
 # Component Clearance (2026-11-21 13:55:37 board: SHA-256 346D121C..., MD5 8ba56533).
@@ -100,9 +107,9 @@ def names_order(data):
 # CD502C40..., MD5 24de4472; Fab B Rev 2: 2026-11-12 00:16:55, title ZULU A7 2.2)
 # (Rev 1: SHA-256 C439E0F5...0382, MD5 830b1744)
 EXPECTED_PCB_SHA256 = (
-    "C0CB80CAD579962E208F78450C2A7F13B6D4221008047294813D50ED57607EE9"
+    "716B51AD873B6020A0BEF4B38CA41B0316D905C6797BF975DF4936668633B384"
 )
-EXPECTED_PCB_MD5 = "64aee8b3a6bc2bf5fe5d0e99d551f16d"
+EXPECTED_PCB_MD5 = "f13a87691605f29b8f749591b8dc76ac"
 BASE = "Zulu_a7_no_pmod"
 OUTLINE = (0.0, 0.0, 60.96, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
