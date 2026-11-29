@@ -134,8 +134,10 @@ RELEASE_NAME = "Zulu A7 Fab B Rev 2"
 # (2026-11-11 release: ..._2026-11-11.zip). 2026-11-21: the headers-shipped-loose release; the fabrication data did not
 # change, so its date (FAB_RELEASE_DATE, as in tools/fab_notes.py and tools/package_fabrication_release.py) stays.
 # 2026-11-24: the silkscreen re-issue; the fabrication ZIP was re-issued the same day, so both dates are 2026-11-24.
-RELEASE_DATE = "2026-11-24"
-FAB_RELEASE_DATE = "2026-11-24"
+# 2026-11-28: the LED port (LD5/R135 DONE LED, LD6/R136 UART LED, LD1-LD4 colour swap; docs/led_port.md): new
+# copper, so both packages are re-issued and both dates are 2026-11-28.
+RELEASE_DATE = "2026-11-28"
+FAB_RELEASE_DATE = "2026-11-28"
 BOARD_WIDTH = 69.85            # Board6 VX/VY outline 2750 x 1000 mil; check_outline() holds it to the PcbDoc
 BOARD_HEIGHT = 25.40
 FAB_ARCHIVE = None             # f"{RELEASE_PREFIX}_PCBWay_Fabrication_{FAB_RELEASE_DATE}.zip", set in configure()
@@ -194,6 +196,8 @@ LCSC_CODES = {
     "BLM18KG601SN1D": "C85833",
     "LTST-C191KRKT": "C125099",
     "LTST-C191KGKT": "C125098",
+    "LTST-C191KFKT": "C160478",   # LD5 DONE LED, orange 605 nm (as no-PMOD Rev 4)
+    "LTST-C191KSKT": "C125100",   # LD6 UART activity LED, yellow 591 nm (as no-PMOD Rev 4)
     "ECS-3225SMV-120-FP-TR": "C17218076",
     "RC0201FR-075K1L": "C274341",
     "RC0201FR-071KL": "C138165",
@@ -252,7 +256,8 @@ STALE_MPNS = {
     # the no-PMOD sync (2026-11-20): U2 is the FT2232HQ-REEL, X4 the side-entry SMD S2B-PH-SM4-TB, U10 the MSOP-8
     "FT2232HL-REEL", "B2B-PH-SM4-TB(LF)(SN)", "B2B-PH-K-S(LF)(SN)", "S2B-PH-K-S(LF)(SN)", "93LC46BT-I/SN",
 }
-STALE_REFS = {"U5", "U6", "LD5", "R78", "R104", "R105", "R106", "R109", "R110", "R111", "R112", "C162"}
+# The designator LD5 was reused on 2026-11-28 for the DONE LED (LTST-C191KFKT, docs/led_port.md), so it left STALE_REFS.
+STALE_REFS = {"U5", "U6", "R78", "R104", "R105", "R106", "R109", "R110", "R111", "R112", "C162"}
 
 # LD0 parts whose datasheet numbers the pins differently from the footprint
 # (anodes 1/3/5, cathodes 2/4/6 on the board).
@@ -616,8 +621,8 @@ PCBWAY_LINE_NOTES = {
     "19-337/R6GHBHC-A01/2T": (
         "Water-clear lens. Polarity: cathodes on the WEST side, the cathode-mark column (board footprint "
         "pads 2, 4, 6; datasheet Rev.4 numbers them 1, 2, 3, Rev.6 like the footprint); anodes on the east "
-        "side (opposite to "
-        "LD1-LD4). The drawing's red bar and the silkscreen dot mark the cathode column."
+        "side (opposite to LD1-LD5; LD6, turned 180 degrees, faces the same way as LD0). "
+        "The drawing's red bar and the silkscreen dot mark the cathode column."
     ),
     "105017-0001": (
         "Rated for ONE reflow: place in the last (top) reflow. Shell stakes in plated "
@@ -642,6 +647,8 @@ DESCRIPTION_OVERRIDES = {
                         "regulators and a 1 A buck-boost, QFN-28 4 x 5 mm (UFD), exposed pad"),
     "SC189ASKTRT": "1.5 A synchronous buck regulator, fixed 1.0 V output, SOT-23-5",
     "LTST-C191KGKT": "green 0603 SMD indicator LED",
+    "LTST-C191KFKT": "orange 0603 SMD indicator LED",
+    "LTST-C191KSKT": "yellow 0603 SMD indicator LED",
     "LTST-C191KRKT": "red 0603 SMD indicator LED",
     "742C163101JP": "8 x 100 ohm +-5% isolated concave resistor array, 6.4 x 1.6 mm, 0.8 mm pitch",
     "MSASJ105BB5475MFNA01": "4.7uF X5R 6.3V +-20% 0402 MLCC, 0.65 mm max",
@@ -1034,8 +1041,10 @@ def pcbway_rows(rows, parts, geometry):
             assert len(sides) == 1, refs
             side = sides.pop()
             where = led_k_text(leds, [ref for ref in refs if ref in leds])
+            uniform = len({s for s, _, _ in leds.values()}) == 1
             note = (f"Polarity: cathode = pad K on the {side} side ({where}); anode = pad A. "
-                    f"All LEDs face the same way.")
+                    + ("All LEDs face the same way." if uniform else
+                       "Not all LEDs face the same way (LD6 is turned 180 degrees): follow the drawing per designator."))
         out.append({
             "Designator": row["Designator"], "Qty": row["Qty per PCB"], "Manufacturer": row["Manufacturer"],
             "Mfg Part #": mpn, "Description / Value": description, "Package/Footprint": package, "Type": kind,
@@ -1236,9 +1245,14 @@ def write_notes_pcbway(parts, geometry, bom_rows):
     vias = u1_via_census(geometry)
     leds = led_polarity_notes(geometry)
     led_refs = ", ".join(sorted(leds, key=bom_audit.natkey))
-    led_side = {side for side, _, _ in leds.values()}
-    assert len(led_side) == 1
-    led_side = led_side.pop()
+    # 2026-11-28 LED port: LD6 sits rotated 180 (cathode WEST) while LD1-LD5 face EAST, so the note lists one line per
+    # facing (as the Asar Feather generator does) instead of asserting that all 0603 LEDs face the same way.
+    led_groups = []
+    for side in ("EAST", "WEST"):
+        refs = sorted((r for r in leds if leds[r][0] == side), key=bom_audit.natkey)
+        if refs:
+            led_groups.append(f"{', '.join(refs)}: pad K on the {side} side ({led_k_text(leds, refs)})")
+    assert led_groups
     # 2026-11-21 review: the loose headers' plated holes stay on the board, so they stay in the short-edge list, marked
     loose = loose_refs(parts)
     edge_parts = short_edge_parts(geometry, fitted | loose)
@@ -1246,7 +1260,6 @@ def write_notes_pcbway(parts, geometry, bom_rows):
                           for ref, edge, dist in edge_parts) or "none"
     pin1 = pin_one_parts(parts, geometry, fitted)
     pin1_text = ", ".join(pin1[:-1]) + " and " + pin1[-1]
-    led_x = led_k_text(leds, sorted(leds, key=bom_audit.natkey))
     x1 = geometry["X1"]["bbox"]
     x4 = geometry["X4"]["bbox"]
     u8_mpn = parts["U8"]["params"].get("MANF#")
@@ -1431,12 +1444,14 @@ def write_notes_pcbway(parts, geometry, bom_rows):
         "  are usually unmarked: L1, L2, L9 = DFE252012F-2R2M=P2 (2.2 uH), L3 =",
         "  DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each",
         "  position from its own reel and check the reels on the first article.",
-        f"- {led_refs} (0603): cathode = pad K on the {led_side} side ({led_x});",
-        "  all face the same way. The drawings mark it with a red bar, the",
-        "  silkscreen with a dot beside pad K.",
+        f"- 0603 LEDs {led_refs} (cathode = pad K, anode = pad A):",
+        *[f"  {g};" for g in led_groups[:-1]], f"  {led_groups[-1]}.",
+        ("  The two groups face opposite ways. " if len(led_groups) > 1 else "  All face the same way. ")
+        + "The drawings mark each cathode",
+        "  with a red bar, the silkscreen with a dot beside pad K.",
         f"- LD0 ({ld0_manf} {ld0_mpn}, 1.6 x 1.6 mm): cathodes are on the WEST side,",
         "  the cathode-mark column (board footprint pads 2, 4, 6), anodes on the east",
-        "  side (pads 1, 3, 5), opposite to the 0603 LEDs. The drawing's red bar and",
+        "  side (pads 1, 3, 5). The drawing's red bar and",
         "  the silkscreen dot mark that cathode column. The land is symmetric, so a",
         "  part turned 180 degrees fits but stays dark.",
         *ld0_numbering_lines(ld0_mpn),

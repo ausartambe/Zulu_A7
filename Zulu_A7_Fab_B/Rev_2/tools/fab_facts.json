@@ -1,9 +1,9 @@
 {
  "source": {
   "pcb": "zulu_a7_fab_b.PcbDoc",
-  "md5": "0fafba3da9367369355fca145d839a51",
-  "sha256": "11307755F97F39CF0C515A6175C3C7C8E8D37C20208012E520262488EDF748CE",
-  "size": 5103104
+  "md5": "f3a2a8a86630771a5fa425d7240db874",
+  "sha256": "20A754C7BF0DF6A21546DF79A8E23451F0A8679AB5760698E36129D2B7D0F05C",
+  "size": 5137920
  },
  "board_outline": {
   "vertices_mm": [
@@ -59,7 +59,7 @@
    "span": "Top-L2-GND",
    "size": 0.3,
    "hole": 0.15,
-   "count": 344
+   "count": 350
   },
   {
    "span": "Top-Bottom",
@@ -71,31 +71,31 @@
    "span": "L2-GND-L3-SIG",
    "size": 0.3,
    "hole": 0.15,
-   "count": 307
+   "count": 312
   },
   {
    "span": "L3-SIG-L4-SIG",
    "size": 0.27,
    "hole": 0.15,
-   "count": 403
+   "count": 404
   },
   {
    "span": "L4-SIG-L5-VCC3V3",
    "size": 0.3,
    "hole": 0.15,
-   "count": 312
+   "count": 315
   },
   {
    "span": "L5-VCC3V3-Bottom",
    "size": 0.3,
    "hole": 0.15,
-   "count": 330
+   "count": 332
   }
  ],
- "via_total": 2025,
- "stacked_L2_L5_sites": 53,
+ "via_total": 2042,
+ "stacked_L2_L5_sites": 54,
  "stacked_L2_L5_full_top_bottom": 32,
- "physical_hdi_sites": 864,
+ "physical_hdi_sites": 872,
  "hdi_sites_on_through_vias": 0,
  "drill_vs_board": {
   "TXT": {
@@ -106,32 +106,32 @@
    "file_not_on_board": 0
   },
   "TX3": {
-   "file": 403,
-   "board": 403,
+   "file": 404,
+   "board": 404,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX6": {
-   "file": 344,
-   "board": 344,
+   "file": 350,
+   "board": 350,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX7": {
-   "file": 307,
-   "board": 307,
-   "board_not_in_file": 0,
-   "file_not_on_board": 0
-  },
-  "TX9": {
    "file": 312,
    "board": 312,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
+  "TX9": {
+   "file": 315,
+   "board": 315,
+   "board_not_in_file": 0,
+   "file_not_on_board": 0
+  },
   "TX10": {
-   "file": 330,
-   "board": 330,
+   "file": 332,
+   "board": 332,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   }
@@ -143,19 +143,19 @@
    "05": 58
   },
   "TX3": {
-   "01": 403
+   "01": 404
   },
   "TX6": {
-   "01": 344
+   "01": 350
   },
   "TX7": {
-   "01": 307
-  },
-  "TX9": {
    "01": 312
   },
+  "TX9": {
+   "01": 315
+  },
   "TX10": {
-   "01": 330
+   "01": 332
   }
  },
  "pad_holes": [
@@ -192,7 +192,7 @@
  ],
  "track_min_width_routed": 0.0762,
  "track_width_hist": {
-  "0.0762": 4054,
+  "0.0762": 4084,
   "0.08": 1,
   "0.1": 91,
   "0.105": 1,
@@ -295,13 +295,13 @@
   ]
  ],
  "usb_coupled_length_by_gap": {
-  "Top 0.2255": 0.424,
-  "Top 0.3500": 1.325,
   "Top 0.2623": 0.763,
+  "Top 0.4111": 0.424,
+  "Top 0.3500": 1.325,
   "Top 0.2742": 0.35,
   "Top 0.4752": 0.35,
   "Top 0.1500": 8.004,
-  "Top 0.4111": 0.424
+  "Top 0.2255": 0.424
  },
  "usb_track_length": {
   "USB_D_P": 12.186,
@@ -824,6 +824,25 @@
   },
   {
    "ref": "LD2",
+   "pad": "A",
+   "pad_net": "N$LD2A",
+   "via_net": "N$LD2A",
+   "layer": "Top",
+   "span": "Top-L2-GND",
+   "via_x": 21.75,
+   "via_y": 12.85,
+   "via_land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "0.900 x 0.900",
+   "hole_centre_in_pad": true,
+   "land_inside_pad": false,
+   "hole_inside_pad": true,
+   "hole_touches_pad": true,
+   "overlap": 0.15
+  },
+  {
+   "ref": "LD2",
    "pad": "K",
    "pad_net": "GND",
    "via_net": "GND",
@@ -850,6 +869,25 @@
    "span": "Top-L2-GND",
    "via_x": 22.65,
    "via_y": 15.425,
+   "via_land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "0.900 x 0.900",
+   "hole_centre_in_pad": true,
+   "land_inside_pad": false,
+   "hole_inside_pad": true,
+   "hole_touches_pad": true,
+   "overlap": 0.15
+  },
+  {
+   "ref": "LD5",
+   "pad": "K",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "layer": "Top",
+   "span": "Top-L2-GND",
+   "via_x": 22.65,
+   "via_y": 13.825,
    "via_land": 0.3,
    "hole": 0.15,
    "pad_shape": "rect",
@@ -1790,6 +1828,25 @@
    "hole_inside_pad": true,
    "hole_touches_pad": true,
    "overlap": 0.15
+  },
+  {
+   "ref": "U2",
+   "pad": "22",
+   "pad_net": "DONE",
+   "via_net": "DONE",
+   "layer": "Top",
+   "span": "Top-L2-GND",
+   "via_x": 29.15,
+   "via_y": 10.6,
+   "via_land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "0.280 x 0.750",
+   "hole_centre_in_pad": false,
+   "land_inside_pad": false,
+   "hole_inside_pad": false,
+   "hole_touches_pad": false,
+   "overlap": 0.05
   },
   {
    "ref": "U2",
@@ -2839,28 +2896,28 @@
  ],
  "through_vias_in_smd_pads": [],
  "smd_pad_shapes": {
-  "2": 594,
+  "2": 602,
   "1": 240
  },
  "via_in_pad_summary": {
-  "entries": 133,
-  "via_sites": 133,
-  "hole_touches_pad": 126,
-  "land_only": 7,
+  "entries": 136,
+  "via_sites": 136,
+  "hole_touches_pad": 128,
+  "land_only": 8,
   "by_span": {
-   "L5-VCC3V3-Bottom": 72,
-   "Top-L2-GND": 61
+   "Top-L2-GND": 64,
+   "L5-VCC3V3-Bottom": 72
   },
   "by_side": {
-   "Bottom": 72,
-   "Top": 61
+   "Top": 64,
+   "Bottom": 72
   }
  },
  "via_stacks": {
-  "top_l2_on_l2_l3": 291,
-  "l2_l3_on_l3_l4_buried": 117,
-  "l3_l4_buried_with_l4_l5": 122,
-  "l4_l5_under_l5_bottom": 301
+  "top_l2_on_l2_l3": 296,
+  "l2_l3_on_l3_l4_buried": 118,
+  "l3_l4_buried_with_l4_l5": 123,
+  "l4_l5_under_l5_bottom": 303
  },
  "via_in_pad_columns": [
   {
@@ -3287,6 +3344,22 @@
   },
   {
    "ref": "LD2",
+   "pad": "A",
+   "via_net": "N$LD2A",
+   "layer": "Top",
+   "span": "Top-L2-GND",
+   "via_x": 21.75,
+   "via_y": 12.85,
+   "spans_at_xy": [
+    "Top-L2-GND",
+    "L2-GND-L3-SIG",
+    "L3-SIG-L4-SIG"
+   ],
+   "l2_l5_column": false,
+   "full_top_bottom": false
+  },
+  {
+   "ref": "LD2",
    "pad": "K",
    "via_net": "GND",
    "layer": "Top",
@@ -3307,6 +3380,20 @@
    "span": "Top-L2-GND",
    "via_x": 22.65,
    "via_y": 15.425,
+   "spans_at_xy": [
+    "Top-L2-GND"
+   ],
+   "l2_l5_column": false,
+   "full_top_bottom": false
+  },
+  {
+   "ref": "LD5",
+   "pad": "K",
+   "via_net": "GND",
+   "layer": "Top",
+   "span": "Top-L2-GND",
+   "via_x": 22.65,
+   "via_y": 13.825,
    "spans_at_xy": [
     "Top-L2-GND"
    ],
@@ -4037,6 +4124,21 @@
    "via_y": 11.3,
    "spans_at_xy": [
     "Top-L2-GND"
+   ],
+   "l2_l5_column": false,
+   "full_top_bottom": false
+  },
+  {
+   "ref": "U2",
+   "pad": "22",
+   "via_net": "DONE",
+   "layer": "Top",
+   "span": "Top-L2-GND",
+   "via_x": 29.15,
+   "via_y": 10.6,
+   "spans_at_xy": [
+    "Top-L2-GND",
+    "L2-GND-L3-SIG"
    ],
    "l2_l5_column": false,
    "full_top_bottom": false
@@ -4992,7 +5094,7 @@
  ],
  "mask_over_through_vias": {
   "Top": {
-   "openings": 480,
+   "openings": 488,
    "openings_not_exact": 11,
    "openings_centred_on_non_vip_vias": {},
    "through_via_holes_reached": 0,
@@ -5643,7 +5745,7 @@
   "all_same_net": true
  },
  "unstacked_outer_microvias": {
-  "top_l2": 53,
+  "top_l2": 54,
   "l5_bottom": 29,
   "l2_l3": 2,
   "l4_l5": 1,

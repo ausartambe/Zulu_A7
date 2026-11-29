@@ -15,12 +15,12 @@ trace pattern, white bold silk text fitted into the silk's own boxes.
 Inputs
   tools/route/illustration/base.json
                                  pads (board mm, origin lower-left), tracks and vias of the board, from
-                                 route_model.py (FABB_MODEL=...) on the 2026-11-24 board (md5 0fafba3d)
+                                 route_model.py (FABB_MODEL=...) on the released board (RELEASED_MD5 below)
   tools/route/illustration/comps.json
                                  side / pattern / rotation per part (and the connector outlines), fed to
                                  body_check.build() for the body boxes, from tools/route/illustration/comps_from_board.py
   Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc
-                                 the board (md5 0fafba3d, saved 2026-11-24 12:49:45); its Texts6 stream gives the
+                                 the board (RELEASED_MD5 below; 2026-11-28 LED port); its Texts6 stream gives the
                                  Top Overlay free texts (X2 pin names in the row next to the pins, no pin numbers;
                                  the title ZULU A7 2.2 at y 3.77; the 'U1', 'U4' and 'R4' labels) and the visible
                                  designators. Without olefile or the PcbDoc the labels fall back to short names
@@ -68,12 +68,13 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '0fafba3da9367369355fca145d839a51'    # 2026-11-24 silkscreen re-issue (2026-11-20: 14a06f6d)
+RELEASED_MD5 = 'f3a2a8a86630771a5fa425d7240db874'    # 2026-11-28 LED port (2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d)
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'
 IC, IC_EDGE, METAL, METAL_EDGE, CREAM = '#1c1c1c', '#555555', '#c3c7cb', '#6d7378', '#efe9d4'
 RED_LED, GREEN_LED, NOTE = '#ff4040', '#37e05a', '#c02020'
+ORANGE_LED, YELLOW_LED = '#ff9a2e', '#ffe040'   # LD5 DONE, LD6 UART (2026-11-28 LED port)
 FP = FontProperties(family='DejaVu Sans', weight='bold')
 U = 2.54e-6                       # Altium internal unit (1/10000 mil) in mm
 CORNER = 1.5                      # cosmetic corner radius (the real outline is square)
@@ -286,8 +287,10 @@ def draw(ax, M, D, silk, pts_per_mm):
                 rect(box(ref), fc=CERAMIC, ec='#6d5636', lw=0.3)
             else:
                 rect(box(ref), fc=INDUCTOR, ec='#111111', lw=0.4)
-    # LEDs (colours from the silk comments: LD1/LD2 red, LD3/LD4 green, LD0 RGB)
-    for ref, c in (('LD1', RED_LED), ('LD2', RED_LED), ('LD3', GREEN_LED), ('LD4', GREEN_LED)):
+    # LEDs (colours from the part comments since the 2026-11-28 LED port: LD1/LD2 green, LD3/LD4 red, LD5 orange,
+    # LD6 yellow, LD0 RGB)
+    for ref, c in (('LD1', GREEN_LED), ('LD2', GREEN_LED), ('LD3', RED_LED), ('LD4', RED_LED), ('LD5', ORANGE_LED),
+                   ('LD6', YELLOW_LED)):
         if box(ref):
             rect(box(ref), fc=c, ec='k', lw=0.4)
     if box('LD0'):

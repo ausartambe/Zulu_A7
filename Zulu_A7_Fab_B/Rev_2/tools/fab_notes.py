@@ -58,24 +58,40 @@ PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 NOTE = os.path.join(ROOT, 'fabrication', 'Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt')
 DRC = os.path.join(OUT, 'Design Rule Check - zulu_a7_fab_b.drc')
 PREV_FACTS = os.path.join(HERE, 'fab_facts_rev2_2026-11-11.json')
+# the facts of the board the 2026-11-24 package was built from (0fafba3d), for the 2026-11-28 THIS ISSUE counts
+SUPERSEDED_FACTS = os.path.join(HERE, 'fab_facts_rev2_2026-11-24.json')
 PREV_COMPONENTS = os.path.join(HERE, 'route', 'sync_altium', 'release_2026-11-11_components.json')
 HEIGHTS = os.path.join(HERE, 'body_heights.json')
 BASE = 'zulu_a7_fab_b'
 RELEASE_NAME = 'Zulu A7 Fab B Rev 2'
 # the release day, YYYY-MM-DD, the same in tools/fab_notes.py, tools/package_fabrication_release.py
 # and tools/generate_jlcpcb_assembly.py. None makes every release tool refuse.
-RELEASE_DATE = '2026-11-24'
+RELEASE_DATE = '2026-11-28'
 TITLE = 'ZULU A7 2.2'
 # the 2026-11-24 silkscreen issue: the title's y (mm) and the free labels it added (main() checks them on the board)
 TITLE_Y = 3.77
-SILK_LABELS = ('U1', 'U4', 'R4')
-# the package this issue supersedes (the 2026-11-20 one with the pin-1 dots): in fabrication/ until the release
-# moves it to backups/ under the _silk-swap_superseded name (backups/ is not in git: restore it from git history)
-SUPERSEDED_PACKAGE = '2026-11-20'
+SILK_LABELS = ('U1', 'U4', 'R4', 'CHRG', 'LD0', 'LD6')   # the LED labels since the 2026-11-28 LED port
+# the package this issue supersedes (2026-11-28 LED port: the 2026-11-24 silkscreen package): in fabrication/ until
+# the release moves it to backups/ under the _led-port_superseded name (backups/ is not in git: restore it from git
+# history). Earlier: the 2026-11-24 issue superseded the 2026-11-20 pin-1-dot package (_silk-swap_superseded).
+SUPERSEDED_PACKAGE = '2026-11-24'
 SUPERSEDED_ZIPS = [os.path.join(ROOT, 'fabrication', 'Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_%s.zip'
                                 % SUPERSEDED_PACKAGE),
-                   os.path.join(ROOT, 'backups', 'Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_%s_silk-swap_superseded.zip'
+                   os.path.join(ROOT, 'backups', 'Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_%s_led-port_superseded.zip'
                                 % SUPERSEDED_PACKAGE)]
+# the exports whose data differ from the superseded package (Gerber G04 comments and the DRR date / run-time lines
+# ignored). 2026-11-28 LED port, measured: the copper layers, top mask / paste / silkscreen and the five laser /
+# buried drill files changed; GBS and GBP differ as text only -- Altium renumbered their apertures, the aperture-
+# resolved geometry is identical (docs/led_port.md) -- and GBO, GM, RoundHoles.TXT, SlotHoles.TXT and the LDP are
+# byte-identical apart from comments.
+EXPECTED_CHANGED = sorted(['zulu_a7_fab_b.GTL', 'zulu_a7_fab_b.G1', 'zulu_a7_fab_b.G2', 'zulu_a7_fab_b.G3',
+                           'zulu_a7_fab_b.G4', 'zulu_a7_fab_b.GBL', 'zulu_a7_fab_b.GTS', 'zulu_a7_fab_b.GBS',
+                           'zulu_a7_fab_b.GTO', 'zulu_a7_fab_b.GTP', 'zulu_a7_fab_b.GBP',
+                           'zulu_a7_fab_b-RoundHoles.TX3', 'zulu_a7_fab_b-RoundHoles.TX6',
+                           'zulu_a7_fab_b-RoundHoles.TX7', 'zulu_a7_fab_b-RoundHoles.TX9',
+                           'zulu_a7_fab_b-RoundHoles.TX10', 'zulu_a7_fab_b.DRR'])
+# the parts the 2026-11-28 LED port added (docs/led_port.md), on top of the SDRAM series resistors R119-R134
+LED_PORT_PARTS = ['LD5', 'LD6', 'R135', 'R136']
 BOARD_W, BOARD_H = 69.85, 25.40
 PREV_RELEASE = '2026-11-11'
 SPAN_SHORT = {'Top-L2-GND': 'T-2', 'L2-GND-L3-SIG': '2-3', 'L3-SIG-L4-SIG': '3-4b', 'L4-SIG-L5-VCC3V3': '4-5',
@@ -234,9 +250,9 @@ def main():
     if abs(titles[0]['y'] - TITLE_Y) > 0.001:
         raise SystemExit('the title is at y %.3f mm, the note says %.2f' % (titles[0]['y'], TITLE_Y))
     changed = changed_since_superseded()
-    if changed != [BASE + '.GTO']:
-        raise SystemExit('against the %s package the changed exports are %s; the note says only %s.GTO'
-                         % (SUPERSEDED_PACKAGE, changed, BASE))
+    if sorted(changed) != EXPECTED_CHANGED:
+        raise SystemExit('against the %s package the changed exports are %s; the note describes %s'
+                         % (SUPERSEDED_PACKAGE, sorted(changed), EXPECTED_CHANGED))
     dvb = F['drill_vs_board']
     if any(v.get('board_not_in_file') or v.get('file_not_on_board') for v in dvb.values()):
         raise SystemExit('drill files and board disagree: %s' % dvb)
@@ -283,8 +299,13 @@ def main():
     gone_sites = sorted(prev_sites - now_sites, key=lambda rp: (natkey(rp[0]), rp[1]))
     mc = F['mask_cover_different_net']
     moved, added, removed = relocated_parts(B)
-    if added != ['R%d' % i for i in range(119, 135)]:
-        raise SystemExit('parts added since the %s release: %s, expected R119-R134' % (PREV_RELEASE, added))
+    sdram = ['R%d' % i for i in range(119, 135)]
+    if sorted(added) != sorted(sdram + LED_PORT_PARTS):
+        raise SystemExit('parts added since the %s release: %s, expected R119-R134 and %s'
+                         % (PREV_RELEASE, added, LED_PORT_PARTS))
+    S24 = json.load(open(SUPERSEDED_FACTS))
+    sgeo = {g['span']: g['count'] for g in S24['via_geometry']}
+    suvia = sgeo['Top-L2-GND'] + sgeo['L2-GND-L3-SIG'] + sgeo['L4-SIG-L5-VCC3V3'] + sgeo['L5-VCC3V3-Bottom']
     drc = open(DRC, encoding='latin1').read()
     drc_v = re.search(r'Violations Detected : (\d+)', drc).group(1)
     drc_t = re.search(r'Date\s*:\s*(\S+)\s+Time\s*:\s*([\d:]+ [AP]M)', drc.replace('\n', ' '))
@@ -320,21 +341,33 @@ def main():
               '%.2f x %.2f mm: same outline, stack, layer use and via types and sizes as the %s Fab B Rev 2 data, and '
               'the same fabrication design rules except one new solder-mask rule (U2\'s pads use a 0.035 mm mask '
               'expansion instead of the board\'s 0.05 mm, see ENGINEERING QUESTIONS); two new component-clearance '
-              'rules (R131/R132 and X2) concern assembly only. It SUPERSEDES the %s Fab B Rev 2 data package and both '
-              '2026-11-20 packages (see THIS ISSUE below); do not mix files of different packages. What changed '
+              'rules (R131/R132 and X2) concern assembly only. It SUPERSEDES the %s Fab B Rev 2 data package, both '
+              '2026-11-20 packages and the 2026-11-24 package (see THIS ISSUE below); do not mix files of different '
+              'packages. What changed '
               '(see CHANGES FROM THE %s RELEASE): U2 is now an FT2232HQ in a QFN-64 package with a grounded exposed '
               'pad, X4 is now a side-entry SMT header at the south edge, U10 is now an MSOP-8, %d SDRAM series '
-              'resistors were added, %d parts were placed differently, and the area around them was re-routed. The '
+              'resistors and two indicator LEDs with their resistors were added, %d parts were placed differently, and '
+              'the area around them was re-routed. The '
               'drill and via counts below are new. Microvias sit in SMD pads; NO through via sits in any SMD pad '
-              '(see VIA-IN-PAD).' % (w, h, PREV_RELEASE, PREV_RELEASE, PREV_RELEASE, len(added), len(moved)))
-    L += wrap('THIS ISSUE (%s) SUPERSEDES the %s package of this same revision (the one that added the pin-1 dots). '
-              'Only the top silkscreen (GTO) changed: every other Gerber, the drill files and the drill report carry '
-              'the same data as in that package (only header comments and the drill report\'s date and run-time '
-              'lines differ). The X2 header labels no longer print pin numbers: each signal name (GND, 3V3, C14, RST '
-              'and so on) now sits in the row next to the pins where its number was, and the board title moved '
-              '1.23 mm down into the freed row; a new "U1" label sits centred under the FPGA and a new "U4" label '
-              'to the right of U4; the "R4" label moved from the pin-name row to just below the R4 resistor array.'
-              % (date, SUPERSEDED_PACKAGE))
+              '(see VIA-IN-PAD).' % (w, h, PREV_RELEASE, PREV_RELEASE, PREV_RELEASE, len(sdram), len(moved)))
+    L += wrap('THIS ISSUE (%s) SUPERSEDES the %s package of this same revision. It adds two top-side indicator LEDs '
+              'with their 0201 resistors: LD5 (orange, FPGA configured) with R135 in the LED column between LD3 and '
+              'LD2, and LD6 (yellow, USB-UART traffic) with R136 between U2 and X1; the anode feed of LD2 was re-routed '
+              'around LD5. Via objects %s -> %s: Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried %d -> %d, L4-L5 %d -> '
+              '%d, L5-Bottom %d -> %d (laser microvias %s -> %s); through vias unchanged (%d); still no through via '
+              'in any SMD pad. Changed: copper on all six layers, the top solder mask and top paste (the 8 new pads), '
+              'the top silkscreen (the two new cathode dots and three 0.8 mm LED labels: CHRG beside LD4, LD0 and LD6) '
+              'and the drill files TX3, TX6, TX7, TX9 and TX10. '
+              'Unchanged: the bottom solder mask, bottom paste and bottom silkscreen (same geometry; the export '
+              'renumbered their apertures), the board outline, the through-hole and slot drill files '
+              '(RoundHoles.TXT, SlotHoles.TXT) and the stack-up.'
+              % (date, SUPERSEDED_PACKAGE, format(S24['via_total'], ','), format(F['via_total'], ','),
+                 sgeo['Top-L2-GND'], n['Top-L2-GND'], sgeo['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'],
+                 sgeo['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'], sgeo['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'],
+                 sgeo['L5-VCC3V3-Bottom'], n['L5-VCC3V3-Bottom'], format(suvia, ','), format(uvia, ','),
+                 n['Top-Bottom']))
+    if sgeo['Top-Bottom'] != n['Top-Bottom']:
+        raise SystemExit('through vias %d -> %d: the THIS ISSUE paragraph says unchanged' % (sgeo['Top-Bottom'], n['Top-Bottom']))
     L += wrap('Route it to PCBWay HDI engineering/CAM review. Do not release fabrication as a standard six-layer '
               'prototype without confirming every blind/buried drill pair, the via-in-pad list and the '
               'ENGINEERING QUESTIONS below.')
@@ -354,7 +387,7 @@ def main():
               '%s: through vias %d -> %d, Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried %d -> %d, L4-L5 %d -> %d, '
               'L5-Bottom %d -> %d (laser microvias %s -> %s). Parts added: %s. Parts placed differently from the %s '
               'release (same origin): %s.'
-              % (vias_in(ep), vias_in(x4_2), '%s-%s' % (added[0], added[-1]) if added else 'none',
+              % (vias_in(ep), vias_in(x4_2), '%s-%s' % (sdram[0], sdram[-1]),
                  format(P['via_total'], ','), format(F['via_total'], ','), pgeo['Top-Bottom'],
                  n['Top-Bottom'], pgeo['Top-L2-GND'], n['Top-L2-GND'], pgeo['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'],
                  pgeo['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'], pgeo['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'],
@@ -366,9 +399,13 @@ def main():
     L += wrap('Silkscreen (2026-11-20): a 0.40 mm dot beside pin 1 (A1 on U1) of U1, U2, U3, U4, U8, Q1, BTN and X4 '
               'and beside each LED cathode (LD0-LD4), 0.30 mm beside U7 pin 1. Copper, solder mask, paste and drills '
               'are unchanged from the earlier 2026-11-20 package.')
-    L += wrap('Silkscreen (%s): the X2 header labels, the title position and new U1/U4 labels on the top silkscreen '
-              '(see THIS ISSUE above). Copper, solder mask, paste and drills are unchanged from the %s packages.'
-              % (date, SUPERSEDED_PACKAGE))
+    L += wrap('Silkscreen (2026-11-24): the X2 header labels no longer print pin numbers (each signal name sits in '
+              'the row next to the pins where its number was), the board title moved 1.23 mm down, a "U1" label sits '
+              'centred under the FPGA, a "U4" label to the right of U4, and the "R4" label just below the R4 '
+              'resistor array. Copper, solder mask, paste and drills were unchanged from the 2026-11-20 packages.')
+    L += wrap('LED port (%s): LD5 + R135 (DONE LED) and LD6 + R136 (UART activity LED) added, with a 0.40 mm '
+              'silkscreen dot beside each new cathode, and the LED labels CHRG, LD0 and LD6 (0.8 mm text, 0.15 mm '
+              'stroke) on the top silkscreen (see THIS ISSUE above).' % date)
     if removed:
         raise SystemExit('parts of the %s release are gone from the board: %s' % (PREV_RELEASE, removed))
     A('')

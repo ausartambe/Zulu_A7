@@ -40,6 +40,14 @@ removed, the title moved 1.23 mm down, and free 'U1' / 'U4' labels were added. R
 EXPECTED_PCB_SHA256 / EXPECTED_PCB_MD5 were updated; the drill expectations did not change (the
 export's drill files are byte-identical to the 2026-11-20 package's). The note
 (tools/fab_notes.py) says this package supersedes the 2026-11-20 one and that only the GTO changed.
+
+LED PORT (2026-11-28, docs/led_port.md): the no-PMOD Rev 4 DONE LED (LD5 + R135) and UART activity LED (LD6 + R136)
+and the LD1-LD4 colour swap. Board saved 12:37:52, laser vias marked (1309) 12:38:17 (MD5 e94caacb); after review
+wf_5fa73c0d-d63 LD1/LD2's NOTE date was corrected (parameters only, copper identical): saved 15:54:51, MD5 a30f7951,
+SHA-256 6A891857...4484; then the LED labels CHRG / LD0 / LD6 (top silkscreen only, docs/led_labels.md): saved 18:23:41,
+MD5 f3a2a8a8, SHA-256 20A754C7...F05C; DRC 18:23:57 0/0 with Component Clearance; Gerbers 18:25:08, NC drill 18:25:56
+(G85). New copper:
+TX3 404, TX6 350, TX7 312, TX9 315, TX10 332 (TXT unchanged). The note supersedes the 2026-11-24 package.
 """
 
 import argparse
@@ -58,7 +66,7 @@ FABRICATION = os.path.join(ROOT, "fabrication")
 PCB = os.path.join(PROJECT, "zulu_a7_fab_b.PcbDoc")
 RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_2"
 RELEASE_NAME = "Zulu A7 Fab B Rev 2"
-RELEASE_DATE = "2026-11-24"   # as in tools/fab_notes.py and tools/generate_jlcpcb_assembly.py
+RELEASE_DATE = "2026-11-28"   # as in tools/fab_notes.py and tools/generate_jlcpcb_assembly.py
 DEFAULT_NOTE = os.path.join(FABRICATION, f"{RELEASE_PREFIX}_PCBWay_FAB_NOTES.txt")
 DEFAULT_ARCHIVE = os.path.join(
     FABRICATION, f"{RELEASE_PREFIX}_PCBWay_Fabrication_{RELEASE_DATE}.zip"
@@ -89,8 +97,8 @@ def names_order(data):
 # dots, the earlier 2026-11-20 release: SHA-256 0E5D64CE9B6596E442BBEAF72FC2C6AA30F55D9187B764ED43418729873FA074, MD5
 # 5fea13046ef71090519f5d357c1d96e5; 2026-11-11 release board: SHA-256
 # D77DE904DF044841C4E7B6727630BF219601B3013EDB0ED3DE31465C5D03B472, MD5 330237878e325c882fca3f689b55ec0c)
-EXPECTED_PCB_SHA256 = "11307755F97F39CF0C515A6175C3C7C8E8D37C20208012E520262488EDF748CE"
-EXPECTED_PCB_MD5 = "0fafba3da9367369355fca145d839a51"
+EXPECTED_PCB_SHA256 = "20A754C7BF0DF6A21546DF79A8E23451F0A8679AB5760698E36129D2B7D0F05C"
+EXPECTED_PCB_MD5 = "f3a2a8a86630771a5fa425d7240db874"
 BASE = "zulu_a7_fab_b"
 OUTLINE = (0.0, 0.0, 69.85, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
@@ -113,13 +121,15 @@ ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
 # drill_hits_per_tool and to the PcbDoc via counts per span. T04 (X1 MH1/MH2) and T05 (J1, JP3, JP4, X2) are fixed
 # by parts the sync does not touch. 2026-11-20 values from the synced board's DRR and tools/fab_facts.json.
 # (2026-11-11 release: TXT T02 354 / T04 2 / T05 58, TX3 403, TX6 321, TX7 307, TX9 281, TX10 295)
+# 2026-11-28 LED port (docs/led_port.md), from its zulu_a7_fab_b.DRR (12:42) and tools/fab_facts.json: TX3 403 -> 404,
+# TX6 344 -> 350, TX7 307 -> 312, TX9 312 -> 315, TX10 330 -> 332; TXT unchanged.
 EXPECTED_ROUND_DRILLS = {
     "TXT": {"02": 329, "04": 2, "05": 58},
-    "TX3": {"01": 403},
-    "TX6": {"01": 344},
-    "TX7": {"01": 307},
-    "TX9": {"01": 312},
-    "TX10": {"01": 330},
+    "TX3": {"01": 404},
+    "TX6": {"01": 350},
+    "TX7": {"01": 312},
+    "TX9": {"01": 315},
+    "TX10": {"01": 332},
 }
 EXPECTED_TOOL_SIZES = {
     "TXT": {"02": 0.20, "04": 0.85, "05": 1.016},
@@ -129,9 +139,10 @@ EXPECTED_TOOL_SIZES = {
     "TX9": {"01": 0.15},
     "TX10": {"01": 0.15},
 }
-# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (2026-11-20: 344 + 307 + 312 + 330).
+# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (2026-11-28: 350 + 312 + 315 + 332; 2026-11-20:
+# 344 + 307 + 312 + 330 = 1293).
 # (2026-11-11 release: 321 + 307 + 281 + 295 = 1204; Rev 1: 1161)
-EXPECTED_MICROVIA_TOTAL = 1293
+EXPECTED_MICROVIA_TOTAL = 1309
 # The .LDP maps the same seven drill files to the same layers on every Fab B and no-PMOD export,
 # so do EXPECTED_ENTRIES and the extensions.
 EXPECTED_LAYER_MAP = {

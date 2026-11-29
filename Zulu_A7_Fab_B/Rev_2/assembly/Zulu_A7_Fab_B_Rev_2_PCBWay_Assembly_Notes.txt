@@ -1,11 +1,11 @@
 ZULU A7 FAB B REV 2 - PCBWAY ASSEMBLY NOTES
-Release date: 2026-11-24
+Release date: 2026-11-28
 Source: untracked working copy, not yet in git (the PCB SHA-256 below identifies it)
-PCB SHA-256: 11307755F97F39CF0C515A6175C3C7C8E8D37C20208012E520262488EDF748CE
+PCB SHA-256: 20A754C7BF0DF6A21546DF79A8E23451F0A8679AB5760698E36129D2B7D0F05C
 
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
-- PCB: Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_2026-11-24.zip
+- PCB: Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_2026-11-28.zip
   (Gerbers incl. the GTP/GBP paste layers, drill files and
   Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt),
   ordered as "HDI (Buried/blind vias)" per Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt.
@@ -21,7 +21,7 @@ email this file to Service@pcbway.com with the order number.
 
 RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
 - Assembly: Service = Turnkey; Assembly side(s) = Both sides.
-- Number of Unique Parts = 69; Number of SMD Parts = 195;
+- Number of Unique Parts = 71; Number of SMD Parts = 199;
   Number of BGA/QFP Parts = 3 (U1 BGA, U2 QFN-64, U8 QFN-28); Number of Through-Hole
   Parts = 0 (no through-hole part is placed: the headers are shipped loose, see
   the next line; X1's two shell stakes in plated slots are hand-soldered, see below).
@@ -47,17 +47,17 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
   Depanel the boards to delivery = Yes.
 
 ASSEMBLY SCOPE
-Fitted PCB designators: 195
-Top-side fitted designators: 35
+Fitted PCB designators: 199
+Top-side fitted designators: 39
 Bottom-side fitted designators: 160
-Physical parts placed per board: 195; plus 5 shipped loose (J1 and the four X2 strips)
-BOM purchase lines: 69 (67 placed + 2 ship-loose); DNS lines: 2 (JP3, JP4)
+Physical parts placed per board: 199; plus 5 shipped loose (J1 and the four X2 strips)
+BOM purchase lines: 71 (69 placed + 2 ship-loose); DNS lines: 2 (JP3, JP4)
 Assembly is required on both sides: SMT bottom, SMT top, then hand soldering of X1's
 shell stakes.
 BGA: U1 only, XC7A35T-2CPG236I, 0.5 mm pitch, 238 round lands of
 0.225 mm. Other 0.5 mm pitch: U2 QFN-64 (top, 4.20 mm exposed pad), U8 LTC3556EUFD#PBF
 QFN-28 4 x 5 mm with exposed pad (bottom).
-Smallest package 0201: 102 parts (9 on top).
+Smallest package 0201: 104 parts (11 on top).
 Board: 69.85 x 25.40 mm, six-layer two-step sequential HDI,
 finished 1.60 +/- 0.16 mm on your agreed stack
 (Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt).
@@ -147,14 +147,14 @@ SPECIAL COMPONENT INSTRUCTIONS
   R132-2, R133-1, R134-1 carry vias that the fabrication notes ask to be
   filled and capped (via-in-pad): if they are not, please tell us before
   assembly (solder wicking and tombstoning risk).
-- Via-in-pad, whole board: 133 sites on 121 pads of 53 parts, all laser
+- Via-in-pad, whole board: 136 sites on 124 pads of 54 parts, all laser
   microvias (no through via is in any pad); pads with more than one: U2 pad EP
   x10, U4 pad 4 x2, U8 pad 7 x2, X4 pad 2 x2 (BTN, C11, C13, C80, C82, C84,
   C94, C111, C148, C150, C155, C158, C159, C160, C163, C164, C166, C167, L9,
-  LD0, LD1, LD2, LD3, Q1, R1, R4, R19, R34, R80, R96, R97, R98, R101, R103,
-  R107, R113, R114, R115, R116, R118, R128, R131, R132, R133, R134, U1, U2,
-  U3, U4, U8, U10, X3, X4); the fabrication notes (VIA-IN-PAD table) ask for
-  every one to be copper-filled and capped flat. If any arrive unfilled,
+  LD0, LD1, LD2, LD3, LD5, Q1, R1, R4, R19, R34, R80, R96, R97, R98, R101,
+  R103, R107, R113, R114, R115, R116, R118, R128, R131, R132, R133, R134, U1,
+  U2, U3, U4, U8, U10, X3, X4); the fabrication notes (VIA-IN-PAD table) ask
+  for every one to be copper-filled and capped flat. If any arrive unfilled,
   please tell us before assembly.
 - X1 (Molex 105017-0001 micro-USB-B, top side) opens toward the upper
   board edge. Its shell stakes go into the plated 0.60 x 1.30 mm slots
@@ -178,12 +178,14 @@ SPECIAL COMPONENT INSTRUCTIONS
   are usually unmarked: L1, L2, L9 = DFE252012F-2R2M=P2 (2.2 uH), L3 =
   DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each
   position from its own reel and check the reels on the first article.
-- LD1, LD2, LD3, LD4 (0603): cathode = pad K on the EAST side (X 23.00 mm);
-  all face the same way. The drawings mark it with a red bar, the
-  silkscreen with a dot beside pad K.
+- 0603 LEDs LD1, LD2, LD3, LD4, LD5, LD6 (cathode = pad K, anode = pad A):
+  LD1, LD2, LD3, LD4, LD5: pad K on the EAST side (X 23.00 mm);
+  LD6: pad K on the WEST side (X 34.40 mm).
+  The two groups face opposite ways. The drawings mark each cathode
+  with a red bar, the silkscreen with a dot beside pad K.
 - LD0 (Everlight 19-337/R6GHBHC-A01/2T, 1.6 x 1.6 mm): cathodes are on the WEST side,
   the cathode-mark column (board footprint pads 2, 4, 6), anodes on the east
-  side (pads 1, 3, 5), opposite to the 0603 LEDs. The drawing's red bar and
+  side (pads 1, 3, 5). The drawing's red bar and
   the silkscreen dot mark that cathode column. The land is symmetric, so a
   part turned 180 degrees fits but stays dark.
   Its datasheet's pin numbers depend on the revision: Rev.4 (DSE-0002657)
@@ -234,7 +236,7 @@ Before releasing the order, please confirm in writing:
 - hand soldering of X1's stakes;
 - J1 and X2's four strips bought, not placed, packed loose with each board,
   their holes left empty;
-- placement of R119-R134 exactly per the CPL, and that all 133
+- placement of R119-R134 exactly per the CPL, and that all 136
   via-in-pad sites (FAB NOTES table) arrive filled and capped;
 - the stencil apertures for U1, U2 and U8, and X-ray of U1 (and what the
   Number of X-ray test field counts);
