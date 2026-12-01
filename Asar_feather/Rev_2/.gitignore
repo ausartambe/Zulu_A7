@@ -1,0 +1,17 @@
+# Altium session output, not design sources
+History/
+Project Logs for */
+__Previews/
+*.PrjPcbStructure
+# script caches
+__pycache__/
+Project Outputs for */
+# pre-edit copies (mark_microvias.py backups, hand backups); git history replaces them
+*.pre-microvia*
+backups/
+# regenerable bulk (2026-11-30): SI waveform dumps, review pickles and board copies, router run folders
+si/**/wave*/
+*.npz
+*.pkl
+tools/route/**/*.PcbDoc
+tools/route/**/runs/

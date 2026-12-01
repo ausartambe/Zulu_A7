@@ -1,0 +1,166 @@
+=== A. provenance ===
+model_parts vs base: pads +26 -10; tracks identical True; vias identical True
+   was ('R83', '1', 'LED1', 34.85, 6.3, 0.7, 0.9, ('Top Layer',), 'rect')
+   was ('R83', '2', 'N$LD1A', 33.55, 6.3, 0.7, 0.9, ('Top Layer',), 'rect')
+   was ('U3', 'A2', 'D15', 31.8, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'B1', 'D14', 32.6, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'B2', 'D13', 32.6, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'C1', 'D12', 33.4, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'C2', 'D11', 33.4, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'D1', 'D10', 34.2, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'D2', 'D9', 34.2, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   was ('U3', 'E1', 'D8', 35.0, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('R127', '1', 'SDRAM-D8', 35.375, 7.14, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R127', '2', 'D8', 35.375, 6.54, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R128', '1', 'SDRAM-D9', 34.06, 7.14, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R128', '2', 'D9', 34.06, 6.54, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R129', '1', 'SDRAM-D10', 34.68, 7.14, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R129', '2', 'D10', 34.68, 6.54, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R130', '1', 'SDRAM-D11', 33.02, 7.14, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R130', '2', 'D11', 33.02, 6.54, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R131', '1', 'SDRAM-D12', 33.56, 6.22, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R131', '2', 'D12', 33.56, 5.62, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R132', '1', 'SDRAM-D13', 32.14, 7.14, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R132', '2', 'D13', 32.14, 6.54, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R133', '1', 'SDRAM-D14', 32.6, 6.078, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R133', '2', 'D14', 32.6, 5.478, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R134', '1', 'SDRAM-D15', 30.36, 9.03, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R134', '2', 'D15', 30.36, 8.43, 0.3, 0.3, ('Top Layer',), 'rect')
+   now ('R83', '1', 'LED1', 28.6, 4.75, 0.7, 0.9, ('Top Layer',), 'rect')
+   now ('R83', '2', 'N$LD1A', 29.9, 4.75, 0.7, 0.9, ('Top Layer',), 'rect')
+   now ('U3', 'A2', 'SDRAM-D15', 31.8, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'B1', 'SDRAM-D14', 32.6, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'B2', 'SDRAM-D13', 32.6, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'C1', 'SDRAM-D12', 33.4, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'C2', 'SDRAM-D11', 33.4, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'D1', 'SDRAM-D10', 34.2, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'D2', 'SDRAM-D9', 34.2, 9.03, 0.4, 0.4, ('Top Layer',), 'circle')
+   now ('U3', 'E1', 'SDRAM-D8', 35.0, 8.23, 0.4, 0.4, ('Top Layer',), 'circle')
+plan removes: 98, not matching exactly (1e-6 incl width): 0, matching >1 model track at 1e-3: 0
+plan via removes: 10, not matching exactly one: 0
+own apply vs model_placed (1e-6, multiset): tracks +0 -0, vias +0 -0, pads equal True
+duplicate tracks in model_placed: 17 (base 17); duplicate vias: 0 (base 0)
+plan tracks widths Counter({('Top Layer', 0.0762): 102, ('L3-SIG', 0.0762): 10, ('L3-SIG', 0.1): 7, ('L4-SIG', 0.0762): 5})
+plan vias Counter({('Top Layer', 'L2-GND', 0.3, 0.15): 5, ('L2-GND', 'L3-SIG', 0.3, 0.15): 5, ('L3-SIG', 'L4-SIG', 0.27, 0.15): 4})
+plan track coordinates not on a 0.001 mm grid: 0
+
+=== B. nets of pads ===
+  D0  U3-A8 D0          (no R) ok
+  D1  U3-B9 D1          (no R) ok
+  D2  U3-B8 D2          (no R) ok
+  D3  U3-C9 D3          (no R) ok
+  D4  U3-C8 D4          (no R) ok
+  D5  U3-D9 D5          (no R) ok
+  D6  U3-D8 D6          (no R) ok
+  D7  U3-E9 D7          (no R) ok
+  D8  U3-E1 SDRAM-D8    R127 ok
+  D9  U3-D2 SDRAM-D9    R128 ok
+  D10 U3-D1 SDRAM-D10   R129 ok
+  D11 U3-C2 SDRAM-D11   R130 ok
+  D12 U3-C1 SDRAM-D12   R131 ok
+  D13 U3-B2 SDRAM-D13   R132 ok
+  D14 U3-B1 SDRAM-D14   R133 ok
+  D15 U3-A2 SDRAM-D15   R134 ok
+  SDRAM-D0    pads: []
+  SDRAM-D1    pads: []
+  SDRAM-D2    pads: []
+  SDRAM-D3    pads: []
+  SDRAM-D4    pads: []
+  SDRAM-D5    pads: []
+  SDRAM-D6    pads: []
+  SDRAM-D7    pads: []
+  SDRAM-D8    pads: ['R127-1', 'U3-E1']
+  SDRAM-D9    pads: ['R128-1', 'U3-D2']
+  SDRAM-D10   pads: ['R129-1', 'U3-D1']
+  SDRAM-D11   pads: ['R130-1', 'U3-C2']
+  SDRAM-D12   pads: ['R131-1', 'U3-C1']
+  SDRAM-D13   pads: ['R132-1', 'U3-B2']
+  SDRAM-D14   pads: ['R133-1', 'U3-B1']
+  SDRAM-D15   pads: ['R134-1', 'U3-A2']
+  D0          pads: ['U1-V2', 'U3-A8']
+  D1          pads: ['U1-U1', 'U3-B9']
+  D2          pads: ['U1-U4', 'U3-B8']
+  D3          pads: ['U1-W2', 'U3-C9']
+  D4          pads: ['U1-U5', 'U3-C8']
+  D5          pads: ['U1-W3', 'U3-D9']
+  D6          pads: ['U1-V3', 'U3-D8']
+  D7          pads: ['U1-U7', 'U3-E9']
+  D8          pads: ['R127-2', 'U1-L1']
+  D9          pads: ['R128-2', 'U1-K3']
+  D10         pads: ['R129-2', 'U1-K2']
+  D11         pads: ['R130-2', 'U1-J1']
+  D12         pads: ['R131-2', 'U1-J3']
+  D13         pads: ['R132-2', 'U1-H1']
+  D14         pads: ['R133-2', 'U1-A14']
+  D15         pads: ['R134-2', 'U1-A15']
+  LED1        pads: ['R83-1', 'U1-N18']
+  N$LD1A      pads: ['LD1-A', 'R83-2']
+  LED2        pads: ['R84-1', 'U1-M19']
+  N$LD2A      pads: ['LD2-A', 'R84-2']
+
+=== C. topology (route_conn islands at EPS 0 and -0.02) ===
+  EPS +0.00 A4          1 island(s): ['U1-R3', 'U3-J3']
+  EPS +0.00 BTN         1 island(s): ['R85-2', 'U1-N19']
+  EPS +0.00 D0          1 island(s): ['U1-V2', 'U3-A8']
+  EPS +0.00 D1          1 island(s): ['U1-U1', 'U3-B9']
+  EPS +0.00 D10         1 island(s): ['R129-2', 'U1-K2']
+  EPS +0.00 D11         1 island(s): ['R130-2', 'U1-J1']
+  EPS +0.00 D12         1 island(s): ['R131-2', 'U1-J3']
+  EPS +0.00 D13         1 island(s): ['R132-2', 'U1-H1']
+  EPS +0.00 D14         1 island(s): ['R133-2', 'U1-A14']
+  EPS +0.00 D15         1 island(s): ['R134-2', 'U1-A15']
+  EPS +0.00 D2          1 island(s): ['U1-U4', 'U3-B8']
+  EPS +0.00 D3          1 island(s): ['U1-W2', 'U3-C9']
+  EPS +0.00 D4          1 island(s): ['U1-U5', 'U3-C8']
+  EPS +0.00 D5          1 island(s): ['U1-W3', 'U3-D9']
+  EPS +0.00 D6          1 island(s): ['U1-V3', 'U3-D8']
+  EPS +0.00 D7          1 island(s): ['U1-U7', 'U3-E9']
+  EPS +0.00 D8          1 island(s): ['R127-2', 'U1-L1']
+  EPS +0.00 D9          1 island(s): ['R128-2', 'U1-K3']
+  EPS +0.00 FPGA-CCLK   1 island(s): ['U1-C11', 'U4-6']
+  EPS +0.00 LED0_B      1 island(s): ['LD0-2', 'U1-N17']
+  EPS +0.00 LED1        1 island(s): ['R83-1', 'U1-N18']
+  EPS +0.00 LED2        1 island(s): ['R84-1', 'U1-M19']
+  EPS +0.00 N$LD1A      1 island(s): ['LD1-A', 'R83-2']
+  EPS +0.00 N$LD2A      1 island(s): ['LD2-A', 'R84-2']
+  EPS +0.00 SDRAM-D10   1 island(s): ['R129-1', 'U3-D1']
+  EPS +0.00 SDRAM-D11   1 island(s): ['R130-1', 'U3-C2']
+  EPS +0.00 SDRAM-D12   1 island(s): ['R131-1', 'U3-C1']
+  EPS +0.00 SDRAM-D13   1 island(s): ['R132-1', 'U3-B2']
+  EPS +0.00 SDRAM-D14   1 island(s): ['R133-1', 'U3-B1']
+  EPS +0.00 SDRAM-D15   1 island(s): ['R134-1', 'U3-A2']
+  EPS +0.00 SDRAM-D8    1 island(s): ['R127-1', 'U3-E1']
+  EPS +0.00 SDRAM-D9    1 island(s): ['R128-1', 'U3-D2']
+
+=== D. stubs (copper that leads to no pad: leaf-pruned graph) ===
+  FPGA-CCLK   base stub objs 0 (0.000 mm)  placed 1 (0.000 mm)
+        v {'net': 'FPGA-CCLK', 'x': 27.4, 'y': 5.925, 'size': 0.3, 'hole': 0.15, 'span': ['Top Layer', 'L2-GND']}
+
+=== E. per-pad copper attachments of R pads (tombstoning symmetry) ===
+  R127  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R128  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R129  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R130  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R131  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R132  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R133  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R134  pad1 ['w0.0762'] [] | pad2 ['w0.0762'] []
+  R83   pad1 ['w0.0762', 'w0.0762'] [] | pad2 ['w0.0762'] []
+
+=== F. SDRAM-Dn and Dn path lengths along copper (Dijkstra on track graph) ===
+  D0  SDRAM-Dn path NONE (None vias) | Dn path 3.988 (total 3.826, 6 vias) | base U3->U1 path 3.988 (total 3.826, 6 vias)
+  D1  SDRAM-Dn path NONE (None vias) | Dn path NONE (total 4.384, 4 vias) | base U3->U1 path NONE (total 4.384, 4 vias)
+  D2  SDRAM-Dn path NONE (None vias) | Dn path NONE (total 8.568, 6 vias) | base U3->U1 path NONE (total 8.568, 6 vias)
+  D3  SDRAM-Dn path NONE (None vias) | Dn path NONE (total 6.930, 6 vias) | base U3->U1 path NONE (total 6.930, 6 vias)
+  D4  SDRAM-Dn path NONE (None vias) | Dn path NONE (total 7.481, 6 vias) | base U3->U1 path NONE (total 7.481, 6 vias)
+  D5  SDRAM-Dn path NONE (None vias) | Dn path 11.711 (total 11.568, 10 vias) | base U3->U1 path 11.711 (total 11.568, 10 vias)
+  D6  SDRAM-Dn path NONE (None vias) | Dn path NONE (total 25.820, 14 vias) | base U3->U1 path NONE (total 25.820, 14 vias)
+  D7  SDRAM-Dn path NONE (None vias) | Dn path 9.951 (total 9.759, 6 vias) | base U3->U1 path 9.951 (total 9.759, 6 vias)
+  D8  SDRAM-Dn path 1.245 (0 vias) | Dn path NONE (total 10.240, 0 vias) | base U3->U1 path NONE (total 8.071, 0 vias)
+  D9  SDRAM-Dn path 2.097 (0 vias) | Dn path 9.876 (total 9.875, 0 vias) | base U3->U1 path 7.729 (total 7.488, 0 vias)
+  D10 SDRAM-Dn path 1.289 (0 vias) | Dn path 10.777 (total 10.777, 0 vias) | base U3->U1 path 7.450 (total 7.203, 0 vias)
+  D11 SDRAM-Dn path 2.047 (0 vias) | Dn path 7.989 (total 7.896, 0 vias) | base U3->U1 path 5.268 (total 5.019, 0 vias)
+  D12 SDRAM-Dn path 2.076 (0 vias) | Dn path 8.882 (total 8.877, 6 vias) | base U3->U1 path 6.208 (total 6.046, 6 vias)
+  D13 SDRAM-Dn path 2.081 (0 vias) | Dn path 6.930 (total 6.841, 0 vias) | base U3->U1 path 4.136 (total 3.890, 0 vias)
+  D14 SDRAM-Dn path 2.152 (0 vias) | Dn path 10.779 (total 10.686, 0 vias) | base U3->U1 path 10.965 (total 10.715, 4 vias)
+  D15 SDRAM-Dn path 1.440 (0 vias) | Dn path 9.537 (total 9.444, 2 vias) | base U3->U1 path 11.281 (total 11.045, 4 vias)

@@ -1,0 +1,58 @@
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\run_router.py --clear 0.077 --slack 0.008 --model C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\model_route.json --nets SDRAM-D0,SDRAM-D1,SDRAM-D2,SDRAM-D3,SDRAM-D4,SDRAM-D5,SDRAM-D6,SDRAM-D7 --rip 1 --layers C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\layers_stub.json --out C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p1.json
+SDRAM-D3       
+SDRAM-D4       
+SDRAM-D5       
+SDRAM-D6       
+SDRAM-D7       
+routed 8 connections, failed 0; 0 vias, 24 tracks -> C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p1.json
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\merge.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\model_route.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m2.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p1.json
+
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\run_router.py --clear 0.077 --slack 0.008 --model C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m2.json --nets D7,D6,D5,D3,D2,D1,D0 --rip 0 --layers C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\layers_dn.json --out C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p2.json
+D2             
+D3             
+D5             
+D6             
+D7             
+routed 7 connections, failed 0; 9 vias, 21 tracks -> C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p2.json
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\merge.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m2.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m3.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p2.json
+
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\prune.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m3.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m3p.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\prune3.json D0 D1 D2 D3 D4 D5 D6 D7
+D2     pruned 16 tracks 5 vias
+D3     pruned 12 tracks 1 vias
+D4     pruned 0 tracks 0 vias
+D5     pruned 18 tracks 6 vias
+D6     pruned 33 tracks 0 vias
+D7     pruned 13 tracks 1 vias
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\merge.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m3p.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m4.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\fixed_late.json
+
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\run_router.py --clear 0.077 --slack 0.008 --model C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m4.json --nets D4 --rip 0 --out C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p2b.json
+rules: clearance 0.0770, SDRAM rules on
+D4             
+routed 1 connections, failed 0; 2 vias, 2 tracks -> C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p2b.json
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\merge.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m4.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m5.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p2b.json
+
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\prune.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m5.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m5p.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\prune5.json D0 D1 D2 D3 D4 D5 D6 D7
+D2     pruned 0 tracks 0 vias
+D3     pruned 0 tracks 0 vias
+D4     pruned 17 tracks 3 vias
+D5     pruned 0 tracks 0 vias
+D6     pruned 0 tracks 0 vias
+D7     pruned 0 tracks 0 vias
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\restore.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m5p.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\seed.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m6.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\restored.json
+restored 165 of 191 tracks, 23 of 23 vias
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\run_router.py --clear 0.077 --slack 0.008 --model C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m5p.json --seed C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\restored.json --nets NODE_P0,ANALOG-IO0,FPGA-TCK,SD-CMD,BS1,WE#,A3,FLASH-D01,A0,A1,A2,RAS#,LDQM --order short --rip 3 --pops 300000 --out C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p3.json --checkpoint C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p3.ckpt.json
+OPEN WE# 1
+FAIL WE# (budget)
+FAIL A3 (budget)
+FAIL LDQM (nopath)
+FAIL RAS# (nopath)
+FAIL SD-CMD (budget)
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\merge.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m5p.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m7.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p3.json
+
+$ C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\prune.py C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\m7.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\final.json C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\prune7.json NODE_P0 ANALOG-IO0 FPGA-TCK SD-CMD BS1 WE# A3 FLASH-D01 A0 A1 A2 RAS# LDQM D0 D1 D2 D3 D4 D5 D6 D7 SDRAM-D0 SDRAM-D1 SDRAM-D2 SDRAM-D3 SDRAM-D4 SDRAM-D5 SDRAM-D6 SDRAM-D7
+SDRAM-D2 pruned 0 tracks 0 vias
+SDRAM-D3 pruned 0 tracks 0 vias
+SDRAM-D4 pruned 0 tracks 0 vias
+SDRAM-D5 pruned 0 tracks 0 vias
+SDRAM-D6 pruned 2 tracks 0 vias
+SDRAM-D7 pruned 2 tracks 0 vias

@@ -1,0 +1,23 @@
+SDRAM nets: DATA 32 ADDR 15 CTRL 8
+SolderMaskExpansion rules by priority:
+  1 SolderMaskExpansion_SeriesR  InComponent('R130') Or InComponent('R133')    exp 0.9843mil tentTop FALSE
+  2 SolderMaskExpansion_C3       InComponent('C3')                             exp 0.7874mil tentTop FALSE
+  3 SolderMaskExpansion_U2       InComponent('U2')                             exp 1.378mil tentTop FALSE
+  4 SolderMaskExpansion_Vias     IsVia                                         exp 0mil tentTop TRUE
+  5 SolderMaskExpansion_U1       InComponent('U1')                             exp 0mil tentTop FALSE
+  6 SolderMaskExpansion_X3       InComponent('X3')                             exp 1.5748mil tentTop FALSE
+  7 SolderMaskExpansion          All                                           exp 1.9685mil tentTop FALSE
+  priorities unique: True
+R119-R134 pads: 32; mask modes {1: 32}; sizes {(0.3, 0.3): 32}; rot {270.0: 16, 90.0: 16}
+  R130 expansion -> 0.0250 via SolderMaskExpansion_SeriesR
+  R133 expansion -> 0.0250 via SolderMaskExpansion_SeriesR
+  R132 expansion -> 0.0500 via SolderMaskExpansion
+  R119 expansion -> 0.0500 via SolderMaskExpansion
+area x 28.80..36.87 y 3.98..17.83
+pads in area 115 (Top/Multi); TopSolder tracks/regions on the board: 0
+top-side vias in area 75: rule SolderMaskExpansion_Vias tents them (ISTENTINGTOP=TRUE)
+webs < 0.1000 (and > 0): 0
+merged (overlapping) openings: 0
+tightest webs involving R119-R134:
+   0.1217 R132-2(SolderMaskExpansion 0.0500) | R133-1(SolderMaskExpansion_SeriesR 0.0250)
+R130/R133 with the default 0.05 instead: 

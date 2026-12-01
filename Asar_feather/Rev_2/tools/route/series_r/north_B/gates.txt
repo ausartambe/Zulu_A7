@@ -1,0 +1,87 @@
+### route_check (plan.json, clearance 0.0762)
+rules: clearance 0.0762, SDRAM rules on
+plan: 102 tracks, 21 vias, 362 removed; board then: 4653 tracks, 1748 vias
+violations: 0
+open connections after the plan: 7 on 6 nets
+PASS
+
+### gates.py (apply, newpad, silk, body box, angles, dangling, lengths)
+apply: 362 tracks / 67 vias removed of 362 / 67 listed (unmatched 0 / 0); +102 tracks +21 vias
+== newpad (>= 0.0762 to other-net Top copper)
+  0.0805  R126-1  via ANALOG-IO0
+  0.0819  R123-2  track SDRAM-D3
+  0.0819  R123-2  track SDRAM-D3
+  0.0821  R120-1  track FLASH-D01
+  0.0869  R125-2  track NODE_P0
+  0.0869  R125-2  track NODE_P0
+  PASS (min 0.0805)
+== silk (new pads >= 0.26 to printing Top silk)
+  0.2950  R122-1  track
+  0.2950  R122-2  track
+  0.2950  R123-1  track
+  0.2950  R123-2  track
+  PASS (min 0.2950)
+== body (0.66 x 0.36 box >= 0.26 to every other Top body, nominal; not over U1 / U3)
+  0.2700  R119  R120
+  0.2700  R119  R121
+  0.2900  R125  U3
+  0.3000  R119  U1
+  0.3000  R120  U1
+  0.3000  R121  U1
+  PASS (min 0.2700)
+== angles (plan tracks at 0/45/90)
+  PASS (75 new tracks)
+== dangling (stub ends / useless vias) on 21 nets
+  PASS
+== lengths per bit (centre to centre along the copper; vias = via STACKS passed)
+  D0  R119  SDRAM-D0 U3-A8 -> R119-1: 1.93 mm, 0 via stacks | D0 U1-V2 -> R119-2: 1.54 mm, 0 via stacks
+  D1  R120  SDRAM-D1 U3-B9 -> R120-1: 3.31 mm, 2 via stacks | D1 U1-U1 -> R120-2: 1.08 mm, 0 via stacks
+  D2  R121  SDRAM-D2 U3-B8 -> R121-1: 3.35 mm, 0 via stacks | D2 U1-U4 -> R121-2: 2.81 mm, 0 via stacks
+  D3  R122  SDRAM-D3 U3-C9 -> R122-1: 2.30 mm, 0 via stacks | D3 U1-W2 -> R122-2: 2.93 mm, 0 via stacks
+  D4  R123  SDRAM-D4 U3-C8 -> R123-1: 2.80 mm, 0 via stacks | D4 U1-U5 -> R123-2: 6.08 mm, 3 via stacks
+  D5  R124  SDRAM-D5 U3-D9 -> R124-1: 1.53 mm, 0 via stacks | D5 U1-W3 -> R124-2: 6.47 mm, 3 via stacks
+  D6  R125  SDRAM-D6 U3-D8 -> R125-1: 2.09 mm, 0 via stacks | D6 U1-V3 -> R125-2: 10.32 mm, 2 via stacks
+  D7  R126  SDRAM-D7 U3-E9 -> R126-1: 2.21 mm, 0 via stacks | D7 U1-U7 -> R126-2: 13.73 mm, 3 via stacks
+  PASS (SDRAM-Dn hard limit 3.5 mm; target 2.0)
+GATES PASS
+
+### hole_gate (placed model, every via pair, 0.24 edge to edge in a shared dielectric)
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+
+### vip_check (no through via in/near an SMD pad)
+vip_check model_parts.json + plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+### vip_tight
+vip_check model_parts.json + plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+### pad_gate (mask web >= 0.10, copper >= 0.0762, new parts vs every pad)
+  gap 0.2200 web 0.1200  R122-1 [SDRAM-D3]  R123-2 [D4]
+  gap 0.2200 web 0.1200  R125-2 [D6]  R10-1 [NODE_P0]
+  gap 0.2200 web 0.1200  R123-1 [SDRAM-D4]  R124-2 [D5]
+  gap 0.2500 web 0.1500  R124-1 [SDRAM-D5]  R125-2 [D6]
+  gap 0.2550 web 0.1550  R124-1 [SDRAM-D5]  R125-1 [SDRAM-D6]
+  gap 0.3000 web 0.2000  R124-1 [SDRAM-D5]  R124-2 [D5]
+  gap 0.3000 web 0.2000  R119-1 [SDRAM-D0]  R119-2 [D0]
+  gap 0.3000 web 0.2000  R120-1 [SDRAM-D1]  R120-2 [D1]
+77 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+
+### body_check (board bodies + the new R0201s, default 0.10 gate)
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+### route_conn on the placed model (open connections, whole board)
+open connections 7 on 6 nets
+SD-CMD 2, CHAN20 1, RAS# 1, WE# 1, BS1 1, A3 1

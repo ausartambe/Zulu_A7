@@ -1,0 +1,46 @@
+rules: clearance 0.0770, SDRAM rules on
+seeded 23 vias, 165 tracks
+NODE_P0        
+A2             
+WE#            ripped A0 BS1 FLASH-D01 LDQM RAS#
+A3             
+BS1            ripped A3 SD-CMD WE#
+FLASH-D01      
+ANALOG-IO0     ripped FPGA-TCK NODE_P0
+SD-CMD         
+FPGA-TCK       
+A0             
+LDQM           
+RAS#           ripped A0 A2 BS1 FLASH-D01 LDQM SD-CMD
+A3             
+WE#            ripped A3 RAS#
+NODE_P0        
+A0             
+A2             
+BS1            
+FLASH-D01      
+LDQM           ripped A0 A1 A2 BS1 WE#
+SD-CMD         
+A3             
+RAS#           
+A0             ripped A3 FLASH-D01 LDQM RAS# SD-CMD
+A1             
+A2             
+BS1            
+WE#            
+A3             
+FLASH-D01      
+LDQM           
+RAS#           
+SD-CMD         
+routed 5 connections, failed 5; 48 vias, 230 tracks -> C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\tools\route\series_r\north_A\v6\p3.json
+OPEN A3 1
+OPEN LDQM 1
+OPEN RAS# 1
+OPEN SD-CMD 1
+OPEN WE# 1
+FAIL WE# (budget)
+FAIL A3 (budget)
+FAIL LDQM (nopath)
+FAIL RAS# (nopath)
+FAIL SD-CMD (budget)

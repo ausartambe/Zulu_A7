@@ -1,0 +1,141 @@
+## rerun 2026-11-30 13:23
+## md5
+e3670f23868de433ac4a646953b6e57f *../model_base.json
+85ddb7b994298d8f493d4376e51d2c0d *../r3_final/model_parts.json
+a069e1484bb788dcc690802db5bc6b24 *../r3_final/plan.json
+bcd338a5fd642780f6264eb162a2f54b *../r3_final/model_placed.json
+6bd8e93af77ab703a9b556bae33cb6e1 *../r3_final/parts.json
+24d9b1df43d9540be005f096608217f8 *../r3_final/moves.json
+cdfe411c95c156e22d647dc439b3ae86 *../r3_final/silk_edits.json
+f28d40f4e1985600bdf91303d817a1bb *../r3_final/silk.json
+caced33028d6a7e9d54a6a58d2ae9a79 *../r3_final/comps_final.json
+11ea47204ea4f43317b62945a3e86192 *../r3_final/hole_in.json
+472c95dcb689788dbf5fe3dc3277568a *../r3_final/plan_emit.json
+ba9b9e5dd2d89a6d14782152f7438b0a *../r3_final/FeatherCopper_SeriesR3.pas
+## route_check 0.0762
+rules: clearance 0.0762, SDRAM rules on
+plan: 353 tracks, 84 vias, 503 removed; board then: 4763 tracks, 1781 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+## route_check 0.077
+rules: clearance 0.0770, SDRAM rules on
+plan: 353 tracks, 84 vias, 503 removed; board then: 4763 tracks, 1781 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+## route_check 0.09 (router default, info)
+  track D1 Top Layer (35.425,17.800)-(32.125,17.800) 0.0819 from p SD-CMD
+  track D1 Top Layer (35.425,17.800)-(32.125,17.800) 0.0819 from p VCC3V3
+  track D1 Top Layer (35.725,17.150)-(35.550,17.325) 0.0786 from p CLK-12M-SHARED
+  track D1 Top Layer (36.200,16.275)-(36.200,17.025) 0.0819 from p NODE_P0
+  track D1 Top Layer (36.200,16.275)-(36.200,17.025) 0.0869 from v ANALOG-IO0
+  track D1 Top Layer (36.200,17.025)-(36.075,17.150) 0.0820 from p NODE_P0
+open connections after the plan: 0 on 0 nets
+FAIL
+## judge strict2
+EPS 0.0001 {'../model_base.json': {}, '../r3_final/model_placed.json': {}}
+EPS -0.01 {'../model_base.json': {}, '../r3_final/model_placed.json': {}}
+EPS -0.02 {'../model_base.json': {}, '../r3_final/model_placed.json': {}}
+EPS -0.03 {'../model_base.json': {}, '../r3_final/model_placed.json': {}}
+## judge strict.py
+Traceback (most recent call last):
+  File "C:\Users\tambe\AppData\Local\Temp\claude\604b57bd2ceda17d\52f614a9-b2f5-42ff-ae9c-6f659acff616\scratchpad\judge\strict.py", line 5, in <module>
+    C.EPS=float(sys.argv[1])
+          ^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: '../r3_final/model_placed.json'
+## judge ends2
+../r3_final/model_placed.json dangling ends 3 base 8 NEW 0
+## stubs
+stubs: 0 new dead objects (dead via stacks / tracks leading to no pad) -> PASS
+## hole_gate
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+## vip_check
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## vip_tight
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## newpad
+ 0.0892  R129-1   track D10
+ 0.0919  R120-1   track BS1
+PASS (min 0.0769)
+## pad_gate
+  gap 0.2408 web 0.1408  R130-2 [D11]  R131-1 [SDRAM-D12]
+157 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+## body_check
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+## body_check whole board (no --refs)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+## partsgate
+  edits matched 2 of 2 ; silk.json == orig+edits: True
+  west edge intact True  chamfer intact True  north intact False
+  south pieces [(30.85, 7.28, 31.65, 7.28), (35.87, 7.28, 39.15, 7.28)]
+  west corner piece kept True  east piece >=0.5 ending 39.15 True
+   (0.265, 'R132-1', 'track', '[30.85, 7.28, 31.65, 7.28]')
+   (0.265, 'R134-1', 'track', '[30.85, 7.28, 30.85, 15.58]')
+   (0.265, 'R134-2', 'track', '[30.85, 7.28, 30.85, 15.58]')
+   (0.27, 'R127-1', 'track', '[35.87, 7.28, 39.15, 7.28]')
+   (0.295, 'R120-1', 'track', '[30.85, 15.58, 31.0, 15.58]')
+  new pads to silk min 0.2650 under 0.26: 0
+  south silk pieces to any Top pad min (0.265, 'R132-1')
+PARTSGATE M PASS
+## silkgate
+   east edge [39.15, 7.28, 39.15, 15.56]: kept
+   north NW tick [30.85, 15.58, 31.0, 15.58]: kept
+   full north segment [30.85, 15.58, 33.9, 15.58] removed: True
+silkgate: PASS
+## octi
+353 plan tracks, 0 off 0/45/90
+## jcheck
+remove tracks: 503 entries, 503 model tracks dropped, 0 unmatched
+remove vias: 97 entries, 97 model vias dropped, 0 unmatched
+removed by net: {'RAS#': 13, 'D7': 19, 'D6': 67, 'N$LD1A': 1, 'D5': 44, 'D4': 13, 'D3': 29, 'D2': 20, 'D15': 6, 'LED1': 5, 'D14': 6, 'D12': 2, 'D1': 18, 'D0': 7, 'BTN': 10, 'WE#': 33, 'CHAN20': 9, 'SD-CMD': 29, 'FPGA-CCLK': 19, 'A2': 28, 'FLASH-D01': 3, 'A0': 7, 'GND': 1, 'D9': 18, 'D8': 2, 'D13': 3, 'D11': 3, 'D10': 21, 'A3': 25, 'BS1': 14, 'LDQM': 23, 'A4': 1, 'A1': 3, 'LED0_B': 1} vias {'D0': 6, 'LED1': 2, 'FPGA-CCLK': 2, 'FLASH-D01': 2, 'D7': 3, 'D6': 12, 'D5': 10, 'D4': 3, 'D3': 6, 'D2': 6, 'D15': 2, 'D14': 4, 'D12': 2, 'D1': 4, 'GND': 4, 'A1': 3, 'SD-CMD': 6, 'A3': 4, 'RAS#': 7, 'A2': 4, 'A0': 2, 'LDQM': 3}
+changed/new pads: 50
+clearance: 23553 different-net pairs near changed copper; 0 under rule
+  min 0.0769 (rule 0.076) t[D11]@32.755,7.915 | R130-1[SDRAM-D11]@33.020,7.140 ['Top Layer']
+## drc_r3
+changed objects (layer instances): 506  by kind Counter({('t', 'Top Layer'): 199, ('t', 'L3-SIG'): 96, ('p', 'Top Layer'): 50, ('t', 'L4-SIG'): 50, ('v', 'L3-SIG'): 48, ('v', 'Top Layer'): 28, ('v', 'L4-SIG'): 23, ('t', 'Bottom Layer'): 8, ('v', 'Bottom Layer'): 4})
+pairs checked 6262; violations (gap < rule): 0; shorts (gap <= 0): 0
+  gap 0.1000 rule 0.1000 L3-SIG      D6         (t) vs VCC3V3     (v)  ('t', 'D6', 'L3-SIG', 0.1, (30.2, 16.475), (31.725, 16.475)) | ('v', 'VCC3V3', 30.35, 16.775, ('L2-GND', 'L3-SIG'))
+## review_r3 sections B-D
+=== D. stubs (copper that leads to no pad: leaf-pruned graph) ===
+
+=== E. per-pad copper attachments of R pads (tombstoning symmetry) ===
+## lengths3
+worst SDRAM-Dn 2.669 mm (target <= 2, hard limit 3): PASS
+ripped command/address + collateral nets: path between the named pads, before (original board) -> after; net copper and via objects
+  A0         U1-T2 -> U3-H7 path  9.273 ->  9.708 mm (+0.434) | net copper  9.111 ->  9.546 mm, via objects  4 ->  6, sites 2 -> 4
+  A1         U1-T3 -> U3-H8 path  9.677 ->  9.676 mm (-0.001) | net copper  9.515 ->  9.515 mm, via objects  6 ->  6, sites 2 -> 2
+  A2         U1-U2 -> U3-J8 path 10.537 -> 10.505 mm (-0.031) | net copper 10.414 -> 10.345 mm, via objects  6 ->  4, sites 5 -> 2
+  A3         U1-T1 -> U3-J7 path 11.210 -> 10.147 mm (-1.063) | net copper 11.051 ->  9.914 mm, via objects  4 ->  4, sites 2 -> 2
+  BS1        U1-V8 -> U3-G8 path 14.325 -> 14.441 mm (+0.116) | net copper 14.184 -> 14.294 mm, via objects  4 ->  4, sites 2 -> 2
+  LDQM       U1-U8 -> U3-E8 path 11.521 -> 12.520 mm (+1.000) | net copper 11.405 -> 12.452 mm, via objects  6 ->  6, sites 3 -> 3
+  RAS#       U1-V4 -> U3-F8 path  8.822 ->  9.644 mm (+0.822) | net copper  8.660 ->  9.529 mm, via objects 10 -> 10, sites 6 -> 6
+  WE#        U1-V5 -> U3-F9 path 13.906 -> 12.412 mm (-1.494) | net copper 13.655 -> 12.167 mm, via objects  4 ->  8, sites 2 -> 4
+  SD-CMD     U1-V16 -> X3-3 path 24.256 -> 23.238 mm (-1.018) | net copper 22.594 -> 30.223 mm, via objects  9 -> 14, sites 4 -> 8
+  SD-CMD     U1-V16 -> R35-1 path 16.220 -> 30.470 mm (+14.250) | net copper 22.594 -> 30.223 mm, via objects  9 -> 14, sites 4 -> 8
+  SD-CMD     R35-1 -> X3-3 path  8.037 ->  8.893 mm (+0.856) | net copper 22.594 -> 30.223 mm, via objects  9 -> 14, sites 4 -> 8
+  CHAN20     U1-V13 -> X2-26 path 20.850 -> 20.936 mm (+0.086) | net copper 20.192 -> 20.265 mm, via objects  6 ->  6, sites 5 -> 5
+  FLASH-D01  U1-D19 -> U4-2 path 29.364 -> 28.966 mm (-0.398) | net copper 28.863 -> 28.484 mm, via objects 12 -> 12, sites 8 -> 8
+
+south collateral nets (r2_south_B) and GND, net copper / via objects before -> after:
+  A4         copper  19.523 ->  19.564 mm (+0.041), via objects  10 ->  10
+  BTN        copper  33.753 ->  34.699 mm (+0.947), via objects  18 ->  24
+  LED1       copper  18.047 ->  13.527 mm (-4.520), via objects  14 ->  16
+  N$LD1A     copper   0.933 ->   3.387 mm (+2.453), via objects   0 ->   0
+  LED0_B     copper  22.097 ->  22.184 mm (+0.087), via objects   8 ->   8
+  FPGA-CCLK  copper  29.073 ->  31.863 mm (+2.789), via objects   8 ->   8
+  GND        copper  90.434 ->  90.034 mm (-0.400), via objects 387 -> 387
+    o=opens(json.load(open(c+'/placed.json'))); print(c,{k:v for k,v in o.items()})
+                      ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'north_A/placed.json'

@@ -1,0 +1,233 @@
+"""What putting SDRAM-D0..SDRAM-D15 into net class SDRAM_DATA changes (2026-11-30). READ-ONLY on the board.
+
+    python rules_impact.py [PcbDoc]      -> prints the analysis and writes apply/rules_impact.md
+
+1. Reads Rules6 of the PcbDoc (olefile, read only) and lists every rule whose scope names the class SDRAM_DATA, a
+   Dn net (InNet('D0')...) or an SDRAM-Dn net, plus the defaults those rules override.
+2. Resolves Width_SDRAM per layer (Rules6 width tables are SPARSE DELTAS over MINLIMIT/PREFEREDWIDTH/MAXLIMIT; layer ids
+   MidLayer1 = L3-SIG, MidLayer2 = L4-SIG, MidLayer3 = L2-GND, MidLayer4 = L5-VCC3V3, as the copper scripts use them).
+3. Judges every SDRAM-Dn (and, for completeness, every Dn) track / via of r3_final/model_placed.json (the planned final
+   board) against those rules: width per layer, and the 0.10 mm inner clearance (Clearance_SDRAM_INNER, L3/L4 only)
+   against all other-net copper on the same layer.
+"""
+import collections
+import json
+import math
+import os
+import re
+import sys
+
+import olefile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R3 = os.path.normpath(os.path.join(HERE, '..'))
+TOOLS = os.path.normpath(os.path.join(R3, '..', '..', '..'))
+REV2 = os.path.normpath(os.path.join(TOOLS, '..'))
+sys.path.insert(0, TOOLS)
+import route_conn as C  # noqa: E402
+
+PCB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REV2, 'Asar_feather.PrjPcb', 'asar_feather.PcbDoc')
+MIL = 0.0254
+STACK = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+PLANES = {'L2-GND', 'L5-VCC3V3'}
+LKEY = {'Top Layer': 'TOPLAYER', 'L3-SIG': 'MIDLAYER1', 'L4-SIG': 'MIDLAYER2', 'L2-GND': 'MIDLAYER3',
+        'L5-VCC3V3': 'MIDLAYER4', 'Bottom Layer': 'BOTTOMLAYER'}
+NEW = ['SDRAM-D%d' % i for i in range(16)]
+OLD = ['D%d' % i for i in range(16)]
+EPS = 1e-6
+
+
+def mil(v):
+    v = v.strip()
+    if v.endswith('mil'):
+        return float(v[:-3]) * MIL
+    if v.endswith('mm'):
+        return float(v[:-2])
+    return float(v) * MIL
+
+
+def rules(path):
+    with olefile.OleFileIO(path) as f:
+        d = f.openstream('Rules6/Data').read().decode('latin-1')
+    out = []
+    for r in d.split(chr(0)):
+        if 'RULEKIND=' not in r:
+            continue
+        kv = {}
+        for it in r.strip('|').split('|'):
+            if '=' in it:
+                k, v = it.split('=', 1)
+                kv[k] = v
+        out.append(kv)
+    return out
+
+
+def touches(kv):
+    s = kv.get('SCOPE1EXPRESSION', '') + ' ' + kv.get('SCOPE2EXPRESSION', '')
+    return ('SDRAM_DATA' in s or re.search(r"InNet\('D\d+'\)", s) is not None or 'SDRAM-D' in s)
+
+
+def width_table(kv):
+    t = {}
+    for lay, k in LKEY.items():
+        mn = mil(kv.get(k + '_MINWIDTH', kv['MINLIMIT']))
+        pf = mil(kv.get(k + '_PREFWIDTH', kv['PREFEREDWIDTH']))
+        mx = mil(kv.get(k + '_MAXWIDTH', kv['MAXLIMIT']))
+        t[lay] = (mn, pf, mx)
+    return t
+
+
+def span(v):
+    return v.get('span') or STACK[STACK.index(v['from']):STACK.index(v['to']) + 1]
+
+
+def gap(a, b):
+    ka, A = a
+    kb, B = b
+    if ka > kb:
+        ka, A, kb, B = kb, B, ka, A
+    if ka == 'p' and kb == 'p':
+        if C.pad_round(A) and C.pad_round(B):
+            return math.hypot(A['x'] - B['x'], A['y'] - B['y']) - A['w'] / 2 - B['w'] / 2
+        if C.pad_round(A):
+            return C.pad_point(B, A['x'], A['y']) - A['w'] / 2
+        if C.pad_round(B):
+            return C.pad_point(A, B['x'], B['y']) - B['w'] / 2
+        dx = max(B['x'] - B['w'] / 2 - (A['x'] + A['w'] / 2), A['x'] - A['w'] / 2 - (B['x'] + B['w'] / 2), 0)
+        dy = max(B['y'] - B['h'] / 2 - (A['y'] + A['h'] / 2), A['y'] - A['h'] / 2 - (B['y'] + B['h'] / 2), 0)
+        return math.hypot(dx, dy) if dx or dy else -1
+    if ka == 'p' and kb == 't':
+        return C.pad_seg(A, (B['x1'], B['y1'], B['x2'], B['y2'])) - B['w'] / 2
+    if ka == 'p' and kb == 'v':
+        return C.pad_point(A, B['x'], B['y']) - B['size'] / 2
+    if ka == 't' and kb == 't':
+        return C.seg_seg((A['x1'], A['y1'], A['x2'], A['y2']), (B['x1'], B['y1'], B['x2'], B['y2'])) - (A['w'] + B['w']) / 2
+    if ka == 't' and kb == 'v':
+        return C.seg_dist(A['x1'], A['y1'], A['x2'], A['y2'], B['x'], B['y']) - A['w'] / 2 - B['size'] / 2
+    return math.hypot(A['x'] - B['x'], A['y'] - B['y']) - (A['size'] + B['size']) / 2
+
+
+def layer_objs(M, layer):
+    out = []
+    for p in M['pads']:
+        if layer in (p['layers'] or STACK):
+            out.append(('p', p))
+    for t in M['tracks']:
+        if t['layer'] == layer:
+            out.append(('t', t))
+    for v in M['vias']:
+        if layer in span(v):
+            out.append(('v', v))
+    return out
+
+
+def netof(o):
+    return o[1]['net']
+
+
+def main():
+    R = rules(PCB)
+    M = json.load(open(os.path.join(R3, 'model_placed.json')))
+    L = []
+    w = L.append
+    w('# Net class SDRAM_DATA + SDRAM-D0..SDRAM-D15: rule impact (Asar Feather Rev 2, series-R r3_final)')
+    w('')
+    w('Generated by `tools/route/series_r/r3_final/apply/rules_impact.py` on 2026-11-30 from the Rules6 stream of '
+      '`%s` (read only) and the planned final copper `r3_final/model_placed.json`.' % os.path.relpath(PCB, REV2).replace(os.sep, '/'))
+    w('')
+    hit = [kv for kv in R if touches(kv)]
+    w('## Rules whose scope names SDRAM_DATA, a Dn net or an SDRAM-Dn net')
+    w('')
+    w('| rule | kind | priority | enabled | scope 1 | scope 2 | values |')
+    w('|---|---|---|---|---|---|---|')
+    for kv in hit:
+        vals = ''
+        if kv['RULEKIND'] == 'Width':
+            vals = 'MIN %s / PREF %s / MAX %s (+ per-layer deltas below)' % (kv['MINLIMIT'], kv['PREFEREDWIDTH'], kv['MAXLIMIT'])
+        elif kv['RULEKIND'] == 'Clearance':
+            vals = 'GAP %s (%s, %s)' % (kv.get('GAP'), kv.get('NETSCOPE'), kv.get('LAYERKIND'))
+        else:
+            vals = ', '.join('%s=%s' % (k, v) for k, v in kv.items() if k in ('GAP', 'MINLIMIT', 'MAXLIMIT'))
+        w('| %s | %s | %s | %s | `%s` | `%s` | %s |' % (kv['NAME'], kv['RULEKIND'], kv['PRIORITY'], kv['ENABLED'],
+                                                       kv.get('SCOPE1EXPRESSION'), kv.get('SCOPE2EXPRESSION'), vals))
+    kinds = collections.Counter(kv['RULEKIND'] for kv in R)
+    no_dn = not any(re.search(r"InNet\('(SDRAM-)?D\d+'\)", kv.get('SCOPE1EXPRESSION', '') + kv.get('SCOPE2EXPRESSION', '')) for kv in R)
+    w('')
+    w('- No rule names a single Dn or SDRAM-Dn net (`InNet(...)`): %s.' % ('confirmed' if no_dn else 'NO - see table'))
+    w('- Length / matched-length / differential-pair rules on SDRAM: none (rule kinds on the board: %s). '
+      'FromTos6 is empty and the only xSignal class is the empty system class "All xSignals", so the series resistors '
+      'break no length group.' % ', '.join('%s %d' % kv for kv in sorted(kinds.items())))
+    wd = [kv for kv in R if kv['RULEKIND'] == 'Width']
+    ws = next(kv for kv in wd if kv['NAME'] == 'Width_SDRAM')
+    wdef = next(kv for kv in wd if kv['NAME'] == 'Width')
+    cl = next(kv for kv in R if kv['NAME'] == 'Clearance_SDRAM_INNER')
+    cdef = next(kv for kv in R if kv['NAME'] == 'Clearance')
+    T = width_table(ws)
+    w('')
+    w('## Width_SDRAM resolved per layer (sparse delta: a layer key overrides, else the rule scalar)')
+    w('')
+    w('| layer | min mm | preferred mm | max mm |')
+    w('|---|---|---|---|')
+    for lay in STACK:
+        w('| %s | %.4f | %.4f | %.4f |' % ((lay,) + T[lay]))
+    w('')
+    w('Without the class the SDRAM-Dn nets fall to the default `Width` rule (priority %s, MIN %s / PREF %s / MAX %s, all layers) '
+      'and the default `Clearance` (%s = %.4f mm). With it, Width_SDRAM (priority 1) takes over: the max drops to %.4f mm '
+      'everywhere, the inner/bottom floor rises to %.4f mm, and interactive routing would use the preferred widths above; '
+      'Clearance_SDRAM_INNER (priority %s) raises the gap to %.4f mm, but only for objects on L3-SIG / L4-SIG.' % (
+          wdef['PRIORITY'], wdef['MINLIMIT'], wdef['PREFEREDWIDTH'], wdef['MAXLIMIT'], cdef['GAP'], mil(cdef['GAP']),
+          T['Top Layer'][2], T['L3-SIG'][0], cl['PRIORITY'], mil(cl['GAP'])))
+    # ---- judge the copper
+    w('')
+    w('## The planned copper (model_placed.json) against those rules')
+    w('')
+    viol = 0
+    for label, nets in (('SDRAM-D0..15 (joining the class)', NEW), ('D0..15 (already members)', OLD)):
+        tr = [t for t in M['tracks'] if t['net'] in nets]
+        vs = [v for v in M['vias'] if v['net'] in nets]
+        by = collections.Counter((t['layer'], round(t['w'], 4)) for t in tr)
+        bad = [t for t in tr if not (T[t['layer']][0] - EPS <= t['w'] <= T[t['layer']][2] + EPS)]
+        viol += len(bad)
+        w('- **%s**: %d tracks %s; %d vias%s. Width violations: **%d**.' % (
+            label, len(tr), ', '.join('%s %.4f x%d' % (l, ww, n) for (l, ww), n in sorted(by.items())), len(vs),
+            (' (spans %s)' % dict(collections.Counter('-'.join([span(v)[0], span(v)[-1]]) for v in vs))) if vs else '', len(bad)))
+        for t in bad[:10]:
+            w('  - %s %s w %.4f (%.3f,%.3f)-(%.3f,%.3f)' % (t['net'], t['layer'], t['w'], t['x1'], t['y1'], t['x2'], t['y2']))
+        inner = []
+        for lay in ('L3-SIG', 'L4-SIG'):
+            objs = layer_objs(M, lay)
+            mine = [o for o in objs if netof(o) in nets and o[0] != 'p']
+            others = [o for o in objs if netof(o) not in nets or not netof(o)]
+            for o in mine:
+                g = min((gap(o, q) for q in others if netof(q) != netof(o)), default=9)
+                inner.append((g, lay, netof(o)))
+        inner.sort()
+        low = [x for x in inner if x[0] < mil(cl['GAP']) - EPS]
+        viol += len(low)
+        if inner:
+            w('  - L3/L4 objects of these nets: %d; min gap to other-net copper %.4f mm (%s %s); below %.4f: **%d**.' % (
+                len(inner), inner[0][0], inner[0][1], inner[0][2], mil(cl['GAP']), len(low)))
+        else:
+            w('  - No copper of these nets on L3-SIG / L4-SIG, so Clearance_SDRAM_INNER cannot bite.')
+    # Top-layer clearance of the new stubs (default rule applies with or without the class)
+    top = layer_objs(M, 'Top Layer')
+    mine = [o for o in top if netof(o) in NEW]
+    g = sorted((min(gap(o, q) for q in top if netof(q) != netof(o)), netof(o)) for o in mine)
+    w('- SDRAM-Dn on Top: %d objects (tracks + the 32 pads U3/R side); min gap to other-net Top copper %.4f mm (%s) '
+      'vs the 0.0762 mm default Top clearance, which applies with or without the class.' % (len(mine), g[0][0], g[0][1]))
+    w('')
+    w('## Verdict')
+    w('')
+    w('Adding SDRAM-D0..SDRAM-D15 to SDRAM_DATA changes only the width window (now %.4f..%.4f mm on Top) and, on L3/L4, '
+      'the clearance; every SDRAM-Dn track of the plan is a short Top-layer stub at 0.0762 mm (= the 3 mil Top floor of '
+      'Width_SDRAM, exactly on the limit as on the rest of the SDRAM fan-out) and none reaches L3/L4, so the class change '
+      'adds **%d** violations to the plan. The class matters for consistency (any later SDRAM-Dn reroute gets the SDRAM '
+      'widths and the 0.10 mm inner gap) rather than for this copper.' % (T['Top Layer'][0], T['Top Layer'][2], viol))
+    txt = '\n'.join(L) + '\n'
+    open(os.path.join(HERE, 'rules_impact.md'), 'w', newline='\n').write(txt)
+    print(txt)
+    return viol
+
+
+if __name__ == '__main__':
+    sys.exit(1 if main() else 0)

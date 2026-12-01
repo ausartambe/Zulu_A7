@@ -1,0 +1,42 @@
+rules: clearance 0.0770, SDRAM rules on
+seeded 17 vias, 92 tracks
+RAS#           ripped SD-CMD
+A3             
+WE#            ripped A3 BS1 D7 RAS#
+BS1            
+SD-CMD         
+CHAN20         ripped BS1 D4 D5 D6 SD-CMD
+A3             ripped WE#
+D7             ripped A3 CHAN20
+RAS#           
+BS1            
+D4             
+D5             
+D6             ripped BS1 D4 D5 D7 RAS#
+SD-CMD         
+WE#            
+A3             ripped SD-CMD WE#
+CHAN20         
+BS1            
+D4             
+D5             
+D7             
+RAS#           
+SD-CMD         
+WE#            
+routed 1 connections, failed 6; 14 vias, 110 tracks -> run9.json
+OPEN D4 1
+OPEN D5 1
+OPEN D7 1
+OPEN RAS# 1
+OPEN SD-CMD 1
+OPEN WE# 1
+FAIL SD-CMD (budget)
+FAIL SD-CMD (budget)
+FAIL D4 (nopath)
+FAIL D5 (nopath)
+FAIL D7 (nopath)
+FAIL RAS# (budget)
+FAIL SD-CMD (budget)
+FAIL WE# (budget)
+done

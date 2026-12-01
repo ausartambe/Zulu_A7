@@ -1,0 +1,87 @@
+model_placed: 858 pads, 4859 tracks, 1802 vias
+=== route_check (--clear 0.0762)
+rules: clearance 0.0762, SDRAM rules on
+plan: 84 tracks, 21 vias, 138 removed; board then: 4859 tracks, 1802 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+=== hole_gate
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+=== vip_check
+vip_check model_pre.json + plan.json
+  108 through vias, 824 SMD pads (Bottom 326, Top 498); pad shape/mask from truth: 806, unmatched 18 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+=== vip_tight
+vip_check model_pre.json + plan.json
+  108 through vias, 824 SMD pads (Bottom 326, Top 498); pad shape/mask from truth: 806, unmatched 18 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+=== newpad_gate
+ 0.1119  R131-1   track D12
+ 0.1250  R132-2   via FPGA-TCK
+ 0.1977  R134-1   track SDRAM-D13
+ 0.1977  R134-1   track SDRAM-D13
+ 0.2250  R127-1   pad R83-1 LED1
+ 0.2250  R127-2   pad R83-1 LED1
+ 0.2250  R131-1   pad R83-2 N$LD1A
+ 0.2250  R131-2   pad R83-2 N$LD1A
+ 0.2534  R131-1   track D12
+ 0.2619  R132-2   track FPGA-TCK
+ 0.2711  R131-2   track N$LD1A
+ 0.2711  R132-2   track FPGA-TCK
+PASS (min 0.1119)
+=== pad_gate
+  gap 0.2250 web 0.1250  R131-1 [SDRAM-D12]  R83-2 [N$LD1A]
+  gap 0.2250 web 0.1250  R131-2 [D12]  R83-2 [N$LD1A]
+  gap 0.2250 web 0.1250  R127-1 [SDRAM-D8]  R83-1 [LED1]
+  gap 0.2250 web 0.1250  R127-2 [D8]  R83-1 [LED1]
+  gap 0.3000 web 0.2000  R127-1 [SDRAM-D8]  R127-2 [D8]
+  gap 0.3000 web 0.2000  R131-1 [SDRAM-D12]  R131-2 [D12]
+  gap 0.3000 web 0.2000  R132-1 [SDRAM-D13]  R132-2 [D13]
+  gap 0.3000 web 0.2000  R133-1 [SDRAM-D14]  R133-2 [D14]
+32 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+=== silk_gate
+  0.2750 R132-1   track
+  0.2750 R133-1   track
+  0.2750 R134-1   track
+  0.2800 R127-1   track
+  0.2800 R131-1   track
+  0.8750 R132-2   track
+silk_gate: 10 pads, min 0.2750 -> PASS
+=== body26 (0.66 x 0.36 box, 0.26)
+  0.2950 R132 nearest body R134
+  0.2950 R134 nearest body R132
+  0.3200 R133 nearest body U1
+  0.6250 R127 nearest body U3
+  0.6250 R131 nearest body U3
+body26: PASS (min 0.2950)
+=== body_check (tools/body_check.py, default 0.10, refs)
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+=== lengths
+D8   SDRAM-D8 track 1.386 mm, ball-centre to pad-centre 1.685 mm, 0 via objects ok
+D9   SDRAM-D9 track 0.000 mm, ball-centre to pad-centre 0.000 mm, 0 via objects ok
+D10  SDRAM-D10 track 0.000 mm, ball-centre to pad-centre 0.000 mm, 0 via objects ok
+D11  SDRAM-D11 track 0.000 mm, ball-centre to pad-centre 0.000 mm, 0 via objects ok
+D12  SDRAM-D12 track 1.386 mm, ball-centre to pad-centre 1.685 mm, 0 via objects ok
+D13  SDRAM-D13 track 2.207 mm, ball-centre to pad-centre 2.505 mm, 0 via objects over 2.0 target
+D14  SDRAM-D14 track 2.166 mm, ball-centre to pad-centre 2.429 mm, 0 via objects over 2.0 target
+D15  SDRAM-D15 track 1.200 mm, ball-centre to pad-centre 1.485 mm, 0 via objects ok
+=== angles (new tracks)
+0 of 84 new tracks off 0/45/90 deg; by net {}
+longest off-angle: []
+=== dead_check
+nets checked: BTN D12 D13 D14 D15 D8 FPGA-CCLK LED1 SDRAM-D12 SDRAM-D13 SDRAM-D14 SDRAM-D15 SDRAM-D8
+dead_check: PASS (no free track end, no dead via stack)
+=== route_check at the routing rule (--clear 0.077)
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS

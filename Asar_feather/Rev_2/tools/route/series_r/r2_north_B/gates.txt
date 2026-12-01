@@ -1,0 +1,220 @@
+## finalize (model_placed = model_parts + plan, exact)
+model_placed: 4687 tracks, 1756 vias, 864 pads; independent re-apply identical: True (unmatched 0/0)
+
+## route_check 0.0762 (plan on model_parts)
+rules: clearance 0.0762, SDRAM rules on
+plan: 22 tracks, 14 vias, 248 removed; board then: 4687 tracks, 1756 vias
+violations: 0
+open connections after the plan: 13 on 12 nets
+PASS
+
+## route_check 0.077 (router rule)
+rules: clearance 0.0770, SDRAM rules on
+plan: 22 tracks, 14 vias, 248 removed; board then: 4687 tracks, 1756 vias
+violations: 0
+open connections after the plan: 13 on 12 nets
+PASS
+
+## STRICT connectivity: route_conn whole board at EPS +1e-4 / -0.01 / -0.02 + off-45 board-wide
+EPS +0.0001  base opens 0 {} | placed opens 13 {'WE#': 1, 'BS1': 1, 'A3': 1, 'SD-CMD': 2, 'D5': 1, 'D3': 1, 'D6': 1, 'D0': 1, 'D7': 1, 'D4': 1, 'D2': 1, 'D1': 1}
+EPS -0.0100  base opens 0 {} | placed opens 13 {'WE#': 1, 'BS1': 1, 'A3': 1, 'SD-CMD': 2, 'D5': 1, 'D3': 1, 'D6': 1, 'D0': 1, 'D7': 1, 'D4': 1, 'D2': 1, 'D1': 1}
+EPS -0.0200  base opens 0 {} | placed opens 13 {'WE#': 1, 'BS1': 1, 'A3': 1, 'SD-CMD': 2, 'D5': 1, 'D3': 1, 'D6': 1, 'D0': 1, 'D7': 1, 'D4': 1, 'D2': 1, 'D1': 1}
+off-45 tracks board-wide: base 1187, placed 1102
+
+## dangling ends of plan tracks (judge ends.py, adapted to paths)
+model_placed.json {'on-centreline/via/pad': 44}
+narrowest necks []
+
+## dangling ends / useless vias on touched nets (south_A dangle.py)
+dangling ends: 26
+  WE# Top Layer end (29.4250,14.1750) of (28.7750,14.1750)-(29.4250,14.1750)
+  WE# Top Layer end (32.1000,14.0000) of (32.1000,13.9750)-(32.1000,14.0000)
+  WE# Top Layer end (32.9250,13.8250) of (32.9250,13.7000)-(32.9250,13.8250)
+  WE# Top Layer end (33.4000,14.3000) of (33.4000,14.3000)-(33.5000,14.3000)
+  WE# Top Layer end (33.6000,14.3500) of (33.5750,14.3500)-(33.6000,14.3500)
+  WE# Top Layer end (35.3000,15.0250) of (35.3000,15.0250)-(35.6500,14.6750)
+  SD-CMD Top Layer end (30.9713,16.0213) of (30.9000,15.9500)-(30.9713,16.0213)
+  SD-CMD Top Layer end (30.3822,16.0572) of (29.0000,14.6750)-(30.3822,16.0572)
+  D5 Top Layer end (28.2708,16.5500) of (28.2708,16.5500)-(28.4750,16.5500)
+  D3 Top Layer end (29.3990,16.3366) of (28.9500,16.2000)-(29.3990,16.3366)
+  D2 Top Layer end (29.0250,15.6750) of (28.2750,15.6750)-(29.0250,15.6750)
+  BS1 Top Layer end (26.6701,16.5951) of (26.6701,16.5951)-(26.9000,16.8250)
+  BS1 Top Layer end (30.9000,16.5000) of (30.0250,16.5000)-(30.9000,16.5000)
+  BS1 Top Layer end (35.1000,15.4750) of (35.1000,15.4750)-(35.7250,15.4750)
+  A3 Top Layer end (29.1500,14.5500) of (29.1250,14.5500)-(29.1500,14.5500)
+  SD-CMD L3-SIG end (34.2250,15.9500) of (34.2250,15.5000)-(34.2250,15.9500)
+  SD-CMD L3-SIG end (34.7701,15.3049) of (34.7701,15.3049)-(36.0500,14.0250)
+  D6 L3-SIG end (26.7500,16.5500) of (26.7500,16.5250)-(26.7500,16.5500)
+  D0 L3-SIG end (28.8000,15.1250) of (28.7500,15.1500)-(28.8000,15.1250)
+  A3 L3-SIG end (34.7500,15.7750) of (34.7500,15.7750)-(35.7000,15.5250)
+  D7 L4-SIG end (29.1250,14.6250) of (28.0500,14.7000)-(29.1250,14.6250)
+  D4 L4-SIG end (27.7250,15.2250) of (27.7250,15.2250)-(27.7750,15.2500)
+  D4 L4-SIG end (28.6750,15.1250) of (28.3000,15.4000)-(28.6750,15.1250)
+  D4 L4-SIG end (27.7213,15.2287) of (27.7000,15.2500)-(27.7213,15.2287)
+  D4 L4-SIG end (28.6800,15.1250) of (28.6800,15.1250)-(29.0000,15.1250)
+  D4 L4-SIG end (29.3750,15.4750) of (29.0500,15.1500)-(29.3750,15.4750)
+
+## hole_gate 0.24 (model vias minus remove_vias + plan vias)
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+
+## vip_check
+vip_check model_parts.json + plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## vip_tight
+vip_check model_parts.json + plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## newpad_gate (led_port original: new pads vs other-net copper, plan applied)
+ 0.0892  R126-2   track NODE_P0
+ 0.0900  R126-2   track NODE_P0
+ 0.0919  R126-2   track NODE_P0
+ 0.0919  R126-2   track NODE_P0
+ 0.1072  R123-1   track SDRAM-D1
+ 0.1103  R126-2   track NODE_P0
+ 0.1189  R119-2   track WE#
+ 0.1217  R126-2   track NODE_P0
+ 0.1369  R119-1   track FLASH-D01
+ 0.1369  R119-2   track FLASH-D01
+ 0.1370  R119-1   track FLASH-D01
+ 0.1618  R120-2   via VCC3V3
+PASS (min 0.0892)
+
+## pad_gate (copper 0.0762 / mask web 0.10)
+  gap 0.2450 web 0.1450  R120-2 [D1]  R7-1 [FLASH-CS#]
+  gap 0.2450 web 0.1450  R123-2 [D4]  R7-2 [VCC3V3]
+  gap 0.2450 web 0.1450  R126-2 [D7]  R10-1 [NODE_P0]
+  gap 0.2468 web 0.1468  R120-2 [D1]  R7-2 [VCC3V3]
+  gap 0.3000 web 0.2000  R119-1 [SDRAM-D0]  R119-2 [D0]
+  gap 0.3000 web 0.2000  R120-1 [SDRAM-D1]  R120-2 [D1]
+  gap 0.3000 web 0.2000  R121-1 [SDRAM-D2]  R121-2 [D2]
+  gap 0.3000 web 0.2000  R122-1 [SDRAM-D3]  R122-2 [D3]
+96 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+
+## body26 (0.66 x 0.36 box >= 0.26 to every other Top body incl. U1/U3)
+  0.2650 R120 nearest body U3
+  0.2650 R122 nearest body U3
+  0.2650 R123 nearest body U3
+  0.2650 R124 nearest body U3
+  0.2650 R125 nearest body U3
+  0.2650 R126 nearest body U3
+  0.2905 R119 nearest body R121
+  0.2905 R121 nearest body R119
+body26: PASS (min 0.2650)
+
+## body_check (tools, default 0.10 gate)
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## gates.py (newpad, silk vs TRIMMED silk.json, body box, angles, dangling, lengths)
+apply: 248 tracks / 52 vias removed of 248 / 52 listed (unmatched 0 / 0); +22 tracks +14 vias
+== newpad (>= 0.0762 to other-net Top copper)
+  0.0892  R126-2  track NODE_P0
+  0.0900  R126-2  track NODE_P0
+  0.0919  R126-2  track NODE_P0
+  0.0919  R126-2  track NODE_P0
+  0.1072  R123-1  track SDRAM-D1
+  0.1103  R126-2  track NODE_P0
+  PASS (min 0.0892)
+== silk (new pads >= 0.26 to printing Top silk, trimmed silk.json)
+  0.2650  R120-1  track 
+  0.2950  R119-1  track 
+  0.2950  R121-1  track 
+  0.5836  R120-2  track 
+  PASS (min 0.2650)
+== body (0.66 x 0.36 box >= 0.26 to every other Top body, nominal; not over U1 / U3)
+  0.2605  R119  R121
+  0.2605  R120  R123
+  0.2605  R122  R123
+  0.2605  R122  R125
+  0.2605  R124  R126
+  0.2650  R120  U3
+  PASS (min 0.2605)
+== angles (plan tracks at 0/45/90)
+  PASS (22 new tracks)
+== dangling (stub ends / useless vias) on 21 nets
+  stub end A3 L3-SIG (34.7500,15.7750)
+  stub end BS1 Top Layer (30.9000,16.5000)
+  stub end BS1 Top Layer (35.1000,15.4750)
+  stub end D0 L3-SIG (28.8000,15.1250)
+  via stack D1 (29.4000,15.4500) joins only ['Top Layer']
+  via stack D1 (31.3400,16.3250) joins only ['Top Layer']
+  stub end D2 Top Layer (29.0250,15.6750)
+  stub end D3 Top Layer (29.3990,16.3366)
+  via stack D3 (32.5810,16.3250) joins only ['Top Layer']
+  stub end D4 L4-SIG (29.3750,15.4750)
+  via stack D4 (31.9600,16.3250) joins only ['Top Layer']
+  via stack D5 (28.9250,16.5250) joins only ['Top Layer']
+  via stack D5 (34.0300,16.2900) joins only ['Top Layer']
+  via stack D6 (33.2020,16.3250) joins only ['Top Layer']
+  stub end D7 L4-SIG (29.1250,14.6250)
+  via stack D7 (34.6200,16.3250) joins only ['Top Layer']
+  stub end SD-CMD Top Layer (30.9713,16.0213)
+  stub end SD-CMD L3-SIG (34.2250,15.9500)
+  stub end WE# Top Layer (29.4250,14.1750)
+  stub end WE# Top Layer (32.9250,13.8250)
+  FAIL 22
+== lengths per bit (centre to centre along the copper; vias = via STACKS passed)
+  D0  R119  SDRAM-D0 U3-A8 -> R119-1: 1.54 mm, 0 via stacks | D0 U1-V2 -> R119-2: OPEN mm, None via stacks
+  D1  R120  SDRAM-D1 U3-B9 -> R120-1: 1.71 mm, 0 via stacks | D1 U1-U1 -> R120-2: OPEN mm, None via stacks
+  D2  R121  SDRAM-D2 U3-B8 -> R121-1: 2.60 mm, 0 via stacks | D2 U1-U4 -> R121-2: OPEN mm, None via stacks
+  D3  R122  SDRAM-D3 U3-C9 -> R122-1: 1.43 mm, 0 via stacks | D3 U1-W2 -> R122-2: OPEN mm, None via stacks
+  D4  R123  SDRAM-D4 U3-C8 -> R123-1: 2.49 mm, 0 via stacks | D4 U1-U5 -> R123-2: OPEN mm, None via stacks
+  D5  R124  SDRAM-D5 U3-D9 -> R124-1: 1.18 mm, 0 via stacks | D5 U1-W3 -> R124-2: OPEN mm, None via stacks
+  D6  R125  SDRAM-D6 U3-D8 -> R125-1: 2.31 mm, 0 via stacks | D6 U1-V3 -> R125-2: OPEN mm, None via stacks
+  D7  R126  SDRAM-D7 U3-E9 -> R126-1: 1.25 mm, 0 via stacks | D7 U1-U7 -> R126-2: OPEN mm, None via stacks
+  FAIL (SDRAM-Dn hard limit 3.0 mm; target 2.0)
+GATES FAIL
+
+## octilinear (plan tracks)
+22 plan tracks, 0 off 0/45/90
+
+## independent clearance + lengths (judge jcheck)
+remove tracks: 248 entries, 248 model tracks dropped, 0 unmatched
+remove vias: 52 entries, 52 model vias dropped, 0 unmatched
+removed by net: {'SD-CMD': 10, 'BS1': 3, 'D6': 79, 'D7': 19, 'D5': 37, 'D4': 12, 'FLASH-D01': 2, 'D3': 25, 'D2': 20, 'D1': 17, 'D0': 4, 'A3': 5, 'WE#': 15} vias {'SD-CMD': 6, 'A3': 2, 'D7': 3, 'D6': 12, 'D5': 8, 'D4': 3, 'D3': 6, 'D2': 6, 'D1': 2, 'D0': 4}
+changed/new pads: 24
+clearance: 2954 different-net pairs near changed copper; 0 under rule
+  min 0.0840 (rule 0.076) t[SDRAM-D4]@33.000,14.685 | U3-B9[SDRAM-D1]@32.600,14.630 ['Top Layer']
+  min 0.0869 (rule 0.076) U3-A8[SDRAM-D0]@31.800,13.830 | t[WE#]@32.125,13.825 ['Top Layer']
+  min 0.0869 (rule 0.076) t[SDRAM-D2]@32.230,14.200 | v[VCC3V3]@31.775,14.475 ['Top Layer']
+  min 0.0869 (rule 0.076) U3-B8[SDRAM-D2]@32.600,13.830 | t[WE#]@32.925,13.700 ['Top Layer']
+  min 0.0869 (rule 0.076) U3-A8[SDRAM-D0]@31.800,13.830 | t[WE#]@32.125,13.825 ['Top Layer']
+  min 0.0892 (rule 0.076) R126-2[D7]@34.620,16.325 | t[NODE_P0]@34.850,16.575 ['Top Layer']
+  min 0.0900 (rule 0.076) R126-2[D7]@34.620,16.325 | t[NODE_P0]@34.850,16.575 ['Top Layer']
+  min 0.0906 (rule 0.076) U3-B8[SDRAM-D2]@32.600,13.830 | t[WE#]@32.875,13.625 ['Top Layer']
+new tracks 22, off 0/45/90: 0
+new vias by type: {('Top', 'L2-', 0.3, 0.15): 6, ('L2-', 'L3-', 0.3, 0.15): 6, ('L3-', 'L4-', 0.27, 0.15): 2}
+new via sites: 6, through: 0
+new track widths: {('SDRAM-D0', 'Top', 0.0762): 2, ('SDRAM-D2', 'Top', 0.0762): 3, ('SDRAM-D1', 'Top', 0.0762): 3, ('SDRAM-D4', 'Top', 0.0762): 3, ('SDRAM-D3', 'Top', 0.0762): 2, ('SDRAM-D6', 'Top', 0.0762): 3, ('SDRAM-D5', 'Top', 0.0762): 2, ('SDRAM-D7', 'Top', 0.0762): 2}
+per bit: ref bit ball | SDRAM-Dn path ball ctr->pad1 ctr / net copper total / via sites | Dn path pad2->U1 ball / total / via sites
+  R119 D0  A8 | 1.540 / 1.540 / 0 | NOPATH / 0.506 / 1  (U1 V2) rot 180
+  R120 D1  B9 | 1.714 / 1.714 / 0 | NOPATH / 0.636 / 2  (U1 U1) rot 90
+  R121 D2  B8 | 2.598 / 2.597 / 0 | NOPATH / 1.956 / 0  (U1 U4) rot 180
+  R122 D3  C9 | 1.434 / 1.434 / 0 | NOPATH / 1.022 / 1  (U1 W2) rot 90
+  R123 D4  C8 | 2.492 / 2.491 / 0 | NOPATH / 2.891 / 2  (U1 U5) rot 90
+  R124 D5  D9 | 1.179 / 1.178 / 0 | NOPATH / 1.308 / 2  (U1 W3) rot 90
+  R125 D6  D8 | 2.309 / 2.309 / 0 | NOPATH / 1.888 / 2  (U1 V3) rot 90
+  R126 D7  E9 | 1.252 / 1.252 / 0 | NOPATH / 3.362 / 2  (U1 U7) rot 90
+
+## per bit lengths (before / after)
+bit  R     U3   SDRAM-Dn (U3->R1)  vias | Dn after (U1->R2) vias | Dn before (U1->U3) vias | after total
+D0  R119 A8       1.54 mm        0       |     OPEN mm None     |     3.99 mm    4       | OPEN mm
+D1  R120 B9       1.71 mm        0       |     OPEN mm None     |     4.60 mm    2       | OPEN mm
+D2  R121 B8       2.60 mm        0       |     OPEN mm None     |     8.80 mm    4       | OPEN mm
+D3  R122 C9       1.43 mm        0       |     OPEN mm None     |     7.12 mm    3       | OPEN mm
+D4  R123 C8       2.49 mm        0       |     OPEN mm None     |     7.46 mm    3       | OPEN mm
+D5  R124 D9       1.18 mm        0       |     OPEN mm None     |    11.65 mm    5       | OPEN mm
+D6  R125 D8       2.31 mm        0       |     OPEN mm None     |    25.75 mm    8       | OPEN mm
+D7  R126 E9       1.25 mm        0       |     OPEN mm None     |     9.83 mm    3       | OPEN mm

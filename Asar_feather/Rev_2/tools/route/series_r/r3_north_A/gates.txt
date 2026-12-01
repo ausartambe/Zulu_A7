@@ -1,0 +1,82 @@
+## r3_north_A gates 2026-11-30 07:21  (STATE: hand structures only, corridor NOT routed)
+## build
+plan: remove 397, remove_vias 78, tracks 43, vias 24; model_placed == target: tracks True vias True
+
+## md5
+fd0890880b9c202898fe2cf77a0feec5 *model_parts.json
+81cc0e524497540d455c11cefd1f69e1 *plan.json
+18a4d9cb341fcedd3a23bdd3818589bc *model_placed.json
+2862fb66f337ee7fff3d94d0978111b8 *parts.json
+32afddd449d8d11ab1480517439b42d2 *silk.json
+0f93507507eb295628e2cf4f7c93795d *silk_edits.json
+
+## route_check 0.0762
+rules: clearance 0.0762, SDRAM rules on
+plan: 43 tracks, 24 vias, 397 removed; board then: 4585 tracks, 1742 vias
+violations: 0
+open connections after the plan: 15 on 15 nets
+PASS
+
+## route_check 0.077
+rules: clearance 0.0770, SDRAM rules on
+plan: 43 tracks, 24 vias, 397 removed; board then: 4585 tracks, 1742 vias
+violations: 0
+open connections after the plan: 15 on 15 nets
+PASS
+
+## strict route_conn whole board (judge strict.py rule, EPS +1e-4/-0.02)
+EPS 0.0001 opens 15 {'LDQM': 1, 'RAS#': 1, 'WE#': 1, 'BS1': 1, 'A3': 1, 'A2': 1, 'SD-CMD': 1, 'D5': 1, 'D3': 1, 'D6': 1, 'D0': 1, 'D7': 1, 'D4': 1, 'D2': 1, 'D1': 1}
+EPS -0.02 opens 15 {'LDQM': 1, 'RAS#': 1, 'WE#': 1, 'BS1': 1, 'A3': 1, 'A2': 1, 'SD-CMD': 1, 'D5': 1, 'D3': 1, 'D6': 1, 'D0': 1, 'D7': 1, 'D4': 1, 'D2': 1, 'D1': 1}
+
+## hole_gate 0.24 (model_parts minus remove_vias, + plan vias)
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+
+## vip_check
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## vip_tight
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## newpad_gate
+ 0.1119  R125-1   track SD-CMD
+ 0.1119  R125-2   track SD-CMD
+ 0.1119  R126-1   track SD-CMD
+PASS (min 0.0856)
+
+## pad_gate
+  gap 0.3000 web 0.2000  R123-1 [SDRAM-D4]  R123-2 [D4]
+  gap 0.3000 web 0.2000  R124-1 [SDRAM-D5]  R124-2 [D5]
+105 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+
+## bodies 0.26
+  0.2700 R120  nearest body U3     (box 0.36 x 0.66)
+  0.2700 R122  nearest body U3     (box 0.36 x 0.66)
+  0.2700 R123  nearest body U3     (box 0.36 x 0.66)
+  0.2700 R124  nearest body U3     (box 0.36 x 0.66)
+  0.2700 R125  nearest body U3     (box 0.36 x 0.66)
+  0.2700 R126  nearest body U3     (box 0.36 x 0.66)
+  0.3300 R119  nearest body U1     (box 0.66 x 0.36)
+  0.3300 R121  nearest body U1     (box 0.66 x 0.36)
+  pads under U1/U3 bodies: 0 []
+bodies: PASS (min 0.2700)
+
+## body_check
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## octilinear new tracks
+43 plan tracks, 0 off 0/45/90
+SDRAM-D0 stub 1.792 mm, 0 vias
+SDRAM-D1 stub 1.547 mm, 0 vias
+SDRAM-D2 stub 2.857 mm, 0 vias
+SDRAM-D3 stub 1.365 mm, 0 vias
+SDRAM-D4 stub 2.422 mm, 0 vias
+SDRAM-D5 stub 1.183 mm, 0 vias
+SDRAM-D6 stub 2.240 mm, 0 vias
+SDRAM-D7 stub 1.257 mm, 0 vias
+CHAN20 jog new 7.958 vs old 7.460

@@ -1,0 +1,121 @@
+## build (final_d5.py: model_parts, plan with gloss of the re-netted copper, model_placed, parts, comps, hole_in)
+gloss: 11 re-netted tracks rebuilt as 7 octilinear tracks
+plan: 12 removed tracks, 5 removed vias, 9 tracks, 5 vias; placed: 4910 tracks 1794 vias 850 pads
+
+## route_check 0.0762 (plan on model_parts)
+rules: clearance 0.0762, SDRAM rules on
+plan: 9 tracks, 5 vias, 12 removed; board then: 4910 tracks, 1794 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+## route_check 0.077 (router rule)
+rules: clearance 0.0770, SDRAM rules on
+plan: 9 tracks, 5 vias, 12 removed; board then: 4910 tracks, 1794 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+## STRICT connectivity: route_conn whole board at EPS +1e-4 / -0.01 / -0.02 + off-45 board-wide
+EPS +0.0001  base opens 0 {} | placed opens 0 {}
+EPS -0.0100  base opens 0 {} | placed opens 0 {}
+EPS -0.0200  base opens 0 {} | placed opens 0 {}
+off-45 tracks board-wide: base 1187, placed 1185
+
+## dangling ends of plan tracks (judge ends.py, adapted to paths)
+model_placed.json {'on-centreline/via/pad': 18}
+narrowest necks []
+
+## dangling ends on the touched nets (south_A dangle.py)
+dangling ends: 3
+  D5 Top Layer end (28.2708,16.5500) of (28.2708,16.5500)-(28.4750,16.5500)
+  D5 L3-SIG end (29.0250,16.6500) of (28.9250,16.5250)-(29.0250,16.6500)
+  D5 L3-SIG end (30.3071,16.3750) of (30.0000,16.3750)-(30.3071,16.3750)
+
+## hole_gate 0.24 (model vias minus remove_vias + plan vias)
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+
+## vip_check
+vip_check model_parts.json + plan.json
+  110 through vias, 816 SMD pads (Bottom 328, Top 488); pad shape/mask from truth: 806, unmatched 10 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## vip_tight
+vip_check model_parts.json + plan.json
+  110 through vias, 816 SMD pads (Bottom 328, Top 488); pad shape/mask from truth: 806, unmatched 10 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## pad_gate (copper 0.0762 / mask web 0.10, both sides)
+  gap 0.1001 web 0.0001  R124-1 [SDRAM-D5]  C141-2 [GND]
+  gap 0.1001 web 0.0001  R124-1 [SDRAM-D5]  C142-1 [VCC1V0]
+  gap 0.1001 web 0.0001  R124-2 [D5]  C141-2 [GND]
+  gap 0.1001 web 0.0001  R124-2 [D5]  C142-1 [VCC1V0]
+  gap 0.3000 web 0.2000  R124-1 [SDRAM-D5]  R124-2 [D5]
+  gap 0.4609 web 0.3609  R124-2 [D5]  C143-2 [GND]
+  gap 0.4609 web 0.3609  R124-2 [D5]  C98-1 [VCC3V3]
+7 pairs within 1 mm, 4 under clearance 0.0762 or web 0.10
+FAIL
+
+## body_check (tools, default 0.10 gate)
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## gates_final (Bottom newpad / Bottom silk / Bottom body 0.26 / angles / dangling / lengths)
+== newpad (R124 pads >= 0.0762 to other-net Bottom copper)
+  0.1001  R124-1  pad C141-2 GND
+  0.1001  R124-1  pad C142-1 VCC1V0
+  0.1001  R124-2  pad C141-2 GND
+  0.1001  R124-2  pad C142-1 VCC1V0
+  0.3000  R124-1  pad R124-2 D5
+  0.3000  R124-2  pad R124-1 SDRAM-D5
+  PASS (min 0.1001)
+== silk (R124 pads >= 0.26 to printing Bottom Overlay silk; 3 Bottom silk objects on the board)
+  nearest Bottom silk 16.846 mm -> PASS
+== body (0.66 x 0.36 box >= 0.26 to every other Bottom body, nominal)
+  0.5700  C141
+  0.5700  C142
+  0.8988  C143
+  0.8988  C98
+  PASS (min 0.5700)
+== angles (plan tracks at 0/45/90)
+  PASS (9 plan tracks)
+== dangling (stub ends / useless vias) on 2 nets
+  PASS
+== lengths (centre to centre along the copper; via spans count 0, via stacks passed in brackets)
+  SDRAM-D5 U3-D9 -> R124-1: 2.883 mm [2 stacks]
+  D5 U1-W3 -> R124-2:      8.206 mm [3 stacks]
+  D5 before (U1-W3 -> U3-D9, base): 11.647 mm [5 stacks]; after, ball to ball excluding R124: 11.089 mm
+  SDRAM-D5 PASS (hard limit 3.0 mm, target 2.0)
+GATES_FINAL PASS
+
+## octilinear (plan tracks)
+9 plan tracks, 0 off 0/45/90
+
+## independent clearance + lengths (judge jcheck)
+remove tracks: 12 entries, 12 model tracks dropped, 0 unmatched
+remove vias: 5 entries, 5 model vias dropped, 0 unmatched
+removed by net: {'D5': 12} vias {'D5': 5}
+changed/new pads: 3
+clearance: 1088 different-net pairs near changed copper; 0 under rule
+  min 0.0836 (rule 0.076) t[SDRAM-D5]@33.525,13.500 | U3-C8[D4]@33.400,13.830 ['Top Layer']
+  min 0.0869 (rule 0.076) t[SDRAM-D5]@33.725,13.700 | U3-C8[D4]@33.400,13.830 ['Top Layer']
+  min 0.0919 (rule 0.076) t[SDRAM-D5]@33.250,13.500 | U3-C8[D4]@33.400,13.830 ['Top Layer']
+  min 0.0965 (rule 0.076) U3-D9[SDRAM-D5]@34.200,14.630 | v[D7]@34.450,15.000 ['Top Layer']
+  min 0.0979 (rule 0.076) v[SDRAM-D5]@33.025,13.275 | U3-C7[VCC3V3]@33.400,13.030 ['Top Layer']
+  min 0.1001 (rule 0.076) v[SDRAM-D5]@33.500,13.550 | C141-2[GND]@32.600,13.700 ['Bottom Layer']
+  min 0.1001 (rule 0.076) v[SDRAM-D5]@33.500,13.550 | C142-1[VCC1V0]@34.400,13.700 ['Bottom Layer']
+  min 0.1001 (rule 0.076) R124-1[SDRAM-D5]@33.500,13.850 | C141-2[GND]@32.600,13.700 ['Bottom Layer']
+new tracks 9, off 0/45/90: 0
+new vias by type: {('L5-', 'Bot', 0.3, 0.15): 1, ('L4-', 'L5-', 0.3, 0.15): 1, ('L3-', 'L4-', 0.27, 0.15): 1, ('L2-', 'L3-', 0.3, 0.15): 1, ('Top', 'L2-', 0.3, 0.15): 1}
+new via sites: 2, through: 0
+new track widths: {('SDRAM-D5', 'Bot', 0.1): 1, ('D5', 'Bot', 0.1): 1, ('SDRAM-D5', 'Top', 0.0762): 5, ('SDRAM-D5', 'L4-', 0.1): 2}
+per bit: ref bit ball | SDRAM-Dn path ball ctr->pad1 ctr / net copper total / via sites | Dn path pad2->U1 ball / total / via sites
+  R124 D5  D9 | NOPATH / 2.726 / 2 | NOPATH / 8.271 / 3  (U1 W3) rot 90

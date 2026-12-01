@@ -1,0 +1,28 @@
+rules: clearance 0.0770, SDRAM rules on
+seeded 48 vias, 230 tracks
+RAS#           ripped A0 A1 A2 BS1
+WE#            
+LDQM           
+A3             
+SD-CMD         
+A0             ripped A3 FLASH-D01 LDQM RAS# SD-CMD WE#
+A1             
+A2             
+BS1            
+A3             ripped A0
+FLASH-D01      
+LDQM           ripped A1 A2 BS1
+RAS#           
+SD-CMD         
+WE#            ripped A3 FLASH-D01 LDQM RAS#
+A0             
+A1             ripped A0 NODE_P0 SD-CMD
+A2             
+BS1            
+A3             ripped BS1 WE#
+FLASH-D01      
+LDQM           
+RAS#           
+A0             ripped A1 A2 A3 FLASH-D01
+NODE_P0        
+SD-CMD         

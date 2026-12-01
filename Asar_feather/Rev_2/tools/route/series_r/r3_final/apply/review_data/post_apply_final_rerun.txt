@@ -1,0 +1,81 @@
+post_apply: C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\Asar_feather.PrjPcb\asar_feather.PcbDoc  md5 6169774b4ead5c026696c608dab7d9af  (expect final)
+  model read by tools/route_model.py -> tools/route/series_r/r3_final/apply/out/model_saved_6169774b.json
+
+[copper] saved board vs FINAL (r3_final/model_placed.json):
+  pads   FINAL  880  saved  848  missing  50  extra  18
+     missing by plan bucket: {'U3 ball re-net': 16, 'R83 pad (moved)': 2, 'new R119-R134 pad': 32}
+     extra   by plan bucket: {'U3 ball re-net': 16, 'R83 pad (moved)': 2}
+  tracks FINAL 4763  saved 4913  missing 353  extra 503
+     missing by plan bucket: {'planned add track': 353}
+     extra   by plan bucket: {'planned removal track': 503}
+  vias   FINAL 1781  saved 1794  missing  84  extra  97
+     missing by plan bucket: {'planned add via': 84}
+     extra   by plan bucket: {'planned removal via': 97}
+[copper] saved board vs START (FINAL with the plan undone): pads missing 0 extra 0, tracks missing 0 extra 0, vias missing 0 extra 0
+
+[components] Components6: 185 (start 185, final 201)
+  R119  absent
+  R120  absent
+  R121  absent
+  R122  absent
+  R123  absent
+  R124  absent
+  R125  absent
+  R126  absent
+  R127  absent
+  R128  absent
+  R129  absent
+  R130  absent
+  R131  absent
+  R132  absent
+  R133  absent
+  R134  absent
+  R119-R134 as planned: 0 / 16
+  R83   (34.2000, 6.3000) rot 180.0 -> START (start (34.20, 6.30) rot 180, final (29.25, 4.75) rot 0)
+
+[class] SDRAM_DATA (1 class record(s)): 16 members; D0..D15 16/16, SDRAM-D0..15 0/16
+
+[silk] U3 Top Overlay tracks: 5 on the board, 5 in silk_final.json
+  (30.850, 7.280)-(30.850, 15.580) w 0.150
+  (30.850, 15.580)-(33.900, 15.580) w 0.150
+  (39.150, 7.280)-(39.150, 15.560) w 0.150
+  (30.850, 7.280)-(39.150, 7.280) w 0.150
+  (30.850, 8.080)-(31.650, 7.280) w 0.150
+  missing vs silk_final.json: [[30.85, 7.28, 31.65, 7.28], [35.87, 7.28, 39.15, 7.28]]
+  extra vs silk_final.json: [[30.85, 15.58, 33.9, 15.58], [30.85, 7.28, 39.15, 7.28]]
+  original outline (south 30.85..39.15 + north 30.85..33.90, 5 tracks): yes
+
+[bodies] ComponentBodies6: 182 bodies (start 182, final 198)
+  R119  0 bodies
+  R120  0 bodies
+  R121  0 bodies
+  R122  0 bodies
+  R123  0 bodies
+  R124  0 bodies
+  R125  0 bodies
+  R126  0 bodies
+  R127  0 bodies
+  R128  0 bodies
+  R129  0 bodies
+  R130  0 bodies
+  R131  0 bodies
+  R132  0 bodies
+  R133  0 bodies
+  R134  0 bodies
+  R83   box (33.700, 6.050)-(34.700, 6.550) -> START
+
+[connections] Connections6 0 bytes (0 = no stale ratsnest objects saved)
+
+VERDICT
+  copper == FINAL              no
+  copper == START              yes
+  components 201               no
+  R119-R134 placed + hidden    no
+  R83 moved                    no
+  SDRAM_DATA 32 members        no
+  U3 silk == silk_final        no
+  R119-R134 bodies             no
+  R83 body moved               no
+  Connections6 empty           yes
+board state: START (untouched; exactly the plan start state)
+post_apply: FAIL (expected final)

@@ -1,0 +1,128 @@
+board Asar_feather.PrjPcb\asar_feather.PcbDoc  MD5 267a1388ce2ffa5a3c4044813b5153c6 (expected 267a1388...)
+
+=== 1. pad_gate: sharp-rect mask growth, expansions from Rules6, same-net pairs judged
+[ok] pad_gate PRE-FIX (rule SolderMaskExpansion_SeriesR dropped -> 0.05), 17 parts: rc 1 (want 1)
+      60 pairs with web <= 0.3 (touching R119 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 R130 R131 R132 R133 R134 R83); 2 failing (copper < 0.0762, or web < 0.1000)
+      FAIL
+[ok] pad_gate PRE-FIX, whole board (Altium DRC then: exactly these 2 slivers): rc 1 (want 1)
+      1073 pairs with web <= 0.3 (whole board); 2 failing (copper < 0.0762, or web < 0.1000)
+      FAIL
+[ok] OLD pad_gate on the same copper (hard-coded 0.05, round-corner web) -> blind: rc 0 (want 0)
+        gap 0.2016 web 0.1016  R130-2 [D11]  R133-1 [SDRAM-D14]
+        gap 0.2277 web 0.1277  R132-2 [D13]  R133-1 [SDRAM-D14]
+      PASS
+[ok] pad_gate CURRENT board rules (SeriesR 0.035), 17 parts: rc 0 (want 0)
+        web 0.1000 cu 0.2010 T  R128-2 [D9] rect e0.050 | R131-1 [SDRAM-D12] rect e0.050  
+        web 0.1047 cu 0.2016 T  R130-2 [D11] rect e0.035 | R133-1 [SDRAM-D14] rect e0.035  
+        web 0.1075 cu 0.2277 T  R132-2 [D13] rect e0.050 | R133-1 [SDRAM-D14] rect e0.035  
+      60 pairs with web <= 0.3 (touching R119 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 R130 R131 R132 R133 R134 R83); 0 failing (copper < 0.0762, or web < 0.1000)
+      PASS
+[ok] pad_gate CURRENT, whole board (Altium DRC 0/0): rc 0 (want 0)
+      1073 pairs with web <= 0.3 (whole board); 0 failing (copper < 0.0762, or web < 0.1000)
+      PASS
+[ok] pad_gate same-net diagonal web 0.0990 (AnyNet sliver rule): rc 1 (want 1)
+      1 pairs with web <= 0.3 (touching PRBA); 1 failing (copper < 0.0762, or web < 0.1000)
+      FAIL
+[ok] OLD pad_gate, same geometry on two nets (round-corner web 0.1404) -> blind: rc 0 (want 0)
+      gap 0.2404 web 0.1404  PRBA-1 [PRB_N]  PRBB-1 [PRB_M]
+      PASS
+[ok] pad_gate same-net openings that merge (web -0.02) -> exempt: rc 0 (want 0)
+      1 pairs with web <= 0.3 (touching PRBA); 0 failing (copper < 0.0762, or web < 0.1000)
+      PASS
+[ok] pad_gate other-net openings that merge (web -0.02, copper 0.08) -> FAIL: rc 1 (want 1)
+      1 pairs with web <= 0.3 (touching PRBA); 1 failing (copper < 0.0762, or web < 0.1000)
+      FAIL
+[ok] pad_gate round lands grow their radius (web 0.0800): rc 1 (want 1)
+      1 pairs with web <= 0.3 (touching PRBA); 1 failing (copper < 0.0762, or web < 0.1000)
+      FAIL
+
+=== 2. hole_gate: drilled pads (PTH/NPTH, X1 plated slots) vs vias of any net
+[ok] hole_gate GND laser 0.100 from the X2-4 (GND) drill: rc 1 (want 1)
+      1 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 1 via-drilled pad of 34 drilled pads), 0 of them overlapping
+      FAIL
+[ok] OLD hole_gate, same probe (as gates.sh: hole_in.json) -> blind: rc 0 (want 0)
+      0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+      PASS
+[ok] hole_gate on hole_in.json without pads -> refuses (exit 2), no silent pass: rc 2 (want 2)
+      hole_gate: the model has no pads and no --pads was given: drilled pads cannot be judged (pass --pads <model.json>)
+[ok] hole_gate laser 0.200 from the X1-MH1 slot end: rc 1 (want 1)
+      1 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 1 via-drilled pad of 34 drilled pads), 0 of them overlapping
+      FAIL
+[ok] hole_gate laser 0.260 from the X1-MH1 slot side (stadium, not a 1.2 circle): rc 0 (want 0)
+      0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+      PASS
+[ok] hole_gate CURRENT plan (hole_in.json + pads of model_parts): rc 0 (want 0)
+      0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+      PASS
+[ok] hole_gate CURRENT whole board (all 1781 vias vs 34 drilled pads, Altium DRC 0): rc 0 (want 0)
+      0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+      PASS
+      (engaged: nearest board via hole to a pad drill, round model, 0.2054 mm, GND vs X1-MH2)
+
+=== 3. route_check: same-net via vs PTH drill, Clearance_NPTH_Track 0.127
+[ok] route_check GND via 0.100 from the X2-4 (GND) drill: rc 1 (want 1)
+      violations: 1
+        hole-hole via GND at 14.645,1.270 0.1000 from X2-4
+      FAIL
+[ok] OLD route_check, same probe -> blind: rc 0 (want 0)
+      violations: 0
+      PASS
+[ok] route_check Top track 0.100 from an X2 NPTH (rule 0.127): rc 1 (want 1)
+      violations: 1
+        npth track D11 Top Layer (3.928,2.340)-(3.928,2.740) 0.1000 from X2 NPTH at 2.540,2.540 (rule 0.127)
+      FAIL
+[ok] OLD route_check, same probe -> blind: rc 0 (want 0)
+      violations: 0
+      PASS
+[ok] route_check buried GND via 0.110 from an X2 NPTH on L3/L4 (any net, any layer): rc 1 (want 1)
+      violations: 2
+        hole-hole via GND at 2.540,4.025 0.1850 from X2-
+        npth via GND at 2.540,4.025 0.1100 from X2 NPTH at 2.540,2.540 (rule 0.127)
+      FAIL
+[ok] route_check CURRENT plan --clear 0.0762: rc 0 (want 0)
+      violations: 0
+      PASS
+[ok] route_check CURRENT plan --clear 0.077: rc 0 (want 0)
+      violations: 0
+      PASS
+[ok] calibration: every board track/via vs the 4 X2 NPTH pads, all layers: minimum 0.2399 mm >= 0.127 (Altium DRC 0 agrees with the model)
+
+=== 4. newpad_gate: grown bounding boxes instead of endpoint/centre proximity
+[ok] newpad_gate 10 mm track 0.030 from R133-1, ends 5 mm away: rc 1 (want 1)
+      0.0300  R133-1   track PROBE
+      FAIL 1
+[ok] OLD newpad_gate, same probe -> blind: rc 0 (want 0)
+      PASS (min 0.2016)
+[ok] newpad_gate 4.2 mm pad centred 2.3 mm away (edge 0.05 from R133-1): rc 1 (want 1)
+      0.0500  R133-1   pad PROBE-1 PROBE
+       0.0500  R133-2   pad PROBE-1 PROBE
+      FAIL 2
+[ok] OLD newpad_gate, same probe -> blind: rc 0 (want 0)
+      PASS (min 0.2016)
+[ok] newpad_gate 45-degree track crossing R133-1 (exact segment/rectangle, overlap): rc 1 (want 1)
+      -0.0381  R133-1   track PROBE
+       0.1740  R133-2   track PROBE
+      FAIL 1
+[ok] newpad_gate CURRENT board, 17 parts: rc 0 (want 0)
+      PASS (min 0.0769)
+[ok] newpad_gate CURRENT: same minimum as the old gate: new 'PASS (min 0.0769)', old 'PASS (min 0.0769)'
+
+=== 5. float_gate (new): copper groups with no pad and no plane
+[ok] float_gate CURRENT board vs model_base: rc 0 (want 0)
+      floating copper groups (no pad, no plane): 0; base 0; new 0
+      PASS
+[ok] float_gate CURRENT board, absolute: rc 0 (want 0)
+      floating copper groups (no pad, no plane): 0
+      PASS
+[ok] float_gate closed 3-track D11 loop on L3 touching nothing: rc 1 (want 1)
+      floating copper groups (no pad, no plane): 1; base 0; new 1
+        NEW  D11          3 tracks 0 vias on L3-SIG at (36.000, 9.000)  closed loop
+      FAIL
+[ok] float_gate orphan track + buried via (open, not a loop): rc 1 (want 1)
+      floating copper groups (no pad, no plane): 1; base 0; new 1
+        NEW  D11          1 tracks 1 vias on L3-SIG/L4-SIG at (36.000, 9.000)
+      FAIL
+[ok] board file untouched: MD5 267a1388ce2ffa5a3c4044813b5153c6
+
+37 cases, 37 as expected, 0 UNEXPECTED
+ALL OK

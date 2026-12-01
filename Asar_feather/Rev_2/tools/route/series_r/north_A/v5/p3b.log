@@ -1,0 +1,31 @@
+rules: clearance 0.0770, SDRAM rules on
+seeded 37 vias, 176 tracks
+RAS#           ripped A2 FLASH-D01 SD-CMD WE#
+A3             
+BS1            
+FPGA-TCK       ripped A1 ANALOG-IO0 NODE_P0
+A2             ripped A3 BS1 LDQM RAS#
+FLASH-D01      
+SD-CMD         
+WE#            
+A1             ripped A2 FLASH-D01 WE#
+ANALOG-IO0     ripped FPGA-TCK
+NODE_P0        
+A3             
+BS1            ripped A0 A3 SD-CMD
+LDQM           
+RAS#           
+A2             
+FLASH-D01      
+WE#            
+FPGA-TCK       ripped ANALOG-IO0 NODE_P0 WE#
+A0             
+A3             ripped A0 BS1 FLASH-D01
+SD-CMD         
+ANALOG-IO0     ripped FPGA-TCK
+NODE_P0        
+WE#            ripped A3 LDQM RAS#
+A0             
+BS1            
+FLASH-D01      
+FPGA-TCK       ripped ANALOG-IO0 NODE_P0 SD-CMD

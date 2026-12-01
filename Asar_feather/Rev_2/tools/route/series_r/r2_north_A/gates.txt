@@ -1,0 +1,235 @@
+NOT A PLACEMENT RESULT. r2_north_A (strategy A, bits D0-D7) closed no legal layout; plan.json is EMPTY and
+model_parts.json = model_placed.json = ../model_base.json (md5 e3670f23868de433ac4a646953b6e57f). Evidence below, verbatim.
+
+### route_check (empty plan on model_parts = board as saved, clearance 0.0762)
+rules: clearance 0.0762, SDRAM rules on
+plan: 0 tracks, 0 vias, 0 removed; board then: 4913 tracks, 1794 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+### strict connectivity of the delivered (unchanged) board
+EPS +0.0001 opens 0 {}
+EPS -0.0100 opens 0 {}
+EPS -0.0200 opens 0 {}
+
+### lane capacity at the U1-U3 cut x = 31.70 / 32.00 (r3/cut.py; fixed copper only: D0-D7 + A3 BS1 LDQM RAS# WE# SD-CMD CHAN20 removed)
+L3-SIG       x=31.70  free centreline y: [14.016,14.185] [15.500,16.502]  -> 7 lanes
+      blocked 12.585-13.165  via VCC3V3 (31.775,12.875)
+      blocked 12.600-13.150  via VCC3V3 (31.775,12.875)
+      blocked 13.109-13.623  track FLASH-D01
+      blocked 13.177-13.723  via FLASH-D01 (31.575,13.450)
+      blocked 13.277-13.623  track FLASH-D01
+      blocked 13.426-13.528  via GND (31.996,13.477)
+      blocked 13.615-14.016  track A0
+      blocked 14.185-14.765  via VCC3V3 (31.775,14.475)
+      blocked 14.200-14.750  via VCC3V3 (31.775,14.475)
+      blocked 14.639-15.038  track A2
+      blocked 14.900-15.500  via GND (31.700,15.200)
+      blocked 14.915-15.485  via GND (31.700,15.200)
+      blocked 16.502-17.048  via VCC3V3 (31.575,16.775)
+      blocked 16.519-17.031  via VCC3V3 (31.575,16.775)
+      blocked 16.869-17.231  track FLASH-D03
+      blocked 16.869-17.331  track FLASH-D03
+      blocked 16.969-17.331  track FLASH-D03
+L4-SIG       x=31.70  free centreline y: [13.338,13.676] [14.074,14.185] [14.765,14.915] [15.485,16.502]  -> 10 lanes
+      blocked 12.585-13.165  via VCC3V3 (31.775,12.875)
+      blocked 12.600-13.150  via VCC3V3 (31.775,12.875)
+      blocked 12.934-13.331  track LED2
+      blocked 12.956-13.094  track LED2
+      blocked 12.962-13.338  track LED2
+      blocked 13.676-14.074  track A1
+      blocked 14.185-14.765  via VCC3V3 (31.775,14.475)
+      blocked 14.200-14.750  via VCC3V3 (31.775,14.475)
+      blocked 14.915-15.485  via GND (31.700,15.200)
+      blocked 14.925-15.475  track GND
+      blocked 16.502-17.048  via VCC3V3 (31.575,16.775)
+      blocked 16.519-17.031  via VCC3V3 (31.575,16.775)
+Bottom Layer x=31.70  free centreline y: [14.600,14.900] [16.700,16.866]  -> 3 lanes
+      blocked 12.556-13.125  track VCC1V0
+      blocked 12.584-13.333  track VCC1V0
+      blocked 12.800-14.600  pad C141-1 VCC1V0
+      blocked 14.900-16.700  pad C143-1 VCC1V0
+      blocked 16.866-17.184  track FLASH-CS#
+      blocked 16.866-17.286  track FLASH-CS#
+      blocked 16.914-18.886  track FLASH-CS#
+      blocked 17.000-18.800  pad C145-1 VCC3V3
+L3-SIG       x=32.00  free centreline y: [13.991,14.277] [15.035,16.908]  -> 12 lanes
+      blocked 12.677-13.073  via VCC3V3 (31.775,12.875)
+      blocked 12.700-13.050  via VCC3V3 (31.775,12.875)
+      blocked 12.937-13.313  track FLASH-D01
+      blocked 12.944-13.341  track FLASH-D01
+      blocked 13.177-13.777  via GND (31.996,13.477)
+      blocked 13.192-13.762  via GND (31.996,13.477)
+      blocked 13.589-13.991  track A0
+      blocked 13.678-13.872  track A0
+      blocked 14.277-14.673  via VCC3V3 (31.775,14.475)
+      blocked 14.300-14.650  via VCC3V3 (31.775,14.475)
+      blocked 14.635-15.035  track A2
+      blocked 16.908-17.392  via FLASH-D03 (32.150,17.150)
+      blocked 16.962-17.338  track FLASH-D03
+L4-SIG       x=32.00  free centreline y: [14.075,14.277] [14.673,14.917] [15.483,16.908]  -> 12 lanes
+      blocked 12.677-13.073  via VCC3V3 (31.775,12.875)
+      blocked 12.700-13.050  via VCC3V3 (31.775,12.875)
+      blocked 12.784-13.309  track LED2
+      blocked 12.991-13.309  track LED2
+      blocked 13.167-13.752  track GND
+      blocked 13.192-13.762  via GND (31.996,13.477)
+      blocked 13.675-14.075  track A1
+      blocked 14.277-14.673  via VCC3V3 (31.775,14.475)
+      blocked 14.300-14.650  via VCC3V3 (31.775,14.475)
+      blocked 14.917-15.483  via GND (32.100,15.200)
+      blocked 14.925-15.475  track GND
+      blocked 16.908-17.392  via FLASH-D03 (32.150,17.150)
+Bottom Layer x=32.00  free centreline y: [14.600,14.900] [16.700,17.000]  -> 4 lanes
+      blocked 12.800-14.600  pad C141-2 GND
+      blocked 14.900-16.700  pad C143-2 GND
+      blocked 14.917-15.483  via GND (32.100,15.200)
+      blocked 17.000-18.800  pad C145-2 GND
+
+### r3: negotiated routing (PathFinder, r3/negotiate_r3.py) of D0-D7 + A3 BS1 LDQM RAS# WE# CHAN20 (+SD-CMD after), row6+gap2, C143-2 GND hop moved to a stack at (32.45,16.62)
+### g2 (U1-side escapes of WE# not restored: WE# trapped in U1's 0.5 mm ball field)
+rules: clearance 0.0770, SDRAM rules on
+negotiate window rows 472-744 cols 960-1580
+negotiate iteration 1: 2929 shared cells, 1 nets without a path, present cost 0.50 WE#
+negotiate iteration 2: 2256 shared cells, 1 nets without a path, present cost 0.80 WE#
+negotiate iteration 3: 2265 shared cells, 1 nets without a path, present cost 1.28 WE#
+negotiate iteration 4: 1709 shared cells, 1 nets without a path, present cost 2.05 WE#
+negotiate iteration 5: 2189 shared cells, 1 nets without a path, present cost 3.28 WE#
+negotiate iteration 6: 1754 shared cells, 1 nets without a path, present cost 5.24 WE#
+negotiate iteration 7: 2629 shared cells, 1 nets without a path, present cost 8.39 WE#
+negotiate iteration 8: 2793 shared cells, 1 nets without a path, present cost 13.42 WE#
+### g4 (WE#/SD-CMD/RAS#/LDQM/CHAN20 original U1 escapes restored)
+rules: clearance 0.0770, SDRAM rules on
+negotiate window rows 472-744 cols 960-1580
+negotiate iteration 1: 3499 shared cells, 0 nets without a path, present cost 0.50 
+negotiate iteration 2: 2736 shared cells, 0 nets without a path, present cost 0.80 
+negotiate iteration 3: 2933 shared cells, 0 nets without a path, present cost 1.28 
+negotiate iteration 4: 2611 shared cells, 0 nets without a path, present cost 2.05 
+negotiate iteration 5: 2527 shared cells, 0 nets without a path, present cost 3.28 
+negotiate iteration 6: 2262 shared cells, 0 nets without a path, present cost 5.24 
+negotiate iteration 7: 2603 shared cells, 0 nets without a path, present cost 8.39 
+negotiate iteration 8: 2951 shared cells, 0 nets without a path, present cost 13.42 
+negotiate iteration 9: 3207 shared cells, 0 nets without a path, present cost 21.47 
+negotiate iteration 10: 3609 shared cells, 0 nets without a path, present cost 34.36 
+negotiate iteration 11: 4046 shared cells, 0 nets without a path, present cost 50.00 
+negotiate iteration 12: 4100 shared cells, 0 nets without a path, present cost 50.00 
+negotiate: no improvement for 6 iterations, stopping
+negotiated SDRAM: 3 committed, 10 left to the normal pass: D0 D3 LDQM D5 D6 RAS# WE# A3 BS1 CHAN20
+A3             
+BS1            
+CHAN20         
+D0             ripped A3 D1 D4
+D3             
+
+### predecessor attempt (same directory, v4 hand copper + sequential rip-up router), last runs
+## runs/n1.log
+rules: clearance 0.0770, SDRAM rules on
+seeded 4 vias, 49 tracks
+D3             
+D5             ripped CHAN20 D3
+D6             ripped D5
+A3             
+BS1            
+RAS#           ripped A3 BS1 LDQM
+LDQM           ripped RAS#
+CHAN20         ripped D6 LDQM
+SD-CMD         
+D3             
+D5             ripped CHAN20 D3 SD-CMD
+A3             
+BS1            
+RAS#           
+D6             ripped BS1 D5
+LDQM           ripped A3 RAS#
+CHAN20         ripped D6 LDQM
+D3             
+SD-CMD         
+BS1            ripped CHAN20 D3 SD-CMD
+D5             
+A3             
+RAS#           
+D6             ripped BS1 D5
+LDQM           
+CHAN20         
+D3             
+SD-CMD         
+BS1            
+D5             
+routed 6 connections, failed 4; 19 vias, 154 tracks -> runs/n1.json
+OPEN BS1 1
+OPEN CHAN20 1
+OPEN D5 1
+OPEN SD-CMD 1
+FAIL SD-CMD (budget)
+FAIL SD-CMD (budget)
+FAIL CHAN20 (budget)
+FAIL SD-CMD (budget)
+FAIL BS1 (budget)
+FAIL D5 (nopath)
+## runs/n2.log
+rules: clearance 0.0770, SDRAM rules on
+seeded 4 vias, 49 tracks
+A3             
+BS1            
+CHAN20         
+D3             
+D5             ripped CHAN20 D3
+D6             ripped D5
+LDQM           
+RAS#           ripped A3 BS1 LDQM
+SD-CMD         
+CHAN20         ripped D6 RAS# SD-CMD
+D3             
+D5             
+A3             
+BS1            ripped A3 CHAN20 D3 D5
+LDQM           
+D6             
+RAS#           ripped BS1 D6 LDQM
+SD-CMD         
+A3             
+CHAN20         
+D3             
+D5             ripped CHAN20 D3 SD-CMD
+BS1            
+D6             ripped BS1 D5
+LDQM           ripped RAS#
+CHAN20         ripped D6 LDQM
+D3             
+SD-CMD         
+BS1            
+D5             
+RAS#           
+D6             
+LDQM           
+routed 5 connections, failed 5; 24 vias, 110 tracks -> runs/n2.json
+OPEN D5 1
+OPEN D6 1
+OPEN LDQM 1
+OPEN RAS# 1
+OPEN SD-CMD 1
+FAIL SD-CMD (budget)
+FAIL SD-CMD (budget)
+FAIL SD-CMD (budget)
+FAIL D5 (nopath)
+FAIL RAS# (budget)
+FAIL D6 (nopath)
+FAIL LDQM (budget)
+## runs/n4.log
+rules: clearance 0.0770, SDRAM rules on
+seeded 4 vias, 49 tracks
+A3             
+BS1            
+RAS#           ripped A3 CHAN20 LDQM
+LDQM           ripped RAS#
+CHAN20         ripped BS1 LDQM
+SD-CMD         
+A3             
+RAS#           ripped A3 CHAN20
+BS1            
+LDQM           ripped RAS#
+A3             ripped LDQM SD-CMD
+CHAN20         
+RAS#           ripped A3 CHAN20
+LDQM           ripped RAS#

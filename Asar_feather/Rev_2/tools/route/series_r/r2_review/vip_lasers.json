@@ -1,0 +1,132 @@
+{
+ "model": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Asar_feather\\Rev_2\\tools\\route\\series_r\\r2_merged\\model_parts.json",
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Asar_feather\\Rev_2\\tools\\route\\series_r\\r2_review\\plan_lasers_as_thru.json",
+ "truth": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Asar_feather\\Rev_2\\tools\\route\\thru_vip_noplug\\pad_truth.json",
+ "rules": {
+  "mask_registration": 0.05,
+  "touch": 0.0001,
+  "pos_eps": 0.0001
+ },
+ "summary": {
+  "through_vias": 115,
+  "smd_pads": 830,
+  "smd_pads_by_side": {
+   "Bottom": 326,
+   "Top": 504
+  },
+  "violating_vias": 2,
+  "contacts": 2,
+  "rule_a": {
+   "vias": 2,
+   "contacts": 2,
+   "by_kind": {
+    "in_pad": 1,
+    "on_pad_edge": 1
+   },
+   "by_side": {
+    "Bottom": 2
+   }
+  },
+  "rule_b": {
+   "vias": 2,
+   "contacts": 2,
+   "vias_only_b": 0,
+   "contacts_only_b": 0
+  },
+  "rule_c": {
+   "vias": 2,
+   "contacts": 2
+  },
+  "by_kind": {
+   "in_pad": 1,
+   "on_pad_edge": 1
+  },
+  "by_net": {
+   "BTN": 1,
+   "FPGA-CCLK": 1
+  },
+  "pads_from_truth": 806,
+  "pads_unmatched_in_truth": [
+   "R136-2",
+   "R136-1",
+   "R135-2",
+   "R135-1",
+   "LD6-K",
+   "LD6-A",
+   "LD5-K",
+   "LD5-A",
+   "R127-1",
+   "R127-2",
+   "R128-1",
+   "R128-2",
+   "R129-1",
+   "R129-2",
+   "R130-1",
+   "R130-2",
+   "R131-1",
+   "R131-2",
+   "R132-1",
+   "R132-2",
+   "R133-1",
+   "R133-2",
+   "R134-1",
+   "R134-2"
+  ]
+ },
+ "vias": [
+  {
+   "net": "FPGA-CCLK",
+   "x": 31.9,
+   "y": 4.175,
+   "size": 0.3,
+   "hole": 0.15,
+   "rules": "abc",
+   "contacts": [
+    {
+     "pad": "C103-2",
+     "ref": "C103",
+     "pad_no": "2",
+     "side": "B",
+     "pad_net": "GND",
+     "rules": "abc",
+     "kind": "on_pad_edge",
+     "d_cu": -0.0201,
+     "land_gap": -0.1701,
+     "hole_mask_gap": -0.1451,
+     "land_mask": -0.2201,
+     "mask_exp": 0.05,
+     "shape": "rect",
+     "other_net": true,
+     "ff_overlap": 0.15
+    }
+   ]
+  },
+  {
+   "net": "BTN",
+   "x": 35.95,
+   "y": 5.55,
+   "size": 0.3,
+   "hole": 0.15,
+   "rules": "abc",
+   "contacts": [
+    {
+     "pad": "C106-2",
+     "ref": "C106",
+     "pad_no": "2",
+     "side": "B",
+     "pad_net": "GND",
+     "rules": "abc",
+     "kind": "in_pad",
+     "d_cu": -0.17,
+     "land_gap": -0.32,
+     "hole_mask_gap": -0.295,
+     "land_mask": -0.37,
+     "mask_exp": 0.05,
+     "shape": "rect",
+     "other_net": true,
+     "ff_overlap": 0.15
+    }
+   ]
+  }
+ ]
+}

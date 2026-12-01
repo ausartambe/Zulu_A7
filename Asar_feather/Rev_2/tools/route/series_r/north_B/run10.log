@@ -1,0 +1,19 @@
+rules: clearance 0.0770, SDRAM rules on
+RAS#           
+A3             
+WE#            
+BS1            
+SD-CMD         
+CHAN20         
+routed 2 connections, failed 5; 6 vias, 32 tracks -> run10.json
+OPEN BS1 1
+OPEN CHAN20 1
+OPEN RAS# 1
+OPEN SD-CMD 1
+OPEN WE# 1
+FAIL RAS# (budget)
+FAIL WE# (nopath)
+FAIL BS1 (budget)
+FAIL SD-CMD (budget)
+FAIL CHAN20 (budget)
+done

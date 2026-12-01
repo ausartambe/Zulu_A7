@@ -1,0 +1,113 @@
+=== 1. provenance (exact, tolerance 1e-9) ===
+model_parts tracks == base: True | vias == base: True
+pad count base 848 parts 880, unique keys 845/877
+changed base pads: 18 (U3 renet 16, R83 2), gone 0, all changes legal: True
+   R83 1 {'x': (34.85, 28.6), 'y': (6.3, 4.75)}
+   R83 2 {'x': (33.55, 29.9), 'y': (6.3, 4.75)}
+new pads: 32 -> ['R119', 'R120', 'R121', 'R122', 'R123', 'R124', 'R125', 'R126', 'R127', 'R128', 'R129', 'R130', 'R131', 'R132', 'R133', 'R134']
+R pads: pad1 SDRAM-Dn / pad2 Dn / geometry / U3 ball SDRAM-Dn: checked for all 16
+remove tracks (exact): entries 503, not exactly one match 0, board tracks hit by >1 entry 0, total Kill.Add 503
+remove vias (exact): entries 97, not exactly one 0, board vias hit by >1 entry 0
+remove tracks (emit_copper 0.002): entries 503, not exactly one match 0, board tracks hit by >1 entry 0, total Kill.Add 503
+remove vias (emit_copper 0.002): entries 97, not exactly one 0, board vias hit by >1 entry 0
+guard via D12 33.29 7.81 ; board vias at it now: 0
+own apply vs model_placed (exact): tracks +0 -0, vias +0 -0, pads +0 -0; board keys True
+removed via types: {(('L2-GND', 'L3-SIG'), 0.25, 0.1): 6, (('Top Layer', 'L2-GND'), 0.25, 0.1): 6, (('L2-GND', 'L3-SIG'), 0.3, 0.15): 26, (('Top Layer', 'L2-GND'), 0.3, 0.15): 25, (('L3-SIG', 'L4-SIG'), 0.27, 0.15): 19, (('L5-VCC3V3', 'Bottom Layer'), 0.25, 0.1): 1, (('L4-SIG', 'L5-VCC3V3'), 0.25, 0.1): 1, (('L5-VCC3V3', 'Bottom Layer'), 0.3, 0.15): 6, (('L4-SIG', 'L5-VCC3V3'), 0.3, 0.15): 6, (('Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer'), 0.35, 0.2): 1}
+via sites with overlapping spans (same net, same xy) on final board: 0 []
+
+=== 2. connectivity (own union-find, exact geometry, rect pads axis-aligned) ===
+base  EPS +0.00: nets 160, opens 63 {'': 63}, floating copper islands 0
+base  EPS -0.02: nets 160, opens 63 {'': 63}, floating copper islands 0
+final EPS +0.00: nets 176, opens 63 {'': 63}, floating copper islands 0
+final EPS -0.02: nets 176, opens 63 {'': 63}, floating copper islands 0
+floating islands per net, final vs base (only nets that differ): {}
+pad sets per net identical to base (+renet +R pads): True
+nets whose copper does not join all their pads in ONE island: 0 []
+  D0         island pads [['R119-2', 'U1-V2']] floating 0
+  SDRAM-D0   island pads [['R119-1', 'U3-A8']] floating 0
+  D1         island pads [['R120-2', 'U1-U1']] floating 0
+  SDRAM-D1   island pads [['R120-1', 'U3-B9']] floating 0
+  D2         island pads [['R121-2', 'U1-U4']] floating 0
+  SDRAM-D2   island pads [['R121-1', 'U3-B8']] floating 0
+  D4         island pads [['R123-2', 'U1-U5']] floating 0
+  SDRAM-D4   island pads [['R123-1', 'U3-C8']] floating 0
+  D6         island pads [['R125-2', 'U1-V3']] floating 0
+  SDRAM-D6   island pads [['R125-1', 'U3-D8']] floating 0
+  D8         island pads [['R127-2', 'U1-L1']] floating 0
+  SDRAM-D8   island pads [['R127-1', 'U3-E1']] floating 0
+leaf-pruned (dead) copper objects: base 4, final 4, NEW in final 0
+dead objects of base that are gone in final: 0
+
+=== 3. plan track end points: centre inside another same-net object on the layer ===
+plan track ends whose centre is not inside other same-net copper: 0 []
+
+=== 4. clearance: changed copper vs all other-net copper (0.0762; 0.10 SDRAM on L3/L4; 0.20 SDRAM-CLK there) ===
+pairs checked 5425, violations 0
+closest 12 (gap, rule, layer, net, obj, net, obj):
+   (0.0769, 0.0762, 'Top Layer', 'SDRAM-D11', ('p', 870), 'D11', ('t', 4448))
+   (0.0786, 0.0762, 'Top Layer', 'BS1', ('t', 4656), 'FLASH-D03', ('p', 618))
+   (0.0786, 0.0762, 'Top Layer', 'D1', ('t', 4718), 'CLK-12M-SHARED', ('p', 584))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4484), 'D8', ('t', 4491))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4485), 'D8', ('t', 4491))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4485), 'D8', ('t', 4492))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4486), 'D8', ('t', 4493))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4487), 'D8', ('t', 4493))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4487), 'D8', ('t', 4494))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4488), 'D8', ('t', 4493))
+   (0.0788, 0.0762, 'Top Layer', 'D10', ('t', 4488), 'D8', ('t', 4494))
+   (0.0788, 0.0762, 'Top Layer', 'SDRAM-D14', ('t', 4412), 'D11', ('t', 4447))
+smallest margin over rule:
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'A2', ('t', 4676), 'D1', ('v', 1712))
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'A3', ('t', 4647), 'VCC3V3', ('v', 746))
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'D3', ('t', 4622), 'D4', ('v', 1723))
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'D6', ('t', 4631), 'FLASH-D03', ('v', 1120))
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'D6', ('t', 4633), 'VCC3V3', ('v', 692))
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'D6', ('t', 4633), 'VCC3V3', ('v', 696))
+   margin 0.0000 (0.1, 0.1, 'L3-SIG', 'WE#', ('t', 4600), 'VCC3V3', ('v', 746))
+   margin 0.0000 (0.1, 0.1, 'L4-SIG', 'D1', ('t', 4586), 'GND', ('v', 1768))
+   margin 0.0000 (0.1, 0.1, 'L4-SIG', 'D7', ('t', 4639), 'RAS#', ('v', 1753))
+   margin 0.0007 (0.0769, 0.0762, 'Top Layer', 'SDRAM-D11', ('p', 870), 'D11', ('t', 4448))
+   margin 0.0007 (0.1007, 0.1, 'L3-SIG', 'CHAN20', ('t', 4696), 'D6', ('v', 1733))
+   margin 0.0010 (0.101, 0.1, 'L3-SIG', 'D6', ('t', 4632), 'FLASH-D03', ('v', 1120))
+changed copper within 0.30 of the board edge: []
+
+=== 5. holes: different-site via pairs sharing a dielectric (edge-to-edge >= 0.24), offset same-net stacks ===
+min edge gap new via to any hole sharing a dielectric: 0.2453 ('SD-CMD', 26.925, 13.025, 'GND', 26.7, 13.35); under 0.24: 0 []
+same-net vias on adjacent spans, offset < 0.30 (partially overlapping lands = non-coaxial stack): 0 []
+
+=== 6. via-in-pad (lasers in SMD pads), widths, angles ===
+  NEW ('R122-2', 'D3', 'D3', 'Top Layer', 32.65, 16.3, 0.3, 0.15, 'hole CROSSES pad edge')
+  NEW ('R123-2', 'D4', 'D4', 'Top Layer', 32.2, 16.5, 0.3, 0.15, 'hole CROSSES pad edge')
+  NEW ('R124-2', 'D5', 'D5', 'Top Layer', 33.925, 16.275, 0.3, 0.15, 'hole CROSSES pad edge')
+  NEW ('R125-2', 'D6', 'D6', 'Top Layer', 33.275, 16.425, 0.25, 0.1, 'hole CROSSES pad edge')
+  NEW ('R126-2', 'D7', 'D7', 'Top Layer', 34.55, 16.3, 0.3, 0.15, 'hole fully in pad')
+  NEW ('U3-H7', 'A0', 'A0', 'Top Layer', 37.25, 13.075, 0.3, 0.15, 'hole CROSSES pad edge')
+  NEW ('U3-H8', 'A1', 'A1', 'Top Layer', 37.1, 13.95, 0.3, 0.15, 'hole outside pad copper, INSIDE mask opening')
+  NEW ('U3-E8', 'LDQM', 'LDQM', 'Top Layer', 34.9, 13.8, 0.25, 0.1, 'hole fully in pad')
+  NEW ('U3-F8', 'RAS#', 'RAS#', 'Top Layer', 35.725, 13.75, 0.3, 0.15, 'hole fully in pad')
+  NEW ('C143-2', 'GND', 'GND', 'Bottom Layer', 32.4, 15.625, 0.3, 0.15, 'hole fully in pad')
+  NEW ('R35-1', 'SD-CMD', 'SD-CMD', 'Top Layer', 32.975, 17.2, 0.3, 0.15, 'hole outside pad copper, INSIDE mask opening')
+base board: lasers/vias touching SMD pads 506; by class Counter({'hole fully in pad': 282, 'hole CROSSES pad edge': 206, 'hole outside pad copper, INSIDE mask opening': 14, 'hole outside pad copper and mask': 4})
+   base examples of partial overlaps: [('R136-1', 'VCC3V3', 'VCC3V3', 'Top Layer', 1.875, 5.1, 0.3, 0.15, 'hole CROSSES pad edge'), ('U2-55', 'FT-RXTX-LED', 'FT-RXTX-LED', 'Top Layer', 14.35, 11.525, 0.3, 0.15, 'hole CROSSES pad edge'), ('R26-1', 'VU', 'VU', 'Bottom Layer', 7.49, 4.15, 0.3, 0.15, 'hole CROSSES pad edge'), ('R93-1', 'UART_FT_CTS#', 'UART_FT_CTS#', 'Bottom Layer', 11.35, 4.65, 0.3, 0.15, 'hole CROSSES pad edge'), ('U3-G9', 'SDRAM-CS#', 'SDRAM-CS#', 'Top Layer', 36.675, 14.775, 0.3, 0.15, 'hole CROSSES pad edge'), ('R34-1', 'SD-DAT0', 'SD-DAT0', 'Bottom Layer', 21.6, 18.9999, 0.25, 0.1, 'hole outside pad copper, INSIDE mask opening')]
+   base 0201 pads with via in pad: ['C100-1', 'C101-1', 'C102-1', 'C103-1', 'C103-2', 'C104-1', 'C105-1', 'C106-1', 'C107-1', 'C108-1', 'C109-1', 'C110-1', 'C111-1', 'C111-2', 'C112-1', 'C113-1', 'C114-1', 'C114-2', 'C115-1', 'C115-2', 'C116-1', 'C116-2', 'C117-1', 'C117-2', 'C118-1', 'C118-2', 'C119-1', 'C119-2', 'C12-1', 'C12-2', 'C120-1', 'C120-2', 'C121-1', 'C121-2', 'C122-1', 'C122-2', 'C123-1', 'C124-1', 'C124-2', 'C13-1']
+plan tracks under width rule (0.0762; SDRAM 0.10 on L3/L4/Bottom): 0 []
+plan 0.0762 tracks on L3/L4/Bottom by net: Counter({'SD-CMD': 29, 'CHAN20': 10, 'LED1': 6, 'LED0_B': 4, 'FPGA-CCLK': 3, 'FLASH-D01': 3, 'BTN': 2})
+plan tracks off 0/45/90: 0, zero length: 0; shortest [(0.02, 'SDRAM-D1', 'Top Layer'), (0.025, 'A1', 'Top Layer'), (0.025, 'A2', 'Top Layer'), (0.025, 'A3', 'Top Layer'), (0.025, 'D0', 'Top Layer'), (0.025, 'D1', 'Top Layer')]
+
+=== 7. SDRAM-Dn net copper (upper bound of ball->pad1 path) and layers ===
+  SDRAM-D0   copper 1.595 mm, layers ['Top Layer'], vias 0
+  SDRAM-D1   copper 1.547 mm, layers ['Top Layer'], vias 0
+  SDRAM-D2   copper 2.669 mm, layers ['Top Layer'], vias 0
+  SDRAM-D3   copper 1.365 mm, layers ['Top Layer'], vias 0
+  SDRAM-D4   copper 2.422 mm, layers ['Top Layer'], vias 0
+  SDRAM-D5   copper 1.183 mm, layers ['Top Layer'], vias 0
+  SDRAM-D6   copper 2.240 mm, layers ['Top Layer'], vias 0
+  SDRAM-D7   copper 1.257 mm, layers ['Top Layer'], vias 0
+  SDRAM-D8   copper 1.245 mm, layers ['Top Layer'], vias 0
+  SDRAM-D9   copper 2.097 mm, layers ['Top Layer'], vias 0
+  SDRAM-D10  copper 1.289 mm, layers ['Top Layer'], vias 0
+  SDRAM-D11  copper 2.047 mm, layers ['Top Layer'], vias 0
+  SDRAM-D12  copper 2.076 mm, layers ['Top Layer'], vias 0
+  SDRAM-D13  copper 2.081 mm, layers ['Top Layer'], vias 0
+  SDRAM-D14  copper 2.152 mm, layers ['Top Layer'], vias 0
+  SDRAM-D15  copper 1.440 mm, layers ['Top Layer'], vias 0

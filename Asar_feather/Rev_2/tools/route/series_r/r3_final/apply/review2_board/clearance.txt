@@ -1,0 +1,9 @@
+SDRAM nets: DATA 32 ADDR 15 CTRL 8
+changed: tracks 353 vias 84 pads 53 ({'R127': 2, 'R119': 2, 'R128': 2, 'R120': 2, 'R129': 2, 'R121': 2, 'R130': 2, 'R122': 2, 'R131': 2, 'R123': 2, 'R132': 2, 'R124': 2, 'R133': 2, 'R125': 2, 'R134': 2, 'R126': 2, 'U3': 16, 'R83': 2, 'X2': 3})
+pairs checked 2106
+  tightest under Clearance              margin +0.0007 (gap 0.0769) Top Layer | track[D11] Top Layer w0.0762 (32.7550,6.5400)-(32.7550,7.9150) | R130-1[SDRAM-D11]
+  tightest under Clearance_NPTH_Track   margin +0.1129 (gap 0.2399) Top Layer | X2-[None] | track[N$LD0G] Top Layer w0.0762 (46.8500,4.0250)-(47.9000,4.0250)
+  tightest under Clearance_SDRAM_INNER  margin -0.0000 (gap 0.1000) L3-SIG | track[D6] L3-SIG w0.1000 (29.5000,16.6750)-(30.0000,16.6750) | via[FLASH-D03] (29.9750,16.9750) 0.30/0.15 L2-GND-L3-SIG
+CLEARANCE VIOLATIONS (changed copper): 0
+pour L2-GND (GND): objects of other nets below their rule: 0; tightest (-1.2700000002335843e-06, 0.07619872999999977, 'Clearance', 'X2-1[RST#]')
+pour L5-VCC3V3 (VCC3V3): objects of other nets below their rule: 0; tightest (-1.2700000002335843e-06, 0.07619872999999977, 'Clearance', 'X2-1[RST#]')

@@ -1,0 +1,97 @@
+## md5
+e3670f23868de433ac4a646953b6e57f *../model_base.json
+b54d182474e822ce885e336e4352cc8d *../r2_merged/model_parts.json
+bcdb5622d689da7effa7cedbdfee1ec8 *../r2_merged/plan.json
+edb45f4edf95368d85993431176f6a07 *../r2_merged/model_placed.json
+c2832a6c62705bed4cff5657fd7833da *../r2_merged/parts.json
+24d9b1df43d9540be005f096608217f8 *../r2_merged/moves.json
+13d0e4d925fd3d548857786124857d1f *../r2_merged/silk.json
+f8d5fab183b7a5a035237b3e2890d539 *../r2_merged/hole_in.json
+## route_check 0.0762
+rules: clearance 0.0762, SDRAM rules on
+plan: 124 tracks, 14 vias, 98 removed; board then: 4939 tracks, 1798 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+## route_check 0.077
+rules: clearance 0.0770, SDRAM rules on
+plan: 124 tracks, 14 vias, 98 removed; board then: 4939 tracks, 1798 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+## round-1 judge strict.py
+import json,sys
+sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+import route_conn as C
+S='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'
+C.EPS=float(sys.argv[1])
+## strict2 (EPS to -0.03)
+EPS 0.0001 {'../model_base.json': {}, '../r2_merged/model_placed.json': {}}
+EPS -0.01 {'../model_base.json': {}, '../r2_merged/model_placed.json': {}}
+EPS -0.02 {'../model_base.json': {}, '../r2_merged/model_placed.json': {}}
+EPS -0.03 {'../model_base.json': {}, '../r2_merged/model_placed.json': {}}
+## ends2
+../r2_merged/model_placed.json dangling ends 8 base 8 NEW 0
+## hole_gate
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+## vip_check
+vip_check ../r2_merged/model_parts.json + ../r2_merged/plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## vip_tight
+vip_check ../r2_merged/model_parts.json + ../r2_merged/plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## newpad
+ 0.0769  R130-1   track D11
+ 0.0819  R127-1   track D8
+ 0.0819  R129-1   track D10
+ 0.0819  R130-1   track D12
+ 0.0819  R130-2   track D12
+ 0.0819  R131-1   track D12
+ 0.0892  R129-1   track D10
+ 0.1269  R127-2   track FPGA-CCLK
+ 0.1281  R129-2   track FPGA-CCLK
+ 0.1281  R129-2   track FPGA-CCLK
+ 0.1326  R131-1   track D9
+ 0.1326  R131-1   track D9
+PASS (min 0.0769)
+## pad_gate
+  gap 0.2010 web 0.1010  R128-2 [D9]  R131-1 [SDRAM-D12]
+  gap 0.2016 web 0.1016  R130-2 [D11]  R133-1 [SDRAM-D14]
+  gap 0.2030 web 0.1030  R133-2 [D14]  LD1-A [N$LD1A]
+  gap 0.2277 web 0.1277  R132-2 [D13]  R133-1 [SDRAM-D14]
+  gap 0.2408 web 0.1408  R130-2 [D11]  R131-1 [SDRAM-D12]
+  gap 0.3000 web 0.2000  R127-1 [SDRAM-D8]  R127-2 [D8]
+  gap 0.3000 web 0.2000  R128-1 [SDRAM-D9]  R128-2 [D9]
+  gap 0.3000 web 0.2000  R129-1 [SDRAM-D10]  R129-2 [D10]
+61 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+## body_check
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+## octi
+124 plan tracks, 0 off 0/45/90
+## dangle touched nets
+dangling ends: 6
+  D8 Top Layer end (30.4000,11.2250) of (30.2250,11.3000)-(30.4000,11.2250)
+  D8 Top Layer end (29.3000,11.7250) of (29.3000,11.7250)-(29.6500,11.3750)
+  D8 Top Layer end (29.3011,11.7290) of (29.2000,11.7750)-(29.3011,11.7290)
+  D8 Top Layer end (30.3963,11.2312) of (30.3963,11.2312)-(30.5750,11.1500)
+  A4 Top Layer end (27.3500,12.8000) of (27.3500,12.8000)-(27.3750,12.9000)
+  A4 Top Layer end (27.3598,12.7897) of (26.9000,11.7750)-(27.3598,12.7897)
+dangling ends: 6
+  D8 Top Layer end (30.4000,11.2250) of (30.2250,11.3000)-(30.4000,11.2250)
+  D8 Top Layer end (29.3000,11.7250) of (29.3000,11.7250)-(29.6500,11.3750)
+  D8 Top Layer end (29.3011,11.7290) of (29.2000,11.7750)-(29.3011,11.7290)
+  D8 Top Layer end (30.3963,11.2312) of (30.3963,11.2312)-(30.5750,11.1500)
+  A4 Top Layer end (27.3500,12.8000) of (27.3500,12.8000)-(27.3750,12.9000)
+  A4 Top Layer end (27.3598,12.7897) of (26.9000,11.7750)-(27.3598,12.7897)

@@ -1,0 +1,33 @@
+Placement comparison with a quick capacity estimate (exact geometry, read-only):
+  (1) SDRAM-Dn stub lengths (U3 ball -> pad 1, octilinear, hand-drawn per place.py)
+  (2) U1 east-column Top exits (y of the escape lane): room between U1's column-1 lands and the gap parts' pads for
+      a Top->L3 laser via (0.30 land, 0.0762 clearance) -- every Top exit must change layer before the gap parts
+  (3) raw lanes on cuts across the corridor on the RIPPED board (+ that variant's pads and stubs): Top at x 29.60 /
+      29.95, L3 / L4 (SDRAM 0.10 / 0.10) at x 30.0 and under the strip at y 15.40 (x 31.3-35.2) / y 15.0
+  (4) mask web between the two gap parts' facing pads (pad gap - 2 x 0.05 expansion >= 0.10)
+  demand: 16 north connections cross x 30 (6 strip Dn + 2 gap Dn ends + A2 A3 BS1 LDQM RAS# WE# SD-CMD CHAN20)
+    
+== P1  gap rot 180 at x 30.03, D0 y 14.68, D2 y 15.32
+   stubs: D0 1.82 D1 1.55 D2 2.89 D3 1.37 D4 2.42 D5 1.18 D6 2.24 D7 1.26  worst 2.89, sum 14.72, >2 mm: [4, 6, 2]
+   via room for U1 Top exits (x range of a legal 0.30 land centre): FLASH-D01@13.675:29.16-30.19  WE#@14.175:29.16-30.19  A3@14.430:none  SD-CMD@14.675:29.16-29.35  D1@14.930:29.37-29.37  D2@15.675:29.16-30.08
+   raw lanes: Top x29.60 15 / x29.95 14 | L3/L4 at x 30.0: 16 / 13 | L3/L4 north-south across y 15.40 (x 31.3-35.2): 20 / 19
+   -> U1 Top exits with NO via room before the gap parts: 1
+   gap-part pad-to-pad (different nets) 0.340 mm -> mask web 0.240 (rule 0.10) ok
+== P6  gap rot 180 at x 30.03, D0 y 14.06, D2 y 14.68
+   stubs: D0 1.57 D1 1.55 D2 2.62 D3 1.37 D4 2.42 D5 1.18 D6 2.24 D7 1.26  worst 2.62, sum 14.20, >2 mm: [4, 6, 2]
+   via room for U1 Top exits (x range of a legal 0.30 land centre): FLASH-D01@13.675:29.16-30.19  WE#@14.175:29.16-29.35  A3@14.430:none  SD-CMD@14.675:29.16-29.35  D1@14.930:29.37-29.37  D2@15.675:29.16-30.19
+   raw lanes: Top x29.60 14 / x29.95 14 | L3/L4 at x 30.0: 16 / 13 | L3/L4 north-south across y 15.40 (x 31.3-35.2): 20 / 19
+   -> U1 Top exits with NO via room before the gap parts: 1
+   gap-part pad-to-pad (different nets) 0.320 mm -> mask web 0.220 (rule 0.10) ok
+== P6b  gap rot 180 at x 30.03, D0 y 13.83, D2 y 14.45
+   stubs: D0 1.47 D1 1.55 D2 2.53 D3 1.37 D4 2.42 D5 1.18 D6 2.24 D7 1.26  worst 2.53, sum 14.01, >2 mm: [4, 6, 2]
+   via room for U1 Top exits (x range of a legal 0.30 land centre): FLASH-D01@13.675:29.16-29.35  WE#@14.175:29.16-29.39  A3@14.430:none  SD-CMD@14.675:29.16-29.36  D1@14.930:29.37-30.19  D2@15.675:29.16-30.19
+   raw lanes: Top x29.60 15 / x29.95 14 | L3/L4 at x 30.0: 16 / 13 | L3/L4 north-south across y 15.40 (x 31.3-35.2): 20 / 19
+   -> U1 Top exits with NO via room before the gap parts: 1
+   gap-part pad-to-pad (different nets) 0.320 mm -> mask web 0.220 (rule 0.10) ok
+== P9  gap rot 90 at x 30.30, D0 y 13.90, D2 y 15.02
+   stubs: D0 1.60 D1 1.55 D2 2.67 D3 1.37 D4 2.42 D5 1.18 D6 2.24 D7 1.26  worst 2.67, sum 14.28, >2 mm: [4, 6, 2]
+   via room for U1 Top exits (x range of a legal 0.30 land centre): FLASH-D01@13.675:29.16-29.61  WE#@14.175:29.16-29.92  A3@14.430:29.50-29.93  SD-CMD@14.675:29.16-29.92  D1@14.930:29.37-29.93  D2@15.675:29.16-30.19
+   raw lanes: Top x29.60 21 / x29.95 20 | L3/L4 at x 30.0: 16 / 13 | L3/L4 north-south across y 15.40 (x 31.3-35.2): 20 / 19
+   -> U1 Top exits with NO via room before the gap parts: 0
+   gap-part pad-to-pad (different nets) 0.220 mm -> mask web 0.120 (rule 0.10) ok

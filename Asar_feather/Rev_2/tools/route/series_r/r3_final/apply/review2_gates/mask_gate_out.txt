@@ -1,0 +1,77 @@
+## old pad_gate, final model
+  gap 0.2010 web 0.1010  R128-2 [D9]  R131-1 [SDRAM-D12]
+  gap 0.2016 web 0.1016  R130-2 [D11]  R133-1 [SDRAM-D14]
+  gap 0.2030 web 0.1030  R133-2 [D14]  LD1-A [N$LD1A]
+  gap 0.2200 web 0.1200  R119-2 [D0]  R121-1 [SDRAM-D2]
+  gap 0.2277 web 0.1277  R132-2 [D13]  R133-1 [SDRAM-D14]
+  gap 0.2400 web 0.1400  R120-2 [D1]  R7-2 [VCC3V3]
+  gap 0.2400 web 0.1400  R126-2 [D7]  R10-1 [NODE_P0]
+  gap 0.2408 web 0.1408  R130-2 [D11]  R131-1 [SDRAM-D12]
+157 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+## mask_gate REFS, pre-fix rules
+rules: sliver 0.1000; expansions [(2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+60 pairs with web <= 0.3 (touching R119 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 R130 R131 R132 R133 R134 R83)
+  web 0.0651 cu 0.2016 T  R130-2 [D11] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+  web 0.0863 cu 0.2277 T  R132-2 [D13] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+  web 0.1000 cu 0.2010 T  R128-2 [D9] rect e0.050 | R131-1 [SDRAM-D12] rect e0.050  
+  web 0.1030 cu 0.2030 T  LD1-A [N$LD1A] rect e0.050 | R133-2 [D14] rect e0.050  
+  web 0.1200 cu 0.2200 T  R119-2 [D0] rect e0.050 | R121-1 [SDRAM-D2] rect e0.050  
+  web 0.1400 cu 0.2400 T  R10-1 [NODE_P0] rect e0.050 | R126-2 [D7] rect e0.050  
+  web 0.1400 cu 0.2400 T  R7-2 [VCC3V3] rect e0.050 | R120-2 [D1] rect e0.050  
+  web 0.1400 cu 0.2408 T  R130-2 [D11] rect e0.050 | R131-1 [SDRAM-D12] rect e0.050  
+  web 0.1487 cu 0.2830 T  R7-1 [FLASH-CS#] rect e0.050 | R120-2 [D1] rect e0.050  
+  web 0.1565 cu 0.2941 T  R7-2 [VCC3V3] rect e0.050 | R123-2 [D4] rect e0.050  
+2 failing pairs
+  FAIL web 0.0651 cu 0.2016 T  R130-2 [D11] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+  FAIL web 0.0863 cu 0.2277 T  R132-2 [D13] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+FAIL
+## mask_gate REFS, rules now
+rules: sliver 0.1000; expansions [(1, ['R130', 'R133'], 0.025), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+60 pairs with web <= 0.3 (touching R119 R120 R121 R122 R123 R124 R125 R126 R127 R128 R129 R130 R131 R132 R133 R134 R83)
+  web 0.1000 cu 0.2010 T  R128-2 [D9] rect e0.050 | R131-1 [SDRAM-D12] rect e0.050  
+  web 0.1200 cu 0.2200 T  R119-2 [D0] rect e0.050 | R121-1 [SDRAM-D2] rect e0.050  
+  web 0.1216 cu 0.2277 T  R132-2 [D13] rect e0.050 | R133-1 [SDRAM-D14] rect e0.025  
+  web 0.1280 cu 0.2030 T  LD1-A [N$LD1A] rect e0.050 | R133-2 [D14] rect e0.025  
+  web 0.1321 cu 0.2016 T  R130-2 [D11] rect e0.025 | R133-1 [SDRAM-D14] rect e0.025  
+  web 0.1400 cu 0.2400 T  R10-1 [NODE_P0] rect e0.050 | R126-2 [D7] rect e0.050  
+  web 0.1400 cu 0.2400 T  R7-2 [VCC3V3] rect e0.050 | R120-2 [D1] rect e0.050  
+  web 0.1487 cu 0.2830 T  R7-1 [FLASH-CS#] rect e0.050 | R120-2 [D1] rect e0.050  
+  web 0.1565 cu 0.2941 T  R7-2 [VCC3V3] rect e0.050 | R123-2 [D4] rect e0.050  
+  web 0.1650 cu 0.2408 T  R130-2 [D11] rect e0.025 | R131-1 [SDRAM-D12] rect e0.050  
+0 failing pairs
+PASS
+## mask_gate whole board, pre-fix rules
+rules: sliver 0.1000; expansions [(2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+1073 pairs with web <= 0.3 (whole board)
+  web 0.0651 cu 0.2016 T  R130-2 [D11] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+  web 0.0863 cu 0.2277 T  R132-2 [D13] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+  web 0.1000 cu 0.2000 B  C151-1 [GND] rect e0.050 | C82-2 [VCC1V8] rect e0.050  
+2 failing pairs
+  FAIL web 0.0651 cu 0.2016 T  R130-2 [D11] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+  FAIL web 0.0863 cu 0.2277 T  R132-2 [D13] rect e0.050 | R133-1 [SDRAM-D14] rect e0.050  SLIVER
+FAIL
+## mask_gate whole board, rules now
+rules: sliver 0.1000; expansions [(1, ['R130', 'R133'], 0.025), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+1073 pairs with web <= 0.3 (whole board)
+  web 0.1000 cu 0.2000 B  C151-1 [GND] rect e0.050 | C82-2 [VCC1V8] rect e0.050  
+  web 0.1000 cu 0.2000 B  C151-2 [VBATT] rect e0.050 | C82-1 [GND] rect e0.050  
+  web 0.1000 cu 0.2000 B  C161-2 [PWR_CLPROG] rect e0.050 | R103-2 [GND] rect e0.050  
+0 failing pairs
+PASS
+## mask_gate start board (model_base), pre-fix rules
+rules: sliver 0.1000; expansions [(2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+1013 pairs with web <= 0.3 (whole board)
+  web 0.1000 cu 0.2000 B  C151-1 [GND] rect e0.050 | C82-2 [VCC1V8] rect e0.050  
+  web 0.1000 cu 0.2000 B  C151-2 [VBATT] rect e0.050 | C82-1 [GND] rect e0.050  
+  web 0.1000 cu 0.2000 B  C161-2 [PWR_CLPROG] rect e0.050 | R103-2 [GND] rect e0.050  
+0 failing pairs
+PASS
+## sweep
+e 0.025: worst web 0.1216 R133-1 vs R132-2 -> ok
+e 0.030: worst web 0.1146 R133-1 vs R132-2 -> ok
+e 0.035: worst web 0.1047 R130-2 vs R133-1 -> ok
+e 0.036: worst web 0.1020 R130-2 vs R133-1 -> ok
+e 0.037: worst web 0.0993 R130-2 vs R133-1 -> SLIVER
+e 0.040: worst web 0.0912 R130-2 vs R133-1 -> SLIVER
+e 0.050: worst web 0.0651 R130-2 vs R133-1 -> SLIVER

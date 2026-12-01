@@ -1,0 +1,85 @@
+== common
+PASS AsarSeriesRPlace .PrjScr one-file              
+PASS AsarSeriesRPlace printable ASCII + LF (no control chars) 
+PASS AsarSeriesRPlace Rev_2 guard                   guard Brd.FileName
+PASS AsarSeriesRPlace procedure SeriesRPlace        
+PASS AsarSeriesRPlace PreProcess/PostProcess paired 2/2
+PASS AsarSeriesRPlace no reserved word as a name    
+PASS AsarSeriesRPlace every API name used before    (76 names checked against 24 proven scripts)
+PASS AsarSeriesRPlace Begin/End balanced            25/25
+PASS AsarSeriesRClass .PrjScr one-file              
+PASS AsarSeriesRClass printable ASCII + LF (no control chars) 
+PASS AsarSeriesRClass Rev_2 guard                   guard Brd.FileName
+PASS AsarSeriesRClass procedure SeriesRClass        
+PASS AsarSeriesRClass PreProcess/PostProcess paired 1/1
+PASS AsarSeriesRClass no reserved word as a name    
+PASS AsarSeriesRClass every API name used before    (49 names checked against 24 proven scripts)
+PASS AsarSeriesRClass Begin/End balanced            13/13
+PASS AsarSeriesRSilk .PrjScr one-file               
+PASS AsarSeriesRSilk printable ASCII + LF (no control chars) 
+PASS AsarSeriesRSilk Rev_2 guard                    guard Brd.FileName
+PASS AsarSeriesRSilk procedure SeriesRSilk          
+PASS AsarSeriesRSilk PreProcess/PostProcess paired  1/1
+PASS AsarSeriesRSilk no reserved word as a name     
+PASS AsarSeriesRSilk every API name used before     (70 names checked against 24 proven scripts)
+PASS AsarSeriesRSilk Begin/End balanced             16/16
+PASS AsarSeriesRBodies .PrjScr one-file             
+PASS AsarSeriesRBodies printable ASCII + LF (no control chars) 
+PASS AsarSeriesRBodies Rev_2 guard                  guard Brd.FileName
+PASS AsarSeriesRBodies procedure SeriesRBodies      
+PASS AsarSeriesRBodies PreProcess/PostProcess paired 1/1
+PASS AsarSeriesRBodies no reserved word as a name   
+PASS AsarSeriesRBodies every API name used before   (87 names checked against 24 proven scripts)
+PASS AsarSeriesRBodies Begin/End balanced           23/23
+PASS AsarSeriesRConn .PrjScr one-file               
+PASS AsarSeriesRConn printable ASCII + LF (no control chars) 
+PASS AsarSeriesRConn Rev_2 guard                    guard Doc.DM_FullPath
+PASS AsarSeriesRConn procedure RebuildConnections   
+PASS AsarSeriesRConn PreProcess/PostProcess paired  0/0
+PASS AsarSeriesRConn no reserved word as a name     
+PASS AsarSeriesRConn every API name used before     (64 names checked against 24 proven scripts)
+PASS AsarSeriesRConn Begin/End balanced             5/5
+== place
+PASS place: 16 data rows parsed                     16 rows
+PASS place: rows == parts.json == altium_apply.json 
+PASS place: U3 balls == ECO "Change U3-.." rows (16) 
+PASS place: 0.005 mm tolerance, Top, R0201, 2 pads  
+PASS place: NameOn/CommentOn False + rollback restores them 
+PASS place: anchored on pad 1 (AsarLedPlace method) 
+PASS place: does not touch R83                      
+== class
+PASS class: plan lists SDRAM-D0..15 add, D0..15 keep 
+PASS class: script adds SDRAM-D0..15 to SDRAM_DATA  
+PASS class: proven API (AsarLtcPlace3 AddMemberByName/IsMember) 
+== silk
+PASS silk: south/north "from" == silk_edits.json    [(30.85, 7.28, 39.15, 7.28), (30.85, 15.58, 33.9, 15.58)]
+PASS silk: done-check pieces == silk_edits.json south "to" [(30.85, 7.28, 31.65, 7.28), (35.87, 7.28, 39.15, 7.28)]
+PASS silk: south end 39.15 -> 31.65 (== to[0] x2 31.65) 
+PASS silk: new U3 piece == silk_edits.json to[1]    (35.87, 7.28, 39.15, 7.28)
+PASS silk: new piece width 0.15 Top Overlay, owned by U3 
+PASS silk: north removed entirely (no tick)         
+PASS silk: silk_final.json has both south pieces, no north/tick 
+PASS silk: U3 identity == saved Components6         ('FBGA-54-8X8-P0.8', 90.0, 35.0, 11.43, 'TOP')
+== bodies
+PASS bodies: AddBody == AsarBodies3D.pas (text, EOL-normalised) 22 lines identical
+PASS bodies: AddBody(Brd, Ref, X0, Y0, X1, Y1, H, Bot) semantics 
+PASS bodies: 16 lines == altium_apply.json bodies_3d 16 lines
+PASS bodies: boxes == rotated 0.30 x 0.60 R0201 body centred on part, h 0.26, Top 
+PASS bodies: Check() pads == parts.json, boxes == AddBody lines (16) 
+PASS bodies: adds only if all 16 have none; all 16 matching = nothing to do 
+PASS bodies: PcbLib R0201 already has the same body (ECO brings it -> script says nothing to do) 1 body, 10.2362mil
+== conn
+PASS conn: body == AsarRebuildConn except guard + log Try + message 9 changed lines
+== copper (existing r3_final/FeatherCopper_SeriesR3.pas)
+PASS copper: Rev_2 guard                            
+PASS copper: R83 move == moves.json (34.2,6.3)->(29.25,4.75) rot 0, pad 1 (28.6,4.75) dx -4.9500 dy -1.5500 rot 0.0
+PASS copper: 353 added tracks == plan_emit.json (353) 0 differ
+PASS copper: 84 added vias == plan_emit.json (84)   0 differ
+PASS copper: 503 track removal matchers == plan_emit.json remove (503) 0 differ
+PASS copper: 97 via removal matchers == plan_emit.json remove_vias (97) 0 differ
+INFO copper script has NO PCBServer.PreProcess/PostProcess (emit_copper.py pattern; not regenerated per instructions); its T() adds tracks with Brd.AddPCBObject only (net via .Net), V() also N.AddPCBObject
+== gates
+PASS gate: silk_gate_final.py                       exit 0
+PASS gate: rules_impact.py                          exit 0
+
+static_check: 74 items, ALL PASS

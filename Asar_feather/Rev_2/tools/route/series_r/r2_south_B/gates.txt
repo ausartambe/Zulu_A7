@@ -1,0 +1,231 @@
+## build (design.py)
+model_placed vs design final: tracks sym-diff 0, vias sym-diff 0
+hand plan: 98 rm, 10 rmv, 124 tracks, 14 vias
+
+## model provenance
+pads changed/added: 36 rows; tracks == model_base: True, vias == model_base: True
+model_placed == model_parts + plan: tracks sym-diff 0, vias sym-diff 0, pads equal True
+
+## route_check 0.0762 (plan on model_parts)
+rules: clearance 0.0762, SDRAM rules on
+plan: 124 tracks, 14 vias, 98 removed; board then: 4939 tracks, 1798 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+## route_check 0.077
+rules: clearance 0.0770, SDRAM rules on
+plan: 124 tracks, 14 vias, 98 removed; board then: 4939 tracks, 1798 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+## route_conn whole board (EPS +1e-4 / -0.01 / -0.02 = judge strict.py) + off-45 board-wide
+EPS +0.0001  base opens 0 {} | round-1 merged 0 {} | r2_south_B 0 {}
+EPS -0.0100  base opens 0 {} | round-1 merged 0 {} | r2_south_B 0 {}
+EPS -0.0200  base opens 0 {} | round-1 merged 0 {} | r2_south_B 0 {}
+off-45 tracks board-wide: base 1187, round-1 merged 1173, r2_south_B 1165
+
+## track ends (judge ends.py rule)
+plan track ends: {'on centreline / via / pad': 248}
+  via without a track ending at its centre: BTN 29.825 5.975 L2-GND L3-SIG
+  via without a track ending at its centre: BTN 35.95 5.55 L2-GND L3-SIG
+plan vias without a centred track end on their own layers: 2 of 14 (stacked partner lasers are joined by the stack)
+ENDS: PASS
+
+## dangling ends on touched nets (south_A dangle.py): base, now
+# base
+dangling ends: 6
+  D8 Top Layer end (30.4000,11.2250) of (30.2250,11.3000)-(30.4000,11.2250)
+  D8 Top Layer end (29.3000,11.7250) of (29.3000,11.7250)-(29.6500,11.3750)
+  D8 Top Layer end (29.3011,11.7290) of (29.2000,11.7750)-(29.3011,11.7290)
+  D8 Top Layer end (30.3963,11.2312) of (30.3963,11.2312)-(30.5750,11.1500)
+  A4 Top Layer end (27.3500,12.8000) of (27.3500,12.8000)-(27.3750,12.9000)
+  A4 Top Layer end (27.3598,12.7897) of (26.9000,11.7750)-(27.3598,12.7897)
+# r2_south_B
+dangling ends: 6
+  D8 Top Layer end (30.4000,11.2250) of (30.2250,11.3000)-(30.4000,11.2250)
+  D8 Top Layer end (29.3000,11.7250) of (29.3000,11.7250)-(29.6500,11.3750)
+  D8 Top Layer end (29.3011,11.7290) of (29.2000,11.7750)-(29.3011,11.7290)
+  D8 Top Layer end (30.3963,11.2312) of (30.3963,11.2312)-(30.5750,11.1500)
+  A4 Top Layer end (27.3500,12.8000) of (27.3500,12.8000)-(27.3750,12.9000)
+  A4 Top Layer end (27.3598,12.7897) of (26.9000,11.7750)-(27.3598,12.7897)
+
+## hole_gate (surviving vias + plan vias)
+0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping
+PASS
+
+## vip_check
+vip_check model_parts.json + plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## vip_tight
+vip_check model_parts.json + plan.json
+  110 through vias, 830 SMD pads (Bottom 326, Top 504); pad shape/mask from truth: 806, unmatched 24 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## newpad_gate (new / moved pads vs other-net copper, plan applied)
+ 0.0769  R130-1   track D11
+ 0.0819  R127-1   track D8
+ 0.0819  R129-1   track D10
+ 0.0819  R130-1   track D12
+ 0.0819  R130-2   track D12
+ 0.0819  R131-1   track D12
+ 0.0892  R129-1   track D10
+ 0.1269  R127-2   track FPGA-CCLK
+ 0.1281  R129-2   track FPGA-CCLK
+ 0.1281  R129-2   track FPGA-CCLK
+ 0.1326  R131-1   track D9
+ 0.1326  R131-1   track D9
+PASS (min 0.0769)
+
+## pad_gate (copper 0.0762 / mask web 0.10)
+  gap 0.2010 web 0.1010  R128-2 [D9]  R131-1 [SDRAM-D12]
+  gap 0.2016 web 0.1016  R130-2 [D11]  R133-1 [SDRAM-D14]
+  gap 0.2030 web 0.1030  R133-2 [D14]  LD1-A [N$LD1A]
+  gap 0.2277 web 0.1277  R132-2 [D13]  R133-1 [SDRAM-D14]
+  gap 0.2408 web 0.1408  R130-2 [D11]  R131-1 [SDRAM-D12]
+  gap 0.3000 web 0.2000  R127-1 [SDRAM-D8]  R127-2 [D8]
+  gap 0.3000 web 0.2000  R128-1 [SDRAM-D9]  R128-2 [D9]
+  gap 0.3000 web 0.2000  R129-1 [SDRAM-D10]  R129-2 [D10]
+61 pairs within 1 mm, 0 under clearance 0.0762 or web 0.10
+PASS
+
+## bodies (0201 0.66 x 0.36, R83 0402 1.05 x 0.55 >= 0.26 to every other Top body; no pad under U1/U3)
+  0.2600 R127  nearest body U3     (box 0.36 x 0.66)
+  0.2600 R128  nearest body U3     (box 0.36 x 0.66)
+  0.2600 R129  nearest body U3     (box 0.36 x 0.66)
+  0.2600 R130  nearest body U3     (box 0.36 x 0.66)
+  0.2600 R132  nearest body U3     (box 0.36 x 0.66)
+  0.3362 R131  nearest body R128   (box 0.36 x 0.66)
+  0.3730 R133  nearest body LD1    (box 0.36 x 0.66)
+  0.4600 R134  nearest body U3     (box 0.36 x 0.66)
+  1.4050 R83   nearest body U1     (box 1.05 x 0.55)
+  pads under U1/U3 bodies: 0 []
+bodies: PASS (min 0.2600)
+
+## body_check (tools, default 0.10 gate)
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## silk (trimmed silk.json)
+(a) new / moved pads to trimmed silk (>= 0.26):
+   0.2650 R132-1  track [30.85, 8.08, 31.65, 7.28]
+   0.2650 R134-1  track [30.85, 7.28, 30.85, 15.58]
+   0.2650 R134-2  track [30.85, 7.28, 30.85, 15.58]
+   0.2700 R127-1  track [35.87, 7.28, 39.15, 7.28]
+   0.3650 R132-2  arc [31.225, 6.555, 31.625, 6.955]
+   0.3913 R83-2   arc [30.425, 3.7, 30.675, 3.95]
+   0.5780 R83-1   text [26.875, 2.425, 27.825, 3.908]
+   0.6085 R127-2  track [35.87, 7.28, 39.15, 7.28]
+   0.8874 R133-1  arc [31.225, 6.555, 31.625, 6.955]
+   0.9650 R129-1  track [35.87, 7.28, 39.15, 7.28]
+(b) edited silk pieces to every Top pad (>= 0.26):
+   piece [30.85, 7.28, 31.65, 7.28]  nearest pad R132-1 0.2650 ok
+   piece [35.87, 7.28, 39.15, 7.28]  nearest pad R127-1 0.2700 ok
+(c) trim rules:
+   from [30.85, 7.28, 39.15, 7.28] (length 8.300) -> [[30.85, 7.28, 31.65, 7.28], [35.87, 7.28, 39.15, 7.28]]; removed 4.220 mm
+   south edge west piece covers 30.85-31.65: True; east piece >= 0.5 mm ending at 39.15: True
+   other silk tracks unchanged: 21 of 21
+   west edge [30.85, 7.28, 30.85, 15.58]: kept
+   pin-1 chamfer [30.85, 8.08, 31.65, 7.28]: kept
+   north segment [30.85, 15.58, 33.9, 15.58]: kept
+silkgate: PASS
+
+## octilinear (plan tracks)
+124 plan tracks, 0 off 0/45/90
+
+## independent clearance + lengths (judge jcheck)
+remove tracks: 98 entries, 98 model tracks dropped, 0 unmatched
+remove vias: 10 entries, 10 model vias dropped, 0 unmatched
+removed by net: {'LED1': 5, 'N$LD1A': 1, 'FPGA-CCLK': 19, 'BTN': 10, 'LED0_B': 1, 'D15': 6, 'D14': 6, 'D12': 2, 'D9': 18, 'D8': 2, 'D13': 3, 'D11': 3, 'A4': 1, 'D10': 21} vias {'D15': 2, 'D14': 4, 'LED1': 2, 'D12': 2}
+changed/new pads: 26
+clearance: 7627 different-net pairs near changed copper; 0 under rule
+  min 0.0769 (rule 0.076) t[D11]@32.755,7.915 | R130-1[SDRAM-D11]@33.020,7.140 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.440,9.380 | t[D8]@34.675,9.455 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.520,7.780 | t[D8]@35.105,7.420 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.520,9.300 | t[D8]@34.675,7.850 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.520,9.300 | t[D8]@34.675,9.455 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.950,6.540 | t[D8]@35.105,6.540 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.950,6.540 | t[D8]@35.105,7.420 ['Top Layer']
+  min 0.0788 (rule 0.076) t[D10]@34.950,7.350 | t[D8]@35.105,6.540 ['Top Layer']
+new tracks 124, off 0/45/90: 0
+new vias by type: {('Top', 'L2-', 0.3, 0.15): 5, ('L2-', 'L3-', 0.3, 0.15): 5, ('L3-', 'L4-', 0.27, 0.15): 4}
+new via sites: 7, through: 0
+new track widths: {('SDRAM-D13', 'Top', 0.0762): 2, ('SDRAM-D14', 'Top', 0.0762): 1, ('SDRAM-D11', 'Top', 0.0762): 4, ('SDRAM-D12', 'Top', 0.0762): 3, ('SDRAM-D9', 'Top', 0.0762): 4, ('SDRAM-D10', 'Top', 0.0762): 2, ('SDRAM-D8', 'Top', 0.0762): 3, ('SDRAM-D15', 'Top', 0.0762): 1, ('D13', 'Top', 0.0762): 8, ('D11', 'Top', 0.0762): 7, ('D14', 'Top', 0.0762): 5, ('D12', 'L3-', 0.1): 2, ('D12', 'Top', 0.0762): 2, ('D15', 'Top', 0.0762): 2, ('D9', 'Top', 0.0762): 18, ('D10', 'Top', 0.0762): 15, ('D8', 'Top', 0.0762): 6}
+per bit: ref bit ball | SDRAM-Dn path ball ctr->pad1 ctr / net copper total / via sites | Dn path pad2->U1 ball / total / via sites
+  R127 D8  E1 | 1.245 / 1.245 / 0 | 10.323 / 10.240 / 0  (U1 L1) rot 270
+  R128 D9  D2 | 2.097 / 2.097 / 0 | 9.876 / 9.875 / 0  (U1 K3) rot 270
+  R129 D10 D1 | 1.289 / 1.289 / 0 | 10.777 / 10.777 / 0  (U1 K2) rot 270
+  R130 D11 C2 | 2.047 / 2.047 / 0 | 7.989 / 7.896 / 0  (U1 J1) rot 270
+  R131 D12 C1 | 2.076 / 2.076 / 0 | 8.882 / 8.877 / 3  (U1 J3) rot 270
+  R132 D13 B2 | 2.081 / 2.081 / 0 | 6.929 / 6.841 / 0  (U1 H1) rot 270
+  R133 D14 B1 | 2.152 / 2.152 / 0 | 10.779 / 10.686 / 0  (U1 A14) rot 270
+  R134 D15 A2 | 1.440 / 1.440 / 0 | 9.537 / 9.444 / 2  (U1 A15) rot 270
+
+## per bit
+bit  ref  ball pad1 / pad2                   rot | SDRAM-Dn vias  | Dn base   Dn rnd-1  Dn now    d(base) | new via objects (Dn, SDRAM-Dn)
+D8   R127 E1   (35.375,7.140)/(35.375,6.540) 270 | 1.245    0     | 8.311     10.745    10.327     +2.016 | none
+D9   R128 D2   (34.060,7.140)/(34.060,6.540) 270 | 2.097    0     | 7.729     nan       9.876      +2.146 | none
+D10  R129 D1   (34.680,7.140)/(34.680,6.540) 270 | 1.289    0     | 7.450     nan       10.777     +3.327 | none
+D11  R130 C2   (33.020,7.140)/(33.020,6.540) 270 | 2.047    0     | 5.268     1.680     7.989      +2.721 | none
+D12  R131 C1   (33.560,6.220)/(33.560,5.620) 270 | 2.076    0     | 8.683     9.921     11.357     +2.674 | {'Top-L2-': 1, 'L2--L3-': 1}
+D13  R132 B2   (32.140,7.140)/(32.140,6.540) 270 | 2.081    0     | 4.136     4.109     6.930      +2.794 | none
+D14  R133 B1   (32.600,6.078)/(32.600,5.478) 270 | 2.152    0     | 11.310    9.983     10.779     -0.531 | none
+D15  R134 A2   (30.360,9.030)/(30.360,8.430) 270 | 1.440    0     | 14.101    12.116    12.358     -1.744 | none
+worst SDRAM-Dn 2.152 mm (target <= 2, limit 3)
+plan via objects by net/type (non-DQ): {('LED1', 'Top-L2-'): 1, ('LED1', 'L2--L3-'): 1, ('LED1', 'L3--L4-'): 2, ('FPGA-CCLK', 'Top-L2-'): 1, ('FPGA-CCLK', 'L2--L3-'): 1, ('BTN', 'Top-L2-'): 2, ('BTN', 'L2--L3-'): 2, ('BTN', 'L3--L4-'): 2}
+plan via objects 14 at 7 sites; through vias 0
+removed tracks by net: {'N$LD1A': 1, 'LED1': 5, 'BTN': 10, 'FPGA-CCLK': 19, 'D9': 18, 'D8': 2, 'D14': 6, 'D13': 3, 'D12': 2, 'D11': 3, 'D10': 21, 'LED0_B': 1, 'D15': 6, 'A4': 1}
+removed vias by net: {'LED1': 2, 'D15': 2, 'D14': 4, 'D12': 2}
+new tracks by net: {'SDRAM-D13': 2, 'SDRAM-D14': 1, 'SDRAM-D11': 4, 'SDRAM-D12': 3, 'SDRAM-D9': 4, 'SDRAM-D10': 2, 'SDRAM-D8': 3, 'SDRAM-D15': 1, 'D13': 8, 'D11': 7, 'D14': 5, 'D12': 4, 'D15': 2, 'D9': 18, 'D10': 15, 'D8': 6, 'LED0_B': 4, 'A4': 5, 'LED1': 8, 'N$LD1A': 4, 'FPGA-CCLK': 12, 'BTN': 6}
+vs round-1 merged plan: removes +12, via removes +0, tracks +51, vias +0
+LED1 copper: base 18.05 mm / 14 vias, round-1 19.95 / 14, now 13.53 / 16
+N$LD1A copper: base 0.93 mm / 0 vias, round-1 0.93 / 0, now 3.39 / 0
+
+## new copper near XADC / JTAG nets (report only)
+  (0.082, 'D9', 'U1-J2 AIN16_N', 'Top Layer', (28.155, 11.175, 28.8, 11.175))
+  (0.099, 'LED1', 'CHAN7', 'L3-SIG', (26.9, 6.975, 27.775, 6.975))
+  (0.099, 'LED1', 'CHAN7', 'L3-SIG', (27.775, 6.975, 27.9, 6.85))
+  (0.118, 'A4', 'CHAN7', 'L3-SIG', (32.925, 7.375, 32.975, 7.325))
+  (0.118, 'A4', 'CHAN7', 'L3-SIG', (32.975, 7.325, 37.375, 7.325))
+  (0.118, 'D13', 'FPGA-TCK', 'Top Layer', (29.325, 10.275, 29.2, 10.275))
+  (0.123, 'D13', 'FPGA-TCK via', 'Top Layer', (29.7, 9.9, 29.325, 10.275))
+  (0.125, 'D13', 'FPGA-TCK', 'Top Layer', (29.325, 10.275, 29.2, 10.275))
+  (0.127, 'LED1 via', 'CHAN6', 'L3-SIG', (27.9, 6.85))
+  (0.127, 'LED1 via', 'CHAN7', 'L3-SIG', (27.9, 6.85))
+  (0.128, 'LED1 via', 'CHAN5', 'L4-SIG', (27.9, 6.85))
+  (0.137, 'A4', 'CHAN7', 'L3-SIG', (30.875, 7.425, 30.925, 7.375))
+  (0.137, 'A4', 'CHAN7', 'L3-SIG', (30.925, 7.375, 32.925, 7.375))
+  (0.137, 'A4', 'CHAN7', 'L3-SIG', (32.975, 7.325, 37.375, 7.325))
+  (0.149, 'A4', 'CHAN7', 'L3-SIG', (32.925, 7.375, 32.975, 7.325))
+  (0.159, 'A4', 'CHAN7', 'L3-SIG', (32.925, 7.375, 32.975, 7.325))
+  (0.159, 'A4', 'CHAN7', 'L3-SIG', (32.975, 7.325, 37.375, 7.325))
+  (0.159, 'LED1 via', 'CHAN5', 'L4-SIG', (27.9, 6.85))
+  (0.183, 'D9', 'U1-J2 AIN16_N', 'Top Layer', (27.9, 11.43, 28.155, 11.175))
+  (0.187, 'A4', 'CHAN7', 'L3-SIG', (29.125, 7.425, 30.875, 7.425))
+  (0.187, 'D13', 'FPGA-TCK via', 'Top Layer', (29.7, 9.6, 29.7, 9.9))
+  (0.207, 'D13', 'FPGA-TCK', 'Top Layer', (29.7, 9.9, 29.325, 10.275))
+  (0.214, 'A4', 'CHAN7', 'L3-SIG', (30.925, 7.375, 32.925, 7.375))
+  (0.224, 'D9', 'AIN16_N', 'Top Layer', (28.155, 11.175, 28.8, 11.175))
+  (0.224, 'LED1', 'CHAN6', 'L3-SIG', (27.775, 6.975, 27.9, 6.85))
+  (0.225, 'LED1', 'CHAN5', 'L4-SIG', (27.9, 6.85, 27.9, 6.62))
+  (0.227, 'D9', 'AIN16_N', 'Top Layer', (27.9, 11.43, 28.155, 11.175))
+  (0.229, 'D13', 'FPGA-TCK via', 'Top Layer', (29.45, 9.35, 29.7, 9.6))
+  (0.237, 'D13', 'FPGA-TCK via', 'Top Layer', (29.325, 10.275, 29.2, 10.275))
+  (0.24, 'D13', 'FPGA-TCK', 'Top Layer', (29.7, 9.9, 29.325, 10.275))
+  (0.256, 'LED1', 'CHAN5', 'L4-SIG', (27.9, 6.85, 27.9, 6.62))
+  (0.259, 'BTN via', 'CHAN5', 'L4-SIG', (29.825, 5.975))
+  (0.277, 'LED1 via', 'CHAN6', 'L3-SIG', (28.2, 6.1))
+  (0.285, 'D13', 'FPGA-TCK via', 'Top Layer', (29.45, 6.94, 29.45, 9.35))
+  (0.299, 'D13', 'FPGA-TCK', 'Top Layer', (29.325, 10.275, 29.2, 10.275))
+  (0.3, 'D11', 'FPGA-TCK via', 'Top Layer', (28.975, 10.875, 29.7, 10.15))
+36 new-copper items within 0.30 mm of XADC / JTAG copper

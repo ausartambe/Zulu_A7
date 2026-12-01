@@ -1,0 +1,13 @@
+== 1. ROW sites, rot 90 (pad 1 south), centre y 16.025, Dn stack in pad 2: legal x intervals
+   x 29.840 - 30.365  (0.525 wide)
+   x 31.340 - 33.215  (1.875 wide)
+   x 34.035 - 34.210  (0.175 wide)
+   x 34.540 - 34.635  (0.095 wide)
+   -> at the 0.6205 minimum pitch: west of CHAN20 floor((0.175)/0.6205)+1 sites, east of it one site
+== 1b. GAP column, rot 180 (pad 1 east) at x 30.03: legal y intervals (y 12.8-16.2)
+   y 13.755 - 16.195
+== 2. stub estimates (mm, octilinear, ball centre -> pad 1 centre)
+  A  row8 (8 x rot 90 in the strip, x 30.26-34.60) worst 2.61 (D2), sum 15.18, >2 mm: [('D0', 2.53), ('D2', 2.61), ('D4', 2.43), ('D6', 2.24)]  ILLEGAL sites for bits [2, 5, 6] (silk west edge / CHAN20 under the pad-2 stack)
+  B  row6 + gap2 (CHOSEN)                          worst 2.60 (D2), sum 14.52, >2 mm: [('D2', 2.6), ('D4', 2.49), ('D6', 2.31)]
+  C  row5 + gap3 (D1 in the gap at y 15.24)        worst 2.84 (D4), sum 16.97, >2 mm: [('D1', 2.52), ('D2', 2.6), ('D4', 2.84), ('D6', 2.57)]
+  D  row5 + gap2 + NW corner rot 90 (D1)           worst 2.84 (D4), sum 17.17, >2 mm: [('D1', 2.72), ('D2', 2.6), ('D4', 2.84), ('D6', 2.57)]

@@ -1,0 +1,32 @@
+
+=== A. pad_gate corner web: old formula vs sharp-rect growth, the two Altium violations
+  R130-2 vs R133-1: axis gaps gx 0.1200 gy 0.1620 | pad_gate web 0.1016 (PASS) | sharp-rect web 0.0651 | Altium 0.065
+  R132-2 vs R133-1: axis gaps gx 0.1600 gy 0.1620 | pad_gate web 0.1277 (PASS) | sharp-rect web 0.0863 | Altium 0.086
+
+=== B. hole-to-hole: same-net via next to a PTH drill (rule HoleToHoleClearance is NETSCOPE AnyNet, 0.24)
+  probe: GND laser via at (14.645, 1.270), hole edge 0.100 from X2-4 (GND) drill edge
+  route_check rc 0: violations: 0 | PASS
+  hole_gate (model hole_in.json, as gates.sh) rc 0: 0 pairs under 0.240 mm edge to edge in the same dielectric, 0 of them overlapping | PASS
+  control, same via on net D11: route_check rc 1:   hole-hole via D11 at 14.645,1.270 0.1000 from X2-4
+  real plan: nearest plan-via hole to any pad drill 2.334 mm (FPGA-CCLK vs X2-11) -> blind spot not exercised
+
+=== C. Clearance_NPTH_Track (5 mil = 0.127, AnyNet, tracks/vias vs X1/X2 unnamed NPTH pads) not in route_check
+  probe: Top track 0.100 from NPTH X2 at (2.54, 2.54) (rule needs 0.127): route_check rc 0, X2 hits 0 -> BLIND
+  real plan: nearest new copper to an NPTH pad 8.672 mm -> not exercised
+
+=== D. newpad_gate proximity pre-filters (tracks: an END within 4 mm; pads: centre within 2 mm)
+  long track 0.030 from R133-1, ends 5 mm away: newpad_gate rc 0, last line 'PASS (min 0.2016)' -> BLIND
+  control, same track 2 mm long: newpad_gate rc 1, last line 'FAIL 1'
+  4.2 mm pad centred 2.3 mm away (its edge 0.05 from R133-1): newpad_gate rc 0, last line 'PASS (min 0.2016)' -> BLIND
+  real board, no pre-filter: min 0.0769 R130-1 track D11 (gate reported 0.0769 R130-1 track D11) -> same answer, not exercised
+
+=== E. microvia lands exposed inside an other-net SMD mask opening (vip_check (c) covers THROUGH vias only)
+  Top Layer laser lands overlapping an other-net mask opening: base 0, final 0, new 0
+  Bottom Layer laser lands overlapping an other-net mask opening: base 0, final 0, new 0
+
+=== F. copper islands with no pad and no plane (invisible to opens / leaf-pruning stubs / ends)
+  floating islands: base 0, final 0; new []
+  probe: closed 3-track D11 loop on L3 touching nothing: stubs.py says 'stubs: 0 new dead objects (dead via stacks / tracks leading to no pad) -> PASS'
+  judge/ends2.py: 'C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Asar_feather\\Rev_2\\tools\\route\\series_r\\r3_final\\apply\\review2_gates\\probe_loop_model.json dangling ends 3 base 3 NEW 0'
+  route_conn opens on the probe: 0
+  floating islands on the probe: [('t', 'D11', 'L3-SIG', 36.0, 9.0), ('t', 'D11', 'L3-SIG', 36.15, 9.25), ('t', 'D11', 'L3-SIG', 36.3, 9.0)]

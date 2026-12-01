@@ -1,0 +1,36 @@
+aggressor -> victim, layer: <=0.10 mm now / base, <=0.15 now / base, min gap now / base
+LED0_B     LED0_G       L3-SIG        5.128 /  5.128    5.700 /  5.700   0.0915 / 0.0915
+D10        D8           Top Layer     4.838 /  0.000    6.028 /  0.000   0.0788 / -
+SD-CMD     LED0_R       Top Layer     4.005 /  4.005    4.194 /  4.194   0.0988 / 0.0988
+D10        D9           Top Layer     2.410 /  2.407    3.696 /  3.876   0.0988 / 0.0932
+D8         SDRAM-CLK    Top Layer     2.066 /  2.066    3.134 /  3.134   0.0915 / 0.0915
+D11        SDRAM-D14    Top Layer     1.534 /  0.000    1.704 /  0.000   0.0788 / -
+D9         SDRAM-D12    Top Layer     1.481 /  0.000    1.640 /  0.000   0.0888 / -
+FPGA-CCLK  CHAN6        L3-SIG        1.349 /  1.349    3.547 /  3.547   0.0915 / 0.0915
+SDRAM-D9   D9           Top Layer     1.268 /  0.000    1.437 /  0.000   0.0788 / -
+LED1       CHAN7        L3-SIG        1.188 /  5.528    1.516 /  5.856   0.0915 / 0.0915
+SD-CMD     FLASH-D01    L4-SIG        0.829 /  0.000    1.103 /  0.000   0.0988 / -
+SDRAM-D11  D11          Top Layer     0.734 /  0.000    0.959 /  0.000   0.0838 / -
+A4         A5           Top Layer     0.695 /  0.695    3.010 /  3.010   0.0915 / 0.0915
+BTN        FLASH-D00    Top Layer     0.677 /  0.677    1.177 /  1.177   0.0915 / 0.0915
+BTN        SD-DAT0      Bottom Layer  0.594 /  0.594    2.604 /  2.604   0.0988 / 0.0988
+BS1        CFG-M0       Top Layer     0.412 /  0.412    1.271 /  1.271   0.0915 / 0.0915
+--- CHAN20 (all layers, gap <= 0.20)
+{'aggressor': 'BS1', 'victim': 'CHAN20', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1233, '0.10': 0.0, '0.15': 0.265, '0.20': 0.471}, 'now': {'min_gap': 0.1233, '0.10': 0.0, '0.15': 0.265, '0.20': 0.471}}
+{'aggressor': 'CHAN20', 'victim': 'AIN16_P', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1931, '0.10': 0.0, '0.15': 0.0, '0.20': 0.084}, 'now': {'min_gap': 0.1931, '0.10': 0.0, '0.15': 0.0, '0.20': 0.084}}
+{'aggressor': 'CHAN20', 'victim': 'AIN16_P', 'layer': 'L4-SIG', 'base': {'min_gap': 0.1917, '0.10': 0.0, '0.15': 0.0, '0.20': 0.058}, 'now': {'min_gap': 0.1917, '0.10': 0.0, '0.15': 0.0, '0.20': 0.058}}
+{'aggressor': 'CHAN20', 'victim': 'BS1', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1233, '0.10': 0.0, '0.15': 0.304, '0.20': 0.471}, 'now': {'min_gap': 0.1233, '0.10': 0.0, '0.15': 0.304, '0.20': 0.471}}
+{'aggressor': 'CHAN20', 'victim': 'CLK-12M-FPGA', 'layer': 'L4-SIG', 'base': {'min_gap': 0.189, '0.10': 0.0, '0.15': 0.0, '0.20': 0.157}, 'now': {'min_gap': 0.189, '0.10': 0.0, '0.15': 0.0, '0.20': 0.157}}
+{'aggressor': 'CHAN20', 'victim': 'D1', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1131, '0.10': 0.0, '0.15': 1.273, '0.20': 2.707}, 'now': None}
+{'aggressor': 'CHAN20', 'victim': 'D3', 'layer': 'L3-SIG', 'base': None, 'now': {'min_gap': 0.1119, '0.10': 0.0, '0.15': 1.787, '0.20': 1.933}}
+{'aggressor': 'CHAN20', 'victim': 'D5', 'layer': 'L3-SIG', 'base': None, 'now': {'min_gap': 0.1431, '0.10': 0.0, '0.15': 0.69, '0.20': 1.108}}
+{'aggressor': 'CHAN20', 'victim': 'D6', 'layer': 'L3-SIG', 'base': None, 'now': {'min_gap': 0.1757, '0.10': 0.0, '0.15': 0.0, '0.20': 0.04}}
+{'aggressor': 'CHAN20', 'victim': 'FPGA-TDI', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1469, '0.10': 0.0, '0.15': 0.449, '0.20': 0.816}, 'now': {'min_gap': 0.1469, '0.10': 0.0, '0.15': 0.449, '0.20': 0.816}}
+{'aggressor': 'CHAN20', 'victim': 'FPGA-TDO', 'layer': 'L4-SIG', 'base': {'min_gap': 0.1799, '0.10': 0.0, '0.15': 0.0, '0.20': 0.078}, 'now': {'min_gap': 0.1799, '0.10': 0.0, '0.15': 0.0, '0.20': 0.078}}
+{'aggressor': 'CHAN20', 'victim': 'PUDC_B', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1113, '0.10': 0.0, '0.15': 0.64, '0.20': 0.946}, 'now': {'min_gap': 0.1128, '0.10': 0.0, '0.15': 0.63, '0.20': 0.937}}
+{'aggressor': 'CHAN20', 'victim': 'SD-CMD', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1988, '0.10': 0.0, '0.15': 0.0, '0.20': 0.01}, 'now': None}
+{'aggressor': 'D1', 'victim': 'CHAN20', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1131, '0.10': 0.0, '0.15': 1.244, '0.20': 2.767}, 'now': None}
+{'aggressor': 'D3', 'victim': 'CHAN20', 'layer': 'L3-SIG', 'base': None, 'now': {'min_gap': 0.1119, '0.10': 0.0, '0.15': 1.784, '0.20': 1.934}}
+{'aggressor': 'D5', 'victim': 'CHAN20', 'layer': 'L3-SIG', 'base': None, 'now': {'min_gap': 0.1431, '0.10': 0.0, '0.15': 0.689, '0.20': 1.203}}
+{'aggressor': 'D6', 'victim': 'CHAN20', 'layer': 'L3-SIG', 'base': None, 'now': {'min_gap': 0.1757, '0.10': 0.0, '0.15': 0.0, '0.20': 0.23}}
+{'aggressor': 'SD-CMD', 'victim': 'CHAN20', 'layer': 'L3-SIG', 'base': {'min_gap': 0.1988, '0.10': 0.0, '0.15': 0.0, '0.20': 0.058}, 'now': None}

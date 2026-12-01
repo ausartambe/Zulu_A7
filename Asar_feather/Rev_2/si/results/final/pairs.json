@@ -1,0 +1,2666 @@
+{
+ "changed": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "BS1",
+  "BTN",
+  "CHAN20",
+  "D0",
+  "D1",
+  "D10",
+  "D11",
+  "D12",
+  "D13",
+  "D14",
+  "D15",
+  "D2",
+  "D3",
+  "D4",
+  "D5",
+  "D6",
+  "D7",
+  "D8",
+  "D9",
+  "FLASH-D01",
+  "FPGA-CCLK",
+  "GND",
+  "LDQM",
+  "LED0_B",
+  "LED1",
+  "N$LD1A",
+  "RAS#",
+  "SD-CMD",
+  "SDRAM-D0",
+  "SDRAM-D1",
+  "SDRAM-D10",
+  "SDRAM-D11",
+  "SDRAM-D12",
+  "SDRAM-D13",
+  "SDRAM-D14",
+  "SDRAM-D15",
+  "SDRAM-D2",
+  "SDRAM-D3",
+  "SDRAM-D4",
+  "SDRAM-D5",
+  "SDRAM-D6",
+  "SDRAM-D7",
+  "SDRAM-D8",
+  "SDRAM-D9",
+  "WE#"
+ ],
+ "pairs": [
+  {
+   "aggressor": "A0",
+   "victim": "D6",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1399,
+    "0.10": 0.0,
+    "0.15": 0.103,
+    "0.20": 0.579
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A0",
+   "victim": "FLASH-D01",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1369,
+    "0.10": 0.0,
+    "0.15": 1.771,
+    "0.20": 1.94
+   }
+  },
+  {
+   "aggressor": "A0",
+   "victim": "WE#",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.175,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.25
+   }
+  },
+  {
+   "aggressor": "A1",
+   "victim": "D7",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.175,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.434
+   },
+   "now": {
+    "min_gap": 0.1918,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.093
+   }
+  },
+  {
+   "aggressor": "A1",
+   "victim": "SD-CMD",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1119,
+    "0.10": 0.0,
+    "0.15": 3.155,
+    "0.20": 3.842
+   }
+  },
+  {
+   "aggressor": "A2",
+   "victim": "A3",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.15,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 4.96
+   }
+  },
+  {
+   "aggressor": "A2",
+   "victim": "D0",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1539,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.43
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A2",
+   "victim": "D1",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.2,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.009
+   }
+  },
+  {
+   "aggressor": "A2",
+   "victim": "D5",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.125,
+    "0.10": 0.0,
+    "0.15": 1.434,
+    "0.20": 1.553
+   }
+  },
+  {
+   "aggressor": "A2",
+   "victim": "D7",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1157,
+    "0.10": 0.0,
+    "0.15": 0.328,
+    "0.20": 0.544
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A2",
+   "victim": "RAS#",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1828,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.326
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A3",
+   "victim": "A2",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.15,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 5.121
+   }
+  },
+  {
+   "aggressor": "A3",
+   "victim": "BS1",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0828,
+    "0.10": 0.519,
+    "0.15": 1.976,
+    "0.20": 3.334
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A3",
+   "victim": "SD-CMD",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.18,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.303
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A3",
+   "victim": "SD-CMD",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1006,
+    "0.10": 0.0,
+    "0.15": 0.289,
+    "0.20": 0.508
+   },
+   "now": null
+  },
+  {
+   "aggressor": "A3",
+   "victim": "WE#",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1738,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.746
+   }
+  },
+  {
+   "aggressor": "A4",
+   "victim": "A5",
+   "layer": "Bottom Layer",
+   "base": {
+    "min_gap": 0.0929,
+    "0.10": 0.271,
+    "0.15": 1.302,
+    "0.20": 1.61
+   },
+   "now": {
+    "min_gap": 0.0929,
+    "0.10": 0.271,
+    "0.15": 1.302,
+    "0.20": 1.61
+   }
+  },
+  {
+   "aggressor": "A4",
+   "victim": "A5",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.695,
+    "0.15": 3.01,
+    "0.20": 3.462
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.695,
+    "0.15": 3.01,
+    "0.20": 3.462
+   }
+  },
+  {
+   "aggressor": "A4",
+   "victim": "CHAN7",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1423,
+    "0.10": 0.0,
+    "0.15": 0.689,
+    "0.20": 4.035
+   },
+   "now": {
+    "min_gap": 0.1179,
+    "0.10": 0.0,
+    "0.15": 2.225,
+    "0.20": 4.105
+   }
+  },
+  {
+   "aggressor": "A4",
+   "victim": "LED0_B",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1582,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 3.539
+   },
+   "now": {
+    "min_gap": 0.1066,
+    "0.10": 0.0,
+    "0.15": 0.648,
+    "0.20": 0.836
+   }
+  },
+  {
+   "aggressor": "A4",
+   "victim": "WE#",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.082,
+    "0.15": 0.33,
+    "0.20": 0.477
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.082,
+    "0.15": 0.33,
+    "0.20": 0.477
+   }
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "A3",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0828,
+    "0.10": 0.457,
+    "0.15": 1.788,
+    "0.20": 3.11
+   },
+   "now": null
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "CFG-M0",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.412,
+    "0.15": 1.271,
+    "0.20": 1.501
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.412,
+    "0.15": 1.271,
+    "0.20": 1.501
+   }
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "CHAN20",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1233,
+    "0.10": 0.0,
+    "0.15": 0.265,
+    "0.20": 0.471
+   },
+   "now": {
+    "min_gap": 0.1233,
+    "0.10": 0.0,
+    "0.15": 0.265,
+    "0.20": 0.471
+   }
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "D3",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1014,
+    "0.10": 0.0,
+    "0.15": 0.782,
+    "0.20": 1.617
+   },
+   "now": null
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "D5",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1762,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.519
+   },
+   "now": {
+    "min_gap": 0.1713,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.047
+   }
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "SDRAM-D1",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1536,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.428
+   }
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "SDRAM-D2",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1678,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.257
+   }
+  },
+  {
+   "aggressor": "BS1",
+   "victim": "SDRAM-D4",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1571,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.546
+   }
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "ANALOG-IO0",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1918,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.13
+   },
+   "now": {
+    "min_gap": 0.1918,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.13
+   }
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "CHAN4",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.0947,
+    "0.10": 0.1,
+    "0.15": 0.65,
+    "0.20": 1.07
+   },
+   "now": {
+    "min_gap": 0.0947,
+    "0.10": 0.1,
+    "0.15": 0.65,
+    "0.20": 1.07
+   }
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "FLASH-D00",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.677,
+    "0.15": 1.177,
+    "0.20": 1.371
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.677,
+    "0.15": 1.177,
+    "0.20": 1.371
+   }
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "FPGA-CCLK",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1238,
+    "0.10": 0.0,
+    "0.15": 0.787,
+    "0.20": 0.917
+   }
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "LED1",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.99,
+    "0.15": 1.425,
+    "0.20": 1.613
+   },
+   "now": null
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "SD-DAT0",
+   "layer": "Bottom Layer",
+   "base": {
+    "min_gap": 0.0988,
+    "0.10": 0.594,
+    "0.15": 2.604,
+    "0.20": 3.681
+   },
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 0.594,
+    "0.15": 2.604,
+    "0.20": 3.681
+   }
+  },
+  {
+   "aggressor": "BTN",
+   "victim": "SD-DAT1",
+   "layer": "Bottom Layer",
+   "base": {
+    "min_gap": 0.1784,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.705
+   },
+   "now": {
+    "min_gap": 0.1784,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.705
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "AIN16_P",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1931,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.084
+   },
+   "now": {
+    "min_gap": 0.1931,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.084
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "AIN16_P",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1917,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.058
+   },
+   "now": {
+    "min_gap": 0.1917,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.058
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "BS1",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1233,
+    "0.10": 0.0,
+    "0.15": 0.304,
+    "0.20": 0.471
+   },
+   "now": {
+    "min_gap": 0.1233,
+    "0.10": 0.0,
+    "0.15": 0.304,
+    "0.20": 0.471
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "CLK-12M-FPGA",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.157
+   },
+   "now": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.157
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "D1",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1131,
+    "0.10": 0.0,
+    "0.15": 1.273,
+    "0.20": 2.707
+   },
+   "now": null
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "D3",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1119,
+    "0.10": 0.0,
+    "0.15": 1.787,
+    "0.20": 1.933
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "D5",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1431,
+    "0.10": 0.0,
+    "0.15": 0.69,
+    "0.20": 1.108
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "D6",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1757,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.04
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "FPGA-TDI",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1469,
+    "0.10": 0.0,
+    "0.15": 0.449,
+    "0.20": 0.816
+   },
+   "now": {
+    "min_gap": 0.1469,
+    "0.10": 0.0,
+    "0.15": 0.449,
+    "0.20": 0.816
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "FPGA-TDO",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1799,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.078
+   },
+   "now": {
+    "min_gap": 0.1799,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.078
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "PUDC_B",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1113,
+    "0.10": 0.0,
+    "0.15": 0.64,
+    "0.20": 0.946
+   },
+   "now": {
+    "min_gap": 0.1128,
+    "0.10": 0.0,
+    "0.15": 0.63,
+    "0.20": 0.937
+   }
+  },
+  {
+   "aggressor": "CHAN20",
+   "victim": "SD-CMD",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D0",
+   "victim": "A2",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1539,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.587
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D0",
+   "victim": "D1",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1238,
+    "0.10": 0.0,
+    "0.15": 0.158,
+    "0.20": 0.248
+   }
+  },
+  {
+   "aggressor": "D0",
+   "victim": "D2",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1713,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.263
+   }
+  },
+  {
+   "aggressor": "D0",
+   "victim": "SDRAM-D2",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   }
+  },
+  {
+   "aggressor": "D0",
+   "victim": "WE#",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1698,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.375
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D1",
+   "victim": "ANALOG-IO0",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.009
+   }
+  },
+  {
+   "aggressor": "D1",
+   "victim": "CHAN20",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1131,
+    "0.10": 0.0,
+    "0.15": 1.244,
+    "0.20": 2.767
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D1",
+   "victim": "D0",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1238,
+    "0.10": 0.0,
+    "0.15": 0.199,
+    "0.20": 0.397
+   }
+  },
+  {
+   "aggressor": "D1",
+   "victim": "SD-CMD",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.788
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D10",
+   "victim": "D11",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1593,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.404
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D10",
+   "victim": "D8",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0788,
+    "0.10": 4.838,
+    "0.15": 6.028,
+    "0.20": 7.365
+   }
+  },
+  {
+   "aggressor": "D10",
+   "victim": "D9",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0932,
+    "0.10": 2.407,
+    "0.15": 3.876,
+    "0.20": 4.085
+   },
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 2.41,
+    "0.15": 3.696,
+    "0.20": 4.022
+   }
+  },
+  {
+   "aggressor": "D10",
+   "victim": "SDRAM-D10",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   }
+  },
+  {
+   "aggressor": "D11",
+   "victim": "D10",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1593,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.373
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D11",
+   "victim": "D12",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.12
+   }
+  },
+  {
+   "aggressor": "D11",
+   "victim": "D13",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1776,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.314
+   },
+   "now": {
+    "min_gap": 0.1006,
+    "0.10": 0.0,
+    "0.15": 0.558,
+    "0.20": 0.701
+   }
+  },
+  {
+   "aggressor": "D11",
+   "victim": "D9",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1571,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.836
+   }
+  },
+  {
+   "aggressor": "D11",
+   "victim": "SDRAM-D11",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0838,
+    "0.10": 0.73,
+    "0.15": 0.972,
+    "0.20": 1.762
+   }
+  },
+  {
+   "aggressor": "D11",
+   "victim": "SDRAM-D14",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0788,
+    "0.10": 1.534,
+    "0.15": 1.704,
+    "0.20": 1.833
+   }
+  },
+  {
+   "aggressor": "D12",
+   "victim": "D11",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   }
+  },
+  {
+   "aggressor": "D12",
+   "victim": "LED0_G",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1247,
+    "0.10": 0.0,
+    "0.15": 0.425,
+    "0.20": 0.79
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D12",
+   "victim": "LED0_R",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1174,
+    "0.10": 0.0,
+    "0.15": 0.366,
+    "0.20": 1.18
+   },
+   "now": {
+    "min_gap": 0.1174,
+    "0.10": 0.0,
+    "0.15": 0.366,
+    "0.20": 1.18
+   }
+  },
+  {
+   "aggressor": "D12",
+   "victim": "SDRAM-D11",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.768
+   }
+  },
+  {
+   "aggressor": "D12",
+   "victim": "SDRAM-D12",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.64
+   }
+  },
+  {
+   "aggressor": "D13",
+   "victim": "D11",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1776,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.24
+   },
+   "now": {
+    "min_gap": 0.1006,
+    "0.10": 0.0,
+    "0.15": 0.567,
+    "0.20": 0.716
+   }
+  },
+  {
+   "aggressor": "D13",
+   "victim": "D14",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1888,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.246
+   }
+  },
+  {
+   "aggressor": "D13",
+   "victim": "FPGA-TCK",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.06,
+    "0.15": 0.389,
+    "0.20": 0.648
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.06,
+    "0.15": 0.339,
+    "0.20": 0.489
+   }
+  },
+  {
+   "aggressor": "D14",
+   "victim": "D13",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1888,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.243
+   }
+  },
+  {
+   "aggressor": "D14",
+   "victim": "D15",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0988,
+    "0.10": 0.056,
+    "0.15": 1.015,
+    "0.20": 2.066
+   },
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 0.056,
+    "0.15": 1.015,
+    "0.20": 2.066
+   }
+  },
+  {
+   "aggressor": "D14",
+   "victim": "FPGA-CCLK",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.771,
+    "0.15": 2.809,
+    "0.20": 2.949
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D15",
+   "victim": "D14",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0988,
+    "0.10": 0.059,
+    "0.15": 0.92,
+    "0.20": 1.81
+   },
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 0.059,
+    "0.15": 0.92,
+    "0.20": 1.81
+   }
+  },
+  {
+   "aggressor": "D15",
+   "victim": "FLASH-D00",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1474,
+    "0.10": 0.0,
+    "0.15": 0.019,
+    "0.20": 0.34
+   },
+   "now": {
+    "min_gap": 0.1474,
+    "0.10": 0.0,
+    "0.15": 0.019,
+    "0.20": 0.34
+   }
+  },
+  {
+   "aggressor": "D2",
+   "victim": "D0",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1713,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.279
+   }
+  },
+  {
+   "aggressor": "D2",
+   "victim": "D3",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1958,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.057
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D2",
+   "victim": "D3",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1418,
+    "0.10": 0.0,
+    "0.15": 0.905,
+    "0.20": 1.429
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D2",
+   "victim": "D3",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.059
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D2",
+   "victim": "LDQM",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1136,
+    "0.10": 0.0,
+    "0.15": 1.534,
+    "0.20": 2.889
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D3",
+   "victim": "BS1",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1014,
+    "0.10": 0.0,
+    "0.15": 0.8,
+    "0.20": 1.566
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D3",
+   "victim": "CHAN20",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1119,
+    "0.10": 0.0,
+    "0.15": 1.784,
+    "0.20": 1.934
+   }
+  },
+  {
+   "aggressor": "D3",
+   "victim": "D2",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1959,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.117
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D3",
+   "victim": "D2",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1418,
+    "0.10": 0.0,
+    "0.15": 0.852,
+    "0.20": 1.423
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D3",
+   "victim": "D2",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D3",
+   "victim": "D5",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1438,
+    "0.10": 0.0,
+    "0.15": 0.365,
+    "0.20": 0.513
+   }
+  },
+  {
+   "aggressor": "D3",
+   "victim": "D6",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.175,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.604
+   }
+  },
+  {
+   "aggressor": "D3",
+   "victim": "SD-CMD",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.106,
+    "0.10": 0.0,
+    "0.15": 0.301,
+    "0.20": 0.504
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D4",
+   "victim": "RAS#",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1331,
+    "0.10": 0.0,
+    "0.15": 0.436,
+    "0.20": 0.689
+   },
+   "now": {
+    "min_gap": 0.1331,
+    "0.10": 0.0,
+    "0.15": 0.436,
+    "0.20": 0.734
+   }
+  },
+  {
+   "aggressor": "D5",
+   "victim": "A2",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.125,
+    "0.10": 0.0,
+    "0.15": 1.447,
+    "0.20": 1.607
+   }
+  },
+  {
+   "aggressor": "D5",
+   "victim": "BS1",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1762,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.466
+   },
+   "now": {
+    "min_gap": 0.1713,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.239
+   }
+  },
+  {
+   "aggressor": "D5",
+   "victim": "CHAN20",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1431,
+    "0.10": 0.0,
+    "0.15": 0.689,
+    "0.20": 1.203
+   }
+  },
+  {
+   "aggressor": "D5",
+   "victim": "D3",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1438,
+    "0.10": 0.0,
+    "0.15": 0.36,
+    "0.20": 0.547
+   }
+  },
+  {
+   "aggressor": "D5",
+   "victim": "SDRAM-CS#",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.2,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D6",
+   "victim": "A0",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1399,
+    "0.10": 0.0,
+    "0.15": 0.16,
+    "0.20": 0.688
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D6",
+   "victim": "A10",
+   "layer": "Bottom Layer",
+   "base": {
+    "min_gap": 0.1961,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D6",
+   "victim": "AIN16_P",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1334,
+    "0.10": 0.0,
+    "0.15": 0.291,
+    "0.20": 0.556
+   },
+   "now": {
+    "min_gap": 0.1334,
+    "0.10": 0.0,
+    "0.15": 0.291,
+    "0.20": 0.556
+   }
+  },
+  {
+   "aggressor": "D6",
+   "victim": "CHAN20",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1757,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.23
+   }
+  },
+  {
+   "aggressor": "D6",
+   "victim": "CHAN21",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1135,
+    "0.10": 0.0,
+    "0.15": 0.169,
+    "0.20": 0.757
+   },
+   "now": {
+    "min_gap": 0.1869,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.368
+   }
+  },
+  {
+   "aggressor": "D6",
+   "victim": "D3",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.175,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.76
+   }
+  },
+  {
+   "aggressor": "D6",
+   "victim": "FLASH-CS#",
+   "layer": "Bottom Layer",
+   "base": {
+    "min_gap": 0.0872,
+    "0.10": 0.308,
+    "0.15": 0.696,
+    "0.20": 0.866
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D6",
+   "victim": "SD-DAT2",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1947,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.11
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D6",
+   "victim": "SD-DAT3",
+   "layer": "Bottom Layer",
+   "base": {
+    "min_gap": 0.1141,
+    "0.10": 0.0,
+    "0.15": 1.23,
+    "0.20": 1.679
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D6",
+   "victim": "SDRAM-CS#",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1298,
+    "0.10": 0.0,
+    "0.15": 0.397,
+    "0.20": 0.554
+   }
+  },
+  {
+   "aggressor": "D7",
+   "victim": "A1",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.175,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.656
+   },
+   "now": {
+    "min_gap": 0.1918,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.149
+   }
+  },
+  {
+   "aggressor": "D7",
+   "victim": "A2",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1157,
+    "0.10": 0.0,
+    "0.15": 0.089,
+    "0.20": 0.265
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D7",
+   "victim": "RAS#",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1136,
+    "0.10": 0.0,
+    "0.15": 1.216,
+    "0.20": 1.732
+   },
+   "now": {
+    "min_gap": 0.1308,
+    "0.10": 0.0,
+    "0.15": 0.704,
+    "0.20": 1.04
+   }
+  },
+  {
+   "aggressor": "D7",
+   "victim": "WE#",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.058
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D8",
+   "victim": "D10",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0788,
+    "0.10": 4.738,
+    "0.15": 5.785,
+    "0.20": 7.115
+   }
+  },
+  {
+   "aggressor": "D8",
+   "victim": "D9",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 1.742,
+    "0.15": 2.637,
+    "0.20": 3.865
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D8",
+   "victim": "SDRAM-CLK",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 2.066,
+    "0.15": 3.134,
+    "0.20": 3.788
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 2.066,
+    "0.15": 3.134,
+    "0.20": 3.788
+   }
+  },
+  {
+   "aggressor": "D8",
+   "victim": "SDRAM-D8",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.333
+   }
+  },
+  {
+   "aggressor": "D9",
+   "victim": "D10",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0932,
+    "0.10": 2.539,
+    "0.15": 3.874,
+    "0.20": 4.061
+   },
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 2.4,
+    "0.15": 3.731,
+    "0.20": 3.89
+   }
+  },
+  {
+   "aggressor": "D9",
+   "victim": "D11",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1571,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.637
+   }
+  },
+  {
+   "aggressor": "D9",
+   "victim": "D8",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 1.75,
+    "0.15": 2.694,
+    "0.20": 3.875
+   },
+   "now": null
+  },
+  {
+   "aggressor": "D9",
+   "victim": "FLASH-D01",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0978,
+    "0.10": 0.019,
+    "0.15": 0.379,
+    "0.20": 0.527
+   },
+   "now": {
+    "min_gap": 0.1688,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.423
+   }
+  },
+  {
+   "aggressor": "D9",
+   "victim": "SDRAM-D12",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0888,
+    "0.10": 1.481,
+    "0.15": 1.64,
+    "0.20": 1.778
+   }
+  },
+  {
+   "aggressor": "D9",
+   "victim": "SDRAM-D9",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0788,
+    "0.10": 1.169,
+    "0.15": 1.316,
+    "0.20": 1.454
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "A0",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1369,
+    "0.10": 0.0,
+    "0.15": 1.766,
+    "0.20": 1.945
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "AIN16_N",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1359,
+    "0.10": 0.0,
+    "0.15": 0.36,
+    "0.20": 0.56
+   },
+   "now": {
+    "min_gap": 0.1359,
+    "0.10": 0.0,
+    "0.15": 0.36,
+    "0.20": 0.56
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "AIN16_P",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.02
+   },
+   "now": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.02
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "BS0",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1141,
+    "0.10": 0.0,
+    "0.15": 0.854,
+    "0.20": 1.162
+   },
+   "now": {
+    "min_gap": 0.1141,
+    "0.10": 0.0,
+    "0.15": 0.854,
+    "0.20": 1.162
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "D9",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0978,
+    "0.10": 0.048,
+    "0.15": 0.417,
+    "0.20": 0.476
+   },
+   "now": {
+    "min_gap": 0.1688,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.049
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "FLASH-D03",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.627
+   },
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.627
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "FPGA-TCK",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.05
+   },
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.05
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "LED0_B",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.05,
+    "0.15": 0.874,
+    "0.20": 1.011
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.05,
+    "0.15": 0.874,
+    "0.20": 1.011
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "PUDC_B",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1444,
+    "0.10": 0.0,
+    "0.15": 0.098,
+    "0.20": 0.333
+   },
+   "now": {
+    "min_gap": 0.1444,
+    "0.10": 0.0,
+    "0.15": 0.098,
+    "0.20": 0.333
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "SD-CMD",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 0.828,
+    "0.15": 1.047,
+    "0.20": 1.347
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "SD-DAT3",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.43
+   },
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.43
+   }
+  },
+  {
+   "aggressor": "FLASH-D01",
+   "victim": "WE#",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1023,
+    "0.10": 0.0,
+    "0.15": 0.861,
+    "0.20": 1.236
+   },
+   "now": {
+    "min_gap": 0.1183,
+    "0.10": 0.0,
+    "0.15": 0.581,
+    "0.20": 0.816
+   }
+  },
+  {
+   "aggressor": "FPGA-CCLK",
+   "victim": "BTN",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1238,
+    "0.10": 0.0,
+    "0.15": 0.787,
+    "0.20": 0.917
+   }
+  },
+  {
+   "aggressor": "FPGA-CCLK",
+   "victim": "CHAN6",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 1.349,
+    "0.15": 3.547,
+    "0.20": 3.856
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 1.349,
+    "0.15": 3.547,
+    "0.20": 3.856
+   }
+  },
+  {
+   "aggressor": "FPGA-CCLK",
+   "victim": "D14",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.756,
+    "0.15": 2.8,
+    "0.20": 2.948
+   },
+   "now": null
+  },
+  {
+   "aggressor": "LDQM",
+   "victim": "D2",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1136,
+    "0.10": 0.0,
+    "0.15": 1.509,
+    "0.20": 2.815
+   },
+   "now": null
+  },
+  {
+   "aggressor": "LDQM",
+   "victim": "PUDC_B",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1369,
+    "0.10": 0.0,
+    "0.15": 0.306,
+    "0.20": 0.552
+   },
+   "now": {
+    "min_gap": 0.1369,
+    "0.10": 0.0,
+    "0.15": 0.306,
+    "0.20": 0.552
+   }
+  },
+  {
+   "aggressor": "LED0_B",
+   "victim": "A4",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1583,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 3.596
+   },
+   "now": {
+    "min_gap": 0.1066,
+    "0.10": 0.0,
+    "0.15": 0.831,
+    "0.20": 0.981
+   }
+  },
+  {
+   "aggressor": "LED0_B",
+   "victim": "AIN16_P",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.03
+   },
+   "now": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.03
+   }
+  },
+  {
+   "aggressor": "LED0_B",
+   "victim": "FLASH-D01",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.046,
+    "0.15": 0.872,
+    "0.20": 1.016
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.046,
+    "0.15": 0.872,
+    "0.20": 1.016
+   }
+  },
+  {
+   "aggressor": "LED0_B",
+   "victim": "LED0_G",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 5.128,
+    "0.15": 5.7,
+    "0.20": 5.986
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 5.128,
+    "0.15": 5.7,
+    "0.20": 5.986
+   }
+  },
+  {
+   "aggressor": "LED0_B",
+   "victim": "LED2",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1738,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.387
+   },
+   "now": {
+    "min_gap": 0.1738,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.387
+   }
+  },
+  {
+   "aggressor": "LED0_B",
+   "victim": "SD-DAT1",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1238,
+    "0.10": 0.0,
+    "0.15": 0.92,
+    "0.20": 1.169
+   },
+   "now": {
+    "min_gap": 0.1238,
+    "0.10": 0.0,
+    "0.15": 0.92,
+    "0.20": 1.169
+   }
+  },
+  {
+   "aggressor": "LED1",
+   "victim": "BTN",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 1.022,
+    "0.15": 1.535,
+    "0.20": 1.725
+   },
+   "now": null
+  },
+  {
+   "aggressor": "LED1",
+   "victim": "CHAN7",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 5.528,
+    "0.15": 5.856,
+    "0.20": 6.075
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 1.188,
+    "0.15": 1.516,
+    "0.20": 1.725
+   }
+  },
+  {
+   "aggressor": "LED1",
+   "victim": "LED2",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.059
+   },
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.059
+   }
+  },
+  {
+   "aggressor": "RAS#",
+   "victim": "A2",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1828,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.338
+   },
+   "now": null
+  },
+  {
+   "aggressor": "RAS#",
+   "victim": "D4",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1331,
+    "0.10": 0.0,
+    "0.15": 0.369,
+    "0.20": 0.525
+   },
+   "now": {
+    "min_gap": 0.1331,
+    "0.10": 0.0,
+    "0.15": 0.369,
+    "0.20": 0.534
+   }
+  },
+  {
+   "aggressor": "RAS#",
+   "victim": "D7",
+   "layer": "L4-SIG",
+   "base": {
+    "min_gap": 0.1136,
+    "0.10": 0.0,
+    "0.15": 0.857,
+    "0.20": 1.326
+   },
+   "now": {
+    "min_gap": 0.1308,
+    "0.10": 0.0,
+    "0.15": 0.728,
+    "0.20": 0.988
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "A1",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1119,
+    "0.10": 0.0,
+    "0.15": 3.286,
+    "0.20": 3.825
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "A3",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.18,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.181
+   },
+   "now": null
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "A3",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1006,
+    "0.10": 0.0,
+    "0.15": 0.301,
+    "0.20": 0.441
+   },
+   "now": null
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "A5",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0803,
+    "0.10": 0.161,
+    "0.15": 0.41,
+    "0.20": 0.753
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "AIN15_N",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.248
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "AIN16_P",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.019
+   },
+   "now": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.019
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "CHAN-CLK",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1738,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.496
+   },
+   "now": {
+    "min_gap": 0.1738,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.496
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "CHAN20",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.058
+   },
+   "now": null
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "D1",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.636
+   },
+   "now": null
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "D3",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1061,
+    "0.10": 0.0,
+    "0.15": 0.427,
+    "0.20": 0.586
+   },
+   "now": null
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "FLASH-CS#",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1893,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.178
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "FLASH-D01",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 0.829,
+    "0.15": 1.103,
+    "0.20": 1.398
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "FLASH-D03",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.189,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.02
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "FPGA-TCK",
+   "layer": "L4-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.329
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "LED0_R",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0988,
+    "0.10": 4.005,
+    "0.15": 4.194,
+    "0.20": 4.332
+   },
+   "now": {
+    "min_gap": 0.0988,
+    "0.10": 4.005,
+    "0.15": 4.194,
+    "0.20": 4.332
+   }
+  },
+  {
+   "aggressor": "SD-CMD",
+   "victim": "WE#",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   },
+   "now": null
+  },
+  {
+   "aggressor": "SDRAM-D1",
+   "victim": "BS1",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1536,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.266
+   }
+  },
+  {
+   "aggressor": "SDRAM-D10",
+   "victim": "D10",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.12
+   }
+  },
+  {
+   "aggressor": "SDRAM-D10",
+   "victim": "SDRAM-D9",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1642,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.234
+   }
+  },
+  {
+   "aggressor": "SDRAM-D11",
+   "victim": "D11",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0838,
+    "0.10": 0.734,
+    "0.15": 0.959,
+    "0.20": 1.944
+   }
+  },
+  {
+   "aggressor": "SDRAM-D11",
+   "victim": "D12",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.73
+   }
+  },
+  {
+   "aggressor": "SDRAM-D12",
+   "victim": "D12",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 1.65
+   }
+  },
+  {
+   "aggressor": "SDRAM-D12",
+   "victim": "D9",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0888,
+    "0.10": 1.477,
+    "0.15": 1.626,
+    "0.20": 1.735
+   }
+  },
+  {
+   "aggressor": "SDRAM-D14",
+   "victim": "D11",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0788,
+    "0.10": 1.434,
+    "0.15": 1.541,
+    "0.20": 1.658
+   }
+  },
+  {
+   "aggressor": "SDRAM-D2",
+   "victim": "BS1",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1678,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.253
+   }
+  },
+  {
+   "aggressor": "SDRAM-D2",
+   "victim": "D0",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.05
+   }
+  },
+  {
+   "aggressor": "SDRAM-D4",
+   "victim": "BS1",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1571,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.542
+   }
+  },
+  {
+   "aggressor": "SDRAM-D8",
+   "victim": "D8",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1938,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.35
+   }
+  },
+  {
+   "aggressor": "SDRAM-D9",
+   "victim": "D9",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.0788,
+    "0.10": 1.268,
+    "0.15": 1.437,
+    "0.20": 1.577
+   }
+  },
+  {
+   "aggressor": "SDRAM-D9",
+   "victim": "SDRAM-D10",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1642,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.239
+   }
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "A0",
+   "layer": "L3-SIG",
+   "base": null,
+   "now": {
+    "min_gap": 0.175,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 2.255
+   }
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "A3",
+   "layer": "Top Layer",
+   "base": null,
+   "now": {
+    "min_gap": 0.1738,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.6
+   }
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "A4",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.0915,
+    "0.10": 0.069,
+    "0.15": 0.415,
+    "0.20": 0.628
+   },
+   "now": {
+    "min_gap": 0.0915,
+    "0.10": 0.069,
+    "0.15": 0.415,
+    "0.20": 0.628
+   }
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "D0",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1698,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.412
+   },
+   "now": null
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "D7",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.01
+   },
+   "now": null
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "FLASH-D01",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1022,
+    "0.10": 0.0,
+    "0.15": 0.66,
+    "0.20": 1.036
+   },
+   "now": {
+    "min_gap": 0.1183,
+    "0.10": 0.0,
+    "0.15": 0.551,
+    "0.20": 0.787
+   }
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "LED0_R",
+   "layer": "L3-SIG",
+   "base": {
+    "min_gap": 0.1913,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.08
+   },
+   "now": {
+    "min_gap": 0.1913,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.08
+   }
+  },
+  {
+   "aggressor": "WE#",
+   "victim": "SD-CMD",
+   "layer": "Top Layer",
+   "base": {
+    "min_gap": 0.1988,
+    "0.10": 0.0,
+    "0.15": 0.0,
+    "0.20": 0.107
+   },
+   "now": null
+  }
+ ]
+}
