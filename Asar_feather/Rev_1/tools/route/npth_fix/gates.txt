@@ -1,0 +1,61 @@
+## md5
+6169774b4ead5c026696c608dab7d9af *../../../Asar_feather.PrjPcb/asar_feather.PcbDoc
+e3670f23868de433ac4a646953b6e57f *model_base.json
+59446e6154e5ce1e99d81ac0c0d9ced6 *model_parts.json
+59585c5e73b18e88d705428dd3c8f42a *plan.json
+b5da9cd4dc1bfa32dc837bcab036d442 *model_placed.json
+## npth_gate base / placed
+  0.2316 pad C168-1 GND
+  0.2399 track Top Layer N$LD0G
+  0.2399 track Top Layer N$LD0G
+  0.2469 track Top Layer N$LD0G
+  0.2586 track Top Layer N$LD0G
+  0.3436 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 4 under -> FAIL
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+## route_check 0.0762 (plan on model_parts)
+rules: clearance 0.0762, SDRAM rules on
+plan: 5 tracks, 4 vias, 5 removed; board then: 4913 tracks, 1794 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+## hole_gate 0.24
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+## vip_check
+vip_check model_parts.json + plan.json
+  110 through vias, 814 SMD pads (Bottom 326, Top 488); pad shape/mask from truth: 806, unmatched 8 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## vip_tight
+vip_check model_parts.json + plan.json
+  110 through vias, 814 SMD pads (Bottom 326, Top 488); pad shape/mask from truth: 806, unmatched 8 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## pad_gate R80 C168 (Rev_1 Rules6)
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['C3'], 0.02), (2, ['U2'], 0.035), (4, ['U1'], 0.0), (5, ['X3'], 0.04), (6, 'All', 0.05)]
+  web 0.1002 cu 0.2216 B  L9-2 [PWR_FB1] rect e0.050 | C168-2 [PWR_FB1] rect e0.050  same-net
+  web 0.1100 cu 0.2100 T  R81-1 [VCC3V3] rect e0.050 | R80-1 [VCC3V3] rect e0.050  same-net
+  web 0.1100 cu 0.2100 T  R81-2 [N$LD0R] rect e0.050 | R80-2 [N$LD0B] rect e0.050  
+  web 0.1451 cu 0.2865 B  L9-1 [PWR_SW1] rect e0.050 | C168-2 [PWR_FB1] rect e0.050  
+  web 0.1662 cu 0.2713 B  C168-1 [GND] rect e0.050 | X2- [] round e0.050  
+  web 0.1900 cu 0.2900 B  C168-2 [PWR_FB1] rect e0.050 | C164-1 [PWR_FB3] rect e0.050  
+  web 0.2100 cu 0.3100 B  C168-1 [GND] rect e0.050 | C161-1 [GND] rect e0.050  same-net
+  web 0.2100 cu 0.3100 B  C168-1 [GND] rect e0.050 | C161-2 [PWR_CLPROG] rect e0.050  
+10 pairs with web <= 0.3 (touching C168 R80); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+## float_gate (vs base)
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
