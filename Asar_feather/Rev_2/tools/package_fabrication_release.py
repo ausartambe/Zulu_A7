@@ -471,11 +471,13 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
         P("      " + s)
     P("")
     P("Q2  Laser hole size.")
-    para("The 0.10 mm laser holes are to be lasered at 0.10 mm (not 0.127 mm) through "
-         "the 0.1016 mm 3313 (Top-L2, L5-Bottom) and 0.071 mm 1080 (L2-L3, L4-L5) "
-         "prepregs: %d holes (TX6 %d, TX7 %d, TX9 %d, TX10 %d) [enquiry: 349]. If "
-         "PCBWay must use 0.127 mm, the 0.25 mm land leaves a 0.0615 mm ring - please "
-         "say whether that is acceptable or propose a thinner outer prepreg."
+    para("The 0.10 mm laser holes are to be lasered at 0.10 mm (not 0.127 mm): %d holes "
+         "(TX6 %d, TX7 %d, TX9 %d, TX10 %d) [enquiry: 349]. PCBWay answered that a laser "
+         "hole must keep a dielectric-depth : diameter ratio of 0.8:1 or less, so 0.10 mm "
+         "through the earlier 0.1016 mm 3313 outer prepreg (1.02:1) is not feasible. This "
+         "board therefore uses 1080 (about 0.071 mm) for the outer prepregs too (STACK "
+         "below): every laser span is then 0.071 / 0.10 = 0.71:1 or less, and the 0.25 mm "
+         "land keeps its 0.075 mm ring. Do not substitute 3313 on L1-L2 or L5-L6."
          % (l10["total"], vg.get(("Top-L2", 0.1, 0.25), 0), vg.get(("L2-L3", 0.1, 0.25), 0),
             vg.get(("L4-L5", 0.1, 0.25), 0), vg.get(("L5-Bot", 0.1, 0.25), 0)), "    ")
     para("%d of them are centred in U1 lands (Q1); the other %d are not on a ball "
@@ -621,7 +623,8 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("  (from the GM profile: %d straight edges, %d arcs centred %.2f mm in from each"
       % (nlines, len(arcs), CORNER_R))
     P("  corner; Adafruit Feather form factor)")
-    P("Finished thickness: 1.60 mm +/-0.16 mm")
+    P("Finished thickness: about 1.55 mm (1.60 mm class, +/-0.16 mm): the 1080 outer")
+    P("  prepregs are about 0.06 mm thinner in all than 3313; keep the 1.065 mm core")
     P("Material: Shengyi S1000-2M, Tg 180")
     P("Surface finish: ENIG")
     P("Solder mask: green;  Silkscreen: white")
@@ -633,11 +636,11 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     para("The L2 and L5 Gerbers are positive signal-layer polygon plots, not negative "
          "plane files.")
     P("")
-    P("STACK (AS AGREED WITH PCBWAY ENGINEERING FOR THE EARLIER ZULU A7 HDI ORDER,")
-    P("PCBWay stackup file of 2026-10-27)")
+    P("STACK (PCBWAY'S STACK FOR THE EARLIER ZULU A7 HDI ORDER, STACKUP FILE OF 2026-10-27,")
+    P("WITH 1080 INSTEAD OF 3313 FOR THE TWO OUTER PREPREGS: SEE Q2)")
     P("  Layer/material                     Thickness")
     P("  L1 copper                          0.5 oz base, plated to 1 oz")
-    P("  3313 prepreg, L1-L2                0.1016 mm")
+    P("  1080 prepreg, L1-L2                about 0.071 mm (was 3313, 0.1016 mm)")
     P("  L2 copper                          0.5 oz")
     P("  1080 prepreg, L2-L3                0.071 mm")
     P("  L3 copper                          0.5 oz")
@@ -645,10 +648,13 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("  L4 copper                          0.5 oz")
     P("  1080 prepreg, L4-L5                0.071 mm")
     P("  L5 copper                          0.5 oz")
-    P("  3313 prepreg, L5-L6                0.1016 mm")
+    P("  1080 prepreg, L5-L6                about 0.071 mm (was 3313, 0.1016 mm)")
     P("  L6 copper                          0.5 oz base, plated to 1 oz")
     para("Inner copper is 0.5 oz; do not substitute 1 oz without confirming 3/3 mil "
-         "(Q7). Any change to the construction needs our written approval.")
+         "(Q7). The core stays 1.065 mm, so the 0.15 mm L3-L4 buried drill keeps the "
+         "aspect ratio PCBWay approved. Please return the pressed thickness of the 1080 "
+         "outer prepreg in the stack-up file. Any other change to the construction needs "
+         "our written approval.")
     P("")
     P("HDI CONSTRUCTION, VIA TYPES AND DRILL COUNTS (PcbDoc and drill files agree)")
     P("  Span           Type                Hole   Land   Ring    Count  File, tool")
@@ -793,11 +799,14 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("CONTROLLED IMPEDANCE")
     para("None requested. The only high-speed pair, USB 2.0 D+/D- between the "
          "micro-USB B receptacle X1 (Amphenol 10118193-0001LF) and the FT2232HQ U2, "
-         "runs on Top over the L2 GND plane, 0.15 mm wide, %d vias: USB_D_P %.2f mm, "
-         "USB_D_N %.2f mm, coupled at a 0.15 mm gap for %.2f mm of it. It is "
-         "electrically short; do not adjust it."
-         % (len(usb["usb_vias"]), usb["usb_track_length"]["USB_D_P"], usb["usb_track_length"]["USB_D_N"],
-            usb["usb_coupled_length_by_gap"].get("Top 0.1500", 0.0)))
+         "runs on Top over the L2 GND plane, %s mm wide, %d vias: USB_D_P %.2f mm, "
+         "USB_D_N %.2f mm, coupled at a 0.20 mm gap for %.2f mm of it. The width was "
+         "set for the 1080 outer prepreg (0.10 mm lines at 0.20 mm gap over about "
+         "0.071 mm are about 90 ohm differential; the earlier 0.15 / 0.15 mm geometry "
+         "would be about 70 ohm there). It is electrically short; do not adjust it."
+         % ("/".join("%.2f" % w for w in usb["usb_widths"].get("Top", [])), len(usb["usb_vias"]),
+            usb["usb_track_length"]["USB_D_P"], usb["usb_track_length"]["USB_D_N"],
+            usb["usb_coupled_length_by_gap"].get("Top 0.2000", 0.0)))
     P("")
     P("PANEL")
     para("Please propose a panel for approval. The outline has %.2f mm corner radii, "

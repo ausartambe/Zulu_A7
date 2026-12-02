@@ -61,7 +61,7 @@ CORNER_RADIUS = 2.54
 FAB_ARCHIVE = f"Asar_Feather_PCBWay_Fabrication_{RELEASE_DATE}_PROVISIONAL.zip"
 FAB_NOTES = "Asar_Feather_PCBWay_FAB_NOTES.txt"
 ASSEMBLY_ARCHIVE = f"Asar_Feather_PCBWay_Assembly_{RELEASE_DATE}_PROVISIONAL.zip"
-FINISHED_THICKNESS = "1.60 +/- 0.16 mm"   # the stack PCBWay agreed for the earlier Zulu A7 HDI order
+FINISHED_THICKNESS = "about 1.55 mm (1.60 +/- 0.16 mm class)"   # 2026-12-01: 1080 outer prepregs (PCBWay 0.8:1 laser rule)
 ENQUIRY = "docs/pcbway_vip_enquiry.md"
 
 ROOT = os.path.dirname(HERE)
@@ -771,8 +771,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"{u1c.get('Top-L2 + L2-L3 + L3-L4 + L4-L5', 0)} full columns to L5; {u1c.get('none', 0)} balls "
         f"have no centred via, and on {off['balls']} of them a via overlaps the land off-centre "
         f"({counts_line(off['by_type'])}). All filled with copper and capped flat.",
-        f"B. 0.10 mm laser microvias (0.25 mm land), lasered at 0.10 mm through the 0.1016 mm outer "
-        f"and 0.071 mm inner prepregs: {l010['total']} in all, {l010['not_on_ball']} not on a U1 ball "
+        f"B. 0.10 mm laser microvias (0.25 mm land), lasered at 0.10 mm through the 1080 (about 0.071 mm) "
+        f"outer and inner prepregs: {l010['total']} in all, {l010['not_on_ball']} not on a U1 ball "
         f"({l010['not_on_ball_under_u1']} of them under U1). Other lasers 0.15 / 0.30 mm: "
         f"{facts['lasers_015']}. Totals: {facts['laser_total']} lasers, {facts['buried_total']} buried "
         f"L3-L4, {facts['through_total']} through vias (0.20 / 0.35 mm).",
@@ -858,7 +858,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"Smallest package 0201: {n0201} parts ({top0201} on top).",
         f"Board: {BOARD_WIDTH:.2f} x {BOARD_HEIGHT:.2f} mm (Adafruit Feather outline), six-layer two-step "
         f"sequential HDI, finished {FINISHED_THICKNESS} on the stack you agreed for the earlier Zulu A7 HDI "
-        f"order ({FAB_NOTES}).",
+        f"order with 1080 outer prepregs ({FAB_NOTES}).",
         "",
         "VIA-IN-PAD AND ASSEMBLY",
         "Via-in-pad is used throughout this board, by design (see PROVISIONAL STATUS A and D):",
