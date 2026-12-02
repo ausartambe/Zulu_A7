@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Asar A7 top and bottom pictures, to scale, from the saved board. 2026-11-18. READ-ONLY on every input.
+"""Asar A7 Rev 2 top and bottom pictures, to scale, from the saved board. 2026-11-18; Rev 2 with the top designator
+notes 2026-12-01 (board 9909beed: the sixteen 22 ohm SDRAM DQ series resistors R119-R134 around U3, R83 moved,
+U3's north silk edge gone and its south edge cut back to x 30.85-31.65 and 35.87-39.15, a 4.22 mm gap over the inner
+pads of R127-R130 and R132). READ-ONLY on every input.
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" -u tools/picture_dump.py     (refresh after any board change)
-    python tools/board_pictures.py
-        -> docs/pin_labels_proposal.png   top side: the silk as placed, red rings on X2 pins without a label
+    python tools/board_pictures.py [--notes]
+        -> docs/pin_labels_proposal.png   top side: the silk as placed, red rings on X2 pins without a label, a grey
+                                          note on every part (230 dpi, so the 0.21-0.30 mm notes stay legible)
         -> docs/pin_labels_bottom.png     bottom side seen from below (mirrored): which pin names fit on the bottom silk
+    --notes lists where each top designator note went. The run fails (exit 1) when a Top-side part has no note, and
+    then writes neither picture (both are saved only after every check has passed).
 
 Replaces the 2026-11-06/08 scratch scripts (pic_labels2.py and the bottom one), which drew a routing-stage model
 from before the micro-B X1, the side-entry X4 and the LTC3556 block. Same visual language: dark-green board, gold
@@ -17,6 +23,10 @@ Inputs
   the PcbDoc's Texts6       the silk texts (anchor, height, stroke, rotation), read here with olefile because KiCad
                             redraws Altium's stroke font in its own font (labels came out up to 0.41 mm east). The
                             PcbDoc's md5 must equal the dump's.
+  the PcbDoc's Arcs6        the overlay circles (the pin-1 / polarity dots: 16 on the top, U7's on the bottom), which
+                            the dump skips; drawn white like the overlay lines (2026-12-01 review: the pictures had
+                            left them out since they were added on 2026-11-20)
+  the PcbDoc's Board6       DATE, the board's own save date, for the captions (a file date changes on a checkout)
   vivado/asar_feather_pins.xdc  X2's CHAN nets -> Feather names; the other X2 names are checked against their nets
 
 Altium stroke font ink (checked against fabrication/..._2026-11-17_PROVISIONAL.zip asar_feather.GTO): every glyph
@@ -35,11 +45,27 @@ It must keep 0.15 mm from every copper pad on the bottom (through-hole rings and
 bottom part bodies, 0.30 mm from the board edge and 0.15 mm from the names already placed (west to east), and no
 other pad or body may sit between the name and its pin. Vias are not obstacles (tented). A pin whose name finds no
 spot gets a red ring.
+
+Top designator notes (2026-12-01, as the sister boards' ref_notes; board owner 2026-11-24: "add refdes on components
+on top, like you did on the bottom with U3, U7, U8 and U10"): every Top-side part carries a grey note, a note and
+never silk. The parts in TOP_NOTES keep their part-name note (U3 / SDRAM, X4 / S2B-PH-SM4-TB, ...) and get no second
+one. U10, BTN and RESET take their designator inside the body, as large as fits up to the bottom view's 0.62 mm (BTN
+and RESET above the actuator). Every other part (0201, 0402, 0603, the LEDs) and X2 (beside its pin 1) gets a small
+light-grey note beside it: 0.30 mm em (X2 0.45), smaller down to 0.21 mm only where nothing larger fits (on board
+9909beed: R122-R125 at 0.21 between U3 and R35, R16 at 0.27 against U1), on one of the part's four sides and facing
+it (the note's centre within the part's span), 0.04-0.38 mm from it (GAPS), 0.05 mm clear of every other body, pad,
+silk text, silk line, silk dot and red ring, 0.07 mm from other notes, 0.20 mm inside the board edge, and nearer its
+own part than any other part (the next part at least 1.3 times and 0.05 mm farther, searched as far out as that
+needs). The most constrained part goes first and takes its best spot (larger, nearer, roomier, centred, off the vias)
+that still leaves each neighbour a spot. A part with no such spot gets a note up to 2.6 mm out with a thin grey leader
+line that crosses nothing (none needed on board 9909beed); one with no note at all fails the run before either
+picture is written.
 """
 import argparse
 import collections
 import hashlib
 import json
+import math
 import os
 import re
 import struct
@@ -49,6 +75,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.font_manager import FontProperties  # noqa: E402
+from matplotlib.path import Path as MplPath  # noqa: E402
 from matplotlib.patches import Circle, FancyBboxPatch, PathPatch, Polygon, Rectangle  # noqa: E402
 from matplotlib.textpath import TextPath  # noqa: E402
 from matplotlib.transforms import Affine2D  # noqa: E402
@@ -87,6 +114,20 @@ X5_DEPTH = 4.25
 TOP_NOTES = {'U1': ('U1', 'XC7A35T'), 'U2': ('U2', 'FT2232HQ'), 'U3': ('U3', 'SDRAM'), 'U4': ('U4', 'FLASH'),
              'X1': ('X1', 'micro-B'), 'X4': ('X4', 'S2B-PH-SM4-TB'), 'X5': ('X5', 'STEMMA QT'), 'Q1': ('Q1',)}
 CLR_PAD, CLR_BODY, CLR_EDGE, CLR_LABEL, SLIDE_X, SLIDE_Y = 0.15, 0.10, 0.30, 0.15, 0.6, 1.5
+# top designator notes (ref_notes): sizes are the em in mm
+BIG_TOP = ('U10', 'BTN', 'RESET')                 # opaque bodies that take a note inside
+NOTE_IN_MAX, NOTE_IN_MIN = 0.62, 0.30              # inside a body: as large as fits, at most the bottom view's notes
+NOTE_SMALL = (0.30, 0.27, 0.24, 0.21)              # beside a small part: the largest that finds a clear spot
+NOTE_X2 = (0.45, 0.40, 0.35, 0.30)                 # the header's note, beside pin 1
+NOTE_SMALL_COLOUR, NOTE_ON_LIGHT, LEADER_COLOUR = '#bdbdbd', '#4a4a4a', '#8c8c8c'
+CLR_INK, CLR_NOTES, CLR_RIM = 0.05, 0.07, 0.20     # mm a note keeps from other ink, from other notes, from the edge
+CLR_OWN = 0.04                                     # mm a note keeps from its own part
+GAPS = (0.04, 0.06, 0.09, 0.13, 0.18, 0.24, 0.31, 0.38)  # mm from the part tried for a note beside it
+NEAR, LEADER_MAX = 0.40, 2.6                       # mm: farthest note beside a part (above GAPS) / end of a leader
+STEP, REACH = 0.02, 2.0                            # mm: spot step along a part's side; obstacle search radius
+ROOM, ROOM_NOTES = 0.25, 0.15                      # mm: a spot nearer than this to another part / note scores worse
+VIA_COST = 0.05                                    # score per top via dot under a note (it dims the grey text)
+TOP_DPI = 230                                      # the top picture's resolution (0.21-0.30 mm notes stay legible)
 
 
 # ----------------------------------------------------------------------------------------------- data
@@ -161,6 +202,52 @@ def read_texts(path, md5):
     for t in out:
         t['box'] = ink_box(t)
     return out
+
+
+def read_circles(path, md5):
+    """Overlay circles (the pin-1 / polarity dots), which the dump skips: [dict(side, owner, x, y, r, w)].
+    Arcs6 record: layer byte, component index at 7, centre x / y at 13 / 17, radius at 21, start / end angle
+    (doubles) at 25 / 33, width at 41; this board's origin is 0, 0, so these are board mm as the dump's."""
+    import olefile
+    if hashlib.md5(open(path, 'rb').read()).hexdigest() != md5:
+        raise SystemExit('%s changed since picture_dump.json: re-run tools/picture_dump.py' % path)
+    f = olefile.OleFileIO(path)
+    comps = []
+    for r in f.openstream('Components6/Data').read().decode('latin-1', 'replace').split(chr(0)):
+        if 'PATTERN=' in r:
+            comps.append(dict(x.split('=', 1) for x in r.strip('|').split('|') if '=' in x))
+    d = f.openstream('Arcs6/Data').read()
+    f.close()
+    out, i = [], 0
+    while i + 5 <= len(d):
+        n = struct.unpack('<I', d[i + 1:i + 5])[0]
+        b = d[i + 5:i + 5 + n]
+        i += 5 + n
+        if b[0] not in LAYER:
+            continue
+        comp = struct.unpack('<H', b[7:9])[0]
+        x, y, r, w = (struct.unpack('<i', b[k:k + 4])[0] * U for k in (13, 17, 21, 41))
+        a0, a1 = struct.unpack('<d', b[25:33])[0], struct.unpack('<d', b[33:41])[0]
+        owner = comps[comp].get('SOURCEDESIGNATOR', '?') if comp != 0xFFFF else ''
+        if abs(abs(a1 - a0) - 360) > 1e-6:                  # only full circles on this board
+            raise NotImplementedError('%s overlay arc %s (%g-%g deg): add partial-arc support' % (
+                LAYER[b[0]], owner, a0, a1))
+        out.append(dict(side=LAYER[b[0]], owner=owner, x=x, y=y, r=r, w=w))
+    return out
+
+
+def board_saved(path):
+    """The board's own save date (Board6 DATE, written M/D/YYYY by this Altium) as YYYY-MM-DD; the file's date when
+    the field is missing."""
+    import olefile
+    f = olefile.OleFileIO(path)
+    b6 = f.openstream('Board6/Data').read().decode('latin-1', 'replace')
+    f.close()
+    m = re.search(r'\|DATE=(\d{1,2})/(\d{1,2})/(\d{4})\|', b6)
+    if m:
+        return '%s-%02d-%02d' % (m.group(3), int(m.group(1)), int(m.group(2)))
+    print('WARNING: no DATE in Board6; the caption uses the file date')
+    return time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(path)))
 
 
 def extent(polys):
@@ -254,6 +341,304 @@ def note(ax, lines, box, hmax=0.9, hmin=0.32, color=GREY, z=9, rot=0):
             tr = tr.rotate_deg(90)
         ax.add_patch(PathPatch(tp.transformed(tr.translate(cx, cy)), fc=color, lw=0, zorder=z))
     return True
+
+
+# ----------------------------------------------------------------------------------------------- top designator notes
+def ink(s, em, rot=0):
+    """Note s at em (mm) as a path whose ink box starts at the origin: (path, ink width, ink height). rot 90 reads
+    bottom-to-top."""
+    tp = TextPath((0, 0), s, size=1, prop=FN)
+    e = tp.get_extents()
+    tr = Affine2D().translate(-e.x0, -e.y0).scale(em)
+    w, h = e.width * em, e.height * em
+    if rot:
+        tr = tr.rotate_deg(90).translate(h, 0)
+        w, h = h, w
+    return tp.transformed(tr), w, h
+
+
+def gap(a, b):
+    """Distance between boxes (x0, x1, y0, y1); 0 when they touch or overlap."""
+    dx = b[0] - a[1] if b[0] > a[1] else a[0] - b[1] if a[0] > b[1] else 0.0
+    dy = b[2] - a[3] if b[2] > a[3] else a[2] - b[3] if a[2] > b[3] else 0.0
+    return dx + dy if not (dx and dy) else math.hypot(dx, dy)
+
+
+def seg_gap(box, p, q):
+    """Distance from box (x0, x1, y0, y1) to the segment p-q; 0 when the segment enters the box."""
+    x0, x1, y0, y1 = box
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    t0, t1 = 0.0, 1.0                                    # Liang-Barsky clip: does the segment enter the box?
+    for pp, qq in ((-dx, p[0] - x0), (dx, x1 - p[0]), (-dy, p[1] - y0), (dy, y1 - p[1])):
+        if pp == 0:
+            if qq < 0:
+                break
+        else:
+            t = qq / pp
+            if pp < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+    else:
+        if t0 <= t1:
+            return 0.0
+    ll = dx * dx + dy * dy
+
+    def to_seg(x, y):
+        t = 0.0 if ll == 0 else min(1.0, max(0.0, ((x - p[0]) * dx + (y - p[1]) * dy) / ll))
+        return math.hypot(x - p[0] - t * dx, y - p[1] - t * dy)
+    return min(gap(box, (p[0], p[0], p[1], p[1])), gap(box, (q[0], q[0], q[1], q[1])),
+               *(to_seg(x, y) for x in (x0, x1) for y in (y0, y1)))
+
+
+def seg_seg(p, q, a, b):
+    """Distance between the segments p-q and a-b; 0 when they cross."""
+    def orient(u, v, w):
+        return (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0])
+    d1, d2, d3, d4 = orient(a, b, p), orient(a, b, q), orient(p, q, a), orient(p, q, b)
+    if ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0)) and d1 and d2 and d3 and d4:
+        return 0.0
+    return min(seg_gap((x, x, y, y), u, v) for (x, y), (u, v) in ((p, (a, b)), (q, (a, b)), (a, (p, q)), (b, (p, q))))
+
+
+def nearest(box, x, y):
+    """Point of box (x0, x1, y0, y1) nearest to (x, y)."""
+    return min(max(x, box[0]), box[1]), min(max(y, box[2]), box[3])
+
+
+def ref_notes(ax, D, parts, mine, labels, rings, named):
+    """Grey reference-designator notes on every Top-side part not in named (the parts that already carry a
+    part-name note), as the sister boards' ref_notes (2026-11-24, board owner: "add refdes on components on top, like
+    you did on the bottom with U3, U7, U8 and U10"). The rule is in the module docstring.
+    Returns ([(ref, how, box, em)], [refs with no note])."""
+    W, H = D['board']['w'], D['board']['h']
+    board = MplPath(D['board']['outline'])
+    hard, ext, feats = [], collections.defaultdict(list), collections.defaultdict(list)   # (box, owner)
+    for r, c in mine.items():
+        if c['body']:
+            hard.append((c['body'], r))
+            ext[r].append(c['body'])
+        if c.get('flange'):
+            hard.append((c['flange'], r))
+            ext[r].append(c['flange'])
+    for p in D['pads']:
+        if p['ref'] not in parts or not (p['side'] in ('top', 'both') or p['drill']):
+            continue
+        r = p['drill'] / 2
+        b = extent(p['poly']) if p['poly'] else [p['x'] - r, p['x'] + r, p['y'] - r, p['y'] + r]
+        hard.append((b, p['ref']))
+        ext[p['ref']].append(b)
+    for t in labels:                                     # silk texts
+        hard.append((t['box'], None))
+    for x, y in rings:                                   # red rings (radius 1.0, 1.6 pt line)
+        hard.append(([x - 1.06, x + 1.06, y - 1.06, y + 1.06], 'X2'))
+    lines = [((s['x1'], s['y1']), (s['x2'], s['y2']), s['w'] / 2) for s in D['silk'] if s['side'] == 'top']
+    lines += [((c['x'], c['y']), (c['x'], c['y']), c['r'] + c['w'] / 2) for c in D['circles'] if c['side'] == 'top']
+    vias =[[v['x'] - v['size'] * 0.36, v['x'] + v['size'] * 0.36, v['y'] - v['size'] * 0.36,
+             v['y'] + v['size'] * 0.36] for v in D['vias'] if v['top']]
+    for r, c in mine.items():                            # what is drawn inside a body
+        b = c['body']
+        if not b:
+            continue
+        p1 = [p for p in c['pads'] if p['pad'] == PIN1.get(r)]
+        if p1 and c['footprint'] in PKG:                 # pin-1 dot (as draw_side)
+            m = min(0.9, (b[1] - b[0]) / 4, (b[3] - b[2]) / 4)
+            px, py = min(max(p1[0]['x'], b[0] + m), b[1] - m), min(max(p1[0]['y'], b[2] + m), b[3] - m)
+            rr = min(0.3, m * 0.6)
+            feats[r].append([px - rr, px + rr, py - rr, py + rr])
+        if r in ('BTN', 'RESET'):                        # actuator, radius 0.8
+            cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
+            feats[r].append([cx - 0.8, cx + 0.8, cy - 0.8, cy + 0.8])
+    placed, leaders, out = [], [], {}
+
+    def on_board(b):
+        m = CLR_RIM
+        if b[0] < m or b[1] > W - m or b[2] < m or b[3] > H - m:
+            return False
+        if (b[0] >= 3 and b[1] <= W - 3) or (b[2] >= 3 and b[3] <= H - 3):   # clear of the rounded corners
+            return True
+        return all(board.contains_point(q) for q in ((b[0] - m, b[2] - m), (b[1] + m, b[2] - m), (b[0] - m, b[3] + m),
+                                                     (b[1] + m, b[3] + m)))
+
+    def near(b, pool, reach=3.0):
+        return [o for o in pool if gap(b, o[0]) < reach]
+
+    def static_ok(b, ref, skip_own=False, local=None):
+        """Clear of every hard obstacle (bodies, pads, silk) and the board edge; its own part's body and pads by
+        CLR_OWN, or not at all with skip_own (a note inside the body)."""
+        if not on_board(b):
+            return False
+        x0, x1, y0, y1 = b[0] - CLR_INK, b[1] + CLR_INK, b[2] - CLR_INK, b[3] + CLR_INK
+        for o, owner in (local if local is not None else hard):
+            if o[0] >= x1 or o[1] <= x0 or o[2] >= y1 or o[3] <= y0:          # far: no need to measure
+                continue
+            if owner == ref and (skip_own or gap(b, o) > CLR_OWN - 1e-6):
+                continue
+            if gap(b, o) < CLR_INK - 1e-6:
+                return False
+        return all(seg_gap(b, p, q) >= CLR_INK + hw for p, q, hw in lines if gap(b, [min(p[0], q[0]), max(p[0], q[0]),
+                   min(p[1], q[1]), max(p[1], q[1])]) < CLR_INK + hw + 0.01)
+
+    def dynamic_ok(b):
+        return all(gap(b, o) > CLR_NOTES - 1e-6 for o in placed) and \
+            all(seg_gap(b, p, q) >= CLR_INK for p, q in leaders)
+
+    def unambiguous(b, ref, own, others):
+        """Nearer its own part than any other part (others: [(box, owner)] near it), by a clear margin:
+        (distance to its own part, to the nearest other part capped at ROOM for the score), or None. The other
+        parts are searched out to the margin itself (up to 1.3 * NEAR), not just ROOM (2026-12-01 review: capped at
+        ROOM, no spot past 0.19 mm could ever pass)."""
+        d = min(gap(b, o) for o in own)
+        if d > NEAR:
+            return None
+        lim = max(1.3 * d, d + 0.05) - 1e-6
+        m = max(ROOM, lim) + 0.01
+        x0, x1, y0, y1 = b[0] - m, b[1] + m, b[2] - m, b[3] + m
+        dmin = min([gap(b, o) for o, r2 in others if not (o[0] >= x1 or o[1] <= x0 or o[2] >= y1 or o[3] <= y0)],
+                   default=math.inf)
+        return None if dmin < lim else (d, min(dmin, ROOM))
+
+    def put(ref, how, box, em, rot, colour, leader=None):
+        path, w, h = ink(ref, em, rot)
+        ax.add_patch(PathPatch(path.transformed(Affine2D().translate(box[0], box[2])), fc=colour, lw=0, zorder=9))
+        if leader:
+            ax.plot([leader[0][0], leader[1][0]], [leader[0][1], leader[1][1]], color=LEADER_COLOUR, lw=0.5,
+                    solid_capstyle='butt', zorder=8.9)
+            ax.add_patch(Circle(leader[0], 0.045, fc=LEADER_COLOUR, lw=0, zorder=8.9))
+            leaders.append(leader)
+        placed.append(box)
+        out[ref] = (ref, how, [round(v, 3) for v in box], em)
+
+    todo = sorted(r for r in mine if r not in named)
+
+    # 1. inside: a part drawn with an opaque body that fits a note of NOTE_IN_MIN (U10, the buttons); else beside
+    inside = [r for r in todo if mine[r]['body'] and r in BIG_TOP]
+    for r in inside:
+        b = mine[r]['body']
+        bw, bh = b[1] - b[0], b[3] - b[2]
+        rot = 90 if bh > 1.4 * bw else 0
+        cx, cy = (b[0] + b[1]) / 2, (b[2] + b[3]) / 2
+        local = near(b, hard)
+        best = None
+        em = NOTE_IN_MAX
+        while em >= NOTE_IN_MIN - 1e-9 and not best:
+            _, w, h = ink(r, em, rot)
+            ni, nj = int(bw / 0.1) + 1, int(bh / 0.1) + 1
+            for i in range(-ni, ni + 1):
+                for j in range(-nj, nj + 1):
+                    x0, y0 = cx - w / 2 + i * 0.05, cy - h / 2 + j * 0.05
+                    nb = [x0, x0 + w, y0, y0 + h]
+                    if nb[0] < b[0] + 0.12 or nb[1] > b[1] - 0.12 or nb[2] < b[2] + 0.12 or nb[3] > b[3] - 0.12:
+                        continue
+                    if any(gap(nb, f) < CLR_INK for f in feats[r]) or not static_ok(nb, r, True, local) or \
+                            not dynamic_ok(nb):
+                        continue
+                    score = math.hypot(i, j) - (0.5 if j > 0 else 0)     # centred; above an actuator before below
+                    if not best or score < best[0]:
+                        best = (score, nb)
+            if not best:
+                em = round(em - 0.02, 3)
+        if best:
+            put(r, 'inside', best[1], em, rot, NOTE_ON_LIGHT if r in ('BTN', 'RESET') else GREY)
+
+    # 2. beside: a small note next to the part, facing it (its centre within the part's span) and nearer to it than
+    #    to any other part; the most constrained part first, each taking its best spot that leaves its neighbours one
+    cands, owns, boxes = {}, {}, {}
+    for r in todo:
+        if r in out:
+            continue
+        c = mine[r]
+        if r == 'X2':                                    # the header: beside pin 1
+            own = [extent(p['poly']) for p in c['pads'] if p['pad'] == '1']
+            ems = NOTE_X2
+        else:
+            own = ext[r]
+            ems = NOTE_SMALL
+        owns[r] = own
+        u = [min(o[0] for o in own), max(o[1] for o in own), min(o[2] for o in own), max(o[3] for o in own)]
+        cx, cy = (u[0] + u[1]) / 2, (u[2] + u[3]) / 2
+        local = near(u, hard, REACH)
+        others = [(o, r2) for r2, bx in ext.items() if r2 != r for o in bx if gap(u, o) < REACH]
+        lv = near(u, [(v, None) for v in vias], REACH)
+        cs = []
+        for k, em in enumerate(ems):
+            for rot in (0, 90):
+                _, w, h = ink(r, em, rot)
+                xs = [u[0] + STEP * i - w / 2 for i in range(int((u[1] - u[0]) / STEP) + 1)] + [cx - w / 2]
+                ys = [u[2] + STEP * i - h / 2 for i in range(int((u[3] - u[2]) / STEP) + 1)] + [cy - h / 2]
+                for d in GAPS:
+                    spots = [('W', u[0] - d - w, y0) for y0 in ys] + [('E', u[1] + d, y0) for y0 in ys] + \
+                            [('N', x0, u[3] + d) for x0 in xs] + [('S', x0, u[2] - d - h) for x0 in xs]
+                    for side, x0, y0 in spots:
+                        nb = [x0, x0 + w, y0, y0 + h]
+                        if not static_ok(nb, r, False, local):
+                            continue
+                        dd = unambiguous(nb, r, own, others)
+                        if dd is None:
+                            continue
+                        off = abs((x0 + w / 2 - cx) if side in 'NS' else (y0 + h / 2 - cy))
+                        score = 0.12 * k + dd[0] + 0.5 * (ROOM - dd[1]) + 0.06 * (rot == 90) + 0.1 * off + \
+                            VIA_COST * sum(gap(nb, v[0]) == 0 for v in lv)
+                        cs.append((round(score, 4), side, nb, em, rot))
+        cands[r] = sorted(cs, key=lambda q: (q[0], q[1], q[2]))
+        boxes[r] = u
+    alive = dict(cands)
+    stuck = set()                                        # no spot beside: a leader (step 3)
+    while alive:
+        r = min(alive, key=lambda q: (len(alive[q]), q))
+        if not alive[r]:
+            stuck.add(r)
+            del alive[r]
+            continue
+        hood = [o for o in alive if o != r and alive[o] and gap(alive[r][0][2], alive[o][0][2]) < 3]
+        near_notes = [o for o in placed if gap(o, boxes[r]) < 2]
+        alive[r].sort(key=lambda q: q[0] + 0.5 * max(0.0, ROOM_NOTES - min([gap(q[2], o) for o in near_notes] +
+                                                                           [ROOM_NOTES])))
+        pick = alive[r][0]
+        for q in alive[r]:                               # the best spot that leaves every neighbour a spot
+            if all(any(gap(q[2], s[2]) > CLR_NOTES - 1e-6 for s in alive[o]) for o in hood):
+                pick = q
+                break
+        put(r, 'beside', pick[2], pick[3], pick[4], NOTE_SMALL_COLOUR)
+        del alive[r]
+        for o in alive:
+            if alive[o] and gap(boxes[o], pick[2]) < 2.5:
+                alive[o] = [s for s in alive[o] if gap(s[2], pick[2]) > CLR_NOTES - 1e-6]
+    left = stuck
+
+    # 3. leader: a note further out with a thin grey line to the part; note and line cross nothing
+    for r in sorted(left):
+        own = owns[r]
+        u = boxes[r]
+        cx, cy = (u[0] + u[1]) / 2, (u[2] + u[3]) / 2
+        local = near(u, hard, LEADER_MAX + 2)
+        others = [(o, r2) for r2, bx in ext.items() if r2 != r for o in bx if gap(u, o) < LEADER_MAX + 2]
+        best = None
+        for k, em in enumerate((NOTE_X2 if r == 'X2' else NOTE_SMALL)[:2]):
+            for rot in (0, 90):
+                _, w, h = ink(r, em, rot)
+                for a in range(0, 360, 10):
+                    for dist in (0.5, 0.7, 0.9, 1.2, 1.5, 1.9, 2.3, LEADER_MAX):
+                        x, y = cx + dist * math.cos(math.radians(a)), cy + dist * math.sin(math.radians(a))
+                        nb = [x - w / 2, x + w / 2, y - h / 2, y + h / 2]
+                        if gap(nb, u) < 0.3 or not static_ok(nb, r, False, local) or not dynamic_ok(nb):
+                            continue
+                        if any(gap(nb, o) < 0.1 for o, r2 in others):
+                            continue
+                        p0 = nearest(u, x, y)
+                        q0 = nearest(nb, *p0)
+                        if not all(seg_gap(o, p0, q0) >= 0.03 for o, owner in local if owner != r) or \
+                                not all(seg_gap(o, p0, q0) >= 0.03 for o in placed) or \
+                                not all(seg_seg(p0, q0, a0, b0) >= 0.03 + hw for a0, b0, hw in lines) or \
+                                not all(seg_seg(p0, q0, a0, b0) >= 0.05 for a0, b0 in leaders):
+                            continue
+                        score = math.hypot(q0[0] - p0[0], q0[1] - p0[1]) + 0.3 * k + 0.1 * (rot == 90)
+                        if not best or score < best[0]:
+                            best = (score, nb, em, rot, (p0, q0))
+        if best:
+            put(r, 'leader', best[1], best[2], best[3], NOTE_SMALL_COLOUR, best[4])
+            left.discard(r)
+    return [out[r] for r in sorted(out)], sorted(left | (set(todo) - set(out)))
 
 
 # ----------------------------------------------------------------------------------------------- one side
@@ -381,20 +766,34 @@ def draw_side(ax, D, parts, names, side, labels, pts_per_mm):
         if s['side'] == side:
             ax.plot([vx(s['x1']), vx(s['x2'])], [s['y1'], s['y2']], color=SILK, lw=s['w'] * pts_per_mm,
                     solid_capstyle='round', zorder=8)
+    for c in D['circles']:                               # pin-1 dots: a ring whose stroke fills it is a dot
+        if c['side'] == side:
+            if c['w'] >= 2 * c['r']:
+                ax.add_patch(Circle((vx(c['x']), c['y']), c['r'] + c['w'] / 2, fc=SILK, lw=0, zorder=8))
+            else:
+                ax.add_patch(Circle((vx(c['x']), c['y']), c['r'], fc='none', ec=SILK, lw=c['w'] * pts_per_mm,
+                                    zorder=8))
     for t in labels:
         text_in_box(ax, t['text'], vbox(t['box']), t['rot'])
 
     # notes
+    done = {t['pin'] for t in labels if t.get('pin')}
+    refs = None
     if side == 'top':
+        named = set()                                    # parts whose part-name note was drawn
         for r, lines in TOP_NOTES.items():
             if r in mine and mine[r]['body']:
                 b = vbox(mine[r]['body'])
                 if r == 'X4':                            # between the pad notch and the mouth
                     b = [b[0], b[1], b[2] + 1.75, b[3] - 3.3]
                 if r == 'X5':
-                    note(ax, lines, b, hmax=0.75, rot=90)
+                    ok = note(ax, lines, b, hmax=0.75, rot=90)
                 else:
-                    note(ax, lines, b, hmax=0.95 if r[0] == 'U' else 0.7)
+                    ok = note(ax, lines, b, hmax=0.95 if r[0] == 'U' else 0.7)
+                if ok:
+                    named.add(r)
+        rings = [(p['x'], p['y']) for p in parts['X2']['pads'] if p['pad'] and int(p['pad']) not in done]
+        refs = ref_notes(ax, D, parts, mine, labels, rings, named) + (named,)
     else:
         for r, c in mine.items():
             if c['body']:
@@ -404,7 +803,6 @@ def draw_side(ax, D, parts, names, side, labels, pts_per_mm):
                 note(ax, (r,), b, hmax=0.62, hmin=0.4, rot=0 if b[1] - b[0] >= b[3] - b[2] else 90)
 
     # red rings on X2 pins without a label on this side
-    done = {t['pin'] for t in labels if t.get('pin')}
     missing = []
     for p in sorted((q for q in parts['X2']['pads'] if q['pad']), key=lambda q: vx(q['x'])):
         n = int(p['pad'])
@@ -414,7 +812,7 @@ def draw_side(ax, D, parts, names, side, labels, pts_per_mm):
         ny = H + 0.75 if p['y'] > H / 2 else -0.75
         ax.text(vx(p['x']), ny, names[n], ha='center', va='center', fontsize=9, color=NOTE, zorder=9)
         missing.append(names[n])
-    return missing
+    return missing, refs
 
 
 # ----------------------------------------------------------------------------------------------- labels
@@ -485,16 +883,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dump', default=DUMP)
     ap.add_argument('--pcb', default=PCB)
+    ap.add_argument('--notes', action='store_true', help='list where each top designator note went')
     a = ap.parse_args()
     D = json.load(open(a.dump))
     texts = read_texts(a.pcb, D['board']['md5'])
+    D['circles'] = read_circles(a.pcb, D['board']['md5'])
+    saved = board_saved(a.pcb)
     names = pin_names(D)
     parts = parts_and_bodies(D)
     md5 = D['board']['md5'][:8]
     W, H = D['board']['w'], D['board']['h']
 
-    def figure(xr, yr):
-        fig = plt.figure(figsize=(13, 6.6), dpi=115, facecolor='white')
+    def figure(xr, yr, dpi=115):
+        fig = plt.figure(figsize=(13, 6.6), dpi=dpi, facecolor='white')
         ax = fig.add_axes([0.01, 0.01, 0.98, 0.91])
         for s in ax.spines.values():
             s.set_visible(False)
@@ -508,29 +909,41 @@ def main():
         return fig, ax, bb.width / fig.dpi * 72 / (xr[1] - xr[0])
 
     top = top_labels(texts, names)
-    fig, ax, ppm = figure((-1.6, W + 0.9), (-1.5, H + 0.9))
-    miss_top = draw_side(ax, D, parts, names, 'top', top, ppm)
-    saved = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(a.pcb)))   # was a fixed 2026-11-18 until 11-20
-    ax.set_title('Asar A7 top side, to scale (board %s, saved %s). White: silk as placed. Red rings: pins with no '
-                 'label (red names are notes). Grey: notes, not silk.' % (md5, saved), fontsize=9.5, loc='left')
-    fig.savefig(OUT_TOP, facecolor='white')
-    plt.close(fig)
+    fig_top, ax, ppm = figure((-1.6, W + 0.9), (-1.5, H + 0.9), TOP_DPI)
+    miss_top, (notes, no_note, named) = draw_side(ax, D, parts, names, 'top', top, ppm)
+    ax.set_title('Asar A7 Rev 2 top, to scale (board %s, saved %s). White: silk as placed. Red rings: pins with no '
+                 'label (red names are notes). Grey: part names and designators, notes, not silk.' % (md5, saved),
+                 fontsize=9.5, loc='left')
+
+    print('board', D['board']['md5'], 'saved', saved)
+    print('top: %d silk texts, %d silk dots; unlabelled X2 pins: %s' % (
+        len(top), sum(c['side'] == 'top' for c in D['circles']), ' '.join(miss_top) or 'none'))
+    tops = sorted(r for r, c in parts.items() if c['side'] == 'top')
+    how = collections.Counter(n[1] for n in notes)
+    print('top: %d parts: %d with a part-name note (%s), %d designator notes (%s)' % (
+        len(tops), len(named), ' '.join(sorted(named)), len(notes),
+        ', '.join('%d %s' % (v, k) for k, v in sorted(how.items()))))
+    if a.notes:
+        for r, h, b, em in notes:
+            print('  %-6s %-7s em %.2f  x %.3f-%.3f  y %.3f-%.3f' % (r, h, em, b[0], b[1], b[2], b[3]))
+    unlabelled = sorted((set(tops) - named - {n[0] for n in notes}) | set(no_note))
+    if unlabelled:                                       # before any picture is written
+        plt.close(fig_top)
+        raise SystemExit('FAIL: top parts without a note: %s (no picture written)' % ' '.join(unlabelled))
 
     bot = bottom_labels(D, parts, names, top)
-    fig, ax, ppm = figure((-0.9, W + 1.6), (-1.5, H + 1.5))
-    miss_bot = draw_side(ax, D, parts, names, 'bottom', bot, ppm)
-    ax.set_title('Asar A7 bottom, seen from below (mirrored), to scale (board %s). White names: pins that fit '
-                 '(proposal, not on the board); ticks at U8, JP4: real silk. Red rings: no room. Grey: designators.'
-                 % md5, fontsize=9, loc='left')
-    fig.savefig(OUT_BOTTOM, facecolor='white')
-    plt.close(fig)
-
-    print('board', D['board']['md5'])
-    print('top: %d silk texts; unlabelled X2 pins: %s' % (len(top), ' '.join(miss_top) or 'none'))
+    fig_bot, ax, ppm = figure((-0.9, W + 1.6), (-1.5, H + 1.5))
+    miss_bot, _ = draw_side(ax, D, parts, names, 'bottom', bot, ppm)
+    ax.set_title('Asar A7 Rev 2 bottom from below (mirrored), to scale (board %s, saved %s). White: pin names that fit '
+                 '(proposal only); U7 dot, U8, JP4 ticks: real silk. Red rings: no room. Grey: designators.'
+                 % (md5, saved), fontsize=9, loc='left')
     print('bottom: names that fit:', ' '.join('%s(%+.1f,%.1f)' % (t['text'], t['dx'], t['dy']) for t in bot))
     print('bottom: no room:', ' '.join(miss_bot) or 'none')
-    print(OUT_TOP)
-    print(OUT_BOTTOM)
+
+    for fig, out in ((fig_top, OUT_TOP), (fig_bot, OUT_BOTTOM)):   # both drawn and checked: now write them
+        fig.savefig(out, facecolor='white')
+        plt.close(fig)
+        print(out)
 
 
 if __name__ == '__main__':

@@ -61,6 +61,21 @@ Schematic change, 2026-11-28, `tools/dq_series_r_sch.py` (port of the no-PMOD to
   nets; the only differences are the 16 Dn nets, which each split into `Dn = Rn-2 + U1 ball` and
   `SDRAM-Dn = Rn-1 + U3 ball`. No other net changed.
 
+Schematic redraw, 2026-12-01, `tools/dq_series_r_inline.py`, backup `backups/asar_a7_3.SchDoc.pre-inline-r` (MD5
+`8434dd87`, the sheet as `dq_series_r_sch.py` left it). The grid above sat outside the sheet's frame (x 1020) and the
+sheet itself (x 1063), so the first Smart PDF printed it off the sheet; the owner asked for the resistors "connected to
+U3, like you did on fab b and no pmod" (`Zulu_A7_no_pmod/Rev_2/tools/sheet3_u3_layout.py`, same U3 box):
+- each U3 DQ pin (hot end x 895) is wired to pin 1 of its resistor (centre x 975), the SDRAM-Dn label on that wire at
+  x 901; pin 2 (x 985) carries a stub and the Dn label at x 995; LDQM / UDQM are wired out to labels at x 995;
+- the resistors are translated only; each "22" comment is hidden (at 20-unit pitch it ran into the next row) and the
+  designator moved 4 units left; a 3-line caption under the C3-C9 note gives the value, MPN, pin-1 rule and SI pointer;
+- deleted: the 18 old 10-unit stubs and their labels, the grid's 32 wires and 32 labels and its 2-line caption (102
+  records); added 71; 17900 -> 17869 records, Weight 17868; frame and sheet size unchanged; MD5 `d6ee5324`.
+- Sheet nets identical (the tool's own check) and the project netlist from `tools/sch_netlist.py` byte-identical before
+  and after. The assembly BOM, CPL and notes regenerate byte-identical (the hidden comment still carries "22").
+- `asar_feather_schematic.pdf` re-exported 2026-12-01 20:40 (Smart PDF, the 7 sheets; the board page was left out
+  because Altium's PCB printout raised an access violation in ADVPCB.DLL twice that session).
+
 ## 3. Layout story
 
 ### 3.1 Rounds
@@ -413,6 +428,7 @@ gate audit (`apply/review2_gates/`). Board and engineering verdicts: **PASS, fit
 - **U3 PcbLib footprint not updated**: never Update-from-library U3 (§3.3).
 - ~~`tools/pad_gate.py` still has the corner bug~~ gate fixes applied 2026-11-30 (§5.1); `r3_final/gates.sh` still needs
   `--pads model_parts.json` on its hole_gate line before a re-run.
-- `asar_feather_schematic.pdf` (2026-11-11) predates this change.
+- ~~`asar_feather_schematic.pdf` (2026-11-11) predates this change.~~ Re-exported 2026-12-01 with the resistors
+  inline on U3 (§2); 7 pages, without the board page.
 - The ECO's unrelated drift rows (design-item IDs, U1 GATE / JP3 / JP4 NOTE, net-class and diff-pair removals,
   component-class members) stay unapplied.
