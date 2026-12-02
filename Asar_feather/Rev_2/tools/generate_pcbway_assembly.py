@@ -16,6 +16,9 @@ X4 is now JST S2B-PH-SM4-TB at the Adafruit Feather position and U10 moved to (5
 2026-11-17: re-issued for the X1 USB-C -> micro-B conversion (board MD5 295cdfc5): X1 is now an Amphenol ICC
 10118193-0001LF micro-USB B (LCSC C132562, two shell legs in plated 0.50 x 1.20 mm slots, no pegs), R27/R28 (the
 USB-C CC pull-downs) are gone, Q1 moved 1.46 mm east (clear of X4's rear leg).
+2026-12-01: Rev 2 release (board MD5 9909beed): the SDRAM DQ series resistors R119-R134 (22 ohm 0201, Yageo
+RC0201FR-0722RL; R83 moved for them), R80 and C168 moved 0.04 mm for PCBWay's non-plated hole limits, and the
+1080 outer prepreg.
 
 ORIGIN: copied 2026-11-11 from Zulu_A7_Fab_B/tools/generate_jlcpcb_assembly.py (PCBWay mode only) and
 retargeted to the Asar Feather. Changes from Fab B: the board constants; the Asar parts (micro-USB B X1 with
@@ -54,7 +57,7 @@ from pcbway_inputs import LAYER, U, kvs
 # ---- Asar Feather board-specific constants (2026-11-11) ----
 RELEASE_PREFIX = "Asar_Feather"
 RELEASE_NAME = "Asar Feather"
-RELEASE_DATE = "2026-11-28"
+RELEASE_DATE = "2026-12-01"    # Rev 2: series R R119-R134, NPTH fix (R80, C168 moved), 1080 outer prepreg
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
@@ -757,8 +760,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "",
         "PROVISIONAL STATUS",
         "This release is provisional. You answered our enquiry about laser via-in-pad",
-        "under a 0.5 mm BGA and 3/3 mil design rules on 2026-11-16; we are waiting for",
-        "your answers to our follow-up questions of the same date. Please quote",
+        "under a 0.5 mm BGA and 3/3 mil design rules on 2026-11-16 and our follow-up",
+        "questions on 2026-11-30; this release applies those answers. Please quote",
         "it and raise engineering queries, but do not start production until we have",
         "confirmed the points below in writing. The fabrication notes",
         f"({FAB_NOTES}) restate the full list; the counts below are",
@@ -794,13 +797,14 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"vias, {stacked['L2_L5_sites']} L2-to-L5 columns ({stacked['L2_L5_full_top_bottom']} running "
         "Top to Bottom); no mechanical L2-L5 drill.",
         f"F. Mechanical vias as drawn (buried 0.15 / 0.27 mm, through 0.20 / 0.35 mm), not enlarged; "
-        f"smallest hole-to-hole edge gap {hole_gap:.3f} mm; hole wall to other-net copper "
+        f"smallest hole-to-hole edge gap {hole_gap:.3f} mm; hole wall to other-net tracks "
         f"{hw['laser']['gap']:.3f} mm (laser), {hw['buried']['gap']:.3f} mm (buried), "
-        f"{hw['through_via']['gap']:.3f} mm (through); non-plated hole to track "
+        f"{hw['through_via']['gap']:.3f} mm (through), to the L2/L5 pours at least 0.151 mm (laser) "
+        f"and 0.250 mm (through); non-plated hole to track "
         f"{facts['npth_to_track']['gap']:.3f} mm.",
         "G. Plane webs: the L2 ground plane keeps copper strips of about 0.09 mm between adjacent "
-        "via-in-pad balls under U1 (measured for the enquiry, none under 0.0762 mm; not re-measured on "
-        "this board). No connection depends on them: you may clear any strip below your minimum.",
+        "via-in-pad balls under U1 (measured for the enquiry and re-checked on this board's L2 Gerber: "
+        "none under 0.0762 mm, the narrowest 0.0764 mm). No connection depends on them: you may clear any strip below your minimum.",
         "If any of A-G changes, this assembly release is re-issued.",
         "",
         "UPLOAD SET",
@@ -857,8 +861,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"U10 {mpn['U10']} TDFN-8 (top).",
         f"Smallest package 0201: {n0201} parts ({top0201} on top).",
         f"Board: {BOARD_WIDTH:.2f} x {BOARD_HEIGHT:.2f} mm (Adafruit Feather outline), six-layer two-step "
-        f"sequential HDI, finished {FINISHED_THICKNESS} on the stack you agreed for the earlier Zulu A7 HDI "
-        f"order with 1080 outer prepregs ({FAB_NOTES}).",
+        f"sequential HDI, finished {FINISHED_THICKNESS}: the stack you agreed for the earlier Zulu A7 HDI "
+        f"order, with 1080 instead of 3313 for the two outer prepregs ({FAB_NOTES}).",
         "",
         "VIA-IN-PAD AND ASSEMBLY",
         "Via-in-pad is used throughout this board, by design (see PROVISIONAL STATUS A and D):",
@@ -961,6 +965,13 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"- U2 ({mpn['U2']}, QFN-64), U4 ({mpn['U4']}, WSON-8) and U10",
         f"  ({mpn['U10']}, TDFN-8): their exposed-pad lands have no net; the paste",
         "  layer prints them 1:1. Please apply your windowpane reduction.",
+        "- R119-R134 (22 ohm 0201, top side): the SDRAM data series resistors, around",
+        "  U3 (rows north and south, three to the west); the closest pad edges are",
+        "  0.14-0.15 mm from U3's body. Their",
+        "  designators are hidden on the silkscreen; the top drawing and the CPL give",
+        "  their positions. U3 may shadow their U3-side fillets from AOI: inspect",
+        "  them by X-ray with U3 or by angled AOI. To rework U3, remove the",
+        "  neighbouring 0201s first.",
         f"- U8 ({mpn['U8']}, Analog Devices, bottom side): QFN-28 4 x 5 mm, 0.5 mm",
         "  pitch, exposed pad (pin 29) to GND. Pin 1 per the drawing's red dot and",
         "  the silkscreen tick west of pad 1.",
@@ -1068,7 +1079,7 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
                      fontsize=18, fontname="hebo", color=(0.08, 0.10, 0.14))
     view_note = "MIRRORED - viewed from bottom" if side == "Bottom" else "Viewed from top"
     page.insert_text((42, 57), f"{view_note}; dimensions and coordinate grid in millimetres; "
-                     f"release {RELEASE_DATE}, provisional pending PCBWay's via-in-pad answers",
+                     f"release {RELEASE_DATE}, provisional pending PCBWay's written confirmation of the assembly notes' points A-G",
                      fontsize=9, color=(0.25, 0.28, 0.32))
     plot = fitz.Rect(52, 78, page.rect.width - 42, page.rect.height - 58)
     x0, y0, x1, y1 = region

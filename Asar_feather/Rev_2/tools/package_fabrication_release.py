@@ -5,8 +5,8 @@ Asar A7 Feather PCBWay fabrication ZIP.
     python tools/package_fabrication_release.py
 
 Adapted from Zulu_A7_Fab_B/tools/package_fabrication_release.py.  The expected
-drill counts below are the Altium export of 2026-11-27 15:52:40
-(asar_feather.DRR / .LDP, after the DONE / UART LED port, docs/led_port.md);
+drill counts below are the Rev 2 Altium export of 2026-12-01 17:26:32
+(asar_feather.DRR / .LDP: series R R119-R134, NPTH clearance, 1080 outer prepreg);
 every other figure in the notes is measured from the
 PcbDoc, the drill files and the mask Gerbers by tools/fab_facts.py at run time,
 except the release-history sentences (the "replaces" paragraph and Q8's "earlier
@@ -14,8 +14,9 @@ releases" figure), which describe the pinned board and are updated by hand.
 The script never regenerates CAM outputs and never touches Altium; it fails if
 any input is missing, empty, older than the PcbDoc, or does not match.
 
-The release is PROVISIONAL until PCBWay answers docs/pcbway_vip_enquiry.md and
-the follow-up in docs/pcbway_vip_reply_2026-11-16.md.
+The release is PROVISIONAL until PCBWay confirms the numbered items on this
+data (docs/pcbway_vip_enquiry.md; they answered the enquiry on 2026-11-16 and
+the follow-up on 2026-11-30, docs/npth_fix.md and docs/outer_prepreg.md).
 """
 
 import argparse
@@ -41,7 +42,12 @@ PCB = os.path.join(PROJECT, "asar_feather.PcbDoc")
 DRC = os.path.join(OUTPUTS, "Design Rule Check - asar_feather.drc")
 DEFAULT_NOTE = os.path.join(FABRICATION, "Asar_Feather_PCBWay_FAB_NOTES.txt")
 DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_VIA_IN_PAD.csv")
-# asar_feather.PcbDoc with the Top silkscreen labels DONE (above LD5) and RXTX (west of LD6) at 0.8 / 0.15 mm
+# Rev 2 (2026-12-01): asar_feather.PcbDoc with the 1080 outer prepreg and the USB pair at 0.10 mm
+# (docs/outer_prepreg.md), saved 2026-12-01 17:23:25, DRC 0/0 at 17:24:06 (36 rules), 1357 microvias. Before it on
+# Rev 2: the NPTH clearance fix (docs/npth_fix.md) saved 11:02:05, MD5 f1e83dd5; the SDRAM DQ series resistors
+# R119-R134 (docs/dq_series_resistors.md) saved 2026-11-30 18:46:59, MD5 267a1388; both started from the 2026-11-28
+# Rev 1 release board below (MD5 6169774b).
+# Rev 1: asar_feather.PcbDoc with the Top silkscreen labels DONE (above LD5) and RXTX (west of LD6) at 0.8 / 0.15 mm
 # (docs/led_labels.md; top silkscreen only, copper identical), saved 2026-11-28 09:10:42, DRC 0/0 at 09:10:57.
 # Before it: the DONE LED LD5 + R135 and the UART activity LED LD6 + R136 (docs/led_port.md) and R4's
 # SPEC/NOTE parameters corrected (G+H are the DONE pull-up, not spare; no geometry change; NOTE second pass after
@@ -61,10 +67,10 @@ DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_VIA_IN_PAD.csv")
 #  X4 side-entry conversion 2026-11-16 15:31:03: SHA-256 2029B59E...6BA, MD5 5a39625c;
 #  NPTH clearance fix 2026-11-16 09:32:36: SHA-256 0B547312...98D3, MD5 f8dba4ec;
 #  2026-11-11 release: SHA-256 4A9A9714...BBA1D, MD5 d22906e1; 2026-11-11 15:16 save: MD5 e214e57b)
-EXPECTED_PCB_SHA256 = "6A294CC70339C575FE10ED5E5CB9B89C9E2EFA1D13B3D355DD9E95DB9C7B8C5B"
-EXPECTED_PCB_MD5 = "6169774b4ead5c026696c608dab7d9af"
-REVISION = "Asar A7 Feather"
-RELEASE_DATE = "2026-11-28"
+EXPECTED_PCB_SHA256 = "34BB7BCD406BC31F5970AC6598E877325801FF86C97357B841469173380BD774"
+EXPECTED_PCB_MD5 = "9909beed237b728ac3dc660937cf36c7"
+REVISION = "Asar A7 Feather Rev 2"
+RELEASE_DATE = "2026-12-01"
 DEFAULT_ARCHIVE = os.path.join(FABRICATION, "Asar_Feather_PCBWay_Fabrication_%s_PROVISIONAL.zip" % RELEASE_DATE)
 # order/quote numbers never go into a packaged file name or the note (public repo). The number itself stays out of
 # this file: SHA-256 of each order number, matched against every token that looks like a PCBWay order number
@@ -73,6 +79,7 @@ ORDER_SHA256 = {"4b77802bdde723a747a12d3526f308f0a84011df15acdd400fb8eeb3018f167
 # Overlapping lookahead, and every 12-14 character prefix of each candidate is hashed, so the number is still found
 # when letters or digits run straight into it (a greedy, non-overlapping findall missed those cases).
 ORDER_TOKEN = re.compile(rb"(?=(W\d{7}[A-Z0-9]{4,6}))", re.I)
+LOCAL_PATH = re.compile(rb"[A-Za-z]:[\\/]|[\\/]Users[\\/]")  # no packaged file may name a local path
 
 
 def names_order(data):
@@ -89,7 +96,9 @@ BASE = "asar_feather"
 OUTLINE = (0.0, 0.0, 50.80, 22.86)  # GM profile, mm
 CORNER_R = 2.54
 GERBER_EXTENSIONS = ["GTL", "G1", "G2", "G3", "G4", "GBL", "GTS", "GBS", "GTO", "GBO", "GTP", "GBP", "GM"]
-# file suffix -> {tool: (diameter mm, hits)}, from asar_feather.DRR 2026-11-27 15:52:40 (DONE / UART LED port,
+# file suffix -> {tool: (diameter mm, hits)}, from the Rev 2 asar_feather.DRR 2026-12-01 17:26:32 (series R +
+# NPTH fix: through 110 -> 109, buried L3-L4 315, Top-L2 0.15 224 -> 221, L2-L3 0.15 205 -> 202, L4-L5 64/242 ->
+# 63/240, L5-Bot 46/286 -> 45/284). Before: Rev 1 asar_feather.DRR 2026-11-27 15:52:40 (DONE / UART LED port,
 # docs/led_port.md: through 109 -> 110, buried L3-L4 311 -> 315, Top-L2 0.15 219 -> 224, L2-L3 0.15 201 -> 205,
 # L4-L5 0.15 241 -> 242). Before: asar_feather.DRR 2026-11-23 21:33:53 (no through via in a pad,
 # docs/thru_via_noplug.md: through 153 -> 109, buried L3-L4 254 -> 311, Top-L2 173/210 -> 177/219, L2-L3 105/174 ->
@@ -97,18 +106,18 @@ GERBER_EXTENSIONS = ["GTL", "G1", "G2", "G3", "G4", "GBL", "GTS", "GBS", "GTO", 
 # block, docs/jtag_block.md: through 155 -> 153, buried L3-L4 252 -> 254, Top-L2 0.15 209 -> 210, L2-L3 0.15
 # 173 -> 174, L4-L5 0.15 197 -> 199, L5-Bot 0.15 241 -> 243)
 EXPECTED_DRILLS = {
-    "RoundHoles-Plated.TXT": {"03": (0.20, 110), "05": (1.00, 28)},
+    "RoundHoles-Plated.TXT": {"03": (0.20, 109), "05": (1.00, 28)},
     "RoundHoles-NonPlated.TXT": {"06": (2.50, 4)},
     "SlotHoles-Plated.TXT": {"04": (0.50, 2)},
     "RoundHoles-Plated.TX3": {"02": (0.15, 315)},
-    "RoundHoles-Plated.TX6": {"01": (0.10, 177), "02": (0.15, 224)},
-    "RoundHoles-Plated.TX7": {"01": (0.10, 125), "02": (0.15, 205)},
-    "RoundHoles-Plated.TX9": {"01": (0.10, 64), "02": (0.15, 242)},
-    "RoundHoles-Plated.TX10": {"01": (0.10, 46), "02": (0.15, 286)},
+    "RoundHoles-Plated.TX6": {"01": (0.10, 177), "02": (0.15, 221)},
+    "RoundHoles-Plated.TX7": {"01": (0.10, 125), "02": (0.15, 202)},
+    "RoundHoles-Plated.TX9": {"01": (0.10, 63), "02": (0.15, 240)},
+    "RoundHoles-Plated.TX10": {"01": (0.10, 45), "02": (0.15, 284)},
 }
 FILE_TYPE = {"RoundHoles-NonPlated.TXT": "NON_PLATED"}
 MICROVIA_FILES = ("RoundHoles-Plated.TX6", "RoundHoles-Plated.TX7", "RoundHoles-Plated.TX9", "RoundHoles-Plated.TX10")
-EXPECTED_MICROVIA_TOTAL = 1369  # 1359 before the 2026-11-27 LED port, 1174 before the 2026-11-23 no-plug via plan, 1168 before the 2026-11-21 JTAG block, 1187 before the X1 micro-B conversion, 1176 before the X4 side-entry conversion
+EXPECTED_MICROVIA_TOTAL = 1357  # Rev 2 (series R); Rev 1: 1369, 1359 before the 2026-11-27 LED port, 1174 before the 2026-11-23 no-plug via plan, 1168 before the 2026-11-21 JTAG block, 1187 before the X1 micro-B conversion, 1176 before the X4 side-entry conversion
 EXPECTED_LAYER_MAP = {
     "RoundHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
     "SlotHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
@@ -413,32 +422,38 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          "depends on PCBWay's answers to our engineering enquiry about 0.10 mm laser "
          "via-in-pad on the 0.5 mm-pitch BGA lands, 3/3 mil, resin-plugged through vias "
          "in SMD pads" + ("" if n_thru_vip else " (none left now, see Q8)") + ", stacking and hole spacing. "
-         "PCBWay answered it on 2026-11-16; "
-         "the points that answer left open are in our follow-up of the same date and "
-         "are still outstanding. Every "
+         "PCBWay answered it on 2026-11-16 and answered our follow-up on 2026-11-30; "
+         "this data set applies those answers: the 0.8:1 laser depth : diameter rule "
+         "(Q2), the buried 0.15 / 0.27 mm vias as drawn (Q4), hole pairs of 0.241-0.249 "
+         "mm (Q5), the non-plated hole clearances (Q5) and your +/-0.035 mm mask "
+         "registration (SOLDER MASK). Every "
          "assumption that enquiry asks about is restated in the next section with the "
-         "counts of THIS board. The enquiry quoted counts of an older layout (before "
+         "counts of THIS board, for your confirmation on this data. The enquiry quoted counts of an older layout (before "
          "the LTC3556 power-block change); where they differ, the enquiry's figure is "
          "shown in brackets and the figure in these notes is the one that applies. "
          "Please answer each numbered item, or confirm it, before fabrication is "
          "released.")
     P("")
-    para("This data set replaces the 2026-11-27 Asar packages; do not mix files of "
-         "different packages. It adds two top silkscreen labels, DONE above LD5 and "
-         "RXTX beside LD6, at 0.8 mm height and 0.15 mm stroke (your published minimum). Only "
-         "the top silkscreen (GTO) changes: copper, mask, paste, drill files, outline "
-         "and stack-up are identical to the 2026-11-27 package. The 2026-11-27 package "
-         "replaced the 2026-11-23 one. It added two top-side indicator LEDs with their 0201 "
-         "resistors at the west end, between X1 and U2: LD5 (orange, FPGA configured) "
-         "with R135, and LD6 (yellow, USB-UART traffic) with R136. Through vias "
-         "109 -> 110, laser microvias 1359 -> 1369, buried L3-L4 vias 311 -> 315; still "
-         "no through via in or on an SMD pad (Q8). Copper on all six layers, the top "
-         "solder mask and top paste (the 8 new pads), the top silkscreen (the two new "
-         "cathode dots) and the plated drill files TXT, TX3, TX6, TX7 and TX9 change; the "
-         "bottom mask, paste and silkscreen, TX10, the non-plated and slot drill files, "
-         "the board outline and stack-up do not. The 2026-11-23 package itself replaced "
-         "the 2026-11-21 one by taking every through via out of the SMD pads (102 vias, "
-         "through 153 -> 109).")
+    para("This data set is Rev 2 of the board. It replaces the 2026-11-28 (Rev 1) Asar "
+         "packages; do not mix files of different packages. Changes from 2026-11-28:")
+    para("(1) Sixteen 22 ohm 0201 series resistors, R119-R134, on the SDRAM data "
+         "lines beside U3 (top side), with new laser via-in-pad contacts on their "
+         "lands, on U3 balls and on R35 and C143 (VIA-IN-PAD, Q9); U1 ball V2 lost its "
+         "centred via and U3 balls A2, B1, C1, C8 and J7 their via-in-pad contacts (Q1, "
+         "VIA-IN-PAD); two reduced solder-mask openings, "
+         "R130 and R133 (SOLDER MASK); R83 moved to make room, and the U3 top "
+         "silkscreen outline is trimmed around the new pads. Laser microvias 1369 -> %d, through vias "
+         "110 -> %d, buried L3-L4 vias %d (count unchanged); still no through via "
+         "in or on an SMD pad (Q8)." % (F["laser_total"], F["through_total"], F["buried_total"]), "  ")
+    para("(2) Your non-plated hole limits of 2026-11-30: tracks, vias and pads at "
+         "least 0.25 mm and the L2/L5 pours 0.40 mm from the four 2.5 mm holes "
+         "(Q5); R80 and C168 moved 0.04 mm for it.", "  ")
+    para("(3) The 1080 outer prepreg for your 0.8:1 laser rule (Q2, STACK) and the "
+         "USB pair narrowed to 0.10 mm for it (CONTROLLED IMPEDANCE).", "  ")
+    para("Copper on all six layers, both solder masks, both paste layers, the top "
+         "silkscreen and the plated drill files TXT, TX3, TX6, TX7, TX9 and TX10 "
+         "change; the bottom silkscreen, the non-plated and slot drill files and the "
+         "board outline do not.")
     P("")
     P("ASSUMPTIONS PENDING PCBWAY CONFIRMATION (one per enquiry question)")
     P("")
@@ -515,8 +530,11 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     para("Buried L3-L4: 0.15 mm drill in a 0.27 mm land, %d vias, plus %d in a 0.30 mm "
          "land (%s) = %d [enquiry: 230]. Through: 0.20 mm drill in a 0.35 mm land, %d "
          "vias [enquiry: 169]. %d buried vias sit under U1 balls. The clearance rule to "
-         "these lands is 0.0762 mm and tracks run close to it, so the drill and land cannot be enlarged; if PCBWay cannot "
-         "build them as drawn, please give the minimum tool and land for each."
+         "these lands is 0.0762 mm and tracks run close to it, so the finished hole and "
+         "the land cannot be enlarged. PCBWay accepted the buried 0.15 / 0.27 mm as "
+         "drawn on 2026-11-30: keep the 0.15 mm finished hole and the 0.27 mm land (the "
+         "drill-bit plating allowance is yours). Please confirm both via types on this "
+         "data."
          % (vg.get(("L3-L4", 0.15, 0.27), 0), len(F["buried_non_027"]),
             ", ".join("%s (%.3f, %.3f)" % (b["net"], b["x"], b["y"]) for b in F["buried_non_027"]),
             F["buried_total"], F["through_total"], F["u1_centred_buried"]), "    ")
@@ -524,26 +542,29 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("Q5  Hole spacing (measured on this board).")
     P("      Minimum hole edge to hole edge, holes meeting on a common layer: %.3f mm"
       % hh["gap"])
-    P("      (DRC Hole To Hole rule 0.24 mm). By pair of hole types:")
+    P("      (DRC Hole To Hole rule 0.24 mm; you accepted 0.241-0.249 mm on 2026-11-30).")
+    P("      By pair of hole types:")
     pairs = list(hh["by_pair"].items())
     for i in range(0, len(pairs), 2):
         P("      " + "   ".join("%-24s %.3f" % (k, v) for k, v in pairs[i:i + 2]))
     para("Hole wall to the nearest other-net TRACK on a layer the hole passes: laser "
-         "%.3f mm, buried %.3f mm, through via %.3f mm. Hole wall to PLANE copper is "
-         "governed by the rules (planes to through vias 0.175 mm, everything else "
-         "0.0762 mm, both pass DRC); the enquiry quoted 0.15 / 0.136 / 0.151 mm "
-         "(laser / buried / through) from the earlier layout and the solid pours were "
-         "not re-measured here. Non-plated holes: %.3f mm to the nearest track (rule "
-         "Clearance_NPTH_Track 0.127 mm = your 5 mil through hole to trace; tracks were "
-         "pulled back on 2026-11-16), %.3f mm to the nearest via land, 0.25 mm to the "
-         "plane pours (rule Clearance_Plane_NPTH); all pass DRC [enquiry: 0.086 / 0.25]."
+         "%.3f mm, buried %.3f mm, through via %.3f mm. Hole wall to PLANE copper (L2 "
+         "GND and L5 VCC3V3 pours): at least 0.151 mm for laser vias (land-edge rule "
+         "0.0762 mm plus the 0.075 mm ring) and at least 0.250 mm for through vias "
+         "(land-edge rule 0.175 mm plus the 0.075 mm ring); buried L3-L4 vias do not "
+         "reach L2 or L5, and L3/L4 carry no pour; all pass DRC [enquiry: 0.15 / 0.136 "
+         "/ 0.151 mm, laser / buried / through, from the earlier layout]. Non-plated holes (your 2026-11-30 limits: 0.25 mm to "
+         "traces, 0.4 mm to copper pours): %.3f mm to the nearest track and %.3f mm to "
+         "the nearest via land (rule Clearance_NPTH_Track 0.25 mm, tracks, vias and "
+         "pads), 0.40 mm to the plane pours (rule Clearance_Plane_NPTH); all pass DRC "
+         "[enquiry: 0.086 / 0.25]."
          % (hw["laser"]["gap"], hw["buried"]["gap"], hw["through_via"]["gap"], F["npth_to_track"]["gap"], F["npth_to_via_land"]), "    ")
     P("")
     P("Q6  Plane copper between clearance holes.")
     para("Between adjacent via-in-pad balls of U1 the L2 GND plane keeps strips of "
          "about 0.085-0.09 mm, none under 0.0762 mm (necks were removed at 3 mil). "
-         "This was measured on the saved pours of 2026-11-05 and was NOT re-measured "
-         "on this file. No connection depends on these strips: PCBWay may clear any "
+         "This was measured on the saved pours of 2026-11-05; a check of this data's L2 "
+         "Gerber (G1) found none under 0.0762 mm in the U1 field, the narrowest 0.0764 mm. No connection depends on these strips: PCBWay may clear any "
          "strip below its minimum.", "    ")
     P("")
     P("Q7  3/3 mil on all six layers at the stack's copper weights.")
@@ -583,10 +604,11 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
              "a laser via in the pad. No through-via land reaches a solder-mask opening "
              "on either side (hole edge at least 0.075 mm from every opening), so all %d through vias can be "
              "tented with solder mask (IPC-4761 type I/II). Please do NOT resin-plug or "
-             "plate over any through via, and confirm that the resin-plugging step "
-             "drops out of the quote." % F["through_total"], "    ")
+             "plate over any through via, and confirm that the through-via resin-plugging "
+             "step drops out of the quote; the buried-via fill and cap of the HDI build "
+             "stay (HDI CONSTRUCTION)." % F["through_total"], "    ")
     P("")
-    P("Q9  Planarity of the filled lasers in the U1 field.")
+    P("Q9  Planarity of the filled lasers in the U1 field and in 0201 lands.")
     bx = F["u1_box"]
     off10_in = sum(1 for e in F["via_in_pad"] if e["ref"] == "U1" and not e["centred"] and e["hole"] < 0.12
                    and bx[0] <= e["via_x"] <= bx[2] and bx[1] <= e["via_y"] <= bx[3])
@@ -597,6 +619,12 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          "[enquiry: 149 + about 30]."
          % (combos.get("Top-L2", 0) + combos.get("Top-L2 + L2-L3", 0) + combos.get("Top-L2 + L2-L3 + L3-L4", 0)
             + combos.get("Top-L2 + L2-L3 + L3-L4 + L4-L5", 0), off["vias"], l10["not_on_ball_under_u1"], off10_in), "    ")
+    small = [e for e in F["via_in_pad"] if e["pad_size"] == "0.300 x 0.300" and e["span"] != "Top-Bot"]
+    para("The same applies to the %d laser contacts on 0.30 x 0.30 mm 0201 lands (%d "
+         "parts, including the new series resistors R122-R126 beside U3): an open or "
+         "dimpled laser there takes a large share of the paste and invites voids and "
+         "tombstoning. Please keep the fill dimple at about 15 um or less on these "
+         "lands too." % (len(small), len({e["ref"] for e in small})), "    ")
     P("")
     P("Q10 Price and lead time: pending.")
     para(("Price and lead time for 5 and 10 pieces, with and without the plugged "
@@ -624,11 +652,14 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          % (lasers_np["total"], lasers_np["by_hole"].get("0.15", 0), lasers_np["by_hole"].get("0.1", 0)), "    ")
     P("")
     P("ORDER AND CAM GATE")
-    para("Bare board, six layers, two-step sequential HDI, in the same family as the "
-         "earlier Zulu A7 HDI order: same layer use, same agreed stack, same via "
-         "classes plus a 0.10 mm laser class. Route it to PCBWay HDI engineering/CAM "
-         "review. Do not release fabrication as a standard six-layer prototype and do "
-         "not start production until the items above are answered in writing.")
+    para("Bare board, six layers, two-step sequential HDI (build (a) of Q10), in the "
+         "same family as the earlier Zulu A7 HDI order: same layer use and via classes "
+         "plus a 0.10 mm laser class. The stack is that order's stack-up file of "
+         "2026-10-27 with 1080 (about 0.071 mm) in place of 3313 on L1-L2 and L5-L6 "
+         "(Q2, STACK): do not reuse the earlier stack-up file unchanged. Route it to "
+         "PCBWay HDI engineering/CAM review. Do not release fabrication as a standard "
+         "six-layer prototype and do not start production until the items above are "
+         "answered in writing.")
     P("")
     P("BOARD")
     P("Finished outline: %.2f mm x %.2f mm, rectangle with four %.2f mm corner radii"
@@ -665,7 +696,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("  L6 copper                          0.5 oz base, plated to 1 oz")
     para("Inner copper is 0.5 oz; do not substitute 1 oz without confirming 3/3 mil "
          "(Q7). The core stays 1.065 mm, so the 0.15 mm L3-L4 buried drill keeps the "
-         "aspect ratio PCBWay approved. Please return the pressed thickness of the 1080 "
+         "aspect ratio PCBWay accepted on 2026-11-30 (Q4). Please return the pressed thickness of the 1080 "
          "outer prepreg in the stack-up file. Any other change to the construction needs "
          "our written approval.")
     P("")
@@ -690,8 +721,9 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("  %d via objects in all." % F["via_total"])
     para("Drill-file hit counts per tool equal the PcbDoc via counts above, matched "
          "one-to-one by position and hole size. The L3-L4 buried via is a 0.15 mm "
-         "mechanical drill through the 1.065 mm core (aspect ratio about 7.1:1), as on "
-         "the earlier Zulu A7 HDI order. Fill and planarize every receiving microvia "
+         "mechanical drill through the 1.065 mm core (aspect ratio about 7.1:1), "
+         "accepted as drawn on 2026-11-30: keep the 0.15 mm finished hole and do not "
+         "enlarge the lands (Q4). Fill and planarize every receiving microvia "
          "and buried via before the next build-up step; confirm the lamination and "
          "fill/cap sequence in the CAM response.")
     P("")
@@ -711,7 +743,8 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     for n in F["npth"]:
         what = "Feather mounting hole" if n["hole"] > 2 else "non-plated hole"
         P("    %.2f mm  (%7.3f, %7.3f)  %s" % (n["hole"], n["x"], n["y"], what))
-    para("The plane pours are pulled back 0.25 mm from all %d non-plated holes. In "
+    para("The plane pours are pulled back 0.40 mm, and tracks, vias and pads at least "
+         "0.25 mm, from all %d non-plated holes (Q5). In "
          "the Gerbers each non-plated hole is also a copper flash of exactly the hole "
          "size on all six copper layers (no annular ring); drilling the hole non-plated "
          "removes it." % len(F["npth"]), "    ")
@@ -723,10 +756,17 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
             "Clearance_SDRAM_INNER": "0.10 mm    SDRAM data/address/control nets on L3/L4",
             "Clearance_SDRAM_CLK": "0.20 mm    SDRAM-CLK on L3/L4",
             "Clearance_Plane_ThruVia": "0.175 mm   L2/L5 plane pours to through vias",
-            "Clearance_Plane_NPTH": "0.25 mm    L2/L5 plane pours to the non-plated holes",
-            "Clearance_NPTH_Track": "0.127 mm   tracks and vias to the non-plated holes (5 mil)"}
+            "Clearance_Plane_NPTH": "0.40 mm    L2/L5 plane pours to the non-plated holes",
+            "Clearance_NPTH_Track": "0.25 mm    tracks, vias and pads to the non-plated holes"}
     for r in F["clearance_rules"]:
-        P("    " + gaps.get(r["name"], "%s %s" % (r["name"], r["gap"])))
+        text = gaps.get(r["name"])
+        if text is not None:
+            # the text must state the rule's own value (Rules6 stores mm or mil)
+            g = r["gap"]
+            g_mm = float(g[:-2]) if g.endswith("mm") else float(g[:-3] if g.endswith("mil") else g) * 0.0254
+            if abs(g_mm - float(text.split()[0])) > 0.0006:
+                raise ValueError("rule %s is %s, the notes say %s" % (r["name"], g, text))
+        P("    " + (text or "%s %s" % (r["name"], r["gap"])))
     P("  Measured minimum track to other-net copper: %.4f mm (%s, %s to %s %s-%s)."
       % (sp["gap"], sp["where"]["layer"], sp["where"]["a"], sp["where"]["kind"], sp["where"]["ref"], sp["where"]["pad"]))
     P("  Do not globally resize copper without approval.")
@@ -747,7 +787,8 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
           + ("; every through via in a pad is resin-plugged and plated over (Q8)" if n_thru_vip
              else "; no through via is in a pad (Q8)") + ". The complete "
           "table (ref, pad, net, side, via type, hole, land, XY, position) is in %s, "
-          "which is part of this package.")
+          "which is part of this package; its pad_size_mm is in the footprint frame, "
+          "before the part's rotation.")
          % (vs["vias"], vs["entries"], vs["vias_touching_two_pads"],
             ", ".join("%s %d" % (k, v) for k, v in vs["by_type"].items()),
             vs["by_position"].get("centred", 0), centred_where(F), vs["by_position"].get("hole in pad", 0),
@@ -775,6 +816,21 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
         P("THROUGH VIAS IN SMD PADS: none (0 of %d through vias touch an SMD pad)." % F["through_total"])
     P("")
     P("SOLDER MASK AND VIA TENTING (checked against GTS/GBS)")
+    import pad_gate
+    exp, sliver, _ = pad_gate.mask_rules(pad_gate.read_rules(PCB))
+    exp_mm = {tuple(sorted(refs)) if refs else "All": round(e, 3) for _, refs, e in exp}
+    if exp_mm != {("R130", "R133"): 0.035, ("C3",): 0.02, ("U2",): 0.035, ("U1",): 0.0, ("X3",): 0.04, "All": 0.05} \
+            or abs(sliver - 0.1) > 0.0006:
+        raise ValueError("solder-mask rules changed, update the notes: %s, sliver %.4f" % (exp_mm, sliver))
+    para("Mask openings are the pad plus 0.05 mm per side, except U1 1:1 (BGA U1), "
+         "C3 0.02 mm, U2 0.035 mm, X3 0.04 mm, and R130 and R133 0.035 mm; minimum "
+         "mask web 0.10 mm (DRC rule, passes). R130 and R133 are 0201 series "
+         "resistors beside U3 whose openings are reduced so that the webs R130-2 / "
+         "R133-1 (0.105 mm) and R132-2 / R133-1 (0.108 mm) stay: keep these webs, do not "
+         "gang or remove them. With your +/-0.035 mm mask registration the mask may "
+         "cover up to 0.035 mm of a land edge on one side where the opening is 1:1 or "
+         "reduced (U1, C3, U2, X3, R130, R133); that is acceptable. Do not enlarge the "
+         "U1 openings.")
     t_open, b_open = tent["Top"], tent["Bottom"]
     para("Every mask opening sits on a pad (%d Top, %d Bottom; none on a bare via). "
          "Vias whose land reaches into a mask opening: Top %d (%s), Bottom %d (%s); "
@@ -806,8 +862,9 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
                              "opening; tenting would leave them open" % (exposed_thru, exposed_thru_holes))
         para("All %d through vias are tented on both sides (IPC-4761 type I/II): none is in "
              "or touches an SMD pad and no through-via hole is exposed by a mask opening. "
-             "Please do NOT plug them. All microvias and buried vias are filled anyway "
-             "for the stacking." % F["through_total"])
+             "Please do NOT plug them. Every laser microvia is copper-filled and every "
+             "buried via resin-filled (capped where a laser lands on it), so no via "
+             "above is open under a mask opening." % F["through_total"])
     P("")
     P("CONTROLLED IMPEDANCE")
     para("None requested. The only high-speed pair, USB 2.0 D+/D- between the "
@@ -979,9 +1036,21 @@ def main():
     sources = sources + [note, csv_path]
     if any(names_order(os.path.basename(p)) for p in sources + [archive_path]):
         raise ValueError("an order file must never be packaged")
+
+    def packaged(p):
+        # Altium writes the PcbDoc's full local path on the LDP's first line (2026-12-01 review): package the file
+        # name only, as the DRR already does. Every other member is packaged byte for byte.
+        data = open(p, "rb").read()
+        if os.path.basename(p) == BASE + ".LDP":
+            data = re.sub(rb"^(Layer Pairs Export File for PCB: )[^\r\n]*[\\/]", rb"\1", data, count=1)
+        if LOCAL_PATH.search(data):
+            raise ValueError("%s names a local path" % p)
+        return data
+
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for p in sources:
-            archive.write(p, arcname=os.path.basename(p))
+            info = zipfile.ZipInfo.from_file(p, arcname=os.path.basename(p))
+            archive.writestr(info, packaged(p), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(archive_path) as archive:
         if archive.testzip() is not None:
             raise ValueError("corrupt archive entry")
@@ -989,9 +1058,9 @@ def main():
         if archive.namelist() != names or len(names) != EXPECTED_ENTRIES:
             raise ValueError("archive entries changed: %s" % archive.namelist())
         for p in sources:
-            if archive.read(os.path.basename(p)) != open(p, "rb").read():
+            if archive.read(os.path.basename(p)) != packaged(p):
                 raise ValueError("archive entry differs from source: %s" % p)
-            if names_order(open(p, "rb").read()):
+            if names_order(archive.read(os.path.basename(p))):
                 raise ValueError("%s contains the earlier order number" % p)
     print("ASAR_FEATHER_PCBWAY_FABRICATION_RELEASE_PROVISIONAL PASS")
     print("%d flat entries; notes %d lines; via-in-pad CSV %d rows" % (len(sources), len(lines), n_csv))
