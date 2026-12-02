@@ -598,12 +598,25 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          % (combos.get("Top-L2", 0) + combos.get("Top-L2 + L2-L3", 0) + combos.get("Top-L2 + L2-L3 + L3-L4", 0)
             + combos.get("Top-L2 + L2-L3 + L3-L4 + L4-L5", 0), off["vias"], l10["not_on_ball_under_u1"], off10_in), "    ")
     P("")
-    if n_thru_vip:
-        P("Q10 Price for 5 and 10 pieces, with and without the plugged through vias, and")
-        P("    lead time: pending.")
-    else:
-        P("Q10 Price for 5 and 10 pieces with the through vias tented (no resin plug)")
-        P("    and lead time: pending.")
+    P("Q10 Price and lead time: pending.")
+    para(("Price and lead time for 5 and 10 pieces, with and without the plugged "
+          "through vias, " if n_thru_vip else
+          "Price and lead time for 5 and 10 pieces with the through vias tented (no "
+          "resin plug), ")
+         + "for each of three builds. Builds (b) and (c) are a price question only: "
+         "please fabricate the data as drawn (Q3). We ask so that we can see what the "
+         "stacking and the second build-up cost before any layout change.", "    ")
+    para("(a) As drawn: two-step HDI (1+1+N+1+1), stacked microvias filled and capped "
+         "(%d laser-on-laser and %d laser-on-buried interfaces, Q3)."
+         % (st["top_l2_on_l2_l3"] + st["l5_bot_on_l4_l5"], st["l2_l3_on_buried"] + st["l4_l5_on_buried"]),
+         "      ")
+    para("(b) As (a), but priced as if no microvia were stacked (all staggered): the "
+         "inner L2-L3 and L4-L5 lasers need no copper fill for stacking and no laser "
+         "lands on a buried via. The outer via-in-pad lasers stay copper-filled and "
+         "capped.", "      ")
+    para("(c) One-step HDI (1+N+1): Top-L2 and L5-Bottom lasers only, with a "
+         "mechanical L2-L5 buried via in place of each L2-L3 / L3-L4 / L4-L5 via; "
+         "please give the minimum L2-L5 drill and land.", "      ")
     P("")
     P("Other laser via-in-pad (not U1), also copper-filled and capped flat:")
     para("%d laser vias touch non-U1 SMD pads (%d of 0.15/0.30, %d of 0.10/0.25) "
