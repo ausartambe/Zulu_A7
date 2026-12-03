@@ -634,7 +634,17 @@ def measure(pcb=PCB):
         "through_via": hole_to_copper([h for h in holes if h["span"] == THRU and not h["kind"].startswith("pad")], "thru"),
     }
     np_holes = [dict(x=p["x"], y=p["y"], r=p["hole"] / 2, span=THRU, kind="NPTH %.2f" % p["hole"], net=None) for p in npth_pads]
-    rep["npth_to_track"] = hole_to_copper(np_holes, "npth")
+    # 2026-12-02: every track, brute force (4 holes). hole_to_copper only finds a track within 0.4 mm of the hole wall,
+    # so after the Level 1 mounting-hole keepout (nearest track now about 1.3 mm away) it returned its 9.0 start value.
+    best_np = (9.0, None)
+    for h in np_holes:
+        for o in routed:
+            d = seg_point_dist(o["x1"], o["y1"], o["x2"], o["y2"], h["x"], h["y"]) - o["width"] / 2 - h["r"]
+            if d < best_np[0]:
+                best_np = (d, dict(layer=o["layer"], hole=h["kind"], net=o["net"], x=round(h["x"], 3), y=round(h["y"], 3)))
+    if np_holes and best_np[1] is None:
+        raise ValueError("no track found for the non-plated hole clearance")
+    rep["npth_to_track"] = dict(gap=round(best_np[0], 4), where=best_np[1])
     npv = 9.0
     for h in np_holes:
         for v in vias:

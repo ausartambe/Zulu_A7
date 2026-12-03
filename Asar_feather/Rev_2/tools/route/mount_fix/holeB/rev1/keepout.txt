@@ -1,0 +1,50 @@
+Hole B keepout measurement (own script checks.py, 2026-12-02). Hole B: NPTH 2.50 mm at (2.540, 20.320).
+Target: no outer copper and no body within r 2.50 of the centre (preferred >= 2.60), at nominal and maximum body.
+
+BEFORE (model_base.json, comps.json) -- Top side: outer copper min r 1.919, body min r 1.910 nominal / 1.835 max (all bodies: 1.910 / 1.835)
+  outer copper within r 2.9 (r from the hole centre to the nearest copper point; hole edge r 1.25):
+    r 1.919 <2.50  via   VCC3V3       0.30/0.15 Top-L2- (4.600,20.125)
+    r 2.035 <2.50  pad   U10-8 [VCC3V3] (4.700,20.450) 0.25x0.85
+    r 2.146 <2.50  via   GND          0.35/0.20 Top-Bot (2.465,18.000)
+    r 2.309 <2.50  pad   U10-EP [] (5.450,19.000) 1.40x1.30
+    r 2.535 <2.60  pad   U10-7 [] (5.200,20.450) 0.25x0.85
+    r 2.802        via   GND          0.35/0.20 Top-Bot (4.100,17.785)
+  bodies within r 2.9 (nominal / maximum tolerance):
+    r 1.910 / 1.835 U10 TDFN-8-2X3-P0.5 <2.50
+BEFORE (model_base.json, comps.json) -- Bottom side: outer copper min r 1.521, body min r 1.791 nominal / 1.625 max (all bodies: 1.791 / 1.625)
+  outer copper within r 2.9 (r from the hole centre to the nearest copper point; hole edge r 1.25):
+    r 1.521 <2.50  pad   C168-1 [GND] (3.275,18.310) 1.10x1.00
+    r 2.146 <2.50  via   GND          0.35/0.20 Top-Bot (2.465,18.000)
+    r 2.170 <2.50  track GND          w0.300 (2.465,18.000)-(2.875,18.000)
+    r 2.415 <2.50  pad   C168-2 [PWR_FB1] (4.975,18.310) 1.10x1.00
+    r 2.509 <2.60  track PWR_FB3      w0.076 (5.075,19.625)-(5.075,20.075)
+    r 2.509 <2.60  track PWR_FB3      w0.076 (5.075,20.075)-(5.275,21.175)
+    r 2.590 <2.60  track PWR_FB3      w0.076 (5.075,19.625)-(5.250,19.450)
+    r 2.594 <2.60  track GND          w0.300 (3.795,17.880)-(4.100,17.785)
+    r 2.704        pad   C164-2 [PWR_VC3] (5.375,19.850) 0.30x0.30
+    r 2.802        via   GND          0.35/0.20 Top-Bot (4.100,17.785)
+    r 2.808        track PWR_FB3      w0.076 (5.250,19.450)-(5.275,19.350)
+    r 2.815        via   PWR_VC3      0.30/0.15 L5--Bot (5.450,19.750)
+    r 2.820        pad   C161-1 [GND] (2.700,17.050) 0.70x0.90
+    r 2.827        track PWR_FB3      w0.076 (5.275,21.175)-(5.375,21.350)
+    r 2.838        pad   C164-1 [PWR_FB3] (5.375,19.250) 0.30x0.30
+  bodies within r 2.9 (nominal / maximum tolerance):
+    r 1.791 / 1.625 C168 C0603 <2.50
+    r 2.726 / 2.709 C164 C0201 
+
+AFTER  (model_placed.json, comps_after.json) -- Top side: outer copper min r 2.745, body min r 2.620 nominal / 2.545 max (all bodies: 2.620 / 2.545)
+  outer copper within r 2.9 (r from the hole centre to the nearest copper point; hole edge r 1.25):
+    r 2.745        pad   U10-5 [GND] (2.150,17.450) 0.85x0.25
+    r 2.770        via   GND          0.30/0.15 Top-L2- (2.000,17.450)
+  bodies within r 2.9 (nominal / maximum tolerance):
+    r 2.620 / 2.545 U10 TDFN-8-2X3-P0.5 
+AFTER  (model_placed.json, comps_after.json) -- Bottom side: outer copper min r 2.704, body min r 2.726 nominal / 2.709 max (all bodies: 2.726 / 2.709)
+  outer copper within r 2.9 (r from the hole centre to the nearest copper point; hole edge r 1.25):
+    r 2.704        pad   C164-2 [PWR_VC3] (5.375,19.850) 0.30x0.30
+    r 2.727        pad   C161-1 [GND] (2.000,17.150) 0.70x0.90
+    r 2.751        pad   C161-2 [PWR_CLPROG] (3.300,17.150) 0.70x0.90
+    r 2.815        via   PWR_VC3      0.30/0.15 L5--Bot (5.450,19.750)
+    r 2.838        pad   C164-1 [PWR_FB3] (5.375,19.250) 0.30x0.30
+  bodies within r 2.9 (nominal / maximum tolerance):
+    r 2.726 / 2.709 C164 C0201 
+    r 2.920 / 2.845 C161 C0402 

@@ -1,0 +1,102 @@
+== Level 1 keepout at hole A (2.54, 2.54): outer copper within r 3.2, nearest first
+  BASE Top Layer: 8 within 3.2; nearest: [(1.7404, 'pad LD3-A Top Layer', 'PWR_PGOODALL'), (2.1962, 'pad LD4-A Top Layer', 'LD4_A'), (2.4088, 'via PWR_PGOODALL (4.9500,3.4000) 0.30/0.15 Top Layer-L2-GND @Top Layer', 'PWR_PGOODALL'), (2.495, 'via VCC3V3 (1.8750,5.1000) 0.30/0.15 Top Layer-L2-GND @Top Layer', 'VCC3V3'), (2.5125, 'track PWR_PGOODALL Top Layer (4.9500,3.3750)-(4.9500,3.4000) w0.0762', 'PWR_PGOODALL'), (2.5531, 'pad R136-1 Top Layer', 'VCC3V3')]
+  BASE Bottom Layer: 1 within 3.2; nearest: [(2.9896, 'pad X2-1 Bottom Layer', 'RST#')]
+  AFTER Top Layer: 6 within 3.2; nearest: [(2.6002, 'pad LD3-A Top Layer', 'PWR_PGOODALL'), (2.925, 'pad LD4-A Top Layer', 'LD4_A'), (2.9896, 'pad X2-1 Top Layer', 'RST#'), (3.16, 'pad R136-1 Top Layer', 'VCC3V3'), (3.1602, 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 Top Layer-L2-GND @Top Layer', 'VCC3V3'), (3.1865, 'pad R136-2 Top Layer', 'NetLD6_A')]
+    -> min 2.6002  (target > 2.50, prefer >= 2.60): PASS
+  AFTER Bottom Layer: 1 within 3.2; nearest: [(2.9896, 'pad X2-1 Bottom Layer', 'RST#')]
+    -> min 2.9896  (target > 2.50, prefer >= 2.60): PASS
+  mask openings (grown by 0.05) nearest to the hole, AFTER Top:
+    [(2.5499, 'pad LD3-A Top Layer'), (2.8577, 'pad LD4-A Top Layer'), (2.9334, 'pad X2-1 Top Layer'), (3.11, 'pad R136-1 Top Layer')]
+
+== clearance: every changed object vs every other object on its layer (AFTER)
+  NEW track PWR_CHRG L3-SIG (6.9500,5.0500)-(5.5250,6.4750) w0.0762           min 0.1238 (rule 0.0762) to track PWR_PGOODALL L3-SIG (5.3250,5.5500)-(5.3250,7.8250) w0.0762
+  NEW via PWR_CHRG (6.9500,4.3300) 0.30/0.15 L2-GND-L3-SIG @L3-SIG            min 0.2842 (rule 0.0762) to via VU (7.4900,4.1500) 0.27/0.15 L3-SIG-L4-SIG @L3-SIG
+  NEW track VU L3-SIG (7.4900,4.1500)-(8.1500,5.0500) w0.2500                 min 0.2942 (rule 0.0762) to NEW via PWR_CHRG (6.9500,4.3300) 0.30/0.15 L2-GND-L3-SIG @L3-SIG
+  pad R136-2 Top Layer                                                        min 0.3000 (rule 0.0762) to pad R136-1 Top Layer
+  pad R136-1 Top Layer                                                        min 0.3101 (rule 0.0762) to pad LD6-A Top Layer
+  NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer @L4-SIG         min 0.3119 (rule 0.0762) to track DONE L4-SIG (7.4500,5.5750)-(9.7750,5.5750) w0.0762
+  pad LD4-A Top Layer                                                         min 0.3300 (rule 0.0762) to NEW via PWR_PGOODALL (5.8100,3.4000) 0.30/0.15 Top Layer-L2-GND @Top Layer
+  NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 Top Layer-L2-GND @Top Layer        min 0.3339 (rule 0.0762) to pad LD6-A Top Layer
+  NEW track NetLD5_A Top Layer (4.7300,5.8100)-(5.5900,6.6700) w0.0762        min 0.3339 (rule 0.0762) to track DONE Top Layer (4.8250,5.3250)-(5.0750,5.5750) w0.0762
+  NEW track VU Bottom Layer (7.6500,4.8250)-(8.1500,5.0500) w0.4000           min 0.3365 (rule 0.0762) to via RST# (8.8250,5.1750) 0.30/0.15 L5-VCC3V3-Bottom Layer @Bottom Layer
+  NEW track VU L5-VCC3V3 (7.4900,4.1500)-(8.1500,5.0500) w0.2500              min 0.3379 (rule 0.0762) to via EN (8.2500,4.1500) 0.30/0.15 L5-VCC3V3-Bottom Layer @L5-VCC3V3
+  NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer @L5-VCC3V3      min 0.3615 (rule 0.0762) to via RST# (8.8250,5.1750) 0.30/0.15 L5-VCC3V3-Bottom Layer @L5-VCC3V3
+  NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer @Bottom Layer   min 0.3615 (rule 0.0762) to via RST# (8.8250,5.1750) 0.30/0.15 L5-VCC3V3-Bottom Layer @Bottom Layer
+  NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer @Top Layer      min 0.3619 (rule 0.0762) to track TCK Top Layer (8.7250,3.9250)-(8.7250,6.1750) w0.0762
+  pad LD4-K Top Layer                                                         min 0.3648 (rule 0.0762) to via LD4_A (6.3250,5.1250) 0.35/0.20 Top Layer-Bottom Layer @Top Layer
+  NEW track LD4_A Top Layer (5.5900,4.3900)-(6.3250,5.1250) w0.0762           min 0.3738 (rule 0.0762) to track DONE Top Layer (5.0750,5.5750)-(7.4500,5.5750) w0.0762
+  NEW track PWR_CHRG L3-SIG (6.9500,4.3300)-(6.9500,5.0500) w0.0762           min 0.3961 (rule 0.0762) to via VU (7.4900,4.1500) 0.27/0.15 L3-SIG-L4-SIG @L3-SIG
+  NEW via GND (6.8350,2.6750) 0.30/0.15 Top Layer-L2-GND @Top Layer           min 0.4050 (rule 0.0762) to pad X2-1 Top Layer
+  NEW via GND (6.8350,2.6750) 0.30/0.15 Top Layer-L2-GND @L2-GND              min 0.4050 (rule 0.0762) to pad X2-1 L2-GND
+  NEW track NetLD6_A Top Layer (1.9800,5.8500)-(1.9800,6.7600) w0.0762        min 0.4119 (rule 0.0762) to NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 Top Layer-L2-GND @Top Layer
+  NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer @L3-SIG         min 0.4451 (rule 0.0762) to track FT-VPLL L3-SIG (8.7000,4.6000)-(8.7000,4.6250) w0.1500
+  pad LD3-K Top Layer                                                         min 0.4600 (rule 0.0762) to pad X2-1 Top Layer
+  pad LD3-A Top Layer                                                         min 0.4600 (rule 0.0762) to pad X2-1 Top Layer
+  pad LD5-K Top Layer                                                         min 0.4900 (rule 0.0762) to track USB_D_P Top Layer (5.8260,7.7500)-(8.4500,7.7500) w0.1000
+  pad LD5-A Top Layer                                                         min 0.4900 (rule 0.0762) to track USB_D_P Top Layer (5.8260,7.7500)-(8.4500,7.7500) w0.1000
+  NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer @L2-GND         min 0.5250 (rule 0.0762) to via GND (9.0000,5.0500) 0.30/0.15 Top Layer-L2-GND @L2-GND
+  changed objects without any other-net object within 0.6: 18
+
+== NPTH (Clearance_NPTH_Track 0.25): changed copper vs NPTH hole walls; whole-board minimum for reference
+  whole-board nearest 3: [(0.2713, 'pad C168-1 Bottom Layer', 'NPTH X2-', False), (0.2819, 'track N$LD0G Top Layer (47.8350,4.1100)-(48.4500,4.1100) w0.0762', 'NPTH X2-', False), (0.282, 'track N$LD0G Top Layer (46.8500,4.0250)-(47.7500,4.0250) w0.0762', 'NPTH X2-', False)]
+  changed nearest: [(1.3502, 'pad LD3-A Top Layer', 'NPTH X2-', True)]
+
+== hole-to-hole 0.24 (new via holes vs every drill; stacked microvias at one centre allowed if spans only share an end layer)
+   (0.0, 'NEW via PWR_CHRG (6.9500,4.3300) 0.30/0.15 L2-GND-L3-SIG', 'NEW via PWR_CHRG (6.9500,4.3300) 0.30/0.15 Top Layer-L2-GND', 'stacked OK')
+   (0.0, 'NEW via PWR_PGOODALL (5.8100,3.4000) 0.30/0.15 L2-GND-L3-SIG', 'NEW via PWR_PGOODALL (5.8100,3.4000) 0.30/0.15 Top Layer-L2-GND', 'stacked OK')
+   (0.0, 'NEW via VCC3V3 (2.5800,5.8500) 0.27/0.15 L3-SIG-L4-SIG', 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L2-GND-L3-SIG', 'stacked OK')
+   (0.0, 'NEW via VCC3V3 (2.5800,5.8500) 0.27/0.15 L3-SIG-L4-SIG', 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 Top Layer-L2-GND', 'stacked OK')
+   (0.0, 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L2-GND-L3-SIG', 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 Top Layer-L2-GND', 'stacked OK')
+   (0.0, 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L4-SIG-L5-VCC3V3', 'NEW via VCC3V3 (2.5800,5.8500) 0.27/0.15 L3-SIG-L4-SIG', 'stacked OK')
+   (0.0, 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L4-SIG-L5-VCC3V3', 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L2-GND-L3-SIG', 'stacked OK')
+   (0.0, 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L4-SIG-L5-VCC3V3', 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 Top Layer-L2-GND', 'stacked OK')
+   nearest non-stacked for (0.4192, 'NEW via PWR_CHRG (6.9500,4.3300) 0.30/0.15 L2-GND-L3-SIG', 'via VU (7.4900,4.1500) 0.27/0.15 L3-SIG-L4-SIG', '')
+   nearest non-stacked for (0.5115, 'NEW via VU (8.1500,5.0500) 0.35/0.20 Top Layer-Bottom Layer', 'via RST# (8.8250,5.1750) 0.30/0.15 L4-SIG-L5-VCC3V3', '')
+
+== board edge: changed copper vs outline; base board minimum for reference (no BoardOutlineClearance rule in Rules6)
+  base board min copper-to-edge: 0.3000 pad X5-MP1 Top Layer
+  changed min: [(1.83, 'pad R136-2 Top Layer'), (1.9419, 'NEW track NetLD6_A Top Layer (1.9800,5.8500)-(1.9800,6.7600) w0.0762'), (2.43, 'NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L2-GND-L3-SIG @L2-GND')]
+
+== solder-mask web (MinimumSolderMaskSliver 0.10) between moved pads' openings and every Top opening
+   (0.2, 'pad R136-2 Top Layer', 'pad R136-1 Top Layer')
+   (0.2101, 'pad R136-1 Top Layer', 'pad LD6-A Top Layer')
+   (0.2101, 'pad R136-2 Top Layer', 'pad LD6-A Top Layer')
+   (0.2408, 'pad LD4-A Top Layer', 'pad R135-1 Top Layer')
+   (0.2969, 'pad LD5-A Top Layer', 'pad R135-2 Top Layer')
+   (0.3001, 'pad LD4-A Top Layer', 'pad LD3-A Top Layer')
+   (0.3001, 'pad LD4-K Top Layer', 'pad LD3-K Top Layer')
+   (0.36, 'pad LD3-A Top Layer', 'pad X2-1 Top Layer')
+   (0.36, 'pad LD3-K Top Layer', 'pad X2-1 Top Layer')
+   (0.3665, 'pad R136-1 Top Layer', 'pad LD6-K Top Layer')
+  base webs of the same pads:
+   (0.12, 'pad LD5-A Top Layer', 'pad X1-MP2 Top Layer')
+   (0.1499, 'pad LD5-A Top Layer', 'pad LD6-K Top Layer')
+   (0.1801, 'pad LD4-A Top Layer', 'pad R135-1 Top Layer')
+   (0.2, 'pad R136-1 Top Layer', 'pad R136-2 Top Layer')
+   (0.2, 'pad R136-2 Top Layer', 'pad R136-1 Top Layer')
+   (0.2501, 'pad LD5-A Top Layer', 'pad R135-2 Top Layer')
+   (0.2501, 'pad R136-2 Top Layer', 'pad LD6-A Top Layer')
+   (0.3001, 'pad LD3-A Top Layer', 'pad LD4-A Top Layer')
+
+== vias: types exist on the base board; via-in-pad; NO-PLUG tight rule for through vias
+  NEW via PWR_PGOODALL  (5.810,3.400) 0.30/0.15 L2-GND-L3-SIG: type on board x202
+  NEW via PWR_PGOODALL  (5.810,3.400) 0.30/0.15 Top Layer-L2-GND: type on board x221
+  NEW via GND           (6.835,2.675) 0.30/0.15 Top Layer-L2-GND: type on board x221
+  NEW via PWR_CHRG      (6.950,4.330) 0.30/0.15 L2-GND-L3-SIG: type on board x202
+  NEW via PWR_CHRG      (6.950,4.330) 0.30/0.15 Top Layer-L2-GND: type on board x221
+  NEW via GND           (6.835,6.400) 0.30/0.15 Top Layer-L2-GND: type on board x221
+  NEW via VCC3V3        (2.580,5.850) 0.30/0.15 L4-SIG-L5-VCC3V3: type on board x240
+  NEW via VCC3V3        (2.580,5.850) 0.27/0.15 L3-SIG-L4-SIG: type on board x311
+  NEW via VCC3V3        (2.580,5.850) 0.30/0.15 L2-GND-L3-SIG: type on board x202
+  NEW via VCC3V3        (2.580,5.850) 0.30/0.15 Top Layer-L2-GND: type on board x221
+  NEW via VU            (8.150,5.050) 0.35/0.20 Top Layer-Bottom Layer: type on board x109
+  NEW via PWR_PGOODALL (5.810,3.400) Top Layer-L2-GND in/over pad pad LD3-A Top Layer (centre inside: True)
+  NEW via GND (6.835,2.675) Top Layer-L2-GND in/over pad pad LD3-K Top Layer (centre inside: True)
+  NEW via PWR_CHRG (6.950,4.330) Top Layer-L2-GND in/over pad pad LD4-K Top Layer (centre inside: True)
+  NEW via GND (6.835,6.400) Top Layer-L2-GND in/over pad pad LD5-K Top Layer (centre inside: True)
+  NEW via VCC3V3 (2.580,5.850) Top Layer-L2-GND in/over pad pad R136-1 Top Layer (centre inside: True)
+  base precedent, Top-L2 laser centred inside an SMD pad, by footprint: {'R0402': 9, 'FBGA-54-8X8-P0.8': 23, 'R0201': 22, 'LED0603': 7, 'QFN-64-9X9-P0.5-EP4.35': 28, 'XC7A35T-CPG236': 155, 'AMPHENOL-10118193-0001LF': 1, 'PTS810': 7, 'JST-S2B-PH-SM4-TB': 5, 'TDFN-8-2X3-P0.5': 5, '32X25': 3, 'EVERLIGHT-19-337': 3, 'JST-SM04B-SRSS-TB': 5, 'IND0603': 2, 'WSON-8-6X5-P1.27': 4, 'C0402': 4}
+  NEW through via VU (8.150,5.050) Top Layer: land-to-SMD-copper 0.4020 (pad LD4-K Top Layer) [>=0.0762], hole-to-mask-opening 0.4099 (pad LD4-K Top Layer) [>=0.10]
+  NEW through via VU (8.150,5.050) Bottom Layer: land-to-SMD-copper 0.4837 (pad R91-1 Bottom Layer) [>=0.0762], hole-to-mask-opening 0.4906 (pad R91-1 Bottom Layer) [>=0.10]
+
+CHECK2 findings: none

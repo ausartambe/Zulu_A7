@@ -65,3 +65,5 @@ Altium re-keyed MODELID/MODEL.CHECKSUM on all 182 bodies; the body geometry is u
 
 - PCBWay release for Rev 1 (Gerbers, NC drill, fab_facts, BOM/CPL with R80's and C168's new XY). The 2026-11-28
   PROVISIONAL packages in `fabrication/` and `assembly/` predate this change and are superseded.
+  - Done since: this fix was never released on its own. The 2026-12-02 PROVISIONAL release carries it as change (1),
+    together with the mounting-hole keepout (board 8a6e6844, which moved R80 and C168 again): `docs/release_2026-12-02.md`.

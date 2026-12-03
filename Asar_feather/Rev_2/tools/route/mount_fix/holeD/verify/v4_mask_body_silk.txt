@@ -1,0 +1,57 @@
+== 4a Level 1 keepout (outer copper of any kind, r < 2.50 from the hole centre)
+  base   hole (48.26,20.32) Top Layer    inside 2.50: 3; nearest 2.1825 track [GND] (49.600,17.505)-(49.600,18.350), 2.2325 via [GND] (49.600,18.350)
+  base   hole (48.26,20.32) Bottom Layer inside 2.50: 0; nearest 2.6202 pad X3-G3 [GND], 2.8233 pad X3-A []
+  placed hole (2.54,2.54) Top Layer    inside 2.50: 4; nearest 1.7404 pad LD3-A [PWR_PGOODALL], 2.1961 pad LD4-A [LD4_A]
+  placed hole (2.54,2.54) Bottom Layer inside 2.50: 0; nearest 2.9896 pad X2-1 [RST#], 4.4085 via [LD4_A] (6.325,5.125)
+  placed hole (2.54,20.32) Top Layer    inside 2.50: 4; nearest 1.9192 via [VCC3V3] (4.600,20.125), 2.0350 pad U10-8 [VCC3V3]
+  placed hole (2.54,20.32) Bottom Layer inside 2.50: 4; nearest 1.5213 pad C168-1 [GND], 2.1462 via [GND] (2.465,18.000)
+  placed hole (48.26,2.54) Top Layer    inside 2.50: 19; nearest 1.5319 track [N$LD0G] (47.835,4.110)-(48.450,4.110), 1.5320 track [N$LD0G] (46.850,4.025)-(47.750,4.025)
+  placed hole (48.26,2.54) Bottom Layer inside 2.50: 0; nearest 2.5163 pad X3-B [], 2.8473 pad X3-G2 [GND]
+  placed hole (48.26,20.32) Top Layer    inside 2.50: 0; nearest 2.8151 pad U4-8 [VCC3V3], 2.8700 pad C11-2 [VCC3V3]
+  placed hole (48.26,20.32) Bottom Layer inside 2.50: 0; nearest 2.6202 pad X3-G3 [GND], 2.8233 pad X3-A []
+== 4b bodies: 3D outlines (ComponentBodies6) moved with the parts
+  U4 body h0.80 proj 0: hole D centre -> body 2.6849 (base 2.4187); nearest bodies placed/base [(0.4, 0.4, 'X5', 2.95), (0.68, 1.23, 'R14', 0.26), (0.72, 0.72, 'R85', 0.4)]
+  C11 body h0.65 proj 0: hole D centre -> body 3.0700 (base 2.5720); nearest bodies placed/base []
+  U4 body vs other parts' pads (placed): [(0.52, 'R85-1'), (0.52, 'R85-2'), (0.53, 'R14-2')]
+  C11 body vs other parts' pads (placed): []
+== 4b2 body_check-style datasheet boxes (nominal / maximum), centred on the pad extent
+  U4 nom box placed (40.75, 13.1, 46.75, 18.1): hole D centre -> 2.6849 (base 2.4187)
+      nearest other nom boxes: []
+  U4 max box placed (40.7, 13.05, 46.8, 18.15): hole D centre -> 2.6154 (base 2.3531)
+      nearest other max boxes: []
+  C11 nom box placed (48.1, 16.75, 49.1, 17.25): hole D centre -> 3.0700 (base 2.5720)
+      nearest other nom boxes: []
+  C11 max box placed (48.025, 16.675, 49.175, 17.325): hole D centre -> 2.9950 (base 2.4927)
+      nearest other max boxes: []
+== 4c solder mask: webs between openings (rule 0.10) and other-net copper reaching an opening
+  base   webs < 0.30 involving U4/C11: [(0.2, 'C11-2 [VCC3V3]', 'U4-8 [VCC3V3]')]
+  placed webs < 0.30 involving U4/C11: [(0.1569, 'U4-1 [FLASH-CS#]', 'R14-2 [ANALOG-IO1]'), (0.1569, 'U4-2 [FLASH-D01]', 'R14-2 [ANALOG-IO1]')]
+  other-net copper within 0.15 of a moved pad opening / changed copper within 0.15 of any opening:
+    0.0500  U4-EP [] opening  <->  via [FPGA-CCLK] (43.150,13.250) Top Layer..L2-GND hole-to-opening 0.1250
+    0.1250  U4-EP [] opening  <->  via [GND] (45.750,16.720) Top Layer..Bottom Layer hole-to-opening 0.2000
+    0.1319  U4-4 [GND] opening  <->  track [FPGA-CCLK] (39.575,12.250)-(41.175,13.225)
+    0.1319  U4-4 [GND] opening  <->  track [FPGA-CCLK] (41.175,13.225)-(41.850,13.225)
+  new through vias vs every mask opening (any net), both sides:
+    via [GND] (45.750,16.720): land-to-opening / hole-to-opening [(0.125, 0.2, 'U4-EP []'), (0.1775, 0.2525, 'U4-7 [FLASH-D03]'), (0.2398, 0.3148, 'X3-G3 [GND]')]
+    via [FLASH-D02] (40.335,14.331): land-to-opening / hole-to-opening [(0.1593, 0.2343, 'U4-3 [FLASH-D02]'), (0.1613, 0.2363, 'U4-4 [GND]')]
+  vias touching a moved pad (copper) or its opening, base vs placed:
+    base   U4-8 [VCC3V3]  via [VCC3V3] (46.750,17.325) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    base   U4-7 [FLASH-D03]  via [FLASH-D03] (46.725,16.050) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    base   U4-4 [GND]  via [GND] (41.050,13.500) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    base   U4-2 [FLASH-D01]  via [FLASH-D01] (41.025,16.050) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    placed U4-8 [VCC3V3]  via [VCC3V3] (46.750,17.325) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    placed U4-7 [FLASH-D03]  via [FLASH-D03] (46.725,16.050) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    placed U4-4 [GND]  via [GND] (41.050,13.500) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+    placed U4-2 [FLASH-D01]  via [FLASH-D01] (41.025,16.050) 0.30/0.15 Top Layer..L2-GND  copper gap -0.1500  land crosses the edge of pad
+== 4d silk (Top Overlay): U4-owned primitives moved by (-0.55, 0); every silk primitive vs moved pads
+  U4 overlay tracks decoded: 3, U4 pin-1 dot found: 1 (silk.json lists 3 + 1)
+  silk.json track {'x1': 40.5, 'y1': 17.55, 'x2': 40.5, 'y2': 18.05, 'w': 0.15}: decoded match 1, new = old - 0.55 True
+  silk.json track {'x1': 44.43, 'y1': 12.95, 'x2': 46.5, 'y2': 12.95, 'w': 0.15}: decoded match 1, new = old - 0.55 True
+  silk.json track {'x1': 42.1, 'y1': 18.25, 'x2': 46.5, 'y2': 18.25, 'w': 0.15}: decoded match 1, new = old - 0.55 True
+  silk.json arc {'cx': 40.975, 'cy': 18.275, 'r': 0.1, 'w': 0.2, 'sa': 0.0, 'ea': 360.0}: decoded match 1, new = old - 0.55 True
+  U4 silk (39.95, 17.55, 39.95, 18.05) -> nearest pads (copper, opening): [(0.375, 0.325, 'U4-1'), (0.3949, 0.3449, 'L6-2'), (0.455, 0.405, 'R14-2')]
+  U4 silk (43.88, 12.95, 45.95, 12.95) -> nearest pads (copper, opening): [(0.295, 0.245, 'R85-2'), (0.4422, 0.3811, 'U4-5'), (0.475, 0.425, 'U4-EP')]
+  U4 silk (41.55, 18.25, 45.95, 18.25) -> nearest pads (copper, opening): [(0.4422, 0.3811, 'U4-1'), (0.4422, 0.3811, 'U4-8'), (0.475, 0.425, 'U4-EP')]
+  U4 silk (40.425, 18.275, 40.425, 18.275) -> nearest pads (copper, opening): [(0.32, 0.27, 'U4-1')]
+STEP 4 PASS []
+should_fix candidates: [('silk within 0.254 of a mask opening (rule measures exposed copper)', (43.88, 12.95, 45.95, 12.95), (0.295, 0.245, 'R85-2'))]

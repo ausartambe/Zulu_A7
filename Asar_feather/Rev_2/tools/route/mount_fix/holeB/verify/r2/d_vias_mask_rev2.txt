@@ -1,0 +1,92 @@
+==================== Rev 2 | new vias 17 new tracks 25
+
+== V: via types / via-in-pad
+  EE-CS      (4.850,15.950) (0.25, 0.1, 'Top Layer', 'L2-GND') on-board x177, in pads as VIP x161 | ['U10-1 Top overlap -0.125 centre-in True']
+  EE-CS      (4.850,15.950) (0.25, 0.1, 'L2-GND', 'L3-SIG') on-board x125, in pads as VIP x0 | not in a pad
+  EE-CLK     (5.250,16.450) (0.25, 0.1, 'Top Layer', 'L2-GND') on-board x177, in pads as VIP x161 | ['U10-2 Top overlap -0.125 centre-in True']
+  EE-CLK     (5.250,16.450) (0.25, 0.1, 'L2-GND', 'L3-SIG') on-board x125, in pads as VIP x0 | not in a pad
+  EE-DATA    (4.850,16.950) (0.25, 0.1, 'Top Layer', 'L2-GND') on-board x177, in pads as VIP x161 | ['U10-3 Top overlap -0.125 centre-in True']
+  EE-DATA    (4.850,16.950) (0.25, 0.1, 'L2-GND', 'L3-SIG') on-board x125, in pads as VIP x0 | not in a pad
+  EE-DATA-DO (5.250,17.450) (0.25, 0.1, 'Top Layer', 'L2-GND') on-board x177, in pads as VIP x161 | ['U10-4 Top overlap -0.125 centre-in True']
+  EE-DATA-DO (5.250,17.450) (0.25, 0.1, 'L2-GND', 'L3-SIG') on-board x125, in pads as VIP x0 | not in a pad
+  VCC3V3     (2.000,15.950) (0.3, 0.15, 'Top Layer', 'L2-GND') on-board x221, in pads as VIP x133 | ['U10-8 Top overlap -0.150 centre-in True']
+  VCC3V3     (2.000,15.950) (0.3, 0.15, 'L2-GND', 'L3-SIG') on-board x202, in pads as VIP x0 | not in a pad
+  VCC3V3     (2.000,15.950) (0.27, 0.15, 'L3-SIG', 'L4-SIG') on-board x311, in pads as VIP x0 | not in a pad
+  VCC3V3     (2.000,15.950) (0.3, 0.15, 'L4-SIG', 'L5-VCC3V3') on-board x240, in pads as VIP x0 | not in a pad
+  GND        (2.000,17.450) (0.3, 0.15, 'Top Layer', 'L2-GND') on-board x221, in pads as VIP x133 | ['U10-5 Top overlap -0.150 centre-in True']
+  GND        (0.600,15.950) (0.35, 0.2, 'Top Layer', 'Bottom Layer') on-board x109, in pads as VIP x0 | not in a pad
+  GND        (1.200,17.150) (0.35, 0.2, 'Top Layer', 'Bottom Layer') on-board x109, in pads as VIP x0 | not in a pad
+  PWR_FB3    (6.550,21.625) (0.3, 0.15, 'L5-VCC3V3', 'Bottom Layer') on-board x284, in pads as VIP x184 | not in a pad
+  PWR_FB3    (6.550,21.625) (0.3, 0.15, 'L4-SIG', 'L5-VCC3V3') on-board x240, in pads as VIP x0 | not in a pad
+
+== H: hole-to-hole (0.24; stacked microvias allowed)
+   (0.075, 'EE-CS (4.850,15.950)', 'L2-L3', 'via PWR_CLPROG L4-L5', 'disjoint-spans') 
+   (0.075, 'EE-CS (4.850,15.950)', 'L2-L3', 'via PWR_CLPROG L5-Bot', 'disjoint-spans') 
+   (0.075, 'EE-CS (4.850,15.950)', 'Top-L2', 'via PWR_CLPROG L4-L5', 'disjoint-spans') 
+   (0.075, 'EE-CS (4.850,15.950)', 'Top-L2', 'via PWR_CLPROG L5-Bot', 'disjoint-spans') 
+   (0.325, 'EE-CS (4.850,15.950)', 'L2-L3', 'via PWR_CLPROG L4-L5', 'disjoint-spans') 
+   (0.325, 'EE-CS (4.850,15.950)', 'L2-L3', 'via PWR_CLPROG L5-Bot', 'disjoint-spans') 
+   (0.325, 'EE-CS (4.850,15.950)', 'Top-L2', 'via PWR_CLPROG L4-L5', 'disjoint-spans') 
+   (0.325, 'EE-CS (4.850,15.950)', 'Top-L2', 'via PWR_CLPROG L5-Bot', 'disjoint-spans') 
+   (0.3316, 'EE-CLK (5.250,16.450)', 'L2-L3', 'via GND L5-Bot', 'disjoint-spans') 
+   (0.3316, 'EE-CLK (5.250,16.450)', 'Top-L2', 'via GND L5-Bot', 'disjoint-spans') 
+   (0.3775, 'EE-CLK (5.250,16.450)', 'L2-L3', 'via PWR_CLPROG L4-L5', 'disjoint-spans') 
+   (0.3775, 'EE-CLK (5.250,16.450)', 'L2-L3', 'via PWR_CLPROG L5-Bot', 'disjoint-spans') 
+   (0.3775, 'EE-CLK (5.250,16.450)', 'Top-L2', 'via PWR_CLPROG L4-L5', 'disjoint-spans') 
+   (0.3775, 'EE-CLK (5.250,16.450)', 'Top-L2', 'via PWR_CLPROG L5-Bot', 'disjoint-spans') 
+   (0.3809, 'EE-DATA (4.850,16.950)', 'L2-L3', 'via GND L5-Bot', 'disjoint-spans') 
+   (0.3809, 'EE-DATA (4.850,16.950)', 'Top-L2', 'via GND L5-Bot', 'disjoint-spans') 
+   (0.3823, 'PWR_FB3 (6.550,21.625)', 'L4-L5', 'via GND Top-Bot', 'share-layer') 
+   (0.3823, 'PWR_FB3 (6.550,21.625)', 'L5-Bot', 'via GND Top-Bot', 'share-layer') 
+   (0.4799, 'EE-DATA-DO (5.250,17.450)', 'L2-L3', 'via GND L5-Bot', 'disjoint-spans') 
+   (0.4799, 'EE-DATA-DO (5.250,17.450)', 'Top-L2', 'via GND L5-Bot', 'disjoint-spans') 
+   (0.4903, 'PWR_FB3 (6.550,21.625)', 'L4-L5', 'via VCC3V3 L5-Bot', 'share-layer') 
+   (0.4903, 'PWR_FB3 (6.550,21.625)', 'L5-Bot', 'via VCC3V3 L5-Bot', 'share-layer') 
+
+== M: solder mask (sliver 0.10)
+  web (0.115, 'Bot', 'C168-1 GND', 'X1-MH1 GND', '')
+  web (0.15, 'Bot', 'C161-1 GND', 'C168-1 GND', '')
+  web (0.15, 'Bot', 'C161-2 PWR_CLPROG', 'C168-2 PWR_FB1', '')
+  web (0.15, 'Bot', 'C168-1 GND', 'C161-1 GND', '')
+  web (0.15, 'Bot', 'C168-2 PWR_FB1', 'C161-2 PWR_CLPROG', '')
+  web (0.15, 'Top', 'U10-1 EE-CS', 'U10-2 EE-CLK', '')
+  web (0.15, 'Top', 'U10-2 EE-CLK', 'U10-1 EE-CS', '')
+  web (0.15, 'Top', 'U10-2 EE-CLK', 'U10-3 EE-DATA', '')
+  web (0.15, 'Top', 'U10-3 EE-DATA', 'U10-2 EE-CLK', '')
+  web (0.15, 'Top', 'U10-3 EE-DATA', 'U10-4 EE-DATA-DO', '')
+  web (0.15, 'Top', 'U10-4 EE-DATA-DO', 'U10-3 EE-DATA', '')
+  web (0.15, 'Top', 'U10-5 GND', 'U10-6 ', '')
+  web (0.15, 'Top', 'U10-6 ', 'U10-5 GND', '')
+  web (0.15, 'Top', 'U10-6 ', 'U10-7 ', '')
+  web (0.15, 'Top', 'U10-7 ', 'U10-6 ', '')
+  web (0.15, 'Top', 'U10-7 ', 'U10-8 VCC3V3', '')
+  web (0.15, 'Top', 'U10-8 VCC3V3', 'U10-7 ', '')
+  web (0.2498, 'Bot', 'C161-1 GND', 'C168-2 PWR_FB1', '')
+  web (0.2498, 'Bot', 'C168-2 PWR_FB1', 'C161-1 GND', '')
+  web (0.2704, 'Bot', 'C168-2 PWR_FB1', 'X1-MH1 GND', '')
+  web (0.275, 'Top', 'U10-1 EE-CS', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-2 EE-CLK', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-3 EE-DATA', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-4 EE-DATA-DO', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-5 GND', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-6 ', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-7 ', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-8 VCC3V3', 'U10-EP ', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-1 EE-CS', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-2 EE-CLK', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-3 EE-DATA', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-4 EE-DATA-DO', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-5 GND', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-6 ', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-7 ', '')
+  web (0.275, 'Top', 'U10-EP ', 'U10-8 VCC3V3', '')
+  web (0.295, 'Top', 'U10-1 EE-CS', 'X1-MP1 GND', '')
+  new copper vs openings (track of another net inside an opening; via land within 0.15 of an opening):
+    ('same-net', 'Bot', 'via GND (0.600,15.950) 0.35', 'C168-1 GND', 0.125)
+    ('same-net', 'Bot', 'via PWR_FB3 (6.550,21.625) 0.30', 'R115-2 PWR_FB3', 0.15)
+    ('same-net', 'Top', 'via EE-CLK (5.250,16.450) 0.25', 'U10-2 EE-CLK', -0.125)
+    ('same-net', 'Top', 'via EE-CS (4.850,15.950) 0.25', 'U10-1 EE-CS', -0.125)
+    ('same-net', 'Top', 'via EE-DATA (4.850,16.950) 0.25', 'U10-3 EE-DATA', -0.125)
+    ('same-net', 'Top', 'via EE-DATA-DO (5.250,17.450) 0.25', 'U10-4 EE-DATA-DO', -0.125)
+    ('same-net', 'Top', 'via GND (2.000,17.450) 0.30', 'U10-5 GND', -0.15)
+    ('same-net', 'Top', 'via VCC3V3 (2.000,15.950) 0.30', 'U10-8 VCC3V3', -0.15)

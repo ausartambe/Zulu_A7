@@ -1,0 +1,39 @@
+csv rows 507 zip csv rows 507 same True old rows 508
+my contacts 507 through-via contacts 0
+in csv not mine [] in mine not csv []
+fab_facts entries 507 equal to csv True
+parts with a via in a pad 155
+notes per-part entries 155 sum 507 equal True
+removed vs 12-01:
+  - ('C161', '1', 'L5-Bot', '0.10', '2.9250', '16.9000', 'hole in pad')
+  - ('C161', '2', 'L5-Bot', '0.15', '3.9250', '16.6750', 'hole in pad')
+  - ('LD3', 'A', 'Top-L2', '0.15', '4.9500', '3.4000', 'hole in pad')
+  - ('LD3', 'K', 'Top-L2', '0.15', '5.9750', '2.6750', 'hole in pad')
+  - ('LD4', 'K', 'Top-L2', '0.15', '5.9750', '4.7000', 'hole in pad')
+  - ('LD5', 'K', 'Top-L2', '0.15', '5.9750', '6.4000', 'hole in pad')
+  - ('R136', '1', 'Top-L2', '0.15', '1.8750', '5.1000', 'hole on pad edge')
+  - ('R80', '1', 'Top-L2', '0.15', '48.0500', '4.6900', 'centred')
+  - ('R82', '1', 'Top-L2', '0.15', '49.2000', '4.1250', 'hole in pad')
+  - ('U10', '2', 'Top-L2', '0.15', '5.2750', '17.2250', 'hole on pad edge')
+  - ('U10', '3', 'Top-L2', '0.15', '5.8000', '17.3000', 'hole on pad edge')
+  - ('U10', '4', 'Top-L2', '0.10', '6.2000', '17.5750', 'hole in pad')
+  - ('U10', '5', 'Top-L2', '0.15', '6.1000', '20.1250', 'hole on pad edge')
+  - ('U10', '8', 'Top-L2', '0.15', '4.6000', '20.1250', 'hole on pad edge')
+added vs 12-01:
+  + ('LD3', 'A', 'Top-L2', '0.15', '5.8100', '3.4000', 'hole in pad')
+  + ('LD3', 'K', 'Top-L2', '0.15', '6.8350', '2.6750', 'hole in pad')
+  + ('LD4', 'K', 'Top-L2', '0.15', '6.9500', '4.3300', 'hole in pad')
+  + ('LD5', 'K', 'Top-L2', '0.15', '6.8350', '6.4000', 'hole in pad')
+  + ('R136', '1', 'Top-L2', '0.15', '2.5800', '5.8500', 'centred')
+  + ('R80', '1', 'L5-Bot', '0.15', '40.8500', '3.2500', 'centred')
+  + ('R82', '1', 'L5-Bot', '0.15', '37.7500', '3.9500', 'centred')
+  + ('U10', '1', 'Top-L2', '0.10', '4.8500', '15.9500', 'hole in pad')
+  + ('U10', '2', 'Top-L2', '0.10', '5.2500', '16.4500', 'hole in pad')
+  + ('U10', '3', 'Top-L2', '0.10', '4.8500', '16.9500', 'hole in pad')
+  + ('U10', '4', 'Top-L2', '0.10', '5.2500', '17.4500', 'hole in pad')
+  + ('U10', '5', 'Top-L2', '0.15', '2.0000', '17.4500', 'hole in pad')
+  + ('U10', '8', 'Top-L2', '0.15', '2.0000', '15.9500', 'hole in pad')
+U10 pads now ['1', '2', '3', '4', '5', '8'] before ['2', '3', '4', '5', '8']
+position counts Counter({'hole on pad edge': 195, 'centred': 158, 'hole in pad': 134, 'land only': 20})
+centred non-U1 ['C92-2', 'R108-1', 'R114-2', 'R136-1', 'R19-1', 'R80-1', 'R82-1', 'RESET-3', 'X1-5', 'X4-2']
+by type Counter({'L5-Bot 0.15/0.30': 185, 'Top-L2 0.10/0.25': 164, 'Top-L2 0.15/0.30': 129, 'L5-Bot 0.10/0.25': 29})

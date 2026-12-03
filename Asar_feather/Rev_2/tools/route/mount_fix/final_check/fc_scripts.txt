@@ -1,0 +1,77 @@
+
+==================== Rev_2
+  AsarMountPlace            13187 bytes, CRLF 0, non-ASCII 0, guard \Rev_2\Asar_feather.PrjPcb\asar_feather.PcbDoc x4, other-rev paths 0
+  AsarMountPlace           .PrjScr -> AsarMountPlace.pas OK
+  FeatherCopper_MountFix    50959 bytes, CRLF 0, non-ASCII 0, guard \Rev_2\Asar_feather.PrjPcb\asar_feather.PcbDoc x2, other-rev paths 0
+  FeatherCopper_MountFix   .PrjScr -> FeatherCopper_MountFix.pas OK
+  AsarMountSilk              8444 bytes, CRLF 0, non-ASCII 0, guard \Rev_2\Asar_feather.PrjPcb\asar_feather.PcbDoc x4, other-rev paths 0
+  AsarMountSilk            .PrjScr -> AsarMountSilk.pas OK
+
+  [copper] re-emit with Rev_2/tools/emit_copper.py
+  code lines (comments removed): emitted 418, shipped 418, differing lines 0
+  emit_copper LAYER table vs Board6 names: eBottomLayer=Bottom Layer, eMidLayer1=L3-SIG, eMidLayer2=L4-SIG, eMidLayer3=L2-GND, eMidLayer4=L5-VCC3V3, eTopLayer=Top Layer
+  track removals  plan  82  script  82  missing 0  extra 0
+  via removals    plan  42  script  42  missing 0  extra 0
+  new vias        plan  37  script  37  missing 0  extra 0
+  new tracks      plan  52  script  52  missing 0  extra 0
+  guards: Kill.Count <> 82, KillV.Count <> 42; removals happen only after both lists are complete: True
+
+  [place] AsarMountPlace.pas vs parts.json
+  NeedSide 11, Check FROM 36, Check TO 36 (plan pads 36), Place 11
+  Place(): layer set at 489, rotation at 770, anchor translation at 2039 (chars) -> order OK
+
+  [silk] AsarMountSilk.pas vs silk.json and the raw board
+  owned arcs: plan 8 checks, script 8, equal True; owned tracks: plan 8, script 8, equal True
+  free texts named 'X1' on Top Overlay in the board: [(2.25, 17.35, 0.8, 0.15, 0.0)]
+  FreeTexts guard 'X1' (5.0000,14.0000) h 0.8000 w 0.1500 rot 0.0 want 0
+  FreeTexts guard 'X1' (2.2500,17.3500) h 0.8000 w 0.1500 rot 0.0 want 1
+  FreeTexts guard 'X1' (5.0000,14.0000) h 0.8000 w 0.1500 rot 0.0 want 1
+  FreeTexts guard 'X1' (2.2500,17.3500) h 0.8000 w 0.1500 rot 0.0 want 0
+  X1 move target in script {'XLocation': 5.0, 'YLocation': 14.0}, plan (5.0, 14.0); old-place guard True, new-place guard True
+
+  [identifiers] against the proven scripts named in the task
+  AsarMountPlace           identifiers 108, declared 45, not in the 5 proven scripts: -
+  FeatherCopper_MountFix   identifiers 113, declared 31, not in the 5 proven scripts: -
+  AsarMountSilk            identifiers 114, declared 34, not in the 5 proven scripts: -
+
+==================== Rev_1
+  AsarMountPlace            13187 bytes, CRLF 0, non-ASCII 0, guard \Rev_1\Asar_feather.PrjPcb\asar_feather.PcbDoc x4, other-rev paths 0
+  AsarMountPlace           .PrjScr -> AsarMountPlace.pas OK
+  FeatherCopper_MountFix    50953 bytes, CRLF 0, non-ASCII 0, guard \Rev_1\Asar_feather.PrjPcb\asar_feather.PcbDoc x2, other-rev paths 0
+  FeatherCopper_MountFix   .PrjScr -> FeatherCopper_MountFix.pas OK
+  AsarMountSilk              8444 bytes, CRLF 0, non-ASCII 0, guard \Rev_1\Asar_feather.PrjPcb\asar_feather.PcbDoc x4, other-rev paths 0
+  AsarMountSilk            .PrjScr -> AsarMountSilk.pas OK
+
+  [copper] re-emit with Rev_1/tools/emit_copper.py
+  code lines (comments removed): emitted 418, shipped 418, differing lines 0
+  emit_copper LAYER table vs Board6 names: eBottomLayer=Bottom Layer, eMidLayer1=L3-SIG, eMidLayer2=L4-SIG, eMidLayer3=L2-GND, eMidLayer4=L5-VCC3V3, eTopLayer=Top Layer
+  track removals  plan  82  script  82  missing 0  extra 0
+  via removals    plan  42  script  42  missing 0  extra 0
+  new vias        plan  37  script  37  missing 0  extra 0
+  new tracks      plan  52  script  52  missing 0  extra 0
+  guards: Kill.Count <> 82, KillV.Count <> 42; removals happen only after both lists are complete: True
+
+  [place] AsarMountPlace.pas vs parts.json
+  NeedSide 11, Check FROM 36, Check TO 36 (plan pads 36), Place 11
+  Place(): layer set at 489, rotation at 770, anchor translation at 2039 (chars) -> order OK
+
+  [silk] AsarMountSilk.pas vs silk.json and the raw board
+  owned arcs: plan 8 checks, script 8, equal True; owned tracks: plan 8, script 8, equal True
+  free texts named 'X1' on Top Overlay in the board: [(2.25, 17.35, 0.8, 0.15, 0.0)]
+  FreeTexts guard 'X1' (5.0000,14.0000) h 0.8000 w 0.1500 rot 0.0 want 0
+  FreeTexts guard 'X1' (2.2500,17.3500) h 0.8000 w 0.1500 rot 0.0 want 1
+  FreeTexts guard 'X1' (5.0000,14.0000) h 0.8000 w 0.1500 rot 0.0 want 1
+  FreeTexts guard 'X1' (2.2500,17.3500) h 0.8000 w 0.1500 rot 0.0 want 0
+  X1 move target in script {'XLocation': 5.0, 'YLocation': 14.0}, plan (5.0, 14.0); old-place guard True, new-place guard True
+
+  [identifiers] against the proven scripts named in the task
+  AsarMountPlace           identifiers 108, declared 45, not in the 5 proven scripts: -
+  FeatherCopper_MountFix   identifiers 113, declared 31, not in the 5 proven scripts: -
+  AsarMountSilk            identifiers 114, declared 34, not in the 5 proven scripts: -
+
+==================== Rev_1 vs Rev_2 scripts (guard/path normalised)
+  AsarMountPlace           code lines differing after normalisation: 0
+  FeatherCopper_MountFix   code lines differing after normalisation: 0
+  AsarMountSilk            code lines differing after normalisation: 0
+
+=== fc_scripts: 0 FAIL, 0 NOTE

@@ -1,0 +1,33 @@
+== L2-GND (GND): 1 pour region(s) in Regions6; window copper fraction 0.826
+   existing other-net blind/buried 0.30/0.15: copper gap around the land, min 0.0765 median 0.0765 max 0.0765 (n=16)
+   existing other-net thru 0.35/0.20: copper gap around the land, min 0.1751 median 0.1751 max 0.1751 (n=6)
+   removed via [GND] (49.600,18.350) Top Layer..L2-GND: void radius 0.0035 (land r 0.150) -> direct-connected
+   removed via [GND] (46.275,16.750) Top Layer..Bottom Layer: void radius 0.0035 (land r 0.175) -> direct-connected
+   removed via [FLASH-D02] (40.695,14.750) Top Layer..Bottom Layer: void radius 0.3501 (land r 0.175) -> antipad gap 0.1751
+   removed via [FPGA-CCLK] (42.150,13.325) Top Layer..L2-GND: void radius 0.2265 (land r 0.150) -> antipad gap 0.0765
+   removed via [FPGA-CCLK] (42.150,13.325) L2-GND..L3-SIG: void radius 0.2265 (land r 0.150) -> antipad gap 0.0765
+   new plane-net via [GND] (49.250,16.250) Top Layer..L2-GND: land on poured copper 100.0%  (void radius there 0.0035)
+   new plane-net via [GND] (45.750,16.720) Top Layer..Bottom Layer: land on poured copper 100.0%  (void radius there 0.0035)
+   new other-net via [FLASH-D02] (40.335,14.331) Top Layer..Bottom Layer: antipad r 0.3500 (gap 0.1750); copper there before 88.5%
+   new other-net via [FPGA-CCLK] (41.850,13.225) Top Layer..L2-GND: antipad r 0.2265 (gap 0.0765); copper there before 80.8%
+   new other-net via [FPGA-CCLK] (41.850,13.225) L2-GND..L3-SIG: antipad r 0.2265 (gap 0.0765); copper there before 80.8%
+   components in the window: base 1 [np.int64(5638663)]; after the new antipads 1 [np.int64(5619833)] (pixel counts, 0.005 mm px)
+   web from the new antipad of [FLASH-D02] (40.335,14.331) to the nearest other void/edge: 0.0001 mm
+   web from the new antipad of [FPGA-CCLK] (41.850,13.225) to the nearest other void/edge: 0.0000 mm
+   web from the new antipad of [FPGA-CCLK] (41.850,13.225) to the nearest other void/edge: 0.0000 mm
+   after a 3-mil neck opening: base components 1, after 1
+== L5-VCC3V3 (VCC3V3): 1 pour region(s) in Regions6; window copper fraction 0.827
+   existing other-net blind/buried 0.30/0.15: copper gap around the land, min 0.0765 median 0.0765 max 0.0765 (n=2)
+   existing other-net thru 0.35/0.20: copper gap around the land, min 0.1751 median 0.1751 max 0.1751 (n=8)
+   removed via [GND] (46.275,16.750) Top Layer..Bottom Layer: void radius 0.3501 (land r 0.175) -> antipad gap 0.1751
+   removed via [FLASH-D02] (40.695,14.750) Top Layer..Bottom Layer: void radius 0.3501 (land r 0.175) -> antipad gap 0.1751
+   new other-net via [GND] (45.750,16.720) Top Layer..Bottom Layer: antipad r 0.3500 (gap 0.1750); copper there before 85.4%
+   new other-net via [FLASH-D02] (40.335,14.331) Top Layer..Bottom Layer: antipad r 0.3500 (gap 0.1750); copper there before 88.5%
+   components in the window: base 2 [np.int64(5645160), np.int64(168)]; after the new antipads 2 [np.int64(5618384), np.int64(168)] (pixel counts, 0.005 mm px)
+   web from the new antipad of [GND] (45.750,16.720) to the nearest other void/edge: 0.0001 mm
+   web from the new antipad of [FLASH-D02] (40.335,14.331) to the nearest other void/edge: 0.0001 mm
+   after a 3-mil neck opening: base components 1, after 1
+   after a 3-mil neck opening: base components 1, after 1
+== neck test (binary opening with a disc of diameter w; components base -> after; conservative, old voids kept)
+  L2-GND  w0.10: 1 -> 1;  w0.15: 1 -> 1;  w0.20: 1 -> 1;  w0.30: 1 -> 1;  w0.40: 1 -> 1
+  L5-VCC3V3  w0.10: 1 -> 1;  w0.15: 1 -> 1;  w0.20: 1 -> 1;  w0.30: 1 -> 1;  w0.40: 1 -> 1

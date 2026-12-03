@@ -1,0 +1,441 @@
+################ v1_apply.py (designer plan)
+md5 model_base df27fef9d47a5f98d70957e1e590c78c
+removes: 35 tracks, 18 vias checked
+U10: rotation 90.000 deg (parts.json says 0 -> 90), max rigid err 0.000000, chirality kept
+C168: rotation 0.000 deg (parts.json says 0 -> 0), max rigid err 0.000000, chirality n/a
+C161: rotation 0.000 deg (parts.json says 0 -> 0), max rigid err 0.000000, chirality n/a
+model_parts.json equals my base+parts: True
+counts base 4763 1781 -> mine 4749 1780 designer 4749 1780
+model_placed.json equals my base+parts+plan: True
+vias removed {'laser': 14, 'through': 4} added {'laser': 15, 'through': 2}
+tracks removed 35 added 21
+PROBLEMS: none
+################ v2_geom.py (designer plan)
+NPTH holes: [(2.54, 2.54, 1.25, 'X2'), (2.54, 20.32, 1.25, 'X2'), (48.26, 2.54, 1.25, 'X2'), (48.26, 20.32, 1.25, 'X2')]
+
+== Keep-out (hole B centre), outer copper within r 3.0 after the change
+Top nearest:
+    (2.745, 'pad U10-5 GND Top')
+    (2.7704, 'NEW via GND (2.000,17.450) 0.30/0.15 Top Layer-L2-GND')
+    (2.9486, 'pad U10-EP - Top')
+   INSIDE r2.50: none
+Bot nearest:
+    (2.704, 'pad C164-2 PWR_VC3 Bottom')
+    (2.7765, 'pad C161-1 GND Bottom')
+    (2.8002, 'pad C161-2 PWR_CLPROG Bottom')
+    (2.8153, 'via PWR_VC3 (5.4500,19.7500) d0.300 L5-VCC3V3-Bottom')
+    (2.8383, 'pad C164-1 PWR_FB3 Bottom')
+    (2.985, 'pad C148-1 GND Bottom')
+   INSIDE r2.50: none
+outer-layer pours: []
+inner copper nearest hole B (edge from centre):
+    (2.5812, 'L4', 'NEW track PWR_FB3 L4-SIG (5.150,20.100)-(5.150,19.450) w0.0762')
+    (2.5812, 'L4', 'NEW track PWR_FB3 L4-SIG (6.650,21.600)-(5.150,20.100) w0.0762')
+    (2.7131, 'L4', 'NEW track PWR_FB3 L4-SIG (5.150,19.450)-(5.450,19.150) w0.0762')
+    (2.7704, 'L2', 'NEW via GND (2.000,17.450) 0.30/0.15 Top Layer-L2-GND')
+   pour pour L2-GND GND 1.65
+   pour pour L5-VCC3V3 VCC3V3 1.65
+
+== NPTH clearance (copper edge to hole wall): fails, and changed objects within 1.0
+ hole X2 (2.54,2.54) r1.250: clean
+ hole X2 (2.54,20.32) r1.250: clean
+ hole X2 (48.26,2.54) r1.250: clean
+ hole X2 (48.26,20.32) r1.250: clean
+
+== Clearance of changed copper to other-net copper, same layer (0.0762; SDRAM inner 0.1/0.2)
+ fails: 0
+ tight (0.1, 'Bot', 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'pad R103-1 PWR_CLPROG Bottom')
+ tight (0.1, 'Bot', 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'via EN (5.2750,14.8000) d0.300 L5-VCC3V3-Bottom')
+ tight (0.1001, 'Bot', 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'pad U7-3 EN Bottom')
+ tight (0.1001, 'Bot', 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'pad U7-4 VCC1V0 Bottom')
+ tight (0.1119, 'L4', 'NEW track PWR_FB3 L4-SIG (5.150,20.100)-(5.150,19.450) w0.0762', 'via PWR_VC3 (5.4500,19.7500) d0.300 L4-SIG-L5-VCC3V3')
+ tight (0.1203, 'Bot', 'NEW track VU Bottom Layer (3.950,13.825)-(3.950,15.200) w0.4000', 'pad C168-2 PWR_FB1 Bottom')
+ tight (0.1203, 'Bot', 'pad C168-2 PWR_FB1 Bottom', 'NEW track VU Bottom Layer (3.950,13.825)-(3.950,15.200) w0.4000')
+ other-net pour overlap/proximity (the pour repours; antipads):
+    (-1.0, 'L2', 'NEW via EE-CLK (5.250,16.450) 0.25/0.10 L2-GND-L3-SIG', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via EE-CLK (5.250,16.450) 0.25/0.10 Top Layer-L2-GND', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via EE-DATA (4.850,16.950) 0.25/0.10 L2-GND-L3-SIG', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via EE-DATA (4.850,16.950) 0.25/0.10 Top Layer-L2-GND', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG', 'pour L2-GND GND')
+    (-1.0, 'L2', 'NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND', 'pour L2-GND GND')
+    (-1.0, 'L5', 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer', 'pour L5-VCC3V3 VCC3V3')
+    (-1.0, 'L5', 'NEW via GND (1.200,17.100) 0.35/0.20 Top Layer-Bottom Layer', 'pour L5-VCC3V3 VCC3V3')
+    (-1.0, 'L5', 'NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L4-SIG-L5-VCC3V3', 'pour L5-VCC3V3 VCC3V3')
+    (-1.0, 'L5', 'NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L5-VCC3V3-Bottom Layer', 'pour L5-VCC3V3 VCC3V3')
+    (-0.1244, 'L2', 'NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 L2-GND-L3-SIG', 'pour L2-GND GND')
+    (-0.1244, 'L2', 'NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 Top Layer-L2-GND', 'pour L2-GND GND')
+
+== Board-edge distance of changed copper (outline: x=0, top y=22.86, corner arc r2.54 at hole B)
+   (0.425, 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer')
+   (0.425, 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer')
+   (0.425, 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer')
+   (0.425, 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer')
+   (0.425, 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer')
+   (0.425, 'NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer')
+
+== Via types, via-in-pad, hole-to-hole (0.24, stacked microvias allowed)
+  new via EE-CS      (4.850,15.950) (0.25, 0.1, 'Top-L2-') on board x177
+  new via EE-CS      (4.850,15.950) (0.25, 0.1, 'L2--L3-') on board x125
+  new via EE-CLK     (5.250,16.450) (0.25, 0.1, 'Top-L2-') on board x177
+  new via EE-CLK     (5.250,16.450) (0.25, 0.1, 'L2--L3-') on board x125
+  new via EE-DATA    (4.850,16.950) (0.25, 0.1, 'Top-L2-') on board x177
+  new via EE-DATA    (4.850,16.950) (0.25, 0.1, 'L2--L3-') on board x125
+  new via EE-DATA-DO (5.250,17.450) (0.25, 0.1, 'Top-L2-') on board x177
+  new via EE-DATA-DO (5.250,17.450) (0.25, 0.1, 'L2--L3-') on board x125
+  new via VCC3V3     (2.000,15.950) (0.3, 0.15, 'Top-L2-') on board x221
+  new via VCC3V3     (2.000,15.950) (0.3, 0.15, 'L2--L3-') on board x202
+  new via VCC3V3     (2.000,15.950) (0.27, 0.15, 'L3--L4-') on board x311
+  new via VCC3V3     (2.000,15.950) (0.3, 0.15, 'L4--L5-') on board x240
+  new via GND        (2.000,17.450) (0.3, 0.15, 'Top-L2-') on board x221
+  new via GND        (0.600,15.950) (0.35, 0.2, 'Top-Bot') on board x109
+  new via GND        (1.200,17.100) (0.35, 0.2, 'Top-Bot') on board x109
+  new via PWR_FB3    (6.650,21.600) (0.3, 0.15, 'L5--Bot') on board x284
+  new via PWR_FB3    (6.650,21.600) (0.3, 0.15, 'L4--L5-') on board x240
+  VIP NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND in pad U10-1 EE-CS Top (net EE-CS) centre-in True land-fully-in False; same type in pads on base: 161
+  VIP NEW via EE-CLK (5.250,16.450) 0.25/0.10 Top Layer-L2-GND in pad U10-2 EE-CLK Top (net EE-CLK) centre-in True land-fully-in False; same type in pads on base: 161
+  VIP NEW via EE-DATA (4.850,16.950) 0.25/0.10 Top Layer-L2-GND in pad U10-3 EE-DATA Top (net EE-DATA) centre-in True land-fully-in False; same type in pads on base: 161
+  VIP NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 Top Layer-L2-GND in pad U10-4 EE-DATA-DO Top (net EE-DATA-DO) centre-in True land-fully-in False; same type in pads on base: 161
+  VIP NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND in pad U10-8 VCC3V3 Top (net VCC3V3) centre-in True land-fully-in False; same type in pads on base: 134
+  VIP NEW via GND (2.000,17.450) 0.30/0.15 Top Layer-L2-GND in pad U10-5 GND Top (net GND) centre-in True land-fully-in False; same type in pads on base: 134
+  via not in a pad: NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer
+  via not in a pad: NEW via GND (0.600,15.950) 0.35/0.20 Top Layer-Bottom Layer
+  via not in a pad: NEW via GND (1.200,17.100) 0.35/0.20 Top Layer-Bottom Layer
+  via not in a pad: NEW via GND (1.200,17.100) 0.35/0.20 Top Layer-Bottom Layer
+  via not in a pad: NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L5-VCC3V3-Bottom Layer
+  h2h 0.0750 NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND | via PWR_CLPROG (4.6500,15.9500) d0.300 L5-VCC3V3-Bottom | spans overlap False
+  h2h 0.0750 NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND | via PWR_CLPROG (4.6500,15.9500) d0.300 L4-SIG-L5-VCC3V3 | spans overlap False
+  h2h -0.1000 NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND | NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG | spans overlap True (stacked same net)
+  h2h 0.0750 NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG | via PWR_CLPROG (4.6500,15.9500) d0.300 L5-VCC3V3-Bottom | spans overlap False
+  h2h 0.0750 NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG | via PWR_CLPROG (4.6500,15.9500) d0.300 L4-SIG-L5-VCC3V3 | spans overlap False
+  h2h -0.1000 NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG | NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND | spans overlap True (stacked same net)
+  h2h -0.1000 NEW via EE-CLK (5.250,16.450) 0.25/0.10 Top Layer-L2-GND | NEW via EE-CLK (5.250,16.450) 0.25/0.10 L2-GND-L3-SIG | spans overlap True (stacked same net)
+  h2h -0.1000 NEW via EE-CLK (5.250,16.450) 0.25/0.10 L2-GND-L3-SIG | NEW via EE-CLK (5.250,16.450) 0.25/0.10 Top Layer-L2-GND | spans overlap True (stacked same net)
+  h2h -0.1000 NEW via EE-DATA (4.850,16.950) 0.25/0.10 Top Layer-L2-GND | NEW via EE-DATA (4.850,16.950) 0.25/0.10 L2-GND-L3-SIG | spans overlap True (stacked same net)
+  h2h -0.1000 NEW via EE-DATA (4.850,16.950) 0.25/0.10 L2-GND-L3-SIG | NEW via EE-DATA (4.850,16.950) 0.25/0.10 Top Layer-L2-GND | spans overlap True (stacked same net)
+  h2h -0.1000 NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 Top Layer-L2-GND | NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 L2-GND-L3-SIG | spans overlap True (stacked same net)
+  h2h -0.1000 NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 L2-GND-L3-SIG | NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 Top Layer-L2-GND | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND | NEW via VCC3V3 (2.000,15.950) 0.27/0.15 L3-SIG-L4-SIG | spans overlap False (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L4-SIG-L5-VCC3V3 | spans overlap False (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG | NEW via VCC3V3 (2.000,15.950) 0.27/0.15 L3-SIG-L4-SIG | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L4-SIG-L5-VCC3V3 | spans overlap False (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.27/0.15 L3-SIG-L4-SIG | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND | spans overlap False (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.27/0.15 L3-SIG-L4-SIG | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.27/0.15 L3-SIG-L4-SIG | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L4-SIG-L5-VCC3V3 | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L4-SIG-L5-VCC3V3 | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 Top Layer-L2-GND | spans overlap False (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L4-SIG-L5-VCC3V3 | NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L2-GND-L3-SIG | spans overlap False (stacked same net)
+  h2h -0.1500 NEW via VCC3V3 (2.000,15.950) 0.30/0.15 L4-SIG-L5-VCC3V3 | NEW via VCC3V3 (2.000,15.950) 0.27/0.15 L3-SIG-L4-SIG | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L5-VCC3V3-Bottom Layer | NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L4-SIG-L5-VCC3V3 | spans overlap True (stacked same net)
+  h2h -0.1500 NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L4-SIG-L5-VCC3V3 | NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L5-VCC3V3-Bottom Layer | spans overlap True (stacked same net)
+################ v2b_h2h.py (designer plan)
+base board via-hole pairs < 0.24: span-disjoint 232, span-overlapping 0
+   (0.045, 'SD-CMD', 'L3-SIG', 'L4-SIG', 'VCC3V3', 'L5-VCC3V3', 'Bottom Layer', 34.05, 17.175)
+   (0.197, 'SD-CMD', 'L3-SIG', 'L4-SIG', 'GND', 'Top Layer', 'L2-GND', 28.575, 13.7)
+   (0.052, 'RAS#', 'L2-GND', 'L3-SIG', 'GND', 'L4-SIG', 'L5-VCC3V3', 35.725, 13.75)
+   (0.052, 'RAS#', 'L2-GND', 'L3-SIG', 'GND', 'L5-VCC3V3', 'Bottom Layer', 35.725, 13.75)
+   (0.052, 'RAS#', 'Top Layer', 'L2-GND', 'GND', 'L4-SIG', 'L5-VCC3V3', 35.725, 13.75)
+U7 1 VU 4.85 12.75 1.1 0.6 Bottom Layer
+U7 2 GND 4.85 13.7 1.1 0.5999 Bottom Layer
+U7 3 EN 4.85 14.6499 1.1 0.6 Bottom Layer
+U7 4 VCC1V0 7.3499 14.6499 1.1001 0.6 Bottom Layer
+U7 5 NetL3_1 7.3499 12.75 1.1001 0.6 Bottom Layer
+R103 2 GND 5.0 17.1 0.9 0.7 Bottom Layer
+R103 1 PWR_CLPROG 5.0 15.8 0.9 0.7 Bottom Layer
+################ v3_conn.py (designer plan)
+nets 175 175
+nets with >1 pad island after: []
+nets with floating copper after: []
+antenna endpoints base 0 after 1
+  NEW antenna ('VU', 1, 7.315, 16.835, 'track Top (7.3150,16.8350)-(7.9220,17.9320) w0.4000')
+################ v3b_vias.py (designer plan)
+stacks <2 layers: base 0 after 0
+  new stack ('EE-CLK', (5.25, 16.45)) meets copper on [1, 2]
+  new stack ('EE-CS', (4.85, 15.95)) meets copper on [1, 2]
+  new stack ('EE-DATA', (4.85, 16.95)) meets copper on [1, 2]
+  new stack ('EE-DATA-DO', (5.25, 17.45)) meets copper on [1, 2]
+  new stack ('GND', (0.6, 15.95)) meets copper on [4, 32]
+  new stack ('GND', (1.2, 17.1)) meets copper on [4, 32]
+  new stack ('GND', (2.0, 17.45)) meets copper on [1, 4]
+  new stack ('PWR_FB3', (6.65, 21.6)) meets copper on [3, 32]
+  new stack ('VCC3V3', (2.0, 15.95)) meets copper on [1, 5]
+################ v4_mask.py (designer plan)
+sliver 0.10000; expansion rules: [(1, 'SolderMaskExpansion_SeriesR', 0.035), (2, 'SolderMaskExpansion_C3', 0.02), (3, 'SolderMaskExpansion_U2', 0.035), (4, 'SolderMaskExpansion_Vias', 0.0), (5, 'SolderMaskExpansion_U1', 0.0), (6, 'SolderMaskExpansion_X3', 0.04), (7, 'SolderMaskExpansion', 0.05)]
+moved pad shapes: [('C161', 'rect'), ('C168', 'rect'), ('U10', 'rect')]
+     (0.10004, 0.20004, 'Bot', 'C161-1 GND', 'C168-1 GND', 0.05, 0.05)
+     (0.10004, 0.20004, 'Bot', 'C161-2 PWR_CLPROG', 'C168-2 PWR_FB1', 0.05, 0.05)
+     (0.10004, 0.20004, 'Bot', 'C168-1 GND', 'C161-1 GND', 0.05, 0.05)
+     (0.10004, 0.20004, 'Bot', 'C168-2 PWR_FB1', 'C161-2 PWR_CLPROG', 0.05, 0.05)
+     (0.115, 0.215, 'Bot', 'C168-1 GND', 'X1-MH1 GND', 0.05, 0.05)
+     (0.22337, 0.36034, 'Bot', 'C161-1 GND', 'C168-2 PWR_FB1', 0.05, 0.05)
+     (0.22337, 0.36034, 'Bot', 'C168-2 PWR_FB1', 'C161-1 GND', 0.05, 0.05)
+     (0.29501, 0.3958, 'Top', 'U10-1 EE-CS', 'X1-MP1 GND', 0.05, 0.05)
+min web 0.10004 vs sliver 0.10000; min copper gap 0.20004
+  margin over sliver: 0.000040 mm = 15.8 Altium units
+  margin over sliver: 0.000040 mm = 15.8 Altium units
+  margin over sliver: 0.000040 mm = 15.8 Altium units
+  margin over sliver: 0.000040 mm = 15.8 Altium units
+Vias6 flag bytes (1,2) histogram: [((108, 0), 1781)]
+################ v5_altium_bodies.py (designer plan)
+bodies decoded 198
+C149  L69  bbox (1.600,12.625)-(3.600,13.875) n5 proj 1 h 57.0866mil
+L3    L69  bbox (3.550,9.275)-(5.550,11.775) n5 proj 1 h 47.2441mil
+U2    L69  bbox (9.200,2.900)-(18.200,11.900) n5 proj 0 h 35.4331mil
+U8    L69  bbox (8.500,14.800)-(12.500,19.800) n5 proj 1 h 31.4961mil
+X4    L69  bbox (6.850,16.300)-(14.750,22.300) n5 proj 0 h 216.5354mil
+X4    L69  bbox (6.850,14.700)-(7.650,16.300) n5 proj 0 h 216.5354mil
+U10   L69  bbox (4.450,17.500)-(6.450,20.500) n5 proj 0 h 31.4961mil
+C166  L69  bbox (7.525,10.950)-(7.825,11.550) n5 proj 1 h 12.9921mil
+R118  L69  bbox (8.075,10.950)-(8.375,11.550) n5 proj 1 h 10.2362mil
+C167  L69  bbox (9.950,11.350)-(10.950,11.850) n5 proj 1 h 25.5906mil
+C168  L69  bbox (3.325,17.910)-(4.925,18.710) n5 proj 1 h 41.3386mil
+L9    L69  bbox (5.875,17.005)-(7.875,19.505) n5 proj 1 h 47.2441mil
+U7    L69  bbox (5.300,12.250)-(6.900,15.150) n5 proj 1 h 57.0866mil
+X1    L69  bbox (-0.700,7.680)-(4.350,15.180) n5 proj 0 h 118.1102mil
+R98   L69  bbox (8.120,13.470)-(8.420,14.070) n5 proj 1 h 10.2362mil
+R96   L69  bbox (9.470,12.420)-(10.070,12.720) n5 proj 1 h 10.2362mil
+R117  L69  bbox (7.650,21.475)-(8.250,21.775) n5 proj 1 h 10.2362mil
+R116  L69  bbox (7.625,11.950)-(8.225,12.250) n5 proj 1 h 10.2362mil
+R115  L69  bbox (6.900,21.625)-(7.200,22.225) n5 proj 1 h 10.2362mil
+R114  L69  bbox (8.600,11.775)-(8.900,12.375) n5 proj 1 h 10.2362mil
+R103  L69  bbox (4.750,15.950)-(5.250,16.950) n5 proj 1 h 15.748mil
+L1    L69  bbox (9.380,20.400)-(11.880,22.400) n5 proj 1 h 47.2441mil
+C84   L69  bbox (6.275,9.775)-(7.075,11.375) n5 proj 1 h 41.3386mil
+C78   L69  bbox (1.775,9.725)-(3.025,11.725) n5 proj 1 h 57.0866mil
+C165  L69  bbox (7.650,21.975)-(8.250,22.275) n5 proj 1 h 12.9921mil
+C164  L69  bbox (5.225,19.250)-(5.525,19.850) n5 proj 1 h 12.9921mil
+C161  L69  bbox (2.850,16.800)-(3.850,17.300) n5 proj 1 h 25.5906mil
+C150  L69  bbox (9.500,13.150)-(11.100,13.950) n5 proj 1 h 41.3386mil
+C148  L69  bbox (6.125,20.375)-(7.725,21.175) n5 proj 1 h 41.3386mil
+
+== Altium body outlines after the move: keep-out to hole B and the 0.254 ComponentClearance (outline gap)
+  U8    BOTTOM r from hole B 5.9826
+  X4    TOP    r from hole B 4.3100
+  X4    TOP    r from hole B 5.8938
+  U10   TOP    r from hole B 2.6200
+  C168  BOTTOM r from hole B 3.9700
+  L9    BOTTOM r from hole B 3.4331
+  U7    BOTTOM r from hole B 5.8606
+  X1    TOP    r from hole B 5.1400
+  R98   BOTTOM r from hole B 8.3785
+  R117  BOTTOM r from hole B 5.2389
+  R115  BOTTOM r from hole B 4.5511
+  R103  BOTTOM r from hole B 4.0300
+  C165  BOTTOM r from hole B 5.3712
+  C164  BOTTOM r from hole B 2.7258
+  C161  BOTTOM r from hole B 2.9700
+  C148  BOTTOM r from hole B 3.5853
+   (0.5, 'C161', 'C168', 'BOTTOM') 
+   (0.5, 'C168', 'C161', 'BOTTOM') 
+   (0.52, 'U10', 'X1', 'TOP') 
+################ v6_bodies.py (designer plan)
+comps differing from designer comps_after.json: [] | missing: set()
+mech mismatch: []
+
+== Body keep-out (hole B), nearest bodies, before -> after
+  base  Top    [(1.835, 'max', 'U10'), (1.91, 'nom', 'U10'), (4.31, 'max', 'X4'), (4.31, 'nom', 'X4'), (5.04, 'max', 'X1')]  INSIDE 2.50: [(1.835, 'max', 'U10'), (1.91, 'nom', 'U10')]
+  base  Bottom [(1.625, 'max', 'C168'), (1.7911, 'nom', 'C168'), (2.7085, 'max', 'C164'), (2.7258, 'nom', 'C164'), (2.9544, 'max', 'C161')]  INSIDE 2.50: [(1.625, 'max', 'C168'), (1.7911, 'nom', 'C168')]
+  after Top    [(2.545, 'max', 'U10'), (2.62, 'nom', 'U10'), (4.31, 'max', 'X4'), (4.31, 'nom', 'X4'), (5.04, 'max', 'X1')]  []
+  after Bottom [(2.7085, 'max', 'C164'), (2.7258, 'nom', 'C164'), (2.895, 'max', 'C161'), (2.97, 'nom', 'C161'), (3.3131, 'max', 'L9')]  []
+
+== body_check pairs involving the moved parts (gap 0.10), after
+  findings: 0
+
+== whole-board body_check, base vs after (gap 0.10)
+  base 8 after 8 new: [] gone: []
+
+== moved parts vs connector bodies and connector pads (want >= 0.25), nominal and max
+   Top U10  body vs X1 body: nom 0.5200
+   Top U10  body vs X1 body(max): max 0.3450
+   Top U10  body vs X1 pad MP1: nom 0.2700 max 0.1950  < 0.25
+   Top U10  body vs X1 pad MH1: nom 0.4650 max 0.3900
+   Top U10  body vs X5 body: nom 41.0597
+   Top U10  body vs X5 body(max): max 40.9795
+   Top U10  body vs X4 body: nom 1.7500
+   Top U10  body vs X4 body: nom 1.7500
+   Top U10  body vs X4 body: nom 8.8500
+   Top U10  body vs X4 body(max): max 1.6750
+   Top U10  body vs X4 body(max): max 1.6750
+   Top U10  body vs X4 body(max): max 8.7750
+   Bottom C168 body vs X1 pad MH1: nom 0.3150 max 0.1900  < 0.25
+   Bottom C168 body vs X3 body: nom 34.9251
+   Bottom C168 body vs X3 body(max): max 34.8001
+   Bottom C168 body vs X2[1-16] body: nom 13.1524
+   Bottom C168 body vs X2[1-16] body(max): max 13.0108
+   Bottom C168 body vs X2[17-28] body: nom 12.7252
+   Bottom C168 body vs X2[17-28] body(max): max 12.5677
+   Bottom C161 body vs X3 body: nom 34.9251
+   Bottom C161 body vs X3 body(max): max 34.8501
+   Bottom C161 body vs X2[1-16] body: nom 14.4396
+   Bottom C161 body vs X2[1-16] body(max): max 14.3554
+   Bottom C161 body vs X2[17-28] body: nom 12.4495
+   Bottom C161 body vs X2[17-28] body(max): max 12.3589
+
+== moved bodies vs every pad/body on their side (closest 6)
+   Top U10 nom [2.1, 15.7, 5.1, 17.7] max [2.025, 15.625, 5.175, 17.775]
+       (0.195, 'pad (max body)', 'X1-MP1')
+       (0.27, 'pad', 'X1-MP1')
+       (0.345, 'body max/max', 'X1')
+       (0.39, 'pad (max body)', 'X1-MH1')
+       (0.465, 'pad', 'X1-MH1')
+       (0.52, 'body', 'X1')
+   Bottom C168 nom [1.55, 15.55, 3.15, 16.35] max [1.425, 15.425, 3.275, 16.475]
+       (0.175, 'pad (max body)', 'C161-1')
+       (0.175, 'pad (max body)', 'C161-2')
+       (0.19, 'pad (max body)', 'X1-MH1')
+       (0.3, 'body max/max', 'C161')
+       (0.3, 'pad', 'C161-1')
+       (0.3, 'pad', 'C161-2')
+   Bottom C161 nom [2.15, 16.85, 3.15, 17.35] max [2.075, 16.775, 3.225, 17.425]
+       (0.3, 'body max/max', 'C168')
+       (0.325, 'pad (max body)', 'C168-2')
+       (0.326, 'pad (max body)', 'C168-1')
+       (0.4, 'pad', 'C168-2')
+       (0.4123, 'pad', 'C168-1')
+       (0.5, 'body', 'C168')
+################ v7_silk.py (designer plan)
+X1 legend decoded: (2.2500,17.3500) h0.800 stroke 0.1500 rot 0; silk.json old (2.250,17.350) h0.800 stroke 0.150
+
+checked silk: ['silk track U10 (5.250,15.400)-(5.050,15.400) w0.150', "text 'X1' None box (4.925,13.925)-(6.142,14.875) MOVED"]
+
+ silk track U10 (5.250,15.400)-(5.050,15.400) w0.150
+   to pad copper 0.3500 / mask opening 0.3000  pad U10-1 EE-CS Top
+   to pad copper 0.3750 / mask opening 0.3250  pad X1-MP1 GND Top
+   to pad copper 0.8500 / mask opening 0.8000  pad U10-2 EE-CLK Top
+   to pad copper 0.9250 / mask opening 0.8551  pad U10-EP - Top
+   to silk 0.4500  text 'X1' None box (4.925,13.925)-(6.142,14.875) MOVED
+   bbox (4.975,15.325)-(5.325,15.475): west edge 4.975, top edge 7.385
+   vias under it: []
+
+ text 'X1' None box (4.925,13.925)-(6.142,14.875) MOVED
+   to pad copper 0.3250 / mask opening 0.2750  pad X1-MP1 GND Top
+   to pad copper 0.9500 / mask opening 0.9000  pad U10-1 EE-CS Top
+   to pad copper 1.0028 / mask opening 0.9480  pad X1-1 USB5V0 Top
+   to pad copper 1.3120 / mask opening 1.2435  pad U10-EP - Top
+   to silk 0.4500  silk track U10 (5.250,15.400)-(5.050,15.400) w0.150
+   bbox (4.925,13.925)-(6.142,14.875): west edge 4.925, top edge 7.985
+   vias under it: []
+   silk track U10 (5.250,15.400)-(5.050,15. to U10 body: 0.2250
+   silk track U10 (5.250,15.400)-(5.050,15. to X1 body: 0.6588
+   silk track U10 (5.250,15.400)-(5.050,15. to X1 body max: 0.3426
+   text 'X1' None box (4.925,13.925)-(6.142 to U10 body: 0.8250
+   text 'X1' None box (4.925,13.925)-(6.142 to X1 body: 0.5750
+   text 'X1' None box (4.925,13.925)-(6.142 to X1 body max: 0.2750
+   tick to U10-1 centre 0.559
+   tick to U10-2 centre 1.055
+   tick to U10-3 centre 1.553
+   tick to U10-4 centre 2.052
+   tick to U10-5 centre 3.634
+   tick to U10-6 centre 3.377
+   tick to U10-7 centre 3.178
+   tick to U10-8 centre 3.050
+   tick to U10-EP centre 2.023
+################ v8_elec.py (designer plan)
+pad->net map unchanged: True
+  PWR_FB1    pads: ['C168-2', 'L9-2', 'U8-6']
+  PWR_FB3    pads: ['C164-1', 'C165-2', 'C166-2', 'R115-2', 'R116-1', 'U8-7']
+  PWR_CLPROG pads: ['C161-2', 'R103-1', 'U8-2']
+  VU         pads: ['C147-2', 'C148-2', 'C149-2', 'C160-2', 'C167-2', 'C78-2', 'L8-2', 'R108-1', 'R26-1', 'U7-1', 'U8-1', 'U8-11', 'U8-18', 'U8-24', 'U8-5']
+  PWR_VC3    pads: ['C164-2', 'R117-1', 'U8-8']
+  EN         pads: ['R26-2', 'U7-3', 'U8-28', 'X2-18']
+  PWR_SW1    pads: ['L9-1', 'U8-4']
+
+== nearest switch-node copper (same layer) to each new/moved FB1/FB3/CLPROG/VC3/EE object
+  pad U10-1 EE-CS Top                                                    (9, '')
+  pad U10-2 EE-CLK Top                                                   (9, '')
+  pad U10-3 EE-DATA Top                                                  (9, '')
+  pad U10-4 EE-DATA-DO Top                                               (9, '')
+  pad C168-2 PWR_FB1 Bottom                                              (1.978, 'pad L9-1 PWR_SW1 Bottom')
+  pad C161-2 PWR_CLPROG Bottom                                           (2.075, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track EE-CS L3-SIG (4.850,15.950)-(5.525,15.550) w0.0762           (9, '')
+  NEW track EE-CLK L3-SIG (5.250,16.450)-(7.000,16.450) w0.0762          (9, '')
+  NEW track EE-DATA L3-SIG (4.850,16.950)-(5.450,16.950) w0.0762         (9, '')
+  NEW track EE-DATA L3-SIG (5.450,16.950)-(5.800,17.300) w0.0762         (9, '')
+  NEW track EE-DATA-DO L3-SIG (5.250,17.450)-(5.350,17.550) w0.0762      (9, '')
+  NEW track EE-DATA-DO L3-SIG (5.350,17.550)-(6.225,17.550) w0.0762      (9, '')
+  NEW track PWR_FB1 Bottom Layer (3.500,15.950)-(4.300,15.950) w0.0762   (1.51, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track PWR_FB1 Bottom Layer (4.300,15.950)-(4.300,17.750) w0.0762   (1.3869, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track PWR_FB1 Bottom Layer (4.300,17.750)-(5.000,18.450) w0.0762   (1.0721, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track PWR_FB1 Bottom Layer (5.000,18.450)-(6.000,18.450) w0.0762   (0.8069, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track PWR_FB1 Bottom Layer (6.000,18.450)-(6.500,18.950) w0.0762   (0.8069, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track PWR_CLPROG Bottom Layer (3.550,16.750)-(3.925,16.675) w0.0762 (1.7619, 'pad L9-1 PWR_SW1 Bottom')
+  NEW track PWR_FB3 Bottom Layer (6.650,21.600)-(7.050,21.625) w0.0762   (1.8419, 'pad L1-1 PWR_SWAB3 Bottom')
+  NEW track PWR_FB3 L4-SIG (6.650,21.600)-(5.150,20.100) w0.0762         (9, '')
+  NEW track PWR_FB3 L4-SIG (5.150,20.100)-(5.150,19.450) w0.0762         (9, '')
+  NEW track PWR_FB3 L4-SIG (5.150,19.450)-(5.450,19.150) w0.0762         (9, '')
+  NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND                (9, '')
+  NEW via EE-CS (4.850,15.950) 0.25/0.10 Top Layer-L2-GND                (9, '')
+  NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG                   (9, '')
+  NEW via EE-CS (4.850,15.950) 0.25/0.10 L2-GND-L3-SIG                   (9, '')
+  NEW via EE-CLK (5.250,16.450) 0.25/0.10 Top Layer-L2-GND               (9, '')
+  NEW via EE-CLK (5.250,16.450) 0.25/0.10 Top Layer-L2-GND               (9, '')
+  NEW via EE-CLK (5.250,16.450) 0.25/0.10 L2-GND-L3-SIG                  (9, '')
+  NEW via EE-CLK (5.250,16.450) 0.25/0.10 L2-GND-L3-SIG                  (9, '')
+  NEW via EE-DATA (4.850,16.950) 0.25/0.10 Top Layer-L2-GND              (9, '')
+  NEW via EE-DATA (4.850,16.950) 0.25/0.10 Top Layer-L2-GND              (9, '')
+  NEW via EE-DATA (4.850,16.950) 0.25/0.10 L2-GND-L3-SIG                 (9, '')
+  NEW via EE-DATA (4.850,16.950) 0.25/0.10 L2-GND-L3-SIG                 (9, '')
+  NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 Top Layer-L2-GND           (9, '')
+  NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 Top Layer-L2-GND           (9, '')
+  NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 L2-GND-L3-SIG              (9, '')
+  NEW via EE-DATA-DO (5.250,17.450) 0.25/0.10 L2-GND-L3-SIG              (9, '')
+  NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L5-VCC3V3-Bottom Layer        (9, '')
+  NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L5-VCC3V3-Bottom Layer        (2.13, 'pad L1-1 PWR_SWAB3 Bottom')
+  NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L4-SIG-L5-VCC3V3              (9, '')
+  NEW via PWR_FB3 (6.650,21.600) 0.30/0.15 L4-SIG-L5-VCC3V3              (9, '')
+
+== VU new copper: neighbours under 0.2 mm (any net)
+  0.1203 NEW track VU Bottom Layer (3.950,13.825)-(3.950,15.200) w0.4000 | pad C168-2 PWR_FB1 Bottom
+  0.1500 NEW track VU Bottom Layer (3.950,13.825)-(3.950,15.200) w0.4000 | pad U7-2 GND Bottom
+  0.1500 NEW track VU Bottom Layer (3.950,13.825)-(3.950,15.200) w0.4000 | pad U7-3 EN Bottom
+  0.1000 NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000 | via EN (5.2750,14.8000) d0.300 L5-VCC3V3-Bottom
+  0.1703 NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000 | pad C168-2 PWR_FB1 Bottom
+  0.1001 NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000 | pad U7-3 EN Bottom
+  0.1001 NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000 | pad U7-4 VCC1V0 Bottom
+  0.1000 NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000 | pad R103-1 PWR_CLPROG Bottom
+
+== VU<->VCC1V0 minimum spacing, base vs after: (0.1133, 'track Bottom (3.1250,8.6500)-(3.1250,8.6750) w0.4000', 'pad L3-2 VCC1V0 Bottom') -> (0.1001, 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'pad U7-4 VCC1V0 Bottom')
+== VU<->EN minimum spacing, base vs after: (0.1069, 'via VU (8.3600,15.1700) d0.350 Top-Bottom', 'track L4-SIG (5.3250,14.8500)-(9.2000,14.8500) w0.0762') -> (0.1, 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'via EN (5.2750,14.8000) d0.300 L5-VCC3V3-Bottom')
+== VU<->PWR_CLPROG minimum spacing, base vs after: (0.1119, 'via VU (4.2500,16.2750) d0.350 Top-Bottom', 'track L4-SIG (3.9250,16.1250)-(3.9250,16.6750) w0.0762') -> (0.1, 'NEW track VU Bottom Layer (3.950,15.200)-(8.210,15.200) w0.3000', 'pad R103-1 PWR_CLPROG Bottom')
+== PWR_FB1<->PWR_SW1, base vs after: (0.2865, 'pad C168-2 PWR_FB1 Bottom', 'pad L9-1 PWR_SW1 Bottom') -> (0.3912, 'pad U8-6 PWR_FB1 Bottom', 'pad L9-1 PWR_SW1 Bottom')
+== PWR_FB3<->PWR_VC3, base vs after: (0.1119, 'track Bottom (5.0750,19.6250)-(5.0750,20.0750) w0.0762', 'pad C164-2 PWR_VC3 Bottom') -> (0.1119, 'NEW track PWR_FB3 L4-SIG (5.150,20.100)-(5.150,19.450) w0.0762', 'via PWR_VC3 (5.4500,19.7500) d0.300 L4-SIG-L5-VCC3V3')
+== PWR_FB3<->any switch node, after: (0.2659, 'pad R116-1 PWR_FB3 Bottom', 'pad U7-5 NetL3_1 Bottom')
+
+== nets on L3 crossing within 0.25 of the new FB3 L4 run (broadside coupling)
+   {}
+
+== centreline lengths (mm), base -> after
+  PWR_FB3    R115-2 -> C164-1: 3.992 -> 3.996
+  PWR_FB1    C168-2 -> L9-2: 0.649 -> 5.297
+  VU         C149-2 -> U8-1: 9.535 -> 6.222
+  PWR_CLPROG C161-2 -> R103-1: 1.747 -> 2.13
+  FB3 pad U8 7 8.6 18.55
+  FB3 pad C166 2 7.675 11.55
+  FB3 pad R116 1 8.225 12.1
+  FB3 pad R115 2 7.05 21.625
+  FB3 pad C165 2 8.25 22.125
+  FB3 pad C164 1 5.375 19.25
+################ v3_conn.py with the VU stub removal added (plan_with_stub_fix.json)
+nets 175 175
+nets with >1 pad island after: []
+nets with floating copper after: []
+antenna endpoints base 0 after 0
+################ v4_mask.py with C161 0.05 north (parts_c161_north.json)
+sliver 0.10000; expansion rules: [(1, 'SolderMaskExpansion_SeriesR', 0.035), (2, 'SolderMaskExpansion_C3', 0.02), (3, 'SolderMaskExpansion_U2', 0.035), (4, 'SolderMaskExpansion_Vias', 0.0), (5, 'SolderMaskExpansion_U1', 0.0), (6, 'SolderMaskExpansion_X3', 0.04), (7, 'SolderMaskExpansion', 0.05)]
+moved pad shapes: [('C161', 'rect'), ('C168', 'rect'), ('U10', 'rect')]
+     (0.115, 0.215, 'Bot', 'C168-1 GND', 'X1-MH1 GND', 0.05, 0.05)
+     (0.15004, 0.25004, 'Bot', 'C161-1 GND', 'C168-1 GND', 0.05, 0.05)
+     (0.15004, 0.25004, 'Bot', 'C161-2 PWR_CLPROG', 'C168-2 PWR_FB1', 0.05, 0.05)
+     (0.15004, 0.25004, 'Bot', 'C168-1 GND', 'C161-1 GND', 0.05, 0.05)
+     (0.15004, 0.25004, 'Bot', 'C168-2 PWR_FB1', 'C161-2 PWR_CLPROG', 0.05, 0.05)
+     (0.2498, 0.39032, 'Bot', 'C161-1 GND', 'C168-2 PWR_FB1', 0.05, 0.05)
+     (0.2498, 0.39032, 'Bot', 'C168-2 PWR_FB1', 'C161-1 GND', 0.05, 0.05)
+     (0.29501, 0.3958, 'Top', 'U10-1 EE-CS', 'X1-MP1 GND', 0.05, 0.05)
+min web 0.11500 vs sliver 0.10000; min copper gap 0.21500
+  margin over sliver: 0.015000 mm = 5905.6 Altium units
+  margin over sliver: 0.050040 mm = 19700.9 Altium units
+  margin over sliver: 0.050040 mm = 19700.9 Altium units
+  margin over sliver: 0.050040 mm = 19700.9 Altium units
+Vias6 flag bytes (1,2) histogram: [((108, 0), 1781)]

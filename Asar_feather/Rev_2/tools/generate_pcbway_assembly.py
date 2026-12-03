@@ -19,6 +19,21 @@ USB-C CC pull-downs) are gone, Q1 moved 1.46 mm east (clear of X4's rear leg).
 2026-12-01: Rev 2 release (board MD5 9909beed): the SDRAM DQ series resistors R119-R134 (22 ohm 0201, Yageo
 RC0201FR-0722RL; R83 moved for them), R80 and C168 moved 0.04 mm for PCBWay's non-plated hole limits, and the
 1080 outer prepreg.
+2026-12-02: Rev 2 re-issued for the Level 1 mounting-hole keepout (board MD5 d341acbe; docs/mounting_holes.md,
+tools/route/mount_fix/README.md). BOM unchanged (same lines, MPNs and quantities; only the LED polarity notes' X
+positions follow LD3-LD5). CPL: R80 and R82 moved from the Top to the Bottom (64 top / 130 bottom fitted, was
+66 / 128); R136 turned 90 -> 180 and U10 0 -> 90; LD3, LD4, LD5 (+0.86 x), U4 (-0.55 x), C11 (top), C168 and C161
+(bottom) moved. MOVED_2026_12_02 pins their saved positions. The PANEL notes give the left-edge stretch for C168 /
+C161 and C11's new edge distance, and the X1 note names C168 beside MH1.
+2026-12-02 review: X1's shell legs are pin-in-paste by preference (top-stencil apertures, overprint kept off U10-8
+and LD6-A), with the iron as the fallback (the BOM X1 line note follows); the bottom-side soak bullet is generic and
+names C161, R80, R82 and C168; the drawings' random PDF /ID is pinned (pin_pdf_id), so a re-run is byte-identical.
+2026-12-02 post-release fix (corrected re-issue of the same release): pad_gap measures the obround X1 slot lands as
+obrounds (pad_core, ported from Rev 1), so the X1 note's C168-2 / C149-2 gaps are 0.61 / 0.73 mm (were 0.41 / 0.54,
+a rectangle bound); the flat-side gaps (U10-8, LD6-A, C168-1, C149-1) are unchanged.
+2026-12-02 review of the post-release fixes (nit N1): the pin-in-paste overprint keep-off distance counts the
+filled and capped via-in-pad lands as part of their pad (fab_facts via_in_pad), so U10-8 is 0.58 mm from MH1's land
+(its 0.30 mm Top-L2 laser land pokes 0.025 mm past the pad's long edges; the pad alone is 0.59 mm).
 
 ORIGIN: copied 2026-11-11 from Zulu_A7_Fab_B/tools/generate_jlcpcb_assembly.py (PCBWay mode only) and
 retargeted to the Asar Feather. Changes from Fab B: the board constants; the Asar parts (micro-USB B X1 with
@@ -57,7 +72,7 @@ from pcbway_inputs import LAYER, U, kvs
 # ---- Asar Feather board-specific constants (2026-11-11) ----
 RELEASE_PREFIX = "Asar_Feather"
 RELEASE_NAME = "Asar Feather"
-RELEASE_DATE = "2026-12-01"    # Rev 2: series R R119-R134, NPTH fix (R80, C168 moved), 1080 outer prepreg
+RELEASE_DATE = "2026-12-02"    # Rev 2 re-issue: Level 1 mounting-hole keepout (11 parts moved, R80/R82 to the Bottom)
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
@@ -526,8 +541,9 @@ PCBWAY_LINE_NOTES = {
     ),
     "10118193-0001LF": (
         "Top side, mouth overhanging the left (USB) board edge by 0.70 mm (flange 1.30 mm). "
-        "Place in the LAST (top) reflow. The two shell legs in plated 0.50 x 1.20 mm slots (MH1, MH2) have no "
-        "paste: hand-solder them with an iron after reflow to full barrel fill, no selective mini-wave (see notes)."
+        "Place in the LAST (top) reflow. The two shell legs in plated 0.50 x 1.20 mm slots (MH1, MH2): "
+        "pin-in-paste preferred (add their apertures to the top stencil), hand soldering only as the fallback; "
+        "no selective mini-wave (see notes)."
     ),
     "SM04B-SRSS-TB(LF)(SN)": "STEMMA QT. Top side, mouth toward the right board edge. Pin 1 = GND.",
     "S2B-PH-SM4-TB(LF)(SN)": "Side entry, top side, mouth toward the top board edge. Pin 1 = battery + (see notes).",
@@ -685,6 +701,52 @@ def edge_parts(geometry, fitted, limit=1.0):
     return sorted(((r, e, d) for (r, e), d in best.items()), key=lambda t: t[2])
 
 
+def edge_distance(geometry, ref, edge):
+    """(pad copper of `ref` to one straight board edge in mm, the pads' coordinates along that edge)."""
+    pads = geometry[ref]["pads"]
+    dist = min({"left": p["x"] - p["sx"] / 2, "right": BOARD_WIDTH - p["x"] - p["sx"] / 2,
+                "bottom": p["y"] - p["sy"] / 2, "top": BOARD_HEIGHT - p["y"] - p["sy"] / 2}[edge] for p in pads)
+    return dist, [p["y"] if edge in ("left", "right") else p["x"] for p in pads]
+
+
+def pad_core(p):
+    """(core half-x, core half-y, end radius) in board axes, as fab_facts.pad_core: a round-shape pad (Altium shape
+    1 on all three layers) is a circle or an obround (stadium), every other pad a rectangle."""
+    if p["round"]:
+        r = min(p["sx"], p["sy"]) / 2
+        return p["sx"] / 2 - r, p["sy"] / 2 - r, r
+    return p["sx"] / 2, p["sy"] / 2, 0.0
+
+
+def pad_gap(a, b):
+    """Edge-to-edge copper gap of two pads (mm): the distance between their cores less both end radii. Exact for
+    rectangles, circles and obrounds at 0/90/180/270 degrees. Post-release fix 2026-12-02 (F2/N1 of the Rev 1
+    review, ported from Rev 1): the X1 slot lands are 1.71 x 1.01 mm obrounds; measured as rectangles (the old
+    extent-box gap), a diagonal neighbour (C168-2, C149-2) came out about 0.2 mm too close (0.41 / 0.54 mm instead
+    of 0.61 / 0.73 mm)."""
+    ahx, ahy, ar = pad_core(a)
+    bhx, bhy, br = pad_core(b)
+    dx = max(abs(a["x"] - b["x"]) - ahx - bhx, 0.0)
+    dy = max(abs(a["y"] - b["y"]) - ahy - bhy, 0.0)
+    return max(math.hypot(dx, dy) - ar - br, 0.0)
+
+
+def pad_of(geometry, ref, name):
+    return next(p for p in geometry[ref]["pads"] if p["pad"] == name)
+
+
+# 2026-12-02 Level 1 mounting-hole keepout (tools/route/mount_fix/README.md): the parts moved since the 2026-12-01
+# release, at their saved positions on board d341acbe (CPL Mid X, Mid Y, Layer, Rotation). write_notes() refuses if
+# the board no longer has them there, so the CHANGES section cannot go stale.
+MOVED_2026_12_02 = {
+    "LD3": (6.3900, 3.0300, "Top", 0), "LD4": (6.3900, 4.3300, "Top", 0), "LD5": (6.3901, 6.7600, "Top", 0),
+    "R136": (2.2800, 5.8500, "Top", 180), "U10": (3.6000, 16.7000, "Top", 90), "U4": (43.7500, 15.6000, "Top", 0),
+    "C11": (48.6000, 17.0000, "Top", 180), "C168": (2.3499, 15.9500, "Bottom", 0),
+    "C161": (2.6500, 17.1500, "Bottom", 0), "R80": (40.8500, 3.9000, "Bottom", 90),
+    "R82": (38.4000, 3.9500, "Bottom", 0),
+}
+
+
 # LEDs with several dies whose cathodes share one column: the drawings bar the column instead of dotting pad 1 (an
 # anode), matching the silkscreen dot (tools/route/pin1_dots, 2026-11-20; as in the no-PMOD and Fab B generators).
 LED_CATHODE_PADS = {"EVERLIGHT-19-337": ("2", "4", "6")}
@@ -732,6 +794,50 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
     x4 = {p["pad"]: p for p in geometry["X4"]["pads"]}
     x4_pin1_side = "west" if x4["1"]["x"] < x4["2"]["x"] else "east"
     side_of = {ref: geometry[ref]["layer"].lower() for ref in parts}
+    # 2026-12-02 mounting-hole keepout: the moved parts, the left/right edge capacitors and the parts beside X1-MH1
+    for ref, (x, y, layer, rot) in MOVED_2026_12_02.items():
+        item = geometry[ref]
+        if abs(item["x"] - x) > 5e-4 or abs(item["y"] - y) > 5e-4 or item["layer"] != layer or item["rotation"] != rot:
+            raise ValueError(f"{ref} is no longer where the CHANGES section says: {item['x']:.4f}, {item['y']:.4f}, "
+                             f"{item['layer']}, {item['rotation']}")
+    c11_edge, c11_y = edge_distance(geometry, "C11", "right")
+    c168_edge, c168_y = edge_distance(geometry, "C168", "left")
+    c161_edge, c161_y = edge_distance(geometry, "C161", "left")
+    if not (15.5 < min(c11_y) <= max(c11_y) < 20.3 and 7.3 < min(c168_y + c161_y) <= max(c168_y + c161_y) < 20.3) \
+            or any(max(ys) - min(ys) > 0.001 for ys in (c11_y, c168_y, c161_y)):
+        raise ValueError("C11 / C168 / C161 no longer fit the PANEL notes (edge stretch, perpendicular)")
+    mh1 = pad_of(geometry, "X1", "MH1")
+    c149_mh1 = pad_gap(pad_of(geometry, "C149", "1"), mh1)
+    c168_mh1 = pad_gap(pad_of(geometry, "C168", "1"), mh1)
+    c149_pads = pad_gap(pad_of(geometry, "C149", "1"), pad_of(geometry, "C149", "2"))
+    c168_pads = pad_gap(pad_of(geometry, "C168", "1"), pad_of(geometry, "C168", "2"))
+    if side_of["C149"] != "bottom" or side_of["C168"] != "bottom" or max(c149_mh1, c168_mh1) > 0.5:
+        raise ValueError("C149 / C168 are no longer bottom-side parts beside X1-MH1")
+    # 2026-12-02 review: pin-in-paste is the preferred X1 shell-leg process. Its top-stencil overprint must stay off
+    # the nearest other-part top pads, and the iron fallback works beside C149/C168, whose GND pads (pad 1) face MH1
+    # while their other pads (VU, Buck1 output) sit diagonally behind them.
+    mh2 = pad_of(geometry, "X1", "MH2")
+    c168_2_mh1 = pad_gap(pad_of(geometry, "C168", "2"), mh1)
+    c149_2_mh1 = pad_gap(pad_of(geometry, "C149", "2"), mh1)
+    # Review of the post-release fixes (2026-12-02, nit N1): a filled and capped via in a pad is exposed copper of
+    # that pad, and a via land can poke past the pad's edge (U10-8: a 0.30 mm land on a 0.25 mm wide pad), so the
+    # keep-off distance is to the pad or to its Top-side in-pad via lands, whichever is nearer.
+    vip_lands = defaultdict(list)
+    for entry in facts["via_in_pad"]:
+        vip_lands[(entry["ref"], entry["pad"], entry["side"])].append(
+            {"x": entry["via_x"], "y": entry["via_y"], "sx": entry["land"], "sy": entry["land"], "round": True})
+
+    def top_copper_gap(ref, pad, slot):
+        return min([pad_gap(pad, slot)] + [pad_gap(land, slot) for land in vip_lands[(ref, pad["pad"], "Top")]])
+
+    top_near = {}
+    for slot in (mh1, mh2):
+        top_near[slot["pad"]] = min((top_copper_gap(ref, pad, slot), ref, pad["pad"]) for ref in fitted if ref != "X1"
+                                    for pad in geometry[ref]["pads"] if pad["layer"] in ("Top", "Multi"))
+    if (top_near["MH1"][1:] != ("U10", "8") or top_near["MH2"][1:] != ("LD6", "A")
+            or min(top_near["MH1"][0], top_near["MH2"][0]) < 0.3
+            or not c168_mh1 < c168_2_mh1 or not c149_mh1 < c149_2_mh1 or min(c168_2_mh1, c149_2_mh1) < 0.3):
+        raise ValueError(f"the X1 slot neighbours changed: {top_near}, C168-2 {c168_2_mh1:.3f}, C149-2 {c149_2_mh1:.3f}")
 
     vip = facts["via_in_pad_summary"]
     thr = facts["through_vias_in_smd_pads_count"]
@@ -807,6 +913,16 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "none under 0.0762 mm, the narrowest 0.0764 mm). No connection depends on them: you may clear any strip below your minimum.",
         "If any of A-G changes, this assembly release is re-issued.",
         "",
+        "CHANGES FROM THE 2026-12-01 RELEASE",
+        "Parts were moved away from the four mounting holes, so that screws, washers and",
+        "spacers do not sit on copper or parts. The BOM is unchanged (same lines, part",
+        "numbers and quantities). In the CPL and the drawings:",
+        f"- R80 and R82 (0402 resistors) moved from the top to the bottom side: {counts['Top']} top "
+        f"and {counts['Bottom']} bottom fitted designators (were 66 and 128).",
+        "- R136 is turned to 180 degrees and U10 to 90 degrees.",
+        "- LD3, LD4, LD5, U4 and C11 (top) and C168 and C161 (bottom) moved.",
+        "Please use only this release's CPL and drawings.",
+        "",
         "UPLOAD SET",
         "PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.",
         f"- PCB: {FAB_ARCHIVE}",
@@ -827,8 +943,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "  Number of BGA/QFP Parts = 2 BGA (U1 CPG236, U3 FBGA-54); also 4 leadless",
         "  parts with exposed pads (U2 QFN-64, U8 QFN-28, U4 WSON-8, U10 TDFN-8);",
         "  Number of Through-Hole Parts = 0 (the X2 headers are shipped loose, not",
-        "  soldered; X1's two shell legs in plated slots need hand soldering",
-        "  with an iron, see below).",
+        "  soldered; X1's two shell legs in plated slots are reflowed pin-in-paste,",
+        "  with hand soldering only as the fallback, see below).",
         f"- Loose parts (bought, NOT soldered, packed with each board): {len(loose_rows)} BOM lines, "
         f"X2 = {loose_text}. Put \"X2 headers {loose_text}: buy, do not solder, pack one set with each "
         "board\" in \"Detailed information of assembly\"; they are counted in Number of Unique Parts above.",
@@ -854,7 +970,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"{sum(row['_qty'] for row in loose_rows)} shipped loose (X2 headers)",
         f"BOM purchase lines: {len(buy_rows)} ({len(placed_rows)} placed + {len(loose_rows)} ship-loose); "
         f"DNS lines: {len(rows) - len(buy_rows)} ({', '.join(dnp)})",
-        "Assembly is required on both sides: SMT bottom, SMT top, then hand soldering of X1's shell legs.",
+        "Assembly is required on both sides: SMT bottom, then SMT top with X1's shell legs pin-in-paste "
+        "(hand soldering of the legs only as the fallback).",
         f"BGAs (top side): U1 {mpn['U1']}, 0.5 mm pitch, {len(u1)} round lands of {u1_land:.2f} mm; "
         f"U3 {mpn['U3']}, 0.8 mm pitch, {len(u3)} round lands of {u3_land:.2f} mm.",
         f"Other 0.5 mm pitch: U2 {mpn['U2']} QFN-64 (top), U8 {mpn['U8']} QFN-28 (bottom), "
@@ -889,8 +1006,12 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "  keep both connector mouths clear of rails, tabs and break-off residue (a",
         "  routed gap of at least 2 mm along X1).",
         "- No tab or V-cut on the right short edge between y 15.5 and 20.3 mm: C11, an",
-        "  0402 ceramic capacitor, sits 0.85 mm inside it with its long axis perpendicular",
+        f"  0402 ceramic capacitor, sits {c11_edge:.2f} mm inside it with its long axis perpendicular",
         "  to the edge (flex-crack risk at a break-off point).",
+        "- No tab or rail on the left short edge from y 7.3 mm to the corner at y 20.3 mm:",
+        f"  the ceramic capacitors C168 (0603) and C161 (0402, both bottom side) sit {c168_edge:.2f} and "
+        f"{c161_edge:.2f} mm inside it, both with their long axis perpendicular to the edge (flex-crack risk "
+        "at a break-off point).",
         f"- Parts whose pad copper is within 1.0 mm of a straight edge: {edge_text}. Confirm the "
         "depanelizer and support fixture cannot touch them.",
         "- X2's 28 header holes run along both long edges: no tab residue over them.",
@@ -931,25 +1052,41 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         # 2026-11-23 no-plug via plan (docs/thru_via_noplug.md): on these parts the GND pad reaches L2 through a
         # filled laser chain or a dog-bone while the VCC3V3 pad has a direct laser into the L5 plane. The list is
         # that board's (tools/route/thru_vip_noplug/README.md); it does not apply to a board with through vias
-        # in pads, where those GND pads had direct in-pad vias.
+        # in pads, where those GND pads had direct in-pad vias. 2026-12-02 review: the wording is generic, and the
+        # mounting-hole fix adds C161 (GND dog-bone vs a 3 mil CLPROG track), R80 and R82 (in-pad L5 laser vs a
+        # 3 mil track) and C168 (GND dog-bone vs 5.3 mm of 3 mil PWR_FB1).
         *([] if thr['vias'] else [
             "- Reflow profile, bottom side: please use a ramp-soak-spike profile with a soak",
-            "  of 60-120 s below liquidus. On 22 small decoupling capacitors the GND pad",
-            "  reaches its plane through a filled laser-via chain or a short dog-bone while",
-            "  the other pad has a direct laser via into a plane, so the two ends heat at",
-            "  different rates; the soak evens them out against tombstoning. 0201: C38,",
-            "  C111, C117, C119, C120, C121, C122, C133-C138, C155, C157, C158, C159;",
-            "  0402: C3-C7."]),
+            "  of 60-120 s below liquidus. On many small bottom-side passives one pad is",
+            "  tied to a plane (a direct laser via, a filled laser-via chain or a short",
+            "  dog-bone to a plane via) while the other has a different plane path or only",
+            "  a thin track, so the two ends heat at different rates; the soak evens them",
+            "  out against tombstoning. Most exposed: 0201: C38, C111, C117, C119, C120,",
+            "  C121, C122, C133-C138, C155, C157, C158, C159; 0402: C3-C7, C161, R80,",
+            "  R82; 0603: C168."]),
         f"- X1 ({parts['X1']['params'].get('MANF')} {mpn['X1']}, micro-USB B receptacle, top side): the",
         "  mouth overhangs the left (USB) board edge by 0.70 mm and the",
         "  flange by 1.30 mm; the maker's PCB-end line is on the board edge. Please",
         "  apply Amphenol's published reflow profile (customer drawing 10118193). The",
         "  five contacts and the four SMT shell tabs MP1-MP4 are reflowed. The two",
-        "  shell legs go into plated 0.50 x 1.20 mm slots MH1/MH2; the top stencil",
-        "  has no paste on them, so hand-solder them with an iron after reflow to",
-        "  full barrel fill (paste-in-hole is acceptable if you prefer). No selective",
-        "  mini-wave: bottom-side C149 (0805, GND and VU pads 0.40 mm apart) sits",
-        "  0.23 mm from MH1's land and would re-melt and bridge.",
+        "  shell legs go into plated 0.50 x 1.20 mm slots MH1/MH2 (GND); the GTP paste",
+        "  layer has no aperture on them.",
+        "  Preferred: pin-in-paste. Please add an aperture over each of the MH1 and MH2 lands to the top "
+        "stencil, overprinted as your stencil needs for barrel fill, and reflow the legs with the top side. "
+        "Keep the overprint off other parts' pads (their filled in-pad vias included): the nearest are "
+        f"{top_near['MH1'][1]}-{top_near['MH1'][2]} (VCC3V3), {top_near['MH1'][0]:.2f} mm "
+        f"{'north' if pad_of(geometry, 'U10', '8')['y'] > mh1['y'] else 'south'} of MH1's land, and "
+        f"{top_near['MH2'][1]}-{top_near['MH2'][2]}, {top_near['MH2'][0]:.2f} mm "
+        f"{'north' if pad_of(geometry, 'LD6', 'A')['y'] > mh2['y'] else 'south'} of MH2's; overprint "
+        "toward X1's own MP1/MP2 tabs (GND) instead.",
+        "  Fallback, only if the paste cannot give the barrel fill: hand-solder the legs from the bottom "
+        "after reflow, fine tip, short dwell. MH1's bottom land has GND pads beside it: "
+        f"C168-1 {c168_mh1:.2f} mm and C149-1 {c149_mh1:.2f} mm away. A bridge to them is GND to GND and "
+        "harmless; the risk is re-melting their joints, so check that C168 and C149 are still flat and "
+        f"centred afterwards. Their other pads are not GND: C168-2 (Buck1 output) {c168_2_mh1:.2f} mm and "
+        f"C149-2 (VU) {c149_2_mh1:.2f} mm from the land, so no excess solder on it. No selective mini-wave: "
+        f"it would re-melt C149 (0805, pads {c149_pads:.2f} mm apart) and C168 (0603, {c168_pads:.2f} mm) "
+        "and bridge their pads.",
         f"- X2 (Feather headers, 1x16 + 1x12, 2.54 mm): SHIPPED LOOSE. Buy {loose_text} (Sullins, "
         "straight male, gold) per the BOM, do NOT solder them, and pack one set with each finished board. "
         "Leave X2's 28 plated holes empty (no paste, no solder, no masking residue in the holes): we solder "
@@ -994,7 +1131,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "  pads each, bottom side): no part. Please remove their six apertures from",
         "  the bottom stencil (tinned pads are acceptable if you cannot).",
         f"- Verify pin 1/A1 against the drawings on {pin1_text}.",
-        "- Stencil from the GTP/GBP layers, whose apertures are 1:1 with copper.",
+        "- Stencil from the GTP/GBP layers, whose apertures are 1:1 with copper, plus",
+        "  the two X1 pin-in-paste apertures on the top stencil (see X1 above).",
         "  Please apply your house reductions, in particular: U1 0.25 mm round",
         "  apertures (0.08 mm or thinner stencil suggested, paste that releases",
         "  them reliably); U3 0.40 mm lands; the exposed pads of U2, U4, U8 and U10.",
@@ -1033,10 +1171,11 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "- the panel drawing and rail fiducials;",
         "- your bottom-side CPL rotation convention;",
         "- authorized sourcing for U1 and U2, and any lines with no stock;",
-        "- hand soldering of X1's two shell legs; X2 holes left empty, X2 headers",
-        "  bought and shipped loose with each board;",
-        "- the stencil apertures for U1, U3 and the exposed pads, and X-ray of U1 and",
-        "  U3 (and what the Number of X-ray test field counts);",
+        "- pin-in-paste of X1's two shell legs (or the hand-soldering fallback); X2",
+        "  holes left empty, X2 headers bought and shipped loose with each board;",
+        "- the stencil apertures for U1, U3, the exposed pads and the X1 pin-in-paste",
+        "  slots, and X-ray of U1 and U3 (and what the Number of X-ray test field",
+        "  counts);",
         "- polarity and pin 1 against both drawings, then first-article approval.",
     ]
     wrapped = []
@@ -1205,7 +1344,33 @@ def write_drawing(side, parts, geometry):
     })
     document.save(output, garbage=4, deflate=True)
     document.close()
+    pin_pdf_id(output)
     return output, shown
+
+
+def pin_pdf_id(path):
+    """Replace PyMuPDF's random trailer /ID with the MD5 of the file's own bytes (with the /ID zeroed), as the PDF
+    spec suggests, so that a re-run writes byte-identical drawings and therefore a byte-identical assembly ZIP
+    (2026-12-02 review: the random /ID was the only difference between runs). Both entries get the same value, as
+    for a newly written file. The trailer follows the xref table, and the length is kept, so no offset moves."""
+    with open(path, "rb") as handle:
+        blob = handle.read()
+    found = list(re.finditer(rb"/ID\[<([0-9A-F]{32})><([0-9A-F]{32})>\]", blob))
+    if len(found) != 1 or blob.rfind(b"trailer") > found[0].start():
+        raise ValueError(f"{os.path.basename(path)}: expected one trailer /ID of two 16-byte strings")
+    start, end = found[0].span()
+    zeroed = blob[:start] + b"/ID[<" + b"0" * 32 + b"><" + b"0" * 32 + b">]" + blob[end:]
+    digest = hashlib.md5(zeroed).hexdigest().upper().encode("ascii")
+    pinned = blob[:start] + b"/ID[<" + digest + b"><" + digest + b">]" + blob[end:]
+    if len(pinned) != len(blob):
+        raise ValueError(f"{os.path.basename(path)}: /ID pinning changed the file length")
+    with open(path, "wb") as handle:
+        handle.write(pinned)
+    document = fitz.open(path)
+    good = document.page_count == 3 and not document.is_repaired
+    document.close()
+    if not good:
+        raise ValueError(f"{os.path.basename(path)}: unreadable after /ID pinning")
 
 
 # ------------------------------------------------------------- validation --

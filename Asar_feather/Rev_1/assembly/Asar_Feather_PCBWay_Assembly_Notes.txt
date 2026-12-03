@@ -1,14 +1,16 @@
 ASAR FEATHER - PCBWAY ASSEMBLY NOTES
 *** PROVISIONAL RELEASE - NOT FOR PRODUCTION UNTIL CONFIRMED ***
-Release date: 2026-11-28
+Release date: 2026-12-02
 Source: untracked working copy (the PCB SHA-256 below identifies it)
-PCB SHA-256: 6A294CC70339C575FE10ED5E5CB9B89C9E2EFA1D13B3D355DD9E95DB9C7B8C5B
+PCB SHA-256: B44C8440ADD0417407D91A24133CB875997864318F9C493BD780E2F30AEC7A30
 
 PROVISIONAL STATUS
 This release is provisional. You answered our enquiry about laser via-in-pad
-under a 0.5 mm BGA and 3/3 mil design rules on 2026-11-16; we are waiting for
-your answers to our follow-up questions of the same date. Please quote
-it and raise engineering queries, but do not start production until we have
+under a 0.5 mm BGA and 3/3 mil design rules on 2026-11-16 and our follow-up
+questions on 2026-11-30. This release applies the non-plated hole limits of
+that answer; your answer on the outer prepreg is not yet applied to this board
+(fabrication notes, Q2, which stays open). Please quote this release
+and raise engineering queries, but do not start production until we have
 confirmed the points below in writing. The fabrication notes
 (Asar_Feather_PCBWay_FAB_NOTES.txt) restate the full list; the counts below are
 this board's current counts (they supersede the counts in the enquiry).
@@ -19,32 +21,42 @@ A. Via-in-pad on U1 (0.5 mm BGA, 238 round lands of 0.25 mm): 258 laser microvia
    balls have no centred via, and on 11 of them a via overlaps the land off-centre (7
    Top-L2 0.15/0.30, 4 Top-L2 0.10/0.25). All filled with copper and capped flat.
 B. 0.10 mm laser microvias (0.25 mm land), lasered at 0.10 mm through the 0.1016 mm
-   outer and 0.071 mm inner prepregs: 412 in all, 154 not on a U1 ball (52 of them
-   under U1). Other lasers 0.15 / 0.30 mm: 957. Totals: 1369 lasers, 315 buried L3-L4,
+   outer and 0.071 mm inner prepregs: 417 in all, 159 not on a U1 ball (52 of them
+   under U1). Other lasers 0.15 / 0.30 mm: 949. Totals: 1366 lasers, 313 buried L3-L4,
    110 through vias (0.20 / 0.35 mm).
 C. 3/3 mil on all six layers: 0.0762 mm tracks; smallest track-to-copper gap 0.0784
    mm; one 0.0762 mm track passes between two U1 lands on Top, with the mask opening
    1:1 on the lands.
-D. Via-in-pad on other parts: 346 laser via-to-pad contacts on SMD pads of other parts
-   (309 0.15 mm, 37 0.1 mm hole), filled and capped. No through via (0.20 / 0.35 mm)
+D. Via-in-pad on other parts: 345 laser via-to-pad contacts on SMD pads of other parts
+   (306 0.15 mm, 39 0.1 mm hole), filled and capped. No through via (0.20 / 0.35 mm)
    is in or touches an SMD pad: all through vias are tented, not plugged (fabrication
    notes Q8).
-E. Stacking: 286 Top-L2 lasers stacked on L2-L3, 142 L2-L3 and 109 L4-L5 lasers on
-   buried vias, 65 L2-to-L5 columns (5 running Top to Bottom); no mechanical L2-L5
+E. Stacking: 284 Top-L2 lasers stacked on L2-L3, 140 L2-L3 and 107 L4-L5 lasers on
+   buried vias, 63 L2-to-L5 columns (5 running Top to Bottom); no mechanical L2-L5
    drill.
 F. Mechanical vias as drawn (buried 0.15 / 0.27 mm, through 0.20 / 0.35 mm), not
    enlarged; smallest hole-to-hole edge gap 0.241 mm; hole wall to other-net copper
    0.157 mm (laser), 0.142 mm (buried), 0.161 mm (through); non-plated hole to track
-   0.240 mm.
+   1.324 mm.
 G. Plane webs: the L2 ground plane keeps copper strips of about 0.09 mm between
    adjacent via-in-pad balls under U1 (measured for the enquiry, none under 0.0762 mm;
    not re-measured on this board). No connection depends on them: you may clear any
    strip below your minimum.
 If any of A-G changes, this assembly release is re-issued.
 
+CHANGES FROM THE 2026-11-28 RELEASE
+Parts were moved away from the four mounting holes, so that screws, washers and
+spacers do not sit on copper or parts. The BOM is unchanged (same lines, part
+numbers and quantities). In the CPL and the drawings:
+- R80 and R82 (0402 resistors) moved from the top to the bottom side: 48 top and 130
+  bottom fitted designators (were 50 and 128).
+- R136 is turned to 180 degrees and U10 to 90 degrees.
+- LD3, LD4, LD5, U4 and C11 (top) and C168 and C161 (bottom) moved.
+Please use only this release's CPL and drawings.
+
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
-- PCB: Asar_Feather_PCBWay_Fabrication_2026-11-28_PROVISIONAL.zip
+- PCB: Asar_Feather_PCBWay_Fabrication_2026-12-02_PROVISIONAL.zip
   (Gerbers incl. the GTP/GBP paste layers, drill files and
   Asar_Feather_PCBWay_FAB_NOTES.txt),
   ordered as "HDI (Buried/blind vias)" per Asar_Feather_PCBWay_FAB_NOTES.txt.
@@ -62,8 +74,8 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
   Number of BGA/QFP Parts = 2 BGA (U1 CPG236, U3 FBGA-54); also 4 leadless
   parts with exposed pads (U2 QFN-64, U8 QFN-28, U4 WSON-8, U10 TDFN-8);
   Number of Through-Hole Parts = 0 (the X2 headers are shipped loose, not
-  soldered; X1's two shell legs in plated slots need hand soldering
-  with an iron, see below).
+  soldered; X1's two shell legs in plated slots are reflowed pin-in-paste,
+  with hand soldering only as the fallback, see below).
 - Loose parts (bought, NOT soldered, packed with each board): 2 BOM lines, X2 =
   PRPC016SAAN-RC x1, PRPC012SAAN-RC x1. Put "X2 headers PRPC016SAAN-RC x1,
   PRPC012SAAN-RC x1: buy, do not solder, pack one set with each board" in "Detailed
@@ -83,12 +95,12 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
 
 ASSEMBLY SCOPE
 Fitted PCB designators: 178
-Top-side fitted designators: 50
-Bottom-side fitted designators: 128
+Top-side fitted designators: 48
+Bottom-side fitted designators: 130
 Physical parts placed per board: 178; plus 2 shipped loose (X2 headers)
 BOM purchase lines: 71 (69 placed + 2 ship-loose); DNS lines: 2 (JP3, JP4)
-Assembly is required on both sides: SMT bottom, SMT top, then hand soldering of X1's
-shell legs.
+Assembly is required on both sides: SMT bottom, then SMT top with X1's shell legs
+pin-in-paste (hand soldering of the legs only as the fallback).
 BGAs (top side): U1 XC7A35T-2CPG236I, 0.5 mm pitch, 238 round lands of 0.25 mm; U3
 AS4C32M16SB-7BIN, 0.8 mm pitch, 54 round lands of 0.40 mm.
 Other 0.5 mm pitch: U2 FT2232HQ-REEL QFN-64 (top), U8 LTC3556EUFD#PBF QFN-28 (bottom),
@@ -100,12 +112,12 @@ finished 1.60 +/- 0.16 mm on the stack you agreed for the earlier Zulu A7 HDI or
 
 VIA-IN-PAD AND ASSEMBLY
 Via-in-pad is used throughout this board, by design (see PROVISIONAL STATUS A and D):
-- Mask openings on pads expose 293 via lands on the top side and 219 on the bottom
+- Mask openings on pads expose 292 via lands on the top side and 219 on the bottom
   (fabrication census). Every laser microvia in a pad must be copper-filled and capped
   flat (no through via is in a pad; through vias are tented), so that no via wicks
   solder or traps flux. Please confirm the dimple/planarity you guarantee on the
   capped lands.
-- 151 parts carry a laser via in or on a pad; no through via touches a pad.
+- 150 parts carry a laser via in or on a pad; no through via touches a pad.
 - If you cannot plug and cap a via in a pad, send an engineering query before
   building; do not tent, mask or leave it open.
 
@@ -119,14 +131,17 @@ approval before production. Constraints for your proposal:
   keep both connector mouths clear of rails, tabs and break-off residue (a
   routed gap of at least 2 mm along X1).
 - No tab or V-cut on the right short edge between y 15.5 and 20.3 mm: C11, an
-  0402 ceramic capacitor, sits 0.85 mm inside it with its long axis perpendicular
+  0402 ceramic capacitor, sits 1.20 mm inside it with its long axis perpendicular
   to the edge (flex-crack risk at a break-off point).
+- No tab or rail on the left short edge from y 7.3 mm to the corner at y 20.3 mm:
+  the ceramic capacitors C168 (0603) and C161 (0402, both bottom side) sit 0.95 and
+  1.65 mm inside it, both with their long axis perpendicular to the edge (flex-crack
+  risk at a break-off point).
 - Parts whose pad copper is within 1.0 mm of a straight edge: X5 0.30 mm from the
   right edge; L1 0.31 mm from the top edge; X4 0.36 mm from the top edge; R115 0.49 mm
   from the top edge; X1 0.50 mm from the left edge; C165 0.59 mm from the top edge;
-  C80 0.66 mm from the top edge; X3 0.78 mm from the right edge; R82 0.80 mm from the
-  right edge; C11 0.85 mm from the right edge. Confirm the depanelizer and support
-  fixture cannot touch them.
+  C80 0.66 mm from the top edge; X3 0.78 mm from the right edge; C168 0.95 mm from the
+  left edge. Confirm the depanelizer and support fixture cannot touch them.
 - X2's 28 header holes run along both long edges: no tab residue over them.
 - Depanel with a supported cutter, not by hand-snapping.
 - The board has no fiducials. Please put global fiducials on the rails (top
@@ -163,22 +178,34 @@ SPECIAL COMPONENT INSTRUCTIONS
   its heaviest parts are X3 (microSD socket), U8 and the 2520 inductors; support
   or glue them if your process needs it.
 - Reflow profile, bottom side: please use a ramp-soak-spike profile with a soak
-  of 60-120 s below liquidus. On 22 small decoupling capacitors the GND pad
-  reaches its plane through a filled laser-via chain or a short dog-bone while
-  the other pad has a direct laser via into a plane, so the two ends heat at
-  different rates; the soak evens them out against tombstoning. 0201: C38,
-  C111, C117, C119, C120, C121, C122, C133-C138, C155, C157, C158, C159;
-  0402: C3-C7.
+  of 60-120 s below liquidus. On many small bottom-side passives one pad is
+  tied to a plane (a direct laser via, a filled laser-via chain or a short
+  dog-bone to a plane via) while the other has a different plane path or only
+  a thin track, so the two ends heat at different rates; the soak evens them
+  out against tombstoning. Most exposed: 0201: C38, C111, C117, C119, C120,
+  C121, C122, C133-C138, C155, C157, C158, C159; 0402: C3-C7, C161, R80,
+  R82; 0603: C168.
 - X1 (Amphenol ICC 10118193-0001LF, micro-USB B receptacle, top side): the
   mouth overhangs the left (USB) board edge by 0.70 mm and the
   flange by 1.30 mm; the maker's PCB-end line is on the board edge. Please
   apply Amphenol's published reflow profile (customer drawing 10118193). The
   five contacts and the four SMT shell tabs MP1-MP4 are reflowed. The two
-  shell legs go into plated 0.50 x 1.20 mm slots MH1/MH2; the top stencil
-  has no paste on them, so hand-solder them with an iron after reflow to
-  full barrel fill (paste-in-hole is acceptable if you prefer). No selective
-  mini-wave: bottom-side C149 (0805, GND and VU pads 0.40 mm apart) sits
-  0.23 mm from MH1's land and would re-melt and bridge.
+  shell legs go into plated 0.50 x 1.20 mm slots MH1/MH2 (GND); the GTP paste
+  layer has no aperture on them.
+  Preferred: pin-in-paste. Please add an aperture over each of the MH1 and MH2 lands
+  to the top stencil, overprinted as your stencil needs for barrel fill, and reflow
+  the legs with the top side. Keep the overprint off other parts' pads (their filled
+  in-pad vias included): the nearest are U10-8 (VCC3V3), 0.58 mm north of MH1's land,
+  and LD6-A, 0.42 mm south of MH2's; overprint toward X1's own MP1/MP2 tabs (GND)
+  instead.
+  Fallback, only if the paste cannot give the barrel fill: hand-solder the legs from
+  the bottom after reflow, fine tip, short dwell. MH1's bottom land has GND pads
+  beside it: C168-1 0.22 mm and C149-1 0.22 mm away. A bridge to them is GND to GND
+  and harmless; the risk is re-melting their joints, so check that C168 and C149 are
+  still flat and centred afterwards. Their other pads are not GND: C168-2 (Buck1
+  output) 0.61 mm and C149-2 (VU) 0.73 mm from the land, so no excess solder on it. No
+  selective mini-wave: it would re-melt C149 (0805, pads 0.40 mm apart) and C168
+  (0603, 0.60 mm) and bridge their pads.
 - X2 (Feather headers, 1x16 + 1x12, 2.54 mm): SHIPPED LOOSE. Buy PRPC016SAAN-RC x1,
   PRPC012SAAN-RC x1 (Sullins, straight male, gold) per the BOM, do NOT solder them,
   and pack one set with each finished board. Leave X2's 28 plated holes empty (no
@@ -205,7 +232,7 @@ SPECIAL COMPONENT INSTRUCTIONS
   DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each
   position from its own reel and check the reels on the first article.
 - 0603 LEDs: LD1, LD2: cathode (pad K) on the WEST side (X 31.20, 34.40 mm); LD3, LD4,
-  LD5, LD6: cathode (pad K) on the EAST side (X 3.58, 6.33 mm). The two groups face
+  LD5, LD6: cathode (pad K) on the EAST side (X 3.58, 7.19 mm). The two groups face
   opposite ways; the drawings mark each cathode with a red bar, the silkscreen with a
   dot beside pad K.
 - LD0 (Everlight 19-337/R6GHBHC-A01/2T, 1.6 x 1.6 mm): cathodes are on the WEST side,
@@ -221,7 +248,8 @@ SPECIAL COMPONENT INSTRUCTIONS
   pads each, bottom side): no part. Please remove their six apertures from
   the bottom stencil (tinned pads are acceptable if you cannot).
 - Verify pin 1/A1 against the drawings on Q1, U1, U2, U3, U4, U7, U8, U10, X4 and X5.
-- Stencil from the GTP/GBP layers, whose apertures are 1:1 with copper.
+- Stencil from the GTP/GBP layers, whose apertures are 1:1 with copper, plus
+  the two X1 pin-in-paste apertures on the top stencil (see X1 above).
   Please apply your house reductions, in particular: U1 0.25 mm round
   apertures (0.08 mm or thinner stencil suggested, paste that releases
   them reliably); U3 0.40 mm lands; the exposed pads of U2, U4, U8 and U10.
@@ -258,8 +286,9 @@ Before releasing the order, please confirm in writing:
 - the panel drawing and rail fiducials;
 - your bottom-side CPL rotation convention;
 - authorized sourcing for U1 and U2, and any lines with no stock;
-- hand soldering of X1's two shell legs; X2 holes left empty, X2 headers
-  bought and shipped loose with each board;
-- the stencil apertures for U1, U3 and the exposed pads, and X-ray of U1 and
-  U3 (and what the Number of X-ray test field counts);
+- pin-in-paste of X1's two shell legs (or the hand-soldering fallback); X2
+  holes left empty, X2 headers bought and shipped loose with each board;
+- the stencil apertures for U1, U3, the exposed pads and the X1 pin-in-paste
+  slots, and X-ray of U1 and U3 (and what the Number of X-ray test field
+  counts);
 - polarity and pin 1 against both drawings, then first-article approval.

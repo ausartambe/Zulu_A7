@@ -1,0 +1,17 @@
+== L2-GND (GND) saved-fill pullback per class (min, median, n): {'pad': (0.0751, 0.0763, 2), 'uvia': (0.0751, 0.0751, 26), 'thruvia': (0.1734, 0.1734, 7), 'npth': (0.3979, 0.3979, 1)}; edge 0.2367
+   my base re-pour vs saved fill: 101746 differing cells of 3212602 filled (3.167%)
+   saved: filled 80.3150 mm2, components 1, reaching the window border 1, islands 0 []
+   base : filled 82.8587 mm2, components 1, reaching the window border 1, islands 0 []
+   after: filled 82.8563 mm2, components 1, reaching the window border 1, islands 0 []
+          eroded 0.05: components 2, reaching border 1, islands 1
+          same-net NEW via GND (6.8350,2.6750) 0.30/0.15 Top Layer-L2-GND @L2-GND         touches main pour: True
+          same-net NEW via GND (6.8350,6.4000) 0.30/0.15 Top Layer-L2-GND @L2-GND         touches main pour: True
+   base->after changed cells: 65196, x 1.652..8.497 y 3.177..6.072
+== L5-VCC3V3 (VCC3V3) saved-fill pullback per class (min, median, n): {'pad': (0.0751, 0.0763, 2), 'track': (0.0781, 0.0781, 1), 'thruvia': (0.1734, 0.1734, 10), 'uvia': (0.0751, 0.0751, 34), 'npth': (0.3979, 0.3979, 1)}; edge 0.2367
+   my base re-pour vs saved fill: 145683 differing cells of 3085480 filled (4.722%)
+   saved: filled 77.1370 mm2, components 1, reaching the window border 1, islands 0 []
+   base : filled 80.7791 mm2, components 8, reaching the window border 1, islands 7 [0.0034, 0.0, 0.0, 0.0, 0.0, 0.0]
+   after: filled 80.6076 mm2, components 8, reaching the window border 1, islands 7 [0.0034, 0.0, 0.0, 0.0, 0.0, 0.0]
+          eroded 0.05: components 2, reaching border 1, islands 1
+          same-net NEW via VCC3V3 (2.5800,5.8500) 0.30/0.15 L4-SIG-L5-VCC3V3 @L5-VCC3V3   touches main pour: True
+   base->after changed cells: 26711, x 7.302..8.497 y 4.112..5.397

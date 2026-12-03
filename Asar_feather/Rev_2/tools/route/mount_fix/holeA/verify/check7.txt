@@ -1,0 +1,26 @@
+LD3   base  A  PWR_PGOODALL  tracks [(0.0762, 'Top Layer')] vias [('(4.950,3.400) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0126 mm2 (exposed 0.0105)', '')]
+LD3   base  K  GND           tracks [] vias [('(5.975,2.675) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0180 mm2 (exposed 0.0173)', 'PLANE')]
+LD3   after A  PWR_PGOODALL  tracks [] vias [('(5.810,3.400) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0126 mm2 (exposed 0.0105)', '')]
+LD3   after K  GND           tracks [] vias [('(6.835,2.675) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0180 mm2 (exposed 0.0173)', 'PLANE')]
+
+LD4   base  A  LD4_A         tracks [(0.0762, 'Top Layer'), (0.0762, 'Top Layer')] vias []
+LD4   base  K  PWR_CHRG      tracks [(0.0762, 'Top Layer')] vias [('(5.975,4.700) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0210 mm2 (exposed 0.0186)', '')]
+LD4   after A  LD4_A         tracks [(0.0762, 'Top Layer')] vias []
+LD4   after K  PWR_CHRG      tracks [] vias [('(6.950,4.330) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0000 mm2 (exposed 0.0000)', '')]
+
+LD5   base  A  NetLD5_A      tracks [(0.0762, 'Top Layer')] vias []
+LD5   base  K  GND           tracks [] vias [('(5.975,6.400) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0188 mm2 (exposed 0.0178)', 'PLANE')]
+LD5   after A  NetLD5_A      tracks [(0.0762, 'Top Layer')] vias []
+LD5   after K  GND           tracks [] vias [('(6.835,6.400) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0188 mm2 (exposed 0.0178)', 'PLANE')]
+
+R136  base  1  VCC3V3        tracks [] vias [('(1.875,5.100) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0389 mm2 (exposed 0.0200)', '')]
+R136  base  2  NetLD6_A      tracks [(0.0762, 'Top Layer')] vias []
+R136  after 1  VCC3V3        tracks [] vias [('(2.580,5.850) Top Layer-L2-GND', 'centre-in', 'outside-pad 0.0000 mm2 (exposed 0.0000)', '')]
+R136  after 2  NetLD6_A      tracks [(0.0762, 'Top Layer')] vias []
+
+net PWR_PGOODALL  total track length base 18.691 after 18.712 mm
+net PWR_CHRG      total track length base 14.489 after 15.368 mm
+net LD4_A         total track length base 7.477 after 7.080 mm
+net NetLD5_A      total track length base 0.950 after 1.216 mm
+net NetLD6_A      total track length base 0.950 after 0.910 mm
+net VU            total track length base 64.081 after 65.474 mm

@@ -1,0 +1,57 @@
+#### BEFORE: ../model_base.json + comps_base.json
+PcbDoc outer-copper arcs 0, fills 0, regions 0 on the whole board (origin 0.0000, 0.0000 mm)
+== Top, everything within r 2.90 of hole C (48.26, 2.54); distance from the centre, mm
+   1.532  track N$LD0G (47.835,4.110)-(48.450,4.110) w0.0762                     INSIDE r 2.50 under mask
+   1.532  track N$LD0G (46.850,4.025)-(47.750,4.025) w0.0762                     INSIDE r 2.50 under mask
+   1.532  track N$LD0G (47.750,4.025)-(47.835,4.110) w0.0762                     INSIDE r 2.50 under mask
+   1.543  track N$LD0G (48.450,4.110)-(48.525,4.185) w0.0762                     INSIDE r 2.50 under mask
+   1.628  track N$LD0G (48.525,4.185)-(48.525,4.750) w0.0762                     INSIDE r 2.50 under mask
+   1.693  via   VCC3V3 (49.200,4.125) 0.30/0.15 Top>L2-                          INSIDE r 2.50 land partly/fully in the opening of R82-1 (filled, capped)
+   1.700  pad   R80-1 VCC3V3                                                     INSIDE r 2.50 exposed (mask opening edge at 1.650)
+   1.728  pad   R82-1 VCC3V3                                                     INSIDE r 2.50 exposed (mask opening edge at 1.678)
+   1.905  body  R80 (maximum) [46.875,4.415,47.925,4.965]                        INSIDE r 2.50 
+   1.934  body  R80 (nominal) [46.900,4.440,47.900,4.940]                        INSIDE r 2.50 
+   2.009  track N$LD0G (46.350,3.525)-(46.850,4.025) w0.0762                     INSIDE r 2.50 under mask
+   2.010  via   VCC3V3 (48.050,4.690) 0.30/0.15 Top>L2-                          INSIDE r 2.50 land partly/fully in the opening of R80-1 (filled, capped)
+   2.058  pad   R80-2 N$LD0B                                                     INSIDE r 2.50 exposed (mask opening edge at 2.008)
+   2.111  track N$LD0G (46.300,3.500)-(46.350,3.525) w0.0762                     INSIDE r 2.50 under mask
+   2.144  track N$LD0G (39.925,3.500)-(46.300,3.500) w0.0762                     INSIDE r 2.50 under mask
+   2.188  track N$LD0G (48.525,4.750)-(49.200,5.425) w0.0762                     INSIDE r 2.50 under mask
+   2.229  body  R82 (maximum) [49.275,4.525,49.825,5.575]                        INSIDE r 2.50 
+   2.244  track N$LD0B (46.250,3.675)-(46.325,3.750) w0.0762                     INSIDE r 2.50 under mask
+   2.244  track N$LD0B (46.325,3.750)-(46.325,4.075) w0.0762                     INSIDE r 2.50 under mask
+   2.263  body  R82 (nominal) [49.300,4.550,49.800,5.550]                        INSIDE r 2.50 
+   2.273  track N$LD0B (40.350,3.669)-(46.244,3.669) w0.0762                     INSIDE r 2.50 under mask
+   2.428  track N$LD0B (46.325,4.075)-(46.350,4.100) w0.0762                     INSIDE r 2.50 under mask
+   2.428  track N$LD0B (46.350,4.100)-(46.475,4.300) w0.0762                     INSIDE r 2.50 under mask
+   2.800  via   VCC3V3 (47.775,5.450) 0.30/0.15 Top>L2-                                        land partly/fully in the opening of R81-1 (filled, capped)
+   2.810  pad   R81-1 VCC3V3                                                                   exposed (mask opening edge at 2.760)
+   2.853  pad   BTN-4 N$BTN                                                                    exposed (mask opening edge at 2.803)
+  -> Top nearest copper 1.532 (track N$LD0G (47.835,4.110)-(48.450,4.110) w0.0762); nearest body nominal 1.934, maximum 1.905
+== Bottom, everything within r 2.90 of hole C (48.26, 2.54); distance from the centre, mm
+   2.516  pad   X3-B (no net)                                                    <2.60         exposed (mask opening edge at 2.476)
+   2.540  body  X2[1-16] (maximum) [5.080,0.000,45.720,2.540]                    <2.60         
+   2.540  body  X2[1-16] (nominal) [5.080,0.000,45.720,2.540]                    <2.60         
+   2.847  pad   X3-G2 GND                                                                      exposed (mask opening edge at 2.807)
+   2.890  body  X3 (maximum) [38.075,5.430,49.525,17.380]                                      
+   2.890  body  X3 (nominal) [38.075,5.430,49.525,17.380]                                      
+  -> Bottom nearest copper 2.516 (pad   X3-B (no net)); nearest body nominal 2.540, maximum 2.540
+LEVEL 1 (nothing inside r 2.50, both sides): FAIL
+
+#### AFTER: model_placed.json + comps_after.json
+PcbDoc outer-copper arcs 0, fills 0, regions 0 on the whole board (origin 0.0000, 0.0000 mm)
+== Top, everything within r 2.90 of hole C (48.26, 2.54); distance from the centre, mm
+   2.800  via   VCC3V3 (47.775,5.450) 0.30/0.15 Top>L2-                                        land partly/fully in the opening of R81-1 (filled, capped)
+   2.810  pad   R81-1 VCC3V3                                                                   exposed (mask opening edge at 2.760)
+   2.853  pad   BTN-4 N$BTN                                                                    exposed (mask opening edge at 2.803)
+  -> Top nearest copper 2.800 (via   VCC3V3 (47.775,5.450) 0.30/0.15 Top>L2-); nearest body nominal inf, maximum inf
+== Bottom, everything within r 2.90 of hole C (48.26, 2.54); distance from the centre, mm
+   2.516  pad   X3-B (no net)                                                    <2.60         exposed (mask opening edge at 2.476)
+   2.540  body  X2[1-16] (maximum) [5.080,0.000,45.720,2.540]                    <2.60         
+   2.540  body  X2[1-16] (nominal) [5.080,0.000,45.720,2.540]                    <2.60         
+   2.847  pad   X3-G2 GND                                                                      exposed (mask opening edge at 2.807)
+   2.890  body  X3 (maximum) [38.075,5.430,49.525,17.380]                                      
+   2.890  body  X3 (nominal) [38.075,5.430,49.525,17.380]                                      
+  -> Bottom nearest copper 2.516 (pad   X3-B (no net)); nearest body nominal 2.540, maximum 2.540
+LEVEL 1 (nothing inside r 2.50, both sides): PASS
+

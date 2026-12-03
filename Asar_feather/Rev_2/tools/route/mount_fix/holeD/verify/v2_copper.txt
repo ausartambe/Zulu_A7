@@ -1,0 +1,156 @@
+== 2a connectivity
+  base   opens 0 on 0 nets []; floating groups 0; dangling track ends 0; clearance pairs under rule 185; NPTH < 0.25: 8
+  placed opens 0 on 0 nets []; floating groups 0; dangling track ends 0; clearance pairs under rule 185; NPTH < 0.25: 8
+  new opens: none
+  new floating groups: none
+  dangling ends only in placed: none
+  dangling ends only in base  : none
+== 2b clearance (Rules6 gaps), placed vs base
+  new/tighter violations: 0; base-only pairs that went away: 0
+  base pairs under rule (pre-existing, for the record):
+    0.0361 (need 0.0762) pad U1-U6 [GND] Top Layer | track [AIN16_P] Top Layer (26.1500,14.8250)-(26.2250,14.7500) w0.0762
+    0.0361 (need 0.0762) pad U1-U11 [FPGA-INIT#] Top Layer | track [CFG-M2] Top Layer (24.0000,14.6750)-(24.2000,14.8750) w0.0762
+    0.0361 (need 0.0762) pad U1-A13 [GNDADC] Top Layer | track [D14] Top Layer (22.7000,6.7750)-(22.8000,6.6750) w0.0762
+    0.0361 (need 0.0762) pad U1-G7 [GND] Top Layer | track [LED0_B] Top Layer (26.0000,9.6750)-(26.5750,10.2500) w0.0762
+    0.0361 (need 0.0762) pad U1-L19 [GND] Top Layer | track [FLASH-CS#] Top Layer (19.9750,11.6500)-(20.1500,11.8250) w0.0762
+    0.0361 (need 0.0762) pad U1-G11 [GND] Top Layer | track [LED0_B] Top Layer (23.6500,9.8250)-(23.8000,9.6750) w0.0762
+    0.0361 (need 0.0762) pad U1-W19 [] Top Layer | track [SD-DAT0] Top Layer (20.0000,15.6750)-(20.2000,15.8750) w0.0762
+    0.0361 (need 0.0762) pad U1-U4 [D2] Top Layer | track [WE#] Top Layer (27.1500,14.8250)-(27.2250,14.7500) w0.0762
+    0.0361 (need 0.0762) pad U1-L3 [A12] Top Layer | track [FLASH-D01] Top Layer (28.0000,11.6750)-(28.1500,11.8250) w0.0762
+    0.0361 (need 0.0762) pad U1-J3 [D12] Top Layer | track [AIN16_N] Top Layer (28.0000,10.6750)-(28.2000,10.8750) w0.0762
+== 2c NPTH: copper within 0.25 of a hole wall: base [(-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer'), (-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer'), (-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer'), (-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer')] / placed [(-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer'), (-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer'), (-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer'), (-1.25, 'pad X2- [] Top Layer'), (-1.25, 'pad X2- [] Bottom Layer')]
+== 2d changed objects (new tracks, new vias, moved pads): nearest other-net copper per layer
+  0.1000  pad U4-EP [] Top Layer
+           0.1000 via [FPGA-CCLK] (43.1500,13.2500) 0.30/0.15 Top Layer..L2-GND
+           0.1750 via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.2119 track [FPGA-CCLK] Top Layer (43.1500,13.2500)-(45.6000,13.2500) w0.0762
+  0.1140  track [FPGA-CCLK] Top Layer (41.1750,13.2250)-(41.8500,13.2250) w0.0762
+           0.1140 via [GND] (41.0500,13.5000) 0.30/0.15 Top Layer..L2-GND
+           0.1819 pad U4-4 [GND] Top Layer
+           0.3336 pad U4-EP [] Top Layer
+  0.1750  via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.1750 pad U4-EP [] Top Layer
+           0.2466 pad U4-7 [FLASH-D03] Top Layer
+           0.4643 pad U4-8 [VCC3V3] Top Layer
+  0.1760  track [FLASH-D02] L4-SIG (38.6750,12.4000)-(40.3350,14.3310) w0.0762
+           0.1760 via [ANALOG-IO1] (39.5750,12.8500) 0.35/0.20 Top Layer..Bottom Layer
+           0.2420 track [ANALOG-IO1] L4-SIG (37.5250,10.8000)-(39.5750,12.8500) w0.0762
+           1.0526 track [FLASH-D01] L4-SIG (38.0250,13.4000)-(38.1750,13.5500) w0.0762
+  0.1819  pad U4-4 [GND] Top Layer
+           0.1819 track [FPGA-CCLK] Top Layer (39.5750,12.2500)-(41.1750,13.2250) w0.0762
+           0.1819 track [FPGA-CCLK] Top Layer (41.1750,13.2250)-(41.8500,13.2250) w0.0762
+           0.2164 via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+  0.2119  track [FPGA-CCLK] Top Layer (43.1500,13.2500)-(45.6000,13.2500) w0.0762
+           0.2119 pad U4-EP [] Top Layer
+           0.4986 pad U4-5 [FLASH-D00] Top Layer
+           0.5188 via [FLASH-D00] (45.7000,12.5250) 0.35/0.20 Top Layer..Bottom Layer
+  0.2164  via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+           0.2164 pad U4-4 [GND] Top Layer
+           0.4026 track [ANALOG-IO1] Top Layer (39.5750,12.8500)-(39.9500,16.7750) w0.0762
+           0.7713 via [GND] (41.0500,13.5000) 0.30/0.15 Top Layer..L2-GND
+  0.2217  via [FPGA-CCLK] (41.8500,13.2250) 0.30/0.15 Top Layer..L2-GND
+           0.2217 pad U4-EP [] Top Layer
+           0.3509 pad U4-4 [GND] Top Layer
+           0.5080 pad R85-1 [N$BTN] Top Layer
+  0.2466  pad U4-7 [FLASH-D03] Top Layer
+           0.2466 via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.5042 pad C11-2 [VCC3V3] Top Layer
+           0.5802 track [VCC3V3] Top Layer (46.6000,17.5050)-(47.9500,17.0000) w0.4000
+  0.2801  track [FPGA-CCLK] Top Layer (45.6000,13.2500)-(45.7500,13.4000) w0.0762
+           0.2801 pad U4-EP [] Top Layer
+           0.3148 pad U4-5 [FLASH-D00] Top Layer
+           0.5188 via [FLASH-D00] (45.7000,12.5250) 0.35/0.20 Top Layer..Bottom Layer
+  0.2960  pad U4-1 [FLASH-CS#] Top Layer
+           0.2960 pad R14-2 [ANALOG-IO1] Top Layer
+           0.6199 track [ANALOG-IO1] Top Layer (39.5750,12.8500)-(39.9500,16.7750) w0.0762
+           0.7000 pad U4-EP [] Top Layer
+  0.2960  pad U4-2 [FLASH-D01] Top Layer
+           0.2960 pad R14-2 [ANALOG-IO1] Top Layer
+           0.4374 track [ANALOG-IO1] Top Layer (39.5750,12.8500)-(39.9500,16.7750) w0.0762
+           0.6450 via [GND] (39.5800,16.4150) 0.35/0.20 Top Layer..Bottom Layer
+  0.3119  pad U4-5 [FLASH-D00] Top Layer
+           0.3119 track [FPGA-CCLK] Top Layer (45.7500,13.4000)-(45.7500,14.1000) w0.0762
+           0.3148 track [FPGA-CCLK] Top Layer (45.6000,13.2500)-(45.7500,13.4000) w0.0762
+           0.3190 track [FPGA-CCLK] Top Layer (45.7500,14.1000)-(46.6000,14.9500) w0.0762
+  0.3119  track [FPGA-CCLK] Top Layer (45.7500,13.4000)-(45.7500,14.1000) w0.0762
+           0.3119 pad U4-5 [FLASH-D00] Top Layer
+           0.3119 pad U4-EP [] Top Layer
+           0.5310 track [FLASH-D00] Top Layer (45.7000,12.5250)-(46.7500,13.5000) w0.0762
+  0.3119  track [FPGA-CCLK] Top Layer (45.7500,14.1000)-(46.6000,14.9500) w0.0762
+           0.3119 pad U4-EP [] Top Layer
+           0.3190 pad U4-5 [FLASH-D00] Top Layer
+           0.9190 via [FLASH-D03] (46.7250,16.0500) 0.30/0.15 Top Layer..L2-GND
+  0.3533  track [FLASH-D02] Top Layer (40.3350,14.3310)-(40.8350,14.8310) w0.0762
+           0.3533 pad U4-4 [GND] Top Layer
+           0.5395 track [ANALOG-IO1] Top Layer (39.5750,12.8500)-(39.9500,16.7750) w0.0762
+           0.9082 via [GND] (41.0500,13.5000) 0.30/0.15 Top Layer..L2-GND
+  0.4643  pad U4-8 [VCC3V3] Top Layer
+           0.4643 via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+  0.5042  pad C11-2 [VCC3V3] Top Layer
+           0.5042 pad U4-7 [FLASH-D03] Top Layer
+           0.6000 pad C11-1 [GND] Top Layer
+  0.5042  via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.5042 track [FLASH-D03] L3-SIG (45.2584,15.9776)-(46.7250,16.0500) w0.0762
+           0.6014 via [FLASH-D03] (45.2250,15.9750) 0.27/0.15 L3-SIG..L4-SIG
+           0.6802 track [CHAN22] L3-SIG (44.6750,20.9500)-(45.1250,10.4250) w0.0762
+  0.5459  via [FPGA-CCLK] (41.8500,13.2250) 0.30/0.15 L2-GND..L3-SIG
+           0.5459 via [GND] (41.0500,13.5000) 0.30/0.15 Top Layer..L2-GND
+  0.5459  via [FPGA-CCLK] (41.8500,13.2250) 0.30/0.15 Top Layer..L2-GND
+           0.5459 via [GND] (41.0500,13.5000) 0.30/0.15 Top Layer..L2-GND
+  0.5582  pad U4-3 [FLASH-D02] Top Layer
+           0.5582 track [ANALOG-IO1] Top Layer (39.5750,12.8500)-(39.9500,16.7750) w0.0762
+           0.6850 via [FLASH-D01] (41.0250,16.0500) 0.30/0.15 Top Layer..L2-GND
+           0.7000 pad U4-EP [] Top Layer
+  0.5802  track [VCC3V3] Top Layer (46.6000,17.5050)-(47.9500,17.0000) w0.4000
+           0.5802 pad U4-7 [FLASH-D03] Top Layer
+           0.7500 pad C11-1 [GND] Top Layer
+           0.7820 via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+  0.6000  pad C11-1 [GND] Top Layer
+           0.6000 pad C11-2 [VCC3V3] Top Layer
+           0.7500 track [VCC3V3] Top Layer (46.6000,17.5050)-(47.9500,17.0000) w0.4000
+  0.6014  via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.6014 via [FLASH-D03] (45.2250,15.9750) 0.27/0.15 L3-SIG..L4-SIG
+           0.6983 track [FLASH-D03] L4-SIG (44.3000,15.9250)-(45.2250,15.9750) w0.0762
+           0.8438 via [VCC3V3] (46.7500,17.3250) 0.30/0.15 L4-SIG..L5-VCC3V3
+  0.6850  pad U4-6 [FPGA-CCLK] Top Layer
+           0.6850 via [FLASH-D03] (46.7250,16.0500) 0.30/0.15 Top Layer..L2-GND
+           0.7700 pad U4-7 [FLASH-D03] Top Layer
+  0.7500  track [GND] Top Layer (49.2500,17.0000)-(49.2500,16.2500) w0.4000
+           0.7500 pad C11-2 [VCC3V3] Top Layer
+           0.9000 track [VCC3V3] Top Layer (46.6000,17.5050)-(47.9500,17.0000) w0.4000
+  0.7713  via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+           0.7713 via [GND] (41.0500,13.5000) 0.30/0.15 Top Layer..L2-GND
+  0.8438  via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.8438 via [VCC3V3] (46.7500,17.3250) 0.30/0.15 L2-GND..L3-SIG
+           0.8438 via [VCC3V3] (46.7500,17.3250) 0.30/0.15 Top Layer..L2-GND
+           0.8580 via [FLASH-D03] (46.7250,16.0500) 0.30/0.15 L2-GND..L3-SIG
+  0.8438  via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           0.8438 via [VCC3V3] (46.7500,17.3250) 0.30/0.15 L4-SIG..L5-VCC3V3
+  9.0000  track [FPGA-CCLK] L3-SIG (41.8500,13.2250)-(43.1500,13.2500) w0.0762
+           
+  9.0000  track [GND] Bottom Layer (45.7500,16.7200)-(46.3750,17.3450) w0.2000
+           
+  9.0000  via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+           
+  9.0000  via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+           
+  9.0000  via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+           
+  9.0000  via [FLASH-D02] (40.3350,14.3310) 0.35/0.20 Top Layer..Bottom Layer
+           
+  9.0000  via [FPGA-CCLK] (41.8500,13.2250) 0.30/0.15 L2-GND..L3-SIG
+           
+  9.0000  via [GND] (45.7500,16.7200) 0.35/0.20 Top Layer..Bottom Layer
+           
+  9.0000  via [GND] (49.2500,16.2500) 0.30/0.15 Top Layer..L2-GND
+           
+  9.0000  via [GND] (49.2500,16.2500) 0.30/0.15 Top Layer..L2-GND
+           
+== 2e board edge, changed objects: nearest [(1.2, 'pad C11-1 [GND] Top Layer'), (1.35, 'track [GND] Top Layer (49.2500,17.0000)-(49.2500,16.2500) w0.4000'), (1.4, 'via [GND] (49.2500,16.2500) 0.30/0.15 Top Layer..L2-GND')]
+== 2f hole-to-hole (edge to edge, Rules6 0.24): new vias vs every via / drilled pad
+  OK  new via [GND] (49.250,16.250) Top Layer..L2-GND: nearest []
+  OK  new via [GND] (45.750,16.720) Top Layer..Bottom Layer: nearest []
+  OK  new via [FLASH-D02] (40.335,14.331) Top Layer..Bottom Layer: nearest []
+  OK  new via [FPGA-CCLK] (41.850,13.225) Top Layer..L2-GND: nearest []
+  OK  new via [FPGA-CCLK] (41.850,13.225) L2-GND..L3-SIG: nearest []
+STEP 2 PASS []

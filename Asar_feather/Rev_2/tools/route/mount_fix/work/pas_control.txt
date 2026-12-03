@@ -1,0 +1,23 @@
+== corpus: 10 proven scripts, 261 bare / 79 member identifiers
+== CONTROL run: 4 seeded defects, expect FAIL with >= 4 failures
+
+== 1/2. identifiers and scopes
+  FAIL AsarMountPlace.pas: identifiers neither declared nor in the proven corpus: ['nbadd']
+  AsarMountPlace.pas           6 routines, 4 globals, 51 params+locals; 88 bare + 24 member identifiers, unknown 1/0
+  FeatherCopper_MountFix.pas   4 routines, 1 globals, 36 params+locals; 85 bare + 35 member identifiers, unknown 0/0
+  FAIL AsarMountSilk.pas OwnedTracks: duplicate names (case-insensitive) ['c']
+  FAIL AsarMountSilk.pas: member names not used in the proven corpus: ['xcentre']
+  AsarMountSilk.pas            5 routines, 4 globals, 36 params+locals; 77 bare + 42 member identifiers, unknown 0/1
+
+== 3. content
+  AsarMountPlace.pas           guards: DM_FullPath 1, Brd.FileName 1
+  FAIL FeatherCopper_MountFix.pas mentions Rev_1 outside the header note
+  FeatherCopper_MountFix.pas   guards: DM_FullPath 0, Brd.FileName 0
+  FAIL FeatherCopper_MountFix.pas: DM_FullPath Rev_2 guard count 0
+  AsarMountSilk.pas            guards: DM_FullPath 1, Brd.FileName 1
+  copper: 37 V lines, 52 T lines, 82 Kill.Add(K), 42 hit := True (plan add 37/52, remove 82/42)
+  copper script vs plan.json: vias equal, tracks equal, track removals equal, via removals equal
+  placement script vs parts.json: 11 parts, 72 FROM/TO pad checks, 0 differ; Place lines 11
+  silk script vs silk.json: 1 scripted op(s), 8 owned primitives (old + new each, 16 Want lines), 6 no-op notes: all present
+
+PAS CHECK: FAIL (5 failures)

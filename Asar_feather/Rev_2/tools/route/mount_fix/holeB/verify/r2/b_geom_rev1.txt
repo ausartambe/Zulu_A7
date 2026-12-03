@@ -1,0 +1,98 @@
+==================== Rev 1
+
+== K: keep-out at hole B (2.54, 20.32): outer copper, edge distance from the centre
+ base  Top    min (1.9192, 'via VCC3V3 (4.6000,20.1250) 0.30/0.15 Top-L2') | inside 2.50: 4 | inside 2.60: [(1.9192, 'via VCC3V3 (4.6000,20.1250) 0.30/0.15 Top-L2'), (2.035, 'pad U10-8 VCC3V3 Top'), (2.1462, 'via GND (2.4650,18.0000) 0.35/0.20 Top-Bot'), (2.3093, 'pad U10-EP - Top'), (2.535, 'pad U10-7 - Top')]
+ base  Bot    min (1.5213, 'pad C168-1 GND Bot') | inside 2.50: 4 | inside 2.60: [(1.5213, 'pad C168-1 GND Bot'), (2.1462, 'via GND (2.4650,18.0000) 0.35/0.20 Top-Bot'), (2.17, 'track GND Bot (2.4650,18.0000)-(2.8750,18.0000) w0.3000'), (2.415, 'pad C168-2 PWR_FB1 Bot'), (2.5087, 'track PWR_FB3 Bot (5.0750,19.6250)-(5.0750,20.0750) w0.0762'), (2.5087, 'track PWR_FB3 Bot (5.0750,20.0750)-(5.2750,21.1750) w0.0762'), (2.5904, 'track PWR_FB3 Bot (5.0750,19.6250)-(5.2500,19.4500) w0.0762'), (2.5938, 'track GND Bot (3.7950,17.8800)-(4.1000,17.7850) w0.3000')]
+ after Top    min (2.745, 'pad U10-5 GND Top') | inside 2.50: 0 | inside 2.60: []
+         (2.745, 'pad U10-5 GND Top')
+         (2.7704, 'via GND (2.0000,17.4500) 0.30/0.15 Top-L2')
+         (2.9486, 'pad U10-EP - Top')
+         (3.245, 'pad U10-6 - Top')
+         (3.2666, 'via GND (1.2000,17.1500) 0.35/0.20 Top-Bot')
+         (3.4471, 'pad U10-4 EE-DATA-DO Top')
+ after Bot    min (2.704, 'pad C164-2 PWR_VC3 Bot') | inside 2.50: 0 | inside 2.60: []
+         (2.704, 'pad C164-2 PWR_VC3 Bot')
+         (2.7266, 'pad C161-1 GND Bot')
+         (2.7507, 'pad C161-2 PWR_CLPROG Bot')
+         (2.8153, 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L5-Bot')
+         (2.8382, 'pad C164-1 PWR_FB3 Bot')
+         (2.985, 'pad C148-1 GND Bot')
+ inner layers, after, nearest per layer (edge from centre; wall at 1.25, pours keep 1.65):
+   L2 nearest [(2.7704, 'via GND (2.0000,17.4500) 0.30/0.15 Top-L2')] | nearest changed [(2.7704, 'NEW via GND (2.0000,17.4500) 0.30/0.15 Top-L2')]
+   L3 nearest [(3.2666, 'via GND (1.2000,17.1500) 0.35/0.20 Top-Bot')] | nearest changed [(3.2666, 'NEW via GND (1.2000,17.1500) 0.35/0.20 Top-Bot')]
+   L4 nearest [(2.5736, 'track PWR_FB3 L4 (5.1500,20.2250)-(5.1500,19.4500) w0.0762')] | nearest changed [(2.5736, 'NEW track PWR_FB3 L4 (5.1500,20.2250)-(5.1500,19.4500) w0.0762')]
+   L5 nearest [(2.8153, 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L4-L5')] | nearest changed [(3.2666, 'NEW via GND (1.2000,17.1500) 0.35/0.20 Top-Bot')]
+
+== N: NPTH walls (all copper, every layer, whole board) >= 0.25
+ NPTH holes: [(2.54, 2.54, 1.25, 'X2-'), (2.54, 20.32, 1.25, 'X2-'), (48.26, 2.54, 1.25, 'X2-'), (48.26, 20.32, 1.25, 'X2-')]
+ base  min [(0.2713, 'X2-', 'pad C168-1 GND Bot'), (0.2819, 'X2-', 'track N$LD0G Top (47.8350,4.1100)-(48.4500,4.1100) w0.0762')] ; < 0.25: []
+ after min [(0.2819, 'X2-', 'track N$LD0G Top (47.8350,4.1100)-(48.4500,4.1100) w0.0762'), (0.282, 'X2-', 'track N$LD0G Top (46.8500,4.0250)-(47.7500,4.0250) w0.0762')] ; < 0.25: []
+
+== C: changed copper vs every other object on the same layer
+ FAILS (< rule): 0
+ tight (< 0.15):
+    (0.1119, 'L4', 'NEW track PWR_FB3 L4 (5.1500,20.2250)-(5.1500,19.4500) w0.0762', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L4-L5')
+    (0.1122, 'L4', 'NEW track PWR_FB3 L4 (6.5500,21.6250)-(5.1500,20.2250) w0.0762', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot')
+    (0.1202, 'Bot', 'MOVED pad C168-2 PWR_FB1 Bot', 'track VU Bot (3.9500,13.8250)-(3.9500,15.2000) w0.4000')
+    (0.1202, 'Bot', 'NEW track VU Bot (3.9500,13.8250)-(3.9500,15.2000) w0.4000', 'pad C168-2 PWR_FB1 Bot')
+    (0.125, 'Bot', 'NEW track VU Bot (3.9500,15.2000)-(5.6500,15.2000) w0.2500', 'pad R103-1 PWR_CLPROG Bot')
+    (0.125, 'Bot', 'NEW track VU Bot (3.9500,15.2000)-(5.6500,15.2000) w0.2500', 'via EN (5.2750,14.8000) 0.30/0.15 L5-Bot')
+    (0.1251, 'Bot', 'NEW track VU Bot (3.9500,15.2000)-(5.6500,15.2000) w0.2500', 'pad U7-3 EN Bot')
+    (0.1351, 'Bot', 'MOVED pad C168-2 PWR_FB1 Bot', 'via PWR_CLPROG (3.9250,16.6750) 0.30/0.15 L5-Bot')
+    (0.15, 'Bot', 'NEW track VU Bot (3.9500,13.8250)-(3.9500,15.2000) w0.4000', 'pad U7-2 GND Bot')
+    (0.15, 'Bot', 'NEW track VU Bot (3.9500,13.8250)-(3.9500,15.2000) w0.4000', 'pad U7-3 EN Bot')
+ same-net pad-pad overlaps between different parts: []
+
+== W: whole board, different-net clearance, base vs after
+ base 179, after 179; new in after: []; gone: []
+
+== E: board edge (no BoardOutlineClearance rule in Rules6)
+ board minimum (base), smallest 6 objects: [(0.3, 'pad X5-MP1 GND Top'), (0.3, 'pad X5-MP2 GND Top'), (0.31, 'pad L1-1 PWR_SWAB3 Bot'), (0.31, 'pad L1-2 PWR_SWCD3 Bot'), (0.36, 'pad X4-MP1 - Top'), (0.36, 'pad X4-MP2 - Top')]
+ changed copper nearest the edge: [(0.425, 'NEW via GND (0.6000,15.9500) 0.35/0.20 Top-Bot'), (0.425, 'NEW via GND (0.6000,15.9500) 0.35/0.20 Top-Bot'), (0.425, 'NEW via GND (0.6000,15.9500) 0.35/0.20 Top-Bot'), (0.425, 'NEW via GND (0.6000,15.9500) 0.35/0.20 Top-Bot'), (0.425, 'NEW via GND (0.6000,15.9500) 0.35/0.20 Top-Bot'), (0.425, 'NEW via GND (0.6000,15.9500) 0.35/0.20 Top-Bot'), (0.5, 'NEW track GND Bot (0.6000,15.9500)-(1.2000,15.9500) w0.2000'), (0.95, 'MOVED pad C168-1 GND Bot')]
+
+== P: L2 / L5 pour necks next to new copper of other nets (antipad: thru via 0.175, other 0.0762)
+ L2 (GND): necks < 0.25 (negative = antipads merge):
+     (-0.4524, 'via VCC3V3 (2.0000,15.9500) 0.30/0.15 L2-L3', 'via VCC3V3 (2.0000,15.9500) 0.30/0.15 Top-L2')
+     (-0.4524, 'via VCC3V3 (2.0000,15.9500) 0.30/0.15 Top-L2', 'via VCC3V3 (2.0000,15.9500) 0.30/0.15 L2-L3')
+     (-0.4024, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2')
+     (-0.4024, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3')
+     (-0.4024, 'via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3', 'via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2')
+     (-0.4024, 'via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2', 'via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3')
+     (-0.4024, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2')
+     (-0.4024, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3')
+     (-0.4024, 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2')
+     (-0.4024, 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3', 'via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3', 'via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2', 'via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2', 'via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2')
+     (0.2379, 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 L2-L3')
+     (0.2379, 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2', 'via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2')
+    plane-net via GND 2.0 17.45 Top Layer L2-GND edge distance 1.85
+    plane-net via GND 0.6 15.95 Top Layer Bottom Layer edge distance 0.425
+    plane-net via GND 1.2 17.15 Top Layer Bottom Layer edge distance 1.025
+ L5 (VCC3V3): necks < 0.25 (negative = antipads merge):
+     (-0.4524, 'via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L4-L5', 'via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L5-Bot')
+     (-0.4524, 'via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L5-Bot', 'via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L4-L5')
+     (-0.0189, 'via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L4-L5', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot')
+     (-0.0189, 'via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L5-Bot', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot')
+     (0.0, 'via GND (0.6000,15.9500) 0.35/0.20 Top-Bot', 'pour outline (edge - 0.25)')
+    plane-net via VCC3V3 2.0 15.95 L4-SIG L5-VCC3V3 edge distance 1.85

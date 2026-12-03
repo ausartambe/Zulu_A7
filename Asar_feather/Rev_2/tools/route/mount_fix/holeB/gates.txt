@@ -1,0 +1,465 @@
+################################ REV 2
+== inputs (board must be 9909beed..., model_base = body_gate/model.json)
+9909beed237b728ac3dc660937cf36c7 *../../../../Asar_feather.PrjPcb/asar_feather.PcbDoc
+df27fef9d47a5f98d70957e1e590c78c *../model_base.json
+df27fef9d47a5f98d70957e1e590c78c *../../body_gate/model.json
+ff32c04ece8f7d5746b6db593192d449 *../../body_gate/comps.json
+
+== build
+rev 2 base Asar_feather\Rev_2\tools\route\mount_fix\holeB\..\model_base.json
+parts ['U10', 'C168', 'C161']
+plan: remove 36 tracks, 18 vias; add 25 tracks, 17 vias
+U10 tick -> [(5.25, 15.4), (5.05, 15.4)]
+c62b6e6ad6684566a1edd36d4c9908db *plan.json
+c7bff2955b7e460e5021ae3a0e8f4708 *model_parts.json
+d35658fe05a02d08b380bf5598d91764 *model_placed.json
+8d64175ae7cea790b926a5d1d545f616 *comps_after.json
+984a54659ec27ee1c5a2eea31f2ce310 *parts.json
+a3a3c1f84aa49b77a23fcd6bfcd86be0 *silk.json
+
+== npth_gate base (control)
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+
+== npth_gate placed
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+  0.4428 via VCC3V3
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+
+== route_check (plan on model_parts, 0.0762, edge 0.30)
+rules: clearance 0.0762, SDRAM rules on
+plan: 25 tracks, 17 vias, 36 removed; board then: 4752 tracks, 1780 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+== hole_gate on the placed model (removals applied; hole_gate itself ignores remove_vias)
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+
+== hole_gate base (control)
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+
+== vip_check (no through via in a pad, 0.05)
+vip_check model_parts.json + plan.json
+  107 through vias, 846 SMD pads (Bottom 326, Top 520); pad shape/mask from truth: 806, unmatched 40 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+== vip_tight (0.10)
+vip_check model_parts.json + plan.json
+  107 through vias, 846 SMD pads (Bottom 326, Top 520); pad shape/mask from truth: 806, unmatched 40 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+== pad_gate (mask webs / slivers) U10 C168 C161
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['R130', 'R133'], 0.035), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+  web 0.1150 cu 0.2150 B  X1-MH1 [GND] round e0.050 | C168-1 [GND] rect e0.050  same-net
+  web 0.1500 cu 0.2500 B  C168-1 [GND] rect e0.050 | C161-1 [GND] rect e0.050  same-net
+  web 0.1500 cu 0.2500 B  C168-2 [PWR_FB1] rect e0.050 | C161-2 [PWR_CLPROG] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-1 [EE-CS] rect e0.050 | U10-2 [EE-CLK] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-2 [EE-CLK] rect e0.050 | U10-3 [EE-DATA] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-3 [EE-DATA] rect e0.050 | U10-4 [EE-DATA-DO] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-5 [GND] rect e0.050 | U10-6 [] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-6 [] rect e0.050 | U10-7 [] rect e0.050  
+19 pairs with web <= 0.3 (touching C161 C168 U10); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+
+== newpad_gate U10 (Top copper vs the new pads)
+ 0.2250  U10-6    via GND
+ 0.2250  U10-6    via GND
+ 0.2250  U10-7    via VCC3V3
+ 0.2250  U10-7    via VCC3V3
+ 0.2250  U10-7    via VCC3V3
+ 0.2250  U10-7    via VCC3V3
+ 0.2400  U10-7    via VCC3V3
+ 0.2500  U10-1    pad U10-2 EE-CLK
+ 0.2500  U10-1    via EE-CLK
+ 0.2500  U10-1    via EE-CLK
+ 0.2500  U10-1    via EE-CLK
+ 0.2500  U10-2    pad U10-1 EE-CS
+PASS (min 0.2250)
+
+== float_gate
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
+
+== body_check base (control)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+== body_check placed (all parts)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+== body_check placed, moved and neighbouring parts
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+== body_check U10 at gap 0.25
+body_check: 0 pair findings (gap < 0.25 mm or max-tolerance overlap)
+
+== own checks (keepout, inner pullback, edge, shells, silk, via types, widths, FB vs SW, VU vs VCC1V0,
+   dangling ends, moved pads vs all copper, via holes vs PTH/NPTH, via lands vs mask openings)
+== K keepout (details in keepout.txt)
+  Top    before: copper 1.919 body 1.910/1.835   after: copper 2.745 body 2.620/2.545
+  Bottom before: copper 1.521 body 1.791/1.625   after: copper 2.704 body 2.726/2.709
+== I inner copper around hole B (from the hole edge; tracks/vias >= 0.25, pours 0.40 unchanged)
+  L2-GND     nearest copper 1.520 (via GND 0.30/0.15); nearest NEW copper 1.520
+  L3-SIG     nearest copper 2.017 (via GND 0.35/0.20); nearest NEW copper 2.017
+  L4-SIG     nearest copper 1.324 (track PWR_FB3); nearest NEW copper 1.324
+  L5-VCC3V3  nearest copper 1.565 (via PWR_VC3 0.30/0.15); nearest NEW copper 2.017
+== E moved pads to board edge (U10 >= 0.50; others report), bodies to outline (U10 >= 0.25)
+  U10   pads to edge 1.725   body to edge 2.100 nominal / 2.025 max
+  C168  pads to edge 0.950   body to edge 1.550 nominal / 1.425 max
+  C161  pads to edge 1.650   body to edge 2.150 nominal / 2.075 max
+== T moved bodies to connector shells / tabs (X1 MP*, MH*), X4 legs and X1 body (>= 0.25 nominal)
+  U10   -> X1-MP1    0.270 nominal / 0.195 max
+  U10   -> X1-MH1    0.465 nominal / 0.390 max
+  U10   -> X1 body   0.520 nominal / 0.345 max
+  U10   nearest other body/pad: X1-MP1 pad 0.270, X1-MH1 pad 0.465, X1 body 0.520
+  C168  -> X1-MH1    0.315 nominal / 0.190 max
+  C168  -> X1-MH2    6.915 nominal / 6.790 max
+  C168  nearest other body/pad: X1-MH1 pad 0.315, C161-1 pad 0.350, C161-2 pad 0.350
+  C161  -> X1-MH1    1.665 nominal / 1.590 max
+  C161  -> X1-MH2    8.265 nominal / 8.190 max
+  C161  nearest other body/pad: C168-2 pad 0.450, C168-1 pad 0.461, C168 body 0.550
+== S silk (>= 0.254 to exposed copper and to other silk; on no body; edge)
+  X1 legend nearest Top mask opening 0.275 (X1-MP1)
+  X1 legend nearest other silk 0.450 (U10 tick)
+  X1 legend nearest Top body (max tolerance) 0.275 (X1)
+  X1 legend to board edge 4.925
+  U10 tick  nearest Top mask opening 0.300 (U10-1)
+  U10 tick  nearest other silk 0.450 (X1 legend)
+  U10 tick  nearest Top body (max tolerance) 0.343 (X1)
+  U10 tick  to board edge 4.975
+  X1 legend ink box x 4.925..6.142 y 13.925..14.875 (old spot x 2.175..3.392 y 17.275..18.225)
+  Bottom: C168/C161 mask openings to nearest Bottom silk 3.236
+  printing silk owned by the moved parts: U10 track
+== V via types, laser via-in-pad precedent, widths
+  in-pad EE-CS      0.25/0.10 Top-L2- in U10-1: base has 159 of this type in pads -> OK
+  in-pad EE-CLK     0.25/0.10 Top-L2- in U10-2: base has 159 of this type in pads -> OK
+  in-pad EE-DATA    0.25/0.10 Top-L2- in U10-3: base has 159 of this type in pads -> OK
+  in-pad EE-DATA-DO 0.25/0.10 Top-L2- in U10-4: base has 159 of this type in pads -> OK
+  in-pad VCC3V3     0.30/0.15 Top-L2- in U10-8: base has 127 of this type in pads -> OK
+  in-pad GND        0.30/0.15 Top-L2- in U10-5: base has 127 of this type in pads -> OK
+  all 17 new vias are existing types: yes
+  widths: every new track >= its net rule minimum: yes
+  off-45 segments (RoutingCorners 45-Degree): added 0, removed 14
+  vias added {'laser': 14, 'buried': 1, 'through': 2} removed {'laser': 13, 'buried': 1, 'through': 4} -> through -2 laser +1 buried +0; tracks +25 -36
+== F feedback nodes vs switch nodes (min edge gap per layer; PWR_SW*)
+  PWR_FB3  before same-layer nearest switch copper: Bot 0.53 PWR_SWAB3
+  PWR_FB3  after  same-layer nearest switch copper: Bot 0.53 PWR_SWAB3
+  PWR_FB1  before same-layer nearest switch copper: Bot 0.29 PWR_SW1
+  PWR_FB1  after  same-layer nearest switch copper: Bot 0.39 PWR_SW1
+  PWR_FB3     track length 15.73 -> 15.41 mm, vias 10 -> 12
+  PWR_FB1     track length 1.79 -> 6.44 mm, vias 0 -> 0
+  PWR_CLPROG  track length 5.55 -> 6.06 mm, vias 8 -> 8
+  VU          track length 64.08 -> 62.21 mm, vias 23 -> 22
+  EE-CS       track length 9.58 -> 8.56 mm, vias 7 -> 7
+  EE-CLK      track length 9.13 -> 8.99 mm, vias 9 -> 9
+  EE-DATA     track length 18.61 -> 19.68 mm, vias 11 -> 11
+  EE-DATA-DO  track length 19.66 -> 20.64 mm, vias 7 -> 7
+  FB3 L4 section: L3 nets within 0.2 mm above it: {} (none switching)
+  new VU copper to VCC1V0 copper (same layer): 0.450 (Bot w0.30 (6.000,15.550)-(8.250,15.550))
+== A dangling track ends (net antennae), base vs after
+  dangling ends: base 0, after 0, new 0
+== P moved pads vs all other-net copper on their layer (>= 0.0762; report the 3 nearest per part)
+  U10   0.225 U10-6 [-] vs GND Top; 0.225 U10-7 [-] vs VCC3V3 Top; 0.250 U10-1 [EE-CS] vs EE-CLK Top
+  C168  0.120 C168-2 [PWR_FB1] vs VU Bot; 0.135 C168-2 [PWR_FB1] vs PWR_CLPROG Bot; 0.195 C168-2 [PWR_FB1] vs VU Bot
+  C161  0.250 C161-2 [PWR_CLPROG] vs PWR_FB1 Bot; 0.390 C161-1 [GND] vs PWR_FB1 Bot; 0.600 C161-1 [GND] vs PWR_CLPROG Bot
+== H new via holes vs drilled pad holes (PTH + NPTH, >= 0.24); new outer via lands vs mask openings
+  nearest: 0.663 VCC3V3 (2.000,15.950) vs X1-MH1 PTH drill 1.20
+  Top La land to other-net opening 0.175 (GND via (2.000,17.450) vs U10-6 opening); to same-net opening 0.316 (GND via (1.200,17.150) vs U10-5 opening)
+  Bottom land to other-net opening 0.150 (PWR_FB3 via (6.550,21.625) vs C148-1 opening); to same-net opening 0.125 (GND via (0.600,15.950) vs C168-1 opening)
+OWN CHECKS: 0 failures
+PASS
+
+== CONTROL: the new own-check sections on round 1 (work/control_round1 = round-1 placed model, md5 3b99e9ed)
+   expected: FAIL with the VU antenna (7.315,16.835) and VU 0.100 from VCC1V0
+round-1 placed: tracks 4749 vias 1780
+3b99e9ed8fb3318475f3c34a538974d0 *work/control_round1/model_placed.json
+  new VU copper to VCC1V0 copper (same layer): 0.100 (Bot w0.30 (3.950,15.200)-(8.210,15.200))
+== A dangling track ends (net antennae), base vs after
+  dangling ends: base 0, after 1, new 1
+    NEW dangling end VU Top Layer (7.315,16.835)
+== P moved pads vs all other-net copper on their layer (>= 0.0762; report the 3 nearest per part)
+OWN CHECKS: 6 failures: V off-45 new track EE-CS L3-SIG (4.850,15.950)-(5.525,15.550); V off-45 new track VU Bottom Layer (8.210,15.200)-(8.360,15.170); V off-45 new track PWR_CLPROG Bottom Layer (3.550,16.750)-(3.925,16.675); V off-45 new track PWR_FB3 Bottom Layer (6.650,21.600)-(7.050,21.625); F new VU 0.100 from VCC1V0; A dangling end VU Top Layer (7.315,16.835)
+
+== verifier scripts (verify/, read-only logic) on the round-2 files
+7:model_parts.json equals my base+parts: True
+9:model_placed.json equals my base+parts+plan: True
+12:PROBLEMS: none
+21:   INSIDE r2.50: none
+29:   INSIDE r2.50: none
+46: fails: 0
+149:nets with >1 pad island after: []
+150:nets with floating copper after: []
+151:antenna endpoints base 0 after 0
+174:min web 0.11500 vs sliver 0.10000; min copper gap 0.21500
+175:  margin over sliver: 0.015000 mm = 5905.6 Altium units
+176:  margin over sliver: 0.050040 mm = 19700.9 Altium units
+177:  margin over sliver: 0.050040 mm = 19700.9 Altium units
+178:  margin over sliver: 0.050040 mm = 19700.9 Altium units
+234:mech mismatch: []
+335:pad->net map unchanged: True
+402:== VU<->VCC1V0 minimum spacing, base vs after: (0.1133, 'track Bottom (3.1250,8.6500)-(3.1250,8.6750) w0.4000', 'pad L3-2 VCC1V0 Bottom') -> (0.1133, 'track Bottom (3.1250,8.6500)-(3.1250,8.6750) w0.4000', 'pad L3-2 VCC1V0 Bottom')
+   (full output: gates_verify.txt)
+
+== INFORMATIONAL: all four hole plans merged as they stand on disk (A-D), connectivity incl. VU (edited by A and B)
+holeA refs ['LD3', 'LD4', 'LD5', 'R136'] plan {'remove': 13, 'remove_vias': 11, 'tracks': 10, 'vias': 11}
+holeB refs ['C161', 'C168', 'U10'] plan {'remove': 36, 'remove_vias': 18, 'tracks': 25, 'vias': 17}
+holeC refs ['R80', 'R82'] plan {'remove': 17, 'remove_vias': 8, 'tracks': 6, 'vias': 4}
+holeD refs ['C11', 'U4'] plan {'remove': 16, 'remove_vias': 5, 'tracks': 11, 'vias': 5}
+objects removed by more than one plan: 0
+merged: tracks 4763 -> 4733, vias 1781 -> 1776
+rules: clearance 0.0762, SDRAM rules on
+plan: 52 tracks, 37 vias, 82 removed; board then: 4733 tracks, 1776 vias
+violations: 1
+  width VU L3-SIG 0.2500
+open connections after the plan: 0 on 0 nets
+FAIL
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+  1.3702 pad X3-G3 GND
+  1.3702 pad X3-G3 GND
+  1.3702 pad X3-G3 GND
+  1.3702 pad X3-G3 GND
+  1.5651 pad U4-8 VCC3V3
+  1.5651 pad U4-8 VCC3V3
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+
+################################ REV 1 (build.py --rev1 -> rev1/)
+== inputs (Rev 1 board must be f1c7daee..., model_base = Rev 1 body_gate/model.json)
+f1c7daee6882f0a92b1ccd700c1a60a3 *../../../../../Rev_1/Asar_feather.PrjPcb/asar_feather.PcbDoc
+71963043392941b750cd03e4b1ff5ea2 *../../../../../Rev_1/tools/route/mount_fix/model_base.json
+71963043392941b750cd03e4b1ff5ea2 *../../../../../Rev_1/tools/route/body_gate/model.json
+1e66fbc9ffa49f57b5b2d87213d30aa5 *../../../../../Rev_1/tools/route/body_gate/comps.json
+
+== build
+rev 1 base Asar_feather\Rev_1\tools\route\mount_fix\model_base.json
+parts ['U10', 'C168', 'C161']
+plan: remove 36 tracks, 18 vias; add 25 tracks, 17 vias
+U10 tick -> [(5.25, 15.4), (5.05, 15.4)]
+c62b6e6ad6684566a1edd36d4c9908db *plan.json
+2529eb94325d33b44be7c5e931097a90 *model_parts.json
+6f3ed8983aa41b5940815abc8fd88419 *model_placed.json
+3111016a10b4bdf9b19ac0296f3de452 *comps_after.json
+984a54659ec27ee1c5a2eea31f2ce310 *parts.json
+a3a3c1f84aa49b77a23fcd6bfcd86be0 *silk.json
+
+== Rev 1 plan vs Rev 2 plan (identical edit?)
+  plan.json  identical: True
+  parts.json identical: True
+  silk.json  identical: True
+
+== npth_gate base / placed
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+  0.4428 via VCC3V3
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+
+== route_check (plan on model_parts, 0.0762)
+rules: clearance 0.0762, SDRAM rules on
+plan: 25 tracks, 17 vias, 36 removed; board then: 4902 tracks, 1793 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+== hole_gate placed / base
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+
+== vip_check / vip_tight
+vip_check rev1/model_parts.json + rev1/plan.json
+  108 through vias, 814 SMD pads (Bottom 326, Top 488); pad shape/mask from truth: 806, unmatched 8 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+vip_check rev1/model_parts.json + rev1/plan.json
+  108 through vias, 814 SMD pads (Bottom 326, Top 488); pad shape/mask from truth: 806, unmatched 8 (R136-2 R136-1 R135-2 R135-1 LD6-K LD6-A LD5-K LD5-A)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+== pad_gate U10 C168 C161 (Rev 1 Rules6)
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['C3'], 0.02), (2, ['U2'], 0.035), (4, ['U1'], 0.0), (5, ['X3'], 0.04), (6, 'All', 0.05)]
+  web 0.1150 cu 0.2150 B  X1-MH1 [GND] round e0.050 | C168-1 [GND] rect e0.050  same-net
+  web 0.1500 cu 0.2500 B  C168-1 [GND] rect e0.050 | C161-1 [GND] rect e0.050  same-net
+  web 0.1500 cu 0.2500 B  C168-2 [PWR_FB1] rect e0.050 | C161-2 [PWR_CLPROG] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-1 [EE-CS] rect e0.050 | U10-2 [EE-CLK] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-2 [EE-CLK] rect e0.050 | U10-3 [EE-DATA] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-3 [EE-DATA] rect e0.050 | U10-4 [EE-DATA-DO] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-5 [GND] rect e0.050 | U10-6 [] rect e0.050  
+  web 0.1500 cu 0.2500 T  U10-6 [] rect e0.050 | U10-7 [] rect e0.050  
+19 pairs with web <= 0.3 (touching C161 C168 U10); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+
+== newpad_gate U10
+ 0.2250  U10-6    via GND
+ 0.2250  U10-6    via GND
+ 0.2250  U10-7    via VCC3V3
+ 0.2250  U10-7    via VCC3V3
+ 0.2250  U10-7    via VCC3V3
+ 0.2250  U10-7    via VCC3V3
+ 0.2400  U10-7    via VCC3V3
+ 0.2500  U10-1    pad U10-2 EE-CLK
+ 0.2500  U10-1    via EE-CLK
+ 0.2500  U10-1    via EE-CLK
+ 0.2500  U10-1    via EE-CLK
+ 0.2500  U10-2    pad U10-1 EE-CS
+PASS (min 0.2250)
+
+== float_gate
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
+
+== body_check base (control) / placed / moved+neighbours / U10 at 0.25
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+body_check: 0 pair findings (gap < 0.25 mm or max-tolerance overlap)
+
+== own checks --rev1 (writes rev1/keepout.txt)
+== K keepout (details in keepout.txt)
+  Top    before: copper 1.919 body 1.910/1.835   after: copper 2.745 body 2.620/2.545
+  Bottom before: copper 1.521 body 1.791/1.625   after: copper 2.704 body 2.726/2.709
+== I inner copper around hole B (from the hole edge; tracks/vias >= 0.25, pours 0.40 unchanged)
+  L2-GND     nearest copper 1.520 (via GND 0.30/0.15); nearest NEW copper 1.520
+  L3-SIG     nearest copper 2.017 (via GND 0.35/0.20); nearest NEW copper 2.017
+  L4-SIG     nearest copper 1.324 (track PWR_FB3); nearest NEW copper 1.324
+  L5-VCC3V3  nearest copper 1.565 (via PWR_VC3 0.30/0.15); nearest NEW copper 2.017
+== E moved pads to board edge (U10 >= 0.50; others report), bodies to outline (U10 >= 0.25)
+  U10   pads to edge 1.725   body to edge 2.100 nominal / 2.025 max
+  C168  pads to edge 0.950   body to edge 1.550 nominal / 1.425 max
+  C161  pads to edge 1.650   body to edge 2.150 nominal / 2.075 max
+== T moved bodies to connector shells / tabs (X1 MP*, MH*), X4 legs and X1 body (>= 0.25 nominal)
+  U10   -> X1-MP1    0.270 nominal / 0.195 max
+  U10   -> X1-MH1    0.465 nominal / 0.390 max
+  U10   -> X1 body   0.520 nominal / 0.345 max
+  U10   nearest other body/pad: X1-MP1 pad 0.270, X1-MH1 pad 0.465, X1 body 0.520
+  C168  -> X1-MH1    0.315 nominal / 0.190 max
+  C168  -> X1-MH2    6.915 nominal / 6.790 max
+  C168  nearest other body/pad: X1-MH1 pad 0.315, C161-1 pad 0.350, C161-2 pad 0.350
+  C161  -> X1-MH1    1.665 nominal / 1.590 max
+  C161  -> X1-MH2    8.265 nominal / 8.190 max
+  C161  nearest other body/pad: C168-2 pad 0.450, C168-1 pad 0.461, C168 body 0.550
+== S silk (>= 0.254 to exposed copper and to other silk; on no body; edge)
+  X1 legend nearest Top mask opening 0.275 (X1-MP1)
+  X1 legend nearest other silk 0.450 (U10 tick)
+  X1 legend nearest Top body (max tolerance) 0.275 (X1)
+  X1 legend to board edge 4.925
+  U10 tick  nearest Top mask opening 0.300 (U10-1)
+  U10 tick  nearest other silk 0.450 (X1 legend)
+  U10 tick  nearest Top body (max tolerance) 0.343 (X1)
+  U10 tick  to board edge 4.975
+  X1 legend ink box x 4.925..6.142 y 13.925..14.875 (old spot x 2.175..3.392 y 17.275..18.225)
+  Bottom: C168/C161 mask openings to nearest Bottom silk 3.236
+  printing silk owned by the moved parts: U10 track
+== V via types, laser via-in-pad precedent, widths
+  in-pad EE-CS      0.25/0.10 Top-L2- in U10-1: base has 158 of this type in pads -> OK
+  in-pad EE-CLK     0.25/0.10 Top-L2- in U10-2: base has 158 of this type in pads -> OK
+  in-pad EE-DATA    0.25/0.10 Top-L2- in U10-3: base has 158 of this type in pads -> OK
+  in-pad EE-DATA-DO 0.25/0.10 Top-L2- in U10-4: base has 158 of this type in pads -> OK
+  in-pad VCC3V3     0.30/0.15 Top-L2- in U10-8: base has 125 of this type in pads -> OK
+  in-pad GND        0.30/0.15 Top-L2- in U10-5: base has 125 of this type in pads -> OK
+  all 17 new vias are existing types: yes
+  widths: every new track >= its net rule minimum: yes
+  off-45 segments (RoutingCorners 45-Degree): added 0, removed 14
+  vias added {'laser': 14, 'buried': 1, 'through': 2} removed {'laser': 13, 'buried': 1, 'through': 4} -> through -2 laser +1 buried +0; tracks +25 -36
+== F feedback nodes vs switch nodes (min edge gap per layer; PWR_SW*)
+  PWR_FB3  before same-layer nearest switch copper: Bot 0.53 PWR_SWAB3
+  PWR_FB3  after  same-layer nearest switch copper: Bot 0.53 PWR_SWAB3
+  PWR_FB1  before same-layer nearest switch copper: Bot 0.29 PWR_SW1
+  PWR_FB1  after  same-layer nearest switch copper: Bot 0.39 PWR_SW1
+  PWR_FB3     track length 15.73 -> 15.41 mm, vias 10 -> 12
+  PWR_FB1     track length 1.79 -> 6.44 mm, vias 0 -> 0
+  PWR_CLPROG  track length 5.55 -> 6.06 mm, vias 8 -> 8
+  VU          track length 64.08 -> 62.21 mm, vias 23 -> 22
+  EE-CS       track length 9.58 -> 8.56 mm, vias 7 -> 7
+  EE-CLK      track length 9.13 -> 8.99 mm, vias 9 -> 9
+  EE-DATA     track length 18.61 -> 19.68 mm, vias 11 -> 11
+  EE-DATA-DO  track length 19.66 -> 20.64 mm, vias 7 -> 7
+  FB3 L4 section: L3 nets within 0.2 mm above it: {} (none switching)
+  new VU copper to VCC1V0 copper (same layer): 0.450 (Bot w0.30 (6.000,15.550)-(8.250,15.550))
+== A dangling track ends (net antennae), base vs after
+  dangling ends: base 1, after 1, new 0
+== P moved pads vs all other-net copper on their layer (>= 0.0762; report the 3 nearest per part)
+  U10   0.225 U10-6 [-] vs GND Top; 0.225 U10-7 [-] vs VCC3V3 Top; 0.250 U10-1 [EE-CS] vs EE-CLK Top
+  C168  0.120 C168-2 [PWR_FB1] vs VU Bot; 0.135 C168-2 [PWR_FB1] vs PWR_CLPROG Bot; 0.195 C168-2 [PWR_FB1] vs VU Bot
+  C161  0.250 C161-2 [PWR_CLPROG] vs PWR_FB1 Bot; 0.390 C161-1 [GND] vs PWR_FB1 Bot; 0.600 C161-1 [GND] vs PWR_CLPROG Bot
+== H new via holes vs drilled pad holes (PTH + NPTH, >= 0.24); new outer via lands vs mask openings
+  nearest: 0.663 VCC3V3 (2.000,15.950) vs X1-MH1 PTH drill 1.20
+  Top La land to other-net opening 0.175 (GND via (2.000,17.450) vs U10-6 opening); to same-net opening 0.316 (GND via (1.200,17.150) vs U10-5 opening)
+  Bottom land to other-net opening 0.150 (PWR_FB3 via (6.550,21.625) vs C148-1 opening); to same-net opening 0.125 (GND via (0.600,15.950) vs C168-1 opening)
+OWN CHECKS: 0 failures
+PASS
+
+== verifier scripts, Rev 1 copies (rev1/verify_r1/: Rev 1 PcbDoc decoded independently)
+7:model_parts.json equals my base+parts: True
+9:model_placed.json equals my base+parts+plan: True
+12:PROBLEMS: none
+21:   INSIDE r2.50: none
+29:   INSIDE r2.50: none
+46: fails: 0
+149:nets with >1 pad island after: []
+150:nets with floating copper after: []
+151:antenna endpoints base 1 after 1
+174:min web 0.11500 vs sliver 0.10000; min copper gap 0.21500
+175:  margin over sliver: 0.015000 mm = 5905.6 Altium units
+176:  margin over sliver: 0.050040 mm = 19700.9 Altium units
+177:  margin over sliver: 0.050040 mm = 19700.9 Altium units
+178:  margin over sliver: 0.050040 mm = 19700.9 Altium units
+234:mech mismatch: []
+335:pad->net map unchanged: True
+402:== VU<->VCC1V0 minimum spacing, base vs after: (0.1133, 'track Bottom (3.1250,8.6500)-(3.1250,8.6750) w0.4000', 'pad L3-2 VCC1V0 Bottom') -> (0.1133, 'track Bottom (3.1250,8.6500)-(3.1250,8.6750) w0.4000', 'pad L3-2 VCC1V0 Bottom')
+   (full output: rev1/gates_verify_r1.txt)

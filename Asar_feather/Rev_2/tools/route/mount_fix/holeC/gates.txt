@@ -1,0 +1,238 @@
+## 0 rebuild (build.py is deterministic; the md5s below are of its outputs)
+parts: R80 Top rot 180 -> Bottom rot 90, R82 Top rot 90 -> Bottom rot 0
+plan: remove 17 tracks, 8 vias; add 6 tracks, 4 vias
+board then: 4752 tracks, 1777 vias, 880 pads
+touched region bbox [37.3, 2.8, 50.0, 6.15]
+
+## 1 md5
+9909beed237b728ac3dc660937cf36c7 *../../../../Asar_feather.PrjPcb/asar_feather.PcbDoc
+df27fef9d47a5f98d70957e1e590c78c *../model_base.json
+ff32c04ece8f7d5746b6db593192d449 *comps_base.json
+d26389afca8324b278744c0d396f1cae *parts.json
+a71d7e446e818c49f4da7c9827a82d5d *model_parts.json
+4e389e65d1f0de86aa18f3ab0943139c *plan.json
+8cbe6f866b7186ba229ce1ed3ab9a676 *model_placed.json
+e61da5c280d0f3c52fd1ed79f2807abf *comps_after.json
+d751713988987e9331980363e24189ce *silk.json
+
+## 2 npth_gate (every layer, pads included, 0.25 from every NPTH wall): base / parts / placed
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+  0.2713 pad C168-1 GND
+  0.4904 pad LD3-A PWR_PGOODALL
+  0.6692 via VCC3V3
+  0.6692 via VCC3V3
+  0.6692 via VCC3V3
+  0.6842 via VCC3V3
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+
+## 3 route_check --clear 0.0762 (board Clearance rule), plan on model_parts (moved pads)
+rules: clearance 0.0762, SDRAM rules on
+plan: 6 tracks, 4 vias, 17 removed; board then: 4752 tracks, 1777 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+## 3b route_check at the router default 0.09
+plan: 6 tracks, 4 vias, 17 removed; board then: 4752 tracks, 1777 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+## 4 hole_gate 0.24 (vias and drilled pads, AnyNet)
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+
+## 5 vip_check (no through via in or touching an SMD pad)
+vip_check model_parts.json + plan.json
+  111 through vias, 846 SMD pads (Bottom 330, Top 516); pad shape/mask from truth: 802, unmatched 44 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+## 5b vip_tight (NO-PLUG: land gap >= 0.0762, hole to mask opening >= 0.10)
+vip_check model_parts.json + plan.json
+  111 through vias, 846 SMD pads (Bottom 330, Top 516); pad shape/mask from truth: 802, unmatched 44 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## 6 pad_gate R80 R82 (copper 0.0762, mask sliver from the board Rules6)
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['R130', 'R133'], 0.035), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+0 pairs with web <= 0.3 (touching R80 R82); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+
+## 7 float_gate (no floating copper, vs base)
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
+
+## 8 body_check, whole board, comps_after.json (R80/R82 on the Bottom); the 5 findings are the saved board ones
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+-- after:
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+## 8b body_check --refs R80,R82
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## 9 release_body_gate on the SAVED board (route_model + comps_from_board re-read into work/relgate_base)
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on asar_feather.PcbDoc
+BODY_GATE PASS (saved board 9909beed)
+## 9b the same gate code on the plan (relgate_plan.py: model_placed + comps_after)
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_placed.json + comps_after.json
+BODY_GATE PASS
+
+## 10 newpad_gate on the moved BOTTOM pads (the gate reads Top only, so it runs on a copy with Top/Bottom
+##    layer names swapped; geometry unchanged)
+ 0.2505  R80-2    track CHAN-CLK
+ 0.5214  R80-2    via N$LD0G
+ 0.5632  R80-1    via N$LD0G
+ 1.1386  R80-1    track CHAN-CLK
+ 1.9796  R82-2    track CHAN-CLK
+PASS (min 0.2505)
+
+## 11 dot_check: NOT APPLICABLE -- no cathode or pin-1 dot is moved or added (R0402 has none; the LD0 and BTN
+##    dots stay). Shown for the record on the two dots nearest the new copper: the only FAIL is each dot against
+##    ITSELF (-0.400, the tool is meant for new dots); every other clearance is unchanged from the saved board.
+(37.925, 3.225): nearest ['-0.400 dot LD0', '0.275 mask LD0-6', "0.287 text 'MI'", "0.503 text 'RX'"] | bodies ['0.450 body LD0', '1.993 body LD2', '2.625 body R84'] | FAIL
+(39.975, 5.950): nearest ['-0.400 dot BTN', '0.275 mask BTN-1', '0.449 mask LD0-1', '0.864 mask LD0-3'] | bodies ['0.709 body LD0', '0.825 body BTN', '1.572 body U3'] | FAIL
+
+## 12 hc_checks.py (independent: removals, exact clearances of all new/moved copper on every layer, NPTH,
+##    hole-hole, NO-PLUG, mask web, edge, via inventory, net lengths, netlist/islands, bodies)
+== 1 removals exist exactly once in model_base and are gone from model_placed
+   17 tracks, 8 vias checked
+== 2 clearance of new and moved copper to other-net copper (exact, all objects, rule 0.0762)
+   0.1201  via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot L3-SIG       track N$LD0R L3-SIG (39.425,4.775)-(43.300,5.450)
+   0.1529  via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot L3-SIG       track N$BTN L3-SIG (39.350,3.450)-(41.125,3.975)
+   0.2119  track N$LD0B Top La (39.450,5.175)-(39.700,5.175)          Top Layer    pad LD0-3 N$LD0R
+   0.2505  pad R80-2 N$LD0B                                           Bottom Layer track CHAN-CLK Bottom (39.450,7.300)-(43.075,3.425)
+   0.2616  via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot Top Layer    pad BTN-3 N$BTN
+   0.2800  track N$LD0B Top La (39.700,5.175)-(40.075,4.800)          Top Layer    pad LD0-3 N$LD0R
+   0.3119  track N$LD0G Top La (39.200,3.950)-(39.750,3.950)          Top Layer    via N$BTN (39.350,3.450) 0.30/0.15 Top>L2-
+   0.3153  via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot L2-GND       via N$BTN (39.350,3.450) 0.30/0.15 L2->L3-
+   0.3153  via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot Top Layer    via N$BTN (39.350,3.450) 0.30/0.15 Top>L2-
+   0.3324  via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot Bottom Layer via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3324  via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot L2-GND       via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3324  via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot L4-SIG       via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3324  via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot L5-VCC3V3    via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3324  via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot Bottom Layer via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3324  via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot L4-SIG       via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3324  via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot L5-VCC3V3    via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.3985  track N$LD0B Top La (40.075,4.800)-(40.075,4.550)          Top Layer    pad BTN-3 N$BTN
+   0.4693  track N$LD0B Bottom (40.075,4.550)-(40.850,4.550)          Bottom Layer via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.4693  track N$LD0G Bottom (39.050,3.950)-(39.750,3.950)          Bottom Layer via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.5165  pad R82-2 N$LD0G                                           Bottom Layer via N$LD0B (40.075,4.550) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.5632  pad R80-1 VCC3V3                                           Bottom Layer via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   0.6000  pad R82-1 VCC3V3                                           Bottom Layer pad R82-2 N$LD0G
+   0.8000  via VCC3V3 (37.750,3.950) 0.30/0.15 L5->Bot                Bottom Layer pad R82-2 N$LD0G
+   0.8000  via VCC3V3 (40.850,3.250) 0.30/0.15 L5->Bot                Bottom Layer pad R80-2 N$LD0B
+   0.9788  via VCC3V3 (40.850,3.250) 0.30/0.15 L5->Bot                L5-VCC3V3    via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   1.4051  via VCC3V3 (37.750,3.950) 0.30/0.15 L5->Bot                L5-VCC3V3    via GND (36.700,5.325) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+== 3 NPTH wall clearance, whole placed board, every layer (rule 0.25)
+   0.2713  hole (2.54,20.32)  pad C168-1 GND
+   0.4904  hole (2.54,2.54)  pad LD3-A PWR_PGOODALL
+   0.6692  hole (2.54,20.32)  via VCC3V3 (4.600,20.125) 0.30/0.15 L2->L3-
+   0.6692  hole (2.54,20.32)  via VCC3V3 (4.600,20.125) 0.30/0.15 L4->L5-
+   0.6692  hole (2.54,20.32)  via VCC3V3 (4.600,20.125) 0.30/0.15 Top>L2-
+   hole C only, nearest 5:
+   1.2663  hole (48.26,2.54)  pad X3-B (no net)
+   1.5501  hole (48.26,2.54)  via VCC3V3 (47.775,5.450) 0.30/0.15 L2->L3-
+   1.5501  hole (48.26,2.54)  via VCC3V3 (47.775,5.450) 0.30/0.15 L4->L5-
+   1.5501  hole (48.26,2.54)  via VCC3V3 (47.775,5.450) 0.30/0.15 Top>L2-
+   1.5600  hole (48.26,2.54)  pad R81-1 VCC3V3
+== 4 hole to hole for the new vias (0.24 edge to edge, sharing a dielectric)
+   0.4653  via N$LD0G (39.750,3.950) 0.35/0.20 Top>Bot        nearest via N$BTN (39.350,3.450) 0.30/0.15 L2->L3-
+   0.4824  via N$LD0B (40.075,4.550) 0.35/0.20 Top>Bot        nearest via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   1.5551  via VCC3V3 (37.750,3.950) 0.30/0.15 L5->Bot        nearest via GND (36.700,5.325) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+   1.1288  via VCC3V3 (40.850,3.250) 0.30/0.15 L5->Bot        nearest via N$LD0G (39.750,3.950) 0.35/0.20 Top>L2->L3->L4->L5->Bot
+== 5 NO-PLUG: new through vias vs every SMD pad (land gap >= 0.0762, hole to opening >= 0.10)
+   N$LD0G (39.750,3.950): land gap 0.1750 (R82-2 Bot), hole to opening 0.2000 (R82-2 Bot)
+   N$LD0B (40.075,4.550): land gap 0.1500 (R80-2 Bot), hole to opening 0.1750 (R80-2 Bot)
+== 6 mask web of the moved pads (sharp-rect openings, any net, rule 0.10)
+   R82-1 VCC3V3  Bot: web 0.5000 to R82-2 N$LD0G
+   R82-2 N$LD0G  Bot: web 0.5000 to R82-1 VCC3V3
+   R80-1 VCC3V3  Bot: web 0.5000 to R80-2 N$LD0B
+   R80-2 N$LD0B  Bot: web 0.5000 to R80-1 VCC3V3
+== 7 board edge (0.30)
+   min 2.9000 (pad R80-1 VCC3V3)
+== 8 via inventory
+   buried L3-L4    315 ->   313 (-2)
+   laser          1357 ->  1353 (-4)
+   through         109 ->   111 (+2)
+   mark_microvias --expect 1353 (Rev 2)
+== 9 LED anode net copper (sum of track lengths, all layers; vias counted)
+   N$LD0G  before  11.11 mm of track, 0 via records, layers Top Layer
+   N$LD0G  after    1.25 mm of track, 1 via records, layers Bottom Layer, Top Layer
+   N$LD0B  before   8.67 mm of track, 0 via records, layers Top Layer
+   N$LD0B  after    2.00 mm of track, 1 via records, layers Bottom Layer, Top Layer
+   N$LD0R  before   7.11 mm of track, 4 via records, layers L3-SIG, Top Layer
+   N$LD0R  after    7.11 mm of track, 4 via records, layers L3-SIG, Top Layer
+== 10 pads keep their nets; touched nets are one island each (own union-find; planes join vias reaching them)
+   pad (ref, pad, net) multiset identical: True (880 pads)
+   N$LD0G  before 1 island(s): [['LD0-5', 'R82-2']]
+   N$LD0G  after  1 island(s): [['LD0-5', 'R82-2']]
+   N$LD0B  before 1 island(s): [['LD0-1', 'R80-2']]
+   N$LD0B  after  1 island(s): [['LD0-1', 'R80-2']]
+   N$LD0R  before 1 island(s): [['LD0-3', 'R81-2']]
+   N$LD0R  after  1 island(s): [['LD0-3', 'R81-2']]
+   R82-1 VCC3V3 tie to the L5 pour: True (via VCC3V3 (37.750,3.950) 0.30/0.15 L5->Bot)
+   R80-1 VCC3V3 tie to the L5 pour: True (via VCC3V3 (40.850,3.250) 0.30/0.15 L5->Bot)
+== 11 moved-part bodies vs every body and pad on their side (nominal and maximum; X2 = header housing)
+   R80 (Bottom): 0.360 nominal / 0.360 maximum -- body X2[1-16] to its pad R80-1
+   R80 (Bottom): 0.530 nominal / 0.530 maximum -- body X3 to its pad R80-2
+   R80 (Bottom): 0.860 nominal / 0.835 maximum -- its body to body X2[1-16]
+   R80 (Bottom): 1.030 nominal / 1.005 maximum -- its body to body X3
+   R82 (Bottom): 0.855 nominal / 0.830 maximum -- its body to pad X3-G1
+   R82 (Bottom): 0.960 nominal / 0.960 maximum -- body X2[1-16] to its pad R82-1
+   R82 (Bottom): 0.960 nominal / 0.960 maximum -- body X2[1-16] to its pad R82-2
+   R82 (Bottom): 1.030 nominal / 1.030 maximum -- body X3 to its pad R82-1
+
+HC_CHECKS: 0 failure(s)
+PASS
+
+## 13 pour_sim.py (L2/L5 repour: refill, new antipads, neck removal, dead copper, laser landing)
+L2-GND     LD0 band (new through vias, new lasers)    copper 20.141 -> 19.365 mm2, refilled 0.0000 mm2, opening trims 0.0089 mm2 (saved pour alone 0.0010: corner rounding), dead islands 0 []
+L2-GND     old R80/R82 stacks                         copper 8.446 -> 8.763 mm2, refilled 0.3217 mm2, opening trims 0.0052 mm2 (saved pour alone 0.0052: corner rounding), dead islands 0 []
+L5-VCC3V3  LD0 band (new through vias, new lasers)    copper 20.628 -> 19.855 mm2, refilled 0.0000 mm2, opening trims 0.0054 mm2 (saved pour alone 0.0019: corner rounding), dead islands 0 []
+           laser VCC3V3 (37.750,3.950) land on live VCC3V3 copper: 100.0 %
+           laser VCC3V3 (40.850,3.250) land on live VCC3V3 copper: 100.0 %
+L5-VCC3V3  old R80/R82 stacks                         copper 8.935 -> 8.930 mm2, refilled 0.0000 mm2, opening trims 0.0048 mm2 (saved pour alone 0.0048: corner rounding), dead islands 0 []
+POUR_SIM: 0 failure(s) []
+PASS
+
+## 14 keepout.py (Level 1 survey, also written to keepout.txt)
+  -> Bottom nearest copper 2.516 (pad   X3-B (no net)); nearest body nominal 2.540, maximum 2.540
+LEVEL 1 (nothing inside r 2.50, both sides): PASS
+

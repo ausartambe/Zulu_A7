@@ -1,0 +1,66 @@
+{
+ "rev": "Rev_2",
+ "fail": [],
+ "note": [
+  "hole-to-hole 0.0750 between DISJOINT-span drills (the saved board already has 230+ such pairs < 0.24 at DRC 0, see fc_h2h.txt): via EE-CS (4.8500,15.9500) 0.25/0.10 L2-GND-L3-SIG | via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L4-SIG-L5-VCC3V3",
+  "hole-to-hole 0.0750 between DISJOINT-span drills (the saved board already has 230+ such pairs < 0.24 at DRC 0, see fc_h2h.txt): via EE-CS (4.8500,15.9500) 0.25/0.10 L2-GND-L3-SIG | via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L5-VCC3V3-Bottom Layer",
+  "hole-to-hole 0.0750 between DISJOINT-span drills (the saved board already has 230+ such pairs < 0.24 at DRC 0, see fc_h2h.txt): via EE-CS (4.8500,15.9500) 0.25/0.10 Top Layer-L2-GND | via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L4-SIG-L5-VCC3V3",
+  "hole-to-hole 0.0750 between DISJOINT-span drills (the saved board already has 230+ such pairs < 0.24 at DRC 0, see fc_h2h.txt): via EE-CS (4.8500,15.9500) 0.25/0.10 Top Layer-L2-GND | via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L5-VCC3V3-Bottom Layer",
+  "hole-to-hole 0.0805 between DISJOINT-span drills (the saved board already has 230+ such pairs < 0.24 at DRC 0, see fc_h2h.txt): via VCC3V3 (37.7500,3.9500) 0.30/0.15 L5-VCC3V3-Bottom Layer | via LED0_G (37.9250,4.1000) 0.30/0.15 L2-GND-L3-SIG",
+  "hole-to-hole 0.0805 between DISJOINT-span drills (the saved board already has 230+ such pairs < 0.24 at DRC 0, see fc_h2h.txt): via VCC3V3 (37.7500,3.9500) 0.30/0.15 L5-VCC3V3-Bottom Layer | via LED0_G (37.9250,4.1000) 0.30/0.15 Top Layer-L2-GND",
+  "width 0.0762 used by N$LD0G, but not on Bottom Layer (there: [])",
+  "width 0.0762 used by N$LD0B, but not on Bottom Layer (there: [])",
+  "via type (0.25, 0.1, 'Top Layer', 'L2-GND') not used by EE-CS before (board uses it 177 times)",
+  "via type (0.25, 0.1, 'L2-GND', 'L3-SIG') not used by EE-CS before (board uses it 125 times)",
+  "via type (0.25, 0.1, 'Top Layer', 'L2-GND') not used by EE-CLK before (board uses it 177 times)",
+  "via type (0.25, 0.1, 'L2-GND', 'L3-SIG') not used by EE-CLK before (board uses it 125 times)",
+  "via type (0.25, 0.1, 'Top Layer', 'L2-GND') not used by EE-DATA before (board uses it 177 times)",
+  "via type (0.25, 0.1, 'L2-GND', 'L3-SIG') not used by EE-DATA before (board uses it 125 times)",
+  "via type (0.35, 0.2, 'Top Layer', 'Bottom Layer') not used by N$LD0G before (board uses it 109 times)",
+  "via type (0.35, 0.2, 'Top Layer', 'Bottom Layer') not used by N$LD0B before (board uses it 109 times)",
+  "C168 body to X1-MH1 pad: nominal 0.315, max 0.190 (max-tolerance body < 0.25)",
+  "U10 body to X1-MP1 pad: nominal 0.270, max 0.195 (max-tolerance body < 0.25)"
+ ],
+ "keepout": {
+  "A Top": [
+   2.600247281556506,
+   3.051327579923205,
+   3.000266654815869
+  ],
+  "A Bottom": [
+   2.9896492949508926,
+   2.54,
+   2.54
+  ],
+  "B Top": [
+   2.7450002500000004,
+   2.620000000000001,
+   2.5450000000000017
+  ],
+  "B Bottom": [
+   2.7040229884496725,
+   2.72583078497133,
+   2.708496382847394
+  ],
+  "C Top": [
+   2.8001394465828584,
+   3.0314511772102057,
+   3.003738821170899
+  ],
+  "C Bottom": [
+   2.5162905212845423,
+   2.539999999999999,
+   2.539999999999999
+  ],
+  "D Top": [
+   2.8151069142397263,
+   2.6848649872945174,
+   2.6154349542666884
+  ],
+  "D Bottom": [
+   2.620217708977492,
+   2.539999999999999,
+   2.539999999999999
+  ]
+ }
+}

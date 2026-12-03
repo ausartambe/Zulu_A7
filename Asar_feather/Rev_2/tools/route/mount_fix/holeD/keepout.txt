@@ -1,0 +1,47 @@
+Hole D (48.26, 20.32), NPTH 2.50 (wall at r 1.25).  Own measurement (measure.py keepout), board 9909beed237b728ac3dc660937cf36c7.
+Distances are from the hole CENTRE to the nearest point of the object (copper outline, body box/outline).
+Every outer-layer copper object (pad, via land, track; masked or not) and every body within r 2.9.
+Board edge: the NE corner arc is centred on the hole, r 2.540 (so nothing can sit beyond 2.54 on the N/E).
+
+=== BEFORE (model_base.json = saved board 9909beed)
+-- Top
+  IN  2.1825  copper track GND Top Layer (49.6000,17.5050)-(49.6000,18.3500) w0.4000 [GND] masked track
+  IN  2.2325  copper via GND (49.6000,18.3500) 0.30/0.15 Top Layer-L2-GND [GND] tented via land
+  IN  2.3531  body U4 (body_check maximum box 41.250..47.350 x 13.050..18.150)
+  IN  2.3650  copper C11-2 [VCC3V3] exposed (mask opening edge 2.3150)
+  IN  2.4187  body U4 (body_check nominal box 41.300..47.300 x 13.100..18.100)
+  IN  2.4187  body U4 (3D body outline from ComponentBodies6, h 0.80)
+  IN  2.4927  body C11 (body_check maximum box 48.375..49.525 x 17.180..17.830)
+      2.5638  copper C11-1 [GND] exposed (mask opening edge 2.4986)
+      2.5720  body C11 (body_check nominal box 48.450..49.450 x 17.255..17.755)
+      2.5720  body C11 (3D body outline from ComponentBodies6, h 0.65)
+      2.6150  copper track VCC3V3 Top Layer (47.1500,17.5050)-(48.3000,17.5050) w0.4000 [VCC3V3] masked track
+      2.6365  copper U4-8 [VCC3V3] exposed (mask opening edge 2.5766)
+  => Top: 7 object(s) inside r 2.50 (Level 1 FAIL)
+  => nearest copper 2.1825, nearest body nominal 2.4187, maximum-tolerance 2.3531
+-- Bottom
+      2.5400  body X2[17-28] (body_check nominal box 15.240..45.720 x 20.320..22.860)
+      2.5400  body X2[17-28] (body_check maximum box 15.240..45.720 x 20.320..22.860)
+      2.5400  body X2 (3D body outline from ComponentBodies6, h 2.70)
+      2.6202  copper X3-G3 [GND] exposed (mask opening edge 2.5707)
+      2.8233  copper X3-A [no net] exposed (mask opening edge 2.7806)
+  => Bottom: 0 object(s) inside r 2.50 (Level 1 PASS)
+  => nearest copper 2.6202, nearest body nominal 2.5400, maximum-tolerance 2.5400
+
+=== AFTER (model_placed.json = base + U4 0.55 W + C11 0.35 W 0.505 S + plan.json)
+-- Top
+      2.6154  body U4 (body_check maximum box 40.700..46.800 x 13.050..18.150)
+      2.6849  body U4 (body_check nominal box 40.750..46.750 x 13.100..18.100)
+      2.6849  body U4 (3D body outline from ComponentBodies6, shifted with the part, h 0.80)
+      2.8151  copper U4-8 [VCC3V3] exposed (mask opening edge 2.7491)
+      2.8700  copper C11-2 [VCC3V3] exposed (mask opening edge 2.8200)
+  => Top: 0 object(s) inside r 2.50 (Level 1 PASS)
+  => nearest copper 2.8151, nearest body nominal 2.6849, maximum-tolerance 2.6154
+-- Bottom
+      2.5400  body X2[17-28] (body_check nominal box 15.240..45.720 x 20.320..22.860)
+      2.5400  body X2[17-28] (body_check maximum box 15.240..45.720 x 20.320..22.860)
+      2.5400  body X2 (3D body outline from ComponentBodies6, h 2.70)
+      2.6202  copper X3-G3 [GND] exposed (mask opening edge 2.5707)
+      2.8233  copper X3-A [no net] exposed (mask opening edge 2.7806)
+  => Bottom: 0 object(s) inside r 2.50 (Level 1 PASS)
+  => nearest copper 2.6202, nearest body nominal 2.5400, maximum-tolerance 2.5400

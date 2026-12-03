@@ -1,0 +1,441 @@
+{
+ "remove": [
+  {
+   "net": "PWR_PGOODALL",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 4.95,
+   "y1": 3.375,
+   "x2": 4.95,
+   "y2": 3.4
+  },
+  {
+   "net": "PWR_PGOODALL",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 4.95,
+   "y1": 3.4,
+   "x2": 4.95,
+   "y2": 5.175
+  },
+  {
+   "net": "PWR_PGOODALL",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 4.95,
+   "y1": 5.175,
+   "x2": 5.325,
+   "y2": 5.55
+  },
+  {
+   "net": "PWR_CHRG",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 5.975,
+   "y1": 4.675,
+   "x2": 5.975,
+   "y2": 4.7
+  },
+  {
+   "net": "PWR_CHRG",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 5.525,
+   "y1": 6.475,
+   "x2": 5.975,
+   "y2": 4.7
+  },
+  {
+   "net": "LD4_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 5.075,
+   "y1": 4.675,
+   "x2": 5.1,
+   "y2": 4.7
+  },
+  {
+   "net": "LD4_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 5.1,
+   "y1": 4.7,
+   "x2": 5.425,
+   "y2": 4.7
+  },
+  {
+   "net": "LD4_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 5.425,
+   "y1": 4.7,
+   "x2": 5.85,
+   "y2": 5.125
+  },
+  {
+   "net": "LD4_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 5.85,
+   "y1": 5.125,
+   "x2": 6.325,
+   "y2": 5.125
+  },
+  {
+   "net": "NetLD5_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 4.73,
+   "y1": 5.81,
+   "x2": 4.73,
+   "y2": 6.76
+  },
+  {
+   "net": "NetLD6_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 1.98,
+   "y1": 5.81,
+   "x2": 1.98,
+   "y2": 6.76
+  },
+  {
+   "net": "VU",
+   "layer": "L3-SIG",
+   "w": 0.25,
+   "x1": 7.49,
+   "y1": 4.15,
+   "x2": 7.65,
+   "y2": 4.825
+  },
+  {
+   "net": "VU",
+   "layer": "L5-VCC3V3",
+   "w": 0.25,
+   "x1": 7.49,
+   "y1": 4.15,
+   "x2": 7.65,
+   "y2": 4.825
+  }
+ ],
+ "remove_vias": [
+  {
+   "net": "PWR_PGOODALL",
+   "x": 4.95,
+   "y": 3.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  },
+  {
+   "net": "PWR_PGOODALL",
+   "x": 4.95,
+   "y": 3.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 5.975,
+   "y": 2.675,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "PWR_CHRG",
+   "x": 5.975,
+   "y": 4.7,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  },
+  {
+   "net": "PWR_CHRG",
+   "x": 5.975,
+   "y": 4.7,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 5.975,
+   "y": 6.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 1.875,
+   "y": 5.1,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L4-SIG",
+    "L5-VCC3V3"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 1.875,
+   "y": 5.1,
+   "size": 0.27,
+   "hole": 0.15,
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 1.875,
+   "y": 5.1,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 1.875,
+   "y": 5.1,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 7.65,
+   "y": 4.825,
+   "size": 0.35,
+   "hole": 0.2,
+   "span": [
+    "Top Layer",
+    "L2-GND",
+    "L3-SIG",
+    "L4-SIG",
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "net": "PWR_PGOODALL",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 5.81,
+   "y1": 3.4,
+   "x2": 5.325,
+   "y2": 3.885
+  },
+  {
+   "net": "PWR_PGOODALL",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 5.325,
+   "y1": 3.885,
+   "x2": 5.325,
+   "y2": 5.55
+  },
+  {
+   "net": "PWR_CHRG",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 6.95,
+   "y1": 4.33,
+   "x2": 6.95,
+   "y2": 5.05
+  },
+  {
+   "net": "PWR_CHRG",
+   "layer": "L3-SIG",
+   "w": 0.0762,
+   "x1": 6.95,
+   "y1": 5.05,
+   "x2": 5.525,
+   "y2": 6.475
+  },
+  {
+   "net": "LD4_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 5.59,
+   "y1": 4.39,
+   "x2": 6.325,
+   "y2": 5.125
+  },
+  {
+   "net": "NetLD5_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 4.73,
+   "y1": 5.81,
+   "x2": 5.59,
+   "y2": 6.67
+  },
+  {
+   "net": "NetLD6_A",
+   "layer": "Top Layer",
+   "w": 0.0762,
+   "x1": 1.98,
+   "y1": 5.85,
+   "x2": 1.98,
+   "y2": 6.76
+  },
+  {
+   "net": "VU",
+   "layer": "L3-SIG",
+   "w": 0.25,
+   "x1": 7.49,
+   "y1": 4.15,
+   "x2": 8.15,
+   "y2": 5.05
+  },
+  {
+   "net": "VU",
+   "layer": "L5-VCC3V3",
+   "w": 0.25,
+   "x1": 7.49,
+   "y1": 4.15,
+   "x2": 8.15,
+   "y2": 5.05
+  },
+  {
+   "net": "VU",
+   "layer": "Bottom Layer",
+   "w": 0.4,
+   "x1": 7.65,
+   "y1": 4.825,
+   "x2": 8.15,
+   "y2": 5.05
+  }
+ ],
+ "vias": [
+  {
+   "net": "PWR_PGOODALL",
+   "x": 5.81,
+   "y": 3.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L2-GND",
+   "to": "L3-SIG"
+  },
+  {
+   "net": "PWR_PGOODALL",
+   "x": 5.81,
+   "y": 3.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 6.835,
+   "y": 2.675,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "PWR_CHRG",
+   "x": 6.95,
+   "y": 4.33,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L2-GND",
+   "to": "L3-SIG"
+  },
+  {
+   "net": "PWR_CHRG",
+   "x": 6.95,
+   "y": 4.33,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 6.835,
+   "y": 6.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "VCC3V3",
+   "x": 2.58,
+   "y": 5.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L4-SIG",
+   "to": "L5-VCC3V3"
+  },
+  {
+   "net": "VCC3V3",
+   "x": 2.58,
+   "y": 5.85,
+   "size": 0.27,
+   "hole": 0.15,
+   "from": "L3-SIG",
+   "to": "L4-SIG"
+  },
+  {
+   "net": "VCC3V3",
+   "x": 2.58,
+   "y": 5.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L2-GND",
+   "to": "L3-SIG"
+  },
+  {
+   "net": "VCC3V3",
+   "x": 2.58,
+   "y": 5.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "VU",
+   "x": 8.15,
+   "y": 5.05,
+   "size": 0.35,
+   "hole": 0.2,
+   "from": "Top Layer",
+   "to": "Bottom Layer"
+  }
+ ]
+}

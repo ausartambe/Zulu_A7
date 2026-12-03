@@ -1,0 +1,36 @@
+==================== Rev 1
+overlay primitives (printing): 71
+silk op move 'X1': matches 1 record(s); decoded h 0.8000 stroke 0.1500 rot 0.0 owner None (silk.json h 0.8 stroke 0.15)
+silk op follows_part U10: matches 1
+printing overlay owned by moved parts: ['MOVED(part) track U10 (4.150,17.350)-(4.150,17.550) w0.150 -> [(5.25, 15.4), (5.05, 15.4)]']
+
+== silk checks for moved / part-moved primitives
+ MOVED(part) track U10 (4.150,17.350)-(4.150,17.550) w0.150 -> [(5.25, 15.4), (5.05, 15.4)]
+    board-edge 4.9750
+     ('pad', 0.35, 'to opening 0.3000', 'U10-1 EE-CS', '')
+     ('pad', 0.375, 'to opening 0.3250', 'X1-MP1 GND', '')
+     ('silk', 0.45, "MOVED text 'X1' free (2.250,17.350) h0.80 rot0 -> (5.000,14.000) box [4.925, 6.142, 13.925, 14.875]", '')
+ MOVED text 'X1' free (2.250,17.350) h0.80 rot0 -> (5.000,14.000) box [4.925, 6.142, 13.925, 14.875]
+    board-edge 4.9250
+     ('pad', 0.325, 'to opening 0.2750', 'X1-MP1 GND', '')
+     ('silk', 0.45, 'MOVED(part) track U10 (4.150,17.350)-(4.150,17.550) w0.150 -> [(5.25, 15.4), (5.05, 15.4)]', '')
+
+== every existing overlay primitive vs the MOVED pads (exposed copper >= 0.254)
+
+== overlay left at / near the old sites (U10 old 4.3..6.6 x 16.9..21.0 Top; C168/C161 old 2.5..5.7 x 16.4..19.0 Bottom)
+   Top    MOVED(part) track U10 (4.150,17.350)-(4.150,17.550) w0.150 -> [(5.25, 15.4), (5.05, 15.4)]
+
+== all printing overlay within 4 mm of the new U10 / C168 / C161 sites
+   Top MOVED(part) track U10 (4.150,17.350)-(4.150,17.550) w0.150 -> [(5.25, 15.4), (5.05, 15.4)]
+   Bot track U8 (7.850,15.400)-(7.850,15.700) w0.150
+   Bot arc U7 (5.925,12.700) r0.100 w0.200 full
+   Top MOVED text 'X1' free (2.250,17.350) h0.80 rot0 -> (5.000,14.000) box [4.925, 6.142, 13.925, 14.875]
+   hidden-check U10 U10 hidden
+   hidden-check U10 93LC46BT-I/MNY hidden
+   hidden-check C168 C168 hidden
+   hidden-check C168 10uF hidden
+   hidden-check C161 C161 hidden
+   hidden-check C161 1uF hidden
+   comp C168 NAMEON FALSE COMMENTON FALSE
+   comp C161 NAMEON FALSE COMMENTON FALSE
+   comp U10 NAMEON FALSE COMMENTON FALSE

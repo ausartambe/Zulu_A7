@@ -1,0 +1,49 @@
+== 1a removals vs model_base.json
+  OK  exact 1  @0.002 1  @0.010 1  VCC3V3 Top Layer (47.1500,17.5050)-(48.3000,17.5050)
+  OK  exact 1  @0.002 1  @0.010 1  GND Top Layer (49.6000,17.5050)-(49.6000,18.3500)
+  OK  exact 1  @0.002 1  @0.010 1  GND Bottom Layer (46.2750,16.7500)-(46.2750,17.1050)
+  OK  exact 1  @0.002 1  @0.010 1  FLASH-D02 Top Layer (40.6950,14.7500)-(40.9881,14.7531)
+  OK  exact 1  @0.002 1  @0.010 1  FLASH-D02 L4-SIG (38.6750,12.4000)-(40.6950,14.7500)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (41.1750,13.2250)-(41.2750,13.3250)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (41.2750,13.3250)-(42.0000,13.3250)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (42.0000,13.3250)-(42.0500,13.3750)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (42.0500,13.3750)-(42.0750,13.3750)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (42.0750,13.3750)-(42.1500,13.3250)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK L3-SIG (42.1500,13.3250)-(43.1500,13.2500)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (43.1500,13.2500)-(43.1500,13.3750)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (43.1597,13.3750)-(46.0000,13.3750)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (46.0000,13.3750)-(46.0750,13.4500)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (46.0750,13.4500)-(46.0750,14.1000)
+  OK  exact 1  @0.002 1  @0.010 1  FPGA-CCLK Top Layer (46.0750,14.1000)-(46.7500,14.7750)
+  OK  exact 1  @0.002 1  via GND (49.6000,18.3500) Top Layer..L2-GND  [1 vias at this spot: GND Top Layer..L2-GND]
+  OK  exact 1  @0.002 1  via GND (46.2750,16.7500) Top Layer..Bottom Layer  [1 vias at this spot: GND Top Layer..Bottom Layer]
+  OK  exact 1  @0.002 1  via FLASH-D02 (40.6950,14.7500) Top Layer..Bottom Layer  [1 vias at this spot: FLASH-D02 Top Layer..Bottom Layer]
+  OK  exact 1  @0.002 1  via FPGA-CCLK (42.1500,13.3250) Top Layer..L2-GND  [2 vias at this spot: FPGA-CCLK L2-GND..L3-SIG; FPGA-CCLK Top Layer..L2-GND]
+  OK  exact 1  @0.002 1  via FPGA-CCLK (42.1500,13.3250) L2-GND..L3-SIG  [2 vias at this spot: FPGA-CCLK L2-GND..L3-SIG; FPGA-CCLK Top Layer..L2-GND]
+== 1b parts.json "from" pads vs model_base.json, "to" = from + rigid move
+  OK  U4 pads=9  translations [(-0.55, 0.0)]  (declared dx -0.550 dy 0.000)
+  OK  C11 pads=2  translations [(-0.35, -0.505)]  (declared dx -0.350 dy -0.505)
+== 1c independent rebuild of model_parts / model_placed
+  OK  model_parts: pad/track/via multiset differences [0, 0, 0]
+  OK  model_placed: pad/track/via multiset differences [0, 0, 0]
+== 1d counts
+  one-dielectric 0.15 vias (lasers + one-layer buried) 1672 -> 1672; through 109 -> 109; tracks 4763 -> 4758; vias 1781 -> 1781
+== new vias: type exists on the board for this net?
+  OK  via GND 0.30/0.15 Top Layer..L2-GND: 45 on the board for this net, 221 any net
+  OK  via GND 0.35/0.20 Top Layer..Bottom Layer: 63 on the board for this net, 109 any net
+  OK  via FLASH-D02 0.35/0.20 Top Layer..Bottom Layer: 2 on the board for this net, 109 any net
+  OK  via FPGA-CCLK 0.30/0.15 Top Layer..L2-GND: 3 on the board for this net, 221 any net
+  OK  via FPGA-CCLK 0.30/0.15 L2-GND..L3-SIG: 3 on the board for this net, 202 any net
+== new tracks: width already used by the net on that layer?
+  OK  VCC3V3 Top Layer w0.4000: 10 existing
+  OK  GND Top Layer w0.4000: 4 existing
+  OK  GND Bottom Layer w0.2000: 47 existing
+  OK  FLASH-D02 Top Layer w0.0762: 2 existing
+  OK  FLASH-D02 L4-SIG w0.0762: 13 existing
+  OK  FPGA-CCLK Top Layer w0.0762: 22 existing
+  OK  FPGA-CCLK L3-SIG w0.0762: 11 existing
+  OK  FPGA-CCLK Top Layer w0.0762: 22 existing
+  OK  FPGA-CCLK Top Layer w0.0762: 22 existing
+  OK  FPGA-CCLK Top Layer w0.0762: 22 existing
+  OK  FPGA-CCLK Top Layer w0.0762: 22 existing
+STEP 1 PASS []

@@ -1,0 +1,242 @@
+## build.py
+parts: U4 dx -0.55, C11 dx -0.35 dy -0.505; plan: remove 16 tracks + 5 vias, add 11 tracks + 5 vias
+touched region (copper ends, via centres, moved bodies/pads): x 38.675..49.950  y 12.400..18.350
+
+## md5 after the build (board 9909beed expected; model_base = route_model of that board)
+9909beed237b728ac3dc660937cf36c7 *../../../../Asar_feather.PrjPcb/asar_feather.PcbDoc
+df27fef9d47a5f98d70957e1e590c78c *../model_base.json
+ff32c04ece8f7d5746b6db593192d449 *comps_base.json
+be086021364f566f76c6c37a7a657dc0 *build.py
+d5099e0e66b8b19e2f0ceb9ab4fa04ce *model_parts.json
+dd8f8f4a46c1567ecb9d40b6a80573d7 *plan.json
+e63bb3419c20b3c65c35505af20dbaff *model_placed.json
+560b8ce042846f00c5683db5f3536628 *parts.json
+5f9ee9e08058b90eea7502ccd5ec542e *silk.json
+
+## npth_gate (every copper object >= 0.25 from every NPTH edge): base, then placed
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+exit 0
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+exit 0
+
+## route_check --clear 0.0762: control (empty plan on model_base), then plan.json on model_parts.json
+rules: clearance 0.0762, SDRAM rules on
+plan: 0 tracks, 0 vias, 0 removed; board then: 4763 tracks, 1781 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+exit 0
+rules: clearance 0.0762, SDRAM rules on
+plan: 11 tracks, 5 vias, 16 removed; board then: 4758 tracks, 1781 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+exit 0
+
+## hole_gate 0.24 (all via pairs + drilled pads of the whole board): control model_base, then model_placed
+## (hole_gate adds a plan's vias but does not apply remove_vias, so it is run on the placed model with an empty plan)
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+exit 0
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+exit 0
+## (for the record: plan.json on model_parts.json pairs each removed via with its own replacement -- not a board state)
+2 pairs under 0.240 mm edge to edge in the same dielectric (2 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+   0.1662 FPGA-CCLK 42.150,13.325 L2->L3- 0.15 | FPGA-CCLK 41.850,13.225 L2->L3- 0.15
+   0.1662 FPGA-CCLK 42.150,13.325 Top>L2- 0.15 | FPGA-CCLK 41.850,13.225 Top>L2- 0.15
+FAIL
+exit 1 (expected 1: the 3 pairs are removed-vs-new vias)
+
+## vip_check (through vias vs SMD pads, NO-PLUG plan) on model_parts.json + plan.json
+vip_check model_parts.json + plan.json
+  109 through vias, 846 SMD pads (Bottom 326, Top 520); pad shape/mask from truth: 806, unmatched 40 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+exit 0
+
+## vip_tight (land >= 0.0762 from pad copper, hole >= 0.10 from mask) on model_parts.json + plan.json
+vip_check model_parts.json + plan.json
+  109 through vias, 846 SMD pads (Bottom 326, Top 520); pad shape/mask from truth: 806, unmatched 40 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+exit 0
+
+## pad_gate U4 C11 (copper 0.0762, mask sliver from the board Rules6) on model_placed.json
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['R130', 'R133'], 0.035), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+  web 0.1569 cu 0.2960 T  U4-1 [FLASH-CS#] rect e0.050 | R14-2 [ANALOG-IO1] rect e0.050  
+  web 0.1569 cu 0.2960 T  U4-2 [FLASH-D01] rect e0.050 | R14-2 [ANALOG-IO1] rect e0.050  
+2 pairs with web <= 0.3 (touching C11 U4); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+exit 0
+
+## newpad_gate U4 C11 (moved pads vs all other-net Top copper): control model_base, then model_placed
+ 0.0819  U4-4     track FPGA-CCLK
+ 0.0819  U4-4     track FPGA-CCLK
+ 0.0821  U4-4     track FPGA-CCLK
+ 0.0832  U4-4     via FPGA-CCLK
+ 0.0840  U4-4     track FPGA-CCLK
+ 0.0856  U4-EP    track FPGA-CCLK
+ 0.0869  U4-EP    track FPGA-CCLK
+ 0.0869  U4-EP    track FPGA-CCLK
+ 0.0869  U4-EP    track FPGA-CCLK
+ 0.0869  U4-EP    track FPGA-CCLK
+ 0.1000  U4-EP    via FPGA-CCLK
+ 0.1052  U4-4     track FPGA-CCLK
+PASS (min 0.0819)
+exit 0
+ 0.1000  U4-EP    via FPGA-CCLK
+ 0.1750  U4-EP    via GND
+ 0.1819  U4-4     track FPGA-CCLK
+ 0.1819  U4-4     track FPGA-CCLK
+ 0.2119  U4-EP    track FPGA-CCLK
+ 0.2164  U4-4     via FLASH-D02
+ 0.2217  U4-EP    via FPGA-CCLK
+ 0.2466  U4-7     via GND
+ 0.2801  U4-EP    track FPGA-CCLK
+ 0.2960  U4-1     pad R14-2 ANALOG-IO1
+ 0.2960  U4-2     pad R14-2 ANALOG-IO1
+ 0.3119  U4-5     track FPGA-CCLK
+PASS (min 0.1000)
+exit 0
+
+## float_gate (vs base)
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
+exit 0
+
+## body_check --refs U4,C11 (comps_base.json = comps_from_board.py of 9909beed; no part rotates or flips): base, placed
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+exit 0
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+exit 0
+## body_check, whole board, placed (the 5 findings are pre-existing, identical on model_base: U7/L3, X2/C101/C102/C139)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+exit 1 (1 = the 5 pre-existing warn-level findings)
+
+## release_body_gate checks on the model (FAIL/WARN as the release gate classifies them): base, placed
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_base.json
+exit 0
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_placed.json
+exit 0
+
+## dot_check on U4 pin-1 dot (own DOTS entry and own outline excluded, see dot_check_moved.py)
+base control (old dot, model_base):
+(40.975, 18.275): nearest ['0.270 mask U4-1', "0.991 text 'SCL'", '1.196 mask R14-2', '1.245 mask L6-2'] | bodies ['0.169 body U4', '1.347 body R14', '1.746 body L6'] | PASS
+after (U4 dot moved -0.55 in x with U4, model_placed):
+(40.425, 18.275): nearest ['0.270 mask U4-1', '0.695 mask L6-2', '1.015 mask R14-2', "1.032 text 'D5'"] | bodies ['0.169 body U4', '1.104 body R14', '1.196 body L6'] | PASS
+exit 0
+
+## own checks (measure.py checks): every changed object, all layers
+own checks: 27 changed objects (moved U4/C11 pads, 11 new tracks, 5 new vias)
+-- 1. copper clearance to other nets (rule 0.0762; listing < 0.15)
+  ok   0.1000  U4-EP  |  via FPGA-CCLK (43.1500,13.2500) 0.30/0.15 Top Layer-L2-GND  [Top Layer]
+  ok   0.1140  track FPGA-CCLK Top Layer (41.1750,13.2250)-(41.8500,13.2250) w0.0762  |  via GND (41.0500,13.5000) 0.30/0.15 Top Layer-L2-GND  [Top Layer]
+-- 2. NPTH holes (Clearance_NPTH_Track 0.25 from the 2.50 hole edge, all layers)
+  ok   nearest changed object to any NPTH edge: 1.5651  U4-8 (hole 48.26,20.32)
+-- 3. board edge (outline with r 2.54 corner arcs; route_check keeps 0.30)
+  ok   1.2000  C11-1
+  ok   1.3500  track GND Top Layer (49.2500,17.0000)-(49.2500,16.2500) w0.4000
+  ok   1.4000  via GND (49.2500,16.2500) 0.30/0.15 Top Layer-L2-GND
+-- 4. hole to hole (0.24, AnyNet; stacks at one point exempt)
+  ok   0.6959  via FPGA-CCLK (41.8500,13.2250) 0.30/0.15 Top Layer-L2-GND  |  via GND (41.050,13.500)
+  ok   0.7364  via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer  |  via FLASH-D03 (45.225,15.975)
+  ok   0.9213  via FLASH-D02 (40.3350,14.3310) 0.35/0.20 Top Layer-Bottom Layer  |  via GND (41.050,13.500)
+  ok   0.9938  via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer  |  via VCC3V3 (46.750,17.325)
+-- 5. solder mask (sliver 0.10; tented vias / masked tracks must stay outside other-net openings)
+  ok   copper-to-opening 0.0500  via FPGA-CCLK (43.1500,13.2500) 0.30/0.15 Top Layer-L2-GND  |  opening of U4-EP  [Top]
+  ok   copper-to-opening 0.1250  via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer  |  opening of U4-EP  [Top]
+  ok   copper-to-opening 0.1319  track FPGA-CCLK Top Layer (39.5750,12.2500)-(41.1750,13.2250) w0.0762  |  opening of U4-4  [Top]
+  ok   copper-to-opening 0.1319  track FPGA-CCLK Top Layer (41.1750,13.2250)-(41.8500,13.2250) w0.0762  |  opening of U4-4  [Top]
+  ok   copper-to-opening 0.1510  via FPGA-CCLK (41.8500,13.2250) 0.30/0.15 Top Layer-L2-GND  |  opening of U4-EP  [Top]
+  ok   web               0.1569  U4-1  |  opening of R14-2  [Top]
+  ok   web               0.1569  U4-2  |  opening of R14-2  [Top]
+  ok   copper-to-opening 0.1613  via FLASH-D02 (40.3350,14.3310) 0.35/0.20 Top Layer-Bottom Layer  |  opening of U4-4  [Top]
+  ok   copper-to-opening 0.1619  track FPGA-CCLK Top Layer (43.1500,13.2500)-(45.6000,13.2500) w0.0762  |  opening of U4-EP  [Top]
+  ok   copper-to-opening 0.1775  via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer  |  opening of U4-7  [Top]
+-- 6. via in pad (no through via may touch a pad; new lasers are dog-bones here)
+  ok   via GND (49.2500,16.2500) 0.30/0.15 Top Layer-L2-GND touches no pad
+  ok   via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer touches no pad
+  ok   via FLASH-D02 (40.3350,14.3310) 0.35/0.20 Top Layer-Bottom Layer touches no pad
+  ok   via FPGA-CCLK (41.8500,13.2250) 0.30/0.15 Top Layer-L2-GND touches no pad
+  ok   via FPGA-CCLK (41.8500,13.2250) 0.30/0.15 L2-GND-L3-SIG touches no pad
+-- 7. pours (Regions6 L2-GND / L5-VCC3V3)
+  via GND (49.2500,16.2500) 0.30/0.15 Top Layer-L2-GND on L2-GND (connects): inside the pour outline; not in any existing void; nearest other void edge 2.303 from the centre, neck after its own land 2.153
+  via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer on L2-GND (connects): inside the pour outline; not in any existing void; nearest other void edge 0.941 from the centre, neck after its own land 0.766
+  via GND (45.7500,16.7200) 0.35/0.20 Top Layer-Bottom Layer on L5-VCC3V3 (antipad r 0.350): inside the pour outline; not in any existing void; nearest other void edge 2.731 from the centre, neck after its own antipad 2.381
+  via FLASH-D02 (40.3350,14.3310) 0.35/0.20 Top Layer-Bottom Layer on L2-GND (antipad r 0.350): inside the pour outline; not in any existing void; nearest other void edge 1.309 from the centre, neck after its own antipad 0.959
+  via FLASH-D02 (40.3350,14.3310) 0.35/0.20 Top Layer-Bottom Layer on L5-VCC3V3 (antipad r 0.350): inside the pour outline; not in any existing void; nearest other void edge 1.309 from the centre, neck after its own antipad 0.959
+  via FPGA-CCLK (41.8500,13.2250) 0.30/0.15 Top Layer-L2-GND on L2-GND (antipad r 0.315): inside the pour outline; not in any existing void; nearest other void edge 1.070 from the centre, neck after its own antipad 0.755
+  via FPGA-CCLK (41.8500,13.2250) 0.30/0.15 L2-GND-L3-SIG on L2-GND (antipad r 0.315): inside the pour outline; not in any existing void; nearest other void edge 1.070 from the centre, neck after its own antipad 0.755
+-- 9. bodies (ComponentClearance 0.254 / X2 0.05 on the 3D bodies; body_check boxes nominal + maximum)
+  ok   0.3500  box maximum U4  |  box X5  (limit 0.000)
+  ok   0.4000  3D body U4  |  3D body X5  (limit 0.254)
+  ok   0.4000  box nominal U4  |  box X5  (limit 0.100)
+  ok   0.4051  box nominal R14  |  pad U4-1  (limit 0.100)
+  ok   0.4051  box nominal R14  |  pad U4-2  (limit 0.100)
+  ok   0.5200  box nominal U4  |  pad R85-1  (limit 0.100)
+  ok   0.5200  box nominal U4  |  pad R85-2  (limit 0.100)
+  ok   0.5300  box nominal U4  |  pad R14-2  (limit 0.100)
+-- 10. vias in the moved pads (position class as tools/fab_facts.py: before -> after)
+  FLASH-D01 (41.025,16.050) Top-L2-GND: U4-2 on_pad_edge (hole margin -0.010) -> U4-2 on_pad_edge (hole margin -0.010)
+  FLASH-D03 (46.725,16.050) Top-L2-GND: U4-7 on_pad_edge (hole margin -0.010) -> U4-7 on_pad_edge (hole margin -0.010)
+  GND (41.050,13.500) Top-L2-GND: U4-4 on_pad_edge (hole margin -0.020) -> U4-4 on_pad_edge (hole margin -0.020)
+  VCC3V3 (46.750,17.325) Top-L2-GND: U4-8 on_pad_edge (hole margin -0.005) -> U4-8 on_pad_edge (hole margin -0.005)
+own checks: 0 failure(s) -> PASS
+-- 8. silk (SilkToSolderMask 0.254 to EXPOSED COPPER; the opening distance is listed too, the pin-1 dot planner kept 0.254 to the opening; SilkToSilk 0.254 to text BOXES and lines)
+  ok   U4 line (39.950,17.550)-(39.950,18.050) w0.15: nearest 0.3449 mask opening L6-2 (info); 0.3949 exposed copper L6-2; 0.4050 mask opening R14-2 (info); 0.4550 exposed copper R14-2
+  ok   U4 line (43.880,12.950)-(45.950,12.950) w0.15: nearest 0.2450 mask opening R85-2 (info); 0.2950 exposed copper R85-2; 0.8034 line X5; 1.1187 mask opening R85-1 (info)
+  ok   U4 line (41.550,18.250)-(45.950,18.250) w0.15: nearest 1.1410 text box 'SCL'; 1.1410 text box 'SDA'; 1.6659 mask opening R14-2 (info); 1.6921 mask opening C11-2 (info)
+  ok   U4 pin-1 dot (40.425,18.275) dia 0.40: nearest 0.6949 mask opening L6-2 (info); 0.7449 exposed copper L6-2; 1.0149 mask opening R14-2 (info); 1.0315 text box 'D5'
+  C11: no Top Overlay primitive (its outline is on Mechanical layers only); U4/C11 designators hidden
+silk: 0 failure(s) -> PASS
+exit 0
+
+## own r 2.9 measurement summary (full listing in keepout.txt)
+=== BEFORE (model_base.json = saved board 9909beed)
+-- Top
+  => Top: 7 object(s) inside r 2.50 (Level 1 FAIL)
+  => nearest copper 2.1825, nearest body nominal 2.4187, maximum-tolerance 2.3531
+-- Bottom
+  => Bottom: 0 object(s) inside r 2.50 (Level 1 PASS)
+  => nearest copper 2.6202, nearest body nominal 2.5400, maximum-tolerance 2.5400
+=== AFTER (model_placed.json = base + U4 0.55 W + C11 0.35 W 0.505 S + plan.json)
+-- Top
+  => Top: 0 object(s) inside r 2.50 (Level 1 PASS)
+  => nearest copper 2.8151, nearest body nominal 2.6849, maximum-tolerance 2.6154
+-- Bottom
+  => Bottom: 0 object(s) inside r 2.50 (Level 1 PASS)
+  => nearest copper 2.6202, nearest body nominal 2.5400, maximum-tolerance 2.5400

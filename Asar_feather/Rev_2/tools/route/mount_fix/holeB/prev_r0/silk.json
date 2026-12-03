@@ -1,0 +1,53 @@
+[
+ {
+  "op": "move",
+  "kind": "text",
+  "layer": "Top Overlay",
+  "owner": null,
+  "old": {
+   "text": "X1",
+   "x": 2.25,
+   "y": 17.35,
+   "h": 0.8,
+   "stroke": 0.15,
+   "rot": 0.0
+  },
+  "new": {
+   "text": "X1",
+   "x": 5.0,
+   "y": 14.0,
+   "h": 0.8,
+   "stroke": 0.15,
+   "rot": 0.0
+  },
+  "why": "free 'X1' legend: the moved U10 body covers its old spot; new spot is beside X1's MP1 shell tab"
+ },
+ {
+  "op": "follows_part",
+  "kind": "track",
+  "layer": "Top Overlay",
+  "owner": "U10",
+  "old": {
+   "x1": 4.15,
+   "y1": 17.35,
+   "x2": 4.15,
+   "y2": 17.55,
+   "w": 0.15
+  },
+  "new": {
+   "x1": 5.25,
+   "y1": 15.4,
+   "x2": 5.05,
+   "y2": 15.4,
+   "w": 0.15
+  },
+  "why": "U10's footprint pin-1 tick (its polarity mark) moves with the part; no edit, listed for the silk checks"
+ },
+ {
+  "op": "none",
+  "kind": "text",
+  "layer": "Top/Bottom Overlay",
+  "owner": "U10, C168, C161",
+  "why": "designators and comments of U10, C168 and C161 are hidden (NAMEON/COMMENTON FALSE); leave them hidden"
+ }
+]

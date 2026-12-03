@@ -1,38 +1,50 @@
 ASAR A7 FEATHER - PCBWAY FABRICATION NOTES - *** PROVISIONAL ***
 Revision: Asar A7 Feather  (silkscreen "ASAR A7")
-Release date: 2026-11-28
-PCB SHA-256: 6A294CC70339C575FE10ED5E5CB9B89C9E2EFA1D13B3D355DD9E95DB9C7B8C5B
-Source: asar_feather.PcbDoc (MD5 6169774b4ead5c026696c608dab7d9af)
+Release date: 2026-12-02
+PCB SHA-256: B44C8440ADD0417407D91A24133CB875997864318F9C493BD780E2F30AEC7A30
+Source: asar_feather.PcbDoc (MD5 8a6e68443195326cb2e2740386b22199)
 
 *** PROVISIONAL RELEASE - DO NOT START PRODUCTION ***
 This data set is released for quotation and CAM/engineering review only. It
 depends on PCBWay's answers to our engineering enquiry about 0.10 mm laser
 via-in-pad on the 0.5 mm-pitch BGA lands, 3/3 mil, resin-plugged through vias
 in SMD pads (none left now, see Q8), stacking and hole spacing. PCBWay
-answered it on 2026-11-16; the points that answer left open are in our
-follow-up of the same date and are still outstanding. Every assumption that
-enquiry asks about is restated in the next section with the counts of THIS
-board. The enquiry quoted counts of an older layout (before the LTC3556
-power-block change); where they differ, the enquiry's figure is shown in
-brackets and the figure in these notes is the one that applies. Please answer
-each numbered item, or confirm it, before fabrication is released.
+answered it on 2026-11-16 and answered our follow-up of the same date on
+2026-11-30. This data set applies the non-plated hole limits of that answer
+((1), Q5). Its answer on the outer prepreg for the 0.10 mm lasers is not yet
+applied to this board, so Q2 below still states our earlier request; please
+treat Q2 as open. Every assumption that enquiry asks about is restated in the
+next section with the counts of THIS board. The enquiry quoted counts of an
+older layout (before the LTC3556 power-block change); where they differ, the
+enquiry's figure is shown in brackets and the figure in these notes is the one
+that applies. Please answer each numbered item, or confirm it, before
+fabrication is released.
 
-This data set replaces the 2026-11-27 Asar packages; do not mix files of
-different packages. It adds two top silkscreen labels, DONE above LD5 and RXTX
-beside LD6, at 0.8 mm height and 0.15 mm stroke (your published minimum). Only
-the top silkscreen (GTO) changes: copper, mask, paste, drill files, outline
-and stack-up are identical to the 2026-11-27 package. The 2026-11-27 package
-replaced the 2026-11-23 one. It added two top-side indicator LEDs with their
-0201 resistors at the west end, between X1 and U2: LD5 (orange, FPGA
-configured) with R135, and LD6 (yellow, USB-UART traffic) with R136. Through
-vias 109 -> 110, laser microvias 1359 -> 1369, buried L3-L4 vias 311 -> 315;
-still no through via in or on an SMD pad (Q8). Copper on all six layers, the
-top solder mask and top paste (the 8 new pads), the top silkscreen (the two
-new cathode dots) and the plated drill files TXT, TX3, TX6, TX7 and TX9
-change; the bottom mask, paste and silkscreen, TX10, the non-plated and slot
-drill files, the board outline and stack-up do not. The 2026-11-23 package
-itself replaced the 2026-11-21 one by taking every through via out of the SMD
-pads (102 vias, through 153 -> 109).
+This data set replaces the 2026-11-28 Asar packages; do not mix files of
+different packages. Changes from 2026-11-28:
+  (1) Your non-plated hole limits (0.25 mm to traces, 0.4 mm to copper pours):
+  tracks, vias and pads at least 0.25 mm and the L2/L5 pours 0.40 mm from the
+  four 2.5 mm holes (Q5); R80 and C168 moved 0.04 mm for it (both moved again
+  in (2)).
+  (2) A fastener keepout at the four 2.5 mm mounting holes: copper and parts
+  moved out of a 2.5 mm radius around each hole centre on Top and Bottom, so
+  that M2.5 heads, washers and spacers (5 mm across) seat on solder mask with
+  no copper or part under them. Tracks, vias and pads on every layer are now
+  at least 1.266 mm from a non-plated hole wall (was 0.271 mm after (1), 0.232
+  mm in the 2026-11-28 data); the L2/L5 pours stay 0.40 mm from it (Q5). Parts
+  moved: LD3, LD4, LD5, R136, U10, U4 and C11 on Top, C168 and C161 on Bottom,
+  and R80 and R82 from Top to Bottom (assembly CPL; the BOM is unchanged).
+  Laser microvias 1369 -> 1366, through vias 110 (count unchanged, seven
+  re-placed), buried L3-L4 vias 315 -> 313; sites with four stacked drills 60
+  -> 58 (Q3); via-in-pad contacts 506 -> 505: U10 now has lasers in pads 1-5
+  and 8 (was 2-5 and 8), R80-1 and R82-1 now on the Bottom (L5-Bottom), none
+  left in C161, and the LD3, LD4, LD5 and R136 lasers moved with their pads
+  (VIA-IN-PAD). Two new offset drill sites in different laminations (Q3). Keep
+  the left board edge free of tabs from y 7.3 mm to the corner (PANEL).
+Copper on all six layers, both solder masks, both paste layers, the top
+silkscreen and the plated drill files TXT, TX3, TX6, TX7, TX9 and TX10 change;
+the bottom silkscreen, the non-plated and slot drill files, the board outline
+and the stack-up do not.
 
 ASSUMPTIONS PENDING PCBWAY CONFIRMATION (one per enquiry question)
 
@@ -69,37 +81,48 @@ Q1  Laser via-in-pad in the BGA lands (U1, XC7A35T CPG236, 0.5 mm pitch).
 Q2  Laser hole size.
     The 0.10 mm laser holes are to be lasered at 0.10 mm (not 0.127 mm)
     through the 0.1016 mm 3313 (Top-L2, L5-Bottom) and 0.071 mm 1080 (L2-L3,
-    L4-L5) prepregs: 412 holes (TX6 177, TX7 125, TX9 64, TX10 46) [enquiry:
+    L4-L5) prepregs: 417 holes (TX6 180, TX7 128, TX9 64, TX10 45) [enquiry:
     349]. If PCBWay must use 0.127 mm, the 0.25 mm land leaves a 0.0615 mm
     ring - please say whether that is acceptable or propose a thinner outer
     prepreg.
-    258 of them are centred in U1 lands (Q1); the other 154 are not on a ball
-    (Top-L2 28, L2-L3 44, L4-L5 36, L5-Bottom 46), 52 of those inside the U1
+    258 of them are centred in U1 lands (Q1); the other 159 are not on a ball
+    (Top-L2 31, L2-L3 47, L4-L5 36, L5-Bottom 45), 52 of those inside the U1
     land field, where a 0.30 mm land does not fit [enquiry: 91, 43 under the
-    FPGA]. All other 957 laser vias are 0.15/0.30 [enquiry: 764].
+    FPGA]. All other 949 laser vias are 0.15/0.30 [enquiry: 764].
 
 Q3  Stacking, with no mechanical L2-L5 drill.
     All stacks are separate drills at one XY, on filled and capped vias, as
     drawn. There is no L2-L5 drill in the data; do not merge stacks into one.
     Counts of coincident sites:
-      (a) Top-L2 on L2-L3 laser:                 286  (0.10/0.10 105, 0.15/0.15 181)
-      (b) L2-L3 laser on a buried L3-L4 via:     142  (0.10 laser 67, 0.15 laser 75)
-          L4-L5 laser on a buried L3-L4 via:     109  (0.10 laser 35, 0.15 laser 74)
-      (c) L2-L3 + L3-L4 + L4-L5 coincident:       65  (with Top-L2 too: 61)
+      (a) Top-L2 on L2-L3 laser:                 284  (0.10/0.10 108, 0.15/0.15 176)
+      (b) L2-L3 laser on a buried L3-L4 via:     140  (0.10 laser 67, 0.15 laser 73)
+          L4-L5 laser on a buried L3-L4 via:     107  (0.10 laser 35, 0.15 laser 72)
+      (c) L2-L3 + L3-L4 + L4-L5 coincident:       63  (with Top-L2 too: 59)
       (d) full Top-to-Bottom column (5 drills):    5  [enquiry: 4]; 3 mix 0.10 and 0.15
             (10.575, 16.500) GND        Top-L2 0.15 L2-L3 0.15 L3-L4 0.15 L4-L5 0.15 L5-Bot 0.15
             (24.225, 13.450) PUDC_B     Top-L2 0.15 L2-L3 0.15 L3-L4 0.15 L4-L5 0.10 L5-Bot 0.10
             (24.850, 16.000) FPGA-TMS   Top-L2 0.10 L2-L3 0.10 L3-L4 0.15 L4-L5 0.15 L5-Bot 0.15
             (27.925, 18.925) GNDADC     Top-L2 0.10 L2-L3 0.10 L3-L4 0.15 L4-L5 0.15 L5-Bot 0.15
             (29.975, 16.975) FLASH-D03  Top-L2 0.15 L2-L3 0.15 L3-L4 0.15 L4-L5 0.15 L5-Bot 0.15
-          L4-L5 on L5-Bottom laser:              250  (0.10/0.10 36, 0.15/0.15 214)
+          L4-L5 on L5-Bottom laser:              251  (0.10/0.10 36, 0.15/0.15 215)
     Physical blind/buried XY sites: 897; none coincides with a through via.
-    Sites by number of stacked drills: 1: 339, 2: 399, 3: 94, 4: 60, 5: 5.
+    Sites by number of stacked drills: 1: 340, 2: 400, 3: 94, 4: 58, 5: 5.
+    Offset drills in different laminations: drills whose spans share no copper
+    layer (for example a Top-L2 / L2-L3 stack beside an L4-L5 / L5-Bottom
+    stack, with the core between them) are not held to the 0.24 mm
+    hole-to-hole rule of Q5 and never meet in the board. In plan view 245 such
+    pairs come closer than 0.24 mm edge to edge, 45 of them overlapping (by up
+    to 0.125 mm: VCC3V3 L5-Bottom 0.15 (9.375, 4.475) over FT-VPHY L3-L4 0.15
+    (9.375, 4.500)). New in this issue: EE-CS Top-L2 + L2-L3 0.10 (4.850,
+    15.950) beside PWR_CLPROG L4-L5 + L5-Bottom 0.15 (4.650, 15.950), 0.075
+    mm; VCC3V3 L5-Bottom 0.15 (37.750, 3.950) beside LED0_G Top-L2 + L2-L3
+    0.15 (37.925, 4.100), 0.080 mm. Please confirm that your CAM accepts these
+    as drawn, as for the stacks above, or say what plan-view spacing you need.
 
 Q4  Mechanical vias built as drawn, lands not enlarged.
-    Buried L3-L4: 0.15 mm drill in a 0.27 mm land, 311 vias, plus 4 in a 0.30
+    Buried L3-L4: 0.15 mm drill in a 0.27 mm land, 309 vias, plus 4 in a 0.30
     mm land (VBATT (11.600, 14.725), VBATT (11.150, 14.725), GND (15.150,
-    11.250), GND (14.750, 14.600)) = 315 [enquiry: 230]. Through: 0.20 mm
+    11.250), GND (14.750, 14.600)) = 313 [enquiry: 230]. Through: 0.20 mm
     drill in a 0.35 mm land, 110 vias [enquiry: 169]. 54 buried vias sit under
     U1 balls. The clearance rule to these lands is 0.0762 mm and tracks run
     close to it, so the drill and land cannot be enlarged; if PCBWay cannot
@@ -110,25 +133,25 @@ Q5  Hole spacing (measured on this board).
       (DRC Hole To Hole rule 0.24 mm). By pair of hole types:
       L2-L3 / L2-L3            0.245   L2-L3 / L3-L4            0.241
       L2-L3 / Top-Bot          0.246   L2-L3 / Top-L2           0.245
-      L2-L3 / pad hole         0.501   L3-L4 / L3-L4            0.241
+      L2-L3 / pad hole         0.673   L3-L4 / L3-L4            0.241
       L3-L4 / L4-L5            0.241   L3-L4 / Top-Bot          0.243
-      L3-L4 / pad hole         0.501   L4-L5 / L4-L5            0.245
+      L3-L4 / pad hole         0.832   L4-L5 / L4-L5            0.245
       L4-L5 / L5-Bot           0.243   L4-L5 / Top-Bot          0.245
-      L4-L5 / pad hole         0.501   L5-Bot / L5-Bot          0.245
+      L4-L5 / pad hole         0.832   L5-Bot / L5-Bot          0.245
       L5-Bot / Top-Bot         0.245   L5-Bot / pad hole        0.778
       Top-Bot / Top-Bot        0.249   Top-Bot / Top-L2         0.243
       Top-Bot / pad hole       0.516   Top-L2 / Top-L2          0.245
-      Top-L2 / pad hole        0.501   pad hole / pad hole      1.540
+      Top-L2 / pad hole        0.673   pad hole / pad hole      1.540
     Hole wall to the nearest other-net TRACK on a layer the hole passes: laser
     0.157 mm, buried 0.142 mm, through via 0.161 mm. Hole wall to PLANE copper
     is governed by the rules (planes to through vias 0.175 mm, everything else
     0.0762 mm, both pass DRC); the enquiry quoted 0.15 / 0.136 / 0.151 mm
     (laser / buried / through) from the earlier layout and the solid pours
-    were not re-measured here. Non-plated holes: 0.240 mm to the nearest track
-    (rule Clearance_NPTH_Track 0.127 mm = your 5 mil through hole to trace;
-    tracks were pulled back on 2026-11-16), 0.426 mm to the nearest via land,
-    0.25 mm to the plane pours (rule Clearance_Plane_NPTH); all pass DRC
-    [enquiry: 0.086 / 0.25].
+    were not re-measured here. Non-plated holes (your limits: 0.25 mm to
+    traces, 0.4 mm to copper pours): 1.324 mm to the nearest track, 1.520 mm
+    to the nearest via land and 1.266 mm to the nearest pad (rule
+    Clearance_NPTH_Track 0.25 mm, tracks, vias and pads), 0.40 mm to the plane
+    pours (rule Clearance_Plane_NPTH); all pass DRC [enquiry: 0.086 / 0.25].
 
 Q6  Plane copper between clearance holes.
     Between adjacent via-in-pad balls of U1 the L2 GND plane keeps strips of
@@ -139,7 +162,7 @@ Q6  Plane copper between clearance holes.
 
 Q7  3/3 mil on all six layers at the stack's copper weights.
     Minimum track width 0.0762 mm on Top, L3, L4 and Bottom. L2 carries only
-    the GND pour; L5 carries the VCC3V3 pour plus 8 short tracks (minimum
+    the GND pour; L5 carries the VCC3V3 pour plus 7 short tracks (minimum
     width 0.20 mm). Global clearance rule 0.0762 mm (3 mil). Measured minimum
     track to other-net copper: Top 0.0786 mm, L3-SIG 0.0818 mm, L4-SIG 0.0819
     mm, L5-VCC3V3 0.0943 mm, Bottom 0.0784 mm. (a) One 3 mil track between two
@@ -169,7 +192,7 @@ Q10 Price for 5 and 10 pieces with the through vias tented (no resin plug)
     and lead time: pending.
 
 Other laser via-in-pad (not U1), also copper-filled and capped flat:
-    346 laser vias touch non-U1 SMD pads (309 of 0.15/0.30, 37 of 0.10/0.25)
+    345 laser vias touch non-U1 SMD pads (306 of 0.15/0.30, 39 of 0.10/0.25)
     [enquiry: about 270, 256 of them 0.15/0.30].
 
 ORDER AND CAM GATE
@@ -192,7 +215,7 @@ Layer order (PcbDoc layer names):
   L2  L2-GND        GND plane polygon
   L3  L3-SIG        signal
   L4  L4-SIG        signal
-  L5  L5-VCC3V3     VCC3V3 plane polygon + 8 short tracks
+  L5  L5-VCC3V3     VCC3V3 plane polygon + 7 short tracks
   L6  Bottom Layer  signal/components
 The L2 and L5 Gerbers are positive signal-layer polygon plots, not negative
 plane files.
@@ -216,19 +239,19 @@ Inner copper is 0.5 oz; do not substitute 1 oz without confirming 3/3 mil
 
 HDI CONSTRUCTION, VIA TYPES AND DRILL COUNTS (PcbDoc and drill files agree)
   Span           Type                Hole   Land   Ring    Count  File, tool
-  Top-L2         laser microvia      0.10   0.25   0.075    177  TX6, T01
-  Top-L2         laser microvia      0.15   0.30   0.075    224  TX6, T02
-  L2-L3          laser microvia      0.10   0.25   0.075    125  TX7, T01
-  L2-L3          laser microvia      0.15   0.30   0.075    205  TX7, T02
-  L3-L4          buried, mechanical  0.15   0.27   0.060    311  TX3, T02
+  Top-L2         laser microvia      0.10   0.25   0.075    180  TX6, T01
+  Top-L2         laser microvia      0.15   0.30   0.075    219  TX6, T02
+  L2-L3          laser microvia      0.10   0.25   0.075    128  TX7, T01
+  L2-L3          laser microvia      0.15   0.30   0.075    200  TX7, T02
+  L3-L4          buried, mechanical  0.15   0.27   0.060    309  TX3, T02
   L3-L4          buried, mechanical  0.15   0.30   0.075      4  TX3, T02
   L4-L5          laser microvia      0.10   0.25   0.075     64  TX9, T01
-  L4-L5          laser microvia      0.15   0.30   0.075    242  TX9, T02
-  L5-Bottom      laser microvia      0.10   0.25   0.075     46  TX10, T01
-  L5-Bottom      laser microvia      0.15   0.30   0.075    286  TX10, T02
+  L4-L5          laser microvia      0.15   0.30   0.075    241  TX9, T02
+  L5-Bottom      laser microvia      0.10   0.25   0.075     45  TX10, T01
+  L5-Bottom      laser microvia      0.15   0.30   0.075    289  TX10, T02
   Top-Bottom     plated through via  0.20   0.35   0.075    110  TXT, T03
-  Laser microvias 1369 (0.10 mm: 412, 0.15 mm: 957), buried 315, through 110;
-  1794 via objects in all.
+  Laser microvias 1366 (0.10 mm: 417, 0.15 mm: 949), buried 313, through 110;
+  1789 via objects in all.
 Drill-file hit counts per tool equal the PcbDoc via counts above, matched
 one-to-one by position and hole size. The L3-L4 buried via is a 0.15 mm
 mechanical drill through the 1.065 mm core (aspect ratio about 7.1:1), as on
@@ -249,16 +272,16 @@ PLATED HOLES, PLATED SLOTS AND NON-PLATED HOLES (Top-Bottom)
     2.50 mm  (  2.540,  20.320)  Feather mounting hole
     2.50 mm  ( 48.260,   2.540)  Feather mounting hole
     2.50 mm  ( 48.260,  20.320)  Feather mounting hole
-    The plane pours are pulled back 0.25 mm from all 4 non-plated holes. In
-    the Gerbers each non-plated hole is also a copper flash of exactly the
-    hole size on all six copper layers (no annular ring); drilling the hole
-    non-plated removes it.
+    The plane pours are pulled back 0.40 mm, and tracks, vias and pads at
+    least 0.25 mm, from all 4 non-plated holes (Q5). In the Gerbers each
+    non-plated hole is also a copper flash of exactly the hole size on all six
+    copper layers (no annular ring); drilling the hole non-plated removes it.
 
 TRACK AND SPACE
   Minimum designed track: 0.0762 mm (3 mil), used on Top, L3, L4 and Bottom.
   Clearance rules (all pass DRC):
-    0.127 mm   tracks and vias to the non-plated holes (5 mil)
-    0.25 mm    L2/L5 plane pours to the non-plated holes
+    0.25 mm    tracks, vias and pads to the non-plated holes
+    0.40 mm    L2/L5 plane pours to the non-plated holes
     0.175 mm   L2/L5 plane pours to through vias
     0.20 mm    SDRAM-CLK on L3/L4
     0.10 mm    SDRAM data/address/control nets on L3/L4
@@ -274,15 +297,15 @@ openings are 1:1 (238 x 0.250 x 0.250 in GTS); minimum mask web (DRC rule)
 U1: Q1.
 
 VIA-IN-PAD (FILL AND CAP REQUIRED)
-506 vias have a land that overlaps an SMD pad (506 pad contacts; 0 vias touch
-two pads of the same net). By via type: L5-Bot 0.10/0.25 30, L5-Bot 0.15/0.30
-184, Top-L2 0.10/0.25 160, Top-L2 0.15/0.30 132. Position of the hole: centred
-in the pad 156 (149 U1 balls, C92-2, R108-1, R114-2, R19-1, RESET-3, X1-5,
-X4-2), inside the pad 130, on the pad edge 201, land only 19 (counted per pad
-contact). Every microvia in a pad is copper-filled and capped flat; no through
-via is in a pad (Q8). The complete table (ref, pad, net, side, via type, hole,
-land, XY, position) is in Asar_Feather_VIA_IN_PAD.csv, which is part of this
-package.
+505 vias have a land that overlaps an SMD pad (505 pad contacts; 0 vias touch
+two pads of the same net). By via type: L5-Bot 0.10/0.25 29, L5-Bot 0.15/0.30
+185, Top-L2 0.10/0.25 163, Top-L2 0.15/0.30 128. Position of the hole: centred
+in the pad 159 (149 U1 balls, C92-2, R108-1, R114-2, R136-1, R19-1, R80-1,
+R82-1, RESET-3, X1-5, X4-2), inside the pad 131, on the pad edge 196, land
+only 19 (counted per pad contact). Every microvia in a pad is copper-filled
+and capped flat; no through via is in a pad (Q8). The complete table (ref,
+pad, net, side, via type, hole, land, XY, position) is in
+Asar_Feather_VIA_IN_PAD.csv, which is part of this package.
   Pad contacts per part (type: L=laser 0.15/0.30, l=laser 0.10/0.25, T=through):
      BTN 3L;  C3 1l+1L;  C4 1l+1L;  C5 2L;  C6 2L;  C7 2L;  C8 2L;  C9 2L;
      C12 2L;  C13 2L;  C36 1l+1L;  C37 2L;  C38 1l+1L;  C40 2L;  C80 1L;
@@ -295,23 +318,23 @@ package.
      C137 2L;  C138 2L;  C139 2L;  C140 1L;  C141 1L;  C142 2L;  C143 1L;
      C145 1l+1L;  C146 2L;  C147 1L;  C150 3L;  C151 1L;  C152 2L;  C153 1L;
      C154 1l;  C155 2L;  C156 1L;  C157 1l+1L;  C158 1l+1L;  C159 1l+1L;
-     C161 1l+1L;  C164 2L;  L4 2L;  L5 2L;  L6 1L;  L7 1L;  L8 1L;  LD0 3L;
-     LD1 1L;  LD2 1L;  LD3 2L;  LD4 1L;  LD5 1L;  LD6 1L;  Q1 3L;  R1 3L;
-     R2 1L;  R4 13L;  R5 1L;  R6 2L;  R7 1L;  R11 1L;  R13 2L;  R15 1L;
-     R16 1L;  R17 1L;  R19 2L;  R20 1L;  R21 2L;  R22 2L;  R23 1l+1L;  R24 1L;
-     R25 1L;  R26 2L;  R34 1l+5L;  R35 1L;  R80 1L;  R81 1L;  R82 1L;  R84 1L;
+     C164 2L;  L4 2L;  L5 2L;  L6 1L;  L7 1L;  L8 1L;  LD0 3L;  LD1 1L;
+     LD2 1L;  LD3 2L;  LD4 1L;  LD5 1L;  LD6 1L;  Q1 3L;  R1 3L;  R2 1L;
+     R4 13L;  R5 1L;  R6 2L;  R7 1L;  R11 1L;  R13 2L;  R15 1L;  R16 1L;
+     R17 1L;  R19 2L;  R20 1L;  R21 2L;  R22 2L;  R23 1l+1L;  R24 1L;  R25 1L;
+     R26 2L;  R34 1l+5L;  R35 1L;  R80 1L;  R81 1L;  R82 1L;  R84 1L;
      R86 1l+1L;  R90 2L;  R91 2L;  R92 2L;  R93 2L;  R94 1l+1L;  R96 2L;
      R97 1L;  R98 1L;  R99 2L;  R101 2L;  R102 1l+1L;  R103 1l+2L;  R107 2L;
      R108 2L;  R113 1L;  R114 1L;  R115 1L;  R116 1L;  R117 1L;  R118 1L;
      R136 1L;  RESET 4L;  U1 153l+7L;  U2 29L;  U3 29L;  U4 4L;  U7 1l+2L;
-     U8 2l+15L;  U10 1l+4L;  X1 1l;  X3 5L;  X4 6L;  X5 2l+3L;
+     U8 2l+15L;  U10 4l+2L;  X1 1l;  X3 5L;  X4 6L;  X5 2l+3L;
 
 THROUGH VIAS IN SMD PADS: none (0 of 110 through vias touch an SMD pad).
 
 SOLDER MASK AND VIA TENTING (checked against GTS/GBS)
-Every mask opening sits on a pad (522 Top, 360 Bottom; none on a bare via).
-Vias whose land reaches into a mask opening: Top 293 (Top-L2 293, hole exposed
-290), Bottom 219 (L5-Bot 219, hole exposed 211); all of them are via-in-pad
+Every mask opening sits on a pad (518 Top, 364 Bottom; none on a bare via).
+Vias whose land reaches into a mask opening: Top 292 (Top-L2 292, hole exposed
+289), Bottom 219 (L5-Bot 219, hole exposed 211); all of them are via-in-pad
 vias listed above except the 6 below (6 openings). Every other via is tented
 on both sides.
   Top    Top-L2  VBATT   ( 11.150,  14.725) land overlapped 0.050 mm by the opening of X4-1
@@ -345,7 +368,11 @@ corners. The micro-USB receptacle X1 overhangs the left (x = 0) edge by 0.70
 mm (body) and 1.30 mm (flange) between y 7.3 and 15.6 mm: keep that stretch of
 edge free of tabs and rails (routed gap, at least 2 mm). No tab or V-cut on
 the right short edge between y 15.5 and 20.3 mm either: the 0402 ceramic
-capacitor C11 sits 0.85 mm inside it, perpendicular to the edge.
+capacitor C11 sits 1.20 mm inside it, perpendicular to the edge. Keep the rest
+of the left edge free too: no tab or rail on the left edge from y 7.3 mm to
+the corner at y 20.3 mm. The 0603 ceramic capacitor C168 sits 0.95 mm and the
+0402 ceramic capacitor C161 1.65 mm inside it, both perpendicular to the edge
+(moved there out of the top-left mounting-hole washer area).
 
 FILE MAP
   asar_feather.GTL                       L1 Top copper
@@ -374,7 +401,7 @@ FILE MAP
   Asar_Feather_VIA_IN_PAD.csv            Complete via-in-pad table
 
 FINAL VERIFICATION
-Altium DRC 11/28/2026 9:10:57 AM on asar_feather.PcbDoc:
+Altium DRC 12/2/2026 6:26:24 PM on asar_feather.PcbDoc:
 0 warnings, 0 rule violations, 0 waived (36 rules checked).
 Component Clearance was checked against 3D bodies on every part, and the component-body
 gate passed (no body over another body, or over another part's pad at nominal size).
@@ -382,8 +409,8 @@ Gerbers: metric RS-274X, 0.0001 mm coordinate resolution
 NC drill: metric Excellon 4:4, separate plated / non-plated / slot files
 Every drill hit was matched one-to-one against the PcbDoc via and pad
 positions by tool size (0 missing, 0 extra in every file): TXT 110/28,
-RoundHoles-NP 4, SlotHoles 2, TX3 315, TX6 177/224, TX7 125/205, TX9 64/242,
-TX10 46/286.
+RoundHoles-NP 4, SlotHoles 2, TX3 313, TX6 180/219, TX7 128/200, TX9 64/241,
+TX10 45/289.
 
 This ZIP contains fabrication data only. Assembly BOM, CPL and assembly
 instructions are supplied separately if assembly is quoted.

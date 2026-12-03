@@ -1,0 +1,22 @@
+patched comps: [('R136', 180.0, 'TOP'), ('LD5', 0.0, 'TOP'), ('LD4', 0.0, 'TOP'), ('LD3', 0.0, 'TOP')]
+== (a) body_check model: bodies within r 3.3 of hole A, per side (nominal / max)
+  BASE Top: [(2.1918, 2.1404, 'LD3'), (2.5939, 2.5249, 'LD4'), (2.7013, 2.6842, 'R136')]
+  BASE Bottom: [(2.54, 2.54, 'X2[1-16]')]
+  AFTER Top: [(3.0513, 3.0003, 'LD3'), (3.16, 3.145, 'R136'), (3.3518, 3.2857, 'LD4')]
+  AFTER Bottom: [(2.54, 2.54, 'X2[1-16]')]
+
+== (a) moved parts: body-body (nominal >= 0.10, max no overlap) and body-pad (>= 0.10; >= 0.25 to X1 shell/tabs)
+  Top LD3 nearest: [('pad', 'pad LD4-A Top Layer', 0.45, 0.4), ('pad', 'pad LD4-K Top Layer', 0.45, 0.4), ('pad<-body', 'LD4 over pad LD3-K Top Layer', 0.45, 0.4), ('pad<-body', 'LD4 over pad LD3-A Top Layer', 0.45, 0.4), ('body', 'LD4', 0.5, 0.4)]
+  Top LD4 nearest: [('pad', 'pad LD3-K Top Layer', 0.45, 0.4), ('pad', 'pad LD3-A Top Layer', 0.45, 0.4), ('pad<-body', 'LD3 over pad LD4-A Top Layer', 0.45, 0.4), ('pad<-body', 'LD3 over pad LD4-K Top Layer', 0.45, 0.4), ('body', 'LD3', 0.5, 0.4)]
+  Top LD5 nearest: [('pad<-body', 'R135 over pad LD5-A Top Layer', 0.5636, 0.5434), ('pad', 'pad R135-2 Top Layer', 0.8151, 0.7472), ('body', 'R135', 0.8982, 0.8071), ('pad<-body', 'X1 over pad LD5-A Top Layer', 0.9193, 0.6141)]
+  Top R136 nearest: [('pad', 'pad LD6-A Top Layer', 0.31, 0.295), ('body', 'LD6', 0.36, 0.295), ('pad<-body', 'LD6 over pad R136-2 Top Layer', 0.36, 0.31), ('pad<-body', 'LD6 over pad R136-1 Top Layer', 0.36, 0.31), ('pad', 'pad LD6-K Top Layer', 0.6316, 0.6112)]
+
+== (b) Altium 3D bodies (ComponentBodies6), moved with their parts; Component Clearance 0.254 (X2 pairs 0.05)
+  BASE 3D bodies within r 3.3 of hole A: [(2.1918, 'Top', 'LD3', 0.65), (2.54, 'Bottom', 'X2', 2.7), (2.5939, 'Top', 'LD4', 0.65), (2.7012, 'Top', 'R136', 0.26)]
+  AFTER 3D bodies within r 3.3 of hole A: [(2.54, 'Bottom', 'X2', 2.7), (3.0513, 'Top', 'LD3', 0.65), (3.16, 'Top', 'R136', 0.26)]
+  LD5 (Top): after nearest [(0.8982, 'R135', 0.254)] | base nearest [(0.5501, 'R135'), (0.6441, 'X1')]
+  R136 (Top): after nearest [(0.36, 'LD6', 0.254)] | base nearest [(0.5501, 'LD6')]
+  LD4 (Top): after nearest [(0.5, 'LD3', 0.254), (0.857, 'R135', 0.254)] | base nearest [(0.4799, 'R135'), (0.5, 'LD3')]
+  LD3 (Top): after nearest [(0.5, 'LD4', 0.254)] | base nearest [(0.5, 'LD4')]
+
+CHECK5 findings: none

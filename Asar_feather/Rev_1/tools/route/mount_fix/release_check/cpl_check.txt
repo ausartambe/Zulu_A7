@@ -1,0 +1,26 @@
+CPL rows: 178 (top 48, bottom 130); 2026-11-28: 178
+1. CPL vs model_saved_8a6e6844 pad-extent centres: max deviation 0.00009 mm (X3); side/rotation vs comps_saved_8a6e6844: all agree
+2. rows changed against 2026-11-28: 11
+   C11   (48.95, 17.505, 'Top', 180)          -> (48.6, 17.0, 'Top', 180)
+   C161  (3.35, 17.05, 'Bottom', 0)           -> (2.65, 17.15, 'Bottom', 0)
+   C168  (4.1249, 18.35, 'Bottom', 0)         -> (2.3499, 15.95, 'Bottom', 0)
+   LD3   (5.53, 3.03, 'Top', 0)               -> (6.39, 3.03, 'Top', 0)
+   LD4   (5.53, 4.33, 'Top', 0)               -> (6.39, 4.33, 'Top', 0)
+   LD5   (5.5301, 6.76, 'Top', 0)             -> (6.3901, 6.76, 'Top', 0)
+   R136  (1.98, 5.51, 'Top', 90)              -> (2.28, 5.85, 'Top', 180)
+   R80   (47.4, 4.65, 'Top', 180)             -> (40.85, 3.9, 'Bottom', 90)
+   R82   (49.55, 5.05, 'Top', 90)             -> (38.4, 3.95, 'Bottom', 0)
+   U10   (5.45, 19.0, 'Top', 0)               -> (3.6, 16.7, 'Top', 90)
+   U4    (44.3, 15.6, 'Top', 0)               -> (43.75, 15.6, 'Top', 0)
+   every pad of the 11 moved parts vs its plan TO position (parts.json): max 0.0000 mm; side and rotation as planned
+4. BOM: 73 lines, 2026-11-28: 73
+   item 27 (LD3,LD4): Your Instructions / Notes
+      was: Polarity: cathode = pad K; LD3 K on the EAST side (X 6.33 mm); LD4 K on the EAST side (X 6.33 mm). Follow the drawings' red bar.
+      now: Polarity: cathode = pad K; LD3 K on the EAST side (X 7.19 mm); LD4 K on the EAST side (X 7.19 mm). Follow the drawings' red bar.
+   item 28 (LD5): Your Instructions / Notes
+      was: Polarity: cathode = pad K; LD5 K on the EAST side (X 6.33 mm). Follow the drawings' red bar.
+      now: Polarity: cathode = pad K; LD5 K on the EAST side (X 7.19 mm). Follow the drawings' red bar.
+   item 66 (X1): Your Instructions / Notes
+      was: Top side, mouth overhanging the left (USB) board edge by 0.70 mm (flange 1.30 mm). Place in the LAST (top) reflow. The two shell legs in plated 0.50 x 1.20 mm slots (MH1, MH2) have no paste: hand-solder them with an iron after reflow to full barrel fill, no selective mini-wave (see notes).
+      now: Top side, mouth overhanging the left (USB) board edge by 0.70 mm (flange 1.30 mm). Place in the LAST (top) reflow. The two shell legs in plated 0.50 x 1.20 mm slots (MH1, MH2): pin-in-paste preferred (add their apertures to the top stencil), hand soldering only as the fallback; no selective mini-wave (see notes).
+CPL_CHECK PASS

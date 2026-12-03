@@ -1,0 +1,47 @@
+== Bottom Layer mask
+  pad R80-1 VCC3V3 Bottom Layer (moved) opening: nearest openings [(0.5, 'pad R80-2 N$LD0B Bottom Layer (moved)'), (0.7904, 'pad X2-15 CHAN8 Bottom'), (0.9, 'pad R82-2 N$LD0G Bottom Layer (moved)')]
+  pad R80-2 N$LD0B Bottom Layer (moved) opening: nearest openings [(0.5, 'pad R80-1 VCC3V3 Bottom Layer (moved)'), (0.9, 'pad R82-2 N$LD0G Bottom Layer (moved)'), (0.9962, 'pad X3-G1 GND Bottom')]
+     other-net copper 0.2005 from the opening: track Bottom (39.4500,7.3000)-(43.0750,3.4250) w0.0762
+  pad R82-1 VCC3V3 Bottom Layer (moved) opening: nearest openings [(0.5, 'pad R82-2 N$LD0G Bottom Layer (moved)'), (0.565, 'pad X3-G1 GND Bottom'), (1.1201, 'pad C102-2 GND Bottom')]
+  pad R82-2 N$LD0G Bottom Layer (moved) opening: nearest openings [(0.5, 'pad R82-1 VCC3V3 Bottom Layer (moved)'), (0.565, 'pad X3-G1 GND Bottom'), (0.9, 'pad R80-1 VCC3V3 Bottom Layer (moved)')]
+R80 NAMEON FALSE COMMENTON FALSE
+   own overlay primitives: []
+   own texts: [(33, 'R80', 44.581, 5.96), (33, '33', 47.133, 0.918)]
+R82 NAMEON FALSE COMMENTON FALSE
+   own overlay primitives: []
+   own texts: [(33, 'R82', 46.731, 6.32), (33, '33', 49.283, 1.278)]
+silk near the new (Bottom) site (36.8, 2.4, 41.9, 5.4):
+     BTN arc L33 c(39.975,5.950) r0.100 w0.200 0-360
+     LD0 arc L33 c(37.925,3.225) r0.100 w0.200 0-360
+     text L33 None 'TX' at (41.243,2.519) h0.800 rot0
+     text L33 None 'RX' at (38.703,2.519) h0.800 rot0
+     text L33 None 'MI' at (36.297,2.519) h0.800 rot0
+     text L33 R127 '22' at (35.438,4.059) h1.524 rot0
+     text L33 U3 'U3' at (37.141,5.379) h1.524 rot0
+     text L33 R84 '330' at (37.133,2.528) h1.524 rot0
+     text L33 BTN 'BTN' at (41.791,2.083) h0.800 rot0
+     text L33 BTN 'PTS810' at (40.192,1.250) h1.524 rot0
+     text L34 X3 'X3' at (38.506,3.556) h0.800 rot0
+     text L34 C140 '22uF' at (35.699,4.874) h1.524 rot0
+     text L34 C106 '4.7uF' at (35.224,2.007) h1.524 rot0
+     text L34 C104 '4.7uF' at (35.224,0.607) h1.524 rot0
+     text L34 C102 'C102' at (38.768,4.553) h1.524 rot0
+     text L34 C101 'C101' at (35.060,4.553) h1.524 rot0
+     text L34 C12 '0.1uF' at (36.297,3.382) h1.524 rot0
+silk near the old (Top) site (45.5, 3.0, 50.8, 6.6):
+     X5 track L33 (45.370,7.100)-(45.370,7.500) w0.150
+     X5 track L33 (46.870,6.700)-(48.270,6.700) w0.150
+     text L33 None 'D4' at (43.783,2.519) h0.800 rot0
+     text L33 X5 'STEMMA QT, I2C' at (44.932,4.988) h1.524 rot0
+     text L33 R82 'R82' at (46.731,6.320) h1.524 rot0
+     text L33 R82 '33' at (49.283,1.278) h1.524 rot0
+     text L33 R81 'R81' at (45.089,7.070) h1.524 rot0
+     text L33 R81 '330' at (47.133,2.028) h1.524 rot0
+     text L33 R80 'R80' at (44.581,5.960) h1.524 rot0
+     text L34 X3 'DM3D-SF' at (49.934,2.350) h1.524 rot0
+pad R80-1 VCC3V3 Bottom Layer (moved): nearest Bottom-overlay primitive 9.0000 from its mask opening (None)
+pad R80-2 N$LD0B Bottom Layer (moved): nearest Bottom-overlay primitive 9.0000 from its mask opening (None)
+pad R82-1 VCC3V3 Bottom Layer (moved): nearest Bottom-overlay primitive 9.0000 from its mask opening (None)
+pad R82-2 N$LD0G Bottom Layer (moved): nearest Bottom-overlay primitive 9.0000 from its mask opening (None)
+WARNS: ["Bottom text 'X3' at 2.363 from pad R80-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'C102' at 2.456 from pad R80-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'X3' at 2.546 from pad R80-2 N$LD0B Bottom Layer (moved) centre (check box)", "Bottom text 'C104' at 2.511 from pad R80-2 N$LD0B Bottom Layer (moved) centre (check box)", "Bottom text 'C102' at 2.082 from pad R80-2 N$LD0B Bottom Layer (moved) centre (check box)", "Bottom text 'X3' at 0.853 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text '22uF' at 2.249 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'C104' at 2.247 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'C103' at 2.962 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'C102' at 1.183 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'C101' at 2.757 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text '0.1uF' at 1.560 from pad R82-1 VCC3V3 Bottom Layer (moved) centre (check box)", "Bottom text 'X3' at 0.671 from pad R82-2 N$LD0G Bottom Layer (moved) centre (check box)", "Bottom text 'C104' at 2.023 from pad R82-2 N$LD0G Bottom Layer (moved) centre (check box)", "Bottom text 'C102' at 0.666 from pad R82-2 N$LD0G Bottom Layer (moved) centre (check box)", "Bottom text '0.1uF' at 2.811 from pad R82-2 N$LD0G Bottom Layer (moved) centre (check box)"]
+STEP6 PASS

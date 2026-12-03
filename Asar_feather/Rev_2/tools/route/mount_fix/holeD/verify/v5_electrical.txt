@@ -1,0 +1,44 @@
+== 5a per changed net: track length (all layers) and vias
+  FLASH-D02  tracks 32.186 -> 32.048 mm (-0.138), vias 14 -> 14
+      base {'Top-Bot': 2, 'L5--Bot': 4, 'L4--L5-': 4, 'L3--L4-': 2, 'L2--L3-': 1, 'Top-L2-': 1} {'Top Layer': 0.64, 'L3-SIG': 10.675, 'L4-SIG': 10.967, 'Bottom Layer': 9.903}
+      plcd {'Top-Bot': 2, 'L5--Bot': 4, 'L4--L5-': 4, 'L3--L4-': 2, 'L2--L3-': 1, 'Top-L2-': 1} {'Top Layer': 1.054, 'L3-SIG': 10.675, 'L4-SIG': 10.415, 'Bottom Layer': 9.903}
+  FPGA-CCLK  tracks 31.863 -> 31.671 mm (-0.192), vias 8 -> 8
+      base {'L2--L3-': 4, 'Top-L2-': 4} {'Top Layer': 21.209, 'L3-SIG': 10.654}
+      plcd {'L2--L3-': 4, 'Top-L2-': 4} {'Top Layer': 20.72, 'L3-SIG': 10.951}
+  GND        tracks 90.034 -> 90.468 mm, vias 387 -> 387
+  VCC3V3     tracks 7.593 -> 7.884 mm, vias 299 -> 299
+== 5b tracks ending in a moved pad (end position inside the pad; how far the track runs past the pad edge)
+  base   U4-8 [VCC3V3] <- track w0.400 (47.150,17.505) inside, cap past the edge 0.000 / (48.300,17.505) outside
+  base   U4-7 [FLASH-D03] <- track w0.076 (46.725,16.050) inside, cap past the edge 0.000 / (46.750,16.050) inside, cap past the edge 0.000
+  base   U4-6 [FPGA-CCLK] <- track w0.076 (46.075,14.100) outside / (46.750,14.775) inside, cap past the edge 0.000
+  base   U4-5 [FLASH-D00] <- track w0.076 (45.700,12.525) outside / (46.750,13.500) inside, cap past the edge 0.000
+  base   U4-3 [FLASH-D02] <- track w0.076 (40.695,14.750) outside / (40.988,14.753) inside, cap past the edge 0.000
+  base   U4-2 [FLASH-D01] <- track w0.076 (41.025,16.050) inside, cap past the edge 0.000 / (41.050,16.050) inside, cap past the edge 0.000
+  base   U4-1 [FLASH-CS#] <- track w0.076 (40.175,18.000) outside / (41.050,17.700) inside, cap past the edge 0.000
+  base   C11-1 [GND] <- track w0.400 (49.600,17.505) inside, cap past the edge 0.000 / (49.600,18.350) outside
+  base   C11-2 [VCC3V3] <- track w0.400 (47.150,17.505) outside / (48.300,17.505) inside, cap past the edge 0.000
+  placed U4-8 [VCC3V3] <- track w0.400 (46.600,17.505) inside, cap past the edge 0.000 / (47.950,17.000) outside
+  placed U4-7 [FLASH-D03] <- track w0.076 (46.725,16.050) inside, cap past the edge 0.000 / (46.750,16.050) inside, cap past the edge 0.000
+  placed U4-6 [FPGA-CCLK] <- track w0.076 (45.750,14.100) outside / (46.600,14.950) inside, cap past the edge 0.000
+  placed U4-5 [FLASH-D00] <- track w0.076 (45.700,12.525) outside / (46.750,13.500) inside, cap past the edge 0.000
+  placed U4-3 [FLASH-D02] <- track w0.076 (40.335,14.331) outside / (40.835,14.831) inside, cap past the edge 0.000
+  placed U4-2 [FLASH-D01] <- track w0.076 (41.025,16.050) inside, cap past the edge 0.000 / (41.050,16.050) inside, cap past the edge 0.000
+  placed U4-1 [FLASH-CS#] <- track w0.076 (40.175,18.000) outside / (41.050,17.700) inside, cap past the edge 0.000
+  placed C11-1 [GND] <- track w0.400 (49.250,17.000) inside, cap past the edge 0.000 / (49.250,16.250) outside
+  placed C11-2 [VCC3V3] <- track w0.400 (46.600,17.505) outside / (47.950,17.000) inside, cap past the edge 0.000
+== 5c C11 bypass geometry
+  base   C11-2 centre (48.300,17.505) to U4-8 centre 1.150 mm; C11-1 GND vias [(49.6, 18.35, 0.845)]; U4-4 GND vias [(41.05, 13.5)]; plane hop C11 GND via -> U4-4 via 9.830 mm; C11 centre -> U4-8 1.800
+         C11-1 [GND]: tracks leaving [(0.4, 'GND')], vias touching 0
+         C11-2 [VCC3V3]: tracks leaving [(0.4, 'VCC3V3')], vias touching 0
+  placed C11-2 centre (47.950,17.000) to U4-8 centre 1.441 mm; C11-1 GND vias [(49.25, 16.25, 0.75)]; U4-4 GND vias [(41.05, 13.5)]; plane hop C11 GND via -> U4-4 via 8.649 mm; C11 centre -> U4-8 2.063
+         C11-1 [GND]: tracks leaving [(0.4, 'GND')], vias touching 0
+         C11-2 [VCC3V3]: tracks leaving [(0.4, 'VCC3V3')], vias touching 0
+== 5d 3D bodies within 3.2 mm of hole D (48.26, 20.32)
+  U4   proj 0 h0.80: 2.6849  (moved)
+  X3   proj 1 h1.55: 2.9400
+  X2   proj 1 h2.70: 2.5400
+  C11  proj 0 h0.65: 3.0700  (moved)
+== 5e interaction with the hole A / B / C plans (same base)
+  holeA: 10 tracks / 11 vias added, region x 1.98..8.15 y 2.67..6.76; duplicate removals with hole D 0; parts also moved by D []; close new-new []
+  holeB: 21 tracks / 17 vias added, region x 0.60..8.36 y 13.82..21.62; duplicate removals with hole D 0; parts also moved by D []; close new-new []
+  holeC: 6 tracks / 4 vias added, region x 37.75..40.85 y 3.25..5.17; duplicate removals with hole D 0; parts also moved by D []; close new-new []

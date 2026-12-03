@@ -1,0 +1,15 @@
+# Apply by hand or with "git apply --ignore-whitespace"; the target file is CRLF, keep it CRLF.
+--- a/Rev_2/fabrication/Asar_Feather_PCBWay_FAB_NOTES.txt
++++ b/Rev_2/fabrication/Asar_Feather_PCBWay_FAB_NOTES.txt
+@@ -401,6 +401,11 @@
+ edge free of tabs and rails (routed gap, at least 2 mm). No tab or V-cut on
+ the right short edge between y 15.5 and 20.3 mm either: the 0402 ceramic
+ capacitor C11 sits 0.85 mm inside it, perpendicular to the edge.
++Keep the rest of the left edge free too: no tab or rail on the left edge
++from y 7.3 mm to the corner at y 20.3 mm. The 0603 ceramic capacitor C168
++sits 0.95 mm and the 0402 ceramic capacitor C161 1.65 mm inside it, both
++perpendicular to the edge (moved there out of the top-left mounting-hole
++washer area).
+ 
+ FILE MAP
+   asar_feather.GTL                       L1 Top copper

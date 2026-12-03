@@ -1,0 +1,181 @@
+== new copper of sensitive nets: neighbours within 0.35 (same layer) / 0.25 plan view (adjacent layers)
+  track EE-CS L3 (4.8500,15.9500)-(5.2500,15.5500) w0.0762
+       (0.012, 'L4', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L4-L5', '')
+       (0.124, 'L4', 'track PWR_CLPROG L4 (4.1000,15.9500)-(4.6500,15.9500) w0.0762', '')
+       (0.13, 'L4', 'via PWR_CLPROG (5.3000,15.9500) 0.30/0.15 L4-L5', '')
+       (0.242, 'L4', 'track PWR_CLPROG L4 (5.3000,15.9500)-(5.5250,16.1750) w0.0762', '')
+  track EE-CS L3 (5.2500,15.5500)-(5.5250,15.5500) w0.0762
+       (0.212, 'L4', 'via PWR_CLPROG (5.3000,15.9500) 0.30/0.15 L4-L5', '')
+  track EE-CLK L3 (5.2500,16.4500)-(7.0000,16.4500) w0.0762
+       (-0.076, 'L4', 'track PWR_CLPROG L4 (5.5250,16.3750)-(5.6000,16.4500) w0.0762', '')
+       (-0.076, 'L4', 'track PWR_CLPROG L4 (5.6000,16.4500)-(7.5500,16.4500) w0.0762', '')
+       (-0.001, 'L4', 'track PWR_CLPROG L4 (5.5250,16.2500)-(5.5250,16.3750) w0.0762', '')
+       (0.124, 'L4', 'track PWR_CLPROG L4 (5.5250,16.1750)-(5.5250,16.2500) w0.0762', '')
+       (0.187, 'L3', 'via GND (5.9500,16.0500) 0.35/0.20 Top-Bot', '')
+       (0.187, 'L4', 'via GND (5.9500,16.0500) 0.35/0.20 Top-Bot', '')
+  track EE-DATA L3 (4.8500,16.9500)-(5.4500,16.9500) w0.0762
+       (0.337, 'L3', 'via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3', 'CLOCK')
+       (0.337, 'L3', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3', '')
+  track EE-DATA L3 (5.4500,16.9500)-(5.8000,17.3000) w0.0762
+       (0.174, 'L3', 'track EE-DATA-DO L3 (5.3500,17.5500)-(6.2250,17.5500) w0.0762', '')
+       (0.332, 'L3', 'via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3', '')
+  track EE-DATA-DO L3 (5.3500,17.5500)-(6.2250,17.5500) w0.0762
+       (0.174, 'L3', 'track EE-DATA L3 (5.4500,16.9500)-(5.8000,17.3000) w0.0762', '')
+       (0.174, 'L3', 'track EE-DATA L3 (5.8000,17.3000)-(7.9500,17.3000) w0.0762', '')
+  track VU Bot (3.9500,13.8250)-(3.9500,15.2000) w0.4000
+       (0.12, 'Bot', 'pad C168-2 PWR_FB1 Bot', '')
+       (0.15, 'Bot', 'pad U7-2 GND Bot', '')
+       (0.15, 'Bot', 'pad U7-3 EN Bot', '')
+       (0.242, 'Bot', 'via GND (4.4000,13.4800) 0.25/0.10 L5-Bot', '')
+       (0.242, 'L5', 'via GND (4.4000,13.4800) 0.25/0.10 L4-L5', '')
+       (0.242, 'L5', 'via GND (4.4000,13.4800) 0.25/0.10 L5-Bot', '')
+  track VU Bot (3.9500,15.2000)-(5.6500,15.2000) w0.2500
+       (0.125, 'Bot', 'pad R103-1 PWR_CLPROG Bot', '')
+       (0.125, 'Bot', 'pad U7-3 EN Bot', '')
+       (0.125, 'Bot', 'via EN (5.2750,14.8000) 0.30/0.15 L5-Bot', '')
+       (0.125, 'L5', 'via EN (5.2750,14.8000) 0.30/0.15 L4-L5', '')
+       (0.125, 'L5', 'via EN (5.2750,14.8000) 0.30/0.15 L5-Bot', '')
+       (0.195, 'Bot', 'pad C168-2 PWR_FB1 Bot', '')
+  track VU Bot (5.6500,15.2000)-(6.0000,15.5500) w0.2500
+       (0.193, 'Bot', 'pad R103-1 PWR_CLPROG Bot', '')
+       (0.202, 'Bot', 'via GND (5.9500,16.0500) 0.35/0.20 Top-Bot', '')
+       (0.202, 'L5', 'via GND (5.9500,16.0500) 0.35/0.20 Top-Bot', '')
+       (0.229, 'Bot', 'pad U7-3 EN Bot', '')
+       (0.273, 'Bot', 'via EN (5.2750,14.8000) 0.30/0.15 L5-Bot', '')
+       (0.275, 'Bot', 'track GND Bot (5.9500,16.0500)-(7.7500,16.0500) w0.2000', '')
+  track VU Bot (6.0000,15.5500)-(8.2500,15.5500) w0.3000
+       (0.177, 'Bot', 'via GND (5.9500,16.0500) 0.35/0.20 Top-Bot', '')
+       (0.177, 'L5', 'via GND (5.9500,16.0500) 0.35/0.20 Top-Bot', '')
+       (0.225, 'Bot', 'pad U8-2 PWR_CLPROG Bot', '')
+       (0.25, 'Bot', 'track GND Bot (5.9500,16.0500)-(7.7500,16.0500) w0.2000', '')
+       (0.25, 'Bot', 'track GND Bot (7.7500,16.0500)-(7.9700,16.2700) w0.2000', '')
+  track VU Bot (8.2500,15.5500)-(8.3000,15.6000) w0.3000
+       (0.175, 'Bot', 'pad U8-2 PWR_CLPROG Bot', '')
+       (0.317, 'Bot', 'via PWR_CLPROG (8.6250,16.1250) 0.30/0.15 L5-Bot', '')
+  track PWR_FB1 Bot (3.5000,15.9500)-(4.3000,15.9500) w0.0762
+       (0.162, 'Bot', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L5-Bot', '')
+       (0.162, 'L5', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L4-L5', '')
+       (0.162, 'L5', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L5-Bot', '')
+       (0.212, 'Bot', 'pad R103-1 PWR_CLPROG Bot', '')
+  track PWR_FB1 Bot (4.3000,15.9500)-(4.3000,17.7500) w0.0762
+       (0.162, 'Bot', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L5-Bot', '')
+       (0.162, 'L5', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L4-L5', '')
+       (0.162, 'L5', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L5-Bot', '')
+       (0.187, 'Bot', 'via PWR_CLPROG (3.9250,16.6750) 0.30/0.15 L5-Bot', '')
+       (0.187, 'L5', 'via PWR_CLPROG (3.9250,16.6750) 0.30/0.15 L4-L5', '')
+       (0.187, 'L5', 'via PWR_CLPROG (3.9250,16.6750) 0.30/0.15 L5-Bot', '')
+  track PWR_CLPROG Bot (3.5000,16.9000)-(3.7000,16.7000) w0.0762
+       (0.212, 'Bot', 'pad C168-2 PWR_FB1 Bot', '')
+  track PWR_CLPROG Bot (3.7000,16.7000)-(3.9250,16.7000) w0.0762
+       (0.212, 'Bot', 'pad C168-2 PWR_FB1 Bot', '')
+       (0.299, 'Bot', 'track PWR_FB1 Bot (4.3000,15.9500)-(4.3000,17.7500) w0.0762', '')
+  track PWR_FB3 Bot (6.5500,21.6250)-(7.0500,21.6250) w0.0762
+       (0.312, 'Bot', 'pad C148-1 GND Bot', '')
+       (0.312, 'Bot', 'via VCC3V3 (6.9500,22.1250) 0.30/0.15 L5-Bot', '')
+       (0.344, 'Bot', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+  track PWR_FB3 L4 (6.5500,21.6250)-(5.1500,20.2250) w0.0762
+       (0.112, 'L3', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.112, 'L4', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.112, 'L5', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+  track PWR_FB3 L4 (5.1500,20.2250)-(5.1500,19.4500) w0.0762
+       (0.112, 'L4', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L4-L5', '')
+       (0.112, 'L5', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L4-L5', '')
+       (0.112, 'L5', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L5-Bot', '')
+       (0.224, 'L4', 'track PWR_VC3 L4 (5.4500,19.7500)-(8.3250,19.1250) w0.0762', '')
+  track PWR_FB3 L4 (5.1500,19.4500)-(5.4500,19.1500) w0.0762
+       (0.236, 'L4', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L4-L5', '')
+       (0.236, 'L5', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L4-L5', '')
+       (0.236, 'L5', 'via PWR_VC3 (5.4500,19.7500) 0.30/0.15 L5-Bot', '')
+       (0.348, 'L4', 'track PWR_VC3 L4 (5.4500,19.7500)-(8.3250,19.1250) w0.0762', '')
+  via EE-CS (4.8500,15.9500) 0.25/0.10 Top-L2
+       (0.25, 'Top', 'pad U10-2 EE-CLK Top', 'CLOCK')
+  via EE-CS (4.8500,15.9500) 0.25/0.10 L2-L3
+       (-0.075, 'L4', 'via PWR_CLPROG (4.6500,15.9500) 0.30/0.15 L4-L5', '')
+       (0.037, 'L4', 'track PWR_CLPROG L4 (4.1000,15.9500)-(4.6500,15.9500) w0.0762', '')
+       (0.175, 'L4', 'via PWR_CLPROG (5.3000,15.9500) 0.30/0.15 L4-L5', '')
+  via EE-CLK (5.2500,16.4500) 0.25/0.10 Top-L2
+       (0.25, 'Top', 'pad U10-1 EE-CS Top', '')
+       (0.25, 'Top', 'pad U10-3 EE-DATA Top', '')
+  via EE-CLK (5.2500,16.4500) 0.25/0.10 L2-L3
+       (0.122, 'L4', 'track PWR_CLPROG L4 (5.5250,16.2500)-(5.5250,16.3750) w0.0762', '')
+       (0.122, 'L4', 'track PWR_CLPROG L4 (5.5250,16.3750)-(5.6000,16.4500) w0.0762', '')
+       (0.177, 'L4', 'track PWR_CLPROG L4 (5.5250,16.1750)-(5.5250,16.2500) w0.0762', '')
+       (0.187, 'L4', 'track PWR_CLPROG L4 (5.6000,16.4500)-(7.5500,16.4500) w0.0762', '')
+       (0.226, 'L4', 'track PWR_CLPROG L4 (5.3000,15.9500)-(5.5250,16.1750) w0.0762', '')
+       (0.227, 'L4', 'via PWR_CLPROG (5.3000,15.9500) 0.30/0.15 L4-L5', '')
+  via EE-DATA (4.8500,16.9500) 0.25/0.10 Top-L2
+       (0.25, 'Top', 'pad U10-2 EE-CLK Top', 'CLOCK')
+       (0.25, 'Top', 'pad U10-4 EE-DATA-DO Top', '')
+  via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 Top-L2
+       (0.25, 'Top', 'pad U10-3 EE-DATA Top', '')
+  via EE-DATA-DO (5.2500,17.4500) 0.25/0.10 L2-L3
+       (0.332, 'L3', 'track EE-DATA L3 (5.4500,16.9500)-(5.8000,17.3000) w0.0762', '')
+       (0.337, 'L3', 'track EE-DATA L3 (4.8500,16.9500)-(5.4500,16.9500) w0.0762', '')
+  via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L5-Bot
+       (0.2, 'Bot', 'pad C148-1 GND Bot', '')
+       (0.232, 'Bot', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L4', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L5', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+  via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L5-Bot
+       (0.2, 'Bot', 'pad C148-1 GND Bot', '')
+       (0.232, 'Bot', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L5', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.257, 'Bot', 'track GND Bot (6.0000,21.1250)-(6.0000,21.5350) w0.3000', '')
+       (0.34, 'Bot', 'via VCC3V3 (6.9500,22.1250) 0.30/0.15 L5-Bot', '')
+  via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L4-L5
+       (0.232, 'L3', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L4', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L5', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+  via PWR_FB3 (6.5500,21.6250) 0.30/0.15 L4-L5
+       (0.2, 'Bot', 'pad C148-1 GND Bot', '')
+       (0.232, 'Bot', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L4', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+       (0.232, 'L5', 'via GND (6.0000,21.5350) 0.35/0.20 Top-Bot', '')
+
+== switch-node / clock proximity (same or adjacent layer), base -> after
+  PWR_FB3     SW   base (0.266, 'pad R116-1 PWR_FB3 Bot', 'pad U7-5 NetL3_1 Bot')
+              after (0.266, 'pad R116-1 PWR_FB3 Bot', 'pad U7-5 NetL3_1 Bot')
+  PWR_VC3     SW   base (0.247, 'pad U8-8 PWR_VC3 Bot', 'pad U8-9 PWR_SWAB3 Bot')
+              after (0.247, 'pad U8-8 PWR_VC3 Bot', 'pad U8-9 PWR_SWAB3 Bot')
+  PWR_FB1     SW   base (0.287, 'pad C168-2 PWR_FB1 Bot', 'pad L9-1 PWR_SW1 Bot')
+              after (0.391, 'pad U8-6 PWR_FB1 Bot', 'pad L9-1 PWR_SW1 Bot')
+  PWR_CLPROG  SW   base (0.442, 'pad U8-2 PWR_CLPROG Bot', 'pad L9-1 PWR_SW1 Bot')
+              after (0.442, 'pad U8-2 PWR_CLPROG Bot', 'pad L9-1 PWR_SW1 Bot')
+  EE-DATA     SW   base (9, '', '')
+              after (9, '', '')
+  EE-DATA-DO  SW   base (9, '', '')
+              after (9, '', '')
+  EE-CS       SW   base (0.348, 'pad R98-1 EE-CS Bot', 'pad U7-5 NetL3_1 Bot')
+              after (0.348, 'pad R98-1 EE-CS Bot', 'pad U7-5 NetL3_1 Bot')
+  PWR_FB3     CLK  base (0.23, 'via PWR_FB3 (9.1250,14.1750) 0.27/0.15 L3-L4', 'via EE-CLK (8.6750,14.4250) 0.30/0.15 L2-L3')
+              after (0.23, 'via PWR_FB3 (9.1250,14.1750) 0.27/0.15 L3-L4', 'via EE-CLK (8.6750,14.4250) 0.30/0.15 L2-L3')
+
+== centreline paths (same-net copper graph, no plane hops), base -> after
+  PWR_FB3    R115-2 -> C164-1: 4.27 -> 3.804
+  PWR_FB3    R115-2 -> U8-7: 7.607 -> 6.891
+  PWR_FB1    C168-2 -> L9-2: 2.237 -> 6.206
+  PWR_FB1    C168-2 -> U8-6: 4.645 -> 8.614
+  VU         C149-2 -> U8-1: 10.276 -> 6.932
+  VU         C148-2 -> U8-5: 4.394 -> 4.394
+  PWR_CLPROG C161-2 -> R103-1: 2.111 -> 2.581
+  PWR_CLPROG C161-2 -> U8-2: 6.704 -> 7.175
+  EE-CS      U10-1 -> ['R98-1: 7.929 -> 6.776', 'U2-63: 9.522 -> 8.369']
+  EE-CLK     U10-2 -> ['R96-1: 7.604 -> 7.329', 'U2-62: 9.281 -> 9.006']
+  EE-DATA    U10-3 -> ['U2-61: 10.98 -> 12.006', 'R101-2: 19.501 -> 20.527']
+  EE-DATA-DO U10-4 -> ['R101-1: 18.724 -> 19.88', 'R97-1: 20.123 -> 21.279']
+
+== moved passives: copper leaving each pad (tombstone balance), after
+  C161-2 PWR_CLPROG: [('track', 0.076, 'track PWR_CLPROG Bot (3.5000,16.9000)-(3.7000,16.7000) w0.0762')]
+  C161-1 GND: [('track', 0.2, 'track GND Bot (1.2000,17.1500)-(1.8000,17.1500) w0.2000')]
+  C168-1 GND: [('track', 0.2, 'track GND Bot (0.6000,15.9500)-(1.2000,15.9500) w0.2000')]
+  C168-2 PWR_FB1: [('track', 0.076, 'track PWR_FB1 Bot (3.5000,15.9500)-(4.3000,15.9500) w0.0762')]
+
+== orientation vs radius from hole B, pad / body r
+  base  C161  centre (3.350,17.050) long axis vs radius 76.1 deg (tangential), pad r 2.820
+  base  C168  centre (4.125,18.310) long axis vs radius 51.7 deg (oblique), pad r 1.521
+  base  C148  centre (6.925,20.775) long axis vs radius 5.9 deg (RADIAL), pad r 2.985
+  base  C164  centre (5.375,19.550) long axis vs radius 74.8 deg (tangential), pad r 2.704
+  after C161  centre (2.650,17.150) long axis vs radius 88.0 deg (tangential), pad r 2.727
+  after C168  centre (2.350,15.950) long axis vs radius 87.5 deg (tangential), pad r 3.872
+  after C148  centre (6.925,20.775) long axis vs radius 5.9 deg (RADIAL), pad r 2.985
+  after C164  centre (5.375,19.550) long axis vs radius 74.8 deg (tangential), pad r 2.704

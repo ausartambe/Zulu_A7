@@ -1,0 +1,17 @@
+BASE: nets 176, nets with >1 island 1 [('', 60)]; floating groups 0; shorts 0; dangling ends 0; pour links {'L2-GND': 229, 'L5-VCC3V3': 132}
+AFTER: nets 176, nets with >1 island 1 [('', 60)]; floating groups 0; shorts 0; dangling ends 0; pour links {'L2-GND': 229, 'L5-VCC3V3': 132}
+
+  net GND            islands base 1 after 1
+  net LD4_A          islands base 1 after 1
+  net NetLD5_A       islands base 1 after 1
+  net NetLD6_A       islands base 1 after 1
+  net PWR_CHRG       islands base 1 after 1
+  net PWR_PGOODALL   islands base 1 after 1
+  net VCC3V3         islands base 1 after 1
+  net VU             islands base 1 after 1
+nets with more islands after than base: {}
+new floating groups: []
+new dangling ends: []
+new shorts: []
+pad net table identical: True 876
+CHECK3 PASS (pour_after.json used: True)

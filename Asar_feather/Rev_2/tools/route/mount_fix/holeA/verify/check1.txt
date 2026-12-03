@@ -1,0 +1,55 @@
+remove track PWR_PGOODALL   Top Layer    w0.0762 (4.9500,3.3750)-(4.9500,3.4000): exact 1 key 1 kc 1
+remove track PWR_PGOODALL   L3-SIG       w0.0762 (4.9500,3.4000)-(4.9500,5.1750): exact 1 key 1 kc 1
+remove track PWR_PGOODALL   L3-SIG       w0.0762 (4.9500,5.1750)-(5.3250,5.5500): exact 1 key 1 kc 1
+remove track PWR_CHRG       Top Layer    w0.0762 (5.9750,4.6750)-(5.9750,4.7000): exact 1 key 1 kc 1
+remove track PWR_CHRG       L3-SIG       w0.0762 (5.5250,6.4750)-(5.9750,4.7000): exact 1 key 1 kc 1
+remove track LD4_A          Top Layer    w0.0762 (5.0750,4.6750)-(5.1000,4.7000): exact 1 key 1 kc 1
+remove track LD4_A          Top Layer    w0.0762 (5.1000,4.7000)-(5.4250,4.7000): exact 1 key 1 kc 1
+remove track LD4_A          Top Layer    w0.0762 (5.4250,4.7000)-(5.8500,5.1250): exact 1 key 1 kc 1
+remove track LD4_A          Top Layer    w0.0762 (5.8500,5.1250)-(6.3250,5.1250): exact 1 key 1 kc 1
+remove track NetLD5_A       Top Layer    w0.0762 (4.7300,5.8100)-(4.7300,6.7600): exact 1 key 1 kc 1
+remove track NetLD6_A       Top Layer    w0.0762 (1.9800,5.8100)-(1.9800,6.7600): exact 1 key 1 kc 1
+remove track VU             L3-SIG       w0.2500 (7.4900,4.1500)-(7.6500,4.8250): exact 1 key 1 kc 1
+remove track VU             L5-VCC3V3    w0.2500 (7.4900,4.1500)-(7.6500,4.8250): exact 1 key 1 kc 1
+remove via PWR_PGOODALL   (4.9500,3.4000) 0.30/0.15 L2-GND-L3-SIG: exact 1 key 1
+remove via PWR_PGOODALL   (4.9500,3.4000) 0.30/0.15 Top Layer-L2-GND: exact 1 key 1
+remove via GND            (5.9750,2.6750) 0.30/0.15 Top Layer-L2-GND: exact 1 key 1
+remove via PWR_CHRG       (5.9750,4.7000) 0.30/0.15 L2-GND-L3-SIG: exact 1 key 1
+remove via PWR_CHRG       (5.9750,4.7000) 0.30/0.15 Top Layer-L2-GND: exact 1 key 1
+remove via GND            (5.9750,6.4000) 0.30/0.15 Top Layer-L2-GND: exact 1 key 1
+remove via VCC3V3         (1.8750,5.1000) 0.30/0.15 L4-SIG-L5-VCC3V3: exact 1 key 1
+remove via VCC3V3         (1.8750,5.1000) 0.27/0.15 L3-SIG-L4-SIG: exact 1 key 1
+remove via VCC3V3         (1.8750,5.1000) 0.30/0.15 L2-GND-L3-SIG: exact 1 key 1
+remove via VCC3V3         (1.8750,5.1000) 0.30/0.15 Top Layer-L2-GND: exact 1 key 1
+remove via VU             (7.6500,4.8250) 0.35/0.20 Top Layer-Bottom Layer: exact 1 key 1
+
+tracks (not removed) touching a removed via position or a moved pad centre in the base:
+  track ('VU', 'Bottom Layer', 0.4, ((5.6, 6.225), (7.65, 4.825))) end (7.65, 4.825) touches removed via ('VU', 7.65, 4.825, 0.35, 0.2, ('Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer'))
+
+LD3-A from (4.7299,3.0300) base (4.7299,3.0300) kc (4.72990,3.03000) rot kc 0 OK
+LD3-K from (6.3301,3.0300) base (6.3301,3.0300) kc (6.33010,3.03000) rot kc 0 OK
+   kc footprint LD3 pos (5.53000,3.03000) rot 0.0 side Top; parts.json from rot 0 layer Top
+   rigid check LD3-K: expected (7.1901,3.0300) to (7.1901,3.0300) err 0.00000
+LD4-A from (4.7299,4.3300) base (4.7299,4.3300) kc (4.72990,4.33000) rot kc 0 OK
+LD4-K from (6.3301,4.3300) base (6.3301,4.3300) kc (6.33010,4.33000) rot kc 0 OK
+   kc footprint LD4 pos (5.53000,4.33000) rot 0.0 side Top; parts.json from rot 0 layer Top
+   rigid check LD4-K: expected (7.1901,4.3300) to (7.1901,4.3300) err 0.00000
+LD5-A from (4.7300,6.7600) base (4.7300,6.7600) kc (4.73000,6.76000) rot kc 0 OK
+LD5-K from (6.3302,6.7600) base (6.3302,6.7600) kc (6.33020,6.76000) rot kc 0 OK
+   kc footprint LD5 pos (5.53010,6.76000) rot 0.0 side Top; parts.json from rot 0 layer Top
+   rigid check LD5-K: expected (7.1902,6.7600) to (7.1902,6.7600) err 0.00000
+R136-1 from (1.9800,5.2100) base (1.9800,5.2100) kc (1.98000,5.21000) rot kc 90 OK
+R136-2 from (1.9800,5.8100) base (1.9800,5.8100) kc (1.98000,5.80995) rot kc 90 OK
+   kc footprint R136 pos (1.98000,5.50997) rot 90.0 side Top; parts.json from rot 90 layer Top
+   rigid check R136-2: expected (1.9800,5.8500) to (1.9800,5.8500) err 0.00000
+   origin from (1.9800,5.5100) kc (1.98000,5.50997); to (2.2800,5.8500)
+   about-origin check R136-1 err 0.00000
+   about-origin check R136-2 err 0.00000
+
+model_parts pads: mine vs designer: only mine 0, only designer 0
+model_parts tracks/vias identical to base: True True True
+model_placed: tracks only mine 0 only designer 0; vias only mine 0 only designer 0; pads diff 0/0; planes same True
+counts: base tracks 4763 vias 1781 -> placed tracks 4760 vias 1781
+plan duplicate tracks [] duplicate vias []
+
+CHECK1 PASS []

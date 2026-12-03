@@ -9,3 +9,5 @@ Project Outputs for */
 # pre-edit copies (mark_microvias.py backups, hand backups); git history replaces them
 *.pre-microvia*
 backups/
+# local secrets (2026-12-03): the token digests of tools/route/mount_fix/release_check/leak_scan.py; never commit
+leak_scan_secrets.sha256

@@ -1,0 +1,19 @@
+==================== Rev 1
+[base ] nets 159 | split nets 0 | floating groups 0 | shorts 0 | dangling track ends 1 | vias touching < 2 things 0
+[after] nets 159 | split nets 0 | floating groups 0 | shorts 0 | dangling track ends 1 | vias touching < 2 things 0
+ split: base {} | after {}
+ floating: base 0 after 0 | NEW: [] | gone: []
+ shorts: base 0 after 0 | NEW: [] | gone: []
+ dang: base 1 after 1 | NEW: [] | gone: []
+ lonely: base 0 after 0 | NEW: [] | gone: []
+ pad->net map identical: True 845
+  net EE-CLK       islands 1, pads per island [3]
+  net EE-CS        islands 1, pads per island [3]
+  net EE-DATA      islands 1, pads per island [3]
+  net EE-DATA-DO   islands 1, pads per island [3]
+  net GND          islands 1, pads per island [234]
+  net PWR_CLPROG   islands 1, pads per island [3]
+  net PWR_FB1      islands 1, pads per island [3]
+  net PWR_FB3      islands 1, pads per island [6]
+  net VCC3V3       islands 1, pads per island [139]
+  net VU           islands 1, pads per island [15]

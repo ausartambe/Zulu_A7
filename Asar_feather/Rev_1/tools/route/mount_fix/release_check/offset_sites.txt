@@ -1,0 +1,19 @@
+== saved (md5 8a6e6844)
+offset pairs < 0.24 edge-edge: 245, overlapping (<0): 45
+worst -0.1250 VCC3V3 L5-Bottom 0.15 (9.375, 4.475) | FT-VPHY L3-L4 0.15 (9.375, 4.500)
+== pre (md5 f1c7daee)
+offset pairs < 0.24 edge-edge: 243, overlapping (<0): 45
+worst -0.1250 VCC3V3 L5-Bottom 0.15 (9.375, 4.475) | FT-VPHY L3-L4 0.15 (9.375, 4.500)
+== new on the saved board: 6 pairs at 2 XY site pairs
+  0.0750  PWR_CLPROG L4-L5 + L5-Bottom 0.15 (4.650, 15.950)  beside  EE-CS Top-L2 + L2-L3 0.10 (4.850, 15.950)
+  0.0805  VCC3V3 L5-Bottom 0.15 (37.750, 3.950)  beside  LED0_G Top-L2 + L2-L3 0.15 (37.925, 4.100)
+== gone from the pre-fix board: 4 pairs
+  0.1360  GND L5-Bot (5.325, 16.875) | EE-CS L2-L3 (5.075, 16.800)
+  0.1360  GND L5-Bot (5.325, 16.875) | EE-CS Top-L2 (5.075, 16.800)
+  0.2286  GND L5-Bot (5.325, 16.875) | EE-CLK L2-L3 (5.275, 17.225)
+  0.2286  GND L5-Bot (5.325, 16.875) | EE-CLK Top-L2 (5.275, 17.225)
+== NPTH: track {'gap': 1.3236, 'where': {'layer': 'L4-SIG', 'hole': 'NPTH 2.50', 'net': 'PWR_FB3', 'x': 2.54, 'y': 20.32}}, via land 1.5204, pad (1.2662905212845428, 'X3-B')
+== edge C11 right: 1.2000 mm, pads along [17.000001559999998, 17.000001559999998]
+== edge C168 left: 0.9500 mm, pads along [15.949998579999999, 15.949998579999999]
+== edge C161 left: 1.6500 mm, pads along [17.14999872, 17.14999872]
+== four-drill sites: 58

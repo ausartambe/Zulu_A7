@@ -1,0 +1,311 @@
+## md5 (board must be 9909beed)
+9909beed237b728ac3dc660937cf36c7 *../../../../Asar_feather.PrjPcb/asar_feather.PcbDoc
+df27fef9d47a5f98d70957e1e590c78c *../model_base.json
+ff32c04ece8f7d5746b6db593192d449 *comps_base.json
+719bb3a90ba79f8082fc0010039ebe5d *comps_after.json
+082a83ff687c18452a9cfda0c812765b *model_parts.json
+a09322bccf385799ea082eaaadfeec17 *plan.json
+626c261f2d9d06d0ce43dcdfe0c1375f *model_placed.json
+8b6d98dbc11aad503df06eb3f063cc10 *parts.json
+79a29ec2673a04f383b0c7268e18fc40 *silk.json
+
+## build.py (regenerates every json here from ../model_base.json)
+parts 4; plan: remove 13 tracks + 11 vias, add 10 tracks + 11 vias
+
+## npth_gate base / placed (copper >= 0.25 from every NPTH edge, all layers)
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+  0.2713 pad C168-1 GND
+  0.2819 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2820 track Top Layer N$LD0G
+  0.2934 track Top Layer N$LD0G
+  0.3781 track Top Layer N$LD0G
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+
+## route_check --clear 0.0762 (plan on model_parts: new tracks/vias vs all copper, holes, edge, NPTH 0.127, opens on the whole board)
+rules: clearance 0.0762, SDRAM rules on
+plan: 10 tracks, 11 vias, 13 removed; board then: 4760 tracks, 1781 vias
+violations: 1
+  width VU L3-SIG 0.2500
+open connections after the plan: 0 on 0 nets
+FAIL
+
+## route_check --clear 0.0762 with the Altium Width rule for VU (min 0.2; work/route_check_altium_widths.py, as the NO-PLUG gates did)
+router.WIDTH_OVERRIDE {'VU': [0.2, 0.2], 'USB5V0': [0.2, 0.2]}
+rules: clearance 0.0762, SDRAM rules on
+plan: 10 tracks, 11 vias, 13 removed; board then: 4760 tracks, 1781 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+
+## hole_gate 0.24 (plan on model_parts, PTH/NPTH drills from model_parts)
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+
+## vip_check (through vias vs SMD pads, NO-PLUG plan)
+vip_check model_parts.json + plan.json
+  109 through vias, 846 SMD pads (Bottom 326, Top 520); pad shape/mask from truth: 806, unmatched 40 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## vip_tight
+vip_check model_parts.json + plan.json
+  109 through vias, 846 SMD pads (Bottom 326, Top 520); pad shape/mask from truth: 806, unmatched 40 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+
+## pad_gate LD3 LD4 LD5 R136 (Rev_2 Rules6 mask expansions)
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['R130', 'R133'], 0.035), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+  web 0.2001 cu 0.3001 T  R136-2 [NetLD6_A] rect e0.050 | R136-1 [VCC3V3] rect e0.050  
+  web 0.2100 cu 0.3100 T  R136-1 [VCC3V3] rect e0.050 | LD6-A [NetLD6_A] rect e0.050  
+  web 0.2100 cu 0.3100 T  R136-2 [NetLD6_A] rect e0.050 | LD6-A [NetLD6_A] rect e0.050  same-net
+  web 0.2408 cu 0.3820 T  R135-1 [DONE] rect e0.050 | LD4-A [LD4_A] rect e0.050  
+  web 0.2969 cu 0.4360 T  R135-2 [NetLD5_A] rect e0.050 | LD5-A [NetLD5_A] rect e0.050  same-net
+5 pairs with web <= 0.3 (touching LD3 LD4 LD5 R136); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+
+## newpad_gate LD3 LD4 LD5 R136 (moved pads vs all other-net Top copper)
+ 0.3001  R136-1   pad R136-2 NetLD6_A
+ 0.3001  R136-2   pad R136-1 VCC3V3
+ 0.3001  R136-2   via VCC3V3
+ 0.3100  R136-1   pad LD6-A NetLD6_A
+ 0.3300  LD4-A    via PWR_PGOODALL
+ 0.3648  LD4-K    via LD4_A
+ 0.3820  LD4-A    pad R135-1 DONE
+ 0.4000  LD3-A    pad LD4-A LD4_A
+ 0.4000  LD3-K    pad LD4-K PWR_CHRG
+ 0.4000  LD4-A    pad LD3-A PWR_PGOODALL
+ 0.4000  LD4-K    pad LD3-K GND
+ 0.4020  LD4-K    via VU
+PASS (min 0.3001)
+
+## float_gate (placed vs base)
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
+
+## body_check base (whole board, comps_base) -- the reference
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## body_check placed (whole board, comps_after: R136 at 180)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## body_check placed, moved parts only
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+
+## release_body_gate classification on the placed model (work/body_gate_model.py)
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_placed.json
+
+## release_body_gate classification on the base model (reference)
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_base.json
+
+## dot_check (work/dot_check_holeA.py: led_port/dot_check.py with the moved dots), LD3 LD4 LD5 dots + LD6 unchanged
+(8.165, 2.655): nearest ['0.275 mask LD3-K', '0.285 mask X2-2', '0.671 line U2', '0.671 line U2'] | bodies ['0.775 body LD3', '0.864 body U2', '1.405 body LD4'] | PASS
+(8.165, 3.955): nearest ['0.275 mask LD4-K', '0.437 mask LD3-K', '0.485 mask U2-15', '0.495 mask U2-16'] | bodies ['0.775 body LD4', '0.835 body U2', '0.907 body LD3'] | PASS
+(8.165, 6.385): nearest ['0.275 mask LD5-K', '0.486 mask U2-11', '0.489 mask U2-10', '0.675 mask U2-12'] | bodies ['0.775 body LD5', '0.835 body U2', '1.721 body LD4'] | PASS
+(3.580, 5.750): nearest ['0.310 mask LD6-K', '0.600 mask R136-1', '0.750 mask R135-2', '0.809 mask R135-1'] | bodies ['0.410 body LD6', '0.800 body R136', '0.800 body R135'] | PASS
+
+## pour (work/pour.py): raster re-pour of L2/L5 in the corner, base vs placed
+base L2-GND GND: pour fragments not joined to the board: none; after a 0.05 mm erosion: 0 pieces cut off, areas []
+base L5-VCC3V3 VCC3V3: pour fragments not joined to the board: [(0.0001, (9.6, 2.71), 0), (0.0001, (8.94, 4.98), 0), (0.0031, (9.03, 5.05), 0), (0.014, (2.04, 8.71), 0)]; after a 0.05 mm erosion: 1 pieces cut off, areas [0.0001]
+placed L2-GND GND: pour fragments not joined to the board: none; after a 0.05 mm erosion: 0 pieces cut off, areas []
+placed L5-VCC3V3 VCC3V3: pour fragments not joined to the board: [(0.0001, (9.6, 2.71), 0), (0.0001, (8.94, 4.98), 0), (0.0031, (9.03, 5.05), 0), (0.014, (2.04, 8.71), 0)]; after a 0.05 mm erosion: 1 pieces cut off, areas [0.0001]
+
+## chk.py (work/chk.py): independent geometry checks + keepout
+chk.py: hole A delta on Rev 2 (base 9909beed)
+== copper clearance (placed, only pairs involving the delta, other nets, all 6 layers, rule 0.0762): 0 violations
+   closest pairs involving a moved pad / new track / new via:
+   0.1238 L3-SIG       track L3-SIG PWR_PGOODALL (5.325,5.550)-(5.325,7.825) w0.0762 | track L3-SIG PWR_CHRG (6.950,5.050)-(5.525,6.475) w0.0762
+   0.1758 L3-SIG       track L3-SIG PWR_CHRG (6.950,5.050)-(5.525,6.475) w0.0762 | via LD4_A (6.325,5.125) Top Layer-Bottom Layer d0.35
+   0.2842 L3-SIG       via VU (7.490,4.150) L3-SIG-L4-SIG d0.27 | via PWR_CHRG (6.950,4.330) L2-GND-L3-SIG d0.30
+   0.2942 L3-SIG       track L3-SIG VU (7.490,4.150)-(8.150,5.050) w0.2500 | via PWR_CHRG (6.950,4.330) L2-GND-L3-SIG d0.30
+   0.3001 Top Layer    pad R136-2 NetLD6_A | via VCC3V3 (2.580,5.850) Top Layer-L2-GND d0.30
+   0.3001 Top Layer    pad R136-2 NetLD6_A | pad R136-1 VCC3V3
+   0.3100 Top Layer    pad R136-1 VCC3V3 | pad LD6-A NetLD6_A
+   0.3119 L4-SIG       track L4-SIG DONE (7.450,5.575)-(9.775,5.575) w0.0762 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3125 L4-SIG       track L4-SIG RST# (8.675,4.150)-(8.675,5.025) w0.0762 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3125 L4-SIG       track L4-SIG RST# (8.675,5.025)-(8.825,5.175) w0.0762 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3300 Top Layer    pad LD4-A LD4_A | via PWR_PGOODALL (5.810,3.400) Top Layer-L2-GND d0.30
+   0.3338 Top Layer    pad LD6-A NetLD6_A | via VCC3V3 (2.580,5.850) Top Layer-L2-GND d0.30
+   0.3339 Top Layer    track Top Layer DONE (4.825,5.325)-(5.075,5.575) w0.0762 | track Top Layer NetLD5_A (4.730,5.810)-(5.590,6.670) w0.0762
+   0.3339 Top Layer    track Top Layer DONE (5.075,5.575)-(7.450,5.575) w0.0762 | track Top Layer NetLD5_A (4.730,5.810)-(5.590,6.670) w0.0762
+   0.3365 Bottom Layer track Bottom Layer VU (7.650,4.825)-(8.150,5.050) w0.4000 | via RST# (8.825,5.175) L5-VCC3V3-Bottom Layer d0.30
+   0.3379 L5-VCC3V3    track L5-VCC3V3 VU (7.490,4.150)-(8.150,5.050) w0.2500 | via EN (8.250,4.150) L4-SIG-L5-VCC3V3 d0.30
+   0.3379 L5-VCC3V3    track L5-VCC3V3 VU (7.490,4.150)-(8.150,5.050) w0.2500 | via EN (8.250,4.150) L5-VCC3V3-Bottom Layer d0.30
+   0.3615 Bottom Layer via RST# (8.825,5.175) L5-VCC3V3-Bottom Layer d0.30 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3615 L4-SIG       via RST# (8.825,5.175) L4-SIG-L5-VCC3V3 d0.30 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3615 L5-VCC3V3    via RST# (8.825,5.175) L4-SIG-L5-VCC3V3 d0.30 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3615 L5-VCC3V3    via RST# (8.825,5.175) L5-VCC3V3-Bottom Layer d0.30 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3619 Top Layer    track Top Layer TCK (8.725,3.925)-(8.725,6.175) w0.0762 | via VU (8.150,5.050) Top Layer-Bottom Layer d0.35
+   0.3648 Top Layer    pad LD4-K PWR_CHRG | via LD4_A (6.325,5.125) Top Layer-Bottom Layer d0.35
+   0.3738 Top Layer    track Top Layer DONE (5.075,5.575)-(7.450,5.575) w0.0762 | track Top Layer LD4_A (5.590,4.390)-(6.325,5.125) w0.0762
+   0.3820 Top Layer    pad R135-1 DONE | pad LD4-A LD4_A
+== copper clearance (base, whole corner, my model (sanity), other nets, all 6 layers, rule 0.0762): 0 violations
+== hole-to-hole (new vias vs every via sharing a dielectric and every PTH/NPTH drill, rule 0.24): 0 violations
+   0.5115 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via RST# (8.825,5.175) L4-SIG-L5-VCC3V3 d0.30
+   0.5115 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via RST# (8.825,5.175) L5-VCC3V3-Bottom Layer d0.30
+   0.6750 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via DONE (7.450,5.575) Top Layer-Bottom Layer d0.35
+   0.6750 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via GND (9.000,5.050) Top Layer-L2-GND d0.30
+   0.7305 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via EN (8.250,4.150) L4-SIG-L5-VCC3V3 d0.30
+   0.7305 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via EN (8.250,4.150) L5-VCC3V3-Bottom Layer d0.30
+   0.8203 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via TDO (9.125,4.850) L4-SIG-L5-VCC3V3 d0.30
+   0.8203 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | via TDO (9.125,4.850) L5-VCC3V3-Bottom Layer d0.30
+== NPTH copper (any layer, >= 0.25 from the hole wall; pours keep their 0.40 pullback by rule): 0 violations
+   0.2713 (2.54,20.32) pad C168-1 GND
+   0.2819 (48.26,2.54) track Top Layer N$LD0G (47.835,4.110)-(48.450,4.110) w0.0762
+   0.2820 (48.26,2.54) track Top Layer N$LD0G (46.850,4.025)-(47.750,4.025) w0.0762
+   0.2820 (48.26,2.54) track Top Layer N$LD0G (47.750,4.025)-(47.835,4.110) w0.0762
+== mask web Top Layer (moved pads, sharp rectangles grown by the expansion, rule 0.100): 0 violations
+   0.2001 R136-2 | R136-1 VCC3V3
+   0.2100 R136-1 | LD6-A NetLD6_A
+   0.2100 R136-2 | LD6-A NetLD6_A
+   0.2408 LD4-A | R135-1 DONE
+   0.2969 LD5-A | R135-2 NetLD5_A
+   0.3000 LD4-A | LD3-A PWR_PGOODALL
+   0.3000 LD4-K | LD3-K GND
+   0.3600 LD3-A | X2-1 RST#
+== tented via land to another net's mask opening (land edge / hole edge; want land >= 0.05, through-via hole >= 0.10):
+   land 0.2501 hole 0.3251 via VCC3V3 (2.580,5.850) Top Layer-L2-GND d0.30 | R136-2 NetLD6_A
+   land 0.2720 hole 0.3470 via VCC3V3 (2.580,5.850) Top Layer-L2-GND d0.30 | LD6-A NetLD6_A
+   land 0.2800 hole 0.3550 via PWR_PGOODALL (5.810,3.400) Top Layer-L2-GND d0.30 | LD4-A LD4_A
+   land 0.2944 hole 0.3694 via LD4_A (6.325,5.125) Top Layer-Bottom Layer d0.35 | LD4-K PWR_CHRG
+   land 0.3348 hole 0.4098 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | LD4-K PWR_CHRG
+   land 0.3550 hole 0.4300 via GND (6.835,2.675) Top Layer-L2-GND d0.30 | X2-1 RST#
+   land 0.4156 hole 0.4906 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | R91-1 TDO
+   land 0.4818 hole 0.5568 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | R4-16 RST#
+   land 0.4968 hole 0.5718 via VCC3V3 (2.580,5.850) Top Layer-L2-GND d0.30 | LD6-K FT-RXTX-LED
+   land 0.5050 hole 0.5800 via VU (8.150,5.050) Top Layer-Bottom Layer d0.35 | R26-2 EN
+== body_check model, pairs with a moved part (gap 0.10): 0 findings
+   LD3 nearest: [(0.45, 'pad LD4-A'), (0.45, 'pad LD4-K'), (0.5, 'body LD4')]
+   LD4 nearest: [(0.45, 'pad LD3-A'), (0.45, 'pad LD3-K'), (0.5, 'body LD3')]
+   LD5 nearest: [(0.815, 'pad R135-2'), (0.8982, 'body R135'), (1.0263, 'pad X1-MP2')]
+   R136 nearest: [(0.31, 'pad LD6-A'), (0.36, 'body LD6'), (0.6315, 'pad LD6-K')]
+== Altium 3D bodies (Mech13, as moved), Component Clearance 0.254: 0 violations; nearest [(0.36, 'R136', 'LD6'), (0.5, 'LD3', 'LD4'), (0.5, 'LD4', 'LD3'), (0.857, 'LD4', 'R135')]
+   moved 3D bodies: {'LD3': (5.59, 2.63, 7.19, 3.43), 'LD4': (5.59, 3.93, 7.19, 4.73), 'LD5': (5.5901, 6.36, 7.1901, 7.16), 'R136': (1.9801, 5.7, 2.5801, 6.0)}
+== silk (Top Overlay): cathode dots r 0.20, labels; rule silk-mask 0.254 (to exposed copper = opening), silk-silk 0.254
+   dot LD3 at (8.165, 2.655): nearest [(0.2749, 'opening LD3-K'), (0.4633, 'opening X2-2'), (0.6712, 'line U2')]; to own K 0.325, nearest other LED LD4-K 1.133 -> PASS
+   dot LD4 at (8.165, 3.955): nearest [(0.2749, 'opening LD4-K'), (0.4373, 'opening LD3-K'), (0.5003, 'opening U2-15')]; to own K 0.325, nearest other LED LD3-K 0.508 -> PASS
+   dot LD5 at (8.165, 6.385): nearest [(0.2748, 'opening LD5-K'), (0.5026, 'opening U2-11'), (0.5058, 'opening U2-10')]; to own K 0.325, nearest other LED LD4-K 1.489 -> PASS
+   dot LD6 at (3.580, 5.750): nearest [(0.31, 'opening LD6-K'), (0.6, 'opening R136-1'), (0.75, 'opening R135-2')]; to own K 0.360, nearest other LED LD5-A 1.457 -> PASS
+   label RXTX ink [0.305, 1.255, 4.26, 7.343]: nearest Top pads (ink-to-copper, ink-to-opening) after [(0.275, 0.225, 'LD6-A'), (0.2817, 0.2317, 'X1-MH2'), (0.575, 0.525, 'R136-2')] | base [(0.275, 0.225, 'LD6-A'), (0.2817, 0.2317, 'X1-MH2')]
+   label DONE ink [4.88, 7.963, 7.485, 8.435]: nearest Top pads (ink-to-copper, ink-to-opening) after [(0.275, 0.225, 'LD5-A'), (0.275, 0.225, 'LD5-K'), (0.28, 0.23, 'X1-MP2')] | base [(0.275, 0.225, 'LD5-A'), (0.275, 0.225, 'LD5-K')]
+   label DONE: nearest LED pads [(0.275, 'LD5'), (0.275, 'LD5'), (0.893, 'LD6')]; label centre x 6.422 vs LD5 centre x 6.390
+   label RXTX: nearest LED pads [(0.275, 'LD6'), (1.875, 'LD6'), (3.885, 'LD4')]; label centre x 0.780 vs LD6 centre x 2.780
+== board edge (new / moved copper >= 0.30 from the outline): 0 violations
+== connectivity (route_conn, whole board): opens base 0 on [], placed 0 on []
+   GND            islands 1 (plane-joined True)
+   LD4_A          islands 1 (plane-joined False)
+   NetLD5_A       islands 1 (plane-joined False)
+   NetLD6_A       islands 1 (plane-joined False)
+   PWR_CHRG       islands 1 (plane-joined False)
+   PWR_PGOODALL   islands 1 (plane-joined False)
+   VCC3V3         islands 1 (plane-joined True)
+   VU             islands 1 (plane-joined False)
+== pad nets identical base vs placed: True (877 pads)
+== keepout base: outer copper and bodies within r 3.2 of hole A (2.54, 2.54); target >= 2.50 (r 2.9 asked; 2.9-3.2 shown for context)
+   Bottom 2.5400  body max           X2[1-16]
+   Bottom 2.5400  body nominal       X2[1-16]
+   Bottom 2.9896  pad (exposed)      pad X2-1 RST#
+   Top    1.7404  pad (exposed)      pad LD3-A PWR_PGOODALL   <-- INSIDE r 2.5
+   Top    2.1404  body max           LD3   <-- INSIDE r 2.5
+   Top    2.1918  body nominal       LD3   <-- INSIDE r 2.5
+   Top    2.1961  pad (exposed)      pad LD4-A LD4_A   <-- INSIDE r 2.5
+   Top    2.4088  via land (tented)  via PWR_PGOODALL (4.950,3.400) Top Layer-L2-GND d0.30   <-- INSIDE r 2.5
+   Top    2.4950  via land (tented)  via VCC3V3 (1.875,5.100) Top Layer-L2-GND d0.30   <-- INSIDE r 2.5
+   Top    2.5125  track (masked)     track Top Layer PWR_PGOODALL (4.950,3.375)-(4.950,3.400) w0.0762
+   Top    2.5249  body max           LD4
+   Top    2.5531  pad (exposed)      pad R136-1 VCC3V3
+   Top    2.5939  body nominal       LD4
+   Top    2.6842  body max           R136
+   Top    2.7013  body nominal       R136
+   Top    2.9896  pad (exposed)      pad X2-1 RST#
+   Top    3.1469  pad (exposed)      pad R136-2 NetLD6_A
+== keepout after: outer copper and bodies within r 3.2 of hole A (2.54, 2.54); target >= 2.50 (r 2.9 asked; 2.9-3.2 shown for context)
+   Bottom 2.5400  body max           X2[1-16]
+   Bottom 2.5400  body nominal       X2[1-16]
+   Bottom 2.9896  pad (exposed)      pad X2-1 RST#
+   Top    2.6002  pad (exposed)      pad LD3-A PWR_PGOODALL
+   Top    2.9249  pad (exposed)      pad LD4-A LD4_A
+   Top    2.9896  pad (exposed)      pad X2-1 RST#
+   Top    3.0003  body max           LD3
+   Top    3.0513  body nominal       LD3
+   Top    3.1450  body max           R136
+   Top    3.1600  body nominal       R136
+   Top    3.1600  pad (exposed)      pad R136-1 VCC3V3
+   Top    3.1602  via land (tented)  via VCC3V3 (2.580,5.850) Top Layer-L2-GND d0.30
+   Top    3.1865  pad (exposed)      pad R136-2 NetLD6_A
+chk.py RESULT: PASS (0 findings)
+
+## keepout (work/keepout.py -> keepout.txt): outer copper and bodies within r 2.9, base and after, per side
+Hole A (2.54, 2.54), Asar Feather Rev 2 (board 9909beed): outer-layer keepout, own measurement (work/keepout.py)
+Distance = hole centre to the nearest point of the object (copper outline incl. track half-width / via land; body box).
+Level 1 target: no outer copper and no component body (body_check model, nominal and max) inside r 2.50.
+Listed: everything within r 2.9. NPTH drill 2.50 (wall at r 1.25); a 5.0 mm bearing face reaches r 2.50, a 5 mm A/F hex corner r 2.89.
+
+==== BASE ====
+-- Top side: min copper 1.7404, min body nominal 2.1918, min body max 2.1404  -> VIOLATES r 2.50
+   Top    1.7404  pad (exposed)                    pad LD3-A PWR_PGOODALL   (mask opening 1.6899)   <-- INSIDE r 2.50
+   Top    2.1404  body max                         LD3   <-- INSIDE r 2.50
+   Top    2.1918  Altium 3D body (Mech13, h 0.65)  LD3   <-- INSIDE r 2.50
+   Top    2.1918  body nominal                     LD3   <-- INSIDE r 2.50
+   Top    2.1961  pad (exposed)                    pad LD4-A LD4_A   (mask opening 2.1260)   <-- INSIDE r 2.50
+   Top    2.4088  via land (tented)                via PWR_PGOODALL (4.950,3.400) Top Layer-L2-GND d0.30   <-- INSIDE r 2.50
+   Top    2.4950  via land (tented)                via VCC3V3 (1.875,5.100) Top Layer-L2-GND d0.30   <-- INSIDE r 2.50
+   Top    2.5125  track (masked)                   track Top Layer PWR_PGOODALL (4.950,3.375)-(4.950,3.400) w0.0762
+   Top    2.5249  body max                         LD4
+   Top    2.5531  pad (exposed)                    pad R136-1 VCC3V3   (mask opening 2.4961)
+   Top    2.5939  Altium 3D body (Mech13, h 0.65)  LD4
+   Top    2.5939  body nominal                     LD4
+   Top    2.6842  body max                         R136
+   Top    2.7012  Altium 3D body (Mech13, h 0.26)  R136
+   Top    2.7013  body nominal                     R136
+-- Bottom side: min copper (none < 2.9), min body nominal 2.5400, min body max 2.5400  -> MEETS r 2.50
+   Bottom 2.5400  Altium 3D body (Mech13, h 2.70)  X2
+   Bottom 2.5400  body max                         X2[1-16]
+   Bottom 2.5400  body nominal                     X2[1-16]
+
+==== AFTER ====
+-- Top side: min copper 2.6002, min body nominal (none < 2.9), min body max (none < 2.9)  -> MEETS r 2.50
+   Top    2.6002  pad (exposed)                    pad LD3-A PWR_PGOODALL   (mask opening 2.5499)
+-- Bottom side: min copper (none < 2.9), min body nominal 2.5400, min body max 2.5400  -> MEETS r 2.50
+   Bottom 2.5400  Altium 3D body (Mech13, h 2.70)  X2
+   Bottom 2.5400  body max                         X2[1-16]
+   Bottom 2.5400  body nominal                     X2[1-16]
+
+==== SUMMARY (after; nearest object per class searched out to r 3.2 so the minimum is always a number) ====
+Top    copper min 2.6002 (pad LD3-A PWR_PGOODALL) | body nominal min 3.0513 (LD3) | body max min 3.0003 (LD3)
+Bottom copper min 2.9896 (pad X2-1 RST#) | body nominal min 2.5400 (X2[1-16]) | body max min 2.5400 (X2[1-16])
+Every outer-layer object inside r 2.9 after the fix: Top LD3-A pad 2.6002 (opening 2.5499); Bottom X2[1-16] housing 2.5400.
+The Bottom X2[1-16] item is the stock Feather 16-pin header housing (body_check model and the Altium 3D body agree,
+nominal = max in the model). It is unchanged by this fix and clears r 2.50 by 0.04 mm.

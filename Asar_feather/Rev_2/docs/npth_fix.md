@@ -57,4 +57,10 @@ reopen, DRC 11:01:02 0/0, save 11:02:05 (clears the stale hole-size record of th
 ## Not done
 
 - PCBWay release (Gerbers, NC drill, fab_facts, via-in-pad table, BOM/CPL; CPL must carry R80's and C168's new XY).
+  - Done since (noted 2026-12-02): the 2026-12-01 Rev 2 release shipped this fix as FAB NOTES change (2), with R80's
+    and C168's new XY in its CPL (board 9909beed, `docs/release_2026-12-01.md`). The 2026-12-02 release carries it
+    again as change (2), together with the mounting-hole keepout, which moved R80 and C168 once more (board d341acbe,
+    `docs/release_2026-12-02.md`).
 - The reply to PCBWay (draft in the 2026-11-30 conversation) should state the NPTH update.
+  - Since (noted 2026-12-02): change (2) of both releases' FAB NOTES states it ("Your non-plated hole limits of
+    2026-11-30"). Whether a separate reply was sent is not recorded here.

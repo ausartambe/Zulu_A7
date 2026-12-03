@@ -126,8 +126,6 @@ C158,1,GND,Bottom,L5-Bot,0.10,0.25,23.0200,2.8450,hole in pad,0.1250,rect,0.300x
 C158,2,VCC3V3,Bottom,L5-Bot,0.15,0.30,23.5750,2.5500,land only,0.0550,rect,0.300x0.300,copper fill + cap flat
 C159,1,GND,Bottom,L5-Bot,0.10,0.25,24.3200,2.8450,hole in pad,0.1250,rect,0.300x0.300,copper fill + cap flat
 C159,2,VCC3V3,Bottom,L5-Bot,0.15,0.30,24.7750,2.5500,land only,0.0550,rect,0.300x0.300,copper fill + cap flat
-C161,1,GND,Bottom,L5-Bot,0.10,0.25,2.9250,16.9000,hole in pad,0.1250,rect,0.700x0.900,copper fill + cap flat
-C161,2,PWR_CLPROG,Bottom,L5-Bot,0.15,0.30,3.9250,16.6750,hole in pad,0.1500,rect,0.700x0.900,copper fill + cap flat
 C164,1,PWR_FB3,Bottom,L5-Bot,0.15,0.30,5.4500,19.1500,hole on pad edge,0.1500,rect,0.300x0.300,copper fill + cap flat
 C164,2,PWR_VC3,Bottom,L5-Bot,0.15,0.30,5.4500,19.7500,hole on pad edge,0.1500,rect,0.300x0.300,copper fill + cap flat
 L4,1,FT-VPHY,Bottom,L5-Bot,0.15,0.30,13.6750,3.2750,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
@@ -142,10 +140,10 @@ LD0,3,N$LD0R,Top,Top-L2,0.15,0.30,39.4250,4.7750,hole in pad,0.1500,rect,0.700x0
 LD0,6,LED0_G,Top,Top-L2,0.15,0.30,37.9250,4.1000,hole on pad edge,0.1500,rect,0.550x0.400,copper fill + cap flat
 LD1,K,GND,Top,Top-L2,0.15,0.30,30.8500,4.3250,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
 LD2,K,GND,Top,Top-L2,0.15,0.30,34.0500,4.3250,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
-LD3,A,PWR_PGOODALL,Top,Top-L2,0.15,0.30,4.9500,3.4000,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
-LD3,K,GND,Top,Top-L2,0.15,0.30,5.9750,2.6750,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
-LD4,K,PWR_CHRG,Top,Top-L2,0.15,0.30,5.9750,4.7000,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
-LD5,K,GND,Top,Top-L2,0.15,0.30,5.9750,6.4000,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
+LD3,A,PWR_PGOODALL,Top,Top-L2,0.15,0.30,5.8100,3.4000,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
+LD3,K,GND,Top,Top-L2,0.15,0.30,6.8350,2.6750,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
+LD4,K,PWR_CHRG,Top,Top-L2,0.15,0.30,6.9500,4.3300,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
+LD5,K,GND,Top,Top-L2,0.15,0.30,6.8350,6.4000,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
 LD6,K,FT-RXTX-LED,Top,Top-L2,0.15,0.30,3.9250,7.1000,hole in pad,0.1500,rect,0.900x0.900,copper fill + cap flat
 Q1,1,VCC3V3,Top,Top-L2,0.15,0.30,15.3750,14.8500,hole in pad,0.1500,rect,1.200x1.400,copper fill + cap flat
 Q1,2,GND,Top,Top-L2,0.15,0.30,15.1500,12.6500,hole in pad,0.1500,rect,1.200x1.400,copper fill + cap flat
@@ -197,9 +195,9 @@ R34,6,VCC3V3,Bottom,L5-Bot,0.15,0.30,23.2000,17.3500,hole on pad edge,0.1500,rec
 R34,7,VCC3V3,Bottom,L5-Bot,0.15,0.30,22.4250,17.3500,hole in pad,0.1500,rect,0.500x0.900,copper fill + cap flat
 R34,8,VCC3V3,Bottom,L5-Bot,0.15,0.30,21.6000,17.3500,hole on pad edge,0.1500,rect,0.500x0.900,copper fill + cap flat
 R35,2,VCC3V3,Top,Top-L2,0.15,0.30,33.5500,16.8750,hole on pad edge,0.1500,rect,0.700x0.900,copper fill + cap flat
-R80,1,VCC3V3,Top,Top-L2,0.15,0.30,47.7750,4.3000,hole in pad,0.1500,rect,0.700x0.900,copper fill + cap flat
+R80,1,VCC3V3,Bottom,L5-Bot,0.15,0.30,40.8500,3.2500,centred,0.1500,rect,0.700x0.900,copper fill + cap flat
 R81,1,VCC3V3,Top,Top-L2,0.15,0.30,47.7750,5.4500,hole in pad,0.1500,rect,0.700x0.900,copper fill + cap flat
-R82,1,VCC3V3,Top,Top-L2,0.15,0.30,49.2000,4.1250,hole in pad,0.1500,rect,0.700x0.900,copper fill + cap flat
+R82,1,VCC3V3,Bottom,L5-Bot,0.15,0.30,37.7500,3.9500,centred,0.1500,rect,0.700x0.900,copper fill + cap flat
 R84,1,LED2,Top,Top-L2,0.15,0.30,38.3250,6.6250,hole in pad,0.1500,rect,0.700x0.900,copper fill + cap flat
 R86,1,GND,Top,Top-L2,0.10,0.25,18.9750,2.6750,hole in pad,0.1250,rect,0.700x0.900,copper fill + cap flat
 R86,2,N$BTN,Top,Top-L2,0.15,0.30,20.8250,3.3750,hole on pad edge,0.1500,rect,0.700x0.900,copper fill + cap flat
@@ -236,7 +234,7 @@ R115,1,VCC3V3,Bottom,L5-Bot,0.15,0.30,6.9500,22.1250,hole on pad edge,0.1500,rec
 R116,1,PWR_FB3,Bottom,L5-Bot,0.15,0.30,8.3250,12.2000,hole on pad edge,0.1500,rect,0.300x0.300,copper fill + cap flat
 R117,1,PWR_VC3,Bottom,L5-Bot,0.15,0.30,8.2000,21.5500,hole in pad,0.1500,rect,0.300x0.300,copper fill + cap flat
 R118,1,VCC3V3,Bottom,L5-Bot,0.15,0.30,8.1500,11.4500,hole on pad edge,0.1500,rect,0.300x0.300,copper fill + cap flat
-R136,1,VCC3V3,Top,Top-L2,0.15,0.30,1.8750,5.1000,hole on pad edge,0.1500,rect,0.300x0.300,copper fill + cap flat
+R136,1,VCC3V3,Top,Top-L2,0.15,0.30,2.5800,5.8500,centred,0.1500,rect,0.300x0.300,copper fill + cap flat
 RESET,1,RST#,Top,Top-L2,0.15,0.30,21.5250,5.3750,hole in pad,0.1500,rect,1.050x0.650,copper fill + cap flat
 RESET,3,GND,Top,Top-L2,0.15,0.30,21.4750,3.2250,hole in pad,0.1500,rect,1.050x0.650,copper fill + cap flat
 RESET,3,GND,Top,Top-L2,0.15,0.30,21.8750,3.4750,centred,0.1500,rect,1.050x0.650,copper fill + cap flat
@@ -483,11 +481,12 @@ U8,28,EN,Bottom,L5-Bot,0.15,0.30,9.2750,14.7750,hole in pad,0.1500,rect,0.250x0.
 U8,28,EN,Bottom,L5-Bot,0.15,0.30,9.3500,15.1750,hole on pad edge,0.1500,rect,0.250x0.700,copper fill + cap flat
 U8,29,GND,Bottom,L5-Bot,0.15,0.30,9.7500,15.5750,hole in pad,0.1500,rect,2.650x3.650,copper fill + cap flat
 U8,29,GND,Bottom,L5-Bot,0.15,0.30,10.5750,16.5000,hole in pad,0.1500,rect,2.650x3.650,copper fill + cap flat
-U10,2,EE-CLK,Top,Top-L2,0.15,0.30,5.2750,17.2250,hole on pad edge,0.1500,rect,0.250x0.850,copper fill + cap flat
-U10,3,EE-DATA,Top,Top-L2,0.15,0.30,5.8000,17.3000,hole on pad edge,0.1500,rect,0.250x0.850,copper fill + cap flat
-U10,4,EE-DATA-DO,Top,Top-L2,0.10,0.25,6.2000,17.5750,hole in pad,0.1250,rect,0.250x0.850,copper fill + cap flat
-U10,5,GND,Top,Top-L2,0.15,0.30,6.1000,20.1250,hole on pad edge,0.1500,rect,0.250x0.850,copper fill + cap flat
-U10,8,VCC3V3,Top,Top-L2,0.15,0.30,4.6000,20.1250,hole on pad edge,0.1500,rect,0.250x0.850,copper fill + cap flat
+U10,1,EE-CS,Top,Top-L2,0.10,0.25,4.8500,15.9500,hole in pad,0.1250,rect,0.250x0.850,copper fill + cap flat
+U10,2,EE-CLK,Top,Top-L2,0.10,0.25,5.2500,16.4500,hole in pad,0.1250,rect,0.250x0.850,copper fill + cap flat
+U10,3,EE-DATA,Top,Top-L2,0.10,0.25,4.8500,16.9500,hole in pad,0.1250,rect,0.250x0.850,copper fill + cap flat
+U10,4,EE-DATA-DO,Top,Top-L2,0.10,0.25,5.2500,17.4500,hole in pad,0.1250,rect,0.250x0.850,copper fill + cap flat
+U10,5,GND,Top,Top-L2,0.15,0.30,2.0000,17.4500,hole in pad,0.1500,rect,0.250x0.850,copper fill + cap flat
+U10,8,VCC3V3,Top,Top-L2,0.15,0.30,2.0000,15.9500,hole in pad,0.1500,rect,0.250x0.850,copper fill + cap flat
 X1,5,GND,Top,Top-L2,0.10,0.25,4.1250,10.1300,centred,0.1250,rect,1.350x0.400,copper fill + cap flat
 X3,1,SD-DAT2,Bottom,L5-Bot,0.15,0.30,37.6750,14.9500,hole on pad edge,0.1500,rect,0.700x1.750,copper fill + cap flat
 X3,2,SD-DAT3,Bottom,L5-Bot,0.15,0.30,37.9000,13.6750,hole in pad,0.1500,rect,0.700x1.750,copper fill + cap flat

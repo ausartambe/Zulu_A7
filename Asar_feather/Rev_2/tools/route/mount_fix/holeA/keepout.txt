@@ -1,0 +1,41 @@
+Hole A (2.54, 2.54), Asar Feather Rev 2 (board 9909beed): outer-layer keepout, own measurement (work/keepout.py)
+Distance = hole centre to the nearest point of the object (copper outline incl. track half-width / via land; body box).
+Level 1 target: no outer copper and no component body (body_check model, nominal and max) inside r 2.50.
+Listed: everything within r 2.9. NPTH drill 2.50 (wall at r 1.25); a 5.0 mm bearing face reaches r 2.50, a 5 mm A/F hex corner r 2.89.
+
+==== BASE ====
+-- Top side: min copper 1.7404, min body nominal 2.1918, min body max 2.1404  -> VIOLATES r 2.50
+   Top    1.7404  pad (exposed)                    pad LD3-A PWR_PGOODALL   (mask opening 1.6899)   <-- INSIDE r 2.50
+   Top    2.1404  body max                         LD3   <-- INSIDE r 2.50
+   Top    2.1918  Altium 3D body (Mech13, h 0.65)  LD3   <-- INSIDE r 2.50
+   Top    2.1918  body nominal                     LD3   <-- INSIDE r 2.50
+   Top    2.1961  pad (exposed)                    pad LD4-A LD4_A   (mask opening 2.1260)   <-- INSIDE r 2.50
+   Top    2.4088  via land (tented)                via PWR_PGOODALL (4.950,3.400) Top Layer-L2-GND d0.30   <-- INSIDE r 2.50
+   Top    2.4950  via land (tented)                via VCC3V3 (1.875,5.100) Top Layer-L2-GND d0.30   <-- INSIDE r 2.50
+   Top    2.5125  track (masked)                   track Top Layer PWR_PGOODALL (4.950,3.375)-(4.950,3.400) w0.0762
+   Top    2.5249  body max                         LD4
+   Top    2.5531  pad (exposed)                    pad R136-1 VCC3V3   (mask opening 2.4961)
+   Top    2.5939  Altium 3D body (Mech13, h 0.65)  LD4
+   Top    2.5939  body nominal                     LD4
+   Top    2.6842  body max                         R136
+   Top    2.7012  Altium 3D body (Mech13, h 0.26)  R136
+   Top    2.7013  body nominal                     R136
+-- Bottom side: min copper (none < 2.9), min body nominal 2.5400, min body max 2.5400  -> MEETS r 2.50
+   Bottom 2.5400  Altium 3D body (Mech13, h 2.70)  X2
+   Bottom 2.5400  body max                         X2[1-16]
+   Bottom 2.5400  body nominal                     X2[1-16]
+
+==== AFTER ====
+-- Top side: min copper 2.6002, min body nominal (none < 2.9), min body max (none < 2.9)  -> MEETS r 2.50
+   Top    2.6002  pad (exposed)                    pad LD3-A PWR_PGOODALL   (mask opening 2.5499)
+-- Bottom side: min copper (none < 2.9), min body nominal 2.5400, min body max 2.5400  -> MEETS r 2.50
+   Bottom 2.5400  Altium 3D body (Mech13, h 2.70)  X2
+   Bottom 2.5400  body max                         X2[1-16]
+   Bottom 2.5400  body nominal                     X2[1-16]
+
+==== SUMMARY (after; nearest object per class searched out to r 3.2 so the minimum is always a number) ====
+Top    copper min 2.6002 (pad LD3-A PWR_PGOODALL) | body nominal min 3.0513 (LD3) | body max min 3.0003 (LD3)
+Bottom copper min 2.9896 (pad X2-1 RST#) | body nominal min 2.5400 (X2[1-16]) | body max min 2.5400 (X2[1-16])
+Every outer-layer object inside r 2.9 after the fix: Top LD3-A pad 2.6002 (opening 2.5499); Bottom X2[1-16] housing 2.5400.
+The Bottom X2[1-16] item is the stock Feather 16-pin header housing (body_check model and the Altium 3D body agree,
+nominal = max in the model). It is unchanged by this fix and clears r 2.50 by 0.04 mm.

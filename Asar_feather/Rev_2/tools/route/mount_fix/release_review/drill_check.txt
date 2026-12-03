@@ -1,0 +1,22 @@
+TX6 metric True {0.1: 180, 0.15: 216} model 396 missing 0 extra 0
+TX7 metric True {0.1: 128, 0.15: 197} model 325 missing 0 extra 0
+TX3 metric True {0.15: 313} model 313 missing 0 extra 0
+TX9 metric True {0.1: 63, 0.15: 239} model 302 missing 0 extra 0
+TX10 metric True {0.1: 44, 0.15: 287} model 331 missing 0 extra 0
+TXT metric True {0.2: 109, 1.0: 28} model 137 missing 0 extra 0
+NPTH True {6: 2.5} [(6, 2.54, 2.54, None), (6, 2.54, 20.32, None), (6, 48.26, 20.32, None), (6, 48.26, 2.54, None)]
+SLOT True {4: 0.5} [(4, 1.1, 8.13, 'X00018'), (4, 1.1, 14.73, 'X00018')]
+via type ('L2-GND', 'L3-SIG', 0.1, 0.25) 128
+via type ('L2-GND', 'L3-SIG', 0.15, 0.3) 197
+via type ('L3-SIG', 'L4-SIG', 0.15, 0.27) 309
+via type ('L3-SIG', 'L4-SIG', 0.15, 0.3) 4
+via type ('L4-SIG', 'L5-VCC3V3', 0.1, 0.25) 63
+via type ('L4-SIG', 'L5-VCC3V3', 0.15, 0.3) 239
+via type ('L5-VCC3V3', 'Bottom Layer', 0.1, 0.25) 44
+via type ('L5-VCC3V3', 'Bottom Layer', 0.15, 0.3) 287
+via type ('Top Layer', 'Bottom Layer', 0.2, 0.35) 109
+via type ('Top Layer', 'L2-GND', 0.1, 0.25) 180
+via type ('Top Layer', 'L2-GND', 0.15, 0.3) 216
+laser total 1354 buried 313 through 109 all 1776
+laser 0.10 415 laser 0.15 939
+DRR microvia total ['1354']

@@ -1,0 +1,33 @@
+== NameOn / CommentOn of the moved parts (raw Components6):
+  LD3 NAMEON FALSE COMMENTON FALSE rot 0 layer TOP
+  LD4 NAMEON FALSE COMMENTON FALSE rot 0 layer TOP
+  LD5 NAMEON FALSE COMMENTON FALSE rot 0 layer TOP
+  R136 NAMEON FALSE COMMENTON FALSE rot 90 layer TOP
+== Top Overlay primitives owned by moved parts: ['arc LD5 (7.305,6.385)', 'arc LD4 (7.305,3.955)', 'arc LD3 (7.305,2.655)']
+== visible Top texts: [('RXTX', [0.305, 4.26, 1.255, 7.343]), ('DONE', [4.88, 7.485, 7.963, 8.435]), ('U2', [12.752, 12.652, 14.233, 13.652]), ('X1', [2.15, 17.25, 3.63, 18.25]), ('ASAR', [39.8, 9.85, 43.84, 11.25]), ('A7', [41.0, 8.15, 43.12, 9.55]), ('BTN', [42.15, 6.895, 44.27, 7.895]), ('RS', [3.665, 0.315, 5.145, 1.315]), ('A1', [18.875, 3.825, 20.355, 4.825]), ('A4', [26.85, 2.4, 27.85, 3.88]), ('SDA', [43.303, 19.441, 45.423, 20.441]), ('SCL', [40.723, 19.441, 42.843, 20.441]), ('D5', [38.603, 19.441, 40.083, 20.441]), ('D6', [36.063, 19.441, 37.543, 20.441]), ('D9', [33.523, 19.441, 35.003, 20.441]), ('D10', [30.65, 19.441, 32.77, 20.441]), ('D11', [28.243, 19.441, 30.363, 20.441]), ('D12', [25.57, 19.441, 27.69, 20.441]), ('D13', [23.03, 19.441, 25.15, 20.441]), ('USB', [20.423, 19.441, 22.543, 20.441]), ('EN', [18.283, 19.441, 19.763, 20.441]), ('BAT', [15.343, 19.441, 17.463, 20.441]), ('D4', [43.683, 2.419, 45.163, 3.419]), ('TX', [41.143, 2.419, 42.623, 3.419]), ('RX', [38.603, 2.419, 40.083, 3.419]), ('MI', [36.197, 2.419, 37.677, 3.419]), ('MO', [33.523, 2.419, 35.003, 3.419]), ('SCK', [30.583, 2.419, 32.703, 3.419]), ('A5', [28.443, 2.419, 29.923, 3.419]), ('U1', [19.192, 5.55, 20.672, 6.55])]
+
+== moved dots: silk-to-silk, silk-to-copper, silk-to-mask-opening, board edge, own pads
+  arc LD5 -> (8.165,6.385): silk 2.0300 (arc LD4 -> (8.165,3.955)) | text ink 0.9184 / BR 0.8330 (DONE) | Cu 0.3248 (pad LD5-K Top Layer) | mask 0.2748 | edge 6.0926 | own pads {'K': 0.525, 'A': 2.125}
+       K offset base (0.9748,-0.3750) after (0.9748,-0.3750)
+       base: silk 2.0300 (arc LD4 (7.305,3.955)), Cu 0.3248 (pad LD5-K Top Layer)
+  arc LD4 -> (8.165,3.955): silk 0.9000 (arc LD3 -> (8.165,2.655)) | text ink 2.8200 / BR 2.8200 (RS) | Cu 0.3249 (pad LD4-K Top Layer) | mask 0.2749 | edge 3.7550 | own pads {'A': 2.125, 'K': 0.525}
+       K offset base (0.9749,-0.3750) after (0.9749,-0.3750)
+       base: silk 0.9000 (arc LD3 (7.305,2.655)), Cu 0.3249 (pad LD4-K Top Layer)
+  arc LD3 -> (8.165,2.655): silk 0.6712 (ovtrack U2 (9.100,2.800)-(9.100,3.060)) | text ink 2.8200 / BR 2.8200 (RS) | Cu 0.3249 (pad LD3-K Top Layer) | mask 0.2749 | edge 2.4550 | own pads {'K': 0.525, 'A': 2.125}
+       K offset base (0.9749,-0.3750) after (0.9749,-0.3750)
+       base: silk 0.9000 (arc LD4 (7.305,3.955)), Cu 0.3249 (pad LD3-K Top Layer)
+
+== visible texts vs exposed Top copper (after vs base): ink box / BoundingRectangle
+  RXTX  base   ink 0.2750 (pad LD6-A Top Layer) | BR 0.2000 (pad LD6-A Top Layer)
+  RXTX  after  ink 0.2750 (pad LD6-A Top Layer) | BR 0.2000 (pad LD6-A Top Layer)
+  DONE  base   ink 0.2750 (pad LD5-A Top Layer) | BR 0.2000 (pad LD5-A Top Layer)
+  DONE  after  ink 0.2750 (pad LD5-A Top Layer) | BR 0.2000 (pad LD5-A Top Layer)
+  RS    base   ink 0.3550 (pad X2-1 Top Layer) | BR 0.3550 (pad X2-1 Top Layer)
+  RS    after  ink 0.3550 (pad X2-1 Top Layer) | BR 0.3550 (pad X2-1 Top Layer)
+
+== orphans: any Top Overlay primitive (free) left within 0.3 of an old dot / old moved-pad site
+  old arc LD5 (7.305,6.385): free silk nearby []
+  old arc LD4 (7.305,3.955): free silk nearby []
+  old arc LD3 (7.305,2.655): free silk nearby []
+
+CHECK6 findings: none
