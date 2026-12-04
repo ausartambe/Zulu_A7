@@ -48,6 +48,16 @@ SHA-256 6A891857...4484; then the LED labels CHRG / LD0 / LD6 (top silkscreen on
 MD5 f3a2a8a8, SHA-256 20A754C7...F05C; DRC 18:23:57 0/0 with Component Clearance; Gerbers 18:25:08, NC drill 18:25:56
 (G85). New copper:
 TX3 404, TX6 350, TX7 312, TX9 315, TX10 332 (TXT unchanged). The note supersedes the 2026-11-24 package.
+
+MATING GATE (2026-12-03): main() runs tools/mating_gate.py right after the body gate; a connector whose mating face
+is not at a board edge pointing out of the board (the DM3D-SF X3 card mouth faced east into the board), or whose
+card/plug envelope overlaps another part, stops the package before anything is written (docs/x3_3m.md).
+
+X3 SWAP (2026-12-03, docs/x3_3m.md): X3 is the 3M 2908-05WB-MG push-push microSD socket with its card opening at the
+west edge, BTN 0.475 mm east, the copper around them re-routed (tools/route/x3_3m/final_plan.json). Board saved
+14:27:27, laser vias marked (1317) 14:27:51: MD5 4731c5d2, SHA-256 9A0739B3...D72D; DRC 14:28:23 0/0 with Component
+Clearance; Gerbers 14:32:43, NC drill 14:34:14 (G85). Drills: TXT T02 329 -> 328, TX3 404 -> 407, TX6 350 -> 355,
+TX7 312 -> 313, TX9 315 -> 316, TX10 332 -> 333. The note supersedes the 2026-11-28 package.
 """
 
 import argparse
@@ -66,7 +76,7 @@ FABRICATION = os.path.join(ROOT, "fabrication")
 PCB = os.path.join(PROJECT, "zulu_a7_fab_b.PcbDoc")
 RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_2"
 RELEASE_NAME = "Zulu A7 Fab B Rev 2"
-RELEASE_DATE = "2026-11-28"   # as in tools/fab_notes.py and tools/generate_jlcpcb_assembly.py
+RELEASE_DATE = "2026-12-03"   # as in tools/fab_notes.py and tools/generate_jlcpcb_assembly.py
 DEFAULT_NOTE = os.path.join(FABRICATION, f"{RELEASE_PREFIX}_PCBWay_FAB_NOTES.txt")
 DEFAULT_ARCHIVE = os.path.join(
     FABRICATION, f"{RELEASE_PREFIX}_PCBWay_Fabrication_{RELEASE_DATE}.zip"
@@ -97,8 +107,8 @@ def names_order(data):
 # dots, the earlier 2026-11-20 release: SHA-256 0E5D64CE9B6596E442BBEAF72FC2C6AA30F55D9187B764ED43418729873FA074, MD5
 # 5fea13046ef71090519f5d357c1d96e5; 2026-11-11 release board: SHA-256
 # D77DE904DF044841C4E7B6727630BF219601B3013EDB0ED3DE31465C5D03B472, MD5 330237878e325c882fca3f689b55ec0c)
-EXPECTED_PCB_SHA256 = "20A754C7BF0DF6A21546DF79A8E23451F0A8679AB5760698E36129D2B7D0F05C"
-EXPECTED_PCB_MD5 = "f3a2a8a86630771a5fa425d7240db874"
+EXPECTED_PCB_SHA256 = "9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D"
+EXPECTED_PCB_MD5 = "4731c5d249dd767dcd7516a9f4234583"
 BASE = "zulu_a7_fab_b"
 OUTLINE = (0.0, 0.0, 69.85, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
@@ -123,13 +133,15 @@ ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
 # (2026-11-11 release: TXT T02 354 / T04 2 / T05 58, TX3 403, TX6 321, TX7 307, TX9 281, TX10 295)
 # 2026-11-28 LED port (docs/led_port.md), from its zulu_a7_fab_b.DRR (12:42) and tools/fab_facts.json: TX3 403 -> 404,
 # TX6 344 -> 350, TX7 307 -> 312, TX9 312 -> 315, TX10 330 -> 332; TXT unchanged.
+# 2026-12-03 X3 swap (docs/x3_3m.md), from its zulu_a7_fab_b.DRR (14:34) and tools/fab_facts.json: TXT T02 329 -> 328,
+# TX3 404 -> 407, TX6 350 -> 355, TX7 312 -> 313, TX9 315 -> 316, TX10 332 -> 333.
 EXPECTED_ROUND_DRILLS = {
-    "TXT": {"02": 329, "04": 2, "05": 58},
-    "TX3": {"01": 404},
-    "TX6": {"01": 350},
-    "TX7": {"01": 312},
-    "TX9": {"01": 315},
-    "TX10": {"01": 332},
+    "TXT": {"02": 328, "04": 2, "05": 58},
+    "TX3": {"01": 407},
+    "TX6": {"01": 355},
+    "TX7": {"01": 313},
+    "TX9": {"01": 316},
+    "TX10": {"01": 333},
 }
 EXPECTED_TOOL_SIZES = {
     "TXT": {"02": 0.20, "04": 0.85, "05": 1.016},
@@ -139,10 +151,11 @@ EXPECTED_TOOL_SIZES = {
     "TX9": {"01": 0.15},
     "TX10": {"01": 0.15},
 }
-# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (2026-11-28: 350 + 312 + 315 + 332; 2026-11-20:
+# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (2026-12-03: 355 + 313 + 316 + 333; 2026-11-28:
+# 350 + 312 + 315 + 332 = 1309; 2026-11-20:
 # 344 + 307 + 312 + 330 = 1293).
 # (2026-11-11 release: 321 + 307 + 281 + 295 = 1204; Rev 1: 1161)
-EXPECTED_MICROVIA_TOTAL = 1309
+EXPECTED_MICROVIA_TOTAL = 1317
 # The .LDP maps the same seven drill files to the same layers on every Fab B and no-PMOD export,
 # so do EXPECTED_ENTRIES and the extensions.
 EXPECTED_LAYER_MAP = {
@@ -550,6 +563,13 @@ def main():
     import release_body_gate
     try:
         release_body_gate.gate(PCB)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+    # release gate (2026-12-03): connector mating direction and card/plug envelope (tools/mating_gate.py); the
+    # DM3D-SF X3 with its card mouth facing into the board is what it was added for (docs/x3_3m.md "Mating gate")
+    import mating_gate
+    try:
+        mating_gate.gate(PCB)
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
     note = os.path.abspath(args.note)

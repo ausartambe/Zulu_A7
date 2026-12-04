@@ -1,0 +1,5946 @@
+{
+ "_note": "Existing copper (base_cur, md5 f3a2a8a8) against the new X3 / BTN pads and the X3 rules. \"conflict\" = must go (clearance with the router rule set, same-net through via in a new SMD pad, keepouts, G1/G2 through-via ring, edge); \"feeder\" = copper that only served a removed/moved pad (Rev 4 rule) or a stack partner of a ripped via.",
+ "summary": {
+  "conflict_tracks": 32,
+  "conflict_vias": 15,
+  "feeder_tracks_only": 17,
+  "feeder_vias_only": 21,
+  "rip_tracks": 49,
+  "rip_vias": 36,
+  "rip_by_net": {
+   "CHAN21": 1,
+   "GND": 10,
+   "LD4_A": 7,
+   "N$BTN": 3,
+   "PWR_CHRG": 5,
+   "PWR_PGOODALL": 3,
+   "SD-CLK": 1,
+   "SD-CMD": 7,
+   "SD-DAT0": 5,
+   "SD-DAT1": 1,
+   "SD-DAT2": 3,
+   "SD-DAT3": 7,
+   "USB5V0": 5,
+   "VCC3V3": 9,
+   "VU": 18
+  },
+  "rip_through_vias": 7,
+  "left_in_keepouts_after_rip": [],
+  "dead_after_rip": {
+   "tracks": 282,
+   "vias": 88
+  },
+  "pre_existing_edge_below_0.40_outside_rip": 67,
+  "pre_existing_edge_min_mm": 0.262
+ },
+ "items": [
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 10.675,
+    "y1": 16.575,
+    "x2": 13.175,
+    "y2": 19.075
+   },
+   "conflict": [
+    "Top copper -0.100 from SLOT6 (< 0.09 clearance to the keepout)",
+    "Top copper -0.100 from SLOT7 (< 0.09 clearance to the keepout)",
+    "Top copper -0.100 from SLOT8 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 6.3,
+    "y1": 16.575,
+    "x2": 10.675,
+    "y2": 16.575
+   },
+   "conflict": [
+    "Top copper -0.100 from SLOT6 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.175,
+    "y1": 14.45,
+    "x2": 6.3,
+    "y2": 16.575
+   },
+   "conflict": [
+    "clearance 0.0167 < 0.09 to new pad X3-4(VCC3V3)",
+    "clearance -0.1000 < 0.09 to new pad X3-5(SD-CLK)",
+    "clearance -0.1000 < 0.09 to new pad X3-6(GND)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.15,
+    "y1": 14.45,
+    "x2": 4.175,
+    "y2": 14.45
+   },
+   "conflict": [
+    "clearance 0.0750 < 0.09 to new pad X3-4(VCC3V3)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.2,
+    "y1": 13.725,
+    "x2": 6.5,
+    "y2": 10.425
+   },
+   "conflict": [
+    "clearance -0.1000 < 0.09 to new pad X3-1(SD-DAT2)",
+    "clearance -0.1000 < 0.09 to new pad X3-2(SD-DAT3)",
+    "clearance 0.0308 < 0.09 to new pad X3-3(SD-CMD)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "GND",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 6.775,
+    "y1": 5.95,
+    "x2": 6.8,
+    "y2": 6.15
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-G2(GND)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 5.325,
+    "y1": 9.425,
+    "x2": 6.1,
+    "y2": 10.2
+   },
+   "conflict": [
+    "clearance -0.0324 < 0.09 to new pad X3-1(SD-DAT2)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 6.1,
+    "y1": 10.2,
+    "x2": 6.125,
+    "y2": 10.2
+   },
+   "conflict": [
+    "clearance -0.0324 < 0.09 to new pad X3-1(SD-DAT2)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 9.4,
+    "y1": 11.15,
+    "x2": 9.925,
+    "y2": 11.15
+   },
+   "conflict": [
+    "Top copper -0.140 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 9.925,
+    "y1": 11.15,
+    "x2": 9.95,
+    "y2": 11.175
+   },
+   "conflict": [
+    "Top copper -0.140 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 9.95,
+    "y1": 11.175,
+    "x2": 9.975,
+    "y2": 11.175
+   },
+   "conflict": [
+    "Top copper -0.115 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 9.975,
+    "y1": 11.175,
+    "x2": 10.0,
+    "y2": 11.2
+   },
+   "conflict": [
+    "Top copper -0.115 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 10.0,
+    "y1": 11.2,
+    "x2": 10.025,
+    "y2": 11.2
+   },
+   "conflict": [
+    "Top copper -0.090 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 10.025,
+    "y1": 11.2,
+    "x2": 10.475,
+    "y2": 11.65
+   },
+   "conflict": [
+    "Top copper -0.090 from SLOT1 (< 0.09 clearance to the keepout)",
+    "Top copper -0.200 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 10.475,
+    "y1": 11.65,
+    "x2": 11.075,
+    "y2": 11.65
+   },
+   "conflict": [
+    "Top copper -0.200 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.4,
+    "x1": 11.925,
+    "y1": 9.3,
+    "x2": 11.925,
+    "y2": 10.825
+   },
+   "conflict": [
+    "Top copper -0.200 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "PWR_PGOODALL",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 16.65,
+    "y1": 13.65,
+    "x2": 17.4,
+    "y2": 14.4
+   },
+   "conflict": [
+    "clearance 0.0317 < 0.09 to new pad BTN-2(VCC3V3)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "PWR_PGOODALL",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 17.4,
+    "y1": 14.4,
+    "x2": 17.4,
+    "y2": 15.2
+   },
+   "conflict": [
+    "clearance -0.0381 < 0.09 to new pad BTN-2(VCC3V3)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "PWR_PGOODALL",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 17.4,
+    "y1": 15.2,
+    "x2": 18.0,
+    "y2": 15.8
+   },
+   "conflict": [
+    "clearance -0.0381 < 0.09 to new pad BTN-2(VCC3V3)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 8.575,
+    "y1": 8.625,
+    "x2": 11.4,
+    "y2": 11.45
+   },
+   "conflict": [
+    "Top copper -0.038 from SLOT1 (< 0.09 clearance to the keepout)",
+    "Top copper 0.042 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 11.4,
+    "y1": 11.45,
+    "x2": 11.425,
+    "y2": 11.5
+   },
+   "conflict": [
+    "Top copper -0.008 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 11.425,
+    "y1": 11.5,
+    "x2": 12.275,
+    "y2": 12.425
+   },
+   "conflict": [
+    "Top copper -0.038 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 3.45,
+    "y1": 13.825,
+    "x2": 8.375,
+    "y2": 16.075
+   },
+   "conflict": [
+    "clearance -0.0381 < 0.09 to new pad X3-4(VCC3V3)",
+    "clearance -0.0381 < 0.09 to new pad X3-5(SD-CLK)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 8.375,
+    "y1": 16.075,
+    "x2": 11.95,
+    "y2": 16.075
+   },
+   "conflict": [
+    "Top copper -0.038 from SLOT6 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 11.95,
+    "y1": 16.075,
+    "x2": 12.5,
+    "y2": 16.625
+   },
+   "conflict": [
+    "Top copper -0.038 from SLOT6 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 12.5,
+    "y1": 16.625,
+    "x2": 13.3,
+    "y2": 16.625
+   },
+   "conflict": [
+    "Top copper -0.003 from SLOT6 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.9,
+    "y1": 17.225,
+    "x2": 14.85,
+    "y2": 17.225
+   },
+   "conflict": [
+    "clearance 0.0119 < 0.09 to new pad X3-G4(GND)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.85,
+    "y1": 17.225,
+    "x2": 14.875,
+    "y2": 17.25
+   },
+   "conflict": [
+    "clearance -0.0131 < 0.09 to new pad X3-G4(GND)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.875,
+    "y1": 17.25,
+    "x2": 21.05,
+    "y2": 17.25
+   },
+   "conflict": [
+    "clearance -0.0381 < 0.09 to new pad X3-G4(GND)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VCC3V3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 17.175,
+    "y1": 10.675,
+    "x2": 17.275,
+    "y2": 10.675
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old BTN-1(VCC3V3)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$BTN",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 19.3,
+    "y1": 11.25,
+    "x2": 19.3,
+    "y2": 11.825
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old BTN-3(N$BTN)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$BTN",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 19.3,
+    "y1": 12.65,
+    "x2": 19.3,
+    "y2": 14.575
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old BTN-4(N$BTN)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$BTN",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 19.325,
+    "y1": 15.175,
+    "x2": 21.925,
+    "y2": 15.175
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old BTN-4(N$BTN)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 17.325,
+    "y1": 11.525,
+    "x2": 18.675,
+    "y2": 10.175
+   },
+   "conflict": [
+    "clearance -0.0381 < 0.09 to new pad BTN-1(VCC3V3)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-CLK",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.825,
+    "y1": 11.0,
+    "x2": 16.275,
+    "y2": 10.775
+   },
+   "conflict": [
+    "clearance 0.0228 < 0.09 to new pad X3-G3(GND)"
+   ],
+   "feeder": [
+    "fed old X3-5(SD-CLK)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.8249,
+    "y1": 14.5751,
+    "x2": 14.15,
+    "y2": 14.5751
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-2(SD-DAT3)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 12.8751,
+    "y1": 14.5751,
+    "x2": 13.8249,
+    "y2": 14.5751
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-2(SD-DAT3)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 15.3,
+    "x2": 13.8249,
+    "y2": 14.5751
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-2(SD-DAT3)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 12.7,
+    "y1": 14.4,
+    "x2": 12.8751,
+    "y2": 14.5751
+   },
+   "conflict": [
+    "Top copper -0.028 from SLOT4 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT2",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.15,
+    "y1": 15.6749,
+    "x2": 17.05,
+    "y2": 16.7
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-1(SD-DAT2)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT2",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.15,
+    "y1": 15.6749,
+    "x2": 14.15,
+    "y2": 16.0
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-1(SD-DAT2)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT2",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.85,
+    "y1": 16.3,
+    "x2": 14.15,
+    "y2": 16.0
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-1(SD-DAT2)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT1",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.1751,
+    "y1": 7.9749,
+    "x2": 14.15,
+    "y2": 7.9749
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-8(SD-DAT1)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT0",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.15,
+    "y1": 9.075,
+    "x2": 14.675,
+    "y2": 9.6
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-7(SD-DAT0)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT0",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.825,
+    "y1": 9.075,
+    "x2": 14.15,
+    "y2": 9.075
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-7(SD-DAT0)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-DAT0",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 9.8,
+    "x2": 13.825,
+    "y2": 9.075
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-7(SD-DAT0)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.475,
+    "y1": 13.475,
+    "x2": 15.8,
+    "y2": 12.15
+   },
+   "conflict": [
+    "clearance -0.0381 < 0.09 to new pad X3-G3(GND)"
+   ],
+   "feeder": [
+    "fed old X3-3(SD-CMD)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.15,
+    "y1": 13.475,
+    "x2": 14.475,
+    "y2": 13.475
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-3(SD-CMD)"
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.125,
+    "y1": 13.475,
+    "x2": 14.15,
+    "y2": 13.475
+   },
+   "conflict": [],
+   "feeder": [
+    "fed old X3-3(SD-CMD)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 9.4,
+    "y": 11.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VU (9.4000,11.1500) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 9.4,
+    "y": 11.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VU (9.4000,11.1500) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 9.4,
+    "y": 11.15,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VU (9.4000,11.1500) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 9.4,
+    "y": 11.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VU (9.4000,11.1500) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 9.4,
+    "y": 11.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "via Top land -0.072 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 0.575,
+    "y": 6.2,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "same-net THROUGH via land overlaps new SMD pad X3-G1(GND)",
+    "through via land -0.175 mm from G1 (< 0.63)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 4.6,
+    "y": 18.425,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "clearance -0.1750 < 0.09 to new pad X3-8(SD-DAT1)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 4.8,
+    "y": 16.6,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "same-net THROUGH via land overlaps new SMD pad X3-6(GND)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 6.05,
+    "y": 16.875,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "clearance -0.0900 < 0.09 to new pad X3-7(SD-DAT0)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 6.125,
+    "y": 10.2,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "clearance 0.0017 < 0.09 to new pad X3-1(SD-DAT2)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 11.075,
+    "y": 11.65,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "via Top land -0.175 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VU",
+    "x": 11.925,
+    "y": 10.825,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "conflict": [
+    "via Top land -0.175 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 13.45,
+    "y": 12.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VCC3V3 (13.4500,12.1000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 13.45,
+    "y": 12.1,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VCC3V3 (13.4500,12.1000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 13.45,
+    "y": 12.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VCC3V3 (13.4500,12.1000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 13.45,
+    "y": 12.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "via Top land -0.050 from SLOT2 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": [
+    "in old X3-4(VCC3V3)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "PWR_CHRG",
+    "x": 12.275,
+    "y": 12.425,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of PWR_CHRG (12.2750,12.4250) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "PWR_CHRG",
+    "x": 12.275,
+    "y": 12.425,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "via Top land 0.085 from SLOT2 (< 0.09 clearance to the keepout)",
+    "via Top land 0.055 from SLOT3 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 13.425,
+    "y": 17.525,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "in old X3-G4(GND)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 5.225,
+    "y": 18.175,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "clearance -0.1500 < 0.09 to new pad X3-8(SD-DAT1)"
+   ],
+   "feeder": [
+    "in old X3-G3(GND)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 5.85,
+    "y": 6.225,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "in old X3-G2(GND)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 13.425,
+    "y": 6.275,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "in old X3-G1(GND)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 13.45,
+    "y": 9.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "in old X3-6(GND)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 16.675,
+    "y": 14.575,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VCC3V3 (16.6750,14.5750) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 16.675,
+    "y": 14.575,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VCC3V3 (16.6750,14.5750) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 16.675,
+    "y": 14.575,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of VCC3V3 (16.6750,14.5750) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 16.675,
+    "y": 14.575,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "in old BTN-2(VCC3V3)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-DAT3",
+    "x": 12.7,
+    "y": 14.4,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of SD-DAT3 (12.7000,14.4000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-DAT3",
+    "x": 12.7,
+    "y": 14.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of SD-DAT3 (12.7000,14.4000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-DAT3",
+    "x": 12.7,
+    "y": 14.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "via Top land -0.140 from SLOT4 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-DAT0",
+    "x": 13.1,
+    "y": 10.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of SD-DAT0 (13.1000,10.7000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-DAT0",
+    "x": 13.1,
+    "y": 10.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "via Top land 0.000 from SLOT1 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-CMD",
+    "x": 15.8,
+    "y": 12.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of SD-CMD (15.8000,12.1500) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-CMD",
+    "x": 15.8,
+    "y": 12.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "clearance -0.1500 < 0.09 to new pad X3-G3(GND)"
+   ],
+   "feeder": []
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-CMD",
+    "x": 13.0,
+    "y": 13.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "conflict": [],
+   "feeder": [
+    "stack partner of SD-CMD (13.0000,13.6000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "SD-CMD",
+    "x": 13.0,
+    "y": 13.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "conflict": [
+    "via Top land -0.011 from SLOT4 (< 0.09 clearance to the keepout)"
+   ],
+   "feeder": []
+  }
+ ],
+ "dead_after_rip": {
+  "tracks": [
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.3,
+    "x1": 0.575,
+    "y1": 6.2,
+    "x2": 0.575,
+    "y2": 6.525
+   },
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.3,
+    "x1": 4.6,
+    "y1": 18.425,
+    "x2": 4.6,
+    "y2": 18.75
+   },
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.3,
+    "x1": 4.8,
+    "y1": 16.6,
+    "x2": 4.8,
+    "y2": 16.825
+   },
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.3,
+    "x1": 6.05,
+    "y1": 16.875,
+    "x2": 6.05,
+    "y2": 17.175
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.125,
+    "y1": 10.2,
+    "x2": 6.175,
+    "y2": 10.25
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 11.075,
+    "y1": 11.65,
+    "x2": 11.1,
+    "y2": 11.675
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 11.925,
+    "y1": 10.825,
+    "x2": 11.925,
+    "y2": 11.675
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 13.175,
+    "y1": 19.075,
+    "x2": 13.2,
+    "y2": 19.075
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.125,
+    "y1": 14.425,
+    "x2": 4.15,
+    "y2": 14.45
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.2,
+    "y1": 13.725,
+    "x2": 3.2,
+    "y2": 13.75
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 6.5,
+    "y1": 10.4,
+    "x2": 6.5,
+    "y2": 10.425
+   },
+   {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 3.45,
+    "y1": 13.825,
+    "x2": 3.7,
+    "y2": 13.825
+   },
+   {
+    "net": "PWR_PGOODALL",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 18.0,
+    "y1": 15.8,
+    "x2": 21.05,
+    "y2": 15.8
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 8.575,
+    "y1": 8.125,
+    "x2": 8.575,
+    "y2": 8.625
+   },
+   {
+    "net": "LD4_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.3,
+    "y1": 16.625,
+    "x2": 13.9,
+    "y2": 17.225
+   },
+   {
+    "net": "N$BTN",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 21.925,
+    "y1": 15.175,
+    "x2": 22.0,
+    "y2": 15.25
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 17.225,
+    "y1": 11.525,
+    "x2": 17.325,
+    "y2": 11.525
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 18.675,
+    "y1": 10.175,
+    "x2": 20.15,
+    "y2": 9.225
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 15.3,
+    "x2": 13.1,
+    "y2": 16.15
+   },
+   {
+    "net": "SD-DAT1",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.0,
+    "y1": 8.15,
+    "x2": 13.1751,
+    "y2": 7.9749
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.675,
+    "y1": 9.6,
+    "x2": 15.2,
+    "y2": 9.6
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 9.8,
+    "x2": 13.1,
+    "y2": 10.7
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.0,
+    "y1": 13.6,
+    "x2": 13.125,
+    "y2": 13.475
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 12.275,
+    "y1": 12.425,
+    "x2": 13.3,
+    "y2": 13.45
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 10.7,
+    "x2": 13.1,
+    "y2": 11.0
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 15.8,
+    "y1": 11.7,
+    "x2": 15.8,
+    "y2": 12.15
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 13.0,
+    "y1": 13.6,
+    "x2": 13.0,
+    "y2": 16.05
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 12.7,
+    "y1": 14.4,
+    "x2": 14.3,
+    "y2": 14.4
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.175,
+    "y1": 10.25,
+    "x2": 6.2,
+    "y2": 10.25
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 11.1,
+    "y1": 11.675,
+    "x2": 11.475,
+    "y2": 11.675
+   },
+   {
+    "net": "PWR_PGOODALL",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 15.725,
+    "y1": 11.95,
+    "x2": 16.65,
+    "y2": 13.65
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.4,
+    "y1": 16.75,
+    "x2": 13.85,
+    "y2": 16.3
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 13.2,
+    "y1": 19.075,
+    "x2": 13.225,
+    "y2": 19.1
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.1,
+    "y1": 14.425,
+    "x2": 4.125,
+    "y2": 14.425
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.175,
+    "y1": 13.775,
+    "x2": 3.2,
+    "y2": 13.75
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 6.5,
+    "y1": 10.4,
+    "x2": 6.525,
+    "y2": 10.375
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 7.925,
+    "y1": 7.475,
+    "x2": 8.575,
+    "y2": 8.125
+   },
+   {
+    "net": "N$BTN",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 22.0,
+    "y1": 15.25,
+    "x2": 22.0,
+    "y2": 15.9
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 17.1,
+    "y1": 11.65,
+    "x2": 17.225,
+    "y2": 11.525
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 20.15,
+    "y1": 9.225,
+    "x2": 20.8,
+    "y2": 7.5
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 16.15,
+    "x2": 13.25,
+    "y2": 16.3
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 13.3,
+    "y1": 13.45,
+    "x2": 13.3,
+    "y2": 14.225
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 19.3,
+    "y1": 11.825,
+    "x2": 19.3,
+    "y2": 12.65
+   },
+   {
+    "net": "SD-CLK",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 16.275,
+    "y1": 10.775,
+    "x2": 16.625,
+    "y2": 10.45
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 11.95,
+    "y1": 12.15,
+    "x2": 13.1,
+    "y2": 11.0
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 15.8,
+    "y1": 11.7,
+    "x2": 17.5,
+    "y2": 10.0
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 10.1,
+    "y1": 18.95,
+    "x2": 13.0,
+    "y2": 16.05
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 14.3,
+    "y1": 14.4,
+    "x2": 16.95,
+    "y2": 17.05
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.05,
+    "y1": 16.7,
+    "x2": 17.4,
+    "y2": 17.05
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.4,
+    "y1": 16.75,
+    "x2": 13.525,
+    "y2": 17.55
+   },
+   {
+    "net": "LD4_A",
+    "layer": "Bottom Layer",
+    "w": 0.15,
+    "x1": 3.45,
+    "y1": 13.825,
+    "x2": 3.7,
+    "y2": 13.825
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.2,
+    "y1": 10.25,
+    "x2": 6.225,
+    "y2": 10.275
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 13.225,
+    "y1": 19.1,
+    "x2": 21.225,
+    "y2": 19.1
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.075,
+    "y1": 14.4,
+    "x2": 4.1,
+    "y2": 14.425
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.175,
+    "y1": 13.775,
+    "x2": 3.175,
+    "y2": 13.875
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 6.525,
+    "y1": 10.35,
+    "x2": 6.525,
+    "y2": 10.375
+   },
+   {
+    "net": "N$BTN",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 22.0,
+    "y1": 15.9,
+    "x2": 22.275,
+    "y2": 16.175
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 20.8,
+    "y1": 6.9,
+    "x2": 20.8,
+    "y2": 7.5
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 13.3,
+    "y1": 14.225,
+    "x2": 13.775,
+    "y2": 14.7
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 11.95,
+    "y1": 12.15,
+    "x2": 11.95,
+    "y2": 15.1
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 17.5,
+    "y1": 4.25,
+    "x2": 17.5,
+    "y2": 10.0
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 10.1,
+    "y1": 18.95,
+    "x2": 10.1,
+    "y2": 20.55
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.95,
+    "y1": 17.05,
+    "x2": 17.15,
+    "y2": 17.05
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.4,
+    "y1": 17.05,
+    "x2": 20.6,
+    "y2": 17.05
+   },
+   {
+    "net": "SD-DAT1",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 13.0,
+    "y1": 8.15,
+    "x2": 13.3,
+    "y2": 8.45
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 15.2,
+    "y1": 9.6,
+    "x2": 18.1,
+    "y2": 12.5
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.525,
+    "y1": 17.55,
+    "x2": 13.825,
+    "y2": 17.85
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.225,
+    "y1": 10.275,
+    "x2": 6.25,
+    "y2": 10.275
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 21.225,
+    "y1": 19.1,
+    "x2": 23.175,
+    "y2": 21.05
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.05,
+    "y1": 14.4,
+    "x2": 4.075,
+    "y2": 14.4
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.175,
+    "y1": 13.875,
+    "x2": 3.2,
+    "y2": 13.9
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 6.525,
+    "y1": 10.35,
+    "x2": 6.55,
+    "y2": 10.325
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 20.8,
+    "y1": 6.9,
+    "x2": 21.1,
+    "y2": 6.6
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 17.1,
+    "y1": 11.5,
+    "x2": 17.1,
+    "y2": 16.2
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 13.25,
+    "y1": 16.3,
+    "x2": 13.25,
+    "y2": 19.45
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 11.05,
+    "y1": 16.0,
+    "x2": 11.95,
+    "y2": 15.1
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 17.5,
+    "y1": 4.25,
+    "x2": 18.15,
+    "y2": 3.6
+   },
+   {
+    "net": "SD-CLK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.625,
+    "y1": 10.45,
+    "x2": 17.425,
+    "y2": 11.3
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.15,
+    "y1": 17.05,
+    "x2": 17.4,
+    "y2": 17.3
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.6,
+    "y1": 17.05,
+    "x2": 20.95,
+    "y2": 17.4
+   },
+   {
+    "net": "SD-DAT1",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 13.3,
+    "y1": 8.45,
+    "x2": 13.3,
+    "y2": 10.6
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.1,
+    "y1": 12.5,
+    "x2": 18.1,
+    "y2": 14.3
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.825,
+    "y1": 17.85,
+    "x2": 13.825,
+    "y2": 18.925
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.25,
+    "y1": 10.275,
+    "x2": 6.275,
+    "y2": 10.3
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 9.2498,
+    "y1": 21.39,
+    "x2": 10.1,
+    "y2": 20.55
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.175,
+    "y1": 21.05,
+    "x2": 23.2,
+    "y2": 21.05
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.025,
+    "y1": 14.375,
+    "x2": 4.05,
+    "y2": 14.4
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.2,
+    "y1": 13.9,
+    "x2": 3.2,
+    "y2": 13.925
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 6.55,
+    "y1": 10.325,
+    "x2": 6.95,
+    "y2": 8.8
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.15,
+    "y1": 0.9,
+    "x2": 18.15,
+    "y2": 3.6
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 13.775,
+    "y1": 14.7,
+    "x2": 16.15,
+    "y2": 17.075
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.4,
+    "y1": 17.3,
+    "x2": 20.1,
+    "y2": 17.3
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.95,
+    "y1": 17.4,
+    "x2": 24.6,
+    "y2": 17.4
+   },
+   {
+    "net": "SD-DAT1",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 11.45,
+    "y1": 12.45,
+    "x2": 13.3,
+    "y2": 10.6
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.6,
+    "y1": 19.15,
+    "x2": 13.825,
+    "y2": 18.925
+   },
+   {
+    "net": "VU",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.275,
+    "y1": 10.3,
+    "x2": 6.7,
+    "y2": 10.3
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.25,
+    "y1": 19.45,
+    "x2": 13.25,
+    "y2": 19.9599
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 16.7,
+    "y1": 16.6,
+    "x2": 17.1,
+    "y2": 16.2
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.2,
+    "y1": 21.05,
+    "x2": 23.225,
+    "y2": 21.075
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 4.0,
+    "y1": 14.375,
+    "x2": 4.025,
+    "y2": 14.375
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.2,
+    "y1": 13.925,
+    "x2": 3.35,
+    "y2": 14.075
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.1,
+    "y1": 14.3,
+    "x2": 18.1,
+    "y2": 14.75
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.15,
+    "y1": 0.9,
+    "x2": 18.7,
+    "y2": 0.35
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 21.1,
+    "y1": 6.6,
+    "x2": 22.7,
+    "y2": 5.0
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.15,
+    "y1": 17.075,
+    "x2": 16.175,
+    "y2": 17.075
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.1,
+    "y1": 17.3,
+    "x2": 20.65,
+    "y2": 17.85
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 24.6,
+    "y1": 17.4,
+    "x2": 26.7,
+    "y2": 19.5
+   },
+   {
+    "net": "SD-DAT1",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 11.45,
+    "y1": 12.45,
+    "x2": 11.45,
+    "y2": 19.1
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.1,
+    "y1": 19.15,
+    "x2": 13.6,
+    "y2": 19.15
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 16.7,
+    "y1": 16.6,
+    "x2": 17.0,
+    "y2": 18.2
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.225,
+    "y1": 21.075,
+    "x2": 23.25,
+    "y2": 21.075
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.925,
+    "y1": 14.35,
+    "x2": 4.0,
+    "y2": 14.375
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.35,
+    "y1": 14.075,
+    "x2": 3.4,
+    "y2": 14.1
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.1,
+    "y1": 14.75,
+    "x2": 19.45,
+    "y2": 16.1
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.7,
+    "y1": 0.35,
+    "x2": 32.95,
+    "y2": 0.35
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.175,
+    "y1": 17.075,
+    "x2": 16.2,
+    "y2": 17.1
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.65,
+    "y1": 17.85,
+    "x2": 22.8,
+    "y2": 17.85
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 26.7,
+    "y1": 19.5,
+    "x2": 28.05,
+    "y2": 19.7
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 12.95,
+    "y1": 19.3,
+    "x2": 13.1,
+    "y2": 19.15
+   },
+   {
+    "net": "SD-DAT1",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 11.45,
+    "y1": 19.1,
+    "x2": 11.45,
+    "y2": 20.16
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.25,
+    "y1": 21.075,
+    "x2": 23.275,
+    "y2": 21.1
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.9,
+    "y1": 14.325,
+    "x2": 3.925,
+    "y2": 14.35
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.4,
+    "y1": 14.1,
+    "x2": 3.425,
+    "y2": 14.1
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.95,
+    "y1": 0.35,
+    "x2": 33.8,
+    "y2": 1.2
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.2,
+    "y1": 17.1,
+    "x2": 16.375,
+    "y2": 17.1
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 22.8,
+    "y1": 17.85,
+    "x2": 24.85,
+    "y2": 19.9
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 28.05,
+    "y1": 19.7,
+    "x2": 32.25,
+    "y2": 19.5
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 22.7,
+    "y1": 5.0,
+    "x2": 24.675,
+    "y2": 3.025
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 12.95,
+    "y1": 19.3,
+    "x2": 12.95,
+    "y2": 19.525
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.275,
+    "y1": 21.1,
+    "x2": 23.4,
+    "y2": 21.125
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.875,
+    "y1": 14.325,
+    "x2": 3.9,
+    "y2": 14.325
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.425,
+    "y1": 14.1,
+    "x2": 3.525,
+    "y2": 14.2
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 17.0,
+    "y1": 18.2,
+    "x2": 18.7,
+    "y2": 20.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.375,
+    "y1": 17.1,
+    "x2": 16.45,
+    "y2": 17.175
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.45,
+    "y1": 16.1,
+    "x2": 20.45,
+    "y2": 15.675
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 24.85,
+    "y1": 19.9,
+    "x2": 32.3,
+    "y2": 19.9
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 24.675,
+    "y1": 2.425,
+    "x2": 24.675,
+    "y2": 3.025
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 12.925,
+    "y1": 19.55,
+    "x2": 12.95,
+    "y2": 19.525
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 33.8,
+    "y1": 1.2,
+    "x2": 35.8,
+    "y2": 1.2
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.4,
+    "y1": 21.125,
+    "x2": 23.6,
+    "y2": 21.15
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.85,
+    "y1": 14.3,
+    "x2": 3.875,
+    "y2": 14.325
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.525,
+    "y1": 14.2,
+    "x2": 3.55,
+    "y2": 14.2
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.25,
+    "y1": 19.5,
+    "x2": 36.75,
+    "y2": 18.3
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.7,
+    "y1": 20.4,
+    "x2": 19.3,
+    "y2": 20.5
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.45,
+    "y1": 17.175,
+    "x2": 16.475,
+    "y2": 17.175
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 32.3,
+    "y1": 19.9,
+    "x2": 32.5,
+    "y2": 20.1
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 24.13,
+    "y1": 1.27,
+    "x2": 24.675,
+    "y2": 2.425
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 12.8,
+    "y1": 19.85,
+    "x2": 12.925,
+    "y2": 19.55
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 35.8,
+    "y1": 1.2,
+    "x2": 35.932,
+    "y2": 1.332
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 20.45,
+    "y1": 15.675,
+    "x2": 21.25,
+    "y2": 15.675
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.6,
+    "y1": 21.15,
+    "x2": 23.8,
+    "y2": 21.175
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.825,
+    "y1": 14.3,
+    "x2": 3.85,
+    "y2": 14.3
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.55,
+    "y1": 14.2,
+    "x2": 3.575,
+    "y2": 14.225
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 19.3,
+    "y1": 20.5,
+    "x2": 23.7,
+    "y2": 25.0
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.475,
+    "y1": 17.175,
+    "x2": 16.525,
+    "y2": 17.225
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 32.5,
+    "y1": 20.1,
+    "x2": 40.55,
+    "y2": 20.1
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 35.932,
+    "y1": 1.332,
+    "x2": 35.95,
+    "y2": 1.72
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 36.75,
+    "y1": 16.9,
+    "x2": 36.75,
+    "y2": 18.3
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 23.8,
+    "y1": 21.175,
+    "x2": 24.025,
+    "y2": 21.2
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.8,
+    "y1": 14.275,
+    "x2": 3.825,
+    "y2": 14.3
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.575,
+    "y1": 14.225,
+    "x2": 3.725,
+    "y2": 14.25
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.7,
+    "y1": 25.0,
+    "x2": 23.8,
+    "y2": 25.1
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.525,
+    "y1": 17.225,
+    "x2": 16.55,
+    "y2": 17.225
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 40.55,
+    "y1": 20.1,
+    "x2": 41.15,
+    "y2": 19.5
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 35.95,
+    "y1": 1.72,
+    "x2": 36.327,
+    "y2": 2.097
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 36.75,
+    "y1": 16.9,
+    "x2": 36.8,
+    "y2": 16.85
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 24.025,
+    "y1": 21.2,
+    "x2": 24.225,
+    "y2": 21.225
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.775,
+    "y1": 14.275,
+    "x2": 3.8,
+    "y2": 14.275
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.725,
+    "y1": 14.25,
+    "x2": 3.75,
+    "y2": 14.25
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.8,
+    "y1": 25.1,
+    "x2": 52.2,
+    "y2": 25.1
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.55,
+    "y1": 17.225,
+    "x2": 16.6,
+    "y2": 17.275
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.25,
+    "y1": 15.675,
+    "x2": 21.25,
+    "y2": 16.0
+   },
+   {
+    "net": "SD-DAT3",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 41.15,
+    "y1": 19.5,
+    "x2": 42.7,
+    "y2": 19.5
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 36.327,
+    "y1": 2.097,
+    "x2": 36.65,
+    "y2": 2.1519
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 36.8,
+    "y1": 16.85,
+    "x2": 37.2,
+    "y2": 16.55
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 24.225,
+    "y1": 21.225,
+    "x2": 24.425,
+    "y2": 21.25
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 3.75,
+    "y1": 14.25,
+    "x2": 3.775,
+    "y2": 14.275
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 52.2,
+    "y1": 25.1,
+    "x2": 52.5,
+    "y2": 25.0
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.6,
+    "y1": 17.275,
+    "x2": 16.625,
+    "y2": 17.275
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.775,
+    "y1": 16.475,
+    "x2": 21.25,
+    "y2": 16.0
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 36.65,
+    "y1": 2.1519,
+    "x2": 36.65,
+    "y2": 3.95
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 24.425,
+    "y1": 21.25,
+    "x2": 24.575,
+    "y2": 21.25
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 52.5,
+    "y1": 25.0,
+    "x2": 55.7,
+    "y2": 21.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.625,
+    "y1": 17.275,
+    "x2": 16.7,
+    "y2": 17.35
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.775,
+    "y1": 16.475,
+    "x2": 20.775,
+    "y2": 16.5
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 24.575,
+    "y1": 21.25,
+    "x2": 25.25,
+    "y2": 21.925
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.2,
+    "y1": 16.55,
+    "x2": 37.7,
+    "y2": 16.55
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.7,
+    "y1": 17.35,
+    "x2": 16.725,
+    "y2": 17.35
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.75,
+    "y1": 16.525,
+    "x2": 20.775,
+    "y2": 16.5
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 25.25,
+    "y1": 21.925,
+    "x2": 25.3,
+    "y2": 21.95
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.7,
+    "y1": 16.55,
+    "x2": 39.6,
+    "y2": 14.65
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.65,
+    "y1": 3.95,
+    "x2": 37.2,
+    "y2": 4.5
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.725,
+    "y1": 17.35,
+    "x2": 16.775,
+    "y2": 17.4
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.75,
+    "y1": 16.525,
+    "x2": 20.75,
+    "y2": 16.725
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 55.7,
+    "y1": 21.4,
+    "x2": 57.4,
+    "y2": 19.7
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 25.3,
+    "y1": 21.95,
+    "x2": 25.55,
+    "y2": 21.95
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 39.6,
+    "y1": 14.2,
+    "x2": 39.6,
+    "y2": 14.65
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.775,
+    "y1": 17.4,
+    "x2": 16.8,
+    "y2": 17.4
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.75,
+    "y1": 16.725,
+    "x2": 20.775,
+    "y2": 16.75
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 57.4,
+    "y1": 19.5,
+    "x2": 57.4,
+    "y2": 19.7
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 25.55,
+    "y1": 21.95,
+    "x2": 25.6,
+    "y2": 21.925
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.2,
+    "y1": 4.5,
+    "x2": 38.8,
+    "y2": 6.1
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.8,
+    "y1": 17.4,
+    "x2": 16.85,
+    "y2": 17.45
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.775,
+    "y1": 16.75,
+    "x2": 20.775,
+    "y2": 16.775
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 57.1,
+    "y1": 19.2,
+    "x2": 57.4,
+    "y2": 19.5
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 25.6,
+    "y1": 21.925,
+    "x2": 25.8,
+    "y2": 21.725
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 38.8,
+    "y1": 6.1,
+    "x2": 39.85,
+    "y2": 6.1
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.85,
+    "y1": 17.45,
+    "x2": 16.875,
+    "y2": 17.45
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.775,
+    "y1": 16.775,
+    "x2": 20.95,
+    "y2": 16.95
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 39.6,
+    "y1": 13.3,
+    "x2": 39.6,
+    "y2": 14.2
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 57.1,
+    "y1": 16.0,
+    "x2": 57.1,
+    "y2": 19.2
+   },
+   {
+    "net": "SD-CMD",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.85,
+    "y1": 6.1,
+    "x2": 40.25,
+    "y2": 6.5
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.875,
+    "y1": 17.45,
+    "x2": 16.95,
+    "y2": 17.525
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.95,
+    "y1": 16.95,
+    "x2": 20.975,
+    "y2": 16.95
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 56.5,
+    "y1": 14.1,
+    "x2": 57.1,
+    "y2": 16.0
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 39.6,
+    "y1": 13.3,
+    "x2": 40.45,
+    "y2": 12.45
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.95,
+    "y1": 17.525,
+    "x2": 16.975,
+    "y2": 17.525
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.975,
+    "y1": 16.95,
+    "x2": 21.0,
+    "y2": 16.975
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 56.2,
+    "y1": 11.1,
+    "x2": 56.5,
+    "y2": 14.1
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 40.45,
+    "y1": 12.45,
+    "x2": 41.2,
+    "y2": 12.15
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 16.975,
+    "y1": 17.525,
+    "x2": 17.025,
+    "y2": 17.575
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.0,
+    "y1": 16.975,
+    "x2": 21.725,
+    "y2": 17.0
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 41.2,
+    "y1": 12.15,
+    "x2": 42.65,
+    "y2": 12.15
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 54.1,
+    "y1": 9.4,
+    "x2": 56.2,
+    "y2": 11.1
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.025,
+    "y1": 17.575,
+    "x2": 17.05,
+    "y2": 17.575
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.725,
+    "y1": 17.0,
+    "x2": 21.75,
+    "y2": 16.975
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.05,
+    "y1": 17.575,
+    "x2": 17.1,
+    "y2": 17.625
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.75,
+    "y1": 16.975,
+    "x2": 21.775,
+    "y2": 16.975
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 42.65,
+    "y1": 11.65,
+    "x2": 42.65,
+    "y2": 12.15
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.1,
+    "y1": 17.625,
+    "x2": 17.125,
+    "y2": 17.625
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.775,
+    "y1": 16.975,
+    "x2": 21.95,
+    "y2": 16.8
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 53.1,
+    "y1": 8.4,
+    "x2": 54.1,
+    "y2": 9.4
+   },
+   {
+    "net": "SD-DAT2",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 42.65,
+    "y1": 11.65,
+    "x2": 42.9,
+    "y2": 11.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.125,
+    "y1": 17.625,
+    "x2": 17.175,
+    "y2": 17.675
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.95,
+    "y1": 16.8,
+    "x2": 22.55,
+    "y2": 16.55
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 52.7,
+    "y1": 8.4,
+    "x2": 53.1,
+    "y2": 8.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.175,
+    "y1": 17.675,
+    "x2": 17.2,
+    "y2": 17.675
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 22.55,
+    "y1": 16.55,
+    "x2": 22.925,
+    "y2": 16.125
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 51.7,
+    "y1": 7.4,
+    "x2": 52.7,
+    "y2": 8.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.2,
+    "y1": 17.675,
+    "x2": 17.225,
+    "y2": 17.7
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 22.925,
+    "y1": 16.125,
+    "x2": 23.2,
+    "y2": 15.85
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 51.2,
+    "y1": 7.4,
+    "x2": 51.7,
+    "y2": 7.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.225,
+    "y1": 17.7,
+    "x2": 17.325,
+    "y2": 17.7
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 23.2,
+    "y1": 15.85,
+    "x2": 23.5,
+    "y2": 15.85
+   },
+   {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.2,
+    "y1": 6.4,
+    "x2": 51.2,
+    "y2": 7.4
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.325,
+    "y1": 17.7,
+    "x2": 17.35,
+    "y2": 17.725
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 23.5,
+    "y1": 15.85,
+    "x2": 24.425,
+    "y2": 16.775
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.35,
+    "y1": 17.725,
+    "x2": 17.475,
+    "y2": 17.725
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 24.425,
+    "y1": 16.775,
+    "x2": 24.65,
+    "y2": 16.775
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 50.2,
+    "y1": 6.4,
+    "x2": 50.2,
+    "y2": 7.5999
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.475,
+    "y1": 17.725,
+    "x2": 17.5,
+    "y2": 17.75
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 49.15,
+    "y1": 8.3,
+    "x2": 50.2,
+    "y2": 7.6
+   },
+   {
+    "net": "SD-DAT0",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 24.65,
+    "y1": 16.775,
+    "x2": 24.725,
+    "y2": 16.85
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.5,
+    "y1": 17.75,
+    "x2": 17.625,
+    "y2": 17.75
+   },
+   {
+    "net": "CHAN21",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 48.975,
+    "y1": 8.375,
+    "x2": 49.15,
+    "y2": 8.3
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.625,
+    "y1": 17.75,
+    "x2": 17.65,
+    "y2": 17.775
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.65,
+    "y1": 17.775,
+    "x2": 17.775,
+    "y2": 17.775
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.775,
+    "y1": 17.775,
+    "x2": 17.8,
+    "y2": 17.8
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.8,
+    "y1": 17.8,
+    "x2": 17.925,
+    "y2": 17.8
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.925,
+    "y1": 17.8,
+    "x2": 17.95,
+    "y2": 17.825
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 17.95,
+    "y1": 17.825,
+    "x2": 18.075,
+    "y2": 17.825
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.075,
+    "y1": 17.825,
+    "x2": 18.1,
+    "y2": 17.85
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.1,
+    "y1": 17.85,
+    "x2": 18.225,
+    "y2": 17.85
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.225,
+    "y1": 17.85,
+    "x2": 18.25,
+    "y2": 17.875
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.25,
+    "y1": 17.875,
+    "x2": 18.375,
+    "y2": 17.875
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.375,
+    "y1": 17.875,
+    "x2": 18.4,
+    "y2": 17.9
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.4,
+    "y1": 17.9,
+    "x2": 18.525,
+    "y2": 17.9
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.525,
+    "y1": 17.9,
+    "x2": 18.55,
+    "y2": 17.925
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.55,
+    "y1": 17.925,
+    "x2": 18.675,
+    "y2": 17.925
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.675,
+    "y1": 17.925,
+    "x2": 18.7,
+    "y2": 17.95
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.7,
+    "y1": 17.95,
+    "x2": 18.825,
+    "y2": 17.95
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.825,
+    "y1": 17.95,
+    "x2": 18.85,
+    "y2": 17.975
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.85,
+    "y1": 17.975,
+    "x2": 18.975,
+    "y2": 17.975
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.975,
+    "y1": 17.975,
+    "x2": 19.0,
+    "y2": 18.0
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.0,
+    "y1": 18.0,
+    "x2": 19.125,
+    "y2": 18.0
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.125,
+    "y1": 18.0,
+    "x2": 19.15,
+    "y2": 18.025
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.15,
+    "y1": 18.025,
+    "x2": 19.275,
+    "y2": 18.025
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.275,
+    "y1": 18.025,
+    "x2": 19.3,
+    "y2": 18.05
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.3,
+    "y1": 18.05,
+    "x2": 19.425,
+    "y2": 18.15
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 19.425,
+    "y1": 18.15,
+    "x2": 20.625,
+    "y2": 18.175
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 20.625,
+    "y1": 18.175,
+    "x2": 22.275,
+    "y2": 18.0
+   },
+   {
+    "net": "PWR_CHRG",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 22.275,
+    "y1": 18.0,
+    "x2": 22.65,
+    "y2": 17.725
+   }
+  ],
+  "vias": [
+   {
+    "net": "PWR_PGOODALL",
+    "x": 16.65,
+    "y": 13.65,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 19.3,
+    "y": 11.825,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 19.3,
+    "y": 11.825,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 19.3,
+    "y": 12.65,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 19.3,
+    "y": 12.65,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-CLK",
+    "x": 16.275,
+    "y": 10.775,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-CLK",
+    "x": 16.275,
+    "y": 10.775,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 17.05,
+    "y": 16.7,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 13.85,
+    "y": 16.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 13.85,
+    "y": 16.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 13.85,
+    "y": 16.3,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 13.85,
+    "y": 16.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 13.85,
+    "y": 16.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LD4_A",
+    "x": 3.7,
+    "y": 13.825,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT1",
+    "x": 13.0,
+    "y": 8.15,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT1",
+    "x": 13.0,
+    "y": 8.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT1",
+    "x": 13.0,
+    "y": 8.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 15.2,
+    "y": 9.6,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 15.2,
+    "y": 9.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 15.2,
+    "y": 9.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 7.925,
+    "y": 7.475,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 7.925,
+    "y": 7.475,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 7.925,
+    "y": 7.475,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 7.925,
+    "y": 7.475,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 7.925,
+    "y": 7.475,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 17.1,
+    "y": 11.65,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 17.1,
+    "y": 11.65,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-CLK",
+    "x": 16.625,
+    "y": 10.45,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT3",
+    "x": 13.25,
+    "y": 16.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT3",
+    "x": 13.25,
+    "y": 16.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 13.775,
+    "y": 14.7,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 22.275,
+    "y": 16.175,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 10.1,
+    "y": 20.55,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT3",
+    "x": 13.25,
+    "y": 19.45,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT3",
+    "x": 13.25,
+    "y": 19.45,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT3",
+    "x": 13.25,
+    "y": 19.45,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 18.1,
+    "y": 14.3,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 11.05,
+    "y": 16.0,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 17.1,
+    "y": 16.2,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 21.1,
+    "y": 6.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 21.1,
+    "y": 6.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 11.05,
+    "y": 16.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT1",
+    "x": 11.45,
+    "y": 19.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT1",
+    "x": 11.45,
+    "y": 19.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 22.7,
+    "y": 5.0,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 19.45,
+    "y": 16.1,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 19.45,
+    "y": 16.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 17.0,
+    "y": 18.2,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 32.25,
+    "y": 19.5,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 33.8,
+    "y": 1.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 33.8,
+    "y": 1.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 33.8,
+    "y": 1.2,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 20.45,
+    "y": 15.675,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 20.45,
+    "y": 15.675,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 36.75,
+    "y": 18.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 36.75,
+    "y": 18.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 36.75,
+    "y": 18.3,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 21.25,
+    "y": 15.675,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 21.25,
+    "y": 15.675,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 37.2,
+    "y": 16.55,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 37.2,
+    "y": 16.55,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 37.2,
+    "y": 16.55,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 36.65,
+    "y": 3.95,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 36.65,
+    "y": 3.95,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 36.65,
+    "y": 3.95,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 55.7,
+    "y": 21.4,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 37.2,
+    "y": 4.5,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 37.2,
+    "y": 4.5,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 39.6,
+    "y": 14.2,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 39.6,
+    "y": 13.3,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-CMD",
+    "x": 40.25,
+    "y": 6.5,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 56.2,
+    "y": 11.1,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 42.65,
+    "y": 12.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT2",
+    "x": 42.65,
+    "y": 12.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 54.1,
+    "y": 9.4,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 53.1,
+    "y": 8.4,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "SD-DAT0",
+    "x": 22.55,
+    "y": 16.55,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 50.2,
+    "y": 6.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 50.2,
+    "y": 6.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 50.2,
+    "y": 6.4,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 48.975,
+    "y": 8.375,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 48.975,
+    "y": 8.375,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 48.975,
+    "y": 8.375,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 48.975,
+    "y": 8.375,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN21",
+    "x": 48.975,
+    "y": 8.375,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 19.425,
+    "y": 18.15,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 20.625,
+    "y": 18.175,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "PWR_CHRG",
+    "x": 20.625,
+    "y": 18.175,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   }
+  ]
+ },
+ "pre_existing_edge_below_0.40": [
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 47.3,
+    "y1": 0.3,
+    "x2": 47.9,
+    "y2": 0.9
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 43.6,
+    "y1": 0.3,
+    "x2": 47.3,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 42.9,
+    "y1": 1.0,
+    "x2": 43.6,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN19",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 52.4,
+    "y1": 25.1,
+    "x2": 52.9,
+    "y2": 24.6
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN19",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 41.6,
+    "y1": 25.1,
+    "x2": 52.4,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN19",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 41.1,
+    "y1": 24.6,
+    "x2": 41.6,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 57.3,
+    "y1": 0.3,
+    "x2": 57.7,
+    "y2": 0.5
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 44.1,
+    "y1": 0.3,
+    "x2": 57.3,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 43.4,
+    "y1": 1.0,
+    "x2": 44.1,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.5,
+    "y1": 25.1,
+    "x2": 39.8,
+    "y2": 25.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.0,
+    "y1": 25.1,
+    "x2": 39.5,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 38.3,
+    "y1": 24.4,
+    "x2": 39.0,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 21.9,
+    "y1": 0.3,
+    "x2": 22.7,
+    "y2": 1.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.94,
+    "y1": 0.3,
+    "x2": 21.9,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.97,
+    "y1": 1.27,
+    "x2": 14.94,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN22",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 54.9,
+    "y1": 25.1,
+    "x2": 57.2,
+    "y2": 22.8
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN22",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 41.6,
+    "y1": 25.1,
+    "x2": 54.9,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN22",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 40.9,
+    "y1": 24.4,
+    "x2": 41.6,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 52.2,
+    "y1": 25.1,
+    "x2": 52.5,
+    "y2": 25.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.8,
+    "y1": 25.1,
+    "x2": 52.2,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.7,
+    "y1": 25.0,
+    "x2": 23.8,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN16",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 52.4,
+    "y1": 0.3,
+    "x2": 52.9,
+    "y2": 0.8
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN16",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 47.96,
+    "y1": 0.3,
+    "x2": 52.4,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "CHAN16",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 46.99,
+    "y1": 1.27,
+    "x2": 47.96,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "ANALOG-IO0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 44.8,
+    "y1": 0.3,
+    "x2": 45.5,
+    "y2": 1.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "ANALOG-IO0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 35.6,
+    "y1": 0.3,
+    "x2": 44.8,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "ANALOG-IO0",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.9,
+    "y1": 1.0,
+    "x2": 35.6,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 47.3,
+    "y1": 25.1,
+    "x2": 49.4,
+    "y2": 23.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 39.0,
+    "y1": 25.1,
+    "x2": 47.3,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 38.3,
+    "y1": 24.4,
+    "x2": 39.0,
+    "y2": 25.1
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "ANALOG-IO0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 34.2,
+    "y1": 0.3,
+    "x2": 34.9,
+    "y2": 1.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "ANALOG-IO0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 4.78,
+    "y1": 0.3,
+    "x2": 34.2,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.262,
+   "obj": {
+    "net": "ANALOG-IO0",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 3.81,
+    "y1": 1.27,
+    "x2": 4.78,
+    "y2": 0.3
+   }
+  },
+  {
+   "kind": "pad",
+   "edge_mm": 0.3,
+   "obj": {
+    "ref": "X4",
+    "pad": "MP1",
+    "net": "",
+    "x": 28.04,
+    "y": 2.0,
+    "w": 1.5,
+    "h": 3.4,
+    "layers": [
+     "Top Layer"
+    ]
+   }
+  },
+  {
+   "kind": "pad",
+   "edge_mm": 0.3,
+   "obj": {
+    "ref": "X4",
+    "pad": "MP2",
+    "net": "",
+    "x": 34.74,
+    "y": 2.0,
+    "w": 1.5,
+    "h": 3.4,
+    "layers": [
+     "Top Layer"
+    ]
+   }
+  },
+  {
+   "kind": "via",
+   "edge_mm": 0.31,
+   "obj": {
+    "net": "CHAN12",
+    "x": 37.6,
+    "y": 24.94,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   }
+  },
+  {
+   "kind": "via",
+   "edge_mm": 0.31,
+   "obj": {
+    "net": "CHAN12",
+    "x": 37.6,
+    "y": 24.94,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "ANALOG-IO1",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.55,
+    "y1": 0.35,
+    "x2": 38.45,
+    "y2": 1.25
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "ANALOG-IO1",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 2.19,
+    "y1": 0.35,
+    "x2": 37.55,
+    "y2": 0.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "ANALOG-IO1",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 1.27,
+    "y1": 1.27,
+    "x2": 2.19,
+    "y2": 0.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN8",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.45,
+    "y1": 25.05,
+    "x2": 38.75,
+    "y2": 22.95
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN8",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.65,
+    "y1": 25.05,
+    "x2": 37.45,
+    "y2": 25.05
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN8",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 25.05,
+    "y1": 25.05,
+    "x2": 36.65,
+    "y2": 25.05
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN8",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 24.13,
+    "y1": 24.13,
+    "x2": 25.05,
+    "y2": 25.05
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.95,
+    "y1": 0.35,
+    "x2": 33.8,
+    "y2": 1.2
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.7,
+    "y1": 0.35,
+    "x2": 32.95,
+    "y2": 0.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "SD-CMD",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.15,
+    "y1": 0.9,
+    "x2": 18.7,
+    "y2": 0.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN17",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 49.7,
+    "y1": 0.35,
+    "x2": 50.05,
+    "y2": 0.5
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN17",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 45.37,
+    "y1": 0.35,
+    "x2": 49.7,
+    "y2": 0.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.312,
+   "obj": {
+    "net": "CHAN17",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 44.45,
+    "y1": 1.27,
+    "x2": 45.37,
+    "y2": 0.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.5,
+    "y1": 25.04,
+    "x2": 37.6,
+    "y2": 24.94
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.3768,
+    "y1": 25.04,
+    "x2": 37.5,
+    "y2": 25.04
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.2868,
+    "y1": 24.95,
+    "x2": 26.3768,
+    "y2": 25.04
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 42.26,
+    "y1": 0.36,
+    "x2": 42.9,
+    "y2": 1.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.44,
+    "y1": 0.36,
+    "x2": 42.26,
+    "y2": 0.36
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.8,
+    "y1": 1.0,
+    "x2": 36.44,
+    "y2": 0.36
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "TDO",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 37.45,
+    "y1": 0.36,
+    "x2": 38.15,
+    "y2": 1.35
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "TDO",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 36.04,
+    "y1": 0.36,
+    "x2": 37.45,
+    "y2": 0.36
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "TDO",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 35.75,
+    "y1": 0.65,
+    "x2": 36.04,
+    "y2": 0.36
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "TDI",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 42.76,
+    "y1": 0.36,
+    "x2": 43.4,
+    "y2": 1.0
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "TDI",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 38.84,
+    "y1": 0.36,
+    "x2": 42.76,
+    "y2": 0.36
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.322,
+   "obj": {
+    "net": "TDI",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 38.3,
+    "y1": 0.9,
+    "x2": 38.84,
+    "y2": 0.36
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.362,
+   "obj": {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.8,
+    "y1": 25.0,
+    "x2": 41.0,
+    "y2": 23.7
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.362,
+   "obj": {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 52.5,
+    "y1": 25.0,
+    "x2": 55.7,
+    "y2": 21.4
+   }
+  },
+  {
+   "kind": "track",
+   "edge_mm": 0.362,
+   "obj": {
+    "net": "CHAN21",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 19.3,
+    "y1": 20.5,
+    "x2": 23.7,
+    "y2": 25.0
+   }
+  },
+  {
+   "kind": "pad",
+   "edge_mm": 0.39,
+   "obj": {
+    "ref": "C78",
+    "pad": "2",
+    "net": "VU",
+    "x": 1.14,
+    "y": 8.7498,
+    "w": 1.5002,
+    "h": 1.3,
+    "layers": [
+     "Bottom Layer"
+    ]
+   }
+  },
+  {
+   "kind": "pad",
+   "edge_mm": 0.39,
+   "obj": {
+    "ref": "C78",
+    "pad": "1",
+    "net": "GND",
+    "x": 1.14,
+    "y": 7.05,
+    "w": 1.5002,
+    "h": 1.3,
+    "layers": [
+     "Bottom Layer"
+    ]
+   }
+  }
+ ]
+}

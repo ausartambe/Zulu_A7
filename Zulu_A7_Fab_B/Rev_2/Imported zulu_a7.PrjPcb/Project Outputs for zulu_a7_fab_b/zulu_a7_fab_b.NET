@@ -865,7 +865,7 @@ EVERLIGHT-19-337
 [
 LD1
 LED0603
-red
+green
 
 
 
@@ -873,7 +873,7 @@ red
 [
 LD2
 LED0603
-red
+green
 
 
 
@@ -881,7 +881,7 @@ red
 [
 LD3
 LED0603
-green
+red
 
 
 
@@ -889,7 +889,23 @@ green
 [
 LD4
 LED0603
-green
+red
+
+
+
+]
+[
+LD5
+LED0603
+orange
+
+
+
+]
+[
+LD6
+LED0603
+yellow
 
 
 
@@ -1503,6 +1519,22 @@ R0201
 
 ]
 [
+R135
+R0201
+1K
+
+
+
+]
+[
+R136
+R0201
+1K
+
+
+
+]
+[
 U1
 XC7A35T-CPG236
 XC7A35T-2CPG236I
@@ -1608,8 +1640,8 @@ ZULU-CONN
 ]
 [
 X3
-DM3D-SF
-DM3D-SF
+3M-2908-05WB-MG
+2908-05WB-MG
 
 
 
@@ -1745,6 +1777,7 @@ R99-2
 R107-1
 R115-1
 R118-1
+R136-1
 U1-B19
 U1-C14
 U1-C18
@@ -2202,6 +2235,16 @@ R11-2
 R12-2
 )
 (
+NetLD6_A
+LD6-A
+R136-2
+)
+(
+NetLD5_A
+LD5-A
+R135-2
+)
+(
 NetL3_1
 L3-1
 U7-5
@@ -2419,6 +2462,7 @@ L6-1
 LD1-K
 LD2-K
 LD3-K
+LD5-K
 Q1-2
 R5-1
 R11-1
@@ -2571,6 +2615,12 @@ U2-49
 U2-64
 )
 (
+FT-RXTX-LED
+LD6-K
+U2-54
+U2-55
+)
+(
 FT-RESETN
 R19-1
 U2-14
@@ -2682,6 +2732,7 @@ R4-10
 (
 DONE
 R4-2
+R135-1
 U2-22
 )
 (

@@ -1,8 +1,8 @@
 ZULU A7 FAB B REV 2 - PCBWAY FABRICATION NOTES
 Revision: Zulu A7 Fab B Rev 2  (silkscreen title "ZULU A7 2.2"; Rev 1 reads "ZULU A7 2.0")
-Release date: 2026-11-28
-PCB SHA-256: 20A754C7BF0DF6A21546DF79A8E23451F0A8679AB5760698E36129D2B7D0F05C
-Source: zulu_a7_fab_b.PcbDoc (MD5 f3a2a8a86630771a5fa425d7240db874)
+Release date: 2026-12-03
+PCB SHA-256: 9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D
+Source: zulu_a7_fab_b.PcbDoc (MD5 4731c5d249dd767dcd7516a9f4234583)
 
 ORDER AND CAM GATE
 This is a bare-board, six-layer, two-step sequential HDI release of the Zulu
@@ -12,29 +12,40 @@ fabrication design rules except one new solder-mask rule (U2's pads use a
 0.035 mm mask expansion instead of the board's 0.05 mm, see ENGINEERING
 QUESTIONS); two new component-clearance rules (R131/R132 and X2) concern
 assembly only. It SUPERSEDES the 2026-11-11 Fab B Rev 2 data package, both
-2026-11-20 packages and the 2026-11-24 package (see THIS ISSUE below); do
-not mix files of different packages. What changed (see CHANGES FROM THE
-2026-11-11 RELEASE): U2 is now an FT2232HQ in a QFN-64 package with a
-grounded exposed pad, X4 is now a side-entry SMT header at the south edge,
-U10 is now an MSOP-8, 16 SDRAM series resistors and two indicator LEDs with
-their resistors were added, 11 parts were placed differently, and the area
-around them was re-routed. The drill and via counts below are new. Microvias
-sit in SMD pads; NO through via sits in any SMD pad (see VIA-IN-PAD).
-THIS ISSUE (2026-11-28) SUPERSEDES the 2026-11-24 package of this same
-revision. It adds two top-side indicator LEDs with their 0201 resistors: LD5
-(orange, FPGA configured) with R135 in the LED column between LD3 and LD2,
-and LD6 (yellow, USB-UART traffic) with R136 between U2 and X1; the anode
-feed of LD2 was re-routed around LD5. Via objects 2,025 -> 2,042: Top-L2 344
--> 350, L2-L3 307 -> 312, L3-L4 buried 403 -> 404, L4-L5 312 -> 315,
-L5-Bottom 330 -> 332 (laser microvias 1,293 -> 1,309); through vias
-unchanged (329); still no through via in any SMD pad. Changed: copper on all
-six layers, the top solder mask and top paste (the 8 new pads), the top
-silkscreen (the two new cathode dots and three 0.8 mm LED labels: CHRG
-beside LD4, LD0 and LD6) and the drill files TX3, TX6, TX7, TX9 and TX10.
-Unchanged: the bottom solder mask, bottom paste and bottom silkscreen (same
-geometry; the export renumbered their apertures), the board outline, the
-through-hole and slot drill files (RoundHoles.TXT, SlotHoles.TXT) and the
-stack-up.
+2026-11-20 packages, the 2026-11-24 package and the 2026-11-28 package (see
+THIS ISSUE below); do not mix files of different packages. What changed (see
+CHANGES FROM THE 2026-11-11 RELEASE): U2 is now an FT2232HQ in a QFN-64
+package with a grounded exposed pad, X4 is now a side-entry SMT header at
+the south edge, U10 is now an MSOP-8, X3 is now a push-push microSD socket
+whose card opening is at the west board edge, 16 SDRAM series resistors and
+two indicator LEDs with their resistors were added, 13 parts were placed
+differently, and the area around them was re-routed. The drill and via
+counts below are new. Microvias sit in SMD pads; NO through via sits in any
+SMD pad (see VIA-IN-PAD).
+THIS ISSUE (2026-12-03) SUPERSEDES the 2026-11-28 package of this same
+revision. The microSD socket X3 is now a 3M 2908-05WB-MG push-push socket
+whose card opening is at the west board edge (the earlier socket's card
+opening faced into the board); the push button BTN moved 0.475 mm east, and
+the copper of the SD card, LED and button nets and of CHAN21, GND, PWR_CHRG,
+PWR_PGOODALL, USB5V0, VCC3V3 and VU around them was re-routed. Via objects
+2,042 -> 2,052: through vias 329 -> 328, Top-L2 350 -> 355, L2-L3 312 ->
+313, L3-L4 buried 404 -> 407, L4-L5 315 -> 316, L5-Bottom 332 -> 333 (laser
+microvias 1,309 -> 1,317); still no through via in any SMD pad. Changed:
+copper on all six layers, the top solder mask, top paste and top silkscreen
+(the new X3 pads, outline and label, BTN), and every round-hole drill file
+(RoundHoles.TXT and TX3, TX6, TX7, TX9, TX10). Unchanged: the bottom solder
+mask, bottom paste, bottom silkscreen and the board outline (same geometry;
+the export renumbered apertures in GBS, GBP and GM), the X1 slot file
+(SlotHoles.TXT), the stack-up and the design rules. Top copper is now 0.500
+mm from the west edge (was 0.400 mm); see PANEL.
+Via-in-pad in this issue: 136 -> 141 sites (VIA-IN-PAD table): X3-4/6 moved;
+X3-G1/G2/G3/G4 1 -> 2 each, at new positions; BTN-2 moved; C148-2 new, 2
+sites; U8-5 removed; BTN-1 pad moved under its unchanged via (hole on the
+pad edge -> in the pad). Through-via lands tangent to a same-net SMD pad: 12
+-> 10 vias (14 -> 11 pad contacts). The VIA-IN-PAD sentence on new pads
+compares pad names with the 2026-11-11 release, so these moved sites are
+listed here; please review every via-in-pad site of this issue and do not
+reuse a review of the 2026-11-28 package.
 Route it to PCBWay HDI engineering/CAM review. Do not release fabrication as
 a standard six-layer prototype without confirming every blind/buried drill
 pair, the via-in-pad list and the ENGINEERING QUESTIONS below.
@@ -52,19 +63,20 @@ ties are laser microvias). Outline, stack, layer use, via and hole sizes, X1
 and its slots, J1 and the X2 holes are unchanged. The fabrication design
 rules are unchanged except the new 0.035 mm solder-mask expansion on U2's
 pads and two component-clearance rules that concern assembly only (R131/R132
-and X2). Via objects 1,961 -> 2,042: through vias 354 -> 329, Top-L2 321 ->
-350, L2-L3 307 -> 312, L3-L4 buried 403 -> 404, L4-L5 281 -> 315, L5-Bottom
-295 -> 332 (laser microvias 1,204 -> 1,309). Parts added: LD5, LD6, R119,
+and X2). Via objects 1,961 -> 2,052: through vias 354 -> 328, Top-L2 321 ->
+355, L2-L3 307 -> 313, L3-L4 buried 403 -> 407, L4-L5 281 -> 316, L5-Bottom
+295 -> 333 (laser microvias 1,204 -> 1,317). Parts added: LD5, LD6, R119,
 R120, R121, R122, R123, R124, R125, R126, R127, R128, R129, R130, R131,
 R132, R133, R134, R135, R136. Parts placed differently from the 2026-11-11
-release (same origin): C87 (44.30, 22.40) -> (44.30, 22.20), C88 (47.40,
-22.40) -> (47.40, 22.20), C94 (50.50, 22.40) -> (50.50, 22.20), C99 (53.60,
-22.40) -> (53.60, 22.20), C106 (41.20, 22.40) -> (41.20, 22.20), R1 (58.20,
-3.70) -> (58.20, 4.00), R34 (11.02, 19.29) -> (11.42, 19.29), U2 (31.48,
-13.60) -> (30.50, 14.55) (FT2232HL-LQFP64 -> FT2232HQ-QFN64), U4 (43.55,
-21.30) -> (43.55, 21.70), U10 (20.99, 18.64) -> (23.49, 20.24)
-(SPI-8_SOIC_150 -> MSOP-8_3X3_P0.65), X4 (29.86, 5.30) -> (31.39, 4.90)
-(JST-B2B-PH-SM4-TB -> JST-S2B-PH-SM4-TB).
+release (same origin): BTN (18.00, 12.92) -> (18.48, 12.92), C87 (44.30,
+22.40) -> (44.30, 22.20), C88 (47.40, 22.40) -> (47.40, 22.20), C94 (50.50,
+22.40) -> (50.50, 22.20), C99 (53.60, 22.40) -> (53.60, 22.20), C106 (41.20,
+22.40) -> (41.20, 22.20), R1 (58.20, 3.70) -> (58.20, 4.00), R34 (11.02,
+19.29) -> (11.42, 19.29), U2 (31.48, 13.60) -> (30.50, 14.55)
+(FT2232HL-LQFP64 -> FT2232HQ-QFN64), U4 (43.55, 21.30) -> (43.55, 21.70),
+U10 (20.99, 18.64) -> (23.49, 20.24) (SPI-8_SOIC_150 -> MSOP-8_3X3_P0.65),
+X3 (8.80, 12.48) -> (8.90, 12.70) (DM3D-SF -> 3M-2908-05WB-MG), X4 (29.86,
+5.30) -> (31.39, 4.90) (JST-B2B-PH-SM4-TB -> JST-S2B-PH-SM4-TB).
 Silkscreen (2026-11-20): a 0.40 mm dot beside pin 1 (A1 on U1) of U1, U2,
 U3, U4, U8, Q1, BTN and X4 and beside each LED cathode (LD0-LD4), 0.30 mm
 beside U7 pin 1. Copper, solder mask, paste and drills are unchanged from
@@ -78,7 +90,11 @@ the 2026-11-20 packages.
 LED port (2026-11-28): LD5 + R135 (DONE LED) and LD6 + R136 (UART activity
 LED) added, with a 0.40 mm silkscreen dot beside each new cathode, and the
 LED labels CHRG, LD0 and LD6 (0.8 mm text, 0.15 mm stroke) on the top
-silkscreen (see THIS ISSUE above).
+silkscreen; the anode feed of LD2 was re-routed around LD5. Through vias,
+the bottom solder mask, paste and silkscreen and the outline were unchanged.
+microSD socket (2026-12-03): X3 is the 3M 2908-05WB-MG push-push socket with
+its card opening at the west board edge, BTN moved 0.475 mm east, and the
+copper around them was re-routed (see THIS ISSUE above).
 
 BOARD
 Finished outline: 69.85 mm x 25.40 mm (rectangle, from the GM profile)
@@ -137,8 +153,8 @@ planarize the receiving microvias and buried vias before the next buildup
 step. Confirm the complete lamination and fill/cap process in the CAM
 response.
 
-There is NO L2-L5 drill in this data. At 54 XY sites an L2-L3 microvia, an
-L3-L4 buried via and an L4-L5 microvia coincide (32 of them also carry
+There is NO L2-L5 drill in this data. At 53 XY sites an L2-L3 microvia, an
+L3-L4 buried via and an L4-L5 microvia coincide (31 of them also carry
 Top-L2 and L5-Bottom microvias, i.e. full Top-to-Bottom stacks). These are
 three separate drills (TX7, TX3, TX9) stacked on filled vias, exactly as
 drawn. Please keep them as separate drills; do not merge them into an L2-L5
@@ -150,15 +166,15 @@ Laser microvias: 0.15 mm hole / 0.30 mm land
 L3-L4 buried vias: 0.15 mm hole / 0.27 mm land
 Signal through vias: 0.20 mm hole / 0.35 mm land
 
-  Top -> Bottom signal through vias:   329   (RoundHoles.TXT, T02)
-  Top -> L2 microvias:                 350   (RoundHoles.TX6)
-  L2 -> L3 microvias:                  312   (RoundHoles.TX7)
-  L3 -> L4 buried vias:                404   (RoundHoles.TX3)
-  L4 -> L5 microvias:                  315   (RoundHoles.TX9)
-  L5 -> Bottom microvias:              332   (RoundHoles.TX10)
-  Total laser-microvia records:      1,309
-  Total via objects:                 2,042
-  Physical blind/buried XY sites:      872
+  Top -> Bottom signal through vias:   328   (RoundHoles.TXT, T02)
+  Top -> L2 microvias:                 355   (RoundHoles.TX6)
+  L2 -> L3 microvias:                  313   (RoundHoles.TX7)
+  L3 -> L4 buried vias:                407   (RoundHoles.TX3)
+  L4 -> L5 microvias:                  316   (RoundHoles.TX9)
+  L5 -> Bottom microvias:              333   (RoundHoles.TX10)
+  Total laser-microvia records:      1,317
+  Total via objects:                 2,052
+  Physical blind/buried XY sites:      884
 
 Plated component holes, all in RoundHoles.TXT (Top-Bottom):
   0.85   mm x2   X1 MH1/MH2 (USB connector shell pegs, 1.45 mm round lands)
@@ -176,30 +192,28 @@ Slot lands: 1.11 x 1.81 mm oblong on Top and Bottom (0.255 mm ring),
 0.90 x 1.60 mm oblong on L2-L5.
 
 VIA-IN-PAD (VIPPO REQUIRED)
-NO THROUGH VIA SITS IN ANY SMD PAD. None of the 329 Top-Bottom 0.20 mm
+NO THROUGH VIA SITS IN ANY SMD PAD. None of the 328 Top-Bottom 0.20 mm
 through vias has its land overlapping an SMD pad on either side, and every
-one of their drilled holes is at least 0.075 mm outside every pad. 12
-through vias (14 pad contacts) have a land that ENDS ON the edge of a
+one of their drilled holes is at least 0.075 mm outside every pad. 10
+through vias (11 pad contacts) have a land that ENDS ON the edge of a
 same-net SMD pad (gap within 0.0018 mm of zero in the design data, i.e.
 tangent; listed below); they are not via-in-pad sites and are plugged with
-the other through vias. Only microvias are in pads. This board has 136 via
-sites whose land overlaps an SMD pad (136 pad contacts). At 128 sites the
+the other through vias. Only microvias are in pads. This board has 141 via
+sites whose land overlaps an SMD pad (141 pad contacts). At 133 sites the
 drilled hole is inside the pad or crosses its edge; at 8 only the land
-touches the pad. By via type: 72 L5-Bottom microvias, 64 Top-L2 microvias, 0
+touches the pad. By via type: 73 L5-Bottom microvias, 68 Top-L2 microvias, 0
 through vias. The U2 exposed pad carries 10 of the sites. The 2026-11-11
-release had 68 such sites; new pads with a site: C94-2, C111-2, C155-1,
-C158-1, LD2-A, LD5-K, Q1-3, R1-2, R4-1, R19-2, R80-1, R80-2, R96-2, R97-2,
-R98-2, R101-2, R128-1, R128-2, R131-1, R131-2, R132-2, R133-1, R134-1,
-U1-L19, U1-N17, U1-N18, U1-P17, U1-P19, U1-R18, U1-T17, U1-U12, U1-U15,
-U1-V13, U2-1, U2-10, U2-11, U2-13, U2-15, U2-22, U2-25, U2-35, U2-4, U2-40,
-U2-47, U2-5, U2-51, U2-56, U2-6, U2-61, U2-63, U2-EP, U3-49, U4-4, U10-1,
-U10-3, U10-5, U10-8, X4-2; pads that no longer have one: LD0-1.
+release had 68 such sites; new pads with a site: C94-2, C111-2, C148-2,
+C155-1, C158-1, LD2-A, LD5-K, Q1-3, R1-2, R4-1, R19-2, R80-1, R80-2, R96-2,
+R97-2, R98-2, R101-2, R128-1, R128-2, R131-1, R131-2, R132-2, R133-1,
+R134-1, U1-L19, U1-N17, U1-N18, U1-P17, U1-P19, U1-R18, U1-T17, U1-U12,
+U1-U15, U1-V13, U2-1, U2-10, U2-11, U2-13, U2-15, U2-22, U2-25, U2-35, U2-4,
+U2-40, U2-47, U2-5, U2-51, U2-56, U2-6, U2-61, U2-63, U2-EP, U3-49, U4-4,
+U10-1, U10-3, U10-5, U10-8, X4-2; pads that no longer have one: LD0-1, U8-5.
 Through-via lands tangent to a same-net SMD pad (not in the pad):
   Bottom C147-1  GND      via (  2.325,   9.825), hole 0.075 mm outside the pad
-  Bottom C149-1  GND      via (  4.600,  18.425), hole 0.075 mm outside the pad
   Bottom C151-1  GND      via (  3.725,   5.475), hole 0.075 mm outside the pad
   Bottom C160-1  GND      via (  7.300,   4.675), hole 0.075 mm outside the pad
-  Bottom C161-1  GND      via (  4.800,  16.600), hole 0.075 mm outside the pad
   Bottom R1-3    VCC3V3   via ( 58.200,   3.500), hole 0.075 mm outside the pad
   Bottom R1-4    VCC3V3   via ( 58.200,   3.500), hole 0.075 mm outside the pad
   Bottom R102-2  GND      via (  4.750,   4.600), hole 0.075 mm outside the pad
@@ -208,21 +222,20 @@ Through-via lands tangent to a same-net SMD pad (not in the pad):
   Bottom R114-2  GND      via (  6.775,   5.950), hole 0.075 mm outside the pad
   Bottom U7-2    GND      via (  8.575,  18.650), hole 0.077 mm outside the pad
   Top    U2-62   EE-CLK   via ( 27.625,  18.425), hole 0.075 mm outside the pad
-  Top    X3-G2   GND      via (  6.775,   5.950), hole 0.075 mm outside the pad
-83 of these pad sites sit on a STACKED COLUMN: separate drills at one XY,
+84 of these pad sites sit on a STACKED COLUMN: separate drills at one XY,
 exactly as drawn (the "Stack at XY" column below lists every drill at the
-site; 26 of them are L2-L5 columns, 13 full Top-to-Bottom stacks). Every
+site; 25 of them are L2-L5 columns, 12 full Top-to-Bottom stacks). Every
 microvia and buried via of these columns must be copper-filled and the
 in-pad microvia capped flat; do not replace a column with a through via.
-Every one of the 136 sites must be copper-filled and capped flat by plating
+Every one of the 141 sites must be copper-filled and capped flat by plating
 (VIPPO / POFV), so the pads take paste normally and no solder wicks into a
-hole. Please confirm in the CAM response that all 136 sites are filled and
+hole. Please confirm in the CAM response that all 141 sites are filled and
 capped.
 Stack key: T-2 Top-L2, 2-3 L2-L3, 3-4b L3-L4 buried, 4-5 L4-L5, 5-B L5-Bottom.
 
   Ref   Pad  Side   Via          Net            Hole vs pad  Via centre (mm)   Stack at XY
-  BTN   1    Top    Top-L2 uvia  VCC3V3         hole on edge ( 17.275,  10.675) T-2+2-3+3-4b+4-5
-  BTN   2    Top    Top-L2 uvia  VCC3V3         hole on edge ( 16.675,  14.575) T-2+2-3+3-4b+4-5
+  BTN   1    Top    Top-L2 uvia  VCC3V3         hole in pad  ( 17.275,  10.675) T-2+2-3+3-4b+4-5
+  BTN   2    Top    Top-L2 uvia  VCC3V3         hole in pad  ( 17.250,  14.750) T-2+2-3+3-4b+4-5
   C11   2    Bottom L5-Bot uvia  VCC3V3         hole in pad  (  5.675,  21.050) 5-B
   C13   2    Bottom L5-Bot uvia  VCC3V3         hole in pad  (  3.025,  21.050) 5-B
   C80   1    Bottom L5-Bot uvia  GND            hole in pad  ( 12.800,  12.375) 2-3+3-4b+4-5+5-B
@@ -232,6 +245,8 @@ Stack key: T-2 Top-L2, 2-3 L2-L3, 3-4b L3-L4 buried, 4-5 L4-L5, 5-B L5-Bottom.
   C94   2    Bottom L5-Bot uvia  GND            hole in pad  ( 51.350,  22.100) 4-5+5-B
   C111  2    Bottom L5-Bot uvia  GND            hole on edge ( 51.525,  10.925) 4-5+5-B
   C148  1    Bottom L5-Bot uvia  GND            hole in pad  (  9.775,  11.650) 2-3+3-4b+4-5+5-B
+  C148  2    Bottom L5-Bot uvia  VU             hole in pad  ( 11.650,  11.850) 3-4b+4-5+5-B
+  C148  2    Bottom L5-Bot uvia  VU             hole in pad  ( 12.150,  11.850) 3-4b+4-5+5-B
   C150  2    Bottom L5-Bot uvia  USB5V0         hole in pad  (  5.900,   7.250) T-2+2-3+3-4b+4-5+5-B
   C155  1    Top    Top-L2 uvia  GND            hole on edge ( 26.200,  20.150) T-2
   C158  1    Top    Top-L2 uvia  GND            hole on edge ( 17.950,  16.750) T-2+2-3+3-4b+4-5+5-B
@@ -325,7 +340,6 @@ Stack key: T-2 Top-L2, 2-3 L2-L3, 3-4b L3-L4 buried, 4-5 L4-L5, 5-B L5-Bottom.
   U8    2    Bottom L5-Bot uvia  PWR_CLPROG     hole on edge (  7.750,  10.850) 4-5+5-B
   U8    3    Bottom L5-Bot uvia  GND            hole on edge (  8.275,  10.700) 2-3+3-4b+4-5+5-B
   U8    4    Bottom L5-Bot uvia  PWR_SW1        hole on edge (  8.750,  11.200) 4-5+5-B
-  U8    5    Bottom L5-Bot uvia  VU             hole in pad  (  9.400,  11.150) T-2+2-3+3-4b+4-5+5-B
   U8    6    Bottom L5-Bot uvia  PWR_FB1        hole on edge (  9.925,  11.225) 4-5+5-B
   U8    7    Bottom L5-Bot uvia  PWR_FB3        hole in pad  ( 10.350,  11.125) 4-5+5-B
   U8    7    Bottom L5-Bot uvia  PWR_FB3        hole on edge ( 10.425,  10.725) 4-5+5-B
@@ -349,12 +363,16 @@ Stack key: T-2 Top-L2, 2-3 L2-L3, 3-4b L3-L4 buried, 4-5 L4-L5, 5-B L5-Bottom.
   U10   3    Bottom L5-Bot uvia  EE-DATA        hole on edge ( 20.725,  20.425) 4-5+5-B
   U10   5    Bottom L5-Bot uvia  GND            land only    ( 25.375,  21.500) T-2+2-3+3-4b+4-5+5-B
   U10   8    Bottom L5-Bot uvia  VCC3V3         hole on edge ( 25.575,  19.075) 5-B
-  X3    4    Top    Top-L2 uvia  VCC3V3         hole in pad  ( 13.450,  12.100) T-2+2-3+3-4b+4-5
-  X3    6    Top    Top-L2 uvia  GND            hole in pad  ( 13.450,   9.900) T-2
-  X3    G1   Top    Top-L2 uvia  GND            hole in pad  ( 13.425,   6.275) T-2
-  X3    G2   Top    Top-L2 uvia  GND            hole in pad  (  5.850,   6.225) T-2
-  X3    G3   Top    Top-L2 uvia  GND            hole in pad  (  5.225,  18.175) T-2
-  X3    G4   Top    Top-L2 uvia  GND            hole in pad  ( 13.425,  17.525) T-2
+  X3    4    Top    Top-L2 uvia  VCC3V3         hole in pad  (  5.100,  14.060) T-2+2-3+3-4b+4-5
+  X3    6    Top    Top-L2 uvia  GND            hole in pad  (  5.100,  16.260) T-2
+  X3    G1   Top    Top-L2 uvia  GND            hole in pad  (  1.000,   6.100) T-2
+  X3    G1   Top    Top-L2 uvia  GND            hole in pad  (  1.900,   6.100) T-2
+  X3    G2   Top    Top-L2 uvia  GND            hole in pad  (  2.000,  19.250) T-2
+  X3    G2   Top    Top-L2 uvia  GND            hole in pad  (  2.900,  19.250) T-2
+  X3    G3   Top    Top-L2 uvia  GND            hole in pad  ( 15.600,  12.400) T-2
+  X3    G3   Top    Top-L2 uvia  GND            hole in pad  ( 15.600,  11.500) T-2
+  X3    G4   Top    Top-L2 uvia  GND            hole in pad  ( 15.600,  18.100) T-2
+  X3    G4   Top    Top-L2 uvia  GND            hole in pad  ( 15.600,  17.200) T-2
   X4    2    Top    Top-L2 uvia  GND            hole in pad  ( 32.390,   7.750) T-2
   X4    2    Top    Top-L2 uvia  GND            hole in pad  ( 32.475,   9.025) T-2
 
@@ -362,7 +380,7 @@ VIA TENTING, RINGS AND SPACING
 Every via that is not listed under VIA-IN-PAD is tented on both sides: no
 GTS/GBS opening is centred on a via and no mask opening reaches any via
 hole. However, the mask opening of a neighbouring same-net SMD pad overlaps
-or touches part of the land of 22 through vias (26 via/opening contacts) and
+or touches part of the land of 19 through vias (22 via/opening contacts) and
 of 12 microvias not in pads, so those lands are partly bare:
 Through vias:
   Top    via ( 23.300,   9.950) N$LD0B          opening LD0-1   hole margin 0.019 mm, copper gap to it 0.014 mm
@@ -370,27 +388,23 @@ Through vias:
   Bottom via (  2.725,  11.725) GND             opening R103-2  hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via (  3.700,  13.825) LD4_A           opening R108-2  hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via (  3.725,   5.475) GND             opening C151-1  hole margin 0.025 mm, copper gap to it 0.000 mm
-  Bottom via (  4.600,  18.425) GND             opening C149-1  hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via (  4.750,   4.600) GND             opening R102-2  hole margin 0.025 mm, copper gap to it 0.000 mm
-  Bottom via (  4.800,  16.600) GND             opening C161-1  hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via (  6.775,   5.950) GND             opening R114-2  hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via (  7.300,   4.675) GND             opening C160-1  hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via (  8.575,  18.650) GND             opening U7-2    hole margin 0.025 mm, copper gap to it 0.002 mm
   Bottom via ( 58.200,   3.500) VCC3V3          opening R1-4    hole margin 0.025 mm, copper gap to it 0.000 mm
   Bottom via ( 58.200,   3.500) VCC3V3          opening R1-3    hole margin 0.025 mm, copper gap to it 0.000 mm
-  Top    via (  6.775,   5.950) GND             opening X3-G2   hole margin 0.035 mm, copper gap to it 0.000 mm
   Top    via ( 27.625,  18.425) EE-CLK          opening U2-62   hole margin 0.040 mm, copper gap to it 0.000 mm
   Bottom via (  3.425,   6.775) GND             opening C151-1  hole margin 0.046 mm, copper gap to it 0.040 mm
-  Bottom via (  0.575,   6.200) GND             opening C78-1   hole margin 0.050 mm, copper gap to it 0.025 mm
   Bottom via (  3.425,   6.775) GND             opening C150-1  hole margin 0.050 mm, copper gap to it 0.025 mm
+  Bottom via (  5.100,  20.300) GND             opening C149-1  hole margin 0.050 mm, copper gap to it 0.025 mm
   Bottom via (  5.325,   9.425) VU              opening L8-2    hole margin 0.050 mm, copper gap to it 0.025 mm
   Bottom via (  5.925,   5.450) VBATT           opening C151-2  hole margin 0.050 mm, copper gap to it 0.025 mm
-  Bottom via (  6.050,  16.875) GND             opening C168-1  hole margin 0.050 mm, copper gap to it 0.025 mm
   Bottom via (  7.025,  11.175) VU              opening U8-1    hole margin 0.050 mm, copper gap to it 0.025 mm
   Bottom via ( 12.050,   8.500) GND             opening U8-13   hole margin 0.050 mm, copper gap to it 0.027 mm
   Bottom via ( 12.050,   8.500) GND             opening R116-2  hole margin 0.050 mm, copper gap to it 0.025 mm
   Bottom via ( 14.350,   3.225) GND             opening C82-1   hole margin 0.050 mm, copper gap to it 0.025 mm
-  Bottom via (  6.125,  10.200) VU              opening U8-28   hole margin 0.075 mm, copper gap to it 0.051 mm (tangent)
+  Top    via (  4.275,  16.850) GND             opening X3-6    hole margin 0.054 mm, copper gap to it 0.029 mm
 Microvias (not in a pad; "stacked" = an adjacent drill sits under it):
   Top    Top-L2 uvia ( 28.825,  20.875) GND       opening X1-5    hole margin 0.030 mm, copper gap to it 0.005 mm
   Top    Top-L2 uvia ( 30.400,  23.950) GND       opening X1-MP2  hole margin 0.045 mm, copper gap to it 0.020 mm
@@ -404,11 +418,11 @@ Microvias (not in a pad; "stacked" = an adjacent drill sits under it):
   Bottom L5-Bot uvia ( 17.950,  16.750) GND       opening U3-28   hole margin 0.055 mm, copper gap to it 0.030 mm, stacked
   Bottom L5-Bot uvia ( 29.600,  20.325) GND       opening C156-1  hole margin 0.060 mm, copper gap to it 0.051 mm, stacked
   Bottom L5-Bot uvia ( 36.143,   2.400) VCC3V3    opening C7-2    hole margin 0.075 mm, copper gap to it 0.050 mm
-PLEASE PLUG ALL 329 THROUGH VIAS (resin- or copper-filled, IPC-4761 type VI
+PLEASE PLUG ALL 328 THROUGH VIAS (resin- or copper-filled, IPC-4761 type VI
 or VII), so that mask registration cannot expose an open hole beside a pad,
-and state the method in the CAM response. PLEASE FILL AND CAP ALL 1,309
-MICROVIAS AND ALL 404 BURIED VIAS. That includes the 86 microvias that carry
-no stack (54 Top-L2, 29 L5-Bottom, 2 L2-L3, 1 L4-L5; 33 of them are not in a
+and state the method in the CAM response. PLEASE FILL AND CAP ALL 1,317
+MICROVIAS AND ALL 407 BURIED VIAS. That includes the 90 microvias that carry
+no stack (58 Top-L2, 29 L5-Bottom, 2 L2-L3, 1 L4-L5; 33 of them are not in a
 pad), which the stacking alone would not require to be filled.
 Annular rings as drawn: laser microvias 0.075 mm (0.15/0.30), L3-L4 buried
 vias 0.06 mm (0.15/0.27), through vias 0.075 mm (0.20/0.35).
@@ -416,8 +430,8 @@ Minimum hole-to-hole spacing (DRC rule): 0.24 mm.
 The L3-L4 buried via is a 0.15 mm mechanical drill through the 1.065 mm
 core, aspect ratio about 7.1:1. Please confirm this is acceptable, as on the
 previous HDI Zulu A7 board.
-Stacks on buried vias: 118 L2-L3 microvias sit directly on L3-L4 buried vias
-and 123 buried vias carry an L4-L5 microvia, so the buried vias must be
+Stacks on buried vias: 114 L2-L3 microvias sit directly on L3-L4 buried vias
+and 124 buried vias carry an L4-L5 microvia, so the buried vias must be
 filled and capped before the L2/L5 lamination.
 
 BGA
@@ -448,12 +462,15 @@ geometry. Provide the final impedance calculation and, if included in the
 quotation, coupon results.
 
 PANEL
-1 x 4 panel with 5 mm V-cut rails on the two short ends, as approved for the
-previous HDI Zulu A7 board (the same 69.85 mm outline), unless PCBWay
-proposes otherwise for approval. Copper to the board edge, measured on the
-copper Gerbers: the L2 and L5 plane polygons 0.250 mm from every edge;
-Top/L3/L4/Bottom copper 0.262 mm from the long (north and south) edges,
-0.390 mm from the west short edge and 1.240 mm from the east short edge.
+1 x 4 hybrid panel as approved for the previous HDI Zulu A7 board (the same
+69.85 mm outline): 2 mm routed separators between the boards (long edges)
+and 5 mm V-cut rails on the two short ends, unless PCBWay proposes otherwise
+for approval. Do not V-score between boards: the micro-USB X1 overhangs the
+north edge by 0.71 mm and would hit the next board. Copper to the board
+edge, measured on the copper Gerbers: the L2 and L5 plane polygons 0.250 mm
+from every edge; Top/L3/L4/Bottom copper 0.262 mm from the long (north and
+south) edges, 0.390 mm from the west short edge and 1.240 mm from the east
+short edge.
 
 ENGINEERING QUESTIONS (PLEASE ANSWER IN THE EQ)
 1. Component spacing below the 0.254 mm design target, all 0201 22 ohm
@@ -526,15 +543,15 @@ FILE MAP
   zulu_a7_fab_b.DRR                  Drill sizes and counts
 
 FINAL VERIFICATION
-Altium DRC 2026-11-28 18:23:57: 0 warnings, 0 rule violations. Un-routed
+Altium DRC 2026-12-03 14:28:23: 0 warnings, 0 rule violations. Un-routed
 nets, short circuits, every clearance rule, silkscreen, solder-mask sliver,
 net-antenna and component-body clearance checks report 0 (every part carries
 a 3D body at its datasheet maximum height; J1's 8.51 mm is the insulator
-height from DigiKey's parametric data). The board was saved at 2026-11-28
-18:23:41 with no edit between the DRC run and the save.
-Source MD5 f3a2a8a8.
-Gerbers (exported 2026-11-28 18:25:08): metric RS-274X, 0.0001 mm coordinate resolution
-NC Drill (exported 2026-11-28 18:25:55): metric Excellon 4:4, separate round/slot files,
+height from DigiKey's parametric data). The board was saved at 2026-12-03
+14:27:51 with no edit between the DRC run and the save.
+Source MD5 4731c5d2.
+Gerbers (exported 2026-12-03 14:32:43): metric RS-274X, 0.0001 mm coordinate resolution
+NC Drill (exported 2026-12-03 14:34:14): metric Excellon 4:4, separate round/slot files,
 G85 plated slots
 Every drill hit was matched one-to-one against the PcbDoc via and pad
 positions (0 missing, 0 extra in every drill file).

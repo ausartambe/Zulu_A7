@@ -39,6 +39,19 @@ label, or the title away from y 3.77 means the board is not the one that paragra
 or drill file other than the GTO whose data differ from the superseded 2026-11-20 package's copy (G04 comments and
 the DRR's date/run-time lines ignored; the package is looked for in fabrication/, then in backups/ under its
 _silk-swap_superseded name).
+
+X3 SWAP RE-ISSUE (2026-12-03, docs/x3_3m.md): the received HDI boards showed the Hirose DM3D-SF microSD socket placed
+with its card opening facing into the board. X3 is now the 3M 2908-05WB-MG push-push socket at (8.90, 12.70) rotation
+90 with its card opening at the board edge (as on no-PMOD Rev 4), BTN moved 0.475 mm east, and the SD / LED / button
+copper west of x ~26 mm was re-routed (tools/route/x3_3m/final_plan.json). The THIS ISSUE paragraph is measured against
+tools/fab_facts_rev2_2026-11-28.json (the 2026-11-28 package's facts, from git) and the 2026-11-28 package; the edge
+X3's card opening faces is taken from tools/mating_gate.py, not typed. New refusals: X3 not the 3M part, or the mating
+gate not finding X3's opening at a board edge.
+
+X3 REVIEW (2026-12-03): THIS ISSUE is followed by the via-in-pad delta by SITE (pad + via position; the VIA-IN-PAD 'new
+pads' sentence compares pad names only, so X3's moved and doubled sites did not show) and the tangent through-via
+count. PANEL names the approved hybrid panel again (2 mm routed separators between boards, V-cut rails at the short
+ends) and X1's overhang past the north edge, from the mating gate.
 """
 import collections
 import datetime
@@ -58,40 +71,47 @@ PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 NOTE = os.path.join(ROOT, 'fabrication', 'Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt')
 DRC = os.path.join(OUT, 'Design Rule Check - zulu_a7_fab_b.drc')
 PREV_FACTS = os.path.join(HERE, 'fab_facts_rev2_2026-11-11.json')
-# the facts of the board the 2026-11-24 package was built from (0fafba3d), for the 2026-11-28 THIS ISSUE counts
-SUPERSEDED_FACTS = os.path.join(HERE, 'fab_facts_rev2_2026-11-24.json')
+# the facts of the board the 2026-11-28 package was built from (f3a2a8a8, tools/fab_facts.json at origin/master
+# ef21493), for the 2026-12-03 THIS ISSUE counts. Earlier: fab_facts_rev2_2026-11-24.json for the 2026-11-28 issue.
+SUPERSEDED_FACTS = os.path.join(HERE, 'fab_facts_rev2_2026-11-28.json')
+X3_PLAN = os.path.join(HERE, 'route', 'x3_3m', 'final_plan.json')   # the copper plan applied on 2026-12-03
 PREV_COMPONENTS = os.path.join(HERE, 'route', 'sync_altium', 'release_2026-11-11_components.json')
 HEIGHTS = os.path.join(HERE, 'body_heights.json')
 BASE = 'zulu_a7_fab_b'
 RELEASE_NAME = 'Zulu A7 Fab B Rev 2'
 # the release day, YYYY-MM-DD, the same in tools/fab_notes.py, tools/package_fabrication_release.py
 # and tools/generate_jlcpcb_assembly.py. None makes every release tool refuse.
-RELEASE_DATE = '2026-11-28'
+RELEASE_DATE = '2026-12-03'
 TITLE = 'ZULU A7 2.2'
 # the 2026-11-24 silkscreen issue: the title's y (mm) and the free labels it added (main() checks them on the board)
 TITLE_Y = 3.77
 SILK_LABELS = ('U1', 'U4', 'R4', 'CHRG', 'LD0', 'LD6')   # the LED labels since the 2026-11-28 LED port
-# the package this issue supersedes (2026-11-28 LED port: the 2026-11-24 silkscreen package): in fabrication/ until
-# the release moves it to backups/ under the _led-port_superseded name (backups/ is not in git: restore it from git
-# history). Earlier: the 2026-11-24 issue superseded the 2026-11-20 pin-1-dot package (_silk-swap_superseded).
-SUPERSEDED_PACKAGE = '2026-11-24'
+# the package this issue supersedes (2026-12-03 X3 swap: the 2026-11-28 LED-port package): in fabrication/ until
+# the release moves it to backups/ under the _x3-swap_superseded name (backups/ is not in git: restore it from git
+# history). Earlier: the 2026-11-28 issue superseded the 2026-11-24 package (_led-port_superseded), which superseded
+# the 2026-11-20 pin-1-dot package (_silk-swap_superseded).
+SUPERSEDED_PACKAGE = '2026-11-28'
 SUPERSEDED_ZIPS = [os.path.join(ROOT, 'fabrication', 'Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_%s.zip'
                                 % SUPERSEDED_PACKAGE),
-                   os.path.join(ROOT, 'backups', 'Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_%s_led-port_superseded.zip'
+                   os.path.join(ROOT, 'backups', 'Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_%s_x3-swap_superseded.zip'
                                 % SUPERSEDED_PACKAGE)]
 # the exports whose data differ from the superseded package (Gerber G04 comments and the DRR date / run-time lines
-# ignored). 2026-11-28 LED port, measured: the copper layers, top mask / paste / silkscreen and the five laser /
-# buried drill files changed; GBS and GBP differ as text only -- Altium renumbered their apertures, the aperture-
-# resolved geometry is identical (docs/led_port.md) -- and GBO, GM, RoundHoles.TXT, SlotHoles.TXT and the LDP are
-# byte-identical apart from comments.
+# ignored). 2026-12-03 X3 swap, measured: all six copper layers, top mask / paste / silkscreen, all six round-hole
+# drill files (one through via fewer) and the DRR changed; GBS, GBP and GM differ as text only -- Altium renumbered
+# their apertures, the aperture-resolved geometry is identical (docs/x3_3m.md) -- and GBO, SlotHoles.TXT and the LDP
+# are byte-identical apart from comments.
 EXPECTED_CHANGED = sorted(['zulu_a7_fab_b.GTL', 'zulu_a7_fab_b.G1', 'zulu_a7_fab_b.G2', 'zulu_a7_fab_b.G3',
                            'zulu_a7_fab_b.G4', 'zulu_a7_fab_b.GBL', 'zulu_a7_fab_b.GTS', 'zulu_a7_fab_b.GBS',
-                           'zulu_a7_fab_b.GTO', 'zulu_a7_fab_b.GTP', 'zulu_a7_fab_b.GBP',
-                           'zulu_a7_fab_b-RoundHoles.TX3', 'zulu_a7_fab_b-RoundHoles.TX6',
-                           'zulu_a7_fab_b-RoundHoles.TX7', 'zulu_a7_fab_b-RoundHoles.TX9',
-                           'zulu_a7_fab_b-RoundHoles.TX10', 'zulu_a7_fab_b.DRR'])
+                           'zulu_a7_fab_b.GTO', 'zulu_a7_fab_b.GTP', 'zulu_a7_fab_b.GBP', 'zulu_a7_fab_b.GM',
+                           'zulu_a7_fab_b-RoundHoles.TXT', 'zulu_a7_fab_b-RoundHoles.TX3',
+                           'zulu_a7_fab_b-RoundHoles.TX6', 'zulu_a7_fab_b-RoundHoles.TX7',
+                           'zulu_a7_fab_b-RoundHoles.TX9', 'zulu_a7_fab_b-RoundHoles.TX10', 'zulu_a7_fab_b.DRR'])
 # the parts the 2026-11-28 LED port added (docs/led_port.md), on top of the SDRAM series resistors R119-R134
 LED_PORT_PARTS = ['LD5', 'LD6', 'R135', 'R136']
+LED_PORT_DATE = '2026-11-28'
+# the 2026-12-03 X3 swap (docs/x3_3m.md): X3's new footprint and the parts it moved
+X3_PATTERN = '3M-2908-05WB-MG'
+X3_SWAP_MOVED = ['BTN', 'X3']
 BOARD_W, BOARD_H = 69.85, 25.40
 PREV_RELEASE = '2026-11-11'
 SPAN_SHORT = {'Top-L2-GND': 'T-2', 'L2-GND-L3-SIG': '2-3', 'L3-SIG-L4-SIG': '3-4b', 'L4-SIG-L5-VCC3V3': '4-5',
@@ -101,7 +121,8 @@ VIA_NAME = {'Top-L2-GND': 'Top-L2 uvia', 'L5-VCC3V3-Bottom': 'L5-Bot uvia', 'Top
 # Fab B accepts NO through via in an SMD pad (the no-PMOD board accepted U2-EP and X4-2)
 ACCEPTED_THROUGH_IN_PAD = set()
 # the footprints the no-PMOD sync puts on this board (R119-R134 are R0201); the note's prose assumes them
-SYNCED_PATTERNS = {'U2': 'FT2232HQ-QFN64', 'X4': 'JST-S2B-PH-SM4-TB', 'U10': 'MSOP-8_3X3_P0.65', 'J1': '2X06'}
+SYNCED_PATTERNS = {'U2': 'FT2232HQ-QFN64', 'X4': 'JST-S2B-PH-SM4-TB', 'U10': 'MSOP-8_3X3_P0.65', 'J1': '2X06',
+                   'X3': X3_PATTERN}
 # order numbers never go into the note (public repository): SHA-256 of each order number, matched against every
 # substring that looks like one (W + 7 digits + 4 to 6 letters/digits, every length tried, so trailing characters
 # cannot hide it); the number itself stays out of this file
@@ -303,9 +324,27 @@ def main():
     if sorted(added) != sorted(sdram + LED_PORT_PARTS):
         raise SystemExit('parts added since the %s release: %s, expected R119-R134 and %s'
                          % (PREV_RELEASE, added, LED_PORT_PARTS))
+    missing_moves = [r for r in X3_SWAP_MOVED if r not in {m[0] for m in moved}]
+    if missing_moves:
+        raise SystemExit('%s are not placed differently from the %s release; the note says the X3 swap moved them'
+                         % (missing_moves, PREV_RELEASE))
+    # X3's card-opening edge, from the connector mating gate (never typed: docs/x3_3m.md)
+    import mating_gate
+    try:
+        mating = mating_gate.gate(quiet=True)
+        x3_edge = mating_gate.opening_edge(mating, 'X3')[1]
+        x1_edge = mating_gate.opening_edge(mating, 'X1')[1]
+    except RuntimeError as e:
+        raise SystemExit('mating gate: %s' % e)
+    x3_dir = x3_edge['edge_compass']
+    # 2026-12-03 review: X1's front interface stands past the north edge (PANEL: no V-score between boards)
+    x1_over, x1_dir = max(x1_edge['face_out']), x1_edge['edge_compass']
+    if x1_over <= 0:
+        raise SystemExit('X1 face %.3f mm: the PANEL note says it overhangs the edge' % x1_over)
     S24 = json.load(open(SUPERSEDED_FACTS))
     sgeo = {g['span']: g['count'] for g in S24['via_geometry']}
     suvia = sgeo['Top-L2-GND'] + sgeo['L2-GND-L3-SIG'] + sgeo['L4-SIG-L5-VCC3V3'] + sgeo['L5-VCC3V3-Bottom']
+    scte = S24['copper_to_edge']
     drc = open(DRC, encoding='latin1').read()
     drc_v = re.search(r'Violations Detected : (\d+)', drc).group(1)
     drc_t = re.search(r'Date\s*:\s*(\S+)\s+Time\s*:\s*([\d:]+ [AP]M)', drc.replace('\n', ' '))
@@ -342,32 +381,79 @@ def main():
               'the same fabrication design rules except one new solder-mask rule (U2\'s pads use a 0.035 mm mask '
               'expansion instead of the board\'s 0.05 mm, see ENGINEERING QUESTIONS); two new component-clearance '
               'rules (R131/R132 and X2) concern assembly only. It SUPERSEDES the %s Fab B Rev 2 data package, both '
-              '2026-11-20 packages and the 2026-11-24 package (see THIS ISSUE below); do not mix files of different '
-              'packages. What changed '
+              '2026-11-20 packages, the 2026-11-24 package and the %s package (see THIS ISSUE below); do not mix '
+              'files of different packages. What changed '
               '(see CHANGES FROM THE %s RELEASE): U2 is now an FT2232HQ in a QFN-64 package with a grounded exposed '
-              'pad, X4 is now a side-entry SMT header at the south edge, U10 is now an MSOP-8, %d SDRAM series '
+              'pad, X4 is now a side-entry SMT header at the south edge, U10 is now an MSOP-8, X3 is now a push-push '
+              'microSD socket whose card opening is at the %s board edge, %d SDRAM series '
               'resistors and two indicator LEDs with their resistors were added, %d parts were placed differently, and '
               'the area around them was re-routed. The '
               'drill and via counts below are new. Microvias sit in SMD pads; NO through via sits in any SMD pad '
-              '(see VIA-IN-PAD).' % (w, h, PREV_RELEASE, PREV_RELEASE, PREV_RELEASE, len(sdram), len(moved)))
-    L += wrap('THIS ISSUE (%s) SUPERSEDES the %s package of this same revision. It adds two top-side indicator LEDs '
-              'with their 0201 resistors: LD5 (orange, FPGA configured) with R135 in the LED column between LD3 and '
-              'LD2, and LD6 (yellow, USB-UART traffic) with R136 between U2 and X1; the anode feed of LD2 was re-routed '
-              'around LD5. Via objects %s -> %s: Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried %d -> %d, L4-L5 %d -> '
-              '%d, L5-Bottom %d -> %d (laser microvias %s -> %s); through vias unchanged (%d); still no through via '
-              'in any SMD pad. Changed: copper on all six layers, the top solder mask and top paste (the 8 new pads), '
-              'the top silkscreen (the two new cathode dots and three 0.8 mm LED labels: CHRG beside LD4, LD0 and LD6) '
-              'and the drill files TX3, TX6, TX7, TX9 and TX10. '
-              'Unchanged: the bottom solder mask, bottom paste and bottom silkscreen (same geometry; the export '
-              'renumbered their apertures), the board outline, the through-hole and slot drill files '
-              '(RoundHoles.TXT, SlotHoles.TXT) and the stack-up.'
-              % (date, SUPERSEDED_PACKAGE, format(S24['via_total'], ','), format(F['via_total'], ','),
-                 sgeo['Top-L2-GND'], n['Top-L2-GND'], sgeo['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'],
-                 sgeo['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'], sgeo['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'],
-                 sgeo['L5-VCC3V3-Bottom'], n['L5-VCC3V3-Bottom'], format(suvia, ','), format(uvia, ','),
-                 n['Top-Bottom']))
-    if sgeo['Top-Bottom'] != n['Top-Bottom']:
-        raise SystemExit('through vias %d -> %d: the THIS ISSUE paragraph says unchanged' % (sgeo['Top-Bottom'], n['Top-Bottom']))
+              '(see VIA-IN-PAD).' % (w, h, PREV_RELEASE, PREV_RELEASE, SUPERSEDED_PACKAGE, PREV_RELEASE, x3_dir,
+                                     len(sdram), len(moved)))
+    btn = next((a, b) for r, a, b in moved if r == 'BTN')
+    btn_dx, btn_dy = btn[1][3] - btn[0][3], btn[1][4] - btn[0][4]
+    if abs(btn_dy) > 0.001 or btn_dx <= 0:
+        raise SystemExit('BTN moved (%.3f, %.3f) mm since the %s release; the note says east only'
+                         % (btn_dx, btn_dy, PREV_RELEASE))
+    top_west_was, top_west_now = scte['Top']['west'], cte['Top']['west']
+    # 2026-12-03 fix check: the re-routed nets come from the applied plan, not typed (the first text said only "SD card,
+    # LED and button", but the plan also re-routed USB5V0, VU and the other power nets around U8)
+    plan = json.load(open(X3_PLAN))
+    rnets = sorted({o['net'] for k in ('remove', 'remove_vias', 'tracks', 'vias') for o in plan[k]})
+    rgroups = [(word, [x for x in rnets if re.match(rx, x)]) for word, rx in
+               (('SD card', r'SD-'), ('LED', r'LD[0-9]'), ('button', r'N\$BTN$'))]
+    rother = [x for x in rnets if not any(x in g for _, g in rgroups)]
+    andj = lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]  # noqa: E731
+    rtext = andj([word for word, g in rgroups if g]) + ' nets' + (' and of %s' % andj(rother) if rother else '')
+    L += wrap('THIS ISSUE (%s) SUPERSEDES the %s package of this same revision. The microSD socket X3 is now a 3M '
+              '2908-05WB-MG push-push socket whose card opening is at the %s board edge (the earlier socket\'s card '
+              'opening faced into the board); the push button BTN moved %.3f mm east, and the copper of the %s around '
+              'them was re-routed. Via objects %s -> %s: through vias %d -> %d, Top-L2 %d -> %d, L2-L3 '
+              '%d -> %d, L3-L4 buried %d -> %d, L4-L5 %d -> %d, L5-Bottom %d -> %d (laser microvias %s -> %s); still '
+              'no through via in any SMD pad. Changed: copper on all six layers, the top solder mask, top paste and '
+              'top silkscreen (the new X3 pads, outline and label, BTN), and every round-hole drill file '
+              '(RoundHoles.TXT and TX3, TX6, TX7, TX9, TX10). Unchanged: the bottom solder mask, bottom paste, bottom '
+              'silkscreen and the board outline (same geometry; the export renumbered apertures in GBS, GBP and GM), '
+              'the X1 slot file (SlotHoles.TXT), the stack-up and the design rules. Top copper is now %.3f mm from '
+              'the west edge (was %.3f mm); see PANEL.'
+              % (date, SUPERSEDED_PACKAGE, x3_dir, btn_dx, rtext, format(S24['via_total'], ','), format(F['via_total'], ','),
+                 sgeo['Top-Bottom'], n['Top-Bottom'], sgeo['Top-L2-GND'], n['Top-L2-GND'],
+                 sgeo['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'], sgeo['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'],
+                 sgeo['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'], sgeo['L5-VCC3V3-Bottom'], n['L5-VCC3V3-Bottom'],
+                 format(suvia, ','), format(uvia, ','), top_west_now, top_west_was))
+    # via-in-pad delta by SITE (pad + via position): the VIA-IN-PAD 'new pads' sentence compares pad names only, so a
+    # site that moved on a pad that already had one (every X3 pad) would not show as changed there
+    vkey = lambda e: (e['ref'], e['pad'], round(e['via_x'], 3), round(e['via_y'], 3))  # noqa: E731
+    vip_now, vip_was = {vkey(e) for e in F['via_in_pad']}, {vkey(e) for e in S24['via_in_pad']}
+    cnt_now = collections.Counter(k[:2] for k in vip_now)
+    cnt_was = collections.Counter(k[:2] for k in vip_was)
+    vgroups = collections.OrderedDict()
+    for rp in sorted({k[:2] for k in vip_now ^ vip_was}, key=lambda rp: (rp[0] != 'X3', rp[0], rp[1])):
+        o, nw = cnt_was[rp], cnt_now[rp]
+        vgroups.setdefault((rp[0], o, nw), []).append(rp[1])
+    vparts = []
+    for (ref, o, nw), pads in vgroups.items():
+        name = '%s-%s' % (ref, '/'.join(pads))
+        vparts.append('%s %s' % (name, 'moved' if o == nw else 'new, %d sites' % nw if o == 0 else 'removed' if nw == 0
+                                 else '%d -> %d%s, at new positions' % (o, nw, ' each' if len(pads) > 1 else '')))
+    # same site (pad and via XY unchanged) but the pad moved under it: BTN-1 (hole on the pad edge -> in the pad)
+    vflags = ('hole_centre_in_pad', 'land_inside_pad', 'hole_inside_pad', 'overlap')
+    was_by = {vkey(e): e for e in S24['via_in_pad']}
+    for e in F['via_in_pad']:
+        o = was_by.get(vkey(e))
+        if o and any(o[f] != e[f] for f in vflags):
+            where = lambda x: 'in the pad' if x['hole_inside_pad'] else 'on the pad edge'  # noqa: E731
+            vparts.append('%s-%s pad moved under its unchanged via (hole %s -> %s)'
+                          % (e['ref'], e['pad'], where(o), where(e)))
+    tang_was, tang_now = S24['through_via_lands_abutting_smd_pads'], F['through_via_lands_abutting_smd_pads']
+    L += wrap('Via-in-pad in this issue: %d -> %d sites (VIA-IN-PAD table): %s. Through-via lands tangent to a same-net '
+              'SMD pad: %d -> %d vias (%d -> %d pad contacts). The VIA-IN-PAD sentence on new pads compares pad names '
+              'with the %s release, so these moved sites are listed here; please review every via-in-pad site of '
+              'this issue and do not reuse a review of the %s package.'
+              % (len(vip_was), len(vip_now), '; '.join(vparts),
+                 len({(e['x'], e['y']) for e in tang_was}), len({(e['x'], e['y']) for e in tang_now}),
+                 len(tang_was), len(tang_now), PREV_RELEASE, SUPERSEDED_PACKAGE))
     L += wrap('Route it to PCBWay HDI engineering/CAM review. Do not release fabrication as a standard six-layer '
               'prototype without confirming every blind/buried drill pair, the via-in-pad list and the '
               'ENGINEERING QUESTIONS below.')
@@ -405,7 +491,11 @@ def main():
               'resistor array. Copper, solder mask, paste and drills were unchanged from the 2026-11-20 packages.')
     L += wrap('LED port (%s): LD5 + R135 (DONE LED) and LD6 + R136 (UART activity LED) added, with a 0.40 mm '
               'silkscreen dot beside each new cathode, and the LED labels CHRG, LD0 and LD6 (0.8 mm text, 0.15 mm '
-              'stroke) on the top silkscreen (see THIS ISSUE above).' % date)
+              'stroke) on the top silkscreen; the anode feed of LD2 was re-routed around LD5. Through vias, the '
+              'bottom solder mask, paste and silkscreen and the outline were unchanged.' % LED_PORT_DATE)
+    L += wrap('microSD socket (%s): X3 is the 3M 2908-05WB-MG push-push socket with its card opening at the %s '
+              'board edge, BTN moved %.3f mm east, and the copper around them was re-routed (see THIS ISSUE above).'
+              % (date, x3_dir, btn_dx))
     if removed:
         raise SystemExit('parts of the %s release are gone from the board: %s' % (PREV_RELEASE, removed))
     A('')
@@ -616,12 +706,14 @@ def main():
     A('')
     A('PANEL')
     sig = [l for l in cte if l not in ('L2-GND', 'L5-VCC3V3')]
-    L += wrap('1 x 4 panel with 5 mm V-cut rails on the two short ends, as approved for the previous HDI Zulu A7 '
-              'board (the same %.2f mm outline), unless PCBWay proposes otherwise for approval. Copper to the board '
+    L += wrap('1 x 4 hybrid panel as approved for the previous HDI Zulu A7 board (the same %.2f mm outline): 2 mm '
+              'routed separators between the boards (long edges) and 5 mm V-cut rails on the two short ends, unless '
+              'PCBWay proposes otherwise for approval. Do not V-score between boards: the micro-USB X1 overhangs the '
+              '%s edge by %.2f mm and would hit the next board. Copper to the board '
               'edge, measured on the copper Gerbers: the L2 and L5 plane polygons %.3f mm from every edge; '
               'Top/L3/L4/Bottom copper %.3f mm from the long (north and south) edges, %.3f mm from the west short '
               'edge and %.3f mm from the east short edge.'
-              % (w, min(min(cte[l].values()) for l in ('L2-GND', 'L5-VCC3V3')),
+              % (w, x1_dir, x1_over, min(min(cte[l].values()) for l in ('L2-GND', 'L5-VCC3V3')),
                  min(min(cte[l]['north'], cte[l]['south']) for l in sig), min(cte[l]['west'] for l in sig),
                  min(cte[l]['east'] for l in sig)))
     A('')

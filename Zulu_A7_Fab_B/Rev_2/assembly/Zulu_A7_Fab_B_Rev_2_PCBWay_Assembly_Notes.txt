@@ -1,11 +1,11 @@
 ZULU A7 FAB B REV 2 - PCBWAY ASSEMBLY NOTES
-Release date: 2026-11-28
+Release date: 2026-12-03
 Source: untracked working copy, not yet in git (the PCB SHA-256 below identifies it)
-PCB SHA-256: 20A754C7BF0DF6A21546DF79A8E23451F0A8679AB5760698E36129D2B7D0F05C
+PCB SHA-256: 9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D
 
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
-- PCB: Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_2026-11-28.zip
+- PCB: Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_2026-12-03.zip
   (Gerbers incl. the GTP/GBP paste layers, drill files and
   Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt),
   ordered as "HDI (Buried/blind vias)" per Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt.
@@ -34,14 +34,16 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
   "XC7A35T-2CPG236I, FT2232HQ-REEL, AS4C32M16SB-7TCN, W25Q128JVSIQ,
   LTC3556EUFD#PBF: moisture sensitive, follow the MSL label, bake if floor life
   is exceeded. XC7A35T-2CPG236I: 0.5 mm BGA, X-ray every board. 105017-0001:
-  one reflow cycle maximum."
+  one reflow cycle maximum. 2908-05WB-MG (X3): peak 250 C maximum, at most 40 s above
+  230 C."
 - Do you accept alternatives/substitutes made in China = No.
 - Number of X-ray test = the number of boards ordered (one X-ray of U1 per
   board); please confirm what this field counts.
 - PCB: surface finish ENIG recommended (0.225 mm BGA lands, 0201 pads).
 - Panel (the board is only 69.85 x 25.40 mm): PCB Board type = Panel by
-  Supplier; 1x4 panel; Break-away rail = Yes, 5 mm V-cut rails at the two
-  short ends, the panel already approved for this board family;
+  Supplier; Break-away rail = Yes; Route Process = PCBWay 1x4 hybrid panel with
+  2 mm routed separators between boards and 5 mm V-cut rails at the two short
+  ends, the panel already approved for this board family;
   X-out Allowance = Accept (as on the previous build; mark every X-out and
   skip its placement). Assembly Board type = Panelized PCBs;
   Depanel the boards to delivery = Yes.
@@ -78,12 +80,20 @@ writing:
   The fabrication notes ask for ALL through vias to be plugged (IPC-4761
   type VI or VII); please confirm the method covers the vias in U1's field.
 PANEL: please send the panel drawing for approval before production.
-- 1x4 panel with 5 mm V-cut rails at the two short ends (left and right).
-  Parts nearest the short edges (pad copper): C78 0.39 mm from the left edge; X2 0.51
-  mm from the left edge (bare plated holes, header shipped loose); C13 1.20 mm from
-  the left edge; J1 1.24 mm from the right edge (bare plated holes, header shipped
-  loose).
-  Confirm the V-cut separating tool and support fixture cannot touch them.
+- 1x4 panel: 2 mm routed separators between the boards and 5 mm V-cut rails at the two
+  short ends (left and right). Do not V-score between boards: X1 stands 0.71 mm past
+  the north edge and would hit the next board.
+  Parts nearest the short edges (pad copper): C78 0.39 mm from the left edge; X3 0.50
+  mm from the left edge; X2 0.51 mm from the left edge (bare plated holes, header
+  shipped loose); C13 1.20 mm from the left edge; J1 1.24 mm from the right edge (bare
+  plated holes, header shipped loose).
+  Bodies beside the short edges: X3 (top): lock-pin housing 1.85 mm tall with its face
+  0.80 mm from the left V-cut (Y 5.70-10.10 mm), shell 1.85 mm tall from 1.80 mm; C78
+  (bottom, C0805 CL21A106KPFNNNG): body up to 1.35 mm tall, 0.47 mm from the left
+  V-cut, its long side facing it.
+  Confirm the V-cut separating tool and support fixture cannot touch them; if the
+  wheel cannot clear X3 at full height, separate that rail by routing instead. Do not
+  flex the board near C78 (a ceramic capacitor cracks when the board bends).
 - X1 sits at the top long edge (X 26.4-34.6 mm) and X4 near the bottom
   long edge (X 27.3-35.5 mm; its pad copper is 0.30 mm from the edge and its plug
   opening faces it, so the battery cable leaves the board there). X2's holes run along
@@ -126,6 +136,9 @@ SPECIAL COMPONENT INSTRUCTIONS
 - Reflow order: bottom side FIRST, top side LAST. X1 is rated for one
   reflow cycle and U1 should see only one. Then hand-solder X1's shell
   stakes; nothing else is soldered by hand.
+- X3 (2908-05WB-MG) is rated peak 250 C maximum, at most 40 s above 230 C (datasheet
+  process rating). It is on the top side: set the top-side profile for it as well as
+  for U1, measured at X3.
 - X2 is SHIPPED LOOSE: four single-row 2.54 mm header strips, 4 x Sullins
   PRPC010SAAN-RC, 1x10 (X2 pins 1-10, 11-20, 21-30 and 31-40). The BOM has one
   line for them (designator X2, Qty 4, Type Ship loose): buy them, do NOT
@@ -147,14 +160,15 @@ SPECIAL COMPONENT INSTRUCTIONS
   R132-2, R133-1, R134-1 carry vias that the fabrication notes ask to be
   filled and capped (via-in-pad): if they are not, please tell us before
   assembly (solder wicking and tombstoning risk).
-- Via-in-pad, whole board: 136 sites on 124 pads of 54 parts, all laser
-  microvias (no through via is in any pad); pads with more than one: U2 pad EP
-  x10, U4 pad 4 x2, U8 pad 7 x2, X4 pad 2 x2 (BTN, C11, C13, C80, C82, C84,
-  C94, C111, C148, C150, C155, C158, C159, C160, C163, C164, C166, C167, L9,
-  LD0, LD1, LD2, LD3, LD5, Q1, R1, R4, R19, R34, R80, R96, R97, R98, R101,
-  R103, R107, R113, R114, R115, R116, R118, R128, R131, R132, R133, R134, U1,
-  U2, U3, U4, U8, U10, X3, X4); the fabrication notes (VIA-IN-PAD table) ask
-  for every one to be copper-filled and capped flat. If any arrive unfilled,
+- Via-in-pad, whole board: 141 sites on 124 pads of 54 parts, all laser
+  microvias (no through via is in any pad); pads with more than one: C148 pad
+  2 x2, U2 pad EP x10, U4 pad 4 x2, U8 pad 7 x2, X3 pad G1 x2, X3 pad G2 x2,
+  X3 pad G3 x2, X3 pad G4 x2, X4 pad 2 x2 (BTN, C11, C13, C80, C82, C84, C94,
+  C111, C148, C150, C155, C158, C159, C160, C163, C164, C166, C167, L9, LD0,
+  LD1, LD2, LD3, LD5, Q1, R1, R4, R19, R34, R80, R96, R97, R98, R101, R103,
+  R107, R113, R114, R115, R116, R118, R128, R131, R132, R133, R134, U1, U2,
+  U3, U4, U8, U10, X3, X4); the fabrication notes (VIA-IN-PAD table) ask for
+  every one to be copper-filled and capped flat. If any arrive unfilled,
   please tell us before assembly.
 - X1 (Molex 105017-0001 micro-USB-B, top side) opens toward the upper
   board edge. Its shell stakes go into the plated 0.60 x 1.30 mm slots
@@ -163,8 +177,8 @@ SPECIAL COMPONENT INSTRUCTIONS
   after reflow to
   full barrel fill. Please confirm from the Molex drawing whether the
   MH1/MH2 locating pegs are to be soldered.
-- X3 (Hirose DM3D-SF microSD, top side): the card opening faces the left
-  board edge.
+- X3 (3M 2908-05WB-MG microSD, push-push, top side): the card opening faces
+  the left board edge.
 - X4 (JST S2B-PH-SM4-TB, side-entry SMT, top side, in the CPL and reflowed with
   the top side): its plug opening faces the bottom long edge and the housing
   stays inside the board outline. Pin 1 (the WEST contact, red dot) is battery
@@ -229,14 +243,19 @@ REQUIRED ORDER REVIEW
 Before releasing the order, please confirm in writing:
 - the HDI fabrication quote, with turnkey assembly on the same order;
 - U1 land acceptance, and the plugging or filling of the vias near U1;
-- the panel drawing (1x4, V-cut rails at the short ends) and rail
-  fiducials (and that rail fiducials alone suffice);
+- the panel drawing (1x4 hybrid: 2 mm routed separators between the boards,
+  V-cut rails at the short ends), the break-away tab positions (no tab within
+  1 mm of X1, which overhangs the north edge at X 26.4-34.6 mm, and no tab
+  residue where X2's housings seat along the long edges) and rail fiducials
+  (and that rail fiducials alone suffice);
 - your bottom-side CPL rotation convention;
 - authorized sourcing for U1 and U2, and any lines with no stock;
 - hand soldering of X1's stakes;
+- that the top-side reflow profile, measured at X3, stays within X3's rating (peak 250
+  C maximum, at most 40 s above 230 C);
 - J1 and X2's four strips bought, not placed, packed loose with each board,
   their holes left empty;
-- placement of R119-R134 exactly per the CPL, and that all 136
+- placement of R119-R134 exactly per the CPL, and that all 141
   via-in-pad sites (FAB NOTES table) arrive filled and capped;
 - the stencil apertures for U1, U2 and U8, and X-ray of U1 (and what the
   Number of X-ray test field counts);

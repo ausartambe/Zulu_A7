@@ -1,5 +1,5 @@
 {
- "_note": "Connector body outlines for body_check.py, kept as offsets from the part's pad extent on its own side (x0, y0, x1, y1 added to the pad extent), board frame, as placed: X1 rot 0, X3 rot 90, X4 rot 0 (S2B-PH-SM4-TB), J1 rot 90. 'pattern' is the footprint the outline belongs to: body_check uses an entry only when the part on the board has that footprint, so a footprint swap cannot inherit a stale outline (Fab B Rev 2, 2026-11-20; the no-PMOD file had no pattern field). X1, X3 and X4 are the no-PMOD Rev 2 entries (427960e) unchanged: X1 and X3 sit at the same place on both boards and the sync puts X4 at the no-PMOD place. J1 (Pmod 2x6 female header, Sullins PPTC062LFBN-RC, Fab B only) is its footprint's own Mechanical 7 outline on zulu_a7_fab_b.PcbDoc (md5 33023787): 63.86..68.94 x 5.08..20.32 mm = 5.08 x 15.24 mm, the 0.200 x 0.600 in body of a 2x6 0.100 in header. Re-derive if any of these parts rotates or flips.",
+ "_note": "Connector body outlines for body_check.py, kept as offsets from the part's pad extent on its own side (x0, y0, x1, y1 added to the pad extent), board frame, as placed: X1 rot 0, X3 rot 90, X4 rot 0 (S2B-PH-SM4-TB), J1 rot 90. 'pattern' is the footprint the outline belongs to: body_check uses an entry only when the part on the board has that footprint, so a footprint swap cannot inherit a stale outline (Fab B Rev 2, 2026-11-20; the no-PMOD file had no pattern field). X1, X3 and X4 are the no-PMOD Rev 2 entries (427960e) unchanged: X1 and X3 sit at the same place on both boards and the sync puts X4 at the no-PMOD place. J1 (Pmod 2x6 female header, Sullins PPTC062LFBN-RC, Fab B only) is its footprint's own Mechanical 7 outline on zulu_a7_fab_b.PcbDoc (md5 33023787): 63.86..68.94 x 5.08..20.32 mm = 5.08 x 15.24 mm, the 0.200 x 0.600 in body of a 2x6 0.100 in header. Re-derive if any of these parts rotates or flips. FAB B REV 2 X3 SWAP (2026-12-03, tools/route/x3_3m): X3 is now the 3M 2908-05WB-MG push-push microSD socket at (8.90, 12.70) rotation 90, card mouth WEST, as on no-PMOD Rev 4; the X3 entry is no-PMOD Rev 4's tools/body_mech.json X3 entry verbatim (off + extra + _note) plus 'pattern'. 'extra' is the 1.00 x 4.40 lock-pin housing box (x0, y0, x1, y1 from the pad extent's min corner): board x 0.80..1.80, y 5.70..10.10. body_check.py reads 'extra' only with the 3-line no-PMOD Rev 4 addition (tools/route/x3_3m/body_check_extra.patch); without it the housing is not checked. The former DM3D-SF entry (pad_ext/body/off, Hirose at (8.80, 12.475)) is kept in tools/route/x3_3m/body_mech.pre-x3-3m.json. Until the board carries the 3M footprint, release_body_gate.py fails X3 (footprint DM3D-SF has no body model) by design.",
  "X1": {
   "side": "Top",
   "pad_ext": [
@@ -24,25 +24,22 @@
  },
  "X3": {
   "side": "Top",
-  "pad_ext": [
-   2.5749656400000003,
-   6.1248797999999995,
-   15.02502964,
-   18.875044799999998
-  ],
-  "body": [
-   3.0116,
-   6.4364,
-   14.5884,
-   18.5136
-  ],
   "off": [
-   0.4366343599999998,
-   0.31152020000000036,
-   -0.4366296399999996,
-   -0.36144479999999746
+   1.3,
+   0.3,
+   -0.3,
+   -0.25
   ],
-  "pattern": "DM3D-SF"
+  "_note": "3M 2908-05WB-MG at rotation 90, card mouth west (Rev 4, 2026-11-24): body 14.20 (x) x 14.00 (y) from TS-2197-02 sheet 2; pad extent x -8.40..+7.40 / y -7.30..+7.25 about the origin (G1 overhangs the mouth by 1.30, G2 by 0.30, G3/G4 the rear by 0.30, G2 the +X side by 0.25); extra = the 1.00 x 4.40 lock-pin housing at the G1 (mouth, -X) corner, 1.0 mm proud of the 14.20 edge (TS-2197-02 sheet 2: the 15.20 vs 14.20 dimensions): board x 0.80..1.80, y 5.70..10.10 at rotation 90 with X3 at (8.90, 12.70) (corrected 2026-12-03: 2.50..3.50 was Rev 4's first origin)",
+  "extra": [
+   [
+    0.3,
+    0.3,
+    1.3,
+    4.7
+   ]
+  ],
+  "pattern": "3M-2908-05WB-MG"
  },
  "X4": {
   "side": "Top",

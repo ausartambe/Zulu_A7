@@ -1,0 +1,174 @@
+{
+ "_note": "X3 keepouts (board frame, mm, x0 y0 x1 y1). Router: no-net pads with ref KO in after_rip.json. Judge: copper of any net must not overlap a Top box; through vias >= 0.63 mm (land edge) from G1/G2. Router EDGE must be set to 0.40 (router.py default 0.30).",
+ "_correction_2026_12_03": "Review 2026-12-03 and its fix check (docs/x3_3m.md 'Review'): measured against 3M's own rear datum on TS-2197-02 sheet 2 (y 405.06 pt, where the 12.90 REF, 13.90 REF + 1.30 and 14.20 / 15.20 dimensions start; prep.py took the 403.92 pt shell line), each slot's closed outline runs from its mouth (spring-root) line at 355.80 pt = board x 9.356 (not 9.45) to the apex of its rounded inner (spring-tip) cap at 380.94 pt = board x 12.75 (slot 2: 383.94 pt = 13.15). The boxes (x 9.45..12.95, slot 2 to 13.35) are therefore 0.09 mm short at the mouth and over-cover the tip end by about 0.20 mm. Nominal Top copper at the mouth on the released board (md5 4731c5d2): SD-CLK Top-L2 via (9.175, 11.575) 0.031 mm from slot 2, LD4_A Top-L2 via (9.175, 14.375) 0.032 mm from slot 4, SD-CMD Top-L2 via (9.150, 16.400) 0.056 mm from slot 6, three 0.076 mm tracks 0.074-0.083 mm, SD-DAT2 Top-L2 via (9.125, 12.250) 0.098 mm; nothing overlaps a slot. DECIDED 2026-12-03: the owner accepted the board as released (no re-route; the mouth end is the spring root, which barely moves, and the copper is tented). A re-route with the boxes from x 9.30 (9.356 - 0.05 drawing tolerance) puts 8 Top objects inside the 0.09 mm clearance (the SD-CLK, LD4_A, SD-CMD and SD-DAT2 via lands; SD-DAT3, SD-CLK and LD4_A tracks near x 9.1-9.4), so FabB_X3Keepout2 refuses until those nets are re-routed there.",
+ "keepouts": [
+  {
+   "name": "X3STRIP",
+   "box": [
+    3.5,
+    19.35,
+    16.3,
+    19.95
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "3M pattern prohibition area (TS-2197-02 sheet 3, x 3.40..16.30), under the shell GND flange; the fill starts 0.10 east of G2 so the 0.09 clearance rule does not hit G2"
+  },
+  {
+   "name": "SLOT1",
+   "box": [
+    9.45,
+    10.43,
+    12.95,
+    11.09
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT2",
+   "box": [
+    9.45,
+    11.53,
+    13.35,
+    12.19
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT3",
+   "box": [
+    9.45,
+    12.63,
+    12.95,
+    13.29
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT4",
+   "box": [
+    9.45,
+    13.73,
+    12.95,
+    14.39
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT5",
+   "box": [
+    9.45,
+    14.83,
+    12.95,
+    15.49
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT6",
+   "box": [
+    9.45,
+    15.93,
+    12.95,
+    16.59
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT7",
+   "box": [
+    9.45,
+    17.03,
+    12.95,
+    17.69
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT8",
+   "box": [
+    9.45,
+    18.13,
+    12.95,
+    18.79
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "G1RING",
+   "box": [
+    -0.04,
+    4.86,
+    2.94,
+    7.34
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "board_keepout": false,
+   "why": "through vias >= 0.63 mm from G1 (load-bearing lock joint, solder wicking); on L5 only, so Top-L2 microvias in/near the pad stay allowed and Top GND copper can reach the pad"
+  },
+  {
+   "name": "G2RING",
+   "box": [
+    0.96,
+    18.01,
+    3.94,
+    20.49
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "board_keepout": false,
+   "why": "through vias >= 0.63 mm from G2 (load-bearing lock joint, solder wicking); on L5 only, so Top-L2 microvias in/near the pad stay allowed and Top GND copper can reach the pad"
+  }
+ ],
+ "edge_min_mm": 0.4,
+ "g_ring_mm": 0.63,
+ "g1": [
+  0.5,
+  5.3999999999999995,
+  2.4,
+  6.8
+ ],
+ "g2": [
+  1.5000000000000002,
+  18.55,
+  3.4000000000000004,
+  19.95
+ ]
+}

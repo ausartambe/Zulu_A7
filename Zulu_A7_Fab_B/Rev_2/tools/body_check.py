@@ -109,6 +109,10 @@ def build(M, D):
                 if m is not None:
                     o = m['off']
                     body = bodyt = [(e[0] + o[0], e[1] + o[1], e[2] + o[2], e[3] + o[3])]
+                    # extra boxes (no-PMOD Rev 4, the 3M X3 lock-pin housing): (x0, y0, x1, y1) from the pad extent's
+                    # min corner
+                    for x0, y0, x1, y1 in m.get('extra', []):
+                        body = bodyt = body + [(e[0] + x0, e[1] + y0, e[0] + x1, e[1] + y1)]
                 elif pat in BODY:
                     L, W, Lt, Wt = BODY[pat]
                     if round(C[ref]['rot']) % 180 == 90:

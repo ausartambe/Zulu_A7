@@ -1,5 +1,5 @@
 {
-  "_note": "Maximum seated height above the board per footprint, the tallest BOM part on that footprint (datasheet maximum, or nominal + tolerance). Researched 2026-11-19 by four agents and cross-checked by four more against the manufacturer documents; per-part sources in parts[]. Used by tools/emit_bodies.py. FAB B REV 2 COPY (2026-11-20): copied from Zulu_A7_no_pmod/Rev_2/tools/body_heights.json at 427960e unchanged, plus the Fab B-only Pmod header J1 (footprint 2X06, Sullins PPTC062LFBN-RC, MPN from the Fab B BOM and schematic sheet 2). No Sullins PPTC drawing is in the repository (Datasheet/ and docs/ hold none), so its 8.51 mm (0.335 in) is DigiKey's parametric Insulation Height for PPTC062LFBN-RC (2026-11-20, confidence medium; the Sullins PDF drawing could not be read), the same as the insulator height Sullins catalogues for its standard 0.100 in PPTC female headers. It is no longer listed as provisional. R26-R33 (RC0201FR-07200RL) are Yageo RC0201 like every other R0201 on the board, covered by the R0201 row.",
+  "_note": "Maximum seated height above the board per footprint, the tallest BOM part on that footprint (datasheet maximum, or nominal + tolerance). Researched 2026-11-19 by four agents and cross-checked by four more against the manufacturer documents; per-part sources in parts[]. Used by tools/emit_bodies.py. FAB B REV 2 COPY (2026-11-20): copied from Zulu_A7_no_pmod/Rev_2/tools/body_heights.json at 427960e unchanged, plus the Fab B-only Pmod header J1 (footprint 2X06, Sullins PPTC062LFBN-RC, MPN from the Fab B BOM and schematic sheet 2). No Sullins PPTC drawing is in the repository (Datasheet/ and docs/ hold none), so its 8.51 mm (0.335 in) is DigiKey's parametric Insulation Height for PPTC062LFBN-RC (2026-11-20, confidence medium; the Sullins PDF drawing could not be read), the same as the insulator height Sullins catalogues for its standard 0.100 in PPTC female headers. It is no longer listed as provisional. R26-R33 (RC0201FR-07200RL) are Yageo RC0201 like every other R0201 on the board, covered by the R0201 row. X3 SWAP (2026-12-03): '3M-2908-05WB-MG' 1.85 mm and its parts[] entry copied verbatim from no-PMOD Rev 4 tools/body_heights.json (TS-2197-02); DM3D-SF kept for the record, as on Rev 4.",
   "height_max_mm": {
     "2X06": 8.51,
     "32X25": 1.2,
@@ -27,7 +27,8 @@
     "SOT23-5": 1.45,
     "TSOPII-54": 1.2,
     "XC7A35T-CPG236": 1.38,
-    "ZULU-DIP37": 2.7
+    "ZULU-DIP37": 2.7,
+    "3M-2908-05WB-MG": 1.85
   },
   "parts": [
     {
@@ -239,6 +240,8 @@
       "mpn": "Samsung CL21A106KPFNNNG",
       "body_length_mm": 2,
       "body_width_mm": 1.25,
+      "body_length_max_mm": 2.1,
+      "body_width_max_mm": 1.35,
       "height_nominal_mm": 1.25,
       "height_max_mm": 1.35,
       "source_url": "https://product.samsungsem.com/mlcc/CL21A106KPFNNN.do",
@@ -581,6 +584,18 @@
       "source_quote_or_table": "Same Yageo RC_L family as the R0201 row above (RC0201FR-07xxxL): Table 1 RC0201 L 0.60+/-0.03, W 0.30+/-0.03, H 0.23+/-0.03",
       "confidence": "high",
       "note": "Covered by the existing R0201 row; listed so every Fab B part has a row."
+    },
+    {
+      "pattern": "3M-2908-05WB-MG",
+      "mpn": "3M 2908-05WB-MG",
+      "body_length_mm": 14.2,
+      "body_width_mm": 14.0,
+      "height_nominal_mm": 1.85,
+      "height_max_mm": 1.85,
+      "source_url": "C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/3M_2900_sd_card_socket_ts2197.pdf",
+      "source_quote_or_table": "3M TS-2197-02 sheet 1: '1.85 mm low profile height', 'Small size of 14.0 mm x 14.2 mm footprint'; sheet 2 side view '1.85', top view '14.00' (across the slot) and '14.20' (along insertion), tolerance .00 = +-0.15.",
+      "confidence": "high",
+      "note": "Rev 4 (2026-11-24). A locked card stands 1.60 mm out of the mouth, a fully ejected one 5.40 mm (sheet 2)."
     }
   ]
 }

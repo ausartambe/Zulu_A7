@@ -1,0 +1,643 @@
+{
+ "_note": "Fab B Rev 2 X3 swap (2026-12-03): what FabB_X3Place.pas must produce after the ECO footprint swap (X3 DM3D-SF -> 3M-2908-05WB-MG about the Hirose origin, rotation 90 kept). Board frame mm, origin lower-left (0,0), y up = Brd.XOrigin/YOrigin + value in the scripts. Source of every X3 number: no-PMOD Rev 4 final board (Zulu_a7_no_pmod.PcbDoc md5 f13a8769; X3 (8.89999744, 12.70000762) rot 90; BTN (18.47503036, 12.92002496) rot 90) and its zulu_a7.PcbLib (md5 9cf6d3d5).",
+ "board_before": "zulu_a7_fab_b.PcbDoc md5 f3a2a8a86630771a5fa425d7240db874 (= origin/master ef21493)",
+ "parts": [
+  {
+   "ref": "X3",
+   "side": "Top",
+   "rot": 90,
+   "footprint_before": "DM3D-SF",
+   "footprint": "3M-2908-05WB-MG",
+   "origin_before": [
+    8.79999764,
+    12.4750068
+   ],
+   "origin_after_eco": [
+    8.79999764,
+    12.4750068
+   ],
+   "x": 8.9,
+   "y": 12.7,
+   "dx": 0.10000236,
+   "dy": 0.2249932,
+   "reasons": [
+    "card mouth WEST at the board edge (rotation 90: footprint +Y -> board -X); the DM3D-SF mouth faced east into BTN/LEDs/U2 with its contact tails on the mouth side",
+    "no-PMOD Rev 4 final placement (8.90, 12.70): G1 copper 0.50 mm from the west edge (V-score rule >= 0.40), lock-housing face at x 0.80 -> locked card 0.80 mm proud, ejected 4.60 mm proud, pushed-in end 0.10 mm inside the edge (TS-2197-02 sheet 2: 0.70 / 1.60 / 5.40 REF from the 15.20 lock-post datum)",
+    "further west is impossible (G1 would break the 0.40 mm edge rule at x < 8.80); TARGET has no JTAG row here, and the north/south X2 rows (y 1.27 / 24.13) are clear of the body (y 5.70..19.70)",
+    "y 12.70 as Rev 4: X2 label silk rows (y 2.41..3.56 and 21.88..23.34) clear; the prohibition strip (y 19.35..19.95) stays under the shell flange"
+   ],
+   "pads_after_eco": {
+    "1": [
+     5.199998,
+     10.535007
+    ],
+    "2": [
+     5.599998,
+     11.635007
+    ],
+    "3": [
+     5.199998,
+     12.735007
+    ],
+    "4": [
+     4.999998,
+     13.835007
+    ],
+    "5": [
+     5.199998,
+     14.935007
+    ],
+    "6": [
+     4.999998,
+     16.035007
+    ],
+    "7": [
+     5.199998,
+     17.135007
+    ],
+    "8": [
+     5.199998,
+     18.235007
+    ],
+    "G1": [
+     1.349998,
+     5.875007
+    ],
+    "G2": [
+     2.349998,
+     19.025007
+    ],
+    "G3": [
+     15.499998,
+     11.725007
+    ],
+    "G4": [
+     15.499998,
+     17.425007
+    ]
+   },
+   "pad_xy": {
+    "1": [
+     5.3,
+     10.76
+    ],
+    "2": [
+     5.7,
+     11.86
+    ],
+    "3": [
+     5.3,
+     12.96
+    ],
+    "4": [
+     5.1,
+     14.06
+    ],
+    "5": [
+     5.3,
+     15.16
+    ],
+    "6": [
+     5.1,
+     16.26
+    ],
+    "7": [
+     5.3,
+     17.36
+    ],
+    "8": [
+     5.3,
+     18.46
+    ],
+    "G1": [
+     1.45,
+     6.1
+    ],
+    "G2": [
+     2.45,
+     19.25
+    ],
+    "G3": [
+     15.6,
+     11.95
+    ],
+    "G4": [
+     15.6,
+     17.65
+    ]
+   },
+   "pad_size_board_wh": {
+    "1": [
+     1.5,
+     0.8
+    ],
+    "2": [
+     1.5,
+     0.8
+    ],
+    "3": [
+     1.5,
+     0.8
+    ],
+    "4": [
+     1.5,
+     0.8
+    ],
+    "5": [
+     1.5,
+     0.8
+    ],
+    "6": [
+     1.5,
+     0.8
+    ],
+    "7": [
+     1.5,
+     0.8
+    ],
+    "8": [
+     1.5,
+     0.8
+    ],
+    "G1": [
+     1.9,
+     1.4
+    ],
+    "G2": [
+     1.9,
+     1.4
+    ],
+    "G3": [
+     1.4,
+     1.8
+    ],
+    "G4": [
+     1.4,
+     1.8
+    ]
+   },
+   "pad_nets": {
+    "1": "SD-DAT2",
+    "2": "SD-DAT3",
+    "3": "SD-CMD",
+    "4": "VCC3V3",
+    "5": "SD-CLK",
+    "6": "GND",
+    "7": "SD-DAT0",
+    "8": "SD-DAT1",
+    "G1": "GND",
+    "G2": "GND",
+    "G3": "GND",
+    "G4": "GND"
+   },
+   "body_mech13": {
+    "main": [
+     1.8,
+     5.7,
+     16.0,
+     19.7
+    ],
+    "lock_housing": [
+     0.8,
+     5.7,
+     1.8,
+     10.1
+    ],
+    "height_mm": 1.85,
+    "note": "two extruded bodies, Top, standoff 0 (Rev 4 NoPmodX3Body + NoPmodX3Tab)"
+   },
+   "designator": {
+    "before": [
+     2.6584656,
+     19.05007874
+    ],
+    "visible_before": true,
+    "after": [
+     4.5,
+     20.2
+    ],
+    "rot": 0,
+    "visible_after": true,
+    "why": "the moved designator would sit on G2 (x 1.50..3.40, y 18.55..19.95); (4.50, 20.20) is Rev 4's anchor: 0.25 mm above the strip, ~0.8 mm below the X2 label row"
+   },
+   "comment_visible_after": false
+  },
+  {
+   "ref": "BTN",
+   "side": "Top",
+   "rot": 90,
+   "footprint": "PTS810",
+   "origin_before": [
+    18.00003004,
+    12.92002496
+   ],
+   "x": 18.47503004,
+   "y": 12.92002496,
+   "dx": 0.475,
+   "dy": 0.0,
+   "reasons": [
+    "Rev 4 resolution for the identical local layout (TARGET BTN/C158/LD0-LD5/R135 = Rev 4 before its 2026-11-25 BTN centring; owner asked for BTN centred between the X3 shell and the LEDs)",
+    "at 18.00 the BTN body (x 16.40) is 0.40 mm from the X3 shell (x 16.00) and 0.10 mm from X3-G3 copper (x 16.30): G3 solder fillet under the BTN body edge; at 18.475 both gaps are 0.875 / 0.575 mm",
+    "R135 (20.53) keeps 0.305 mm body gap (Component Clearance 0.254), LD anodes 0.875 mm, C158 1.18 mm"
+   ],
+   "pad_xy": {
+    "1": [
+     17.4001,
+     10.8451
+    ],
+    "2": [
+     17.4001,
+     14.9949
+    ],
+    "3": [
+     19.55,
+     10.8451
+    ],
+    "4": [
+     19.55,
+     14.9949
+    ]
+   },
+   "pads_before": {
+    "1": [
+     16.9251,
+     10.8451
+    ],
+    "2": [
+     16.9251,
+     14.9949
+    ],
+    "3": [
+     19.075,
+     10.8451
+    ],
+    "4": [
+     19.075,
+     14.9949
+    ]
+   },
+   "designator": {
+    "before": [
+     16.93354754,
+     9.06775936
+    ],
+    "after": [
+     17.40854754,
+     9.06775936
+    ],
+    "rot": 0,
+    "visible": true,
+    "why": "follows the part (+0.475 x), as Rev 4 NoPmodBtnLabel9"
+   },
+   "variant": "prep.py --keep-btn leaves BTN at 18.00 (26 opens on 12 nets instead of 31 on 15)"
+  }
+ ],
+ "unchanged_checked": [
+  "C158 (18.10, 16.65) rot 270",
+  "R135 (20.53, 14.185) rot 90",
+  "LD0..LD5 (22.20, ...)",
+  "X2 rows y 1.27 / 24.13",
+  "U2, X4, X1 (x >= 26)",
+  "bottom parts under X3 (U8, U7, L3, L8, L9, C147-C151, C160-C168, R34, R103, R108, R113-R118, C78, C80, C84): Bottom side, no body interaction with a Top socket; their GND/VU vias are handled in prep/rip.json"
+ ],
+ "card": {
+  "width_y": [
+   8.45,
+   19.45
+  ],
+  "mouth_x_body_edge": 1.8,
+  "lock_housing_face_x": 0.8,
+  "board_edge_x": 0.0,
+  "outer_end_x": {
+   "pushed_in": 0.1,
+   "locked": -0.8,
+   "ejected": -4.6
+  },
+  "note": "card 11.0 x 15.0; outer end = 0.80 - (0.70 / 1.60 / 5.40); width band from sheet 2 (card centre line 1.25 mm toward +X of the body centre)"
+ },
+ "keepouts": [
+  {
+   "name": "X3STRIP",
+   "box": [
+    3.5,
+    19.35,
+    16.3,
+    19.95
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "3M pattern prohibition area (TS-2197-02 sheet 3, x 3.40..16.30), under the shell GND flange; the fill starts 0.10 east of G2 so the 0.09 clearance rule does not hit G2"
+  },
+  {
+   "name": "SLOT1",
+   "box": [
+    9.45,
+    10.43,
+    12.95,
+    11.09
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT2",
+   "box": [
+    9.45,
+    11.53,
+    13.35,
+    12.19
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT3",
+   "box": [
+    9.45,
+    12.63,
+    12.95,
+    13.29
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT4",
+   "box": [
+    9.45,
+    13.73,
+    12.95,
+    14.39
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT5",
+   "box": [
+    9.45,
+    14.83,
+    12.95,
+    15.49
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT6",
+   "box": [
+    9.45,
+    15.93,
+    12.95,
+    16.59
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT7",
+   "box": [
+    9.45,
+    17.03,
+    12.95,
+    17.69
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "SLOT8",
+   "box": [
+    9.45,
+    18.13,
+    12.95,
+    18.79
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot (sheet 2 bottom view, measured): no Top copper, no via with a Top land (owner rule, Rev 4 lesson)"
+  },
+  {
+   "name": "G1RING",
+   "box": [
+    -0.04,
+    4.86,
+    2.94,
+    7.34
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "board_keepout": false,
+   "why": "through vias >= 0.63 mm from G1 (load-bearing lock joint, solder wicking); on L5 only, so Top-L2 microvias in/near the pad stay allowed and Top GND copper can reach the pad"
+  },
+  {
+   "name": "G2RING",
+   "box": [
+    0.96,
+    18.01,
+    3.94,
+    20.49
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "board_keepout": false,
+   "why": "through vias >= 0.63 mm from G2 (load-bearing lock joint, solder wicking); on L5 only, so Top-L2 microvias in/near the pad stay allowed and Top GND copper can reach the pad"
+  }
+ ],
+ "clearances": {
+  "near_bodies_and_pads": [
+   {
+    "what": "BTN body to R135 body",
+    "gap_mm": 0.305
+   },
+   {
+    "what": "BTN body to R135-2 pad",
+    "gap_mm": 0.305
+   },
+   {
+    "what": "BTN body to R135-1 pad",
+    "gap_mm": 0.305
+   },
+   {
+    "what": "BTN body to X3-G3 pad",
+    "gap_mm": 0.575
+   },
+   {
+    "what": "BTN body to LD1-A pad",
+    "gap_mm": 0.875
+   },
+   {
+    "what": "BTN body to LD2-A pad",
+    "gap_mm": 0.875
+   },
+   {
+    "what": "BTN body to LD5-A pad",
+    "gap_mm": 0.875
+   },
+   {
+    "what": "X3 body to BTN body",
+    "gap_mm": 0.875
+   },
+   {
+    "what": "BTN body to LD3-A pad",
+    "gap_mm": 0.93
+   },
+   {
+    "what": "X3 body to BTN-1 pad",
+    "gap_mm": 1.075
+   },
+   {
+    "what": "X3 body to BTN-2 pad",
+    "gap_mm": 1.075
+   },
+   {
+    "what": "BTN body to C158-2 pad",
+    "gap_mm": 1.18
+   },
+   {
+    "what": "BTN body to LD1 body",
+    "gap_mm": 1.325
+   },
+   {
+    "what": "BTN body to LD2 body",
+    "gap_mm": 1.325
+   },
+   {
+    "what": "BTN body to LD5 body",
+    "gap_mm": 1.325
+   },
+   {
+    "what": "BTN body to C158 body",
+    "gap_mm": 1.33
+   },
+   {
+    "what": "BTN body to LD3 body",
+    "gap_mm": 1.374
+   },
+   {
+    "what": "BTN body to LD0-2 pad",
+    "gap_mm": 1.533
+   },
+   {
+    "what": "BTN body to LD0 body",
+    "gap_mm": 1.729
+   },
+   {
+    "what": "BTN body to C158-1 pad",
+    "gap_mm": 1.78
+   },
+   {
+    "what": "BTN body to X3-G4 pad",
+    "gap_mm": 1.823
+   },
+   {
+    "what": "X3 body to C158 body",
+    "gap_mm": 1.95
+   },
+   {
+    "what": "X3 body to C158-2 pad",
+    "gap_mm": 1.95
+   },
+   {
+    "what": "X3 body to C158-1 pad",
+    "gap_mm": 1.95
+   },
+   {
+    "what": "BTN body to LD0-4 pad",
+    "gap_mm": 1.951
+   }
+  ],
+  "new_pad_copper_to_other_top_pads": [
+   {
+    "pad": "BTN-4(N$BTN)",
+    "nearest_other_top_pad": "R135-2(NetLD5_A)",
+    "gap_mm": 0.505
+   },
+   {
+    "pad": "BTN-2(VCC3V3)",
+    "nearest_other_top_pad": "C158-2(VCC3V3)",
+    "gap_mm": 0.716
+   },
+   {
+    "pad": "X3-G3(GND)",
+    "nearest_other_top_pad": "BTN-1(VCC3V3)",
+    "gap_mm": 0.775
+   },
+   {
+    "pad": "BTN-1(VCC3V3)",
+    "nearest_other_top_pad": "X3-G3(GND)",
+    "gap_mm": 0.775
+   },
+   {
+    "pad": "BTN-3(N$BTN)",
+    "nearest_other_top_pad": "LD1-A(N$LD1A)",
+    "gap_mm": 1.075
+   },
+   {
+    "pad": "X3-G4(GND)",
+    "nearest_other_top_pad": "BTN-2(VCC3V3)",
+    "gap_mm": 1.454
+   },
+   {
+    "pad": "X3-G1(GND)",
+    "nearest_other_top_pad": "X2-40(ANALOG-IO1)",
+    "gap_mm": 3.368
+   },
+   {
+    "pad": "X3-G2(GND)",
+    "nearest_other_top_pad": "X2-20(VCC1V0)",
+    "gap_mm": 3.418
+   }
+  ],
+  "x3_copper_to_board_edge_mm": 0.5,
+  "x3_lock_housing_to_board_edge_mm": 0.8
+ },
+ "body_gate": {
+  "current_board": {
+   "fail": 0,
+   "warn": 15,
+   "new_warn_vs_current": []
+  },
+  "predicted_stock_body_check": {
+   "fail": 0,
+   "warn": 15,
+   "new_warn_vs_current": []
+  },
+  "predicted_with_extra_box": {
+   "fail": 0,
+   "warn": 15,
+   "new_warn_vs_current": []
+  }
+ },
+ "routing": {
+  "rip_tracks": 49,
+  "rip_vias": 36
+ }
+}
