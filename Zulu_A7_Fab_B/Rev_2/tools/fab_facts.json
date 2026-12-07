@@ -1,9 +1,9 @@
 {
  "source": {
   "pcb": "zulu_a7_fab_b.PcbDoc",
-  "md5": "4731c5d249dd767dcd7516a9f4234583",
-  "sha256": "9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D",
-  "size": 5133824
+  "md5": "e7c1957dae58028baa9ffde699cb468b",
+  "sha256": "6BAD3DE0F54E60C23D73BA60507B7D27E9D4672BEA0CC76757749E073A3A49B9",
+  "size": 5139456
  },
  "board_outline": {
   "vertices_mm": [
@@ -56,106 +56,106 @@
  ],
  "via_geometry": [
   {
-   "span": "Top-Bottom",
-   "size": 0.35,
-   "hole": 0.2,
-   "count": 328
-  },
-  {
    "span": "Top-L2-GND",
    "size": 0.3,
    "hole": 0.15,
-   "count": 355
+   "count": 356
+  },
+  {
+   "span": "Top-Bottom",
+   "size": 0.35,
+   "hole": 0.2,
+   "count": 327
   },
   {
    "span": "L2-GND-L3-SIG",
    "size": 0.3,
    "hole": 0.15,
-   "count": 313
+   "count": 314
   },
   {
    "span": "L3-SIG-L4-SIG",
    "size": 0.27,
    "hole": 0.15,
-   "count": 407
+   "count": 409
   },
   {
    "span": "L4-SIG-L5-VCC3V3",
    "size": 0.3,
    "hole": 0.15,
-   "count": 316
+   "count": 318
   },
   {
    "span": "L5-VCC3V3-Bottom",
    "size": 0.3,
    "hole": 0.15,
-   "count": 333
+   "count": 335
   }
  ],
- "via_total": 2052,
+ "via_total": 2059,
  "stacked_L2_L5_sites": 53,
  "stacked_L2_L5_full_top_bottom": 31,
- "physical_hdi_sites": 884,
+ "physical_hdi_sites": 887,
  "hdi_sites_on_through_vias": 0,
  "drill_vs_board": {
   "TXT": {
-   "file": 388,
-   "board_vias": 328,
+   "file": 387,
+   "board_vias": 327,
    "board_round_pad_holes": 60,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX3": {
-   "file": 407,
-   "board": 407,
+   "file": 409,
+   "board": 409,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX6": {
-   "file": 355,
-   "board": 355,
+   "file": 356,
+   "board": 356,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX7": {
-   "file": 313,
-   "board": 313,
+   "file": 314,
+   "board": 314,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX9": {
-   "file": 316,
-   "board": 316,
+   "file": 318,
+   "board": 318,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX10": {
-   "file": 333,
-   "board": 333,
+   "file": 335,
+   "board": 335,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   }
  },
  "drill_hits_per_tool": {
   "TXT": {
-   "02": 328,
+   "02": 327,
    "04": 2,
    "05": 58
   },
   "TX3": {
-   "01": 407
+   "01": 409
   },
   "TX6": {
-   "01": 355
+   "01": 356
   },
   "TX7": {
-   "01": 313
+   "01": 314
   },
   "TX9": {
-   "01": 316
+   "01": 318
   },
   "TX10": {
-   "01": 333
+   "01": 335
   }
  },
  "pad_holes": [
@@ -192,7 +192,7 @@
  ],
  "track_min_width_routed": 0.0762,
  "track_width_hist": {
-  "0.0762": 4099,
+  "0.0762": 4130,
   "0.08": 1,
   "0.1": 91,
   "0.105": 1,
@@ -296,10 +296,10 @@
  ],
  "usb_coupled_length_by_gap": {
   "Top 0.2742": 0.35,
-  "Top 0.4111": 0.424,
   "Top 0.4752": 0.35,
   "Top 0.1500": 8.004,
   "Top 0.2623": 0.763,
+  "Top 0.4111": 0.424,
   "Top 0.2255": 0.424,
   "Top 0.3500": 1.325
  },
@@ -3009,10 +3009,10 @@
   }
  },
  "via_stacks": {
-  "top_l2_on_l2_l3": 297,
-  "l2_l3_on_l3_l4_buried": 114,
-  "l3_l4_buried_with_l4_l5": 124,
-  "l4_l5_under_l5_bottom": 304
+  "top_l2_on_l2_l3": 298,
+  "l2_l3_on_l3_l4_buried": 115,
+  "l3_l4_buried_with_l4_l5": 125,
+  "l4_l5_under_l5_bottom": 306
  },
  "via_in_pad_columns": [
   {
@@ -5954,8 +5954,8 @@
  ],
  "mask_cover_different_net": {
   "min": 0.0198,
-  "under_0p044": 44,
-  "under_0p05": 74,
+  "under_0p044": 43,
+  "under_0p05": 73,
   "worst": [
    {
     "side": "Bottom",

@@ -1,8 +1,8 @@
 ZULU A7 FAB B REV 2 - PCBWAY FABRICATION NOTES
 Revision: Zulu A7 Fab B Rev 2  (silkscreen title "ZULU A7 2.2"; Rev 1 reads "ZULU A7 2.0")
-Release date: 2026-12-03
-PCB SHA-256: 9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D
-Source: zulu_a7_fab_b.PcbDoc (MD5 4731c5d249dd767dcd7516a9f4234583)
+Release date: 2026-12-07
+PCB SHA-256: 6BAD3DE0F54E60C23D73BA60507B7D27E9D4672BEA0CC76757749E073A3A49B9
+Source: zulu_a7_fab_b.PcbDoc (MD5 e7c1957dae58028baa9ffde699cb468b)
 
 ORDER AND CAM GATE
 This is a bare-board, six-layer, two-step sequential HDI release of the Zulu
@@ -12,40 +12,48 @@ fabrication design rules except one new solder-mask rule (U2's pads use a
 0.035 mm mask expansion instead of the board's 0.05 mm, see ENGINEERING
 QUESTIONS); two new component-clearance rules (R131/R132 and X2) concern
 assembly only. It SUPERSEDES the 2026-11-11 Fab B Rev 2 data package, both
-2026-11-20 packages, the 2026-11-24 package and the 2026-11-28 package (see
-THIS ISSUE below); do not mix files of different packages. What changed (see
-CHANGES FROM THE 2026-11-11 RELEASE): U2 is now an FT2232HQ in a QFN-64
-package with a grounded exposed pad, X4 is now a side-entry SMT header at
-the south edge, U10 is now an MSOP-8, X3 is now a push-push microSD socket
-whose card opening is at the west board edge, 16 SDRAM series resistors and
-two indicator LEDs with their resistors were added, 13 parts were placed
+2026-11-20 packages, the 2026-11-24 package, the 2026-11-28 package and the
+2026-12-03 package (see THIS ISSUE below); do not mix files of different
+packages. What changed (see CHANGES FROM THE 2026-11-11 RELEASE): U2 is now
+an FT2232HQ in a QFN-64 package with a grounded exposed pad, X4 is now a
+side-entry SMT header at the south edge, U10 is now an MSOP-8, X3 is now a
+push-push microSD socket whose card opening is at the west board edge, the
+Pmod header J1 is numbered in the Pmod host order, 16 SDRAM series resistors
+and two indicator LEDs with their resistors were added, 13 parts were placed
 differently, and the area around them was re-routed. The drill and via
 counts below are new. Microvias sit in SMD pads; NO through via sits in any
 SMD pad (see VIA-IN-PAD).
-THIS ISSUE (2026-12-03) SUPERSEDES the 2026-11-28 package of this same
-revision. The microSD socket X3 is now a 3M 2908-05WB-MG push-push socket
-whose card opening is at the west board edge (the earlier socket's card
-opening faced into the board); the push button BTN moved 0.475 mm east, and
-the copper of the SD card, LED and button nets and of CHAN21, GND, PWR_CHRG,
-PWR_PGOODALL, USB5V0, VCC3V3 and VU around them was re-routed. Via objects
-2,042 -> 2,052: through vias 329 -> 328, Top-L2 350 -> 355, L2-L3 312 ->
-313, L3-L4 buried 404 -> 407, L4-L5 315 -> 316, L5-Bottom 332 -> 333 (laser
-microvias 1,309 -> 1,317); still no through via in any SMD pad. Changed:
-copper on all six layers, the top solder mask, top paste and top silkscreen
-(the new X3 pads, outline and label, BTN), and every round-hole drill file
-(RoundHoles.TXT and TX3, TX6, TX7, TX9, TX10). Unchanged: the bottom solder
-mask, bottom paste, bottom silkscreen and the board outline (same geometry;
-the export renumbered apertures in GBS, GBP and GM), the X1 slot file
-(SlotHoles.TXT), the stack-up and the design rules. Top copper is now 0.500
-mm from the west edge (was 0.400 mm); see PANEL.
-Via-in-pad in this issue: 136 -> 141 sites (VIA-IN-PAD table): X3-4/6 moved;
-X3-G1/G2/G3/G4 1 -> 2 each, at new positions; BTN-2 moved; C148-2 new, 2
-sites; U8-5 removed; BTN-1 pad moved under its unchanged via (hole on the
-pad edge -> in the pad). Through-via lands tangent to a same-net SMD pad: 12
--> 10 vias (14 -> 11 pad contacts). The VIA-IN-PAD sentence on new pads
-compares pad names with the 2026-11-11 release, so these moved sites are
-listed here; please review every via-in-pad site of this issue and do not
-reuse a review of the 2026-11-28 package.
+THIS ISSUE (2026-12-07) SUPERSEDES the 2026-12-03 package of this same
+revision. The Pmod header J1 (2 x 6, 2.54 mm pitch, plated through holes at
+the east edge) is now numbered in the Pmod host order, the order of the
+schematic: pin 1 is the square pad at the north end of the column nearer the
+board centre (x 65.13, y 19.05 mm), pins 1-6 run south down that column and
+pins 7-12 down the edge column (x 67.67); the 2026-12-03 package numbered
+both columns from the south end. The twelve J1 hole positions and sizes are
+unchanged. The square pin-1 land and its solder-mask opening moved from
+(65.13, 6.35) to (65.13, 19.05) on both sides, the GND (pins 5, 11) and
+VCC3V3 (pins 6, 12) holes connect to the L2-GND and L5-VCC3V3 planes in
+their new rows, and the copper of the 8 Pmod I/O nets (PMOD-1, PMOD-2,
+PMOD-3, PMOD-4, PMOD-7, PMOD-8, PMOD-9 and PMOD-10) near J1 was re-routed.
+Via objects 2,052 -> 2,059: through vias 328 -> 327, Top-L2 355 -> 356,
+L2-L3 313 -> 314, L3-L4 buried 407 -> 409, L4-L5 316 -> 318, L5-Bottom 333
+-> 335 (laser microvias 1,317 -> 1,323); still no through via in any SMD
+pad. A 0.40 mm dot on the top silkscreen at (63.40, 19.05) marks J1 pin 1:
+1.73 mm west of the pin-1 hole, outside the socket body, so the pin-1 end
+stays visible with the socket fitted. Changed: copper on all six layers,
+both solder masks (the J1 pin-1 opening only), the top silkscreen (that dot
+only) and every round-hole drill file (RoundHoles.TXT and TX3, TX6, TX7,
+TX9, TX10). Unchanged: the bottom silkscreen, both pastes, the board
+outline, the X1 slot file (SlotHoles.TXT), the stack-up and the design
+rules. The X3 microSD socket change of the 2026-12-03 issue is kept (see
+CHANGES FROM THE 2026-11-11 RELEASE).
+Via-in-pad in this issue: 141 -> 141 sites (VIA-IN-PAD table): no site
+added, removed or moved since the 2026-12-03 package. Through-via lands
+tangent to a same-net SMD pad: 10 -> 10 vias (11 -> 11 pad contacts). The
+VIA-IN-PAD sentence on new pads compares pad names with the 2026-11-11
+release, so site changes against the previous package are listed here;
+please review every via-in-pad site of this issue and do not reuse a review
+of the 2026-12-03 package.
 Route it to PCBWay HDI engineering/CAM review. Do not release fabrication as
 a standard six-layer prototype without confirming every blind/buried drill
 pair, the via-in-pad list and the ENGINEERING QUESTIONS below.
@@ -60,19 +68,20 @@ its pad 2 (GND) carries 2 in-pad laser microvias. U10 is the 93LC46B in an
 MSOP-8 instead of a SOIC-8. The 0201 SDRAM data series resistors R119-R134
 were placed and routed. No through via is in any SMD pad (the in-pad GND
 ties are laser microvias). Outline, stack, layer use, via and hole sizes, X1
-and its slots, J1 and the X2 holes are unchanged. The fabrication design
-rules are unchanged except the new 0.035 mm solder-mask expansion on U2's
-pads and two component-clearance rules that concern assembly only (R131/R132
-and X2). Via objects 1,961 -> 2,052: through vias 354 -> 328, Top-L2 321 ->
-355, L2-L3 307 -> 313, L3-L4 buried 403 -> 407, L4-L5 281 -> 316, L5-Bottom
-295 -> 333 (laser microvias 1,204 -> 1,317). Parts added: LD5, LD6, R119,
-R120, R121, R122, R123, R124, R125, R126, R127, R128, R129, R130, R131,
-R132, R133, R134, R135, R136. Parts placed differently from the 2026-11-11
-release (same origin): BTN (18.00, 12.92) -> (18.48, 12.92), C87 (44.30,
-22.40) -> (44.30, 22.20), C88 (47.40, 22.40) -> (47.40, 22.20), C94 (50.50,
-22.40) -> (50.50, 22.20), C99 (53.60, 22.40) -> (53.60, 22.20), C106 (41.20,
-22.40) -> (41.20, 22.20), R1 (58.20, 3.70) -> (58.20, 4.00), R34 (11.02,
-19.29) -> (11.42, 19.29), U2 (31.48, 13.60) -> (30.50, 14.55)
+and its slots, and the J1 and X2 hole positions are unchanged (J1's pin
+numbering now follows the Pmod host order, see THIS ISSUE). The fabrication
+design rules are unchanged except the new 0.035 mm solder-mask expansion on
+U2's pads and two component-clearance rules that concern assembly only
+(R131/R132 and X2). Via objects 1,961 -> 2,059: through vias 354 -> 327,
+Top-L2 321 -> 356, L2-L3 307 -> 314, L3-L4 buried 403 -> 409, L4-L5 281 ->
+318, L5-Bottom 295 -> 335 (laser microvias 1,204 -> 1,323). Parts added:
+LD5, LD6, R119, R120, R121, R122, R123, R124, R125, R126, R127, R128, R129,
+R130, R131, R132, R133, R134, R135, R136. Parts placed differently from the
+2026-11-11 release (same origin): BTN (18.00, 12.92) -> (18.48, 12.92), C87
+(44.30, 22.40) -> (44.30, 22.20), C88 (47.40, 22.40) -> (47.40, 22.20), C94
+(50.50, 22.40) -> (50.50, 22.20), C99 (53.60, 22.40) -> (53.60, 22.20), C106
+(41.20, 22.40) -> (41.20, 22.20), R1 (58.20, 3.70) -> (58.20, 4.00), R34
+(11.02, 19.29) -> (11.42, 19.29), U2 (31.48, 13.60) -> (30.50, 14.55)
 (FT2232HL-LQFP64 -> FT2232HQ-QFN64), U4 (43.55, 21.30) -> (43.55, 21.70),
 U10 (20.99, 18.64) -> (23.49, 20.24) (SPI-8_SOIC_150 -> MSOP-8_3X3_P0.65),
 X3 (8.80, 12.48) -> (8.90, 12.70) (DM3D-SF -> 3M-2908-05WB-MG), X4 (29.86,
@@ -94,7 +103,12 @@ silkscreen; the anode feed of LD2 was re-routed around LD5. Through vias,
 the bottom solder mask, paste and silkscreen and the outline were unchanged.
 microSD socket (2026-12-03): X3 is the 3M 2908-05WB-MG push-push socket with
 its card opening at the west board edge, BTN moved 0.475 mm east, and the
-copper around them was re-routed (see THIS ISSUE above).
+copper around them was re-routed.
+Pmod header (2026-12-07): J1 is numbered in the Pmod host order (pin 1 the
+square pad at the north end of the inner column, 1-6 down that column, 7-12
+down the edge column; same hole positions), a 0.40 mm top-silkscreen dot
+beside it marks pin 1, and the Pmod I/O copper near J1 was re-routed (see
+THIS ISSUE above).
 
 BOARD
 Finished outline: 69.85 mm x 25.40 mm (rectangle, from the GM profile)
@@ -166,15 +180,15 @@ Laser microvias: 0.15 mm hole / 0.30 mm land
 L3-L4 buried vias: 0.15 mm hole / 0.27 mm land
 Signal through vias: 0.20 mm hole / 0.35 mm land
 
-  Top -> Bottom signal through vias:   328   (RoundHoles.TXT, T02)
-  Top -> L2 microvias:                 355   (RoundHoles.TX6)
-  L2 -> L3 microvias:                  313   (RoundHoles.TX7)
-  L3 -> L4 buried vias:                407   (RoundHoles.TX3)
-  L4 -> L5 microvias:                  316   (RoundHoles.TX9)
-  L5 -> Bottom microvias:              333   (RoundHoles.TX10)
-  Total laser-microvia records:      1,317
-  Total via objects:                 2,052
-  Physical blind/buried XY sites:      884
+  Top -> Bottom signal through vias:   327   (RoundHoles.TXT, T02)
+  Top -> L2 microvias:                 356   (RoundHoles.TX6)
+  L2 -> L3 microvias:                  314   (RoundHoles.TX7)
+  L3 -> L4 buried vias:                409   (RoundHoles.TX3)
+  L4 -> L5 microvias:                  318   (RoundHoles.TX9)
+  L5 -> Bottom microvias:              335   (RoundHoles.TX10)
+  Total laser-microvia records:      1,323
+  Total via objects:                 2,059
+  Physical blind/buried XY sites:      887
 
 Plated component holes, all in RoundHoles.TXT (Top-Bottom):
   0.85   mm x2   X1 MH1/MH2 (USB connector shell pegs, 1.45 mm round lands)
@@ -192,7 +206,7 @@ Slot lands: 1.11 x 1.81 mm oblong on Top and Bottom (0.255 mm ring),
 0.90 x 1.60 mm oblong on L2-L5.
 
 VIA-IN-PAD (VIPPO REQUIRED)
-NO THROUGH VIA SITS IN ANY SMD PAD. None of the 328 Top-Bottom 0.20 mm
+NO THROUGH VIA SITS IN ANY SMD PAD. None of the 327 Top-Bottom 0.20 mm
 through vias has its land overlapping an SMD pad on either side, and every
 one of their drilled holes is at least 0.075 mm outside every pad. 10
 through vias (11 pad contacts) have a land that ENDS ON the edge of a
@@ -418,10 +432,10 @@ Microvias (not in a pad; "stacked" = an adjacent drill sits under it):
   Bottom L5-Bot uvia ( 17.950,  16.750) GND       opening U3-28   hole margin 0.055 mm, copper gap to it 0.030 mm, stacked
   Bottom L5-Bot uvia ( 29.600,  20.325) GND       opening C156-1  hole margin 0.060 mm, copper gap to it 0.051 mm, stacked
   Bottom L5-Bot uvia ( 36.143,   2.400) VCC3V3    opening C7-2    hole margin 0.075 mm, copper gap to it 0.050 mm
-PLEASE PLUG ALL 328 THROUGH VIAS (resin- or copper-filled, IPC-4761 type VI
+PLEASE PLUG ALL 327 THROUGH VIAS (resin- or copper-filled, IPC-4761 type VI
 or VII), so that mask registration cannot expose an open hole beside a pad,
-and state the method in the CAM response. PLEASE FILL AND CAP ALL 1,317
-MICROVIAS AND ALL 407 BURIED VIAS. That includes the 90 microvias that carry
+and state the method in the CAM response. PLEASE FILL AND CAP ALL 1,323
+MICROVIAS AND ALL 409 BURIED VIAS. That includes the 90 microvias that carry
 no stack (58 Top-L2, 29 L5-Bottom, 2 L2-L3, 1 L4-L5; 33 of them are not in a
 pad), which the stacking alone would not require to be filled.
 Annular rings as drawn: laser microvias 0.075 mm (0.15/0.30), L3-L4 buried
@@ -430,8 +444,8 @@ Minimum hole-to-hole spacing (DRC rule): 0.24 mm.
 The L3-L4 buried via is a 0.15 mm mechanical drill through the 1.065 mm
 core, aspect ratio about 7.1:1. Please confirm this is acceptable, as on the
 previous HDI Zulu A7 board.
-Stacks on buried vias: 114 L2-L3 microvias sit directly on L3-L4 buried vias
-and 124 buried vias carry an L4-L5 microvia, so the buried vias must be
+Stacks on buried vias: 115 L2-L3 microvias sit directly on L3-L4 buried vias
+and 125 buried vias carry an L4-L5 microvia, so the buried vias must be
 filled and capped before the L2/L5 lamination.
 
 BGA
@@ -483,7 +497,7 @@ ENGINEERING QUESTIONS (PLEASE ANSWER IN THE EQ)
    and placed as drawn?
 2. Solder-mask cover over different-net copper: measured on GTS/GBS, the
    smallest mask cover between a track and another net's pad opening is
-   0.020 mm, and 44 track/opening pairs have under 0.044 mm (the tightest
+   0.020 mm, and 43 track/opening pairs have under 0.044 mm (the tightest
    are listed below). Does your mask registration hold these, or may
    openings be reduced or corner-clipped there? Please do not change them
    without approval.
@@ -543,15 +557,15 @@ FILE MAP
   zulu_a7_fab_b.DRR                  Drill sizes and counts
 
 FINAL VERIFICATION
-Altium DRC 2026-12-03 14:28:23: 0 warnings, 0 rule violations. Un-routed
+Altium DRC 2026-12-07 10:00:05: 0 warnings, 0 rule violations. Un-routed
 nets, short circuits, every clearance rule, silkscreen, solder-mask sliver,
 net-antenna and component-body clearance checks report 0 (every part carries
 a 3D body at its datasheet maximum height; J1's 8.51 mm is the insulator
-height from DigiKey's parametric data). The board was saved at 2026-12-03
-14:27:51 with no edit between the DRC run and the save.
-Source MD5 4731c5d2.
-Gerbers (exported 2026-12-03 14:32:43): metric RS-274X, 0.0001 mm coordinate resolution
-NC Drill (exported 2026-12-03 14:34:14): metric Excellon 4:4, separate round/slot files,
+height from DigiKey's parametric data). The board was saved at 2026-12-07
+10:00:35 with no edit between the DRC run and the save.
+Source MD5 e7c1957d.
+Gerbers (exported 2026-12-07 10:03:58): metric RS-274X, 0.0001 mm coordinate resolution
+NC Drill (exported 2026-12-07 10:04:50): metric Excellon 4:4, separate round/slot files,
 G85 plated slots
 Every drill hit was matched one-to-one against the PcbDoc via and pad
 positions (0 missing, 0 extra in every drill file).

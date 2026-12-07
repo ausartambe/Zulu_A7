@@ -34,7 +34,9 @@ overlay layer. The placement matches the no-PMOD board except Q1, U2 and X4, who
   kept; see "Planner versions" in the no-PMOD doc. U1's lands are round, so its figures are lower bounds.
 - **No dot:**
   - U10 keeps its tick beside pin 1 (21.15-21.60, 18.60).
-  - X1, X2, X3 and J1 are keyed or hand-placed.
+  - X1, X2, X3 and J1 are keyed or hand-placed. J1 got a dot on 2026-12-07 at (63.40, 19.05), west of pin 1 and
+    outside the socket body: its socket solders either way round, but a module plugged in reversed puts VCC3V3
+    and GND on I/O (docs/pmod_order.md, "J1 pin-1 dot").
 - **LEDs:** LD1-LD4 share the LED0603 footprint and its footprint-relative spot.
 
 ## How the spots were chosen

@@ -58,6 +58,18 @@ west edge, BTN 0.475 mm east, the copper around them re-routed (tools/route/x3_3
 14:27:27, laser vias marked (1317) 14:27:51: MD5 4731c5d2, SHA-256 9A0739B3...D72D; DRC 14:28:23 0/0 with Component
 Clearance; Gerbers 14:32:43, NC drill 14:34:14 (G85). Drills: TXT T02 329 -> 328, TX3 404 -> 407, TX6 350 -> 355,
 TX7 312 -> 313, TX9 315 -> 316, TX10 332 -> 333. The note supersedes the 2026-11-28 package.
+
+PMOD ORDER (2026-12-07, docs/pmod_order.md): J1 (2X06) mirrored so pad 1 is at the top of the inner column and pads
+1-6 / 7-12 run top to bottom (the schematic order, Pmod host standard); the eight Pmod I/O nets re-routed
+(tools/route/pmod_order/plan.json, 21 tracks and 1 through via removed, 52 tracks and 8 vias added). Board saved
+08:21:54, laser vias marked (1323) 08:22: MD5 2e0c3b63, SHA-256 0D1C5C2F...8A87; DRC 08:23:19 0/0 with Component
+Clearance; Gerbers 08:25:55, NC drill 08:26:39 (G85). Drills: TXT T02 328 -> 327, TX3 407 -> 409, TX6 355 -> 356,
+TX7 313 -> 314, TX9 316 -> 318, TX10 333 -> 335. The note supersedes the 2026-12-03 package.
+
+J1 PIN-1 DOT (2026-12-07, same issue, after the review): a 0.40 mm top-silkscreen dot owned by J1 at (63.40, 19.05)
+(tools/FabBJ1Dot.pas). Board saved 10:00:35 (laser marks verified 1323): MD5 e7c1957d, SHA-256 6BAD3DE0...49B9; DRC
+10:00:05 0/0; Gerbers 10:03:58, NC drill 10:04:50 (G85). Against the first 2026-12-07 export only the GTO changed
+(tools/cam_semantic_diff.py: one full-circle draw); the drill expectations are unchanged.
 """
 
 import argparse
@@ -76,7 +88,7 @@ FABRICATION = os.path.join(ROOT, "fabrication")
 PCB = os.path.join(PROJECT, "zulu_a7_fab_b.PcbDoc")
 RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_2"
 RELEASE_NAME = "Zulu A7 Fab B Rev 2"
-RELEASE_DATE = "2026-12-03"   # as in tools/fab_notes.py and tools/generate_jlcpcb_assembly.py
+RELEASE_DATE = "2026-12-07"   # as in tools/fab_notes.py and tools/generate_jlcpcb_assembly.py
 DEFAULT_NOTE = os.path.join(FABRICATION, f"{RELEASE_PREFIX}_PCBWay_FAB_NOTES.txt")
 DEFAULT_ARCHIVE = os.path.join(
     FABRICATION, f"{RELEASE_PREFIX}_PCBWay_Fabrication_{RELEASE_DATE}.zip"
@@ -101,14 +113,19 @@ def names_order(data):
     return False
 
 
-# the 2026-11-24 zulu_a7_fab_b.PcbDoc with the X2 label / title / U1-U4 label silkscreen change, saved 09:52:51
+# the 2026-12-07 J1 pin-1 dot board (same issue, after the review: top silkscreen only, saved 10:00:35, DRC 10:00:05
+# 0/0, Gerbers 10:03:58, NC drill 10:04:50 G85; docs/pmod_order.md); the first 2026-12-07 J1-mirror board was
+# SHA-256 0D1C5C2FAD184532478BC075059388197F518371BCB0ED24265E96EBF0BE8A87, MD5 2e0c3b6382dbfcf4e28e424b1ac660c9;
+# the 2026-12-03 X3 board was SHA-256
+# 9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D, MD5 4731c5d249dd767dcd7516a9f4234583
+# earlier: the 2026-11-24 zulu_a7_fab_b.PcbDoc with the X2 label / title / U1-U4 label silkscreen change, saved 09:52:51
 # (the 2026-11-20 pin-1-dot board, saved 20:44:07: SHA-256
 # FBD5FD5BE5FCCFDF17762FFB5037AD68CCE59EF0300E740EB6C8AAAFA938889B, MD5 14a06f6db345784fc7db393c3387d243; before the
 # dots, the earlier 2026-11-20 release: SHA-256 0E5D64CE9B6596E442BBEAF72FC2C6AA30F55D9187B764ED43418729873FA074, MD5
 # 5fea13046ef71090519f5d357c1d96e5; 2026-11-11 release board: SHA-256
 # D77DE904DF044841C4E7B6727630BF219601B3013EDB0ED3DE31465C5D03B472, MD5 330237878e325c882fca3f689b55ec0c)
-EXPECTED_PCB_SHA256 = "9A0739B34764AD8FBF183E548DB41B48326B7CA0D1D1BF70546A52385470D72D"
-EXPECTED_PCB_MD5 = "4731c5d249dd767dcd7516a9f4234583"
+EXPECTED_PCB_SHA256 = "6BAD3DE0F54E60C23D73BA60507B7D27E9D4672BEA0CC76757749E073A3A49B9"
+EXPECTED_PCB_MD5 = "e7c1957dae58028baa9ffde699cb468b"
 BASE = "zulu_a7_fab_b"
 OUTLINE = (0.0, 0.0, 69.85, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
@@ -135,13 +152,15 @@ ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
 # TX6 344 -> 350, TX7 307 -> 312, TX9 312 -> 315, TX10 330 -> 332; TXT unchanged.
 # 2026-12-03 X3 swap (docs/x3_3m.md), from its zulu_a7_fab_b.DRR (14:34) and tools/fab_facts.json: TXT T02 329 -> 328,
 # TX3 404 -> 407, TX6 350 -> 355, TX7 312 -> 313, TX9 315 -> 316, TX10 332 -> 333.
+# 2026-12-07 Pmod order (docs/pmod_order.md), from its zulu_a7_fab_b.DRR (08:26) and tools/fab_facts.json: TXT T02
+# 328 -> 327, TX3 407 -> 409, TX6 355 -> 356, TX7 313 -> 314, TX9 316 -> 318, TX10 333 -> 335.
 EXPECTED_ROUND_DRILLS = {
-    "TXT": {"02": 328, "04": 2, "05": 58},
-    "TX3": {"01": 407},
-    "TX6": {"01": 355},
-    "TX7": {"01": 313},
-    "TX9": {"01": 316},
-    "TX10": {"01": 333},
+    "TXT": {"02": 327, "04": 2, "05": 58},
+    "TX3": {"01": 409},
+    "TX6": {"01": 356},
+    "TX7": {"01": 314},
+    "TX9": {"01": 318},
+    "TX10": {"01": 335},
 }
 EXPECTED_TOOL_SIZES = {
     "TXT": {"02": 0.20, "04": 0.85, "05": 1.016},
@@ -151,11 +170,11 @@ EXPECTED_TOOL_SIZES = {
     "TX9": {"01": 0.15},
     "TX10": {"01": 0.15},
 }
-# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (2026-12-03: 355 + 313 + 316 + 333; 2026-11-28:
+# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (2026-12-07: 356 + 314 + 318 + 335 = 1323; 2026-12-03: 355 + 313 + 316 + 333 = 1317; 2026-11-28:
 # 350 + 312 + 315 + 332 = 1309; 2026-11-20:
 # 344 + 307 + 312 + 330 = 1293).
 # (2026-11-11 release: 321 + 307 + 281 + 295 = 1204; Rev 1: 1161)
-EXPECTED_MICROVIA_TOTAL = 1317
+EXPECTED_MICROVIA_TOTAL = 1323
 # The .LDP maps the same seven drill files to the same layers on every Fab B and no-PMOD export,
 # so do EXPECTED_ENTRIES and the extensions.
 EXPECTED_LAYER_MAP = {

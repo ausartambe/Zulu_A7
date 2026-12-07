@@ -68,7 +68,7 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '4731c5d249dd767dcd7516a9f4234583'    # 2026-12-03 X3 swap (2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d)
+RELEASED_MD5 = 'e7c1957dae58028baa9ffde699cb468b'    # 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d)
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'

@@ -21,7 +21,9 @@ from a typed angle; a residual over FIT_TOL means the footprint is not the one t
 
 FAIL (exit 1; the release scripts stop):
   * a connector designator (mating.json connector_refs) whose footprint has no mating.json entry, or a table
-    footprint whose anchor pads do not fit the board;
+    footprint whose anchor pads do not fit the board, or fit only mirrored against the footprint's own layer (a
+    Top part whose pads need the mirror: its pin order is the mirror image of the table's, as J1 was before
+    2026-12-07);
   * EDGE connectors (cards, USB, side-entry plugs): the mating face is not at the board outline -- every point of
     the face, measured along the mating direction to where that ray leaves (or enters) the outline, must lie in the
     entry's face_out window (e.g. the 3M lock-housing face at most 1.0 mm inside, the Molex front interface 0.45-0.95
@@ -32,7 +34,7 @@ FAIL (exit 1; the release scripts stop):
     on the side it mates on (3D: a body counts where its height reaches the envelope's z range; a pad is 0.10 mm
     high, so pads only count for envelopes that start at the board surface);
   * VERTICAL connectors: one that mates toward the side a breadboard connector (X2) plugs into.
-Pin-1 consistency is not checked here: the physical direction is.
+Pin-1 consistency is checked only as chirality (the mirror test above): the physical direction is the point.
 Other parts' bodies: tools/body_check.py BODY sizes (as the body gate), the table's own bodies for connectors, no body
 for release_body_gate.EXEMPT footprints (artwork, DNS JTAG holes), else the part's pad extent; heights from
 tools/body_heights.json (height_max_mm); a footprint without a height counts as tall (reported).
@@ -363,6 +365,13 @@ def judge(board, table, heights, name='board', quiet=False):
         own = 'Bottom' if mirror else 'Top'
         R['side'] = own
         R['fit_residual'] = round(res, 4)
+        if own != fp['side']:
+            # 2026-12-07 (Pmod order review): a land pattern mirrored against the table fits only as the other
+            # side's part; without this check it surfaced indirectly (X2's breadboard rule) and with a wrong name.
+            R['problems'].append(
+                'pin order mirrored vs tools/mating.json: the anchor pads %s fit only as a %s part, but the footprint '
+                'is on %s (the land pattern is the mirror image of the one the table describes, or the anchors are '
+                'wrong)' % (', '.join(entry['anchors']), own, fp['side']))
         R['angle'] = round(math.degrees(math.atan2(A[1][0], A[0][0])) % 360, 2)
         if entry['kind'] == 'edge':
             d = tv(A, entry['dir'])

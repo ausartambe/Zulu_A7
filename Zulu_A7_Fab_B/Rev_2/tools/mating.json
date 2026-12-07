@@ -111,7 +111,8 @@
    "side": "component",
    "what": "Pmod module",
    "source": "no drawing in Datasheet/; body = the footprint's Mechanical 7 outline on zulu_a7_fab_b.PcbDoc (15.24 x 5.08, pins at 2.54 pitch), height 8.51 = tools/body_heights.json (DigiKey insulation height 0.335 in); envelope = a Pmod module standing on the header, 20.32 mm (0.8 in) along the row and 5.08 mm either side of it, above the insulator (assumed, the Digilent Pmod specification is not in Datasheet/)",
-   "anchors": {"1": [-6.35, 1.27], "6": [6.35, 1.27], "7": [-6.35, -1.27], "12": [6.35, -1.27]},
+   "_anchors_note": "2026-12-07 (docs/pmod_order.md): the 2X06 footprint was mirrored so pad 1 sits at the top of the board's inner column (Pmod host standard); pads 1-6 now run +x to -x on the y +1.27 row, 7-12 below them",
+   "anchors": {"1": [6.35, 1.27], "6": [-6.35, 1.27], "7": [6.35, -1.27], "12": [-6.35, -1.27]},
    "body": [
     [-7.62, -2.54, 7.62, 2.54, 0.0, 8.51]
    ],

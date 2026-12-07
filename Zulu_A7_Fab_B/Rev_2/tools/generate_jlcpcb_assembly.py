@@ -130,6 +130,10 @@ sensitive-parts box, the reflow paragraph, X3's BOM line and REQUIRED ORDER REVI
 approved route process again (1x4 hybrid panel, 2 mm routed separators between boards, V-cut rails at the short ends;
 X1's overhang past the north edge, from the mating gate, is why), and edge_body_text() lists the BODIES beside the
 short edges (X3's 1.85 mm lock housing 0.80 mm from the left V-cut, C78's MLCC body), not only the pad copper.
+
+PMOD ORDER (2026-12-07, docs/pmod_order.md): J1's footprint was mirrored so pin 1 is at the north end of the inner
+column (Pmod host order, as the schematic); the fabrication data changed, so both packages are re-issued with
+RELEASE_DATE = FAB_RELEASE_DATE = 2026-12-07. J1 ships loose: the BOM and CPL are expected byte-identical.
 """
 
 import argparse
@@ -159,8 +163,10 @@ RELEASE_NAME = "Zulu A7 Fab B Rev 2"
 # 2026-11-28: the LED port (LD5/R135 DONE LED, LD6/R136 UART LED, LD1-LD4 colour swap; docs/led_port.md): new
 # copper, so both packages are re-issued and both dates are 2026-11-28.
 # 2026-12-03: the X3 swap (3M 2908-05WB-MG, card opening at the board edge; docs/x3_3m.md): new copper, both re-issued.
-RELEASE_DATE = "2026-12-03"
-FAB_RELEASE_DATE = "2026-12-03"
+# 2026-12-07: the Pmod order (J1 2X06 mirrored to the Pmod host pin order, Pmod I/O re-routed; docs/pmod_order.md):
+# new copper, so both are re-issued; J1 ships loose, so the BOM and CPL rows do not change.
+RELEASE_DATE = "2026-12-07"
+FAB_RELEASE_DATE = "2026-12-07"
 BOARD_WIDTH = 69.85            # Board6 VX/VY outline 2750 x 1000 mil; check_outline() holds it to the PcbDoc
 BOARD_HEIGHT = 25.40
 FAB_ARCHIVE = None             # f"{RELEASE_PREFIX}_PCBWay_Fabrication_{FAB_RELEASE_DATE}.zip", set in configure()
