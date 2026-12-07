@@ -1,0 +1,116 @@
+{
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_no_pmod\\Rev_4\\tools\\route\\x3_ko\\work\\plan_r4_final.json",
+ "G1": {
+  "emit_problems": [],
+  "dup_track_additions": 0,
+  "dup_via_additions": 0,
+  "zero_len": 0
+ },
+ "G2_cli": [
+  "violations: 0",
+  "open connections after the plan: 0 on 0 nets",
+  "PASS"
+ ],
+ "G2_edge_0.40_new": [],
+ "G3": [
+  "width violations 0 of 83 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}"
+ ],
+ "G4": {
+  "dead_tracks": 0,
+  "dead_vias": 0,
+  "open": 0,
+  "open_nets": {}
+ },
+ "G4_cli": [
+  "0 tracks, 0 vias dead; open after prune: 0 {}",
+  "open connections 0 on 0 nets"
+ ],
+ "G5": {
+  "drc_counts": {
+   "unmoved_base": 34,
+   "base_moved": 34,
+   "result": 34,
+   "new_vs_unmoved": 0,
+   "fixed_vs_unmoved": 0
+  },
+  "drc_new": [],
+  "open_exact": 0,
+  "emit_problems": []
+ },
+ "G6": {
+  "base_in_pad": [
+   [
+    "GND 32.350,16.575 Top>Bot 0.35/0.20",
+    "U2-EP"
+   ],
+   [
+    "GND 32.475,9.025 Top>Bot 0.35/0.20",
+    "X4-2"
+   ]
+  ],
+  "new_in_pad": [],
+  "new_touching": []
+ },
+ "G7": {
+  "top_copper_in_keepout_clearance": [],
+  "x3_own_pads_within_0.2": [
+   "X3STRIP X3-G2 0.1000"
+  ],
+  "new_through_vias_lt_0.63_from_G1G2": [],
+  "base_through_vias_lt_0.63_from_G1G2": [
+   [
+    "g2",
+    "GND 0.875,18.900 Top>Bot 0.35/0.20",
+    0.45
+   ]
+  ]
+ },
+ "G8": {
+  "usb_identical": true,
+  "thin_power_tracks": [],
+  "vias_added_by_type": {
+   "laser L4-L5": 9,
+   "laser L5-Bottom": 9,
+   "buried L3-L4": 10,
+   "laser Top-L2": 7,
+   "laser L2-L3": 7,
+   "through": 1
+  },
+  "vias_removed_by_type": {
+   "through": 6,
+   "laser L2-L3": 13,
+   "laser Top-L2": 10,
+   "laser L5-Bottom": 7,
+   "laser L4-L5": 7,
+   "buried L3-L4": 10
+  },
+  "tracks_added": 83,
+  "tracks_removed": 87,
+  "added_mm": 135.78,
+  "removed_mm": 154.12,
+  "nets_touched": [
+   "LD4_A",
+   "PWR_CHRG",
+   "SD-CLK",
+   "SD-DAT0",
+   "SD-DAT1",
+   "SD-DAT3",
+   "USB5V0",
+   "VU"
+  ],
+  "board_tracks": 4898,
+  "board_vias": 1976,
+  "through_vias": 308
+ },
+ "gates": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true,
+  "G7": true,
+  "G8": true
+ },
+ "PASS": true
+}

@@ -1,0 +1,175 @@
+{
+ "_note": "X3 keepouts (board frame, mm, x0 y0 x1 y1). board_keepout: true = the 9 Top keep-out fills NoPmodX3Keepout draws (Altium Clearance 0.09 mm applies to them). Router: no-net pads with ref KO in after_rip.json (EDGE 0.40). Judge: no Top copper within 0.09 mm of a board_keepout box; through vias >= 0.63 mm (land edge) from G1/G2.",
+ "slot_geometry": "TS-2197-02 sheet 2 (bottom view), on 3M's own rear datum y 405.06 pt (where the 12.90 REF, 13.90 REF + 1.30 and 14.20 / 15.20 dimensions start): each contact-spring slot is 0.60 mm wide (half 0.30), centred on its contact, and runs from its mouth (spring-root) line at 355.80 pt = board x 9.356 to the apex of its rounded inner (spring-tip) cap at 380.94 pt = board x 12.75 (slot 2: 13.15). Box = x 9.30 (mouth - 0.05 drawing tolerance) .. 12.95 (slot 2 13.35), y = contact y +- 0.33. Fab B Rev 2's released boxes started at 9.45 (403.92 pt shell line); its review corrected the datum.",
+ "keepouts": [
+  {
+   "name": "X3STRIP",
+   "box": [
+    3.5,
+    19.35,
+    16.3,
+    19.95
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "3M pattern prohibition area (TS-2197-02 sheet 3, x 3.40..16.30), under the shell GND flange; the fill starts 0.10 east of G2 so the 0.09 clearance rule does not hit G2"
+  },
+  {
+   "name": "SLOT1",
+   "box": [
+    9.3,
+    10.43,
+    12.95,
+    11.09
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT2",
+   "box": [
+    9.3,
+    11.53,
+    13.35,
+    12.19
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT3",
+   "box": [
+    9.3,
+    12.63,
+    12.95,
+    13.29
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT4",
+   "box": [
+    9.3,
+    13.73,
+    12.95,
+    14.39
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT5",
+   "box": [
+    9.3,
+    14.83,
+    12.95,
+    15.49
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT6",
+   "box": [
+    9.3,
+    15.93,
+    12.95,
+    16.59
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT7",
+   "box": [
+    9.3,
+    17.03,
+    12.95,
+    17.69
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "SLOT8",
+   "box": [
+    9.3,
+    18.13,
+    12.95,
+    18.79
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "board_keepout": true,
+   "why": "open contact-spring slot: no Top copper, no via with a Top land (a deflecting spring can wear through the mask)"
+  },
+  {
+   "name": "G1RING",
+   "box": [
+    -0.04,
+    4.86,
+    2.94,
+    7.34
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "board_keepout": false,
+   "why": "router only: through vias >= 0.63 mm from G1 (load-bearing lock joint, solder wicking)"
+  },
+  {
+   "name": "G2RING",
+   "box": [
+    0.96,
+    18.01,
+    3.94,
+    20.49
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "board_keepout": false,
+   "why": "router only: through vias >= 0.63 mm from G2 (load-bearing lock joint, solder wicking)"
+  }
+ ],
+ "edge_min_mm": 0.4,
+ "g_ring_mm": 0.63,
+ "clearance_mm": 0.09,
+ "g1": [
+  0.5,
+  5.3999999999999995,
+  2.4,
+  6.8
+ ],
+ "g2": [
+  1.5000000000000002,
+  18.55,
+  3.4000000000000004,
+  19.95
+ ]
+}

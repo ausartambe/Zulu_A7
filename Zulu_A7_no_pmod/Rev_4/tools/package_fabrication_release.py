@@ -57,6 +57,13 @@ parameters only, copper identical): board saved 19:41:16 after the NOTE's second
 
 Earlier no-PMOD Rev 2 release (2026-11-13): board 24de4472, LQFP U2, top-entry X4, TXT T02 339, TX6 319,
 TX7 304, TX3 403, TX9 282, TX10 301, 1,206 microvias.
+
+MATING GATE (2026-12-03, ported from Zulu_A7_Fab_B/Rev_2/tools at master 39411a8): main() runs tools/mating_gate.py
+right after the body gate; a connector whose mating face is not at a board edge pointing out of the board (the
+DM3D-SF X3 card mouth faced east into the board on Fab B and the HDI boards), or whose card/plug envelope overlaps
+another part, stops the package before anything is written. When this paragraph was written the PCB hashes, drill
+table and microvia total below were still those of the 2026-11-27 release (f13a8769); the X3 keep-out issue
+(2026-12-03, docs/x3_keepouts.md) set them to board fe2af4f7 and 1285 microvias.
 """
 
 import argparse
@@ -75,7 +82,7 @@ FABRICATION = os.path.join(ROOT, "fabrication")
 PCB = os.path.join(PROJECT, "Zulu_a7_no_pmod.PcbDoc")
 RELEASE_PREFIX = "Zulu_A7_no_pmod_Rev_4"
 RELEASE_NAME = "Zulu A7 no-PMOD Rev 4"
-RELEASE_DATE = "2026-11-27"
+RELEASE_DATE = "2026-12-03"
 DEFAULT_NOTE = os.path.join(FABRICATION, f"{RELEASE_PREFIX}_PCBWay_FAB_NOTES.txt")
 DEFAULT_ARCHIVE = os.path.join(
     FABRICATION, f"{RELEASE_PREFIX}_PCBWay_Fabrication_{RELEASE_DATE}.zip"
@@ -91,7 +98,10 @@ def names_order(data):
     if isinstance(data, str):
         data = data.encode("latin-1", "replace")
     return any(hashlib.sha256(t.upper()).hexdigest() in ORDER_SHA256 for t in ORDER_TOKEN.findall(data))
-# no-PMOD Rev 4 Zulu_a7_no_pmod.PcbDoc with R4's SPEC/NOTE parameters corrected (G+H are the DONE pull-up, not
+# no-PMOD Rev 4 X3 keep-out issue (2026-12-03, docs/x3_keepouts.md): 9 Top keep-outs over X3's spring slots and
+# flange strip, 8 nets re-routed (tools/route/x3_ko/final_plan.json), saved 22:03:35, microvias marked (1285),
+# DRC 0/0 22:05:37 with Component Clearance: SHA-256 55DAA08B..., MD5 fe2af4f7.
+# Before it: no-PMOD Rev 4 Zulu_a7_no_pmod.PcbDoc with R4's SPEC/NOTE parameters corrected (G+H are the DONE pull-up, not
 # spare; no geometry change; NOTE second pass after review wf_9127feb0-c1f), saved 2026-11-27 19:41:16, DRC 0/0
 # 19:41:37 with Component Clearance (first pass: 19:28:00, SHA-256 54A79262..., MD5 40fb4480). Copper as the
 # routing clean-up board saved 12:29:40 (SHA-256 C0CB80CA..., MD5 64aee8b3; before it: 08:49:18, title ZULU A7 2.5,
@@ -107,9 +117,9 @@ def names_order(data):
 # CD502C40..., MD5 24de4472; Fab B Rev 2: 2026-11-12 00:16:55, title ZULU A7 2.2)
 # (Rev 1: SHA-256 C439E0F5...0382, MD5 830b1744)
 EXPECTED_PCB_SHA256 = (
-    "716B51AD873B6020A0BEF4B38CA41B0316D905C6797BF975DF4936668633B384"
+    "55DAA08B433EE50B8AE7BFCC9FFA11ACA3E5F57D8E546023E4AD70631960CC30"
 )
-EXPECTED_PCB_MD5 = "f13a87691605f29b8f749591b8dc76ac"
+EXPECTED_PCB_MD5 = "fe2af4f7d7e0307c632c470115b44772"
 BASE = "Zulu_a7_no_pmod"
 OUTLINE = (0.0, 0.0, 60.96, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
@@ -128,6 +138,8 @@ GERBER_EXTENSIONS = [
     "GM",
 ]
 ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
+# no-PMOD Rev 4 X3 keep-out issue (2026-12-03 22:12:04 DRR, G85): TXT T02 308, TX3 383, TX6 347, TX7 307, TX9 305,
+# TX10 326 (= fab_facts.json drill_hits_per_tool, 0 missing / 0 extra).
 # no-PMOD Rev 4 after the routing clean-up (2026-11-27 12:31:48 DRR): TXT T02 313, TX3 383, TX6 350, TX7 313, TX9 303,
 # TX10 324. Before it (08:58:52 DRR): TXT T02 312, TX3 409, TX6 363, TX7 325, TX9 310, TX10 331.
 # no-PMOD Rev 3 (2026-11-21 DRR): TXT T02 315, TX3 402, TX6 351, TX7 311, TX9 296, TX10 317.
@@ -136,12 +148,12 @@ ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
 # fab_facts.json drill_hits_per_tool and to the PcbDoc via counts per span
 # (2026-11-13: TXT T02 339 / T05 46, TX3 403, TX6 319, TX7 304, TX9 282, TX10 301)
 EXPECTED_ROUND_DRILLS = {
-    "TXT": {"02": 313, "04": 2, "05": 46},
+    "TXT": {"02": 308, "04": 2, "05": 46},
     "TX3": {"01": 383},
-    "TX6": {"01": 350},
-    "TX7": {"01": 313},
-    "TX9": {"01": 303},
-    "TX10": {"01": 324},
+    "TX6": {"01": 347},
+    "TX7": {"01": 307},
+    "TX9": {"01": 305},
+    "TX10": {"01": 326},
 }
 EXPECTED_TOOL_SIZES = {
     "TXT": {"02": 0.20, "04": 0.85, "05": 1.016},
@@ -151,11 +163,12 @@ EXPECTED_TOOL_SIZES = {
     "TX9": {"01": 0.15},
     "TX10": {"01": 0.15},
 }
+# no-PMOD Rev 4 X3 keep-out issue (2026-12-03): 347 + 307 + 305 + 326 = 1285 (mark_microvias --expect 1285).
 # no-PMOD Rev 4 after the clean-up: 350 + 313 + 303 + 324 = 1290 (before it: 363 + 325 + 310 + 331 = 1329).
 # no-PMOD Rev 3: 351 + 311 + 296 + 317 = 1275.
 # no-PMOD Rev 2: TX6 + TX7 + TX9 + TX10 = 337 + 302 + 300 + 321 = 1260 (2026-11-13: 1206; Fab B Rev 2: 321 + 307 + 281 + 295);
 # the DRR's "MicroVia Totals" agrees.  Rev 1: 1161.
-EXPECTED_MICROVIA_TOTAL = 1290
+EXPECTED_MICROVIA_TOTAL = 1285
 # The .LDP (2026-11-19 09:32:48) maps the same seven drill files to the same layers as
 # Fab B's; only its header path changed.  So do EXPECTED_ENTRIES and the extensions.
 EXPECTED_LAYER_MAP = {
@@ -546,6 +559,13 @@ def main():
     import release_body_gate
     try:
         release_body_gate.gate(PCB)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+    # release gate (2026-12-03, Fab B port): connector mating direction and card/plug envelope (tools/mating_gate.py);
+    # the DM3D-SF X3 with its card mouth facing into the board is what it was added for (Fab B docs/x3_3m.md)
+    import mating_gate
+    try:
+        mating_gate.gate(PCB)
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
     note = os.path.abspath(args.note)

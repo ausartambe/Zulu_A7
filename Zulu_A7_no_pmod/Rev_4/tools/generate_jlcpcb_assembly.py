@@ -120,6 +120,30 @@ their row, title 1.23 mm south, free "U1" / "U4" labels; saved 09:47:44, MD5 2b6
 re-issued as Zulu_A7_no_pmod_Rev_3_PCBWay_Fabrication_2026-11-24.zip. RELEASE_DATE, FAB_ARCHIVE and ASSEMBLY_ARCHIVE
 are dated 2026-11-24; nothing else changed here (parts, placement, BOM and CPL come from the unchanged schematics and
 copper, and the drawings draw no silkscreen text).
+
+MATING GATE + X3 REVIEW PORT (2026-12-03, from Zulu_A7_Fab_B/Rev_2/tools at master 39411a8; Fab B's docs/x3_3m.md
+"Mating gate", "Review" and "Fix check" say why). No RELEASE_DATE / FAB_ARCHIVE / ASSEMBLY_ARCHIVE change here: the
+session that re-issues Rev 4 sets them.
+- main() runs tools/mating_gate.py right after the body gate (a FAIL stops the release before anything is written) and
+  keeps its per-connector result in MATING. Every "opens toward / faces the ... edge" word in the notes comes from
+  mating_edge(), which refuses unless the gate found that connector's mating face at a board edge pointing out of the
+  board: X1, X3, X4 and X5 in the PCBWay notes (the X3 sentence is built whole by x3_card_note(), the X5 paragraph's
+  side, edge, tab distance, pin-1 side and CPL offset are computed), X1, X3 and X5 in the JLCPCB/neutral notes.
+- The BOM line notes of the edge connectors X3, X4 and X5 moved from PCBWAY_LINE_NOTES to EDGE_LINE_NOTES, whose
+  edge words come from mating_edge() (with the words equal to the old typed ones, each line reads as before, plus
+  X3's reflow limit). DM3D-SF joined STALE_MPNS.
+- REFLOW_LIMITS carries the 3M socket's process rating (peak 250 C, at most 40 s above 230 C, TS-2197-02 sheet 1;
+  check_reflow_limits() re-reads it when Datasheet/ is present and refuses a REFLOW_LIMITS part that is not on the
+  top side) into the sensitive-parts box, the reflow paragraph, X3's BOM line and REQUIRED ORDER REVIEW.
+- The panel is still a PROPOSAL for this board, now the hybrid one approved for the earlier board of the family:
+  1x4, 2 mm routed separators between the boards (long edges) and V-cut rails at the short ends. Do not V-score
+  between boards: X1 overhangs the north edge (the overhang is the mating gate's). REQUIRED ORDER REVIEW asks for
+  the hybrid panel drawing and the break-away tab positions (none within 1 mm of X1's overhang, none where X2's
+  housings seat).
+- edge_body_text() lists the BODIES beside the short (V-cut) edges, not only the pad copper: X3's 1.85 mm lock
+  housing 0.80 mm from the left V-cut, X5's 2.95 mm housing 0.50 mm from the right one, and any two-pad chip whose
+  body comes within 1 mm of a short edge (body_heights.json size and maximum height; a ceramic capacitor there also
+  gets "do not flex the board").
 """
 
 import argparse
@@ -142,12 +166,12 @@ import pymupdf as fitz
 # these notes point PCBWay at them.
 RELEASE_PREFIX = "Zulu_A7_no_pmod_Rev_4"
 RELEASE_NAME = "Zulu A7 no-PMOD Rev 4"
-RELEASE_DATE = "2026-11-27"
+RELEASE_DATE = "2026-12-03"
 BOARD_WIDTH = 60.96            # Board6 VX/VY outline 2400 x 1000 mil (2.4 x 1.0 in); check_outline() holds it to the PcbDoc
 BOARD_HEIGHT = 25.40
-FAB_ARCHIVE = "Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_2026-11-27.zip"
+FAB_ARCHIVE = "Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_2026-12-03.zip"
 FAB_NOTES = "Zulu_A7_no_pmod_Rev_4_PCBWay_FAB_NOTES.txt"
-ASSEMBLY_ARCHIVE = "Zulu_A7_no_pmod_Rev_4_PCBWay_Assembly_2026-11-27.zip"
+ASSEMBLY_ARCHIVE = "Zulu_A7_no_pmod_Rev_4_PCBWay_Assembly_2026-12-03.zip"
 FINISHED_THICKNESS = "1.60 +/- 0.16 mm"   # PCBWay's agreed stack (Shengyi S1000-2M), see FAB_NOTES
 PANEL = "1x4"                              # PROPOSAL only, to confirm with PCBWay: Fab B's basis, 5 mm V-cut rails at the two short ends
 RAIL_MM = 5.0
@@ -168,6 +192,9 @@ NOTES_FILENAME = f"{RELEASE_PREFIX}_PCBWay_Assembly_Notes.txt"
 DRAWING_FILENAME = f"{RELEASE_PREFIX}_PCBWay_Assembly_Drawing_{{side}}.pdf"
 ASSEMBLER = "pcbway"
 ASSEMBLER_NEUTRAL = False
+# Connector mating directions (tools/mating_gate.py, 2026-12-03): main() runs the gate on PCB before anything is written
+# and keeps its per-connector result here; the notes take their connector-opening words from it (mating_edge()).
+MATING = {}
 
 sys.path.insert(0, HERE)
 import bom_audit
@@ -263,6 +290,9 @@ STALE_MPNS = {
     "PPTC062LFBN-RC", "RC0201FR-07200RL",
     # Notchless board (2026-11-19): U2 is the FT2232HQ-REEL, X4 the side-entry SMD S2B-PH-SM4-TB.
     "FT2232HL-REEL", "B2B-PH-SM4-TB(LF)(SN)", "B2B-PH-K-S(LF)(SN)", "S2B-PH-K-S(LF)(SN)",
+    # Rev 4 (2026-11-27) replaced the Hirose socket with the 3M 2908-05WB-MG; listed 2026-12-03 with the Fab B port,
+    # since the DM3D-SF's card opening faced into the board on every board that carried it
+    "DM3D-SF",
 }
 STALE_REFS = {"U5", "U6", "R78", "R104", "R105", "R106", "R109", "R110", "R111", "R112", "C162",
               "J1", "R26", "R27", "R28", "R29", "R30", "R31", "R32", "R33"}
@@ -631,24 +661,74 @@ PCBWAY_LINE_NOTES = {
         "Rated for ONE reflow: place in the last (top) reflow. Shell stakes in plated "
         "slots MS1/MS2: hand-solder from the bottom after reflow (see notes)."
     ),
-    "2908-05WB-MG": (
-        "microSD push-push socket (Rev 4), top side: the card slot faces the left (west) short board edge. "
-        "Lock pads G1/G2 at the slot corners, shell tabs G3/G4 at the rear; all four are GND and soldered."
-    ),
-    "SM04B-SRSS-TB(LF)(SN)": (
-        "STEMMA QT (Rev 3). Side-entry SMT, top side: the mouth faces the right (east) short board edge. "
-        "Pin 1 = GND (silkscreen dot)."
-    ),
-    "S2B-PH-SM4-TB(LF)(SN)": (
-        "Side-entry SMT, top side: the plug opening faces the bottom board edge, no hand soldering. "
-        "Polarity: pin 1 (the WEST contact, red dot on the drawing, silkscreen dot) is battery +, pin 2 is GND."
-    ),
+    # 2908-05WB-MG (X3), SM04B-SRSS-TB(LF)(SN) (X5) and S2B-PH-SM4-TB(LF)(SN) (X4): see EDGE_LINE_NOTES (edge words
+    # from the mating gate since 2026-12-03)
     SERIES_R_MPN: (
         "SI-critical 22 ohm series resistors on the SDRAM data bus (11 bottom, 5 top). Place each exactly at its "
         "CPL position, side and rotation; no other value, size or position. R127, R129-R132 sit in a tight "
         "column beside U1 on top. Some pads carry filled and capped vias (see notes)."
     ),
 }
+
+# Edge connectors (2026-12-03, Fab B port): MPN -> (designator, BOM line note) whose {edge} / {compass} / {span} /
+# {side} come from the mating gate's result for that designator (mating_edge(); it refuses unless the opening is at a
+# board edge). With the gate's words equal to the old typed ones, each line reads as it did on 2026-11-27.
+EDGE_LINE_NOTES = {
+    "2908-05WB-MG": ("X3", (
+        "microSD push-push socket (Rev 4), {side} side: the card slot faces the {edge} ({compass}) {span} board edge. "
+        "Lock pads G1/G2 at the slot corners, shell tabs G3/G4 at the rear; all four are GND and soldered."
+    )),
+    "SM04B-SRSS-TB(LF)(SN)": ("X5", (
+        "STEMMA QT (Rev 3). Side-entry SMT, {side} side: the mouth faces the {edge} ({compass}) {span} board edge. "
+        "Pin 1 = GND (silkscreen dot)."
+    )),
+    "S2B-PH-SM4-TB(LF)(SN)": ("X4", (
+        "Side-entry SMT, {side} side: the plug opening faces the {edge} board edge, no hand soldering. "
+        "Polarity: pin 1 (the WEST contact, red dot on the drawing, silkscreen dot) is battery +, pin 2 is GND."
+    )),
+}
+
+
+def edge_line_note(mpn):
+    """The BOM line note of an edge connector, its edge words from the mating gate; '' for other MPNs."""
+    if mpn not in EDGE_LINE_NOTES:
+        return ""
+    ref, text = EDGE_LINE_NOTES[mpn]
+    word, r = mating_edge(ref)
+    note = text.format(edge=word, compass=r["edge_compass"], span=r["edge_span"], side=r["side"].lower())
+    if mpn in REFLOW_LIMITS:
+        note += f" Reflow: {REFLOW_LIMITS[mpn][1]} (datasheet process rating), one reflow (top side, last)."
+    return note
+
+
+# Reflow limits stricter than the J-STD-020 260 C class (Fab B review 2026-12-03): MPN -> (designator, limit, datasheet
+# file in the repository's Datasheet/ folder, regex its page-1 text must match). They go into the sensitive-parts box,
+# the reflow paragraph, the part's BOM line and REQUIRED ORDER REVIEW; check_reflow_limits() re-reads the datasheet.
+DATASHEETS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Datasheet"))
+REFLOW_LIMITS = {
+    "2908-05WB-MG": ("X3", "peak 250 C maximum, at most 40 s above 230 C", "3M_2900_sd_card_socket_ts2197.pdf",
+                     r"Process Rating: Maximum 250\W*C, with 40 seconds over 230\W*C"),
+}
+
+
+def check_reflow_limits(bom_rows, geometry):
+    """Fail unless every REFLOW_LIMITS part is on the BOM under its designator, sits on the top side (the notes say
+    "top side, last" for it), and its datasheet (when the folder is present: Datasheet/ is not in git) still states
+    the limit."""
+    for mpn, (ref, _, pdf, rx) in REFLOW_LIMITS.items():
+        refs = next((row["_refs"] for row in bom_rows if row["Manufacturer Part Number"] == mpn), None)
+        if refs is None or ref not in refs:
+            raise ValueError(f"REFLOW_LIMITS: {mpn} is not on the BOM as {ref} (refs {refs})")
+        if geometry[ref]["layer"] != "Top":
+            raise ValueError(f"REFLOW_LIMITS: {ref} is on the {geometry[ref]['layer']} side; the notes assume the top "
+                             "side (reflowed last) -- rewrite the reflow sentences before releasing")
+        path = os.path.join(DATASHEETS, pdf)
+        if not os.path.exists(path):
+            print(f"WARNING: {path} not found; {mpn}'s reflow limit not re-read from the datasheet")
+            continue
+        with fitz.open(path) as doc:
+            if not re.search(rx, doc[0].get_text()):
+                raise ValueError(f"REFLOW_LIMITS: {pdf} page 1 no longer matches {rx!r}")
 
 # Buyer-facing descriptions where the schematic SPEC is mostly design commentary.
 DESCRIPTION_OVERRIDES = {
@@ -1017,7 +1097,7 @@ def pcbway_rows(rows, parts, geometry):
             continue
         if set(refs) & loose:
             raise ValueError(f"a BOM group holds a ship-loose designator other than X2: {refs}")
-        note = PCBWAY_LINE_NOTES.get(mpn, "")
+        note = PCBWAY_LINE_NOTES.get(mpn, "") or edge_line_note(mpn)
         led = [leds[ref] for ref in refs if ref in leds]
         if led:
             sides = {side for side, _, _ in led}
@@ -1214,6 +1294,140 @@ def board_vippo():
             len(facts["through_vias_in_smd_pads"]), multi)
 
 
+def mating_edge(ref):
+    """(edge word, gate result) for an edge connector, from tools/mating_gate.py's result on this PcbDoc (MATING,
+    filled by main()). Refuses (ValueError) unless the gate found ref's mating face at a board edge, pointing out of
+    the board: no connector-opening sentence is ever typed."""
+    import mating_gate
+    try:
+        return mating_gate.opening_edge(MATING, ref)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+
+
+def mating_table():
+    import json
+    return json.load(open(os.path.join(HERE, "mating.json"), encoding="utf-8"))["footprints"]
+
+
+def edge_body_text(parts, geometry, fitted, limit=1.0):
+    """(text, connector refs, chip refs). Fab B review 2026-12-03: what a V-cut wheel or support fixture meets at the
+    short edges is the part BODIES, which the pad-copper list does not show. Edge connectors on a short edge come from
+    the mating gate's result (face distance) and tools/mating.json (body heights, each body's set-back from the face);
+    two-pad chip parts whose body comes within `limit` mm of a short edge come from tools/body_heights.json (body
+    across the pad axis, maximum height)."""
+    import json
+    table = mating_table()
+    items, connectors, chips = [], [], []
+    for _, r in sorted(MATING.items(), key=lambda t: bom_audit.natkey(t[0])):   # dict by designator
+        if r["kind"] != "edge" or r.get("edge_span") != "short":
+            continue
+        fp = table[r["pattern"]]
+        dist = -max(r["face_out"])
+        if dist > limit:
+            continue
+        if dist < 0:   # Fab B fix check 2026-12-03: an overhang is the worst case for the V-cut wheel, never drop it
+            items.append(f"{r['ref']} ({r['side'].lower()}): face {-dist:.2f} mm PAST the {r['edge_word']} V-cut -- "
+                         "the wheel would hit it")
+            connectors.append(r["ref"])
+            continue
+        axis = 0 if abs(fp["dir"][0]) > 0.5 else 1
+        sign = 1 if fp["dir"][axis] > 0 else -1
+        ext = [(sign * b[axis], sign * b[axis + 2]) for b in fp["body"]]
+        front = max(max(e) for e in ext)
+        span_axis = 1 if r["edge_compass"] in ("west", "east") else 0
+        lo, hi = sorted(p[span_axis] for p in r["face"])
+        what = fp.get("body_what", ["body"] * len(fp["body"]))
+        bodies = []
+        for name, e, b in sorted(zip(what, ext, fp["body"]), key=lambda t: front - max(t[1])):
+            back = front - max(e)
+            bodies.append(f"{name} {b[5]:.2f} mm tall " + (f"with its face {dist:.2f} mm from the {r['edge_word']} "
+                                                          f"V-cut ({'Y' if span_axis else 'X'} {lo:.2f}-{hi:.2f} mm)"
+                                                          if back < 1e-6 else f"from {dist + back:.2f} mm"))
+        items.append(f"{r['ref']} ({r['side'].lower()}): " + ", ".join(bodies))
+        connectors.append(r["ref"])
+    bh = json.load(open(os.path.join(HERE, "body_heights.json"), encoding="utf-8"))
+    heights, fp_height = bh["parts"], bh["height_max_mm"]
+    for ref in sorted(fitted, key=bom_audit.natkey):
+        g = geometry[ref]
+        if len(g["pads"]) != 2 or not g["has_smd"]:
+            continue
+        mpn = clean(parts[ref]["params"].get("MANF#"))
+        entry = next((p for p in heights if p["pattern"] == g["footprint"] and mpn and p["mpn"].endswith(mpn)), None)
+        a, b = g["pads"]
+        along_x = abs(a["x"] - b["x"]) > abs(a["y"] - b["y"])
+        if entry is not None:
+            # Fab B fix check 2026-12-03: the MAXIMUM body size (nominal + tolerance), to sit beside the maximum height
+            size = (entry.get("body_length_max_mm", entry["body_length_mm"]) if along_x
+                    else entry.get("body_width_max_mm", entry["body_width_mm"]))
+            half, height, basis = size / 2, entry["height_max_mm"], "body"
+        else:   # no researched body: the pad extent and the footprint's tallest part (body_heights.json)
+            x0, _, x1, _ = g["bbox"]
+            if min(x0, BOARD_WIDTH - x1) > limit:
+                continue
+            if g["footprint"] not in fp_height:
+                raise ValueError(f"edge_body_text: {ref} ({g['footprint']}) is within {limit} mm of a V-cut and has no "
+                                 "height in body_heights.json")
+            half, height, basis = (x1 - x0) / 2, fp_height[g["footprint"]], "pads"
+        for edge, dist in (("left", g["x"] - half), ("right", BOARD_WIDTH - g["x"] - half)):
+            if dist <= limit:
+                items.append(f"{ref} ({g['layer'].lower()}, {g['footprint']} {mpn}): {basis} up to {height:.2f} "
+                             f"mm tall, {dist:.2f} mm from the {edge} V-cut, its "
+                             f"{'short' if along_x else 'long'} side facing it")
+                chips.append(ref)
+    return "; ".join(items), connectors, chips
+
+
+def x3_card_note(width, extra=""):
+    """The X3 sentence of the notes, built from the mating gate's result: part (tools/mating.json), side and edge;
+    `extra` (Rev 4's lock-pad sentence) follows it."""
+    word, r = mating_edge("X3")
+    return textwrap.wrap(f"- X3 ({r['part']}, {r['side'].lower()} side): the {r['opening']} faces the {word} "
+                         "board edge." + (" " + extra if extra else ""), width, subsequent_indent="  ")
+
+
+def connector_body_box(ref, geometry):
+    """The connector's first tools/mating.json body box on the board (x0, y0, x1, y1), fitted to the board's pads the
+    way tools/mating_gate.py fits it (so it turns and mirrors with the copper)."""
+    import mating_gate
+    entry = mating_table()[geometry[ref]["footprint"]]
+    pads = [{"pad": p["pad"], "xy": (p["x"], p["y"])} for p in geometry[ref]["pads"]]
+    A, t, res, _ = mating_gate.placed({"pads": pads}, entry)
+    if res is None or res > mating_gate.FIT_TOL:
+        raise ValueError(f"{ref}: the mating table's anchor pads do not fit the board (residual {res})")
+    return mating_gate.tbox(A, t, entry["body"][0])[:4]
+
+
+def x5_note_lines(geometry, width):
+    """No-PMOD Rev 3/4: the X5 (STEMMA QT) paragraph. Side, edge, compass and span from the mating gate; the hold-down
+    tab distance to that edge, the pin-1 side and the CPL point's offset from the housing centre from the board pads
+    (2026-12-03: these were typed before; the words are unchanged while the board is)."""
+    word, r = mating_edge("X5")
+    g = geometry["X5"]
+    pads = {p["pad"]: p for p in g["pads"]}
+    edge = r["edge_compass"]
+
+    def to_edge(p):
+        return {"east": BOARD_WIDTH - p["x"] - p["sx"] / 2, "west": p["x"] - p["sx"] / 2,
+                "north": BOARD_HEIGHT - p["y"] - p["sy"] / 2, "south": p["y"] - p["sy"] / 2}[edge]
+    tabs = [p for name, p in pads.items() if name.startswith("MP")]
+    signal = [p for name, p in pads.items() if name.isdigit()]
+    cx, cy = sum(p["x"] for p in signal) / len(signal), sum(p["y"] for p in signal) / len(signal)
+    one = pads["1"]
+    pin1_side = (("EAST" if one["x"] > cx else "WEST") if abs(one["x"] - cx) >= abs(one["y"] - cy)
+                 else ("NORTH" if one["y"] > cy else "SOUTH"))
+    hx0, hy0, hx1, hy1 = connector_body_box("X5", geometry)
+    dx, dy = g["x"] - (hx0 + hx1) / 2, g["y"] - (hy0 + hy1) / 2
+    off = (f"{abs(dx):.2f} mm {'east' if dx > 0 else 'west'}" if abs(dx) >= abs(dy)
+           else f"{abs(dy):.2f} mm {'north' if dy > 0 else 'south'}")
+    return textwrap.wrap(
+        f"- X5 (JST SM04B-SRSS-TB, STEMMA QT / Qwiic, 1.0 mm pitch side-entry SMT, {r['side'].lower()} side, in the "
+        f"CPL): its {r['opening']} faces the {word} ({edge}) {r['edge_span']} board edge; the metal hold-down tabs "
+        f"{'/'.join(sorted(p['pad'] for p in tabs))} end {min(to_edge(p) for p in tabs):.2f} mm from that edge. "
+        f"Pin 1 (GND, the {pin1_side} contact, red dot and silkscreen dot). Its CPL point is the pad-extent centre, "
+        f"{off} of the housing centre: align it to its pads in CAM.", width, subsequent_indent="  ")
+
+
 def write_notes_pcbway(parts, geometry, bom_rows):
     fitted = fitted_refs(parts)
     dnp = sorted(dns_refs(parts), key=bom_audit.natkey)
@@ -1263,6 +1477,17 @@ def write_notes_pcbway(parts, geometry, bom_rows):
     x1 = geometry["X1"]["bbox"]
     x4 = geometry["X4"]["bbox"]
     u8_mpn = parts["U8"]["params"].get("MANF#")
+    # 2026-12-03 (Fab B port): the connector-opening words come from tools/mating_gate.py (mating_edge refuses a
+    # non-edge result); X1's overhang past its edge and its face span along it (no V-score or tab there)
+    x1_edge, x1_mating = mating_edge("X1")
+    x1_axis = 0 if x1_mating["edge_compass"] in ("north", "south") else 1
+    x1_face_lo, x1_face_hi = sorted(p[x1_axis] for p in x1_mating["face"])
+    x1_over = max(x1_mating["face_out"])
+    if x1_over <= 0:
+        raise ValueError(f"X1's face is {x1_over:.2f} mm from its edge: the PANEL text says it overhangs")
+    x4_edge, x4_mating = mating_edge("X4")
+    edge_bodies, edge_connectors, edge_chips = edge_body_text(parts, geometry, fitted)
+    reflow_box = "".join(f" {mpn} ({ref}): {limit}." for mpn, (ref, limit, _, _) in REFLOW_LIMITS.items())
 
     lines = [
         f"{RELEASE_NAME.upper()} - PCBWAY ASSEMBLY NOTES",
@@ -1300,15 +1525,16 @@ def write_notes_pcbway(parts, geometry, bom_rows):
         f"  \"{u1_mpn}, FT2232HQ-REEL, AS4C32M16SB-7TCN, W25Q128JVSIQ,",
         f"  {u8_mpn}: moisture sensitive, follow the MSL label, bake if floor life",
         f"  is exceeded. {u1_mpn}: 0.5 mm BGA, X-ray every board. 105017-0001:",
-        "  one reflow cycle maximum.\"",
+        "  one reflow cycle maximum." + reflow_box + "\"",
         "- Do you accept alternatives/substitutes made in China = No.",
         "- Number of X-ray test = the number of boards ordered (one X-ray of U1 per",
         "  board); please confirm what this field counts.",
         f"- PCB: surface finish ENIG recommended ({u1_land:.3f} mm BGA lands, 0201 pads).",
         f"- Panel (the board is only {BOARD_WIDTH:.2f} x {BOARD_HEIGHT:.2f} mm): PCB Board type = Panel by",
-        f"  Supplier; proposed {PANEL} panel; Break-away rail = Yes, {RAIL_MM:.0f} mm V-cut rails at the two",
-        "  short ends. This panel is a PROPOSAL to confirm with PCBWay: it is the",
-        "  basis used for the earlier, longer board of this family, and no panel",
+        f"  Supplier; Break-away rail = Yes; Route Process = proposed PCBWay {PANEL} hybrid panel",
+        f"  with 2 mm routed separators between boards and {RAIL_MM:.0f} mm V-cut rails at the two short",
+        "  ends. This panel is a PROPOSAL to confirm with PCBWay: it is the panel",
+        "  approved for the earlier, longer board of this family, and no panel",
         f"  has been agreed yet for this {BOARD_WIDTH:.2f} mm board.",
         "  X-out Allowance = Accept (mark every X-out and skip its placement).",
         "  Assembly Board type = Panelized PCBs; Depanel the boards to delivery = Yes.",
@@ -1346,11 +1572,18 @@ def write_notes_pcbway(parts, geometry, bom_rows):
         "  type VI or VII); please confirm the method covers the vias in U1's field.",
         "PANEL (proposal, to confirm with PCBWay): please send the panel drawing for",
         "approval before production.",
-        f"- Proposed: {PANEL} panel with {RAIL_MM:.0f} mm V-cut rails at the two short ends (left and",
-        "  right). Please confirm or propose a panel for this board size.",
+        f"- Proposed: {PANEL} panel with 2 mm routed separators between the boards and {RAIL_MM:.0f} mm V-cut rails "
+        f"at the two short ends (left and right). Do not V-score between boards: X1 stands {x1_over:.2f} mm past the "
+        f"{x1_mating['edge_compass']} edge and would hit the next board. Please confirm or propose a panel for this "
+        "board size.",
         f"  Parts nearest the short edges (pad copper): {edge_text}.",
+        f"  Bodies beside the short edges: {edge_bodies or 'none within 1 mm'}.",
         f"  JTAG: {jtag_text}.",
-        "  Confirm the V-cut separating tool and support fixture cannot touch them.",
+        "  Confirm the V-cut separating tool and support fixture cannot touch them"
+        + (f"; if the wheel cannot clear {' / '.join(edge_connectors)} at full height, separate that rail by routing "
+           "instead" if edge_connectors else "")
+        + (f". Do not flex the board near {', '.join(edge_chips)} (a ceramic capacitor cracks when the board bends)"
+           if any(ref.startswith("C") for ref in edge_chips) else "") + ".",
         f"- X1 sits at the top long edge (X {x1[0]:.1f}-{x1[2]:.1f} mm) and X4 near the bottom",
         f"  long edge (X {x4[0]:.1f}-{x4[2]:.1f} mm; its pad copper is {x4[1]:.2f} mm from the edge and its plug",
         "  opening faces it, so the battery cable leaves the board there). X2's holes run along both long "
@@ -1387,6 +1620,8 @@ def write_notes_pcbway(parts, geometry, bom_rows):
         "- Reflow order: bottom side FIRST, top side LAST. X1 is rated for one",
         "  reflow cycle and U1 should see only one. Then hand-solder X1's shell",
         "  stakes; nothing else is soldered by hand.",
+        *[f"- {ref} ({mpn}) is rated {limit} (datasheet process rating). It is on the top side: set the top-side "
+          f"profile for it as well as for U1, measured at {ref}." for mpn, (ref, limit, _, _) in REFLOW_LIMITS.items()],
         *wrap_x2(
             f"- X2 is SHIPPED LOOSE: {NUMBER_WORDS[x2_strip_count()]} single-row 2.54 mm header strips, "
             f"{x2_strip_text()}. "
@@ -1419,26 +1654,21 @@ def write_notes_pcbway(parts, geometry, bom_rows):
             f"({', '.join(vip_parts)}); the fabrication notes (VIA-IN-PAD table) ask for every one to be "
             "copper-filled and capped flat. If any arrive unfilled, please tell us before assembly.",
             78, subsequent_indent="  "),
-        "- X1 (Molex 105017-0001 micro-USB-B, top side) opens toward the upper",
+        f"- X1 (Molex 105017-0001 micro-USB-B, {x1_mating['side'].lower()} side) opens toward the {x1_edge}",
         "  board edge. Its shell stakes go into the plated 0.60 x 1.30 mm slots",
         "  MS1/MS2 at the mating-face end, beside the board edge. The MP1/MP4",
         "  paste only tacks them: please hand-solder MS1/MS2 from the bottom side",
         "  after reflow to",
         "  full barrel fill. Please confirm from the Molex drawing whether the",
         "  MH1/MH2 locating pegs are to be soldered.",
-        "- X3 (3M 2908-05WB-MG microSD, push-push, top side): the card opening faces",
-        "  the left board edge. Its lock pads G1/G2 and shell tabs G3/G4 are GND and",
-        "  are reflowed with the signal pads; nothing is hand-soldered.",
-        "- X4 (JST S2B-PH-SM4-TB, side-entry SMT, top side, in the CPL and reflowed with",
-        "  the top side): its plug opening faces the bottom long edge and the housing",
+        *x3_card_note(78, "Its lock pads G1/G2 and shell tabs G3/G4 are GND and are reflowed with the signal "
+                          "pads; nothing is hand-soldered."),
+        f"- X4 (JST S2B-PH-SM4-TB, side-entry SMT, {x4_mating['side'].lower()} side, in the CPL and reflowed with",
+        f"  the top side): its plug opening faces the {x4_edge} {x4_mating['edge_span']} edge and the housing",
         "  stays inside the board outline. Pin 1 (the WEST contact, red dot) is battery",
         "  positive, pin 2 is GND. Nothing is hand-soldered; the mounting pads MP1/MP2 are",
         "  paste lands too.",
-        "- X5 (JST SM04B-SRSS-TB, STEMMA QT / Qwiic, 1.0 mm pitch side-entry SMT, top",
-        "  side, in the CPL): its cable opening faces the right (east) short board edge;",
-        "  the metal hold-down tabs MP1/MP2 end 0.30 mm from that edge. Pin 1 (GND, the",
-        "  SOUTH contact, red dot and silkscreen dot). Its CPL point is the pad-extent",
-        "  centre, 0.45 mm west of the housing centre: align it to its pads in CAM.",
+        *x5_note_lines(geometry, 78),
         f"- U8 ({u8_mpn}, Analog Devices, bottom side): QFN-28 4 x 5 mm, 0.5 mm",
         "  pitch, exposed pad (pin 29) to GND. Pin 1 per the drawing's red dot and",
         "  the silkscreen dot.",
@@ -1491,11 +1721,18 @@ def write_notes_pcbway(parts, geometry, bom_rows):
         "Before releasing the order, please confirm in writing:",
         "- the HDI fabrication quote, with turnkey assembly on the same order;",
         "- U1 land acceptance, and the plugging or filling of the vias near U1;",
-        f"- the panel (our proposal: {PANEL}, V-cut rails at the short ends; not yet",
-        "  agreed) with its drawing, and rail fiducials (and that they alone suffice);",
+        *textwrap.wrap(
+            f"- the panel (our proposal, not yet agreed: {PANEL} hybrid, 2 mm routed separators between the boards, "
+            "V-cut rails at the short ends) with its drawing, the break-away tab positions (no tab within 1 mm of X1, "
+            f"which overhangs the {x1_mating['edge_compass']} edge at X {min(x1_face_lo, x1[0]):.1f}-"
+            f"{max(x1_face_hi, x1[2]):.1f} mm, and no tab residue where X2's housings seat along the long edges) and "
+            "rail fiducials (and that they alone suffice);",
+            78, subsequent_indent="  "),
         "- your bottom-side CPL rotation convention;",
         "- authorized sourcing for U1 and U2, and any lines with no stock;",
         "- hand soldering of X1's stakes;",
+        *[f"- that the top-side reflow profile, measured at {ref}, stays within {ref}'s rating ({limit});"
+          for mpn, (ref, limit, _, _) in REFLOW_LIMITS.items()],
         "- X2's four strips bought, not placed, packed loose with each board, their",
         "  holes left empty;",
         f"- placement of {series_refs[0]}-{series_refs[-1]} exactly per the CPL, and that all {vip_sites}",
@@ -1631,9 +1868,9 @@ def write_notes(parts, geometry, bom_rows):
         f"- R119-R134 ({SERIES_R_MPN}) are SI-critical SDRAM series resistors: place",
         "  each exactly per the CPL.",
         "- X4 pin 1 is battery positive.",
-        "- X5 (STEMMA QT) pin 1 is GND; its cable opening faces the right board edge.",
-        "- X3's microSD card opening faces the left board edge.",
-        "- X1's micro-USB opening faces the upper board edge.",
+        f"- X5 (STEMMA QT) pin 1 is GND; its cable opening faces the {mating_edge('X5')[0]} board edge.",
+        f"- X3's microSD card opening faces the {mating_edge('X3')[0]} board edge.",
+        f"- X1's micro-USB opening faces the {mating_edge('X1')[0]} board edge.",
         "- X1-MS1/MS2 are plated 0.60 x 1.30 mm front shell-stake slots. Confirm",
         "  that both connector shell stakes seat fully before soldering.",
         "- Verify pin 1/A1 on U1, U2, U3, U4, U8, U10, Q1, and every polarized LED.",
@@ -2194,6 +2431,14 @@ def main():
         release_body_gate.gate(PCB)
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
+    # release gate (2026-12-03, Fab B port): every connector mates out of the board at an edge (or straight up/down)
+    # and its card/plug envelope is clear of other parts; the notes take the connector-opening words from this result
+    import mating_gate
+    try:
+        MATING.clear()
+        MATING.update(mating_gate.gate(PCB))
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
     os.makedirs(ASSEMBLY, exist_ok=True)
     board_components, pads = read_board()
     board_refs = set(board_components) - ARTWORK_REFS
@@ -2211,6 +2456,7 @@ def main():
     if ASSEMBLER == "pcbway":
         check_loose(parts, geometry)     # 2026-11-21: X2's four strips are bought and shipped loose
     bom_rows = make_bom(parts, geometry)
+    check_reflow_limits(bom_rows, geometry)
 
     outputs = {
         "bom": write_bom(bom_rows, parts, geometry),

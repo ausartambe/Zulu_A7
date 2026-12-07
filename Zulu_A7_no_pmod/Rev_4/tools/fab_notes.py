@@ -16,6 +16,19 @@ NO-PMOD REV 4 (2026-11-27): retargeted from the Rev 3 copy (Rev_3/tools/fab_note
 new revision, not a re-issue, so the SUPERSEDES section and its only-the-GTO-changed gate are gone; the note gains
 CHANGES FROM NO-PMOD REV 3 (via counts against REV3_VIAS, Rev 3's fab_facts.json), the Rev 2 -> Rev 3 paragraph keeps
 Rev 3's own counts, and the JTAG / panel / EQ wording follows the Rev 4 board (JTAG row under X2, X3 at the west edge).
+
+X3 KEEP-OUT ISSUE PORT (2026-12-03, generic parts of Fab B Rev 2's fab_notes.py at master 39411a8): the next Rev 4
+package supersedes a Rev 4 package of this same revision, so the note gains a THIS ISSUE paragraph after ORDER AND CAM
+GATE: via counts against the superseded board's fab_facts (SUPERSEDED_FACTS, cross-checked against the MD5 in the
+superseded ZIP's own FAB NOTES), the nets re-routed by the applied copper plan (X3_KO_PLAN =
+tools/route/x3_ko/final_plan.json, read, never typed; a release without it stops), the exports whose data changed
+against the superseded ZIP (measured, export stamps ignored, refused unless equal to EXPECTED_CHANGED), and the
+via-in-pad delta by SITE (pad + via position, including a pad that moved under an unchanged via) with the tangent
+through-via counts. The edges X3's card opening and X5's cable opening face, how far inside their faces sit, and X1's
+overhang past its edge come from tools/mating_gate.py, not typed; PANEL proposes the hybrid panel (2 mm routed
+separators between the boards, 5 mm V-cut rails at the short ends) because X1 stands past its edge. SUPERSEDED_PACKAGE,
+SUPERSEDED_FACTS and EXPECTED_CHANGED (and optionally SUPERSEDED_TAG) are None until the session that owns the release
+sets them; main() stops naming each one still unset and refuses a RELEASE_DATE that is not after the superseded one.
 """
 import collections
 import datetime
@@ -38,7 +51,31 @@ MOVES = os.path.join(HERE, 'route', 'vip2', 'plan1b.json')
 FABB_FACTS = os.path.join(HERE, 'fab_facts_fabb_rev2.json')
 BASE = 'Zulu_a7_no_pmod'
 RELEASE_NAME = 'Zulu A7 no-PMOD Rev 4'
-RELEASE_DATE = '2026-11-27'
+RELEASE_DATE = '2026-12-03'
+# ---- THIS ISSUE (2026-12-03 port of Fab B Rev 2's X3 review): the session that owns the release sets these ----
+# The date of the package this issue supersedes: Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_2026-11-27.zip (the R4-note
+# re-issue, board f13a8769). It left fabrication/ with this issue; it is in backups/ and in git history (ea863f6), and
+# superseded_zip() falls back to git history when the file is not on disk.
+SUPERSEDED_PACKAGE = '2026-11-27'
+# The fab_facts.json measured on that package's board. f13a8769's is in git (ea863f6,
+# Zulu_A7_no_pmod/Rev_4/tools/fab_facts.json): save a copy, e.g. tools/fab_facts_rev4_2026-11-27.json, before
+# fab_facts.py is re-run on the new board. main() checks its MD5 against the superseded ZIP's FAB NOTES.
+SUPERSEDED_FACTS = os.path.join(HERE, 'fab_facts_2026-11-27_f13a8769.json')
+# The sorted export names whose data differ from the superseded ZIP (cam_lines: export stamps ignored). Run once, read
+# the measured list in the refusal, check it against the change, paste it here.
+EXPECTED_CHANGED = sorted(['Zulu_a7_no_pmod.GTL', 'Zulu_a7_no_pmod.G1', 'Zulu_a7_no_pmod.G2', 'Zulu_a7_no_pmod.G3',
+                           'Zulu_a7_no_pmod.G4', 'Zulu_a7_no_pmod.GBL', 'Zulu_a7_no_pmod-RoundHoles.TXT',
+                           'Zulu_a7_no_pmod-RoundHoles.TX3', 'Zulu_a7_no_pmod-RoundHoles.TX6',
+                           'Zulu_a7_no_pmod-RoundHoles.TX7', 'Zulu_a7_no_pmod-RoundHoles.TX9',
+                           'Zulu_a7_no_pmod-RoundHoles.TX10', 'Zulu_a7_no_pmod.DRR'])   # 2026-12-03, D-codes resolved
+# Optional: the tag of the superseded ZIP's backups/ copy (backups/<zip stem>_<tag>_superseded.zip), looked for first;
+# required for a same-day re-issue. Otherwise fabrication/<zip stem>.zip, then its newest copy in git history.
+SUPERSEDED_TAG = None
+FAB_ZIP_STEM = 'Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_%s'
+# The copper plan applied for this issue (written by the x3_ko route session): THIS ISSUE names the nets it re-routed,
+# read from the plan, never typed. A release without it stops.
+X3_KO_PLAN = os.path.join(HERE, 'route', 'x3_ko', 'final_plan.json')
+X3_PATTERN = '3M-2908-05WB-MG'
 # no-PMOD Rev 3 as released 2026-11-24 (title ZULU A7 2.4, MD5 66148256; Rev_3/tools/fab_facts.json): its via counts
 # per span, for CHANGES FROM NO-PMOD REV 3
 REV3_VIAS = {'Top-Bottom': 315, 'Top-L2-GND': 351, 'L2-GND-L3-SIG': 311, 'L3-SIG-L4-SIG': 402,
@@ -56,6 +93,16 @@ SPAN_SHORT = {'Top-L2-GND': 'T-2', 'L2-GND-L3-SIG': '2-3', 'L3-SIG-L4-SIG': '3-4
               'L5-VCC3V3-Bottom': '5-B', 'Top-Bottom': 'thru'}
 SPAN_ORDER = list(SPAN_SHORT)
 VIA_NAME = {'Top-L2-GND': 'Top-L2 uvia', 'L5-VCC3V3-Bottom': 'L5-Bot uvia', 'Top-Bottom': 'thru via'}
+GERBER_MAP = [('GTL', 'L1 Top copper'), ('G1', 'L2 GND'), ('G2', 'L3 signal'), ('G3', 'L4 signal'),
+              ('G4', 'L5 VCC3V3'), ('GBL', 'L6 Bottom copper'), ('GTS', 'Top solder mask'),
+              ('GBS', 'Bottom solder mask'), ('GTO', 'Top silkscreen'), ('GBO', 'Bottom silkscreen'),
+              ('GTP', 'Top paste'), ('GBP', 'Bottom paste'), ('GM', 'Board profile')]
+DRILL_MAP = [('-RoundHoles.TXT', 'Top-Bottom plated round holes'), ('-SlotHoles.TXT', 'Top-Bottom plated X1 slots'),
+             ('-RoundHoles.TX3', 'L3-L4 buried vias'), ('-RoundHoles.TX6', 'Top-L2 microvias'),
+             ('-RoundHoles.TX7', 'L2-L3 microvias'), ('-RoundHoles.TX9', 'L4-L5 microvias'),
+             ('-RoundHoles.TX10', 'L5-Bottom microvias'), ('.LDP', 'Drill-pair layer map'),
+             ('.DRR', 'Drill sizes and counts')]
+CAM_WHAT = dict([('%s.%s' % (BASE, e), w) for e, w in GERBER_MAP] + [(BASE + f, w) for f, w in DRILL_MAP])
 # The two 0.35/0.20 mm GND through vias the accepted board keeps inside SMD pads (the U2 exposed-pad corner and
 # X4 pad 2). Any other through via in an SMD pad, or the loss of either, is a release-blocking change.
 ACCEPTED_THROUGH_IN_PAD = {('U2-EP', 32.35, 16.575), ('X4-2', 32.475, 9.025)}
@@ -75,9 +122,42 @@ def is_accepted(pad, x, y):
 
 def cam_lines(data):
     """A CAM file's lines without the export stamps: Gerber G04 / %TF comments, Excellon ';' comments and the DRR's
-    'NCDrill File Report For:' date line. CR is dropped."""
-    return [line for line in data.decode('latin-1').replace('\r', '').split('\n')
-            if not line.startswith(('G04', '%TF', ';')) and 'NCDrill File Report For:' not in line]
+    'NCDrill File Report For:' date line and 'Total Processing Time' run-time line. CR is dropped.
+    Gerbers (2026-12-03, X3 keep-out issue): D-codes are resolved. Altium renumbers every aperture when the board's
+    aperture list changes, so a layer whose geometry is identical (GM, GBS, GBP on this issue) read as 'changed' and
+    THIS ISSUE told PCBWay the outline and the bottom mask had changed. Each aperture selection is replaced by the
+    aperture's definition (a macro's name by its body), and the %ADD / %AM records are dropped."""
+    lines = [line for line in data.decode('latin-1').replace('\r', '').split('\n')
+             if not line.startswith(('G04', '%TF', ';', 'Total Processing Time'))
+             and 'NCDrill File Report For:' not in line]
+    if not any(line.startswith('%ADD') for line in lines):
+        return lines
+    macros, ap, out, body = {}, {}, [], None
+    for line in lines:
+        if body is not None:                    # inside a multi-line %AM block, closed by a line ending in '%'
+            body.append(line)
+            if line.endswith('%'):
+                body = None
+            continue
+        m = re.match(r'%AM([A-Za-z_][\w.$]*)\*(.*)$', line)
+        if m:
+            body = macros.setdefault(m.group(1), [])
+            if m.group(2):
+                body.append(m.group(2))
+            if m.group(2).endswith('%'):            # the whole macro on one line
+                body = None
+            continue
+        m = re.match(r'%ADD(\d+)([A-Za-z_][\w.$]*)(.*)\*%$', line)
+        if m:
+            name = m.group(2)
+            ap[m.group(1)] = '|'.join(macros[name]) + m.group(3) if name in macros else name + m.group(3)
+            continue
+        m = re.match(r'(G54)?D(\d+)\*$', line)
+        if m and int(m.group(2)) >= 10:
+            out.append('APERTURE ' + ap.get(m.group(2), 'undefined D' + m.group(2)))
+            continue
+        out.append(line)
+    return out
 
 
 def from_git_history(path):
@@ -138,7 +218,87 @@ def relocated_parts():
                   if abs(a[r][0] - b[r][0]) > 0.001 or abs(a[r][1] - b[r][1]) > 0.001 or a[r][2] != b[r][2] or a[r][3] != b[r][3])
 
 
+def this_issue_inputs():
+    """(superseded facts, applied copper plan) for THIS ISSUE, or SystemExit naming what the owning session must still
+    set or write."""
+    todo = [k for k in ('SUPERSEDED_PACKAGE', 'SUPERSEDED_FACTS', 'EXPECTED_CHANGED') if globals()[k] is None]
+    if todo:
+        raise SystemExit('TODO before this release: set %s in tools/fab_notes.py (the THIS ISSUE block under '
+                         'RELEASE_DATE), and RELEASE_DATE to the new package date' % ', '.join(todo))
+    for k, v in (('RELEASE_DATE', RELEASE_DATE), ('SUPERSEDED_PACKAGE', SUPERSEDED_PACKAGE)):
+        if not (isinstance(v, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', v)):
+            raise SystemExit('%s %r is not a YYYY-MM-DD date' % (k, v))
+    if RELEASE_DATE < SUPERSEDED_PACKAGE or (RELEASE_DATE == SUPERSEDED_PACKAGE and not SUPERSEDED_TAG):
+        raise SystemExit('RELEASE_DATE %s is not after the superseded %s package: set the new date here, in '
+                         'tools/package_fabrication_release.py and in tools/generate_jlcpcb_assembly.py (a same-day '
+                         're-issue needs SUPERSEDED_TAG and the old ZIP in backups/)' % (RELEASE_DATE, SUPERSEDED_PACKAGE))
+    if not os.path.isfile(SUPERSEDED_FACTS):
+        raise SystemExit('SUPERSEDED_FACTS %s does not exist' % SUPERSEDED_FACTS)
+    if not os.path.isfile(X3_KO_PLAN):
+        raise SystemExit('THIS ISSUE names the nets re-routed by the applied copper plan %s, which does not exist: the '
+                         'x3_ko route must write it before this release' % os.path.relpath(X3_KO_PLAN, ROOT))
+    S = json.load(open(SUPERSEDED_FACTS))
+    plan = json.load(open(X3_KO_PLAN))
+    bad = [k for k in ('remove', 'remove_vias', 'tracks', 'vias') if not isinstance(plan.get(k), list)]
+    if bad:
+        raise SystemExit('%s has no %s list' % (X3_KO_PLAN, ', '.join(bad)))
+    return S, plan
+
+
+def superseded_zip():
+    """The superseded fabrication ZIP: its backups/ copy (SUPERSEDED_TAG), fabrication/, then git history."""
+    stem = FAB_ZIP_STEM % SUPERSEDED_PACKAGE
+    cands = [os.path.join(ROOT, 'backups', '%s_%s_superseded.zip' % (stem, SUPERSEDED_TAG))] if SUPERSEDED_TAG else []
+    if RELEASE_DATE != SUPERSEDED_PACKAGE:      # on a same-day re-issue fabrication/ may already hold the new ZIP
+        cands.append(os.path.join(ROOT, 'fabrication', stem + '.zip'))
+    for p in cands:
+        if os.path.isfile(p):
+            return p
+    for p in cands:
+        got = from_git_history(p)
+        if got is not None:
+            return got
+    raise SystemExit('the superseded %s fabrication package is in none of %s nor in git history: THIS ISSUE cannot be '
+                     'measured' % (SUPERSEDED_PACKAGE, [os.path.relpath(p, ROOT) for p in cands]))
+
+
+def changed_since_superseded():
+    """(the exports whose data differ from the superseded ZIP's copies, export stamps ignored (cam_lines), and the
+    board MD5 that ZIP's own FAB NOTES name)."""
+    import zipfile
+    changed, zip_md5 = [], None
+    with zipfile.ZipFile(superseded_zip()) as archive:
+        names = archive.namelist()
+        for name in names:
+            if name.endswith('_FAB_NOTES.txt'):
+                m = re.search(r'^Source: \S+ \(MD5 ([0-9a-f]{32})\)', archive.read(name).decode('latin-1'), re.M)
+                zip_md5 = m and m.group(1)
+                continue
+            current = os.path.join(OUT, name)
+            if not os.path.isfile(current) or cam_lines(archive.read(name)) != cam_lines(open(current, 'rb').read()):
+                changed.append(name)
+        changed += [f for f in CAM_FILES if f not in names]     # an export the superseded package did not have
+    return sorted(changed), zip_md5
+
+
+def check_superseded_source(S, md5, zip_md5):
+    """SUPERSEDED_FACTS must be the superseded package's board (the MD5 in its FAB NOTES), and not this board."""
+    s = S['source']['md5']
+    if zip_md5 is None:
+        raise SystemExit('the superseded %s ZIP has no FAB NOTES naming its board MD5' % SUPERSEDED_PACKAGE)
+    if s != zip_md5:
+        raise SystemExit('SUPERSEDED_FACTS were measured on md5 %s, the %s package was made from md5 %s'
+                         % (s[:8], SUPERSEDED_PACKAGE, zip_md5[:8]))
+    if s == md5:
+        raise SystemExit('SUPERSEDED_FACTS describe this same board (md5 %s): there is nothing to supersede' % s[:8])
+
+
+def andj(xs):
+    return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+
+
 def main():
+    S, plan = this_issue_inputs()
     F = json.load(open(os.path.join(HERE, 'fab_facts.json')))
     raw = open(PCB, 'rb').read()
     md5, sha = hashlib.md5(raw).hexdigest(), hashlib.sha256(raw).hexdigest().upper()
@@ -216,6 +376,34 @@ def main():
         raise SystemExit('the DRC did not run Component Clearance (tick it under Rules To Check > Placement > Batch)')
     gerb_t, drill_t = mtime(os.path.join(OUT, BASE + '.GTL')), mtime(os.path.join(OUT, BASE + '-RoundHoles.TXT'))
     pcb_t = mtime(PCB)
+    # THIS ISSUE: what changed against the superseded package, measured (never typed)
+    changed, zip_md5 = changed_since_superseded()
+    check_superseded_source(S, md5, zip_md5)
+    if changed != sorted(EXPECTED_CHANGED):
+        raise SystemExit('against the %s package the changed exports are %s; EXPECTED_CHANGED says %s'
+                         % (SUPERSEDED_PACKAGE, changed, sorted(EXPECTED_CHANGED)))
+    if S['board_outline']['size_mm'] != out['size_mm'] or S['board_outline'].get('bbox_mm') != out.get('bbox_mm'):
+        raise SystemExit('the outline changed since the %s package; THIS ISSUE says it did not' % SUPERSEDED_PACKAGE)
+    # the connector edges, from the connector mating gate (never typed: Fab B docs/x3_3m.md)
+    import mating_gate
+    try:
+        mating = mating_gate.gate(quiet=True)
+        x1_edge = mating_gate.opening_edge(mating, 'X1')[1]
+        x3_edge = mating_gate.opening_edge(mating, 'X3')[1]
+        x5_edge = mating_gate.opening_edge(mating, 'X5')[1]
+    except RuntimeError as e:
+        raise SystemExit('mating gate: %s' % e)
+    if x3_edge['pattern'] != X3_PATTERN:
+        raise SystemExit('X3 is %s; the note describes the %s' % (x3_edge['pattern'], X3_PATTERN))
+    x3_dir, x5_dir = x3_edge['edge_compass'], x5_edge['edge_compass']
+    if sorted([x3_dir, x5_dir]) != ['east', 'west'] or {x3_edge['edge_span'], x5_edge['edge_span']} != {'short'}:
+        raise SystemExit('X3 opens at the %s edge and X5 at the %s edge; PANEL and the EQ name them at the two short '
+                         'ends' % (x3_dir, x5_dir))
+    x3_in, x5_in = -max(x3_edge['face_out']), -max(x5_edge['face_out'])     # how far inside the edge each face sits
+    # X1's front interface stands past its edge: no V-score between boards (PANEL)
+    x1_over, x1_dir = max(x1_edge['face_out']), x1_edge['edge_compass']
+    if x1_over <= 0:
+        raise SystemExit('X1 face %.3f mm: the PANEL note says it overhangs the edge' % x1_over)
 
     L = []
     A = L.append
@@ -232,13 +420,75 @@ def main():
               'mm, the JTAG holes moved, 16 SDRAM series resistors were added, U2 is now an FT2232HQ in a QFN-64 '
               'package, X4 is now a side-entry SMT header at the south edge (see CHANGES FROM FAB B REV 2). Rev 3 '
               'added a STEMMA QT I2C connector on Top at the east edge (see CHANGES FROM NO-PMOD REV 2). Rev 4 '
-              'replaces the microSD socket X3 with a larger push-push socket at the west edge, moves the JTAG '
+              'replaces the microSD socket X3 with a larger push-push socket whose card opening faces the %s board '
+              'edge, moves the JTAG '
               'header holes into one row under X2, adds two indicator LEDs, and the title is ZULU A7 2.5 (see '
               'CHANGES FROM NO-PMOD REV 3). The drill and via counts below are new against Rev 3. '
               'This is a NEW REVISION, not a replacement file set for the no-PMOD Rev 3 package (title ZULU A7 2.4) '
-              'or any earlier package; '
+              'or any earlier package, and it SUPERSEDES the %s no-PMOD Rev 4 package and any earlier Rev 4 package '
+              '(see THIS ISSUE below); '
               'do not mix files of different packages. Microvias sit in SMD pads, and TWO through vias also sit in SMD pads (GND, in '
-              'the U2 exposed pad and in X4 pad 2): both must be filled and capped (see VIA-IN-PAD).' % (w, h))
+              'the U2 exposed pad and in X4 pad 2): both must be filled and capped (see VIA-IN-PAD).'
+              % (w, h, x3_dir, SUPERSEDED_PACKAGE))
+    # THIS ISSUE: via counts against the superseded board, the nets the applied plan re-routed, the changed exports
+    sgeo = {g['span']: g['count'] for g in S['via_geometry']}
+    suvia = sgeo['Top-L2-GND'] + sgeo['L2-GND-L3-SIG'] + sgeo['L4-SIG-L5-VCC3V3'] + sgeo['L5-VCC3V3-Bottom']
+    if through_in_pad_problem(S):
+        raise SystemExit('SUPERSEDED_FACTS: %s' % through_in_pad_problem(S))
+    rnets = sorted({o['net'] for k in ('remove', 'remove_vias', 'tracks', 'vias') for o in plan[k] if o.get('net')})
+    if not rnets:
+        raise SystemExit('the applied plan %s re-routes no net' % X3_KO_PLAN)
+    rgroups = [(word, [x for x in rnets if re.search(rx, x)]) for word, rx in
+               (('SD card', r'^SD-'), ('LED', r'(LED|LD)\d|RXTX-LED'), ('button', r'BTN'))]
+    rother = [x for x in rnets if not any(x in g for _, g in rgroups)]
+    words = [word for word, g in rgroups if g]
+    rtext = ((andj(words) + ' nets' + (' and of %s' % andj(rother) if rother else '')) if words
+             else 'net%s %s' % ('s' if len(rother) > 1 else '', andj(rother)))
+    unchanged = [f for f in CAM_FILES if f not in changed]
+    cam = lambda fs: ', '.join('%s (%s)' % (CAM_WHAT[f], f[len(BASE):].lstrip('.-')) for f in fs) or 'none'  # noqa: E731
+    L += wrap('THIS ISSUE (%s) SUPERSEDES the %s package of this same revision. Top copper is now kept out of the '
+              'eight contact-spring slots of the microSD socket X3 (3M 2908-05WB-MG, card opening at the %s board '
+              'edge) and out of the copper-prohibition strip under its shell flange, and the copper of the %s that '
+              'crossed them was re-routed. Via objects %s -> %s: through vias %d -> %d, Top-L2 %d -> %d, L2-L3 '
+              '%d -> %d, L3-L4 buried %d -> %d, L4-L5 %d -> %d, L5-Bottom %d -> %d (laser microvias %s -> %s); the '
+              'only through vias in SMD pads are still the two accepted GND vias (see VIA-IN-PAD). Exports whose data '
+              'changed against the %s package: %s. Unchanged: %s. The outline is unchanged.'
+              % (RELEASE_DATE, SUPERSEDED_PACKAGE, x3_dir, rtext, format(S['via_total'], ','),
+                 format(F['via_total'], ','), sgeo['Top-Bottom'], n['Top-Bottom'], sgeo['Top-L2-GND'], n['Top-L2-GND'],
+                 sgeo['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'], sgeo['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'],
+                 sgeo['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'], sgeo['L5-VCC3V3-Bottom'], n['L5-VCC3V3-Bottom'],
+                 format(suvia, ','), format(uvia, ','), SUPERSEDED_PACKAGE, cam(changed), cam(unchanged)))
+    # via-in-pad delta by SITE (pad + via position): the VIA-IN-PAD 'new pads' sentence compares pad names only (with
+    # Fab B Rev 2), so a site that moved on a pad that already had one would not show as changed there
+    vkey = lambda e: (e['ref'], e['pad'], round(e['via_x'], 3), round(e['via_y'], 3))  # noqa: E731
+    vip_now, vip_was = {vkey(e) for e in vip}, {vkey(e) for e in S['via_in_pad']}
+    cnt_now = collections.Counter(k[:2] for k in vip_now)
+    cnt_was = collections.Counter(k[:2] for k in vip_was)
+    vgroups = collections.OrderedDict()
+    for rp in sorted({k[:2] for k in vip_now ^ vip_was}, key=lambda rp: (rp[0] != 'X3', rp[0], rp[1])):
+        vgroups.setdefault((rp[0], cnt_was[rp], cnt_now[rp]), []).append(rp[1])
+    vparts = []
+    for (ref, o, nw), pads in vgroups.items():
+        vparts.append('%s-%s %s' % (ref, '/'.join(pads), 'moved' if o == nw else 'new, %d site%s' % (nw, '' if nw == 1 else 's') if o == 0
+                                    else 'removed' if nw == 0
+                                    else '%d -> %d%s, at new positions' % (o, nw, ' each' if len(pads) > 1 else '')))
+    # same site (pad and via XY unchanged) but the pad moved under it (Fab B: BTN-1, hole on the pad edge -> in the pad)
+    vflags = ('hole_centre_in_pad', 'land_inside_pad', 'hole_inside_pad', 'overlap')
+    was_by = {vkey(e): e for e in S['via_in_pad']}
+    where = lambda x: 'in the pad' if x['hole_inside_pad'] else 'on the pad edge'  # noqa: E731
+    for e in vip:
+        o = was_by.get(vkey(e))
+        if o and any(o.get(f) != e.get(f) for f in vflags):
+            vparts.append('%s-%s pad moved under its unchanged via (hole %s -> %s)' % (e['ref'], e['pad'], where(o), where(e)))
+    tang_was = [e for e in S['through_via_lands_abutting_smd_pads'] if not is_accepted(e['pad'], e['x'], e['y'])]
+    L += wrap('Via-in-pad in this issue: %d -> %d sites, %d -> %d pad contacts (VIA-IN-PAD table): %s. Through-via '
+              'lands tangent to a same-net SMD pad: %d -> %d vias (%d -> %d pad contacts). The VIA-IN-PAD sentence on '
+              'new pads compares pad names with Fab B Rev 2, so the changed sites are listed here; please review every '
+              'via-in-pad site of this issue and do not reuse a review of the %s package.'
+              % (len({k[2:] for k in vip_was}), len({k[2:] for k in vip_now}), len(vip_was), len(vip_now),
+                 '; '.join(vparts) or 'no site moved, was added or was removed',
+                 len({(e['x'], e['y']) for e in tang_was}), len({(e['x'], e['y']) for e in abut}),
+                 len(tang_was), len(abut), SUPERSEDED_PACKAGE))
     L += wrap('Route it to PCBWay HDI engineering/CAM review. Do not release fabrication as a standard six-layer '
               'prototype without confirming every blind/buried drill pair, the via-in-pad list and the '
               'ENGINEERING QUESTIONS below.')
@@ -275,8 +525,8 @@ def main():
     A('')
     A('CHANGES FROM NO-PMOD REV 2')
     L += wrap('A STEMMA QT / Qwiic I2C connector X5 (JST SM04B-SRSS-TB, 1.0 mm pitch, side entry, SMT) sits on Top '
-              'at the east short edge with its cable opening facing east: signal pads 1-4 at x 55.885 mm, the two '
-              'metal hold-down tabs 0.30 mm from the east edge. The 22 uF 0805 capacitors C141, C142, C144 and C145 '
+              'at the %s short edge with its cable opening facing %s: signal pads 1-4 at x 55.885 mm, the two '
+              'metal hold-down tabs 0.30 mm from that edge. The 22 uF 0805 capacitors C141, C142, C144 and C145 '
               'moved from Top to Bottom at the same XY, under and beside X5. 23 connections near the east edge were '
               're-routed (the new I2C-SDA / I2C-SCL nets from U1 to X5, and the traces and cap feeds X5 displaced). '
               'Via objects %s -> %s: through vias %d -> %d, Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried %d -> %d, '
@@ -284,7 +534,7 @@ def main():
               'ZULU A7 2.4 (was 2.3), X5 brings its outline and a pin-1 dot (its designator is not printed), and '
               'on 2026-11-24 the X2 pin names moved into the pin-number row and U1 / U4 / R4 labels were added. Stack, '
               'finish, layer use, via and hole sizes, outline, X1 and its slots, and every design rule are unchanged.'
-              % (format(REV2_VIA_TOTAL, ','), format(REV3_VIA_TOTAL, ','),
+              % (x5_dir, x5_dir, format(REV2_VIA_TOTAL, ','), format(REV3_VIA_TOTAL, ','),
                  REV2_VIAS['Top-Bottom'], REV3_VIAS['Top-Bottom'], REV2_VIAS['Top-L2-GND'], REV3_VIAS['Top-L2-GND'],
                  REV2_VIAS['L2-GND-L3-SIG'], REV3_VIAS['L2-GND-L3-SIG'], REV2_VIAS['L3-SIG-L4-SIG'], REV3_VIAS['L3-SIG-L4-SIG'],
                  REV2_VIAS['L4-SIG-L5-VCC3V3'], REV3_VIAS['L4-SIG-L5-VCC3V3'], REV2_VIAS['L5-VCC3V3-Bottom'],
@@ -297,7 +547,7 @@ def main():
     if any(p['ref'] == 'X3' for p in F['pad_holes']):
         raise SystemExit('X3 has plated holes; the Rev 4 paragraph says it adds none')
     L += wrap('The microSD socket X3 is now a 3M 2908-05WB-MG push-push socket (14.0 x 14.2 x 1.85 mm, SMT, '
-              'replacing the Hirose DM3D-SF) on Top at the west short edge, card opening facing west. All its pads '
+              'replacing the Hirose DM3D-SF) on Top at the %s short edge, card opening facing %s. All its pads '
               'are SMT: contacts 1-8 and the four GND shell pads G1-G4 (lock pins at the card opening, shell tabs '
               'at the rear); it adds no holes. The copper-prohibition strip 3M specifies under the shell flange is '
               'kept free of copper. The JTAG header holes JP3/JP4 (6 x %.3f mm plated, not fitted) moved from the '
@@ -312,7 +562,7 @@ def main():
               'labels LD0, CHRG and RXTX next to their LEDs; cathode dots beside LD5 and LD6; the X3 and R34 '
               'designators are no longer printed. Stack, finish, layer '
               'use, via and hole sizes, outline, X1 and its slots, and every design rule are unchanged.'
-              % (jp[0]['hole'], format(REV3_VIA_TOTAL, ','), format(F['via_total'], ','),
+              % (x3_dir, x3_dir, jp[0]['hole'], format(REV3_VIA_TOTAL, ','), format(F['via_total'], ','),
                  REV3_VIAS['Top-Bottom'], n['Top-Bottom'], REV3_VIAS['Top-L2-GND'], n['Top-L2-GND'],
                  REV3_VIAS['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'], REV3_VIAS['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'],
                  REV3_VIAS['L4-SIG-L5-VCC3V3'], n['L4-SIG-L5-VCC3V3'], REV3_VIAS['L5-VCC3V3-Bottom'],
@@ -528,17 +778,19 @@ def main():
     A('')
     A('PANEL (PROPOSAL)')
     sig = [l for l in cte if l not in ('L2-GND', 'L5-VCC3V3')]
-    L += wrap('Proposed: 1 x 4 panel with 5 mm V-cut rails on the two short ends, as approved for the previous HDI '
-              'Zulu A7 board (69.85 mm long). This %.2f mm board has not had a panel agreed: please confirm it or '
-              'propose one for approval. Copper to the board edge, measured on the copper Gerbers: the L2 and L5 '
+    L += wrap('Proposed: 1 x 4 hybrid panel as approved for the previous HDI Zulu A7 board (69.85 mm long): 2 mm '
+              'routed separators between the boards (long edges) and 5 mm V-cut rails on the two short ends. This '
+              '%.2f mm board has not had a panel agreed: please confirm it or propose one for approval. Do not V-score '
+              'between boards: the micro-USB X1 overhangs the %s edge by %.2f mm and would hit the next board. Copper '
+              'to the board edge, measured on the copper Gerbers: the L2 and L5 '
               'plane polygons %.3f mm from every edge; Top/L3/L4/Bottom copper %.3f mm from the long (north and '
-              'south) edges, %.3f mm from the west short edge (the lock-pin pads of the microSD socket X3, whose card '
-              'opening faces that edge, and the JP4 lands) and %.3f mm from the east short edge '
-              '(the metal hold-down tabs of the STEMMA QT connector X5 on Top; Bottom copper %.3f mm). In a 1 x 4 array the long edges are V-cut or routed too, so please '
-              'confirm the V-cut keep-out, or propose a routed/tab panel, before CAM.'
-              % (w, min(min(cte[l].values()) for l in ('L2-GND', 'L5-VCC3V3')),
-                 min(min(cte[l]['north'], cte[l]['south']) for l in sig), min(cte[l]['west'] for l in sig),
-                 min(cte[l]['east'] for l in sig), cte['Bottom']['east']))
+              'south) edges, %.3f mm from the %s short edge (the lock-pin pads of the microSD socket X3, whose card '
+              'opening faces that edge, and the JP4 lands) and %.3f mm from the %s short edge '
+              '(the metal hold-down tabs of the STEMMA QT connector X5 on Top, whose cable opening faces that edge; '
+              'Bottom copper %.3f mm). Please confirm the V-cut keep-out at the short ends before CAM.'
+              % (w, x1_dir, x1_over, min(min(cte[l].values()) for l in ('L2-GND', 'L5-VCC3V3')),
+                 min(min(cte[l]['north'], cte[l]['south']) for l in sig), min(cte[l][x3_dir] for l in sig), x3_dir,
+                 min(cte[l][x5_dir] for l in sig), x5_dir, cte['Bottom'][x5_dir]))
     A('')
     A('ENGINEERING QUESTIONS (PLEASE ANSWER IN THE EQ)')
     for i, q in enumerate([
@@ -561,10 +813,12 @@ def main():
         'in plan view (%d of them exactly coaxial). Each pair is listed below by the two drills that overlap, '
         'net span (x, y) / net span (x, y), hole overlap; the other drills of each column sit at the same XY. '
         'Please confirm the sequential build accepts these as drawn.' % (len(proj), sum(1 for e in proj if e['centre_distance'] == 0)),
-        'Confirm the panel (see PANEL: the STEMMA QT connector X5 has its metal tabs 0.30 mm from the east '
-        'short edge and its housing ends about 0.5 mm from it; new in Rev 4, the microSD socket X3 has its '
-        'lock-pin pads at the west short edge and its housing about 0.8 mm inside it. A rail or V-cut on '
-        'either short edge must not touch them) and the via plugging method (see VIA TENTING).']):
+        'Confirm the panel (see PANEL: the STEMMA QT connector X5 has its metal tabs %.2f mm from the %s '
+        'short edge and its housing ends about %.1f mm from it; new in Rev 4, the microSD socket X3 has its '
+        'lock-pin pads at the %s short edge and its housing about %.1f mm inside it. A rail or V-cut on '
+        'either short edge must not touch them; X1 stands %.2f mm past the %s edge, so no V-score between '
+        'boards) and the via plugging method (see VIA TENTING).'
+        % (cte['Top'][x5_dir], x5_dir, x5_in, x3_dir, x3_in, x1_over, x1_dir)]):
         first = wrap('%d. %s' % (i + 1, q), 73)
         L += [first[0]] + ['   ' + x for x in first[1:]]
         if q.startswith('Solder-mask cover'):
@@ -578,16 +832,9 @@ def main():
                      e['b_net'], SPAN_SHORT[e['b_span']], e['b_xy'][0], e['b_xy'][1], e['hole_overlap']))
     A('')
     A('FILE MAP')
-    for ext, what in [('GTL', 'L1 Top copper'), ('G1', 'L2 GND'), ('G2', 'L3 signal'), ('G3', 'L4 signal'),
-                      ('G4', 'L5 VCC3V3'), ('GBL', 'L6 Bottom copper'), ('GTS', 'Top solder mask'),
-                      ('GBS', 'Bottom solder mask'), ('GTO', 'Top silkscreen'), ('GBO', 'Bottom silkscreen'),
-                      ('GTP', 'Top paste'), ('GBP', 'Bottom paste'), ('GM', 'Board profile')]:
+    for ext, what in GERBER_MAP:
         A('  %-34s %s' % ('%s.%s' % (BASE, ext), what))
-    for f, what in [('-RoundHoles.TXT', 'Top-Bottom plated round holes'), ('-SlotHoles.TXT', 'Top-Bottom plated X1 slots'),
-                    ('-RoundHoles.TX3', 'L3-L4 buried vias'), ('-RoundHoles.TX6', 'Top-L2 microvias'),
-                    ('-RoundHoles.TX7', 'L2-L3 microvias'), ('-RoundHoles.TX9', 'L4-L5 microvias'),
-                    ('-RoundHoles.TX10', 'L5-Bottom microvias'), ('.LDP', 'Drill-pair layer map'),
-                    ('.DRR', 'Drill sizes and counts')]:
+    for f, what in DRILL_MAP:
         A('  %-34s %s' % (BASE + f, what))
     A('')
     A('FINAL VERIFICATION')

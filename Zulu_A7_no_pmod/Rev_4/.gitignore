@@ -44,3 +44,9 @@ si/series_r/d13/u3_end/fcplans/
 
 # Written by tools/release_body_gate.py on every release run (models re-read from the PcbDoc).
 tools/route/release_gate/
+
+# X3 keep-out re-route (2026-12-03): regenerable board-model dumps (~850 KB each); plans, logs and scripts are kept.
+tools/route/x3_ko/work/m_*.json
+tools/route/x3_ko/work/saved_model.json
+tools/route/x3_ko/work/chk_*/result.json
+tools/route/x3_ko/work/chk_*/judge/result.json

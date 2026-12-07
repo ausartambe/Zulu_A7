@@ -1,5 +1,8 @@
 # Zulu_a7_no_pmod Rev 4: PCBWay release (2026-11-27)
 
+> **Superseded 2026-12-03:** the X3 slot keep-out issue re-released Rev 4 on board fe2af4f7 (`docs/x3_keepouts.md`).
+> The 2026-11-27 zips named below are no longer in `fabrication/` and `assembly/`; they are in git history (ea863f6).
+
 Rev 4 is Rev 3 (released 2026-11-24, board MD5 66148256) plus these changes:
 
 - the 3M 2908-05WB-MG microSD socket X3 (`docs/x3_3m.md`);

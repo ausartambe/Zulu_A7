@@ -1,0 +1,266 @@
+{
+ "_note": "Connector mating table for tools/mating_gate.py (no-PMOD Rev 4 port, 2026-12-03, from Zulu_A7_Fab_B/Rev_2/tools/mating.json at master 39411a8). One entry per connector FOOTPRINT, in the footprint's own frame: mm, y up, viewed from the component side (the Altium library view; on the board this is the board frame for a top-side part at rotation 0). The gate fits each placed part to its 'anchors' (pad number -> pad centre in this frame) by least squares, so rotation and the bottom-side mirror come from the pads themselves; a fit residual over 0.02 mm means the footprint on the board is not the one described here, and the gate fails. kind 'edge': 'face' is the outermost body line on the mating side (a segment), 'dir' the unit direction the mating card/plug is withdrawn along, 'face_out' the allowed [min, max] distance from the board outline to the face measured along 'dir' (negative = face inside the board, positive = overhanging the edge); 'grip' (optional) is the outermost point the user pushes or pulls (the ejected card end, a plug's wire end) and how far past the board edge it must stand. kind 'vertical': the plug mates along +Z, out of 'side' ('component' = the footprint's own side, 'opposite' = through the board to the other side). 'body' boxes [x0, y0, x1, y1, z0, z1] are the connector body on its mating side (z above that board surface); 'envelope' boxes are the space the mating card/plug, its travel and the user's fingers need on that side (the gate clips them to the board outline's box and tests them against every other part's pads and bodies). 'body_rows' (X2 only) builds one housing per run of pad numbers instead of fixed boxes. Sources: the drawings in Datasheet/ where the folder has one (3M TS-2197-02, Hirose DM3 catalogue p.9, Molex SD-105017-001, JST PH catalogue); X2 (Sullins PRPC010SAAN-RC) and X5 (JST SM04B-SRSS-TB) have no drawing in Datasheet/: X2's housings and X5's body come from the figures already researched in tools/body_heights.json (Sullins dwg 11635; JST eSH catalogue), quoted in each entry. Rev 4 port: the Fab B-only Pmod header J1 (2X06) entry was dropped (no J1 on this board); JST-SM04B-SRSS-TB was added for X5 and its anchors checked against Zulu_a7_no_pmod.PcbDoc md5 f13a8769 (X5 at (58.28, 8.15) rotation 90, Top). Every other entry is Fab B's, unchanged; its anchors were checked on 2026-12-03 against the footprints read from zulu_a7_fab_b.PcbDoc (DM3D-SF, MOLEX-105017-0001, JST-S2B-PH-SM4-TB, ZULU-DIP37), Zulu_a7_no_pmod.PcbDoc Rev 4 (3M-2908-05WB-MG) and zulu_a7_hdi_optimized.PcbDoc (JST-B2B-PH-SM4-TB). DM3D-SF and JST-B2B-PH-SM4-TB are not on this board; they stay so a footprint swap back is judged physically rather than as an unmodelled connector.",
+ "connector_refs": "^(X|J|P|CN|USB)[0-9]+$",
+ "_connector_refs_note": "a part whose designator matches this and whose footprint has no entry here fails the gate (unmodelled connector); JP3/JP4 (DNS pogo/flying-lead holes) do not match it",
+ "footprints": {
+  "3M-2908-05WB-MG": {
+   "part": "3M 2908-05WB-MG microSD, push-push",
+   "kind": "edge",
+   "what": "microSD card",
+   "opening": "card opening",
+   "source": "Datasheet/3M_2900_sd_card_socket_ts2197.pdf, TS-2197-02 sheet 2 (top side view) and sheet 3 (land pattern, a top view); footprint drawn by Zulu_A7_no_pmod/Rev_4/tools/NoPmodX3_3M.pas: origin = body centre, card mouth +Y",
+   "anchors": {
+    "1": [-1.94, 3.6],
+    "8": [5.76, 3.6],
+    "G1": [-6.6, 7.45],
+    "G2": [6.55, 6.45],
+    "G3": [-0.75, -6.7],
+    "G4": [4.95, -6.7]
+   },
+   "body": [
+    [-7.0, -7.1, 7.0, 7.1, 0.0, 1.85],
+    [-7.0, 7.1, -2.6, 8.1, 0.0, 1.85]
+   ],
+   "body_what": [
+    "shell",
+    "lock-pin housing"
+   ],
+   "_body_note": "shell 14.00 (x) x 14.20 (y) x 1.85 high; lock-pin housing 1.00 proud of the mouth edge at the G1 corner (sheet 2: 15.20 vs 14.20), 4.40 long (Zulu_A7_no_pmod/Rev_4/tools/body_mech.json)",
+   "face": [
+    [-7.0, 8.1],
+    [-2.6, 8.1]
+   ],
+   "_face_note": "the lock-housing face, the socket's outermost line on the mating side and the datum (15.20 from the rear edge) of the card positions on sheet 2",
+   "dir": [0, 1],
+   "face_out": [-1.0, 0.0],
+   "_face_out_note": "lock-housing face at most 1.0 mm inside the board edge (no-PMOD Rev 4: 0.80) and never over the V-score",
+   "grip": {
+    "point": [1.26, 13.5],
+    "min_out": 3.0,
+    "what": "an ejected card end"
+   },
+   "_grip_note": "card centreline 5.74 from the +X body edge (x = 1.26); ejected card end 5.40 REF past the 15.20 datum (y = 8.10 + 5.40); the ~3 mm finger margin: the user pinches it there, so it must stand at least 3.0 mm past the board edge (no-PMOD Rev 4: 4.60)",
+   "envelope": [
+    {
+     "what": "card 11.0 x 15.0 from pushed-in (end 0.70 past the datum) to ejected (5.40 past)",
+     "box": [-4.24, -6.2, 6.76, 13.5, 0.0, 1.85]
+    },
+    {
+     "what": "card pulled free from the ejected position (inner end past the lock-housing face) + 3 mm finger margin",
+     "box": [-5.24, 13.5, 7.76, 26.1, 0.0, 12.0]
+    }
+   ]
+  },
+  "DM3D-SF": {
+   "part": "Hirose DM3D-SF microSD, push-pull",
+   "kind": "edge",
+   "what": "microSD card",
+   "opening": "card opening",
+   "source": "Datasheet/DM3AT-SF-PEJM5.pdf (Hirose DM3 catalogue) PDF page 9 'DM3D, Push-Pull (no ejection mechanism)': body 11.95 x 11.45 x 1.55, contacts #1..#8 on the card-mouth edge, (15.8) CARD FULLY INSERTED from the rear edge, card centre (6) from the right edge and (4.5) from #8; footprint DM3D-SF on zulu_a7_fab_b.PcbDoc: mouth -Y (pads 1-8 at y -5.35, pin 1 at +X), Mechanical 3 body x +-5.975, y +-5.725",
+   "anchors": {
+    "1": [3.2, -5.35],
+    "8": [-4.5, -5.35],
+    "A": [5.6, 5.45],
+    "G1": [-5.7, -5.225],
+    "G3": [6.0, 3.025]
+   },
+   "body": [
+    [-5.975, -5.725, 5.975, 5.725, 0.0, 1.55]
+   ],
+   "face": [
+    [-5.975, -5.725],
+    [5.975, -5.725]
+   ],
+   "_face_note": "the card-mouth edge of the body; the contact tails stick out 0.50 past it, so with PCBWay's 0.40 copper-to-edge the mouth cannot sit closer than ~0.9 mm to the edge",
+   "dir": [0, -1],
+   "face_out": [-1.35, 0.0],
+   "_face_out_note": "the mouth at most 1.35 mm inside the edge, so the inserted card end stands the 3.0 mm grip past it",
+   "grip": {
+    "point": [0.0, -10.075],
+    "min_out": 3.0,
+    "what": "an inserted card end"
+   },
+   "_grip_note": "push-pull: a fully inserted card stands 15.8 - 11.45 = 4.35 mm out of the mouth and is pulled out by that end; ~3 mm finger margin past the board edge",
+   "envelope": [
+    {
+     "what": "card 11.0 x 15.0 fully inserted (inner end 0.8 from the rear edge, outer end 15.8 from it)",
+     "box": [-5.5, -10.075, 5.5, 4.925, 0.0, 1.55]
+    },
+    {
+     "what": "card pulled free (inner end out of the mouth) + 3 mm finger margin",
+     "box": [-6.5, -23.725, 6.5, -10.075, 0.0, 12.0]
+    }
+   ]
+  },
+  "MOLEX-105017-0001": {
+   "part": "Molex 105017-0001 micro-USB-B",
+   "kind": "edge",
+   "what": "micro-USB plug",
+   "opening": "micro-USB opening",
+   "source": "Datasheet/1050170001_sd.pdf (SD-105017-001, sheet 1): recommended PCB pattern, PCB EDGE line 1.45 from the 4 large pads' centres, CONNECTOR FRONT INTERFACE 0.70 past the PCB edge (measured on the drawing's vector geometry, 15.10 pt/mm); shell 7.50 +-0.20 wide, 5.00 +-0.30 long; footprint MOLEX-105017-0001: pins 1-5 at y 0 (pin 1 +X), MP1-MP4 at y 2.70",
+   "anchors": {
+    "1": [1.3, 0.0],
+    "5": [-1.3, 0.0],
+    "MH1": [-2.5, 0.0],
+    "MH2": [2.5, 0.0],
+    "MP1": [-3.2, 2.7],
+    "MP4": [3.2, 2.7]
+   },
+   "body": [
+    [-3.75, -0.15, 3.75, 4.85, 0.0, 2.85]
+   ],
+   "face": [
+    [-3.75, 4.85],
+    [3.75, 4.85]
+   ],
+   "_face_note": "connector front interface = MP row 2.70 + 1.45 to the PCB EDGE line + 0.70",
+   "dir": [0, 1],
+   "face_out": [0.45, 0.95],
+   "_face_out_note": "the drawing puts the front interface 0.70 past the PCB edge; +-0.25 allowed",
+   "envelope": [
+    {
+     "what": "micro-B plug overmold, 10.6 wide, 18 mm out of the front interface (cable boot + fingers; plug size from the USB micro-USB specification, not in Datasheet/)",
+     "box": [-5.3, 4.85, 5.3, 22.85, 0.0, 6.0]
+    }
+   ]
+  },
+  "JST-S2B-PH-SM4-TB": {
+   "part": "JST S2B-PH-SM4-TB side-entry",
+   "kind": "edge",
+   "what": "PHR-2 plug",
+   "opening": "plug opening",
+   "source": "Datasheet/JST_B2B_PH_SM4_TB_LF_SN_ePH.pdf: p.1 'SM4 type, Side entry type' (end face of the wafer on the mating side 0.2 inside the solder-tab pads' outer edge, measured on the vector geometry; side view 7.6 header depth, (9.6) with the plug: the PHR plug stands 2.0 out of the face), p.2 table B = 7.9 (2 circuits), height 5.5; PHR-2 B = 5.8; footprint JST-S2B-PH-SM4-TB: pins 1/2 at y 2.85, MP1/MP2 (1.50 x 3.40) at y -2.90, Mechanical 3 x +-3.95, y -4.40..3.20",
+   "anchors": {
+    "1": [-1.0, 2.85],
+    "2": [1.0, 2.85],
+    "MP1": [-3.35, -2.9],
+    "MP2": [3.35, -2.9]
+   },
+   "anchors_alt": [
+    {
+     "1": [-1.0, 2.85],
+     "2": [1.0, 2.85],
+     "MP2": [-3.35, -2.9],
+     "MP1": [3.35, -2.9]
+    }
+   ],
+   "_anchors_alt_note": "Asar_feather's JST-S2B-PH-SM4-TB is the same land pattern drawn turned 180 deg about another origin with MP1/MP2 named the other way round",
+   "body": [
+    [-3.95, -4.4, 3.95, 3.2, 0.0, 5.5]
+   ],
+   "face": [
+    [-3.95, -4.4],
+    [3.95, -4.4]
+   ],
+   "dir": [0, -1],
+   "face_out": [-1.0, 0.0],
+   "grip": {
+    "point": [0.0, -6.4],
+    "min_out": 0.0,
+    "what": "the plug's wire end"
+   },
+   "_grip_note": "the PHR-2 housing stands 2.0 out of the face; its wire end must reach the board edge so the wires leave the board",
+   "envelope": [
+    {
+     "what": "PHR-2 plug (5.8 wide) 2.0 out of the face",
+     "box": [-2.9, -6.4, 2.9, -4.4, 0.0, 5.5]
+    },
+    {
+     "what": "wires and fingers, 3 mm past the plug, 1 mm either side",
+     "box": [-3.9, -9.4, 3.9, -6.4, 0.0, 10.0]
+    }
+   ]
+  },
+  "JST-SM04B-SRSS-TB": {
+   "part": "JST SM04B-SRSS-TB side-entry (STEMMA QT / Qwiic)",
+   "kind": "edge",
+   "what": "SHR-04V-S plug",
+   "opening": "cable opening",
+   "source": "JST eSH catalog via body_heights.json (not in Datasheet/): tools/body_heights.json parts[] JST-SM04B-SRSS-TB quotes eSH.pdf p.3 Header table (4 circuits: A 3.0, B 6.0), p.3 side-entry side view (housing 2.9 thick sitting 0.05 up = 2.95 top, depth 4.25, contact tails 0.7 past the rear), p.1 side-entry land pattern (tab lands 1.2 x 1.8, 0.7 outside the end pins, front edge (0.2) past the housing face; signal pads 0.6 x 1.55 at 1.0 pitch; 5.55 overall), p.1 assembly view (6.25) mated depth and (2.95) height, p.2 SHR-04V-S plug (2.8 thick, 5 long, B 5.0, 7.0 over its protrusions). Footprint JST-SM04B-SRSS-TB on Zulu_a7_no_pmod.PcbDoc (md5 f13a8769): pins 1-4 at y 2.395, x -1.5..+1.5 (pin 1 at -X), MP1/MP2 at (-+2.80, -1.48), mouth -Y; housing x +-3.0, y -2.18 (front face) .. +2.07 (rear) in this frame (body_heights.json, the Asar footprints.py frame, which this board's footprint matches)",
+   "anchors": {
+    "1": [-1.5, 2.395],
+    "2": [-0.5, 2.395],
+    "3": [0.5, 2.395],
+    "4": [1.5, 2.395],
+    "MP1": [-2.8, -1.48],
+    "MP2": [2.8, -1.48]
+   },
+   "body": [
+    [-3.0, -2.18, 3.0, 2.07, 0.0, 2.95]
+   ],
+   "_body_note": "housing 6.0 (B) x 4.25 deep, top 2.95 above the board (2.9 thick, 0.05 standoff); the contact tails behind the rear face (to y 2.77) lie at pad level and are not a body",
+   "face": [
+    [-3.0, -2.18],
+    [3.0, -2.18]
+   ],
+   "_face_note": "the housing front (mouth) face; the metal tab lands end 0.2 past it (y -2.38), so with the board's tabs 0.30 mm from the east edge the face stands 0.50 mm inside it",
+   "dir": [0, -1],
+   "face_out": [-1.0, 0.0],
+   "_face_out_note": "as the S2B-PH entry: the mouth face at most 1.0 mm inside the board edge (no-PMOD Rev 4: 0.50) and never over the edge, which is the V-cut rail edge in the 1 x 4 panel",
+   "grip": {
+    "point": [0.0, -4.18],
+    "min_out": 0.0,
+    "what": "the plug's wire end"
+   },
+   "_grip_note": "ASSUMED, from the reference (6.25) mated depth read as housing rear face to plug rear end: the SHR-04V-S stands 6.25 - 4.25 = 2.0 out of the face (the same 2.0 the JST PH entry has). If (6.25) were measured from the signal-pad rear end (5.35 behind the face) the plug would stand 0.9 out, and on this board its end would still be 0.40 past the edge; min_out 0 (the wires leave the board) holds either way",
+   "envelope": [
+    {
+     "what": "SHR-04V-S plug (7.0 wide over its protrusions, 5.0 body, 2.8 thick) 2.0 out of the face (assumed, see _grip_note)",
+     "box": [-3.5, -4.18, 3.5, -2.18, 0.0, 2.95]
+    },
+    {
+     "what": "wires and fingers, 3 mm past the plug, 1 mm either side",
+     "box": [-4.5, -7.18, 4.5, -4.18, 0.0, 10.0]
+    }
+   ],
+   "_envelope_note": "sized like the JST S2B-PH entry (plug box at the plug's width, then 3 mm of wires and fingers 1 mm wider each side); the SH plug's width is taken over its protrusions (7.0) rather than the 5.0 body, to be conservative"
+  },
+  "JST-B2B-PH-SM4-TB": {
+   "part": "JST B2B-PH-SM4-TB top-entry",
+   "kind": "vertical",
+   "side": "component",
+   "what": "PHR-2 plug",
+   "source": "Datasheet/JST_B2B_PH_SM4_TB_LF_SN_ePH.pdf: p.1 'SM4 type, Top entry type' (height 6.6, (8.6) with the plug), p.2 table B = 7.95 (2 circuits); PHR-2 B = 5.8 x 4.5; footprint JST-B2B-PH-SM4-TB (zulu_a7_hdi_optimized.PcbDoc): pins 1/2 at y -2.25, MP1/MP2 at x +-3.40, Mechanical 3 x +-3.975, y +-2.50",
+   "anchors": {
+    "1": [-1.0, -2.25],
+    "2": [1.0, -2.25],
+    "MP1": [-3.4, 0.0],
+    "MP2": [3.4, 0.0]
+   },
+   "body": [
+    [-3.975, -2.5, 3.975, 2.5, 0.0, 6.6]
+   ],
+   "envelope": [
+    {
+     "what": "PHR-2 plug and the fingers that pull it, above the header (5.8 x 4.5 plug + 1.5 mm each side)",
+     "box": [-4.4, -3.75, 4.4, 3.75, 6.6, 30.0]
+    }
+   ]
+  },
+  "ZULU-DIP37": {
+   "part": "4 x Sullins PRPC010SAAN-RC 1x10 male (breadboard pins)",
+   "kind": "vertical",
+   "side": "opposite",
+   "what": "breadboard",
+   "breadboard": true,
+   "source": "no drawing in Datasheet/; housings as tools/body_check.py builds them (one 2.54 x 25.40 1x10 insulator around each run of ten pads, on the board's underside as the assembly notes fit them), insulator 2.50 high (Sullins dwg 11635, quoted in tools/body_heights.json); the pins go DOWN into a breadboard whose top face then sits 2.50 mm below the board's underside",
+   "anchors": {
+    "1": [59.69, 24.13],
+    "20": [1.27, 24.13],
+    "21": [59.69, 1.27],
+    "40": [1.27, 1.27]
+   },
+   "body_rows": {
+    "pads_per_row": 10,
+    "margin": 1.27,
+    "z": [0.0, 2.5]
+   },
+   "envelope": [
+    {
+     "what": "breadboard top face, 2.50 mm under the board's underside, everywhere",
+     "box": [-1000.0, -1000.0, 1000.0, 1000.0, 2.5, 100.0]
+    }
+   ]
+  }
+ }
+}

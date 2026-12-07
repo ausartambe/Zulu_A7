@@ -1,11 +1,11 @@
 ZULU A7 NO-PMOD REV 4 - PCBWAY ASSEMBLY NOTES
-Release date: 2026-11-27
-Source: working copy after commit d379289 (the PCB SHA-256 below identifies it)
-PCB SHA-256: 716B51AD873B6020A0BEF4B38CA41B0316D905C6797BF975DF4936668633B384
+Release date: 2026-12-03
+Source: working copy after commit ea863f6 (the PCB SHA-256 below identifies it)
+PCB SHA-256: 55DAA08B433EE50B8AE7BFCC9FFA11ACA3E5F57D8E546023E4AD70631960CC30
 
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
-- PCB: Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_2026-11-27.zip
+- PCB: Zulu_A7_no_pmod_Rev_4_PCBWay_Fabrication_2026-12-03.zip
   (Gerbers incl. the GTP/GBP paste layers, drill files and
   Zulu_A7_no_pmod_Rev_4_PCBWay_FAB_NOTES.txt),
   ordered as "HDI (Buried/blind vias)" per Zulu_A7_no_pmod_Rev_4_PCBWay_FAB_NOTES.txt.
@@ -33,15 +33,17 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
   "XC7A35T-2CPG236I, FT2232HQ-REEL, AS4C32M16SB-7TCN, W25Q128JVSIQ,
   LTC3556EUFD#PBF: moisture sensitive, follow the MSL label, bake if floor life
   is exceeded. XC7A35T-2CPG236I: 0.5 mm BGA, X-ray every board. 105017-0001:
-  one reflow cycle maximum."
+  one reflow cycle maximum. 2908-05WB-MG (X3): peak 250 C maximum, at most 40 s above
+  230 C."
 - Do you accept alternatives/substitutes made in China = No.
 - Number of X-ray test = the number of boards ordered (one X-ray of U1 per
   board); please confirm what this field counts.
 - PCB: surface finish ENIG recommended (0.225 mm BGA lands, 0201 pads).
 - Panel (the board is only 60.96 x 25.40 mm): PCB Board type = Panel by
-  Supplier; proposed 1x4 panel; Break-away rail = Yes, 5 mm V-cut rails at the two
-  short ends. This panel is a PROPOSAL to confirm with PCBWay: it is the
-  basis used for the earlier, longer board of this family, and no panel
+  Supplier; Break-away rail = Yes; Route Process = proposed PCBWay 1x4 hybrid panel
+  with 2 mm routed separators between boards and 5 mm V-cut rails at the two short
+  ends. This panel is a PROPOSAL to confirm with PCBWay: it is the panel
+  approved for the earlier, longer board of this family, and no panel
   has been agreed yet for this 60.96 mm board.
   X-out Allowance = Accept (mark every X-out and skip its placement).
   Assembly Board type = Panelized PCBs; Depanel the boards to delivery = Yes.
@@ -79,8 +81,10 @@ writing:
   type VI or VII); please confirm the method covers the vias in U1's field.
 PANEL (proposal, to confirm with PCBWay): please send the panel drawing for
 approval before production.
-- Proposed: 1x4 panel with 5 mm V-cut rails at the two short ends (left and
-  right). Please confirm or propose a panel for this board size.
+- Proposed: 1x4 panel with 2 mm routed separators between the boards and 5 mm V-cut
+  rails at the two short ends (left and right). Do not V-score between boards: X1
+  stands 0.71 mm past the north edge and would hit the next board. Please confirm or
+  propose a panel for this board size.
   Parts nearest the short edges (pad copper): X5 0.30 mm from the right edge; R93 0.31
   mm from the right edge; R92 0.31 mm from the right edge; R99 0.31 mm from the right
   edge; R4 0.36 mm from the right edge; X3 0.50 mm from the left edge; X2 0.51 mm from
@@ -88,9 +92,18 @@ approval before production.
   edge (bare plated holes, header shipped loose); C13 0.75 mm from the left edge; R24
   1.16 mm from the right edge; R91 1.46 mm from the right edge; R94 1.46 mm from the
   right edge.
+  Bodies beside the short edges: X3 (top): lock-pin housing 1.85 mm tall with its face
+  0.80 mm from the left V-cut (Y 5.70-10.10 mm), shell 1.85 mm tall from 1.80 mm; X5
+  (top): body 2.95 mm tall with its face 0.50 mm from the right V-cut (Y 5.15-11.15
+  mm); R92 (bottom, R0201 RC0201FR-0710KL): pads up to 0.26 mm tall, 0.31 mm from the
+  right V-cut, its short side facing it; R93 (bottom, R0201 RC0201FR-0710KL): pads up
+  to 0.26 mm tall, 0.31 mm from the right V-cut, its short side facing it; R99
+  (bottom, R0201 RC0201FR-074K7L): pads up to 0.26 mm tall, 0.31 mm from the right
+  V-cut, its short side facing it.
   JTAG: JP3, JP4 (DNS, bare plated holes) in one row at Y 21.00 mm, X 1.26-13.96 mm,
   under X2 pins 15-20.
-  Confirm the V-cut separating tool and support fixture cannot touch them.
+  Confirm the V-cut separating tool and support fixture cannot touch them; if the
+  wheel cannot clear X3 / X5 at full height, separate that rail by routing instead.
 - X1 sits at the top long edge (X 26.4-34.6 mm) and X4 near the bottom
   long edge (X 27.3-35.5 mm; its pad copper is 0.30 mm from the edge and its plug
   opening faces it, so the battery cable leaves the board there). X2's holes run along
@@ -130,6 +143,9 @@ SPECIAL COMPONENT INSTRUCTIONS
 - Reflow order: bottom side FIRST, top side LAST. X1 is rated for one
   reflow cycle and U1 should see only one. Then hand-solder X1's shell
   stakes; nothing else is soldered by hand.
+- X3 (2908-05WB-MG) is rated peak 250 C maximum, at most 40 s above 230 C (datasheet
+  process rating). It is on the top side: set the top-side profile for it as well as
+  for U1, measured at X3.
 - X2 is SHIPPED LOOSE: four single-row 2.54 mm header strips, 4 x Sullins
   PRPC010SAAN-RC, 1x10 (X2 pins 1-10, 11-20, 21-30 and 31-40). The BOM has one
   line for them (designator X2, Qty 4, Type Ship loose): buy them, do NOT
@@ -148,16 +164,16 @@ SPECIAL COMPONENT INSTRUCTIONS
   R132-2, R133-1, R134-1 carry vias that the fabrication notes ask to be
   filled and capped (via-in-pad): if they are not, please tell us before
   assembly (solder wicking and tombstoning risk).
-- Via-in-pad, whole board: 162 sites on 150 pads of 65 parts (160 microvias
+- Via-in-pad, whole board: 160 sites on 148 pads of 64 parts (158 microvias
   and 2 GND through vias, the through vias in the U2 exposed pad and in X4 pad
   2; pads with more than one: U2 pad EP x10, U4 pad 4 x2, U8 pad 7 x2, X4 pad
   2 x2) (BTN, C11, C12, C13, C80, C82, C84, C94, C111, C143, C144, C145, C148,
   C150, C155, C158, C159, C160, C163, C164, C166, C167, L9, LD1, LD2, LD3,
   LD5, Q1, R1, R4, R19, R24, R34, R35, R80, R90, R92, R96, R97, R98, R99,
-  R101, R103, R107, R108, R113, R114, R115, R116, R118, R128, R131, R132,
-  R133, R134, U1, U2, U3, U4, U7, U8, U10, X3, X4, X5); the fabrication notes
-  (VIA-IN-PAD table) ask for every one to be copper-filled and capped flat. If
-  any arrive unfilled, please tell us before assembly.
+  R101, R103, R107, R113, R114, R115, R116, R118, R128, R131, R132, R133,
+  R134, U1, U2, U3, U4, U7, U8, U10, X3, X4, X5); the fabrication notes (VIA-
+  IN-PAD table) ask for every one to be copper-filled and capped flat. If any
+  arrive unfilled, please tell us before assembly.
 - X1 (Molex 105017-0001 micro-USB-B, top side) opens toward the upper
   board edge. Its shell stakes go into the plated 0.60 x 1.30 mm slots
   MS1/MS2 at the mating-face end, beside the board edge. The MP1/MP4
@@ -174,10 +190,11 @@ SPECIAL COMPONENT INSTRUCTIONS
   positive, pin 2 is GND. Nothing is hand-soldered; the mounting pads MP1/MP2 are
   paste lands too.
 - X5 (JST SM04B-SRSS-TB, STEMMA QT / Qwiic, 1.0 mm pitch side-entry SMT, top
-  side, in the CPL): its cable opening faces the right (east) short board edge;
-  the metal hold-down tabs MP1/MP2 end 0.30 mm from that edge. Pin 1 (GND, the
-  SOUTH contact, red dot and silkscreen dot). Its CPL point is the pad-extent
-  centre, 0.45 mm west of the housing centre: align it to its pads in CAM.
+  side, in the CPL): its cable opening faces the right (east) short board
+  edge; the metal hold-down tabs MP1/MP2 end 0.30 mm from that edge. Pin 1
+  (GND, the SOUTH contact, red dot and silkscreen dot). Its CPL point is the
+  pad-extent centre, 0.45 mm west of the housing centre: align it to its pads
+  in CAM.
 - U8 (LTC3556EUFD#PBF, Analog Devices, bottom side): QFN-28 4 x 5 mm, 0.5 mm
   pitch, exposed pad (pin 29) to GND. Pin 1 per the drawing's red dot and
   the silkscreen dot.
@@ -234,14 +251,19 @@ REQUIRED ORDER REVIEW
 Before releasing the order, please confirm in writing:
 - the HDI fabrication quote, with turnkey assembly on the same order;
 - U1 land acceptance, and the plugging or filling of the vias near U1;
-- the panel (our proposal: 1x4, V-cut rails at the short ends; not yet
-  agreed) with its drawing, and rail fiducials (and that they alone suffice);
+- the panel (our proposal, not yet agreed: 1x4 hybrid, 2 mm routed separators
+  between the boards, V-cut rails at the short ends) with its drawing, the
+  break-away tab positions (no tab within 1 mm of X1, which overhangs the
+  north edge at X 26.4-34.6 mm, and no tab residue where X2's housings seat
+  along the long edges) and rail fiducials (and that they alone suffice);
 - your bottom-side CPL rotation convention;
 - authorized sourcing for U1 and U2, and any lines with no stock;
 - hand soldering of X1's stakes;
+- that the top-side reflow profile, measured at X3, stays within X3's rating (peak 250
+  C maximum, at most 40 s above 230 C);
 - X2's four strips bought, not placed, packed loose with each board, their
   holes left empty;
-- placement of R119-R134 exactly per the CPL, and that all 162
+- placement of R119-R134 exactly per the CPL, and that all 160
   via-in-pad sites (FAB NOTES table) arrive filled and capped;
 - the stencil apertures for U1, U2 and U8, and X-ray of U1 (and what the
   Number of X-ray test field counts);

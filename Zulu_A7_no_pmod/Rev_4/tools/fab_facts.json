@@ -1,9 +1,9 @@
 {
  "source": {
   "pcb": "Zulu_a7_no_pmod.PcbDoc",
-  "md5": "f13a87691605f29b8f749591b8dc76ac",
-  "sha256": "716B51AD873B6020A0BEF4B38CA41B0316D905C6797BF975DF4936668633B384",
-  "size": 4915200
+  "md5": "fe2af4f7d7e0307c632c470115b44772",
+  "sha256": "55DAA08B433EE50B8AE7BFCC9FFA11ACA3E5F57D8E546023E4AD70631960CC30",
+  "size": 4901888
  },
  "board_outline": {
   "vertices_mm": [
@@ -56,22 +56,22 @@
  ],
  "via_geometry": [
   {
-   "span": "Top-Bottom",
-   "size": 0.35,
-   "hole": 0.2,
-   "count": 313
-  },
-  {
    "span": "Top-L2-GND",
    "size": 0.3,
    "hole": 0.15,
-   "count": 350
+   "count": 347
+  },
+  {
+   "span": "Top-Bottom",
+   "size": 0.35,
+   "hole": 0.2,
+   "count": 308
   },
   {
    "span": "L2-GND-L3-SIG",
    "size": 0.3,
    "hole": 0.15,
-   "count": 313
+   "count": 307
   },
   {
    "span": "L3-SIG-L4-SIG",
@@ -83,24 +83,24 @@
    "span": "L4-SIG-L5-VCC3V3",
    "size": 0.3,
    "hole": 0.15,
-   "count": 303
+   "count": 305
   },
   {
    "span": "L5-VCC3V3-Bottom",
    "size": 0.3,
    "hole": 0.15,
-   "count": 324
+   "count": 326
   }
  ],
- "via_total": 1986,
- "stacked_L2_L5_sites": 46,
- "stacked_L2_L5_full_top_bottom": 22,
- "physical_hdi_sites": 876,
+ "via_total": 1976,
+ "stacked_L2_L5_sites": 44,
+ "stacked_L2_L5_full_top_bottom": 20,
+ "physical_hdi_sites": 877,
  "hdi_sites_on_through_vias": 0,
  "drill_vs_board": {
   "TXT": {
-   "file": 361,
-   "board_vias": 313,
+   "file": 356,
+   "board_vias": 308,
    "board_round_pad_holes": 48,
    "board_not_in_file": 0,
    "file_not_on_board": 0
@@ -112,33 +112,33 @@
    "file_not_on_board": 0
   },
   "TX6": {
-   "file": 350,
-   "board": 350,
+   "file": 347,
+   "board": 347,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX7": {
-   "file": 313,
-   "board": 313,
+   "file": 307,
+   "board": 307,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX9": {
-   "file": 303,
-   "board": 303,
+   "file": 305,
+   "board": 305,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   },
   "TX10": {
-   "file": 324,
-   "board": 324,
+   "file": 326,
+   "board": 326,
    "board_not_in_file": 0,
    "file_not_on_board": 0
   }
  },
  "drill_hits_per_tool": {
   "TXT": {
-   "02": 313,
+   "02": 308,
    "04": 2,
    "05": 46
   },
@@ -146,16 +146,16 @@
    "01": 383
   },
   "TX6": {
-   "01": 350
+   "01": 347
   },
   "TX7": {
-   "01": 313
+   "01": 307
   },
   "TX9": {
-   "01": 303
+   "01": 305
   },
   "TX10": {
-   "01": 324
+   "01": 326
   }
  },
  "pad_holes": [
@@ -187,7 +187,7 @@
  ],
  "track_min_width_routed": 0.0762,
  "track_width_hist": {
-  "0.0762": 3488,
+  "0.0762": 3483,
   "0.08": 2,
   "0.1": 64,
   "0.105": 1,
@@ -293,8 +293,8 @@
   "Top 0.2742": 0.35,
   "Top 0.4752": 0.35,
   "Top 0.1500": 8.004,
-  "Top 0.4111": 0.424,
   "Top 0.2255": 0.424,
+  "Top 0.4111": 0.424,
   "Top 0.2623": 0.763,
   "Top 0.3500": 1.325
  },
@@ -1065,25 +1065,6 @@
    "overlap": 0.15
   },
   {
-   "ref": "R108",
-   "pad": "2",
-   "pad_net": "LD4_A",
-   "via_net": "LD4_A",
-   "layer": "Bottom",
-   "span": "L5-VCC3V3-Bottom",
-   "via_x": 3.0,
-   "via_y": 17.425,
-   "via_land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 0.900",
-   "hole_centre_in_pad": true,
-   "land_inside_pad": false,
-   "hole_inside_pad": true,
-   "hole_touches_pad": true,
-   "overlap": 0.15
-  },
-  {
    "ref": "R113",
    "pad": "2",
    "pad_net": "PWR_FB2",
@@ -1370,6 +1351,25 @@
   },
   {
    "ref": "R34",
+   "pad": "1",
+   "pad_net": "SD-DAT0",
+   "via_net": "SD-DAT0",
+   "layer": "Bottom",
+   "span": "L5-VCC3V3-Bottom",
+   "via_x": 13.9,
+   "via_y": 17.375,
+   "via_land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "0.500 x 0.900",
+   "hole_centre_in_pad": true,
+   "land_inside_pad": false,
+   "hole_inside_pad": false,
+   "hole_touches_pad": true,
+   "overlap": 0.15
+  },
+  {
+   "ref": "R34",
    "pad": "2",
    "pad_net": "SD-DAT1",
    "via_net": "SD-DAT1",
@@ -1405,25 +1405,6 @@
    "hole_inside_pad": false,
    "hole_touches_pad": true,
    "overlap": 0.1102
-  },
-  {
-   "ref": "R34",
-   "pad": "4",
-   "pad_net": "SD-DAT3",
-   "via_net": "SD-DAT3",
-   "layer": "Bottom",
-   "span": "L5-VCC3V3-Bottom",
-   "via_x": 13.25,
-   "via_y": 19.45,
-   "via_land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.500 x 0.900",
-   "hole_centre_in_pad": true,
-   "land_inside_pad": false,
-   "hole_inside_pad": true,
-   "hole_touches_pad": true,
-   "overlap": 0.15
   },
   {
    "ref": "R34",
@@ -3023,25 +3004,6 @@
   },
   {
    "ref": "U8",
-   "pad": "5",
-   "pad_net": "VU",
-   "via_net": "VU",
-   "layer": "Bottom",
-   "span": "L5-VCC3V3-Bottom",
-   "via_x": 9.4,
-   "via_y": 11.15,
-   "via_land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 0.250",
-   "hole_centre_in_pad": true,
-   "land_inside_pad": false,
-   "hole_inside_pad": true,
-   "hole_touches_pad": true,
-   "overlap": 0.15
-  },
-  {
-   "ref": "U8",
    "pad": "6",
    "pad_net": "PWR_FB1",
    "via_net": "PWR_FB1",
@@ -3123,17 +3085,17 @@
    "via_net": "SD-DAT3",
    "layer": "Top",
    "span": "Top-L2-GND",
-   "via_x": 6.3,
-   "via_y": 12.025,
+   "via_x": 6.575,
+   "via_y": 12.325,
    "via_land": 0.3,
    "hole": 0.15,
    "pad_shape": "rect",
    "pad_size": "0.800 x 1.500",
-   "hole_centre_in_pad": true,
-   "land_inside_pad": true,
-   "hole_inside_pad": true,
-   "hole_touches_pad": true,
-   "overlap": 0.15
+   "hole_centre_in_pad": false,
+   "land_inside_pad": false,
+   "hole_inside_pad": false,
+   "hole_touches_pad": false,
+   "overlap": 0.0091
   },
   {
    "ref": "X3",
@@ -3408,25 +3370,25 @@
   "1": 240
  },
  "via_in_pad_summary": {
-  "entries": 162,
-  "via_sites": 162,
-  "hole_touches_pad": 154,
-  "land_only": 8,
+  "entries": 160,
+  "via_sites": 160,
+  "hole_touches_pad": 151,
+  "land_only": 9,
   "by_span": {
    "Top-L2-GND": 73,
-   "L5-VCC3V3-Bottom": 87,
+   "L5-VCC3V3-Bottom": 85,
    "Top-Bottom": 2
   },
   "by_side": {
    "Top": 75,
-   "Bottom": 87
+   "Bottom": 85
   }
  },
  "via_stacks": {
-  "top_l2_on_l2_l3": 293,
-  "l2_l3_on_l3_l4_buried": 106,
-  "l3_l4_buried_with_l4_l5": 107,
-  "l4_l5_under_l5_bottom": 290
+  "top_l2_on_l2_l3": 290,
+  "l2_l3_on_l3_l4_buried": 103,
+  "l3_l4_buried_with_l4_l5": 105,
+  "l4_l5_under_l5_bottom": 292
  },
  "via_in_pad_columns": [
   {
@@ -4040,21 +4002,6 @@
    "full_top_bottom": false
   },
   {
-   "ref": "R108",
-   "pad": "2",
-   "via_net": "LD4_A",
-   "layer": "Bottom",
-   "span": "L5-VCC3V3-Bottom",
-   "via_x": 3.0,
-   "via_y": 17.425,
-   "spans_at_xy": [
-    "L4-SIG-L5-VCC3V3",
-    "L5-VCC3V3-Bottom"
-   ],
-   "l2_l5_column": false,
-   "full_top_bottom": false
-  },
-  {
    "ref": "R113",
    "pad": "2",
    "via_net": "PWR_FB2",
@@ -4280,6 +4227,21 @@
   },
   {
    "ref": "R34",
+   "pad": "1",
+   "via_net": "SD-DAT0",
+   "layer": "Bottom",
+   "span": "L5-VCC3V3-Bottom",
+   "via_x": 13.9,
+   "via_y": 17.375,
+   "spans_at_xy": [
+    "L4-SIG-L5-VCC3V3",
+    "L5-VCC3V3-Bottom"
+   ],
+   "l2_l5_column": false,
+   "full_top_bottom": false
+  },
+  {
+   "ref": "R34",
    "pad": "2",
    "via_net": "SD-DAT1",
    "layer": "Bottom",
@@ -4302,22 +4264,6 @@
    "via_x": 13.95,
    "via_y": 18.5,
    "spans_at_xy": [
-    "L4-SIG-L5-VCC3V3",
-    "L5-VCC3V3-Bottom"
-   ],
-   "l2_l5_column": false,
-   "full_top_bottom": false
-  },
-  {
-   "ref": "R34",
-   "pad": "4",
-   "via_net": "SD-DAT3",
-   "layer": "Bottom",
-   "span": "L5-VCC3V3-Bottom",
-   "via_x": 13.25,
-   "via_y": 19.45,
-   "spans_at_xy": [
-    "L3-SIG-L4-SIG",
     "L4-SIG-L5-VCC3V3",
     "L5-VCC3V3-Bottom"
    ],
@@ -5483,14 +5429,11 @@
    "via_x": 7.925,
    "via_y": 7.475,
    "spans_at_xy": [
-    "Top-L2-GND",
-    "L2-GND-L3-SIG",
-    "L3-SIG-L4-SIG",
     "L4-SIG-L5-VCC3V3",
     "L5-VCC3V3-Bottom"
    ],
-   "l2_l5_column": true,
-   "full_top_bottom": true
+   "l2_l5_column": false,
+   "full_top_bottom": false
   },
   {
    "ref": "U8",
@@ -5594,24 +5537,6 @@
   },
   {
    "ref": "U8",
-   "pad": "5",
-   "via_net": "VU",
-   "layer": "Bottom",
-   "span": "L5-VCC3V3-Bottom",
-   "via_x": 9.4,
-   "via_y": 11.15,
-   "spans_at_xy": [
-    "Top-L2-GND",
-    "L2-GND-L3-SIG",
-    "L3-SIG-L4-SIG",
-    "L4-SIG-L5-VCC3V3",
-    "L5-VCC3V3-Bottom"
-   ],
-   "l2_l5_column": true,
-   "full_top_bottom": true
-  },
-  {
-   "ref": "U8",
    "pad": "6",
    "via_net": "PWR_FB1",
    "layer": "Bottom",
@@ -5676,8 +5601,8 @@
    "via_net": "SD-DAT3",
    "layer": "Top",
    "span": "Top-L2-GND",
-   "via_x": 6.3,
-   "via_y": 12.025,
+   "via_x": 6.575,
+   "via_y": 12.325,
    "spans_at_xy": [
     "Top-L2-GND",
     "L2-GND-L3-SIG"
@@ -5876,8 +5801,8 @@
   }
  ],
  "via_in_pad_columns_summary": {
-  "l2_l5_column_sites": 26,
-  "full_top_bottom_sites": 11,
+  "l2_l5_column_sites": 24,
+  "full_top_bottom_sites": 9,
   "through_vias_in_pads": 2
  },
  "x1_hole_pads": [
@@ -6677,6 +6602,30 @@
     "stacked": true
    },
    {
+    "x": 11.6,
+    "y": 11.35,
+    "via_net": "VU",
+    "span": "L5-VCC3V3-Bottom",
+    "opening_pad": "C148-2",
+    "opening_pad_net": "VU",
+    "hole_margin": 0.075,
+    "hole_reached": false,
+    "copper_gap": 0.05,
+    "stacked": true
+   },
+   {
+    "x": 12.0,
+    "y": 11.35,
+    "via_net": "VU",
+    "span": "L5-VCC3V3-Bottom",
+    "opening_pad": "C148-2",
+    "opening_pad_net": "VU",
+    "hole_margin": 0.075,
+    "hole_reached": false,
+    "copper_gap": 0.05,
+    "stacked": true
+   },
+   {
     "x": 36.143,
     "y": 2.4,
     "via_net": "VCC3V3",
@@ -6694,15 +6643,9 @@
  "unstacked_outer_microvias": {
   "top_l2": 57,
   "l5_bottom": 34,
-  "l2_l3": 5,
+  "l2_l3": 4,
   "l4_l5": 1,
   "inner_xy": [
-   [
-    "SD-DAT3",
-    "L2-GND-L3-SIG",
-    10.0,
-    13.275
-   ],
    [
     "N$BTN",
     "L2-GND-L3-SIG",
@@ -6734,7 +6677,7 @@
     20.8
    ]
   ],
-  "not_in_pads": 36
+  "not_in_pads": 35
  },
  "different_net_projected_hole_overlaps": [
   {

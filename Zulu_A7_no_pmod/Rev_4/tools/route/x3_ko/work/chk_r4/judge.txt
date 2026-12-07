@@ -1,0 +1,147 @@
+{
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_no_pmod\\Rev_4\\tools\\route\\x3_ko\\work\\plan_r4_gl.json",
+ "emit_problems": [],
+ "open_exact": 0,
+ "open_nets_exact": [],
+ "dup_tracks_result": 0,
+ "dup_vias_result": 0,
+ "zero_len_tracks_plan": 0,
+ "short_tracks_plan_lt_0.01": 0,
+ "drc_counts": {
+  "unmoved_base": 34,
+  "base_moved": 34,
+  "result": 34,
+  "new_vs_unmoved": 0,
+  "fixed_vs_unmoved": 0
+ },
+ "drc_new": [],
+ "through_via_in_smd_pad_result": [
+  [
+   "GND 32.350,16.575 Top>Bot 0.35/0.20",
+   [
+    [
+     "U2-EP(GND)",
+     0.175
+    ]
+   ]
+  ],
+  [
+   "GND 32.475,9.025 Top>Bot 0.35/0.20",
+   [
+    [
+     "X4-2(GND)",
+     0.175
+    ]
+   ]
+  ]
+ ],
+ "uvia_in_smd_pad_result_total": 159,
+ "uvia_in_smd_pad_unmoved_base": 160,
+ "uvia_in_smd_pad_new": [
+  [
+   "VU 12.000,11.420 L5->Bot 0.30/0.15",
+   [
+    [
+     "C148-2(VU)",
+     0.02
+    ]
+   ]
+  ],
+  [
+   "SD-DAT0 13.900,17.375 L5->Bot 0.30/0.15",
+   [
+    [
+     "R34-1(SD-DAT0)",
+     0.15
+    ]
+   ]
+  ],
+  [
+   "SD-DAT3 6.575,12.325 Top>L2- 0.30/0.15",
+   [
+    [
+     "X3-2(SD-DAT3)",
+     0.0091
+    ]
+   ]
+  ]
+ ],
+ "new_through_vias": [
+  "LD4_A 7.500,17.725 Top>Bot 0.35/0.20"
+ ],
+ "counts": {
+  "tracks_added": 83,
+  "tracks_removed": 87,
+  "vias_added": 43,
+  "vias_removed": 51,
+  "tracks_readded_identical": 0,
+  "vias_readded_identical": 2,
+  "vias_added_by_type": {
+   "laser L4-L5": 9,
+   "laser L5-Bottom": 9,
+   "buried L3-L4": 10,
+   "laser Top-L2": 7,
+   "laser L2-L3": 7,
+   "through": 1
+  },
+  "vias_removed_by_type": {
+   "through": 6,
+   "laser L2-L3": 13,
+   "laser Top-L2": 10,
+   "laser L5-Bottom": 6,
+   "laser L4-L5": 7,
+   "buried L3-L4": 9
+  },
+  "net_via_change_by_type": {
+   "buried L3-L4": 1,
+   "laser L2-L3": -6,
+   "laser L4-L5": 2,
+   "laser L5-Bottom": 3,
+   "laser Top-L2": -3,
+   "through": -5
+  },
+  "added_track_mm": 135.78,
+  "removed_track_mm": 154.12,
+  "added_track_mm_excl_readded": 135.78,
+  "board_tracks": 4898,
+  "board_vias": 1978,
+  "board_vias_unmoved": 1986,
+  "board_tracks_unmoved": 4902,
+  "board_via_types": {
+   "laser L4-L5": 305,
+   "laser L5-Bottom": 327,
+   "through": 308,
+   "laser Top-L2": 347,
+   "laser L2-L3": 307,
+   "buried L3-L4": 384
+  },
+  "unmoved_via_types": {
+   "laser L4-L5": 303,
+   "laser L5-Bottom": 324,
+   "through": 313,
+   "laser Top-L2": 350,
+   "laser L2-L3": 313,
+   "buried L3-L4": 383
+  }
+ },
+ "usb": {
+  "P_mm": 12.1863,
+  "N_mm": 12.1863,
+  "mismatch_mm": 0.0,
+  "layers": [
+   "Top Layer"
+  ],
+  "widths": [
+   0.15
+  ],
+  "vias": 0,
+  "segments": [
+   11,
+   23
+  ],
+  "coupled_mm_tol0.005": 9.151,
+  "coupled_mm_tol0.010": 9.552,
+  "coupled_mm_tol0.030": 10.389,
+  "min_gap_mm": 0.15
+ }
+}
