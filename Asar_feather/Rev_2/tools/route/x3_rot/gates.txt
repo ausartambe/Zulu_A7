@@ -1,0 +1,411 @@
+################ x3_rot gates 2026-12-06 20:52
+## 0 inputs (board d341acbe; model_base c6043133 = mount_fix/model_saved_d341acbe = body_gate/model.json; comps 05e1901e)
+d341acbe4150a2edb4f8f946449a4aa2 *../../../Asar_feather.PrjPcb/asar_feather.PcbDoc
+c60431339daae88b414bae0e773fd88c *model_base.json
+c60431339daae88b414bae0e773fd88c *../mount_fix/model_saved_d341acbe.json
+c60431339daae88b414bae0e773fd88c *../body_gate/model.json
+05e1901e709c5dce573cbece21d4f40e *../body_gate/comps.json
+
+## 1 build.py (md5 pins; X3 rot 90 -> 270 by pad targets, R80 + laser 0.10 S; rip set exactly once under the exact,
+##   emit_copper and route_check matches; keep-outs; model_parts, model_rip, comps_after, body_mech_x3)
+inputs: board d341acbe, model_base c6043133 (= mount_fix/model_saved_d341acbe), comps 05e1901e (asserted)
+X3 pad extent after the turn: [37.8501, 5.0549, 50.3000, 17.8050] (design 37.85, 5.055, 50.30, 17.805)
+X3: Bottom rot 90 -> 270, pad 1 [49.425, 8.255], pad 8 [49.425, 15.955]; R80 pads {'1': [40.85, 3.15], '2': [40.85, 4.45]}, laser (40.85, 3.25) -> (40.85, 3.15)
+rip set: 21 tracks, 13 vias
+keep-out long [42.5, 7.805, 44.6, 16.405]: X3 pads touching it (exempt) none
+keep-out small [38.3, 10.855, 40.4, 13.455]: X3 pads touching it (exempt) none
+X3 body (rot 270): [38.35, 5.48, 49.8, 17.43], pad extent [37.8501, 5.0549, 50.3, 17.805], offsets [0.4999, 0.4251, -0.5, -0.375]
+wrote parts.json, rip.json, keepouts.json, model_parts.json, model_rip.json, comps_after.json
+BUILD PASS
+exit 0
+
+## 2 route_x3.py (tools/router.py as a library; deterministic) and finish_x3.py (plan_prune + board-stub pass)
+in-pad stacks at x 48.800 on pads 1 2 3 5 7 8 (pad 3 with a buried L3-L4); pin 4 laser at (49.425, 11.555)
+ANALOG-IO1: through via (39.575, 12.85) -> buried L3-L4 + Top-L2-L3 lasers at the same point
+SD-DAT2    routed: 10 tracks, 0 vias (41818 pops)
+SD-DAT3    routed: 12 tracks, 0 vias (46939 pops)
+SD-CMD     routed: 9 tracks, 0 vias (36351 pops)
+SD-CLK     routed: 13 tracks, 2 vias (77333 pops)
+SD-DAT0    routed: 14 tracks, 0 vias (56786 pops)
+SD-DAT1    routed: 17 tracks, 2 vias (82467 pops)
+CHAN-CLK   routed: 7 tracks, 0 vias (18318 pops)
+FLASH-D00  routed: 5 tracks, 2 vias (84078 pops)
+GND tie X3-6: through via (48.275, 14.125), stub 0.332 mm from (48.600, 14.055)
+GND tie X3-G1: through via (50.175, 18.050), stub 0.343 mm from (50.000, 17.755)
+GND tie X3-G2: through via (41.575, 16.725), stub 0.330 mm from (41.575, 17.055)
+GND tie X3-G3: through via (40.075, 5.300), stub 0.325 mm from (40.400, 5.300)
+GND tie X3-G4: through via (48.275, 6.550), stub 0.328 mm from (48.600, 6.505)
+wrote plan_raw.json: 92 tracks, 28 vias
+exit 0
+work/plan_pruned.json: 92 -> 92 tracks, 28 -> 28 vias; 0 nets left alone
+stub removed: SD-CLK Bottom Layer (37.3000,9.6000)-(37.7500,9.9500)
+dead via removed: FLASH-D00 (45.7000,12.5250) Top Layer-Bottom Layer
+open connections: board 0, placed 0
+plan.json: remove 22 tracks / 14 vias, add 92 tracks / 28 vias; model_placed.json written
+FINISH PASS
+exit 0
+145b26382822e7c86ec864cf245be140 *parts.json
+be3c4496d5f83af62a32f630fcbbc561 *rip.json
+62b19f5fcd2af06b0618c7aa5ee5a362 *keepouts.json
+dfefa1eccbd7049ef6779f0e92f58f27 *model_parts.json
+68dcb82e6de5f4ea01778f3d0f6eecfb *model_rip.json
+bfe96060421f41db2bc3adde97761a22 *plan_raw.json
+535437ec06cf7852b5b1c589735dbe56 *plan.json
+4ef20d8685f64fc6f0670f7cd0a43ddf *model_placed.json
+814c303b8012113cbe31629b21a1fece *comps_after.json
+8c959a227f735f288856e6956dd0d971 *body_mech_x3.json
+
+## 3 npth_gate (every copper object >= 0.25 from every NPTH wall, all layers): base, placed (expect PASS both)
+  1.2663 pad X3-B 
+  1.3236 track L4-SIG PWR_FB3
+  1.3236 track L4-SIG PWR_FB3
+  1.3502 pad LD3-A PWR_PGOODALL
+  1.3702 pad X3-G3 GND
+  1.4540 pad C164-2 PWR_VC3
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+exit 0
+  1.2815 pad X3-G4 GND
+  1.2818 pad X3-G1 GND
+  1.3236 track L4-SIG PWR_FB3
+  1.3236 track L4-SIG PWR_FB3
+  1.3502 pad LD3-A PWR_PGOODALL
+  1.4540 pad C164-2 PWR_VC3
+NPTH gate (4 holes, limit 0.250): 0 under -> PASS
+exit 0
+
+## 4 route_check --clear 0.0762: CONTROL empty plan on model_base, then plan.json on model_parts (0 violations, 0 opens)
+rules: clearance 0.0762, SDRAM rules on
+plan: 0 tracks, 0 vias, 0 removed; board then: 4733 tracks, 1776 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+exit 0
+rules: clearance 0.0762, SDRAM rules on
+plan: 92 tracks, 28 vias, 22 removed; board then: 4803 tracks, 1790 vias
+violations: 0
+open connections after the plan: 0 on 0 nets
+PASS
+exit 0
+
+## 5 hole_gate 0.24 (all via pairs + drilled pads, whole board) on base (control) and placed, empty plan
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+exit 0
+0 pairs under 0.240 mm edge to edge in the same dielectric (0 via-via, 0 via-drilled pad of 34 drilled pads), 0 of them overlapping
+PASS
+exit 0
+
+## 6 vip_check + vip_tight (NO-PLUG: no through via in or near an SMD pad): plan on model_parts, then placed board
+vip_check model_parts.json + plan.json
+  107 through vias, 846 SMD pads (Bottom 330, Top 516); pad shape/mask from truth: 802, unmatched 44 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+exit 0
+vip_check model_parts.json + plan.json
+  107 through vias, 846 SMD pads (Bottom 330, Top 516); pad shape/mask from truth: 802, unmatched 44 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+exit 0
+vip_check model_placed.json + work/empty_plan.json
+  107 through vias, 846 SMD pads (Bottom 330, Top 516); pad shape/mask from truth: 802, unmatched 44 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.05 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+exit 0
+vip_check model_placed.json + work/empty_plan.json
+  107 through vias, 846 SMD pads (Bottom 330, Top 516); pad shape/mask from truth: 802, unmatched 44 (R134-2 R134-1 R133-2 R133-1 R132-2 R132-1 R131-2 R131-1)
+  (a) land touches pad copper:          0 vias,   0 contacts {} {}
+  (b) hole edge < 0.10 from mask:       0 vias,   0 contacts (0 vias / 0 contacts beyond (a))
+  (c) land in other-net mask opening:   0 vias,   0 contacts
+  by net: 
+VIP_CHECK: 0 violating through vias, 0 contacts -> PASS
+exit 0
+
+## 7 pad_gate on the moved parts (copper 0.0762, mask web >= 0.10 from the board Rules6 expansions: X3 0.04, R80 0.05)
+rules: sliver 0.1000 (AnyNet); expansions [(1, ['R130', 'R133'], 0.035), (2, ['C3'], 0.02), (3, ['U2'], 0.035), (5, ['U1'], 0.0), (6, ['X3'], 0.04), (7, 'All', 0.05)]
+  web 0.1199 cu 0.1999 B  X3-G1 [GND] rect e0.040 | X3-8 [SD-DAT1] rect e0.040  
+  web 0.1649 cu 0.2549 B  X3-G3 [GND] rect e0.040 | R80-2 [N$LD0B] rect e0.050  
+  web 0.1701 cu 0.2500 B  X3-G2 [GND] rect e0.040 | X3-B [] rect e0.040  
+3 pairs with web <= 0.3 (touching R80 X3); 0 failing (copper < 0.0762, or web < 0.1000)
+PASS
+exit 0
+
+## 8 newpad_gate on the Bottom parts X3 R80 (Top/Bottom-swapped copies; exact geometry, min 0.0762): base control, placed
+sideswap: model_base.json -> work/model_base_sideswap.json (880 pads, 4733 tracks, 1776 vias)
+sideswap: model_placed.json -> work/model_placed_sideswap.json (880 pads, 4803 tracks, 1790 vias)
+ 0.0820  X3-8     track CHAN-CLK
+ 0.0820  X3-8     track CHAN-CLK
+ 0.0821  X3-8     track CHAN-CLK
+ 0.0890  X3-7     track CHAN-CLK
+ 0.0924  X3-3     via ANALOG-IO1
+ 0.0947  X3-8     track CHAN-CLK
+ 0.1049  X3-4     via GND
+ 0.1167  X3-7     track CHAN-CLK
+ 0.1167  X3-7     track CHAN-CLK
+ 0.1749  X3-3     pad C3-2 VCC3V3
+ 0.1749  X3-4     pad C3-1 GND
+ 0.1749  X3-5     pad C3-1 GND
+PASS (min 0.0820)
+exit 0 (control, base)
+ 0.1173  X3-G3    track CHAN-CLK
+ 0.1251  X3-G3    track CHAN-CLK
+ 0.1302  X3-A     via SD-DAT1
+ 0.1999  X3-8     pad X3-G1 GND
+ 0.1999  X3-G1    pad X3-8 SD-DAT1
+ 0.2421  X3-A     track SD-DAT1
+ 0.2498  X3-A     track SD-DAT1
+ 0.2500  X3-B     pad X3-G2 GND
+ 0.2500  X3-G2    pad X3-B 
+ 0.2549  R80-2    pad X3-G3 GND
+ 0.2549  X3-G3    pad R80-2 N$LD0B
+ 0.2940  X3-7     via GND
+PASS (min 0.1173)
+exit 0
+
+## 9 float_gate (no floating copper vs base)
+floating copper groups (no pad, no plane): 0; base 0; new 0
+PASS
+exit 0
+
+## 10 body_check: base control with the saved comps, then placed with comps_after.json (X3 rot 270, body turned)
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+exit 1
+Bottom body_pad_max  U7         L3         1      -0.075
+Bottom body_pad      U7         L3         1      -0.000
+Bottom body_pad      X2[1-16]   C101       2       0.040
+Bottom body_pad      X2[1-16]   C102       2       0.040
+Bottom body_pad      X2[1-16]   C139       1       0.040
+body_check: 5 pair findings (gap < 0.10 mm or max-tolerance overlap)
+exit 1
+body_check: 0 pair findings (gap < 0.10 mm or max-tolerance overlap)
+exit 0 (X3, R80 and neighbours)
+
+## 11 release_body_gate verdict on the models (mount_fix/holeC/relgate_plan.py: same code path, EXEMPT, FAIL/WARN)
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_base.json + comps.json
+BODY_GATE PASS
+exit 0 (control, base)
+BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_placed.json + comps_after.json
+BODY_GATE PASS
+exit 0
+
+## 12 own gates (gates_x3.py): K Level 1, O keep-outs, E edge, A ANALOG spacing/broadside, P via in pad, M mask web
+##    R80-2/G3, D dangling ends, S SI lengths, L lasers, V VDD bypass report
+== K  Level 1 keep-out r 2.50 at holes A-D, outer copper and bodies
+  base   hole A Top    copper min 2.600 LD3-A (PWR_PGOODALL); body min 3.000 LD3
+  base   hole A Bottom copper min 2.990 X2-1 (RST#); body min 2.540 X2[1-16]
+  base   hole B Top    copper min 2.745 U10-5 (GND); body min 2.545 U10
+  base   hole B Bottom copper min 2.704 C164-2 (PWR_VC3); body min 2.709 C164
+  base   hole C Top    copper min 2.800 via VCC3V3 (47.775,5.450) Top-L2- 0.30; body min 3.004 R81
+  base   hole C Bottom copper min 2.516 X3-B (); body min 2.540 X2[1-16]
+  base   hole D Top    copper min 2.815 U4-8 (VCC3V3); body min 2.615 U4
+  base   hole D Bottom copper min 2.620 X3-G3 (GND); body min 2.540 X2[17-28]
+  placed hole A Top    copper min 2.600 LD3-A (PWR_PGOODALL); body min 3.000 LD3
+  placed hole A Bottom copper min 2.990 X2-1 (RST#); body min 2.540 X2[1-16]
+  placed hole B Top    copper min 2.745 U10-5 (GND); body min 2.545 U10
+  placed hole B Bottom copper min 2.704 C164-2 (PWR_VC3); body min 2.709 C164
+  placed hole C Top    copper min 2.800 via VCC3V3 (47.775,5.450) Top-L2- 0.30; body min 3.004 R81
+  placed hole C Bottom copper min 2.532 X3-G4 (GND); body min 2.540 X2[1-16]
+  placed hole D Top    copper min 2.795 via GND (50.175,18.050) Top-Bot 0.35; body min 2.615 U4
+  placed hole D Bottom copper min 2.532 X3-G1 (GND); body min 2.540 X2[17-28]
+  X3-G1 to hole D 2.532, X3-G4 to hole C 2.532 (design 2.532 each)
+== O  Hirose no-trace areas (Bottom, grown 0.05): Bottom tracks, via lands and other parts' pads
+  long  [42.5, 7.805, 44.6, 16.405] grown [42.45, 7.755, 44.65, 16.455]: 0 Bottom objects inside; nearest Bottom copper 0.741
+  small [38.3, 10.855, 40.4, 13.455] grown [38.25, 10.805, 40.45, 13.505]: 0 Bottom objects inside; nearest Bottom copper 0.455
+== E  edge: new via lands >= 0.40, new tracks >= 0.30 from the routed outline
+  plan copper found in the judged model: 28 of 28 vias, 92 of 92 tracks
+  new via land min 0.450 mm (via GND (50.175,18.050) Top-Bot 0.35); new track min 0.525 mm
+== A  SD vs ANALOG-IO0/1: same-layer spacing >= 0.30 (new pairs), L3/L4 broadside <= 0.5 mm (new pairs)
+  placed: closest pair with new/moved copper: (0.337, 'L3-SIG', 'track SD-CMD L3-SIG (39.425,12.325)-(42.775,12.325)', 'via ANALOG-IO1 (39.575,12.850) L2--L3- 0.30')
+  base:   30 SD-ANALOG pairs < 0.30 on a shared layer; placed (old copper only): 25
+    old pair 0.087 Bottom Layer track SD-DAT1 Bottom (26.100,6.350)-(26.100,7.250) / via ANALOG-IO1 (26.375,6.475) L5--Bot 0.30
+    old pair 0.087 Bottom Layer track SD-DAT1 Bottom (26.250,6.200)-(27.325,6.200) / via ANALOG-IO1 (26.375,6.475) L5--Bot 0.30
+    old pair 0.095 Bottom Layer track SD-DAT1 Bottom (26.100,6.350)-(26.250,6.200) / via ANALOG-IO1 (26.375,6.475) L5--Bot 0.30
+    old pair 0.105 L4-SIG via SD-DAT0 (24.750,6.225) L4--L5- 0.30 / track ANALOG-IO0 L4-SIG (22.825,6.225)-(27.375,6.925)
+    old pair 0.112 Bottom Layer via SD-CLK (29.075,9.050) L5--Bot 0.30 / track ANALOG-IO0 Bottom (27.375,6.925)-(30.400,9.950)
+    old pair 0.115 L4-SIG via SD-CMD (36.150,12.675) L4--L5- 0.30 / track ANALOG-IO0 L4-SIG (36.175,12.225)-(37.375,13.700)
+    old pair 0.130 L4-SIG via SD-DAT0 (25.875,5.775) L4--L5- 0.30 / track ANALOG-IO1 L4-SIG (25.250,5.600)-(26.125,6.475)
+    old pair 0.148 L4-SIG via SD-DAT0 (25.400,6.225) L4--L5- 0.30 / track ANALOG-IO1 L4-SIG (25.250,5.600)-(26.125,6.475)
+    old pair 0.166 L4-SIG via SD-CMD (36.150,12.675) L4--L5- 0.30 / via ANALOG-IO0 (36.175,12.225) L3--L4- 0.27
+    old pair 0.196 L3-SIG track SD-CMD L3-SIG (36.775,14.250)-(37.225,14.250) / via ANALOG-IO0 (37.400,14.575) L3--L4- 0.27
+    old pair 0.196 L3-SIG track SD-CMD L3-SIG (37.225,14.250)-(37.645,13.830) / via ANALOG-IO0 (37.400,14.575) L3--L4- 0.27
+    old pair 0.199 Bottom Layer track SD-DAT1 Bottom (26.100,6.350)-(26.100,7.250) / track ANALOG-IO1 Bottom (26.375,6.475)-(26.550,6.650)
+  broadside runs > 0.05 mm: base 6 (longest 1.061), placed 2, with new copper 0 (longest 0)
+    base run 1.061 mm: track SD-DAT2 L4-SIG (36.200,16.300)-(36.950,15.550) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.332 mm: track SD-DAT2 L4-SIG (37.275,15.400)-(37.675,14.950) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.247 mm: track SD-DAT2 L4-SIG (35.699,16.776)-(36.175,16.300) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.212 mm: track SD-DAT2 L4-SIG (37.125,15.550)-(37.275,15.400) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.080 mm: track SD-CMD L3-SIG (37.645,12.620)-(37.645,13.830) over track ANALOG-IO0 L4-SIG (37.400,13.750)-(37.400,14.575)
+    base run 0.054 mm: track SD-DAT2 L4-SIG (37.275,15.400)-(37.675,14.950) over track ANALOG-IO0 L3-SIG (37.325,15.000)-(37.350,14.950)
+== P  through vias vs SMD pads (land gap >= 0.0762, any net), every through via of the placed board
+  new through vias: closest SMD pad (0.1, 'via GND (50.175,18.050) Top-Bot 0.35', 'X3-G1'); pairs below 0.0762: 0
+== M  mask web R80-2 / X3-G3 (sharp rectangles grown by their expansions: R80 0.05, X3 0.04)
+  copper gap 0.255, mask web 0.165 (rule >= 0.10, design 0.165)
+== D  dangling track ends of the touched nets
+  base 0 free ends, placed 0, new 0
+== S  U1 ball to card pad, copper path per SD net (shortest path through the net copper)
+  SD-DAT0  U1-W18  -> X3-7: path 27.01 -> 45.21 mm (+18.20); net copper 33.24 -> 51.74 mm; via sites 13 -> 13
+  SD-DAT1  U1-H19  -> X3-8: path 21.40 -> 41.25 mm (+19.86); net copper 34.61 -> 54.85 mm; via sites 5 -> 7
+  SD-DAT2  U1-P17  -> X3-1: path 23.03 -> 36.48 mm (+13.45); net copper 24.24 -> 37.69 mm; via sites 4 -> 4
+  SD-DAT3  U1-W16  -> X3-2: path 21.37 -> 32.59 mm (+11.22); net copper 21.70 -> 33.00 mm; via sites 5 -> 5
+  SD-CMD   U1-V16  -> X3-3: path 21.90 -> 33.84 mm (+11.94); net copper 30.22 -> 42.24 mm; via sites 8 -> 9
+  SD-CLK   U1-V17  -> X3-5: path 24.05 -> 40.42 mm (+16.36); net copper 24.32 -> 40.87 mm; via sites 6 -> 8
+  longest path 45.2 mm = 0.30 ns at 6.7 ps/mm; spread 12.6 mm = 85 ps
+  SD-CMD: R35 branch kept (44 of 45 old SD-CMD tracks unchanged; junction stack at (37.645, 12.62) kept)
+== L  laser vias (mark_microvias classes)
+  base 1354, parts 1354, placed 1368 (net +14) -> mark_microvias --expect 1368
+  via kinds base {'through': 109, 'laser': 1354, 'buried': 313} -> placed {'through': 107, 'laser': 1368, 'buried': 315}
+== V  report: card VDD bypass at X3-4
+  C11   pad 2 Top Layer    (47.950, 17.000): 5.64 mm from X3-4 (49.425, 11.555)
+  C3    pad 2 Bottom Layer (36.950, 12.080): 12.49 mm from X3-4 (49.425, 11.555)
+  C12   pad 2 Bottom Layer (36.630, 7.230): 13.51 mm from X3-4 (49.425, 11.555)
+  C4    pad 2 Bottom Layer (35.800, 12.080): 13.64 mm from X3-4 (49.425, 11.555)
+  X3-4 path: in-pad ['L5--Bot laser at (49.425, 11.555)'] -> L5-VCC3V3 plane (L5 sits one 0.1-class dielectric from the Bottom, GND L2 return); nearest cap reaches the same plane through its own via
+  C3 today: ['2 VCC3V3 (36.95, 12.08)', '1 GND (36.95, 10.78)'], 12.49 mm from X3-4
+  within r 2.5 of X3-4 on the Bottom: X3 body [38.35, 5.48, 49.8, 17.43] covers x <= 49.80; east of it only the 0.50 mm strip to the edge, which holds X3's own contact tails (copper to x 50.30)
+  Top side: the X5 STEMMA QT body [46.05, 6.7, 50.3, 12.7] covers X3-4's own footprint on Top
+  C0402 land measured from C11 (= C3 turned 90): pads 0.70 along x 0.90 across at pitch 1.30 (extent 2.00 x 0.90), body 1.00 x 0.50; site clearance 0.10 to Top bodies, pads, tracks and via lands
+  Top-side C0402 sites (0.025 grid, 2 orientations) inside r 2.5 of X3-4: 657 clear of Top bodies and pads, 0 also clear of Top tracks and Top-land vias
+    no free site: the 657 body/pad-clear sites (x 48.225..49.500, y 13.655..14.055) are all blocked by {'via GND (48.275, 14.125)': 657}; the closest to fitting is (49.500, 13.655) horizontal, 2.10 mm from X3-4: 0.051 to via GND (48.275, 14.125) (needs 0.10), 0.105 to X5 pad
+    R2 report site (49.425, 13.505) horizontal, re-measured with the real land: 0.000 to X5 pad; 0.052 to via GND (48.275, 14.125) -> REJECTED
+
+GATES_X3: PASS (0 failures)
+exit 0
+## 12b CONTROL: gates_x3.py judging the untouched base board as if it were the saved result (expect FAIL: keep-outs,
+##     plan copper missing, SD-ANALOG at the old X3-2/X3-3, SD-CMD length)
+exit 1 (control: expect 1)
+  FAIL keep-out long: track FLASH-D00 Bottom (40.150,7.000)-(45.700,12.525)
+  FAIL keep-out small: via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35
+  FAIL the judged model lacks plan copper (0/28 vias, 0/92 tracks)
+  FAIL SD-ANALOG 0.092 < 0.30 on Bottom Layer: X3-3 (SD-CMD) / via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35
+  FAIL SD-ANALOG 0.219 < 0.30 on Bottom Layer: X3-2 (SD-DAT3) / via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35
+  FAIL SD-CMD path 21.9 mm is not about 34 mm
+GATES_X3: FAIL (6 failures)
+
+## 13 laser count: the SAVED board through mark_microvias.py's own parser (read-only) = model_base; placed = expect N
+saved board asar_feather.PcbDoc: 1354 laser candidates (0 still regular, 1354 already microvia)
+  Top -> L2-GND          396
+  L4-SIG -> L5-VCC3V3    302
+  L2-GND -> L3-SIG       325
+  L5-VCC3V3 -> Bottom    331
+model_base   1354  {('Bottom Layer', 'L5-VCC3V3'): 331, ('L4-SIG', 'L5-VCC3V3'): 302, ('L2-GND', 'L3-SIG'): 325, ('L2-GND', 'Top Layer'): 396}
+model_placed 1368  {('Bottom Layer', 'L5-VCC3V3'): 336, ('L4-SIG', 'L5-VCC3V3'): 307, ('L2-GND', 'L3-SIG'): 327, ('L2-GND', 'Top Layer'): 398}
+plan: 21 lasers added, 7 removed (R80's laser moves with R80 in the Place script: not a copper change)
+saved board count == model_base count: True; expected after the turn = 1368 (net +14) -> mark_microvias --expect 1368
+LASER COUNT: PASS
+exit 0
+
+## 13b Mechanical-13 bodies of X3 and R80 read from the saved board (olefile), moved with the plan map; X3 = parts.json body_box
+X3 owns 1 body/bodies
+  X3 layer MECHANICAL13 projection 1: saved box 38.0751 5.4300 49.5251 17.3800 -> after the move 38.3499 5.4799 49.7999 17.4299
+  X3 moved body vs parts.json body_box [38.35, 5.48, 49.8, 17.43]: max diff 0.0001 mm (<= 0.005 wanted)
+R80 owns 1 body/bodies
+  R80 layer MECHANICAL13 projection 1: saved box 40.6000 3.4000 41.1000 4.4000 -> after the move 40.6000 3.3000 41.1000 4.3000
+BODY MEASURE: PASS
+exit 0
+
+## 13c Bottom silk: SilkToSolderMask / SilkToSilk 10 mil around X3 and R80, base vs placed (X3/R80 own silk turned/moved)
+Bottom Overlay primitives owned: {'X3': 0, 'R80': 0}; X3 owned texts [('X3', 'Bottom Overlay'), ('DM3D-SF', 'Bottom Overlay'), ('R80', 'Bottom Overlay'), ('33', 'Bottom Overlay')]
+  X3 Components6: layer BOTTOM rot 90.0 NameOn False CommentOn False
+  R80 Components6: layer BOTTOM rot 90.0 NameOn False CommentOn False
+  BASE  : silk-to-mask pairs < 0.254 involving X3/R80: 0 []
+  BASE  : silk-to-silk pairs < 0.254 involving X3/R80 silk: 0 []
+  PLACED: silk-to-mask pairs < 0.254 involving X3/R80: 0 []
+  PLACED: silk-to-silk pairs < 0.254 involving X3/R80 silk: 0 []
+  free Bottom texts within 1.5 mm of an X3/R80 pad (anchor distance): []
+SILK X3: PASS (new silk-to-mask 0, new silk-to-silk 0)
+exit 0
+
+## 13d 3D-body ComponentClearance (Rules6 rules, plan view, same side) for X3 and R80: base vs placed
+BASE   X3/R80 3D-body gaps < 1.0 mm (same side): [(0.8751, 'X3', 'C3', 0.254)]
+BASE   under the ComponentClearance rule: 0 []
+PLACED X3/R80 3D-body gaps < 1.0 mm (same side): []
+PLACED under the ComponentClearance rule: 0 []
+rules: [(1, ['JP3'], ['JP4'], 0.1), (2, ['X2'], 'All', 0.05), (3, ['C165'], ['R117'], 0.15), (4, ['C166'], ['R118'], 0.15), (5, ['R1'], ['R34'], 0.15), (6, 'All', 'All', 0.254)]
+BODY3D CLEAR: PASS
+exit 0
+
+## 14 emit_scripts.py (AsarX3Place_R3, FeatherCopper_X3Rot_R3, AsarX3Keepout_R3) and pas_check_x3.py, then a CONTROL
+##    run with 10 seeded defects (expect FAIL), incl. the R2 Var-interface ViaCount pattern and an un-Nil-guarded move
+wrote tools/AsarX3Place_R3.pas + .PrjScr
+FeatherCopper_X3Rot_R3.pas: 28 vias, 92 tracks, 11 nets 
+patched tools/FeatherCopper_X3Rot_R3.pas: Chr(92) guard on DM_FullPath + Brd.FileName, X3Placed precondition, header
+wrote tools/AsarX3Keepout_R3.pas + .PrjScr
+exit 0
+== corpus: 16 proven scripts, 358 bare / 93 member identifiers
+== corpus signatures: Var parameter types ['boolean', 'double', 'string']; function result types ['boolean', 'double', 'integer', 'ipcb_arc', 'ipcb_board', 'ipcb_component', 'ipcb_net', 'ipcb_pad', 'ipcb_track', 'string']
+
+== 1/2. identifiers and scopes
+  AsarX3Place_R3.pas           15 routines, 6 globals, 104 params+locals; 136 bare + 42 member identifiers, unknown 0/0; Begin/Try 38 = End 38
+  FeatherCopper_X3Rot_R3.pas   6 routines, 1 globals, 41 params+locals; 96 bare + 39 member identifiers, unknown 0/0; Begin/Try 32 = End 32
+  AsarX3Keepout_R3.pas         13 routines, 3 globals, 80 params+locals; 115 bare + 48 member identifiers, unknown 0/0; Begin/Try 37 = End 37
+
+== 3. guards and hygiene
+  AsarX3Place_R3.pas           TargetPath 1 (Chr(92) 1, path 1); guards DM_FullPath 1, FileName 1
+  FeatherCopper_X3Rot_R3.pas   TargetPath 1 (Chr(92) 1, path 1); guards DM_FullPath 1, FileName 1
+  AsarX3Keepout_R3.pas         TargetPath 1 (Chr(92) 1, path 1); guards DM_FullPath 1, FileName 1
+  x3_rot scripts in tools/: ['AsarX3Keepout_R3.PrjScr', 'AsarX3Keepout_R3.pas', 'AsarX3Place_R3.PrjScr', 'AsarX3Place_R3.pas', 'FeatherCopper_X3Rot_R3.PrjScr', 'FeatherCopper_X3Rot_R3.pas']
+
+== 4a. place script vs parts.json and bodies_measured.json
+  32 PadOk lines (16 FROM @0.002, 16 TO @0.001) all = parts.json; PreComp 2; Place 2; laser move; bodies FROM/TO 4
+
+== 4b. copper script vs plan.json
+  28 V lines, 92 T lines, 22 Kill.Add(K), 14 hit := True (plan add 28/92, remove 22/14)
+  vias equal, tracks equal, track removals equal, via removals equal; X3Placed targets = parts.json; re-run guard via [('42.2500', '9.3250')]
+
+== 4c. keep-out script vs keepouts.json
+  2 boxes = keepouts.json; Bottom fills, IsKeepout; X3 own pads exempt; via test HighLayer = eBottomLayer; pre-check 0.0800 mm
+
+== 5. board facts (models)
+  model_base: 22 rip tracks each found exactly once, 14 rip-via lines hit 14 vias -> OK
+  model_parts: 22 rip tracks each found exactly once, 14 rip-via lines hit 14 vias -> OK
+  re-run guard via (42.2500, 9.3250) = first plan via off a ripped site ('FLASH-D00', 42.25, 9.325); vias there after PlaceX3Turn: 0
+  long [42.5, 7.805, 44.6, 16.405]: nearest Bottom copper 0.804 (via GND (41.575, 16.725)); 0 object(s) under the pre-check; X3 own pads nearest [(0.602, 'X3-G2'), (1.8, 'X3-B')]
+  small [38.3, 10.855, 40.4, 13.455]: nearest Bottom copper 0.505 (via SD-CMD (37.645, 12.620)); 0 object(s) under the pre-check; X3 own pads nearest [(2.9, 'X3-B'), (3.592, 'X3-G2')]
+
+PAS CHECK X3: PASS (0 failures)
+exit 0
+exit 1 (control: expect 1)
+14
+PAS CHECK X3: FAIL (14 failures)
+0b5c4fd294c59ae623a5429f90bd3372 *../../AsarX3Place_R3.pas
+dac1b4326dc7ce79cc3367566251b01f *../../AsarX3Place_R3.PrjScr
+abc72806b02010507c877834c5e26ebd *../../FeatherCopper_X3Rot_R3.pas
+21de5ec0d2bca820ad2dbdd55c5d9b4a *../../FeatherCopper_X3Rot_R3.PrjScr
+0b7763fad41a10b753d2c12c77b7fdc4 *../../AsarX3Keepout_R3.pas
+4bcebc90fb0064f0f9ba6893fb61de7d *../../AsarX3Keepout_R3.PrjScr
+
+## 14a CONTROL: the superseded R2 place script (work/superseded_R2, review F1) through the signature gate: expect the
+##     Var IPCB_Via finding (exit 0 = finding present)
+R2 Var interface parameters: [('ViaCount', 'Found', 'ipcb_via')]
+exit 0 (control: expect 0)
+
+## 14b post_apply.py SELF-TEST on model_placed + comps_after (proves the post-apply runner; after the Altium apply it
+##     runs on the saved board extract + comps_from_board output instead)
+exit 0
+POST_APPLY: PASS []
+
+## 15 board untouched by this run
+d341acbe4150a2edb4f8f946449a4aa2 *../../../Asar_feather.PrjPcb/asar_feather.PcbDoc

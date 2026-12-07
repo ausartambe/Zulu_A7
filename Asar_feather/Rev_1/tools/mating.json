@@ -1,0 +1,79 @@
+{
+ "_note": "Connector mating table for tools/mating_gate.py (Asar Feather, 2026-12-06; ported from Zulu_A7_Fab_B/Rev_2/tools/mating.json of 2026-12-03). Rev-independent: Asar Rev 1 and Rev 2 use the same footprints, so this file serves both. One entry per connector FOOTPRINT, in the footprint's own frame: mm, y up, viewed from the component side (the Altium library view; on the board this is the board frame for a top-side part at rotation 0). The gate fits each placed part to its 'anchors' (pad number -> pad centre in this frame) by least squares, so rotation and the bottom-side mirror come from the pads themselves; a fit residual over 0.02 mm means the footprint on the board is not the one described here, and the gate fails. kind 'edge': 'face' is the outermost body line on the mating side (a segment), 'dir' the unit direction the mating card/plug is withdrawn along, 'face_out' the allowed [min, max] distance from the board outline to the face measured along 'dir' (negative = face inside the board, positive = overhanging the edge); 'grip' is the outermost point the user pulls (the inserted card end, the plug's wire end) and how far past the board edge it must stand. 'body' boxes [x0, y0, x1, y1, z0, z1] are the connector body on its mating side (z above that board surface); 'envelope' boxes are the space the mating card/plug, its travel and the user's fingers need on that side (the gate clips them to the board outline's box and tests them against every other part's pads and bodies). Sources: the drawings in Datasheet/ (Hirose DM3 catalogue p.9, JST PH catalogue). Every anchor below was checked against the footprints read from Rev_2 asar_feather.PcbDoc (saved 2026-12-06, X3 DM3D-SF Bottom rot 270, X4 JST-S2B-PH-SM4-TB Top rot 0) on 2026-12-06: largest fit residual 0.0001 mm (X3; X4 0.0000). Rev 1 copy (2026-12-06): every anchor re-checked against the footprints read from Rev_1 asar_feather.PcbDoc (MD5 296763a9, saved 2026-12-06 21:14:04, X3 DM3D-SF Bottom rot 270 at origin (44.075, 11.455), X4 JST-S2B-PH-SM4-TB Top rot 0): per-anchor misfit at most 0.00011 mm (X3 1/8/A/G1/G3 0.00004/0.00004/0.00011/0.00006/0.00011; X4 1/2/MP1/MP2 0.00000), and the X1/X2/X5 exemptions match the Rev 1 board (X1 Top rot 0, X2 Top rot 0, X5 Top rot 90); until the review below, that sentence was the only difference between the Rev 1 and Rev 2 files. 2026-12-06 review (Rev 1 first, after its release; ported to Rev 2 the same night): 'pad_edge_min' added (tools/mating_gate.py checks every pad of a gated edge connector against it) and the X3 / X4 face_out windows closed at -0.90 / -0.50 instead of 0.00, with the notes beside them. Since that port the Rev 1 and Rev 2 files are byte-identical, this note included; on Rev 2's board (MD5 e9c20db0) X3's nearest pad is 0.50 mm and X4's 0.36 mm inside the outline and X4's face 0.56 mm inside the north edge, as on Rev 1's.",
+ "connector_refs": "^(X|J|P|CN|USB)[0-9]+$",
+ "_connector_refs_note": "a part whose designator matches this and that has neither a footprint entry nor an exemption here fails the gate (unmodelled connector)",
+ "pad_edge_min": 0.30,
+ "_pad_edge_min_note": "2026-12-06 review (Rev 1): every pad of a gated edge connector (kind 'edge') must lie at least this far inside the board outline, measured from the pad's copper box; the face_out windows alone used to end at 0.00 and passed a connector whose own pads reached or crossed the routed edge, and the Asar DRC has no board-outline clearance rule. 0.30 mm is the smallest pad-to-edge distance these packages already state to PCBWay (X5's tabs, fabrication notes PANEL); on this board X3's contact tails are 0.50 mm and X4's tabs 0.36 mm inside. PCBWay's own routed-edge minimum is not on record (docs/x4_jst_entry.md)",
+ "edge_words": {"W": "left", "E": "right", "N": "top", "S": "bottom"},
+ "_edge_words_note": "the words the assembly notes use for the board edges in top view: left = micro-USB end (x 0), right = the opposite short edge (x 50.8), top = y 22.86 (X4), bottom = y 0",
+ "exempt": {
+  "X1": {
+   "pattern": "AMPHENOL-10118193-0001LF", "side": "Top", "rot": 0,
+   "part": "Amphenol 10118193-0001LF micro-USB-B",
+   "date": "2026-12-04",
+   "reason": "no Amphenol 10118193 drawing in Datasheet/ yet: dated exemption now, entry later from the manufacturer drawing (owner decision 2026-12-04)"
+  },
+  "X2": {
+   "pattern": "FEATHER-28", "side": "Top", "rot": 0,
+   "part": "Feather 16 + 12 pin headers (ship loose, fitted from the bottom)",
+   "date": "2026-12-04",
+   "reason": "no header drawing in Datasheet/ yet: dated exemption now, entry later from the manufacturer drawing (owner decision 2026-12-04)"
+  },
+  "X5": {
+   "pattern": "JST-SM04B-SRSS-TB", "side": "Top", "rot": 90,
+   "part": "JST SM04B-SRSS-TB STEMMA QT side-entry",
+   "date": "2026-12-04",
+   "reason": "no JST SM04B-SRSS-TB drawing in Datasheet/ yet: dated exemption now, entry later from the manufacturer drawing (owner decision 2026-12-04)"
+  }
+ },
+ "_exempt_note": "owner decision 2026-12-04 (tools/route/x3_rot/design_2026-12-04.json owner_decisions_2026_12_04.mating_gate): X3 and X4 gated strictly, X1/X2/X5 exempt with a date until their entries are drawn from manufacturer drawings. Each exemption holds only for the footprint, side and rotation given; the gate prints it as EXEMPT on every run and fails when the board no longer matches it. An exempt part still blocks the other connectors' cards and plugs with its body-gate body (tools/body_check.py).",
+ "footprints": {
+  "DM3D-SF": {
+   "part": "Hirose DM3D-SF microSD, push-pull",
+   "kind": "edge",
+   "what": "microSD card",
+   "opening": "card opening",
+   "source": "Datasheet/DM3AT-SF-PEJM5.pdf (Hirose DM3 catalogue) PDF page 9 'DM3D, Push-Pull (no ejection mechanism)': body 11.95 x 11.45 x 1.55, contacts #1..#8 on the card-mouth edge, (15.8) CARD FULLY INSERTED from the rear edge, card centre (6) from the right edge and (4.5) from #8; footprint DM3D-SF on asar_feather.PcbDoc (the same frame as Fab B's): mouth -Y (pads 1-8 at y -5.35, pin 1 at +X), body x +-5.975, y +-5.725 (tools/body_mech.json X3)",
+   "anchors": {"1": [3.20, -5.35], "8": [-4.50, -5.35], "A": [5.60, 5.45], "G1": [-5.70, -5.225], "G3": [6.00, 3.025]},
+   "body": [
+    [-5.975, -5.725, 5.975, 5.725, 0.0, 1.55]
+   ],
+   "face": [[-5.975, -5.725], [5.975, -5.725]],
+   "_face_note": "the card-mouth edge of the body; the contact tails stick out 0.50 past it, so with 0.40 copper-to-edge the mouth cannot sit closer than ~0.9 mm to the edge (Asar: mouth 1.00, tails 0.50 inside). 2026-12-06 review: the 0.40 here is the x3_rot plans' own edge rule for X3's copper (tools/route/x3_rot/README.md: Rev 1 'new copper at least 0.40 mm from the routed edge', Rev 2 'new via lands >= 0.40, new tracks >= 0.30'); it came from Fab B, where 0.40 is the copper-to-V-score figure, and this edge is routed, never V-scored",
+   "dir": [0, -1],
+   "face_out": [-1.35, -0.90],
+   "_face_out_note": "the mouth at most 1.35 mm inside the edge, so the inserted card end stands the 3.0 mm grip past it, and at least 0.90 mm inside it (tails 0.50 + the 0.40 above). 2026-12-06 review: the window used to end at 0.00 (face flush with the edge), so a socket whose contact tails reached or crossed the routed outline passed (was [-1.35, 0.00])",
+   "grip": {"point": [0.0, -10.075], "min_out": 3.00, "what": "an inserted card end"},
+   "_grip_note": "push-pull: a fully inserted card stands 15.8 - 11.45 = 4.35 mm out of the mouth and is pulled out by that end; ~3 mm finger margin past the board edge",
+   "envelope": [
+    {"what": "card 11.0 x 15.0 fully inserted (inner end 0.8 from the rear edge, outer end 15.8 from it)", "box": [-5.50, -10.075, 5.50, 4.925, 0.0, 1.55]},
+    {"what": "card pulled free (inner end out of the mouth) + 3 mm finger margin", "box": [-6.50, -23.725, 6.50, -10.075, 0.0, 12.0]}
+   ]
+  },
+  "JST-S2B-PH-SM4-TB": {
+   "part": "JST S2B-PH-SM4-TB side-entry",
+   "kind": "edge",
+   "what": "PHR-2 plug",
+   "opening": "plug opening",
+   "source": "Datasheet/JST_B2B_PH_SM4_TB_LF_SN_ePH.pdf: p.1 'SM4 type, Side entry type' (end face of the wafer on the mating side 0.2 inside the solder-tab pads' outer edge; side view 7.6 header depth, (9.6) with the plug: the PHR plug stands 2.0 out of the face), p.2 table B = 7.9 (2 circuits), height 5.5; PHR-2 B = 5.8; footprint JST-S2B-PH-SM4-TB on asar_feather.PcbDoc: pins 1/2 (1.0 x 3.5) at y -4.25 (pin 1 at +X), MP1/MP2 (1.50 x 3.40) at y 1.50 (MP1 at -X); housing and legs as tools/body_mech.json X4 (x +-3.95, y -4.60..3.00). This is Fab B's land pattern drawn turned 180 deg about another origin, with MP1/MP2 named the other way round",
+   "anchors": {"1": [1.0, -4.25], "2": [-1.0, -4.25], "MP1": [-3.35, 1.50], "MP2": [3.35, 1.50]},
+   "body": [
+    [-3.95, -3.00, 3.95, 3.00, 0.0, 5.5],
+    [-3.95, -4.60, -3.15, -3.00, 0.0, 5.5],
+    [3.15, -4.60, 3.95, -3.00, 0.0, 5.5]
+   ],
+   "body_what": ["housing", "housing leg -X", "housing leg +X"],
+   "face": [[-3.95, 3.00], [3.95, 3.00]],
+   "_face_note": "the wafer's end face on the mating side, 0.20 inside the MP pads' outer edge (y 3.20)",
+   "dir": [0, 1],
+   "face_out": [-1.00, -0.50],
+   "_face_out_note": "2026-12-06 review: at least 0.50 mm inside the edge = the MP tabs' 0.20 past the face + pad_edge_min 0.30 (was [-1.00, 0.00], which passed tabs at or past the routed outline). The reviewer's [-1.00, -0.60] (tabs + 0.40) is not used: it fails this board, whose face is 0.56 mm inside (tabs 0.36 mm, docs/x4_jst_entry.md)",
+   "grip": {"point": [0.0, 5.00], "min_out": 0.00, "what": "the plug's wire end"},
+   "_grip_note": "the PHR-2 housing stands 2.0 out of the face; its wire end must reach the board edge so the wires leave the board",
+   "envelope": [
+    {"what": "PHR-2 plug (5.8 wide) 2.0 out of the face", "box": [-2.90, 3.00, 2.90, 5.00, 0.0, 5.5]},
+    {"what": "wires and fingers, 3 mm past the plug, 1 mm either side", "box": [-3.90, 5.00, 3.90, 8.00, 0.0, 10.0]}
+   ]
+  }
+ }
+}

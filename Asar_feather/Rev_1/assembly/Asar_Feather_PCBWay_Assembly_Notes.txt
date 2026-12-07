@@ -1,8 +1,8 @@
 ASAR FEATHER - PCBWAY ASSEMBLY NOTES
 *** PROVISIONAL RELEASE - NOT FOR PRODUCTION UNTIL CONFIRMED ***
-Release date: 2026-12-02
+Release date: 2026-12-06
 Source: untracked working copy (the PCB SHA-256 below identifies it)
-PCB SHA-256: B44C8440ADD0417407D91A24133CB875997864318F9C493BD780E2F30AEC7A30
+PCB SHA-256: DACF7E909A6AF0D85B6FA096B966D0ED207F9AD7A8F921AE3FC40C806F11A508
 
 PROVISIONAL STATUS
 This release is provisional. You answered our enquiry about laser via-in-pad
@@ -22,16 +22,16 @@ A. Via-in-pad on U1 (0.5 mm BGA, 238 round lands of 0.25 mm): 258 laser microvia
    Top-L2 0.15/0.30, 4 Top-L2 0.10/0.25). All filled with copper and capped flat.
 B. 0.10 mm laser microvias (0.25 mm land), lasered at 0.10 mm through the 0.1016 mm
    outer and 0.071 mm inner prepregs: 417 in all, 159 not on a U1 ball (52 of them
-   under U1). Other lasers 0.15 / 0.30 mm: 949. Totals: 1366 lasers, 313 buried L3-L4,
-   110 through vias (0.20 / 0.35 mm).
+   under U1). Other lasers 0.15 / 0.30 mm: 963. Totals: 1380 lasers, 316 buried L3-L4,
+   109 through vias (0.20 / 0.35 mm).
 C. 3/3 mil on all six layers: 0.0762 mm tracks; smallest track-to-copper gap 0.0784
    mm; one 0.0762 mm track passes between two U1 lands on Top, with the mask opening
    1:1 on the lands.
-D. Via-in-pad on other parts: 345 laser via-to-pad contacts on SMD pads of other parts
-   (306 0.15 mm, 39 0.1 mm hole), filled and capped. No through via (0.20 / 0.35 mm)
+D. Via-in-pad on other parts: 347 laser via-to-pad contacts on SMD pads of other parts
+   (308 0.15 mm, 39 0.1 mm hole), filled and capped. No through via (0.20 / 0.35 mm)
    is in or touches an SMD pad: all through vias are tented, not plugged (fabrication
    notes Q8).
-E. Stacking: 284 Top-L2 lasers stacked on L2-L3, 140 L2-L3 and 107 L4-L5 lasers on
+E. Stacking: 285 Top-L2 lasers stacked on L2-L3, 141 L2-L3 and 107 L4-L5 lasers on
    buried vias, 63 L2-to-L5 columns (5 running Top to Bottom); no mechanical L2-L5
    drill.
 F. Mechanical vias as drawn (buried 0.15 / 0.27 mm, through 0.20 / 0.35 mm), not
@@ -44,10 +44,17 @@ G. Plane webs: the L2 ground plane keeps copper strips of about 0.09 mm between
    strip below your minimum.
 If any of A-G changes, this assembly release is re-issued.
 
-CHANGES FROM THE 2026-11-28 RELEASE
-Parts were moved away from the four mounting holes, so that screws, washers and
-spacers do not sit on copper or parts. The BOM is unchanged (same lines, part
-numbers and quantities). In the CPL and the drawings:
+CHANGES FROM THE 2026-12-02 RELEASE
+The bottom-side microSD socket X3 is turned 180 degrees: its card opening now faces
+the right board edge (in the 2026-12-02 release it faced into the board). R80 (bottom
+side) moved 0.10 mm south to make room. The BOM is unchanged (same lines, part numbers
+and quantities), and so are the side counts. In the CPL and the drawings (Mid X, Mid
+Y, Layer, Rotation):
+- X3: 44.0750, 11.4299, Bottom, 270 (was 43.8000, 11.4299, Bottom, 90).
+- R80: 40.8500, 3.8000, Bottom, 90 (was 40.8500, 3.9000, Bottom, 90).
+Against the 2026-11-28 release, the 2026-12-02 changes also apply: parts were
+moved away from the four mounting holes, so that screws, washers and spacers
+do not sit on copper or parts:
 - R80 and R82 (0402 resistors) moved from the top to the bottom side: 48 top and 130
   bottom fitted designators (were 50 and 128).
 - R136 is turned to 180 degrees and U10 to 90 degrees.
@@ -56,7 +63,7 @@ Please use only this release's CPL and drawings.
 
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
-- PCB: Asar_Feather_PCBWay_Fabrication_2026-12-02_PROVISIONAL.zip
+- PCB: Asar_Feather_PCBWay_Fabrication_2026-12-06_PROVISIONAL.zip
   (Gerbers incl. the GTP/GBP paste layers, drill files and
   Asar_Feather_PCBWay_FAB_NOTES.txt),
   ordered as "HDI (Buried/blind vias)" per Asar_Feather_PCBWay_FAB_NOTES.txt.
@@ -84,7 +91,10 @@ RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)
   "XC7A35T-2CPG236I, FT2232HQ-REEL, AS4C32M16SB-7BIN, W25Q128JVPIQ,
   LTC3556EUFD#PBF: moisture sensitive, follow the MSL label, bake if floor life
   is exceeded. XC7A35T-2CPG236I (0.5 mm BGA) and AS4C32M16SB-7BIN
-  (0.8 mm FBGA): X-ray every board."
+  (0.8 mm FBGA): X-ray every board. DM3D-SF (X3, bottom side): peak 250 C maximum and
+  230 C minimum, about 50 s in the soldering zone, preheat 150-200 C for 90-120 s, 2
+  reflow cycles maximum. X3: do not wash (no immersion, spray or ultrasonic
+  cleaning)."
 - Do you accept alternatives/substitutes made in China = No.
 - Number of X-ray test = the number of boards ordered (U1 and U3 on every
   board); please confirm what this field counts.
@@ -112,7 +122,7 @@ finished 1.60 +/- 0.16 mm on the stack you agreed for the earlier Zulu A7 HDI or
 
 VIA-IN-PAD AND ASSEMBLY
 Via-in-pad is used throughout this board, by design (see PROVISIONAL STATUS A and D):
-- Mask openings on pads expose 292 via lands on the top side and 219 on the bottom
+- Mask openings on pads expose 292 via lands on the top side and 221 on the bottom
   (fabrication census). Every laser microvia in a pad must be copper-filled and capped
   flat (no through via is in a pad; through vias are tented), so that no via wicks
   solder or traps flux. Please confirm the dimple/planarity you guarantee on the
@@ -127,20 +137,24 @@ approval before production. Constraints for your proposal:
 - The outline has 2.54 mm corner radii and four 2.50 mm non-plated holes (X2's corner
   holes), so the board edge needs routing; tabs or V-cut where you advise.
 - X1 (micro-USB B) overhangs the left short edge by 0.70 mm (flange 1.30 mm)
-  between y 7.3 and 15.6 mm, and X5 (STEMMA QT) faces the right short edge:
-  keep both connector mouths clear of rails, tabs and break-off residue (a
-  routed gap of at least 2 mm along X1).
-- No tab or V-cut on the right short edge between y 15.5 and 20.3 mm: C11, an
-  0402 ceramic capacitor, sits 1.20 mm inside it with its long axis perpendicular
-  to the edge (flex-crack risk at a break-off point).
+  between y 7.3 and 15.6 mm: keep its mouth clear of rails, tabs and break-off
+  residue (a routed gap of at least 2 mm along X1).
+- No tab, rail, mouse bite or V-cut anywhere on the right short edge (x = 50.80, y
+  2.54 to 20.32 mm, between the corner radii), and leave it smooth: the card opening
+  of the bottom-side microSD socket X3 faces it, 1.00 mm inside it, with X3's contact
+  tails 0.50 mm inside it (a break-off or V-cut there flexes their joints), and a card
+  stands 3.35 mm past it once inserted; the mouth of the STEMMA QT connector X5 (top
+  side) faces it too, its pads 0.30 mm inside it; and C11, an 0402 ceramic capacitor
+  (top side), sits 1.20 mm inside it with its long axis perpendicular to the edge
+  (flex-crack risk at a break-off point).
 - No tab or rail on the left short edge from y 7.3 mm to the corner at y 20.3 mm:
   the ceramic capacitors C168 (0603) and C161 (0402, both bottom side) sit 0.95 and
   1.65 mm inside it, both with their long axis perpendicular to the edge (flex-crack
   risk at a break-off point).
 - Parts whose pad copper is within 1.0 mm of a straight edge: X5 0.30 mm from the
   right edge; L1 0.31 mm from the top edge; X4 0.36 mm from the top edge; R115 0.49 mm
-  from the top edge; X1 0.50 mm from the left edge; C165 0.59 mm from the top edge;
-  C80 0.66 mm from the top edge; X3 0.78 mm from the right edge; C168 0.95 mm from the
+  from the top edge; X3 0.50 mm from the right edge; X1 0.50 mm from the left edge;
+  C165 0.59 mm from the top edge; C80 0.66 mm from the top edge; C168 0.95 mm from the
   left edge. Confirm the depanelizer and support fixture cannot touch them.
 - X2's 28 header holes run along both long edges: no tab residue over them.
 - Depanel with a supported cutter, not by hand-snapping.
@@ -185,6 +199,15 @@ SPECIAL COMPONENT INSTRUCTIONS
   out against tombstoning. Most exposed: 0201: C38, C111, C117, C119, C120,
   C121, C122, C133-C138, C155, C157, C158, C159; 0402: C3-C7, C161, R80,
   R82; 0603: C168.
+- X3 (DM3D-SF, bottom side) is rated peak 250 C maximum and 230 C minimum, about 50 s
+  in the soldering zone, preheat 150-200 C for 90-120 s, 2 reflow cycles maximum
+  (datasheet). On the bottom side it goes through both reflows, which uses up its
+  rating: set both profiles within it, measured at X3; no third reflow pass and no
+  hot-air rework at or near X3 (ask us first if X3 or a part beside it needs rework).
+- X3 (DM3D-SF) must not be washed: no immersion, in-line spray or ultrasonic cleaning
+  of boards with X3 fitted, and no cleaning solution into its card slot (Hirose,
+  Precautions 1: do not immerse or clean the entire connector with cleaning
+  solutions). If flux has to be removed near X3, clean its solder joints locally only.
 - X1 (Amphenol ICC 10118193-0001LF, micro-USB B receptacle, top side): the
   mouth overhangs the left (USB) board edge by 0.70 mm and the
   flange by 1.30 mm; the maker's PCB-end line is on the board edge. Please
@@ -213,11 +236,15 @@ SPECIAL COMPONENT INSTRUCTIONS
 - X5 (SM04B-SRSS-TB(LF)(SN), STEMMA QT, top side): the mouth faces the right board
   edge. Pin 1 (GND) is the south contact; check against the top drawing.
 - X4 (JST S2B-PH-SM4-TB(LF)(SN), side entry, top side): it lies flat with the mouth
-  facing the top board edge (the edge with the BAT / EN / USB header
-  pins); the two fixing tabs sit at that edge. Pin 1 (the east contact) is
-  battery positive, pin 2 is GND.
-- X3 (Hirose DM3D-SF microSD, bottom side): per our placement record the card opening
-  faces the right board edge; please check it against the bottom drawing.
+  facing the top board edge (the edge with the BAT / EN / USB header pins); the two
+  fixing tabs sit at that edge. Pin 1 (the east contact) is battery positive, pin 2 is
+  GND.
+- X3 (Hirose DM3D-SF microSD, push-pull, bottom side): the card opening faces the
+  right board edge (top view; the left side of the mirrored bottom drawing). Its mouth
+  is 1.00 mm and its contact tails 0.50 mm inside that edge; a fully inserted card
+  stands 3.35 mm past it. Contact 1 (SD-DAT2) is at the south end. CPL: Bottom,
+  rotation 270; align the part to its pads, and check the opening on the first
+  article.
 - U2 (FT2232HQ-REEL, QFN-64), U4 (W25Q128JVPIQ, WSON-8) and U10
   (93LC46BT-I/MNY, TDFN-8): their exposed-pad lands have no net; the paste
   layer prints them 1:1. Please apply your windowpane reduction.
@@ -284,7 +311,12 @@ Before releasing the order, please confirm in writing:
 - the HDI fabrication quote, with turnkey assembly on the same order;
 - filling/capping of every laser via in a pad (no through via is in a pad);
 - the panel drawing and rail fiducials;
+- that both reflow profiles, measured at X3, stay within X3's rating (peak 250 C
+  maximum and 230 C minimum, about 50 s in the soldering zone, preheat 150-200 C for
+  90-120 s, 2 cycles), with no third pass and no hot-air rework at or near X3;
 - your bottom-side CPL rotation convention;
+- X3's card opening toward the right board edge (CPL Bottom, rotation 270) in your CAM
+  and on the first article;
 - authorized sourcing for U1 and U2, and any lines with no stock;
 - pin-in-paste of X1's two shell legs (or the hand-soldering fallback); X2
   holes left empty, X2 headers bought and shipped loose with each board;

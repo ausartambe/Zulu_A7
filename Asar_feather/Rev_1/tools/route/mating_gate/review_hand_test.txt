@@ -1,0 +1,15 @@
+board Asar_feather.PrjPcb/asar_feather.PcbDoc
+== saved board 296763a9 dump -> 0 fail
+  X3 ok=True side=Bottom board_side=Bottom fit=0.0001 mirror=8.7606 dir=east
+  X4 ok=True side=Top board_side=Top fit=0.0 mirror=6.7 dir=north
+X4 pins after mirror: {'1': [9.8, 15.05], '2': [11.8, 15.05], 'MP1': [14.15, 20.8], 'MP2': [7.45, 20.8]}
+== X4 mirror-image land pattern -> 1 fail
+  X3 ok=True side=Bottom board_side=Bottom fit=0.0001 mirror=8.7606 dir=east
+  X4 ok=False side=None board_side=Top fit=0.0 mirror=6.7 dir=None
+  FAIL X4 (JST-S2B-PH-SM4-TB): its pads fit the mating.json footprint mirrored, as a Bottom-side part, but the board has it on the Top side: the land pattern is the mirror image of the one tools/mating.json describes (pin order reversed) or the part is on the wrong s
+pad 4 local [-0.1, -5.35]
+== DM3D-SF anchors {1, 4, 8} -> 1 fail
+  X3 ok=False side=None board_side=Bottom fit=0.0 mirror=0.0 dir=None
+  X4 ok=True side=Top board_side=Top fit=0.0 mirror=6.7 dir=north
+  FAIL X3 (DM3D-SF): anchor pads 1, 4, 8 fit the land pattern and its mirror image alike (residual 0.0000 mm, mirror image 0.0000 mm; need 0.20 mm between them): add an anchor to tools/mating.json that fixes the handedness
+ALL HAND TESTS PASS

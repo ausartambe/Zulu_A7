@@ -1,5 +1,5 @@
 {
- "_note": "Connector body outlines for body_check.py, as offsets from the part pad extent on its own side (x0, y0, x1, y1 added to the pad extent), board frame, as placed on board c4bf0b71 (2026-11-19): X1 Amphenol 10118193-0001LF rot 0 (shell from drawing 10118193 Rev D: front face 0.70 outside the PCB END line on the board edge, rear 4.35 inside (5.05 +-0.30 deep, so 4.65 at maximum), 7.50 wide (scaled; +-0.20 general tolerance) -- the footprint's Mechanical 3 outline uses the 6.90 mouth opening and is too narrow; the flange is off the board), X3 DM3D-SF bottom rot 90 (Mechanical 3), X4 S2B-PH-SM4-TB rot 0 (Mechanical 3: housing plus the two legs either side of the signal-pad notch), X5 SM04B-SRSS-TB rot 90 (its silk side lines y 6.70/12.70 and front line x 50.30; 4.25 mm deep per the JST drawing). Re-derive if any of these parts rotates or flips. The gate fails if a part's layer / rot / pattern here no longer match the board (body_check.mech_mismatch).",
+ "_note": "Connector body outlines for body_check.py, as offsets from the part pad extent on its own side (x0, y0, x1, y1 added to the pad extent), board frame, as placed on board c4bf0b71 (2026-11-19): X1 Amphenol 10118193-0001LF rot 0 (shell from drawing 10118193 Rev D: front face 0.70 outside the PCB END line on the board edge, rear 4.35 inside (5.05 +-0.30 deep, so 4.65 at maximum), 7.50 wide (scaled; +-0.20 general tolerance) -- the footprint's Mechanical 3 outline uses the 6.90 mouth opening and is too narrow; the flange is off the board), X3 DM3D-SF bottom rot 270 (Mechanical 3; re-derived 2026-12-06 when X3 was turned to face the east edge, tools/route/x3_rot), X4 S2B-PH-SM4-TB rot 0 (Mechanical 3: housing plus the two legs either side of the signal-pad notch), X5 SM04B-SRSS-TB rot 90 (its silk side lines y 6.70/12.70 and front line x 50.30; 4.25 mm deep per the JST drawing). Re-derive if any of these parts rotates or flips. The gate fails if a part's layer / rot / pattern here no longer match the board (body_check.mech_mismatch).",
  "X1": {
   "side": "Top",
   "pad_ext": [
@@ -53,35 +53,35 @@
  "X3": {
   "side": "Bottom",
   "pad_ext": [
-   37.575,
+   37.8501,
    5.0549,
-   50.0249,
-   17.8051
+   50.3,
+   17.805
   ],
   "bodies": [
    [
-    38.075,
-    5.43,
-    49.525,
-    17.38
+    38.35,
+    5.48,
+    49.8,
+    17.43
    ]
   ],
   "offs": [
    [
-    0.5001,
-    0.3751,
-    -0.4999,
-    -0.4251
+    0.4999,
+    0.4251,
+    -0.5,
+    -0.375
    ]
   ],
   "off": [
-   0.5001,
-   0.3751,
-   -0.4999,
-   -0.4251
+   0.4999,
+   0.4251,
+   -0.5,
+   -0.375
   ],
   "layer": "BOTTOM",
-  "rot": 90,
+  "rot": 270,
   "pattern": "DM3D-SF"
  },
  "X4": {

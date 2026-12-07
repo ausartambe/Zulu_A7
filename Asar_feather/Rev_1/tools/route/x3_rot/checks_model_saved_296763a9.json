@@ -1,0 +1,240 @@
+{
+ "level1": {
+  "A Bottom": [
+   2.9896,
+   2.54,
+   2.54
+  ],
+  "A Top": [
+   2.6002,
+   3.0513,
+   3.0003
+  ],
+  "B Bottom": [
+   2.704,
+   2.7258,
+   2.7085
+  ],
+  "B Top": [
+   2.745,
+   2.62,
+   2.545
+  ],
+  "C Bottom": [
+   2.5315,
+   2.54,
+   2.54
+  ],
+  "C Top": [
+   2.8001,
+   3.0315,
+   3.0037
+  ],
+  "D Bottom": [
+   2.5318,
+   2.54,
+   2.54
+  ],
+  "D Top": [
+   2.8151,
+   2.6849,
+   2.6154
+  ]
+ },
+ "level1_mask": {
+  "C Bottom": [
+   2.4753,
+   2.4874,
+   "pad X3-G4 GND"
+  ],
+  "D Bottom": [
+   2.5707,
+   2.4877,
+   "pad X3-G1 GND"
+  ]
+ },
+ "hirose": {
+  "HIROSE_LONG": [
+   0.1119,
+   "track FLASH-D00 Bottom Layer w0.0762 (44.750,7.725)-(44.750,9.650)",
+   0.6018
+  ],
+  "HIROSE_SMALL": [
+   0.701,
+   "via FLASH-D02 (40.335,14.331) 0.35/0.20 Top Layer-Bottom Layer",
+   2.8999
+  ]
+ },
+ "clearance_min": 0.1059,
+ "edge": {
+  "copper": 0.5,
+  "via_land": 1.85,
+  "x3_pad": 0.5
+ },
+ "hole_min": 0.3059,
+ "r80_g3_web": 0.1649,
+ "via_land_mask": {
+  "mask_gap": 0.0826,
+  "copper_gap": 0.1302,
+  "pair": "via SD-DAT1 (37.775,6.625) 0.30/0.15 L5-VCC3V3-Bottom Layer vs X3-A opening"
+ },
+ "in_pad_lasers": 8,
+ "sd_analog": {
+  "same_layer_min": 0.3369,
+  "broadside_new": {}
+ },
+ "sd_len": {
+  "SD-CLK": [
+   24.29,
+   40.82
+  ],
+  "SD-CMD": [
+   22.38,
+   34.56
+  ],
+  "SD-DAT0": [
+   28.08,
+   46.61
+  ],
+  "SD-DAT1": [
+   23.05,
+   43.51
+  ],
+  "SD-DAT2": [
+   24.1,
+   37.68
+  ],
+  "SD-DAT3": [
+   21.71,
+   33.05
+  ]
+ },
+ "bypass": {
+  "pin4": [
+   49.425,
+   11.555
+  ],
+  "nearest_caps": [
+   "C11-2 Top (47.950, 17.000) 5.64 mm",
+   "C3-2 Bottom (36.950, 12.080) 12.49 mm",
+   "C12-2 Bottom (36.630, 7.230) 13.51 mm",
+   "C4-2 Bottom (35.800, 12.080) 13.64 mm"
+  ],
+  "plane_run_mm": 6.12,
+  "gnd_plane_run_mm": 2.68,
+  "bodies_near_pin4_centre": [
+   "Top X5 body 0.00 mm",
+   "Bottom X3 body 0.00 mm"
+  ],
+  "c3_within_2p5": {
+   "Top": {
+    "positions": 53765,
+    "free": 660,
+    "tie_only": 1151,
+    "blocked_by": {
+     "body X5": 48149,
+     "copper": 1987,
+     "edge": 725,
+     "mask": 561,
+     "body U4": 532
+    }
+   },
+   "Bottom": {
+    "positions": 53765,
+    "free": 0,
+    "tie_only": 0,
+    "blocked_by": {
+     "body X3": 53765
+    }
+   }
+  },
+  "c3_option": {
+   "free": {
+    "side": "Top",
+    "rot": 90,
+    "centre": [
+     49.5,
+     14.28
+    ],
+    "vcc_pad": [
+     49.5,
+     13.629999999999999
+    ],
+    "vcc_to_pin4": 2.0764,
+    "other_net_copper": 0.18,
+    "mask_web": 0.11,
+    "mask_web_default": 0.08,
+    "body_gap": 1.08,
+    "edge": 0.85,
+    "vcc_vias_at": [
+     49.8,
+     13.629999999999999
+    ],
+    "gnd_via_at": [
+     49.5,
+     14.93
+    ],
+    "l5_run": 2.3,
+    "tie_conflicts": []
+   },
+   "tie": {
+    "side": "Top",
+    "rot": 90,
+    "centre": [
+     48.075,
+     13.805
+    ],
+    "vcc_pad": [
+     48.075,
+     13.155
+    ],
+    "vcc_to_pin4": 2.0934,
+    "other_net_copper": 0.175,
+    "mask_web": 0.105,
+    "mask_web_default": 0.075,
+    "body_gap": 0.605,
+    "edge": 2.275,
+    "vcc_vias_at": [
+     48.075,
+     13.004999999999999
+    ],
+    "gnd_via_at": [
+     48.075,
+     14.455
+    ],
+    "l5_run": 1.62,
+    "tie_conflicts": [
+     "NO-PLUG via GND (48.275,13.750) 0.35/0.20 Top Layer-Bottom Layer"
+    ],
+    "tie_to": [
+     48.275,
+     13.775
+    ],
+    "tie_shift": 0.025,
+    "dogbone": 1.15,
+    "l2_run": 0.71
+   }
+  },
+  "c3_to_u3": [
+   "C3-1 GND -> U3-E3 2.17 mm",
+   "C3-2 VCC3V3 -> U3-E7 2.17 mm"
+  ],
+  "c3_now_mm": 12.49
+ },
+ "vias": {
+  "base": {
+   "through": 110,
+   "laser": 1366,
+   "buried/other": 313
+  },
+  "after": {
+   "laser": 1380,
+   "buried/other": 316,
+   "through": 109
+  },
+  "laser_removed": 7,
+  "laser_added": 21,
+  "microvia_expect": 1380
+ },
+ "fail": []
+}

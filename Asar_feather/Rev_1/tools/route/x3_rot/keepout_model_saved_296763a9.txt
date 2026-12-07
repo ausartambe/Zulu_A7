@@ -1,0 +1,98 @@
+Level 1 keepout, X3 turn on Asar Feather Rev 1. Written by checks.py.
+BEFORE = model_base.json (saved board 8a6e6844) with comps_base.json. AFTER = model_saved_296763a9.json with
+comps_saved_296763a9.json (X3 rot 270, body_mech X3 re-derived). Distances from the hole centre to the object (pads as
+their extent boxes; bodies from body_check.build).
+
+=== Level 1 keepout summary (r from the hole centre; copper = any outer copper, bodies = body_check boxes)
+hole  side    before: copper / body nom / max    after: copper / body nom / max    
+A     Bottom    2.9896 /  2.5400 /  2.5400          2.9896 /  2.5400 /  2.5400   PASS  (pad X2-1 RST#)
+A     Top       2.6002 /  3.0513 /  3.0003          2.6002 /  3.0513 /  3.0003   PASS  (pad LD3-A PWR_PGOODALL)
+B     Bottom    2.7040 /  2.7258 /  2.7085          2.7040 /  2.7258 /  2.7085   PASS  (pad C164-2 PWR_VC3)
+B     Top       2.7450 /  2.6200 /  2.5450          2.7450 /  2.6200 /  2.5450   PASS  (pad U10-5 GND)
+C     Bottom    2.5163 /  2.5400 /  2.5400          2.5315 /  2.5400 /  2.5400   PASS  (pad X3-G4 GND)
+C     Top       2.8001 /  3.0315 /  3.0037          2.8001 /  3.0315 /  3.0037   PASS  (via VCC3V3 (47.775,5.450) 0.30/0.15 Top Layer-L2-GND)
+D     Bottom    2.6202 /  2.5400 /  2.5400          2.5318 /  2.5400 /  2.5400   PASS  (pad X3-G1 GND)
+D     Top       2.8151 /  2.6849 /  2.6154          2.8151 /  2.6849 /  2.6154   PASS  (pad U4-8 VCC3V3)
+information, not a Level 1 item (no copper): SMD pad mask openings reaching inside r 2.50, the bare laminate ring between the copper and the opening edge:
+  hole C Bottom: before 2.4753 (pad X3-B (no net)), after 2.4874 (pad X3-G4 GND)
+  hole D Bottom: before 2.5707 (pad X3-G3 GND), after 2.4877 (pad X3-G1 GND)
+
+--- BEFORE hole A (2.54, 2.54) Top: min copper 2.6002 (pad LD3-A PWR_PGOODALL), min body nominal 3.0513 / max 3.0003
+    2.6002  copper    pad LD3-A PWR_PGOODALL (mask opening 2.5499)
+--- BEFORE hole A (2.54, 2.54) Bottom: min copper 2.9896 (pad X2-1 RST#), min body nominal 2.5400 / max 2.5400
+    2.5400  body max  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+    2.5400  body nom  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+--- BEFORE hole B (2.54, 20.32) Top: min copper 2.7450 (pad U10-5 GND), min body nominal 2.6200 / max 2.5450
+    2.5450  body max  U10 body (2.025,15.625)-(5.175,17.775)
+    2.6200  body nom  U10 body (2.100,15.700)-(5.100,17.700)
+    2.7450  copper    pad U10-5 GND (mask opening 2.6950)
+    2.7704  copper    via GND (2.000,17.450) 0.30/0.15 Top Layer-L2-GND
+--- BEFORE hole B (2.54, 20.32) Bottom: min copper 2.7040 (pad C164-2 PWR_VC3), min body nominal 2.7258 / max 2.7085
+    2.7040  copper    pad C164-2 PWR_VC3 (mask opening 2.6488)
+    2.7085  body max  C164 body (5.210,19.235)-(5.540,19.865)
+    2.7258  body nom  C164 body (5.225,19.250)-(5.525,19.850)
+    2.7266  copper    pad C161-1 GND (mask opening 2.6737)
+    2.7507  copper    pad C161-2 PWR_CLPROG (mask opening 2.6942)
+    2.8153  copper    via PWR_VC3 (5.450,19.750) 0.30/0.15 L5-VCC3V3-Bottom Layer
+    2.8382  copper    pad C164-1 PWR_FB3 (mask opening 2.7749)
+    2.8450  body max  C161 body (2.075,16.825)-(3.225,17.475)
+--- BEFORE hole C (48.26, 2.54) Top: min copper 2.8001 (via VCC3V3 (47.775,5.450) 0.30/0.15 Top Layer-L2-GND), min body nominal 3.0315 / max 3.0037
+    2.8001  copper    via VCC3V3 (47.775,5.450) 0.30/0.15 Top Layer-L2-GND
+    2.8100  copper    pad R81-1 VCC3V3 (mask opening 2.7600)
+    2.8534  copper    pad BTN-4 N$BTN (mask opening 2.7866)
+--- BEFORE hole C (48.26, 2.54) Bottom: min copper 2.5163 (pad X3-B (no net)), min body nominal 2.5400 / max 2.5400
+    2.5163  copper    pad X3-B (no net) (mask opening 2.4753)
+    2.5400  body max  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+    2.5400  body nom  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+    2.8473  copper    pad X3-G2 GND (mask opening 2.7933)
+    2.8900  body max  X3 body (38.075,5.430)-(49.525,17.380)
+    2.8900  body nom  X3 body (38.075,5.430)-(49.525,17.380)
+--- BEFORE hole D (48.26, 20.32) Top: min copper 2.8151 (pad U4-8 VCC3V3), min body nominal 2.6849 / max 2.6154
+    2.6154  body max  U4 body (40.700,13.050)-(46.800,18.150)
+    2.6849  body nom  U4 body (40.750,13.100)-(46.750,18.100)
+    2.8151  copper    pad U4-8 VCC3V3 (mask opening 2.7491)
+    2.8700  copper    pad C11-2 VCC3V3 (mask opening 2.8200)
+--- BEFORE hole D (48.26, 20.32) Bottom: min copper 2.6202 (pad X3-G3 GND), min body nominal 2.5400 / max 2.5400
+    2.5400  body max  X2[17-28] body (15.240,20.320)-(45.720,22.860)
+    2.5400  body nom  X2[17-28] body (15.240,20.320)-(45.720,22.860)
+    2.6202  copper    pad X3-G3 GND (mask opening 2.5707)
+    2.8233  copper    pad X3-A (no net) (mask opening 2.7806)
+--- AFTER hole A (2.54, 2.54) Top: min copper 2.6002 (pad LD3-A PWR_PGOODALL), min body nominal 3.0513 / max 3.0003
+    2.6002  copper    pad LD3-A PWR_PGOODALL (mask opening 2.5499)
+--- AFTER hole A (2.54, 2.54) Bottom: min copper 2.9896 (pad X2-1 RST#), min body nominal 2.5400 / max 2.5400
+    2.5400  body max  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+    2.5400  body nom  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+--- AFTER hole B (2.54, 20.32) Top: min copper 2.7450 (pad U10-5 GND), min body nominal 2.6200 / max 2.5450
+    2.5450  body max  U10 body (2.025,15.625)-(5.175,17.775)
+    2.6200  body nom  U10 body (2.100,15.700)-(5.100,17.700)
+    2.7450  copper    pad U10-5 GND (mask opening 2.6950)
+    2.7704  copper    via GND (2.000,17.450) 0.30/0.15 Top Layer-L2-GND
+--- AFTER hole B (2.54, 20.32) Bottom: min copper 2.7040 (pad C164-2 PWR_VC3), min body nominal 2.7258 / max 2.7085
+    2.7040  copper    pad C164-2 PWR_VC3 (mask opening 2.6488)
+    2.7085  body max  C164 body (5.210,19.235)-(5.540,19.865)
+    2.7258  body nom  C164 body (5.225,19.250)-(5.525,19.850)
+    2.7266  copper    pad C161-1 GND (mask opening 2.6737)
+    2.7507  copper    pad C161-2 PWR_CLPROG (mask opening 2.6942)
+    2.8153  copper    via PWR_VC3 (5.450,19.750) 0.30/0.15 L5-VCC3V3-Bottom Layer
+    2.8382  copper    pad C164-1 PWR_FB3 (mask opening 2.7749)
+    2.8450  body max  C161 body (2.075,16.825)-(3.225,17.475)
+--- AFTER hole C (48.26, 2.54) Top: min copper 2.8001 (via VCC3V3 (47.775,5.450) 0.30/0.15 Top Layer-L2-GND), min body nominal 3.0315 / max 3.0037
+    2.8001  copper    via VCC3V3 (47.775,5.450) 0.30/0.15 Top Layer-L2-GND
+    2.8100  copper    pad R81-1 VCC3V3 (mask opening 2.7600)
+    2.8534  copper    pad BTN-4 N$BTN (mask opening 2.7866)
+--- AFTER hole C (48.26, 2.54) Bottom: min copper 2.5315 (pad X3-G4 GND), min body nominal 2.5400 / max 2.5400
+    2.5315  copper    pad X3-G4 GND (mask opening 2.4874)
+    2.5400  body max  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+    2.5400  body nom  X2[1-16] body (5.080,0.000)-(45.720,2.540)
+    2.6747  copper    track GND Bottom Layer w0.2 (45.575,5.155)-(48.750,5.350)
+--- AFTER hole D (48.26, 20.32) Top: min copper 2.8151 (pad U4-8 VCC3V3), min body nominal 2.6849 / max 2.6154
+    2.6154  body max  U4 body (40.700,13.050)-(46.800,18.150)
+    2.6849  body nom  U4 body (40.750,13.100)-(46.750,18.100)
+    2.8151  copper    pad U4-8 VCC3V3 (mask opening 2.7491)
+    2.8700  copper    pad C11-2 VCC3V3 (mask opening 2.8200)
+--- AFTER hole D (48.26, 20.32) Bottom: min copper 2.5318 (pad X3-G1 GND), min body nominal 2.5400 / max 2.5400
+    2.5318  copper    pad X3-G1 GND (mask opening 2.4877)
+    2.5400  body max  X2[17-28] body (15.240,20.320)-(45.720,22.860)
+    2.5400  body nom  X2[17-28] body (15.240,20.320)-(45.720,22.860)
+    2.8901  body max  X3 body (38.350,5.480)-(49.800,17.430)
+    2.8901  body nom  X3 body (38.350,5.480)-(49.800,17.430)

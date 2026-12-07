@@ -9,5 +9,7 @@ Project Outputs for */
 # pre-edit copies (mark_microvias.py backups, hand backups); git history replaces them
 *.pre-microvia*
 backups/
+# board copies under tools/route (2026-12-07, as Rev 2): e.g. the x3_rot post-apply re-read copy in work/scratch
+tools/route/**/*.PcbDoc
 # local secrets (2026-12-03): the token digests of tools/route/mount_fix/release_check/leak_scan.py; never commit
 leak_scan_secrets.sha256

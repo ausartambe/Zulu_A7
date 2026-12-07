@@ -1,0 +1,30 @@
+== corpus: 19 proven scripts (16 Rev_1/tools, 3 Fab B Rev_2), 373 bare / 94 member identifiers
+== CONTROL run: 7 seeded defects, expect FAIL with >= 7 failures
+
+== 1/2. identifiers and scopes
+  FAIL AsarX3Place_R1.pas: identifiers neither declared nor in the proven corpus: ['nbadd']
+  AsarX3Place_R1.pas           14 routines, 5 globals, 82 params+locals; 124 bare + 41 member identifiers, unknown 1/0; Begin/Try/Case 34 = End 34
+  FAIL FeatherCopper_X3Rot_R1.pas PlaceX3Rot_R1: duplicate names (case-insensitive) ['hit']
+  FeatherCopper_X3Rot_R1.pas   10 routines, 1 globals, 54 params+locals; 105 bare + 39 member identifiers, unknown 0/0; Begin/Try/Case 32 = End 32
+  FAIL AsarX3Keepout_R1.pas: member names not used in the proven corpus: ['iskeepoutt']
+  AsarX3Keepout_R1.pas         14 routines, 3 globals, 81 params+locals; 114 bare + 48 member identifiers, unknown 0/1; Begin/Try/Case 37 = End 37
+
+== 3. guards
+  FAIL AsarX3Place_R1.pas mentions Rev_2
+  AsarX3Place_R1.pas           TargetPath 0 (Chr(92) 1), DM_FullPath 1, Brd.FileName 1, X3PlaceR1: GuardBoard 1 + Nil exit 1, X3Placed 0, literal Pos guards 0
+  FAIL AsarX3Place_R1.pas: guard structure differs
+  FAIL FeatherCopper_X3Rot_R1.pas contains a backslash (the path must be built with Chr(92))
+  FeatherCopper_X3Rot_R1.pas   TargetPath 1 (Chr(92) 0), DM_FullPath 1, Brd.FileName 1, PlaceX3Rot_R1: GuardBoard 1 + Nil exit 1, X3Placed 1, literal Pos guards 0
+  FAIL FeatherCopper_X3Rot_R1.pas: guard structure differs
+  AsarX3Keepout_R1.pas         TargetPath 1 (Chr(92) 1), DM_FullPath 1, Brd.FileName 1, X3KeepoutR1: GuardBoard 1 + Nil exit 1, X3Placed 1, literal Pos guards 0
+
+== 4. content
+  copper: 28 V, 91 T, 10 track keys, 12 via keys; plan add 28/91, remove 10/12
+  copper script vs plan.json: vias equal, tracks equal, track removals equal, via removals equal; guard via GND (48.2750, 13.7500)
+  FAIL AsarX3Place_R1 FROM X3-1: script (38.459961, 14.604873), parts.json (38.449961, 14.604873)
+  placement script vs parts.json: 2 parts, 32 FROM/TO pad checks, 1 differ; Place lines 2; body boxes FROM [38.075, 5.43, 49.525, 17.38] TO [38.35, 5.4799, 49.8, 17.4299]; R80 laser 4 checks + 1 modify
+  FAIL keep-out boxes differ from keepouts.json: [('1', 'HIROSE_LONG', '42.510000', '7.805000', '44.600000', '16.405000'), ('2', 'HIROSE_SMALL', '38.300000', '10.855000', '40.400000', '13.455000')] vs [('1', 'HIROSE_LONG', '42.500000', '7.805000', '44.600000', '16.405000'), ('2', 'HIROSE_SMALL', '38.300000', '10.855000', '40.400000', '13.455000')]
+  FAIL AsarX3Keepout_R1: "F.IsKeepout := True;" missing
+  keep-out script vs keepouts.json: 2 boxes DIFFER; Bottom, IsKeepout, X3 own-pad exemption present
+
+PAS CHECK: FAIL (10 failures)

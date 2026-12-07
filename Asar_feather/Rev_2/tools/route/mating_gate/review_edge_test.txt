@@ -1,0 +1,56 @@
+board Asar_feather.PrjPcb/asar_feather.PcbDoc pad_edge_min 0.3 X3 window [-1.35, -0.9] X4 window [-1.0, -0.5]
+== saved board e9c20db0 dump, new table -> 0 fail
+  X3 ok=True face_out=[-1.0, -1.0] pad_edge=[0.5, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+== X3 shifted (0.90, 0.00), OLD table -> 0 fail
+  X3 ok=True face_out=[-0.1, -0.1] pad_edge=[-0.4, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+== X3 shifted (0.90, 0.00), NEW table -> 2 fail
+  X3 ok=False face_out=[-0.1, -0.1] pad_edge=[-0.4, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+  FAIL X3 (DM3D-SF): mating face -0.10..-0.10 mm from the east edge (allowed -1.35..-0.90; <0 = inside the board)
+  FAIL X3 (DM3D-SF): pad 1 copper is 0.40 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+== X3 shifted (0.90, 0.00), old windows + pad_edge_min -> 1 fail
+  X3 ok=False face_out=[-0.1, -0.1] pad_edge=[-0.4, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+  FAIL X3 (DM3D-SF): pad 1 copper is 0.40 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+== X3 shifted (0.95, 0.00), OLD table -> 0 fail
+  X3 ok=True face_out=[-0.05, -0.05] pad_edge=[-0.45, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+== X3 shifted (0.95, 0.00), NEW table -> 2 fail
+  X3 ok=False face_out=[-0.05, -0.05] pad_edge=[-0.45, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+  FAIL X3 (DM3D-SF): mating face -0.05..-0.05 mm from the east edge (allowed -1.35..-0.90; <0 = inside the board)
+  FAIL X3 (DM3D-SF): pad 1 copper is 0.45 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+== X3 shifted (0.95, 0.00), old windows + pad_edge_min -> 1 fail
+  X3 ok=False face_out=[-0.05, -0.05] pad_edge=[-0.45, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+  FAIL X3 (DM3D-SF): pad 1 copper is 0.45 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+== X4 shifted (0.00, 0.55), OLD table -> 0 fail
+  X3 ok=True face_out=[-1.0, -1.0] pad_edge=[0.5, '1']
+  X4 ok=True face_out=[-0.01, -0.01] pad_edge=[-0.19, 'MP1']
+== X4 shifted (0.00, 0.55), NEW table -> 2 fail
+  X3 ok=True face_out=[-1.0, -1.0] pad_edge=[0.5, '1']
+  X4 ok=False face_out=[-0.01, -0.01] pad_edge=[-0.19, 'MP1']
+  FAIL X4 (JST-S2B-PH-SM4-TB): mating face -0.01..-0.01 mm from the north edge (allowed -1.00..-0.50; <0 = inside the board)
+  FAIL X4 (JST-S2B-PH-SM4-TB): pad MP1 copper is 0.19 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+== X4 shifted (0.00, 0.55), old windows + pad_edge_min -> 1 fail
+  X3 ok=True face_out=[-1.0, -1.0] pad_edge=[0.5, '1']
+  X4 ok=False face_out=[-0.01, -0.01] pad_edge=[-0.19, 'MP1']
+  FAIL X4 (JST-S2B-PH-SM4-TB): pad MP1 copper is 0.19 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+== X3 shifted (0.09, 0.00), NEW table -> 0 fail
+  X3 ok=True face_out=[-0.91, -0.91] pad_edge=[0.41, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+== X4 shifted (0.00, 0.05), NEW table -> 0 fail
+  X3 ok=True face_out=[-1.0, -1.0] pad_edge=[0.5, '1']
+  X4 ok=True face_out=[-0.51, -0.51] pad_edge=[0.31, 'MP1']
+== X3 shifted (0.12, 0.00), NEW table -> 1 fail
+  X3 ok=False face_out=[-0.88, -0.88] pad_edge=[0.38, '1']
+  X4 ok=True face_out=[-0.56, -0.56] pad_edge=[0.36, 'MP1']
+  FAIL X3 (DM3D-SF): mating face -0.88..-0.88 mm from the east edge (allowed -1.35..-0.90; <0 = inside the board)
+== X4 shifted (0.00, 0.08), NEW table -> 2 fail
+  X3 ok=True face_out=[-1.0, -1.0] pad_edge=[0.5, '1']
+  X4 ok=False face_out=[-0.48, -0.48] pad_edge=[0.28, 'MP1']
+  FAIL X4 (JST-S2B-PH-SM4-TB): mating face -0.48..-0.48 mm from the north edge (allowed -1.00..-0.50; <0 = inside the board)
+  FAIL X4 (JST-S2B-PH-SM4-TB): pad MP1 copper is 0.28 mm inside the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+ALL EDGE TESTS PASS

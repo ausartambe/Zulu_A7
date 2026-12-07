@@ -5,18 +5,32 @@ Asar A7 Feather PCBWay fabrication ZIP.
     python tools/package_fabrication_release.py
 
 Adapted from Zulu_A7_Fab_B/tools/package_fabrication_release.py.  The expected
-drill counts below are the Altium export of 2026-12-02 18:28:53
-(asar_feather.DRR / .LDP: NPTH clearance of 2026-12-01, docs/npth_fix.md, and the
-Level 1 mounting-hole keepout, tools/route/mount_fix/README.md);
+drill counts below are the Altium export of 2026-12-06 21:20:11
+(asar_feather.DRR / .LDP: NPTH clearance of 2026-12-01, docs/npth_fix.md, the
+Level 1 mounting-hole keepout, tools/route/mount_fix/README.md, and X3 turned to
+face the right board edge, docs/x3_rotation.md; the 2026-12-02 export was
+18:28:53);
 every other figure in the notes is measured from the
 PcbDoc, the drill files and the mask Gerbers by tools/fab_facts.py (and, for the
 non-plated hole pad gap, the offset-drill census and the edge distances of the
-PANEL note, by this script) at run time,
+PANEL note, by this script; X3's card-mouth distance by tools/mating_gate.py) at
+run time,
 except the release-history sentences (the "replaces" paragraph with its "was"
 figures and Q8's "earlier releases" figure), which describe the pinned board and
-are updated by hand.
+are updated by hand. 2026-12-06 review: the 2026-12-02 figures among them
+(change entry (3)'s "was" values and the fixed text of entry (2)) are pinned in
+WAS_2026_12_02 and re-read from the superseded board and fab_facts.json in
+backups/ by check_was_2026_12_02() before anything is written.
 The script never regenerates CAM outputs and never touches Altium; it fails if
-any input is missing, empty, older than the PcbDoc, or does not match.
+any input is missing, empty, older than the PcbDoc (the one pinned DRC run of
+DRC_BEFORE_SAVE excepted), or does not match.
+
+MATING GATE (2026-12-06, ported from Zulu_A7_Fab_B 2026-12-03 through Asar Rev 2):
+main() runs tools/mating_gate.py right after the body gate; a connector whose
+mating face is not at a board edge pointing out of the board (the 2026-12-02
+board's X3 card mouth faced west, into the board), or whose card/plug envelope
+overlaps another part, stops the package before anything is written
+(docs/x3_rotation.md).
 
 The release is PROVISIONAL until PCBWay confirms the notes on this data
 (docs/pcbway_vip_enquiry.md, the follow-up in docs/pcbway_vip_reply_2026-11-16.md,
@@ -26,8 +40,10 @@ limits, docs/npth_fix.md, and Q2's outer prepreg is still open).
 
 import argparse
 import csv
+import datetime
 import hashlib
 import io
+import json
 import math
 import os
 import re
@@ -47,10 +63,16 @@ PCB = os.path.join(PROJECT, "asar_feather.PcbDoc")
 DRC = os.path.join(OUTPUTS, "Design Rule Check - asar_feather.drc")
 DEFAULT_NOTE = os.path.join(FABRICATION, "Asar_Feather_PCBWay_FAB_NOTES.txt")
 DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_VIA_IN_PAD.csv")
-# 2026-12-02: asar_feather.PcbDoc with the Level 1 mounting-hole keepout (tools/route/mount_fix/README.md, the Rev 2
+# 2026-12-06: asar_feather.PcbDoc with X3 (Hirose DM3D-SF, Bottom) turned rot 90 -> 270 at (44.075, 11.455) so that
+# its card opening faces the right board edge, R80 0.10 mm south with its in-pad laser, the X3 fan-in re-routed and
+# Hirose's two no-trace areas as Bottom keep-outs (docs/x3_rotation.md, tools/route/x3_rot/README.md: 10 tracks / 12
+# vias removed, 91 / 28 added), 1380 microvias marked and verified, batch DRC 0/0 at 21:13:08 (36 rules, Component
+# Clearance) on the reopened board, then saved 2026-12-06 21:14:04 (see DRC_BEFORE_SAVE). Before it, the 2026-12-02
+# release board:
+# asar_feather.PcbDoc with the Level 1 mounting-hole keepout (tools/route/mount_fix/README.md, the Rev 2
 # plan ported: 11 parts moved, R80/R82 to the Bottom, 82 tracks / 42 vias removed, 52 / 37 added), 1366 microvias
 # marked and verified, saved 2026-12-02 15:16:10, batch DRC 0/0 at 18:26:24 (36 rules, Component Clearance) on the
-# saved board. Before it: the NPTH clearance fix to PCBWay's limits (docs/npth_fix.md: Clearance_NPTH_Track 0.25 mm
+# saved board (SHA-256 B44C8440...0AEC7A30, MD5 8a6e6844). Before it: the NPTH clearance fix to PCBWay's limits (docs/npth_fix.md: Clearance_NPTH_Track 0.25 mm
 # incl. pads, Clearance_Plane_NPTH 0.40 mm, R80 and C168 moved 0.04 mm), saved 2026-12-01 13:48:28 (MD5 f1c7daee),
 # never released. Before it, the 2026-11-28 release board:
 # asar_feather.PcbDoc with the Top silkscreen labels DONE (above LD5) and RXTX (west of LD6) at 0.8 / 0.15 mm
@@ -74,10 +96,20 @@ DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_VIA_IN_PAD.csv")
 #  X4 side-entry conversion 2026-11-16 15:31:03: SHA-256 2029B59E...6BA, MD5 5a39625c;
 #  NPTH clearance fix 2026-11-16 09:32:36: SHA-256 0B547312...98D3, MD5 f8dba4ec;
 #  2026-11-11 release: SHA-256 4A9A9714...BBA1D, MD5 d22906e1; 2026-11-11 15:16 save: MD5 e214e57b)
-EXPECTED_PCB_SHA256 = "B44C8440ADD0417407D91A24133CB875997864318F9C493BD780E2F30AEC7A30"
-EXPECTED_PCB_MD5 = "8a6e68443195326cb2e2740386b22199"
+EXPECTED_PCB_SHA256 = "DACF7E909A6AF0D85B6FA096B966D0ED207F9AD7A8F921AE3FC40C806F11A508"   # 2026-12-02: B44C8440...0AEC7A30
+EXPECTED_PCB_MD5 = "296763a971ef03fac0e2caeac021bec1"   # 2026-12-02: 8a6e68443195326cb2e2740386b22199
 REVISION = "Asar A7 Feather"
-RELEASE_DATE = "2026-12-02"
+RELEASE_DATE = "2026-12-06"   # 2026-12-02 before the X3 turn
+# 2026-12-06: the release DRC ran on the board reopened after mark_microvias and before Altium's final save
+# (tools/route/x3_rot/README.md "Altium run order" step 10: reopen, DRC, save), so its report is older than the
+# PcbDoc: stamp 9:13:08 PM, 56 s before the 21:14:04 save; file times 21:13:09.513 / 21:14:04.045, 54.5 s. Only this
+# pinned run may predate the PcbDoc, by at most DRC_BEFORE_SAVE_S. The Altium History copy of the file it ran on
+# (History ~(85), MD5 b78c96c6, the mark_microvias output of 21:12:50) has the saved board's pads, tracks and vias
+# (route_model of it is byte-identical to tools/route/x3_rot/model_saved_296763a9.json; compare_saved MATCH 848 / 4964
+# / 1805; docs/release_2026-12-06.md).
+# Ported from Rev 2 (2026-12-02); the Rev 1 release of 2026-12-02 did not need it (its DRC ran after the last save).
+DRC_BEFORE_SAVE = ("12/6/2026", "9:13:08 PM")
+DRC_BEFORE_SAVE_S = 180
 DEFAULT_ARCHIVE = os.path.join(FABRICATION, "Asar_Feather_PCBWay_Fabrication_%s_PROVISIONAL.zip" % RELEASE_DATE)
 # order/quote numbers never go into a packaged file name or the note (public repo). The number itself stays out of
 # this file: SHA-256 of each order number, matched against every token that looks like a PCBWay order number
@@ -103,7 +135,10 @@ BASE = "asar_feather"
 OUTLINE = (0.0, 0.0, 50.80, 22.86)  # GM profile, mm
 CORNER_R = 2.54
 GERBER_EXTENSIONS = ["GTL", "G1", "G2", "G3", "G4", "GBL", "GTS", "GBS", "GTO", "GBO", "GTP", "GBP", "GM"]
-# file suffix -> {tool: (diameter mm, hits)}, from asar_feather.DRR 2026-12-02 18:28:53 (Level 1 mounting-hole
+# file suffix -> {tool: (diameter mm, hits)}, from asar_feather.DRR 2026-12-06 21:20:11 (X3 turned to face the right
+# edge, docs/x3_rotation.md: through 110 -> 109, buried L3-L4 313 -> 316, Top-L2 0.15 219 -> 220, L2-L3 0.15 200 ->
+# 201, L4-L5 0.15 241 -> 247, L5-Bot 0.15 289 -> 295; the 0.10 tools unchanged; non-plated and slot files
+# byte-identical to 2026-12-02). Before: asar_feather.DRR 2026-12-02 18:28:53 (Level 1 mounting-hole
 # keepout: through 110 (count unchanged, seven re-placed), buried L3-L4 315 -> 313, Top-L2 177/224 -> 180/219, L2-L3
 # 125/205 -> 128/200, L4-L5 64/242 -> 64/241, L5-Bot 46/286 -> 45/289; the NPTH fix of 2026-12-01 changed no count).
 # Before: asar_feather.DRR 2026-11-27 15:52:40 (DONE / UART LED port,
@@ -114,18 +149,18 @@ GERBER_EXTENSIONS = ["GTL", "G1", "G2", "G3", "G4", "GBL", "GTS", "GBS", "GTO", 
 # block, docs/jtag_block.md: through 155 -> 153, buried L3-L4 252 -> 254, Top-L2 0.15 209 -> 210, L2-L3 0.15
 # 173 -> 174, L4-L5 0.15 197 -> 199, L5-Bot 0.15 241 -> 243)
 EXPECTED_DRILLS = {
-    "RoundHoles-Plated.TXT": {"03": (0.20, 110), "05": (1.00, 28)},
+    "RoundHoles-Plated.TXT": {"03": (0.20, 109), "05": (1.00, 28)},
     "RoundHoles-NonPlated.TXT": {"06": (2.50, 4)},
     "SlotHoles-Plated.TXT": {"04": (0.50, 2)},
-    "RoundHoles-Plated.TX3": {"02": (0.15, 313)},
-    "RoundHoles-Plated.TX6": {"01": (0.10, 180), "02": (0.15, 219)},
-    "RoundHoles-Plated.TX7": {"01": (0.10, 128), "02": (0.15, 200)},
-    "RoundHoles-Plated.TX9": {"01": (0.10, 64), "02": (0.15, 241)},
-    "RoundHoles-Plated.TX10": {"01": (0.10, 45), "02": (0.15, 289)},
+    "RoundHoles-Plated.TX3": {"02": (0.15, 316)},
+    "RoundHoles-Plated.TX6": {"01": (0.10, 180), "02": (0.15, 220)},
+    "RoundHoles-Plated.TX7": {"01": (0.10, 128), "02": (0.15, 201)},
+    "RoundHoles-Plated.TX9": {"01": (0.10, 64), "02": (0.15, 247)},
+    "RoundHoles-Plated.TX10": {"01": (0.10, 45), "02": (0.15, 295)},
 }
 FILE_TYPE = {"RoundHoles-NonPlated.TXT": "NON_PLATED"}
 MICROVIA_FILES = ("RoundHoles-Plated.TX6", "RoundHoles-Plated.TX7", "RoundHoles-Plated.TX9", "RoundHoles-Plated.TX10")
-EXPECTED_MICROVIA_TOTAL = 1366  # mounting-hole keepout; 1369 on the 2026-11-28 and 2026-12-01 boards, 1359 before the 2026-11-27 LED port, 1174 before the 2026-11-23 no-plug via plan, 1168 before the 2026-11-21 JTAG block, 1187 before the X1 micro-B conversion, 1176 before the X4 side-entry conversion
+EXPECTED_MICROVIA_TOTAL = 1380  # X3 turn (2026-12-06); 1366 on the 2026-12-02 board (mounting-hole keepout); 1369 on the 2026-11-28 and 2026-12-01 boards, 1359 before the 2026-11-27 LED port, 1174 before the 2026-11-23 no-plug via plan, 1168 before the 2026-11-21 JTAG block, 1187 before the X1 micro-B conversion, 1176 before the X4 side-entry conversion
 EXPECTED_LAYER_MAP = {
     "RoundHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
     "SlotHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
@@ -428,7 +463,26 @@ def site_text(B, x, y):
 # (backups/asar_feather.PcbDoc.pre-mount-fix, MD5 f1c7daee; tools/route/mount_fix/release_check/offset_sites.txt):
 # EE-CS Top-L2 + L2-L3 beside PWR_CLPROG L4-L5 + L5-Bot (hole B), and R82-1's VCC3V3 L5-Bot laser beside the LED0_G
 # Top-L2 + L2-L3 stack (R82 moved to the Bottom). The same two sites as Rev 2 (the plan objects are identical).
-NEW_OFFSET_SITES = [((4.850, 15.950), (4.650, 15.950)), ((37.750, 3.950), (37.925, 4.100))]
+# 2026-12-06 X3 turn: no offset drill pair is new or gone (census of offset_drill_pairs on the saved board against
+# backups/asar_feather.PcbDoc.pre-x3-rot: 245 pairs under 0.24 mm, 45 overlapping, the same pair set before and after;
+# tools/route/x3_rot/release_check/offset_sites.txt), so Q3 names no new site and the two 2026-12-02 sites stay
+# listed, still asserted on the board. (Rev 2's turn added one; Rev 1's router placed its SD-CLK stack elsewhere.)
+NEW_OFFSET_SITES = []
+OFFSET_SITES_2026_12_02 = [((4.850, 15.950), (4.650, 15.950)), ((37.750, 3.950), (37.925, 4.100))]
+OFFSET_PAIRS_2026_12_06 = (245, 45)   # (pairs under 0.24 mm, overlapping): unchanged by the X3 turn
+# 2026-12-06 review: the 2026-12-02 figures that change entry (3) gives as its "was" values, and that entry (2) now
+# carries as fixed text, were typed with nothing checking them. Both entries take them from here, and
+# check_was_2026_12_02() re-reads them, before anything is written, from the superseded data in backups/
+# (git-ignored: checked when the files are there, and the run says which): the 2026-12-02 board itself (MD5 pinned;
+# via counts by span and its pads for the non-plated hole gap) and backups/fab_facts.json.pre-x3-rot (SHA-256
+# pinned; fab_facts.py's output on that board: via-in-pad, four-drill sites, NPTH-to-track and via-land gaps).
+WAS_2026_12_02 = {"laser_total": 1366, "through_total": 110, "buried_total": 313, "four_drill_sites": 58,
+                  "via_in_pad": 505, "np_min": 1.266, "x3_vip": ("1", "2", "3", "4", "7"),
+                  "u10_vip": ("1", "2", "3", "4", "5", "8"), "r80_laser": (40.85, 3.25)}
+WAS_PCB = os.path.join(ROOT, "backups", "asar_feather.PcbDoc.pre-x3-rot")
+WAS_PCB_MD5 = "8a6e68443195326cb2e2740386b22199"
+WAS_FACTS = os.path.join(ROOT, "backups", "fab_facts.json.pre-x3-rot")
+WAS_FACTS_SHA256 = "51F281393E858B6AD633D92A22D9F1739A44B9D73BE8E9F12F548279AD0B3FB2"
 
 
 def edge_gap(B, ref, edge):
@@ -448,6 +502,50 @@ def edge_gap(B, ref, edge):
     if not along:
         raise ValueError("%s has no pads" % ref)
     return best, along
+
+
+def pad_runs(pads):
+    """'1-4 and 7' for ('1', '2', '3', '4', '7'): three or more consecutive numbers as a range (2026-12-06 review)."""
+    n = sorted(int(p) for p in pads)
+    parts, i = [], 0
+    while i < len(n):
+        j = i
+        while j + 1 < len(n) and n[j + 1] == n[j] + 1:
+            j += 1
+        parts += ["%d-%d" % (n[i], n[j])] if j - i >= 2 else [str(v) for v in n[i:j + 1]]
+        i = j + 1
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def check_was_2026_12_02():
+    """2026-12-06 review: WAS_2026_12_02 against the superseded 2026-12-02 data in backups/ (see there)."""
+    if not (os.path.isfile(WAS_PCB) and os.path.isfile(WAS_FACTS)):
+        print("WARNING: backups/%s or backups/%s not found; the 2026-12-02 figures of change entries (2) and (3) "
+              "not re-read" % (os.path.basename(WAS_PCB), os.path.basename(WAS_FACTS)))
+        return
+    if md5(WAS_PCB) != WAS_PCB_MD5 or sha256(WAS_FACTS) != WAS_FACTS_SHA256:
+        raise ValueError("backups/ no longer holds the 2026-12-02 board %s and its fab_facts.json" % WAS_PCB_MD5[:8])
+    W = json.load(open(WAS_FACTS))
+    B = fab_facts.read_board(WAS_PCB)
+    spans = Counter(v["span"] for v in B["vias"])
+    lasers = sum(spans[s] for s in (fab_facts.T12, fab_facts.T23, fab_facts.T45, fab_facts.T56))
+    if (lasers, spans[fab_facts.THRU], spans[fab_facts.T34]) != (W["laser_total"], W["through_total"],
+                                                                  W["buried_total"]):
+        raise ValueError("backups/%s does not describe board %s" % (os.path.basename(WAS_FACTS), WAS_PCB_MD5[:8]))
+    vip = defaultdict(set)
+    for e in W["via_in_pad"]:
+        vip[e["ref"]].add((e["pad"], e["side"], e["span"]))
+    msd = W["stacked"]["max_stack_depth_sites"]
+    got = {"laser_total": lasers, "through_total": spans[fab_facts.THRU], "buried_total": spans[fab_facts.T34],
+           "four_drill_sites": msd.get(4, msd.get("4")), "via_in_pad": W["via_in_pad_summary"]["entries"],
+           "np_min": round(min(W["npth_to_track"]["gap"], W["npth_to_via_land"], npth_pad_gap(B, W)[0]), 3),
+           "x3_vip": tuple(sorted((p for p, s, sp in vip["X3"] if (s, sp) == ("Bottom", "L5-Bot")), key=natural)),
+           "u10_vip": tuple(sorted((p for p, s, sp in vip["U10"] if (s, sp) == ("Top", "Top-L2")), key=natural)),
+           "r80_laser": tuple((e["via_x"], e["via_y"]) for e in W["via_in_pad"] if e["ref"] == "R80")[0]}
+    if (got != WAS_2026_12_02 or len(vip["X3"]) != len(got["x3_vip"]) or len(vip["U10"]) != len(got["u10_vip"])
+            or vip["C161"] or vip["R80"] != {("1", "Bottom", "L5-Bot")} or vip["R82"] != {("1", "Bottom", "L5-Bot")}):
+        raise ValueError("WAS_2026_12_02 %s != the 2026-12-02 data %s" % (WAS_2026_12_02, got))
+    print("WAS_2026_12_02 re-read from backups/ (board %s and its fab_facts.json): %s" % (WAS_PCB_MD5[:8], got))
 
 
 # ---- notes ---------------------------------------------------------------------
@@ -483,7 +581,7 @@ def vtype(e):
     return "%s %.2f/%.2f" % (e["span"], e["hole"], e["land"])
 
 
-def build_notes(F, drc, sha, pcb_md5, csv_name):
+def build_notes(F, drc, sha, pcb_md5, csv_name, mating):
     L = []
     P = L.append
 
@@ -522,13 +620,22 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     if np_min < 0.25:
         raise ValueError("copper %.3f mm from a non-plated hole wall" % np_min)
     offs = offset_drill_pairs(B)
-    new_offs = []
-    for (ax, ay), (bx, by) in NEW_OFFSET_SITES:
-        gaps = [g for g, a, b in offs if {(round(a["x"], 3), round(a["y"], 3)), (round(b["x"], 3), round(b["y"], 3))}
-                == {(ax, ay), (bx, by)}]
-        if not gaps:
-            raise ValueError("offset drill site (%.3f, %.3f) / (%.3f, %.3f) not found" % (ax, ay, bx, by))
-        new_offs.append("%s beside %s, %.3f mm" % (site_text(B, ax, ay), site_text(B, bx, by), min(gaps)))
+    # 2026-12-06: the pair census is pinned (OFFSET_PAIRS_2026_12_06, unchanged by the X3 turn), and Q3 names this
+    # issue's new sites (none) or else the 2026-12-02 ones, each still found on the board
+    census = (len(offs), sum(1 for g, _, _ in offs if g < 0))
+    if census != OFFSET_PAIRS_2026_12_06:
+        raise ValueError("offset drill census changed %s -> %s: re-run tools/route/x3_rot/release_check/"
+                         "offset_sites.py and update NEW_OFFSET_SITES / Q3" % (OFFSET_PAIRS_2026_12_06, census))
+    site_offs = {}
+    for issue, sites in (("new", NEW_OFFSET_SITES), ("2026-12-02", OFFSET_SITES_2026_12_02)):
+        site_offs[issue] = []
+        for (ax, ay), (bx, by) in sites:
+            gaps = [g for g, a, b in offs if {(round(a["x"], 3), round(a["y"], 3)), (round(b["x"], 3), round(b["y"], 3))}
+                    == {(ax, ay), (bx, by)}]
+            if not gaps:
+                raise ValueError("offset drill site (%.3f, %.3f) / (%.3f, %.3f) not found" % (ax, ay, bx, by))
+            site_offs[issue].append("%s beside %s, %.3f mm" % (site_text(B, ax, ay), site_text(B, bx, by), min(gaps)))
+    new_offs = site_offs["new"]
     msd = F["stacked"]["max_stack_depth_sites"]
     four_drill_sites = msd.get(4, msd.get("4"))   # int keys live, str keys in fab_facts.json
     if not four_drill_sites:
@@ -540,15 +647,46 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     vip_by = defaultdict(set)
     for e in F["via_in_pad"]:
         vip_by[e["ref"]].add((e["pad"], e["side"], e["span"]))
-    if ({p for p, _, _ in vip_by["U10"]} != {"1", "2", "3", "4", "5", "8"} or vip_by["C161"]
+    if ({p for p, _, _ in vip_by["U10"]} != set(WAS_2026_12_02["u10_vip"]) or vip_by["C161"]
             or vip_by["R80"] != {("1", "Bottom", "L5-Bot")} or vip_by["R82"] != {("1", "Bottom", "L5-Bot")}):
         raise ValueError("via-in-pad on U10/C161/R80/R82 changed; update change entry (2)")
-    # PANEL: the parts beside the left and right edges
+    # 2026-12-06 X3 turn (as Rev 2): change entry (3) types X3's in-pad laser set (2026-12-02: pads 1-4 and 7) and
+    # R80's 0.10 mm move (2026-12-02 pads (40.85, 3.25) / (40.85, 4.55), CPL Mid Y 3.90; its in-pad laser moved with
+    # pad 1); entry (2) keeps its 2026-12-02 figures as fixed text, and its "now at least 1.266 mm" must stay true.
+    if vip_by["X3"] != {(p, "Bottom", "L5-Bot") for p in ("1", "2", "3", "4", "5", "7", "8")}:
+        raise ValueError("via-in-pad on X3 changed: %s; update change entry (3)" % sorted(vip_by["X3"]))
+    r80 = sorted((p["pad"], p["x"], p["y"], p["layer"]) for p in B["pads"] if p["ref"] == "R80")
+    r80_laser = [(e["via_x"], e["via_y"]) for e in F["via_in_pad"] if e["ref"] == "R80"]
+    if ([(n, l) for n, _, _, l in r80] != [("1", "Bottom"), ("2", "Bottom")]
+            or max(abs(x - 40.85) + abs(y - w) for (_, x, y, _), w in zip(r80, (3.15, 4.45))) > 5e-4
+            or len(r80_laser) != 1 or abs(r80_laser[0][0] - 40.85) + abs(r80_laser[0][1] - 3.15) > 5e-4
+            # 2026-12-06 review: and 0.10 mm south of its 2026-12-02 laser (WAS_2026_12_02, re-read from backups/)
+            or abs(r80_laser[0][0] - WAS_2026_12_02["r80_laser"][0])
+            + abs(WAS_2026_12_02["r80_laser"][1] - 0.10 - r80_laser[0][1]) > 5e-4):
+        raise ValueError("R80 is no longer 0.10 mm south of its 2026-12-02 place with its laser: %s, %s; update "
+                         "change entry (3)" % (r80, r80_laser))
+    if np_min < WAS_2026_12_02["np_min"] - 5e-4:
+        raise ValueError("copper %.3f mm from a non-plated hole wall, below change entry (2)'s %.3f mm"
+                         % (np_min, WAS_2026_12_02["np_min"]))
+    # PANEL: the parts beside the left and right edges. 2026-12-06: the whole right short edge stays free of tabs
+    # (owner decision 2026-12-04): X3's card opening and the side it faces come from the mating gate, the X3 contact
+    # tails, X5 and C11 from their pads. 2026-12-02 check, typed: C11 along the right edge between y 15.5 and 20.3.
+    import mating_gate
+    try:
+        x3_word, x3_gate = mating_gate.opening_edge(mating, "X3")
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+    if x3_gate["edge"] != "E" or x3_gate["edge_span"] != "short" or x3_gate["side"] != "Bottom":
+        raise ValueError("X3 no longer opens toward the right short edge from the Bottom: rewrite entry (3) and PANEL")
+    x3_mouth = -max(x3_gate["face_out"])
+    x3_tails, x3_y = edge_gap(B, "X3", "right")
+    x5, x5_y = edge_gap(B, "X5", "right")
     c11, c11_y = edge_gap(B, "C11", "right")
     c168, c168_y = edge_gap(B, "C168", "left")
     c161, c161_y = edge_gap(B, "C161", "left")
-    if not (15.5 < min(c11_y) <= max(c11_y) < 20.3 and 7.3 < min(c168_y + c161_y) <= max(c168_y + c161_y) < 20.3):
-        raise ValueError("C11 / C168 / C161 left the PANEL note's edge stretches")
+    if not (CORNER_R < min(c11_y + x3_y + x5_y) <= max(c11_y + x3_y + x5_y) < OUTLINE[3] - CORNER_R
+            and 7.3 < min(c168_y + c161_y) <= max(c168_y + c161_y) < 20.3) or not 0 < x3_tails < x3_mouth:
+        raise ValueError("C11 / X3 / X5 / C168 / C161 left the PANEL note's edge stretches")
     for ys in (c11_y, c168_y, c161_y):
         if max(ys) - min(ys) > 0.001:
             raise ValueError("C11 / C168 / C161 no longer perpendicular to the edge")
@@ -581,17 +719,25 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("")
     # 2026-12-02: the 2026-12-01 NPTH fix (never released on its own) and the mounting-hole keepout, against the
     # 2026-11-28 package. The "was" figures are the pinned history of those boards (6169774b, f1c7daee).
-    para("This data set replaces the 2026-11-28 Asar packages; do not mix files of "
-         "different packages. Changes from 2026-11-28:")
+    # 2026-12-06: (3) the X3 turn, against the 2026-12-02 package (board 8a6e6844). 2026-12-02 text: "This data set
+    # replaces the 2026-11-28 Asar packages; do not mix files of different packages. Changes from 2026-11-28:"
+    para("This data set replaces the 2026-12-02 and 2026-11-28 Asar packages; do not "
+         "mix files of different packages. Changes from 2026-11-28 ((1) and (2) were "
+         "in the 2026-12-02 issue, (3) is new):")
     para("(1) Your non-plated hole limits (0.25 mm to traces, 0.4 mm to copper "
          "pours): tracks, vias and pads at least 0.25 mm and the L2/L5 pours 0.40 mm "
          "from the four 2.5 mm holes (Q5); R80 and C168 moved 0.04 mm for it (both "
-         "moved again in (2)).", "  ")
+         "moved again in (2), R80 once more in (3)).", "  ")
     para("(2) A fastener keepout at the four 2.5 mm mounting holes: copper and parts "
          "moved out of a 2.5 mm radius around each hole centre on Top and Bottom, so "
          "that M2.5 heads, washers and spacers (5 mm across) seat on solder mask "
          # 2026-12-02 review (F1/T1): np_min covers tracks, vias and pads only; the L2/L5 pours keep the 0.40 mm
          # Clearance_Plane_NPTH pull-back of (1), asserted in the TRACK AND SPACE rule list
+         # 2026-12-06: the figures of (2) are its 2026-12-02 ones, fixed text (they were measured at run time on the
+         # 2026-12-02 board 8a6e6844: np_min 1.266, lasers 1366, through 110, buried 313, four-drill sites 58,
+         # via-in-pad 505); (3) carries the live counts. np_min >= 1.266 and the U10/R80/R82/C161 sets are asserted
+         # above. 2026-12-06 review: those 2026-12-02 figures come from WAS_2026_12_02 (re-read from backups/ by
+         # check_was_2026_12_02); the "was" figures of (2) stay the pinned 2026-11-28 / 2026-12-01 history.
          "with no copper or part under them. Tracks, vias and pads on every layer are now "
          "at least %.3f mm from a non-plated hole wall (was 0.271 mm after (1), 0.232 mm in "
          "the 2026-11-28 data); the L2/L5 pours stay 0.40 mm from it (Q5). "
@@ -600,17 +746,47 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          "to Bottom (assembly CPL; the BOM is unchanged). Laser microvias 1369 -> %d, "
          "through vias %d (count unchanged, seven re-placed), buried L3-L4 vias 315 "
          "-> %d; sites with four stacked drills 60 -> %d (Q3); via-in-pad contacts "
-         "506 -> %d: U10 now has lasers in pads 1-5 and 8 (was 2-5 and 8), R80-1 "
+         "506 -> %d: U10 now has lasers in pads %s (was 2-5 and 8), R80-1 "
          "and R82-1 now on the Bottom (L5-Bottom), none left in C161, and the LD3, "
          "LD4, LD5 and R136 lasers moved with their pads (VIA-IN-PAD). Two new offset drill sites in different "
          "laminations (Q3). Keep the left board edge free of tabs from y 7.3 mm to "
          "the corner (PANEL)."
-         % (np_min, F["laser_total"], F["through_total"], F["buried_total"], four_drill_sites,
-            F["via_in_pad_summary"]["entries"]), "  ")
-    para("Copper on all six layers, both solder masks, both paste layers, the top "
-         "silkscreen and the plated drill files TXT, TX3, TX6, TX7, TX9 and TX10 "
-         "change; the bottom silkscreen, the non-plated and slot drill files, the "
-         "board outline and the stack-up do not.")
+         % (WAS_2026_12_02["np_min"], WAS_2026_12_02["laser_total"], WAS_2026_12_02["through_total"],
+            WAS_2026_12_02["buried_total"], WAS_2026_12_02["four_drill_sites"], WAS_2026_12_02["via_in_pad"],
+            pad_runs(WAS_2026_12_02["u10_vip"])), "  ")
+    # 2026-12-06: the X3 turn (docs/x3_rotation.md). The 2026-12-02 figures ("1366 ->", "110 ->", ...) are fixed text;
+    # the opening edge and the mouth distance come from the mating gate, the rest is measured. 2026-12-06 review: the
+    # 2026-12-02 figures come from WAS_2026_12_02 (re-read from backups/ by check_was_2026_12_02).
+    para("(3) The microSD socket X3 (Hirose DM3D-SF, bottom side) is turned so that "
+         "its card opening faces the %s board edge; in the 2026-12-02 data it faced "
+         "into the board. The card mouth is now %.2f mm and X3's contact tails %.2f mm "
+         "inside that short edge: keep the whole edge free of tabs, rails and V-cuts "
+         "(PANEL). R80 (bottom side) moved 0.10 mm south for it (assembly CPL; the BOM "
+         "is unchanged). The SD lines and the copper around X3 are re-routed: laser "
+         "microvias %d -> %d, through vias %d -> %d, buried L3-L4 vias %d -> %d; "
+         "sites with four stacked drills %s (Q3); via-in-pad contacts %d -> %d: X3 "
+         "now has L5-Bottom lasers in pads 1-5, 7 and 8 (was %s), and R80-1's "
+         "laser moved with its pad (VIA-IN-PAD). %s"
+         % (x3_word, x3_mouth, x3_tails, WAS_2026_12_02["laser_total"], F["laser_total"],
+            WAS_2026_12_02["through_total"], F["through_total"], WAS_2026_12_02["buried_total"], F["buried_total"],
+            "%d, unchanged" % four_drill_sites if four_drill_sites == WAS_2026_12_02["four_drill_sites"] else
+            "%d -> %d" % (WAS_2026_12_02["four_drill_sites"], four_drill_sites),
+            WAS_2026_12_02["via_in_pad"], F["via_in_pad_summary"]["entries"], pad_runs(WAS_2026_12_02["x3_vip"]),
+            "%d new offset drill site(s) in different laminations (Q3)." % len(new_offs) if new_offs else
+            "No new offset drill site in different laminations (Q3)."), "  ")
+    # 2026-12-06: checked file by file against the 2026-12-02 and 2026-11-28 zips (docs/release_2026-12-06.md, "Checks
+    # run"); "do not change" is about the image: GTS, GTO, GBO, GTP and GM differ from 2026-12-02 only in Altium's
+    # per-export G04 TF.SameCoordinates GUID line. 2026-12-02 text: "Copper on all six layers, both solder masks, both
+    # paste layers, the top silkscreen and the plated drill files TXT, TX3, TX6, TX7, TX9 and TX10 change; the bottom
+    # silkscreen, the non-plated and slot drill files, the board outline and the stack-up do not."
+    para("Against the 2026-12-02 package, copper on all six layers, the bottom "
+         "solder mask, the bottom paste layer and the plated drill files TXT, TX3, "
+         "TX6, TX7, TX9 and TX10 change; the top solder mask, the top paste layer, "
+         "both silkscreens, the non-plated and slot drill files, the board outline "
+         "and the stack-up do not. Against the 2026-11-28 package the top solder "
+         "mask, the top paste layer and the top silkscreen change as well; the bottom "
+         "silkscreen, the non-plated and slot drill files, the board outline and the "
+         "stack-up do not.")
     P("")
     P("ASSUMPTIONS PENDING PCBWAY CONFIRMATION (one per enquiry question)")
     P("")
@@ -685,11 +861,14 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          "with the core between them) are not held to the 0.24 mm hole-to-hole rule "
          "of Q5 and never meet in the board. In plan view %d such pairs come closer "
          "than 0.24 mm edge to edge, %d of them overlapping (by up to %.3f mm: %s over "
-         "%s). New in this issue: %s. Please confirm that your CAM accepts these as "
+         "%s). %s Please confirm that your CAM accepts these as "
          "drawn, as for the stacks above, or say what plan-view spacing you need."
          % (len(offs), sum(1 for g, _, _ in offs if g < 0), -off_min[0],
             site_text(B, off_min[1]["x"], off_min[1]["y"]), site_text(B, off_min[2]["x"], off_min[2]["y"]),
-            "; ".join(new_offs)), "    ")
+            # 2026-12-06: the X3 turn adds no pair (NEW_OFFSET_SITES empty); 2026-12-02 text "New in this issue: %s."
+            "New in this issue: %s." % "; ".join(new_offs) if new_offs else
+            "None is new in this issue (the X3 turn adds none); the two added in the 2026-12-02 issue are %s."
+            % " and ".join(site_offs["2026-12-02"])), "    ")
     P("")
     P("Q4  Mechanical vias built as drawn, lands not enlarged.")
     para("Buried L3-L4: 0.15 mm drill in a 0.27 mm land, %d vias, plus %d in a 0.30 mm "
@@ -997,15 +1176,23 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
          "so the boards must be routed out (tabs/mouse bites), not V-cut through the "
          "corners. The micro-USB receptacle X1 overhangs the left (x = 0) edge by "
          "0.70 mm (body) and 1.30 mm (flange) between y 7.3 and 15.6 mm: keep that "
-         "stretch of edge free of tabs and rails (routed gap, at least 2 mm). No tab or "
-         "V-cut on the right short edge between y 15.5 and 20.3 mm either: the 0402 "
-         "ceramic capacitor C11 sits %.2f mm inside it, perpendicular to the edge. "
+         "stretch of edge free of tabs and rails (routed gap, at least 2 mm). "
+         # 2026-12-06 X3 turn (owner decision 2026-12-04): the whole right short edge, not y 15.5-20.3 only. The
+         # 2026-12-02 text: "No tab or V-cut on the right short edge between y 15.5 and 20.3 mm either: the 0402
+         # ceramic capacitor C11 sits %.2f mm inside it, perpendicular to the edge."
+         "No tab, rail, mouse bite or V-cut anywhere on the %s short edge (x = %.2f, "
+         "y %.2f to %.2f mm, between the corner radii) either: the card opening of the "
+         "bottom-side microSD socket X3 faces it, %.2f mm inside it, with X3's contact "
+         "tails %.2f mm inside it; the pads of the STEMMA QT connector X5 are %.2f mm "
+         "and the 0402 ceramic capacitor C11 %.2f mm inside it, C11 perpendicular to "
+         "the edge. "
          # 2026-12-02: Rev_2/tools/route/mount_fix/holeB/fab_notes_panel_rev1.diff, with the distances measured
          "Keep the rest of the left edge free too: no tab or rail on the left edge "
          "from y 7.3 mm to the corner at y 20.3 mm. The 0603 ceramic capacitor C168 "
          "sits %.2f mm and the 0402 ceramic capacitor C161 %.2f mm inside it, both "
          "perpendicular to the edge (moved there out of the top-left mounting-hole "
-         "washer area)." % (CORNER_R, c11, c168, c161))
+         "washer area)." % (CORNER_R, x3_word, OUTLINE[2], CORNER_R, OUTLINE[3] - CORNER_R, x3_mouth, x3_tails, x5,
+                            c11, c168, c161))
     P("")
     P("FILE MAP")
     fm = [("GTL", "L1 Top copper"), ("G1", "L2 GND"), ("G2", "L3 signal"), ("G3", "L4 signal"), ("G4", "L5 VCC3V3"),
@@ -1032,6 +1219,9 @@ def build_notes(F, drc, sha, pcb_md5, csv_name):
     P("Altium DRC %s %s on asar_feather.PcbDoc:" % (drc["date"], drc["time"]))
     P("%s warnings, %d rule violations, %d waived (%d rules checked)."
       % (drc["warnings"], drc["violations"], drc["waived"], drc["rules"]))
+    if drc.get("before_save"):   # 2026-12-06: DRC_BEFORE_SAVE, as Rev 2
+        P("The DRC ran on the final copper; the board was then saved, with the same pads,")
+        P("tracks and vias, at %s." % drc["before_save"])
     P("Component Clearance was checked against 3D bodies on every part, and the component-body")
     P("gate passed (no body over another body, or over another part's pad at nominal size).")
     P("Gerbers: metric RS-274X, 0.0001 mm coordinate resolution")
@@ -1107,6 +1297,16 @@ def main():
         release_body_gate.gate(PCB)
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
+    # release gate (2026-12-06, ported from Zulu_A7_Fab_B 2026-12-03 through Asar Rev 2): connector mating direction
+    # and card/plug envelope (tools/mating_gate.py, tools/mating.json); the 2026-12-02 board's X3 card mouth faced
+    # into the board (docs/x3_rotation.md). A FAIL stops here, before anything is written; the result gives the
+    # notes' X3 words.
+    import mating_gate
+    try:
+        mating = mating_gate.gate(PCB)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+    check_was_2026_12_02()   # 2026-12-06 review: the typed 2026-12-02 figures of change entries (2) and (3)
     filenames = (["%s.%s" % (BASE, e) for e in GERBER_EXTENSIONS] + [drill_name(s) for s in DRILL_ORDER]
                  + [BASE + ".LDP", BASE + ".DRR"])
     sources = [out(f) for f in filenames]
@@ -1115,7 +1315,8 @@ def main():
         raise FileNotFoundError("missing: " + ", ".join(missing))
     if any(os.path.getsize(p) == 0 for p in sources):
         raise ValueError("empty CAM file")
-    stale = [p for p in sources + [DRC] if os.path.getmtime(p) < os.path.getmtime(PCB)]
+    pcb_mtime = os.path.getmtime(PCB)
+    stale = [p for p in sources if os.path.getmtime(p) < pcb_mtime]   # 2026-12-06: the DRC report is checked below
     if stale:
         raise ValueError("outputs predate the PcbDoc: " + ", ".join(stale))
 
@@ -1126,6 +1327,11 @@ def main():
     drc = read_drc()
     if drc["violations"] or drc["warnings"]:
         raise ValueError("DRC is not clean: %s" % drc)
+    if os.path.getmtime(DRC) < pcb_mtime:
+        # only the pinned run made just before the final save (see DRC_BEFORE_SAVE) may predate the PcbDoc
+        if (drc["date"], drc["time"]) != DRC_BEFORE_SAVE or pcb_mtime - os.path.getmtime(DRC) > DRC_BEFORE_SAVE_S:
+            raise ValueError("the DRC report predates the PcbDoc: run DRC on the saved board: %s" % DRC)
+        drc["before_save"] = datetime.datetime.fromtimestamp(pcb_mtime).strftime("%Y-%m-%d %H:%M:%S")
 
     F = fab_facts.measure(PCB)
     for suffix, tools in F["drill_vs_board"].items():
@@ -1148,7 +1354,7 @@ def main():
     n_csv = write_csv(F, csv_path)
     if n_csv != len(F["via_in_pad"]):
         raise ValueError("CSV rows %d != %d" % (n_csv, len(F["via_in_pad"])))
-    lines = build_notes(F, drc, sha, md5(PCB), os.path.basename(csv_path))
+    lines = build_notes(F, drc, sha, md5(PCB), os.path.basename(csv_path), mating)
     with open(note, "wb") as handle:
         handle.write(("\r\n".join(lines) + "\r\n").encode("ascii"))
     validate_note(note, sha)

@@ -1,0 +1,86 @@
+post-apply run: placed model model_base.json, comps comps.json
+== K  Level 1 keep-out r 2.50 at holes A-D, outer copper and bodies
+  base   hole A Top    copper min 2.600 LD3-A (PWR_PGOODALL); body min 3.000 LD3
+  base   hole A Bottom copper min 2.990 X2-1 (RST#); body min 2.540 X2[1-16]
+  base   hole B Top    copper min 2.745 U10-5 (GND); body min 2.545 U10
+  base   hole B Bottom copper min 2.704 C164-2 (PWR_VC3); body min 2.709 C164
+  base   hole C Top    copper min 2.800 via VCC3V3 (47.775,5.450) Top-L2- 0.30; body min 3.004 R81
+  base   hole C Bottom copper min 2.516 X3-B (); body min 2.540 X2[1-16]
+  base   hole D Top    copper min 2.815 U4-8 (VCC3V3); body min 2.615 U4
+  base   hole D Bottom copper min 2.620 X3-G3 (GND); body min 2.540 X2[17-28]
+  placed hole A Top    copper min 2.600 LD3-A (PWR_PGOODALL); body min 3.000 LD3
+  placed hole A Bottom copper min 2.990 X2-1 (RST#); body min 2.540 X2[1-16]
+  placed hole B Top    copper min 2.745 U10-5 (GND); body min 2.545 U10
+  placed hole B Bottom copper min 2.704 C164-2 (PWR_VC3); body min 2.709 C164
+  placed hole C Top    copper min 2.800 via VCC3V3 (47.775,5.450) Top-L2- 0.30; body min 3.004 R81
+  placed hole C Bottom copper min 2.516 X3-B (); body min 2.540 X2[1-16]
+  placed hole D Top    copper min 2.815 U4-8 (VCC3V3); body min 2.615 U4
+  placed hole D Bottom copper min 2.620 X3-G3 (GND); body min 2.540 X2[17-28]
+  X3-G1 to hole D 16.579, X3-G4 to hole C 16.411 (design 2.532 each)
+== O  Hirose no-trace areas (Bottom, grown 0.05): Bottom tracks, via lands and other parts' pads
+  long  [42.5, 7.805, 44.6, 16.405] grown [42.45, 7.755, 44.65, 16.455]: 1 Bottom objects inside; nearest Bottom copper -0.038
+  FAIL keep-out long: track FLASH-D00 Bottom (40.150,7.000)-(45.700,12.525)
+  small [38.3, 10.855, 40.4, 13.455] grown [38.25, 10.805, 40.45, 13.505]: 1 Bottom objects inside; nearest Bottom copper -0.175
+  FAIL keep-out small: via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35
+== E  edge: new via lands >= 0.40, new tracks >= 0.30 from the routed outline
+  plan copper found in the judged model: 0 of 28 vias, 0 of 92 tracks
+  FAIL the judged model lacks plan copper (0/28 vias, 0/92 tracks)
+  new via land min 99.000 mm (-); new track min 99.000 mm
+== A  SD vs ANALOG-IO0/1: same-layer spacing >= 0.30 (new pairs), L3/L4 broadside <= 0.5 mm (new pairs)
+  FAIL SD-ANALOG 0.092 < 0.30 on Bottom Layer: X3-3 (SD-CMD) / via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35
+  FAIL SD-ANALOG 0.219 < 0.30 on Bottom Layer: X3-2 (SD-DAT3) / via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35
+  placed: closest pair with new/moved copper: (0.092, 'Bottom Layer', 'X3-3 (SD-CMD)', 'via ANALOG-IO1 (39.575,12.850) Top-Bot 0.35')
+  base:   30 SD-ANALOG pairs < 0.30 on a shared layer; placed (old copper only): 28
+    old pair 0.087 Bottom Layer track SD-DAT1 Bottom (26.100,6.350)-(26.100,7.250) / via ANALOG-IO1 (26.375,6.475) L5--Bot 0.30
+    old pair 0.087 Bottom Layer track SD-DAT1 Bottom (26.250,6.200)-(27.325,6.200) / via ANALOG-IO1 (26.375,6.475) L5--Bot 0.30
+    old pair 0.095 Bottom Layer track SD-DAT1 Bottom (26.100,6.350)-(26.250,6.200) / via ANALOG-IO1 (26.375,6.475) L5--Bot 0.30
+    old pair 0.105 L4-SIG via SD-DAT0 (24.750,6.225) L4--L5- 0.30 / track ANALOG-IO0 L4-SIG (22.825,6.225)-(27.375,6.925)
+    old pair 0.112 Bottom Layer via SD-CLK (29.075,9.050) L5--Bot 0.30 / track ANALOG-IO0 Bottom (27.375,6.925)-(30.400,9.950)
+    old pair 0.115 L4-SIG via SD-CMD (36.150,12.675) L4--L5- 0.30 / track ANALOG-IO0 L4-SIG (36.175,12.225)-(37.375,13.700)
+    old pair 0.130 L4-SIG via SD-DAT0 (25.875,5.775) L4--L5- 0.30 / track ANALOG-IO1 L4-SIG (25.250,5.600)-(26.125,6.475)
+    old pair 0.148 L4-SIG via SD-DAT0 (25.400,6.225) L4--L5- 0.30 / track ANALOG-IO1 L4-SIG (25.250,5.600)-(26.125,6.475)
+    old pair 0.166 L4-SIG via SD-CMD (36.150,12.675) L4--L5- 0.30 / via ANALOG-IO0 (36.175,12.225) L3--L4- 0.27
+    old pair 0.180 L4-SIG via SD-DAT2 (37.675,14.950) L4--L5- 0.30 / via ANALOG-IO0 (37.400,14.575) L3--L4- 0.27
+    old pair 0.196 L3-SIG track SD-CMD L3-SIG (36.775,14.250)-(37.225,14.250) / via ANALOG-IO0 (37.400,14.575) L3--L4- 0.27
+    old pair 0.196 L3-SIG track SD-CMD L3-SIG (37.225,14.250)-(37.645,13.830) / via ANALOG-IO0 (37.400,14.575) L3--L4- 0.27
+  broadside runs > 0.05 mm: base 6 (longest 1.061), placed 6, with new copper 0 (longest 0)
+    base run 1.061 mm: track SD-DAT2 L4-SIG (36.200,16.300)-(36.950,15.550) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.332 mm: track SD-DAT2 L4-SIG (37.275,15.400)-(37.675,14.950) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.247 mm: track SD-DAT2 L4-SIG (35.699,16.776)-(36.175,16.300) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.212 mm: track SD-DAT2 L4-SIG (37.125,15.550)-(37.275,15.400) over track ANALOG-IO0 L3-SIG (35.925,16.400)-(37.325,15.000)
+    base run 0.080 mm: track SD-CMD L3-SIG (37.645,12.620)-(37.645,13.830) over track ANALOG-IO0 L4-SIG (37.400,13.750)-(37.400,14.575)
+    base run 0.054 mm: track SD-DAT2 L4-SIG (37.275,15.400)-(37.675,14.950) over track ANALOG-IO0 L3-SIG (37.325,15.000)-(37.350,14.950)
+== P  through vias vs SMD pads (land gap >= 0.0762, any net), every through via of the placed board
+  new through vias: closest SMD pad None; pairs below 0.0762: 0
+== M  mask web R80-2 / X3-G3 (sharp rectangles grown by their expansions: R80 0.05, X3 0.04)
+  copper gap 13.031, mask web 12.914 (rule >= 0.10, design 0.165)
+== D  dangling track ends of the touched nets
+  base 0 free ends, placed 0, new 0
+== S  U1 ball to card pad, copper path per SD net (shortest path through the net copper)
+  SD-DAT0  U1-W18  -> X3-7: path 27.01 -> 27.01 mm (+0.00); net copper 33.24 -> 33.24 mm; via sites 13 -> 13
+  SD-DAT1  U1-H19  -> X3-8: path 21.40 -> 21.40 mm (+0.00); net copper 34.61 -> 34.61 mm; via sites 5 -> 5
+  SD-DAT2  U1-P17  -> X3-1: path 23.03 -> 23.03 mm (+0.00); net copper 24.24 -> 24.24 mm; via sites 4 -> 4
+  SD-DAT3  U1-W16  -> X3-2: path 21.37 -> 21.37 mm (+0.00); net copper 21.70 -> 21.70 mm; via sites 5 -> 5
+  SD-CMD   U1-V16  -> X3-3: path 21.90 -> 21.90 mm (+0.00); net copper 30.22 -> 30.22 mm; via sites 8 -> 8
+  SD-CLK   U1-V17  -> X3-5: path 24.05 -> 24.05 mm (+0.00); net copper 24.32 -> 24.32 mm; via sites 6 -> 6
+  longest path 27.0 mm = 0.18 ns at 6.7 ps/mm; spread 5.6 mm = 38 ps
+  SD-CMD: R35 branch kept (45 of 45 old SD-CMD tracks unchanged; junction stack at (37.645, 12.62) kept)
+  FAIL SD-CMD path 21.9 mm is not about 34 mm
+== L  laser vias (mark_microvias classes)
+  base 1354, parts 1354, placed 1354 (net +0) -> mark_microvias --expect 1354
+  via kinds base {'through': 109, 'laser': 1354, 'buried': 313} -> placed {'through': 109, 'laser': 1354, 'buried': 313}
+== V  report: card VDD bypass at X3-4
+  C3    pad 2 Bottom Layer (36.950, 12.080): 1.69 mm from X3-4 (38.450, 11.305)
+  C4    pad 2 Bottom Layer (35.800, 12.080): 2.76 mm from X3-4 (38.450, 11.305)
+  C5    pad 2 Bottom Layer (34.650, 12.080): 3.88 mm from X3-4 (38.450, 11.305)
+  C12   pad 2 Bottom Layer (36.630, 7.230): 4.46 mm from X3-4 (38.450, 11.305)
+  X3-4 path: in-pad ['L5--Bot laser at (37.750, 11.025)'] -> L5-VCC3V3 plane (L5 sits one 0.1-class dielectric from the Bottom, GND L2 return); nearest cap reaches the same plane through its own via
+  C3 today: ['2 VCC3V3 (36.95, 12.08)', '1 GND (36.95, 10.78)'], 1.59 mm from X3-4
+  within r 2.5 of X3-4 on the Bottom: X3 body [38.075, 5.43, 49.525, 17.38] covers x <= 49.80; east of it only the 0.50 mm strip to the edge, which holds X3's own contact tails (copper to x 50.30)
+  Top side: the X5 STEMMA QT body [46.05, 6.7, 50.3, 12.7] covers X3-4's own footprint on Top
+  C0402 land measured from C11 (= C3 turned 90): pads 0.70 along x 0.90 across at pitch 1.30 (extent 2.00 x 0.90), body 1.00 x 0.50; site clearance 0.10 to Top bodies, pads, tracks and via lands
+  Top-side C0402 sites (0.025 grid, 2 orientations) inside r 2.5 of X3-4: 9343 clear of Top bodies and pads, 1071 also clear of Top tracks and Top-land vias; nearest at (39.550, 10.555) vertical, 1.33 mm from X3-4
+    nearest site gaps: 0.100 to U3 body; 0.118 to track FPGA-CCLK
+    R2 report site (49.425, 13.505) horizontal, re-measured with the real land: 1.675 to U4 body; 5.125 to via FPGA-CCLK (43.150, 13.250) -> clear
+
+GATES_X3: FAIL (6 failures)

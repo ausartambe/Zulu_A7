@@ -30,6 +30,30 @@ R80, R82 and C168; the drawings' random PDF /ID is pinned (pin_pdf_id), so a re-
 fixes, ported): the pin-in-paste overprint keep-off distance counts the filled and capped via-in-pad lands as part
 of their pad (fab_facts via_in_pad), so U10-8 is 0.58 mm from MH1's land (its 0.30 mm Top-L2 laser land pokes
 0.025 mm past the pad's long edges; the pad alone is 0.59 mm).
+2026-12-06: Rev 1 re-issued for the X3 turn (board MD5 296763a9; docs/x3_rotation.md, tools/route/x3_rot/README.md;
+ported from Rev 2's re-issue of the same day). The 2026-12-02 notes TYPED "per our placement record the card opening
+faces the right board edge" while that board's X3 (Hirose DM3D-SF, bottom side, rot 90) had its card mouth facing
+west, into the board. X3 is now Bottom rot 270 at (44.075, 11.455): mouth 1.00 mm and contact tails 0.50 mm inside
+the right short edge, an inserted card 3.35 mm past it; R80 moved 0.10 mm south (MOVED_2026_12_06 pins both).
+MATING GATE (ported from Zulu_A7_Fab_B, 2026-12-03, through Rev 2): main() runs tools/mating_gate.py right after the
+body gate (FAIL stops before anything is written) and keeps its per-connector result in MATING; the X3 sentence is
+built whole by x3_card_note() (part, side, opening, edge in top view and in the mirrored bottom drawing), and the
+X3 / X4 BOM line notes moved to EDGE_LINE_NOTES with their edge words from mating_edge(). X1, X2 and X5 are EXEMPT
+from the gate (tools/mating.json, owner decision 2026-12-04): their typed edge words stay, tied by
+check_exempt_words() to the exempted placement and to the board edge nearest their pads. REFLOW_LIMITS carries
+Hirose's DM3D rating (peak 250 C, 2 reflow cycles maximum; check_reflow_limits() re-reads the catalogue page when
+Datasheet/ is present); the bottom-side X3 uses both cycles, so the notes forbid a third pass and hot-air rework of
+X3. PANEL: the whole right short edge is tab-free.
+2026-12-06 review (after the release): pin_pdf_id() also accepts a trailer /ID entry that MuPDF wrote as a (literal)
+string instead of <hex>, and main() writes, validates and zips every output in a staging folder and moves them into
+assembly/ only after that passed (both ported from Rev 2's review of the same evening). NO_WASH: Hirose's
+Precautions 1 on the same catalogue page ("Do not immerse or clean the entire connector with cleaning solutions")
+goes into X3's BOM line, the sensitive-parts box and the reflow section; REFLOW_LIMITS' regex now matches that
+sentence too. validate() re-reads the CPL of the superseded 2026-12-02 zip in backups/ (when present, SHA-256
+pinned): CPL_2026_12_02 must equal its X3 / R80 rows, and X3 and R80 must be the only rows that changed.
+2026-12-07 verify (both Revs): REFLOW_LIMITS' printed limit is built from REFLOW_PROFILES, and check_reflow_limits()
+captures each of its numbers (preheat 150-200 C, 90-120 s, about 50 s soldering, 230 C min., peak 250 C, 2 cycles)
+from the datasheet page in a named regex group and asserts it equals the profile. The outputs are unchanged.
 
 ORIGIN: copied 2026-11-11 from Zulu_A7_Fab_B/tools/generate_jlcpcb_assembly.py (PCBWay mode only) and
 retargeted to the Asar Feather. Changes from Fab B: the board constants; the Asar parts (micro-USB B X1 with
@@ -53,6 +77,7 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 import textwrap
 import zipfile
 from collections import defaultdict
@@ -68,7 +93,8 @@ from pcbway_inputs import LAYER, U, kvs
 # ---- Asar Feather board-specific constants (2026-11-11) ----
 RELEASE_PREFIX = "Asar_Feather"
 RELEASE_NAME = "Asar Feather"
-RELEASE_DATE = "2026-12-02"    # Rev 1 re-issue: NPTH fix + Level 1 mounting-hole keepout (11 parts moved, R80/R82 to the Bottom)
+RELEASE_DATE = "2026-12-06"    # Rev 1 re-issue: X3 turned to face the right edge, R80 0.10 mm south
+# 2026-12-02: Rev 1 re-issue for the NPTH fix + Level 1 mounting-hole keepout (11 parts moved, R80/R82 to the Bottom)
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
@@ -88,6 +114,10 @@ CPL_FILENAME = f"{RELEASE_PREFIX}_PCBWay_CPL.csv"
 NOTES_FILENAME = f"{RELEASE_PREFIX}_PCBWay_Assembly_Notes.txt"
 DRAWING_FILENAME = f"{RELEASE_PREFIX}_PCBWay_Assembly_Drawing_{{side}}.pdf"
 FORBIDDEN_TEXT = ("JLCPCB", "LCSC")   # never in a deliverable
+# Connector mating directions (tools/mating_gate.py, 2026-12-06, as Zulu_A7_Fab_B 2026-12-03 through Rev 2): main()
+# runs the gate on PCB before anything is written and keeps its per-connector result here; the notes take their
+# connector-opening words from it (mating_edge(); check_exempt_words() for the exempt X1 and X5).
+MATING = {}
 # The earlier PCBWay order number must never be in a deliverable either (public repo). The number itself stays out
 # of this file: SHA-256 of each order number, matched against every token that looks like a PCBWay order number.
 ORDER_SHA256 = {"4b77802bdde723a747a12d3526f308f0a84011df15acdd400fb8eeb3018f1674"}
@@ -541,11 +571,126 @@ PCBWAY_LINE_NOTES = {
         "pin-in-paste preferred (add their apertures to the top stencil), hand soldering only as the fallback; "
         "no selective mini-wave (see notes)."
     ),
+    # X1 above and X5 here: EXEMPT from the mating gate (tools/mating.json, owner decision 2026-12-04), so their edge
+    # words stay typed; check_exempt_words() ties them to the exempted placement and the board edge nearest the pads
     "SM04B-SRSS-TB(LF)(SN)": "STEMMA QT. Top side, mouth toward the right board edge. Pin 1 = GND.",
-    "S2B-PH-SM4-TB(LF)(SN)": "Side entry, top side, mouth toward the top board edge. Pin 1 = battery + (see notes).",
     "PTS810SJM250SMTR LFS": "BTN (user) and RESET (FPGA reload): same part, top side.",
-    "DM3D-SF": "Bottom side; it sees the second (top-side) reflow upside down: support or glue if your process needs it.",
+    # S2B-PH-SM4-TB(LF)(SN) (X4) and DM3D-SF (X3): see EDGE_LINE_NOTES (2026-12-06, edge words from the mating gate).
+    # 2026-12-02 text: X4 "Side entry, top side, mouth toward the top board edge. Pin 1 = battery + (see notes).";
+    # X3 "Bottom side; it sees the second (top-side) reflow upside down: support or glue if your process needs it."
 }
+
+# Edge connectors (2026-12-06, as Zulu_A7_Fab_B 2026-12-03, through Rev 2): (designator, BOM line note) whose {edge} /
+# {compass} / {span} / {side} come from the mating gate's result for that designator (mating_edge(); it refuses unless
+# the opening is at a board edge, pointing out of the board). A REFLOW_LIMITS part gets its rating appended.
+EDGE_LINE_NOTES = {
+    "DM3D-SF": ("X3", (
+        "microSD push-pull socket, {side} side: the card opening faces the {edge} ({compass}) {span} board edge; "
+        "align it to its pads. It sees the second (top-side) reflow upside down: support or glue if your process "
+        "needs it."
+    )),
+    "S2B-PH-SM4-TB(LF)(SN)": ("X4", "Side entry, {side} side, mouth toward the {edge} board edge. Pin 1 = battery + "
+                                    "(see notes)."),
+}
+
+
+def edge_line_note(mpn):
+    """The BOM line note of an edge connector, its edge words from the mating gate; '' for other MPNs."""
+    if mpn not in EDGE_LINE_NOTES:
+        return ""
+    ref, text = EDGE_LINE_NOTES[mpn]
+    word, r = mating_edge(ref)
+    note = text.format(edge=word, compass=r["edge_compass"], span=r["edge_span"], side=r["side"].lower())
+    if mpn in REFLOW_LIMITS:
+        _, limit, cycles, _, _, _ = REFLOW_LIMITS[mpn]
+        note += (f" Reflow: {limit}, {cycles} reflow cycles maximum (datasheet). "
+                 + (f"On the bottom side it goes through both reflows: no third pass and no hot-air rework at or near "
+                    f"{ref}." if r["side"] == "Bottom" else "One reflow (top side, last)."))
+    if mpn in NO_WASH:     # 2026-12-06 review
+        note += " " + NO_WASH[mpn][1]
+    return note
+
+
+# Reflow limits stricter than the J-STD-020 260 C class (2026-12-06, after Zulu_A7_Fab_B's 2026-12-03 review, through
+# Rev 2): MPN -> (designator, limit, maximum reflow cycles, datasheet file in the repository's Datasheet/ folder, PDF
+# page index, regex that page's text must match). They go into the sensitive-parts box, the reflow paragraph, the
+# part's BOM line and REQUIRED ORDER REVIEW; check_reflow_limits() re-reads the datasheet. Hirose DM3 catalogue PDF
+# page 11 "Recommended temperature profile": Peak 250 C MAX, 230 C min., 50 seconds soldering, preheating 150-200 C
+# for 90 to 120 seconds, "Number of reflow cycles : 2cycles max." Fab B's version refused bottom-side parts; here a
+# bottom-side part is allowed when its rating allows the two reflows of a double-sided build.
+DATASHEETS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Datasheet"))
+# 2026-12-06 review: the regex also matches Precautions 1, printed above the profile on the same page (NO_WASH).
+# 2026-12-07 verify (both Revs): the limit text was typed apart from the regex, and the regex anchored only the cycles,
+# the 90-120 s, 230 min. and 250 MAX. Now every number of the printed limit comes from REFLOW_PROFILES through
+# REFLOW_TEXT, the regex captures each of them (and the cycle count) in a named group of the same name, and
+# check_reflow_limits() asserts group == profile value for every one, cycles == 2 included. PyMuPDF's page 11 text
+# order: "Number of reflow cycles : 2cycles max." ... "90 to 120 seconds" "Preheating" "50" "seconds" "Soldering" ...
+# "150C" "200C" "230C min." "Peak:250C MAX" (the degree sign extracts as another glyph, hence [^\d\s]*).
+REFLOW_PROFILES = {
+    "DM3D-SF": {"peak": 250, "minimum": 230, "zone_s": 50, "pre_lo": 150, "pre_hi": 200, "pre_t_lo": 90,
+                "pre_t_hi": 120, "cycles": 2},
+}
+REFLOW_TEXT = ("peak {peak} C maximum and {minimum} C minimum, about {zone_s} s in the soldering zone, preheat "
+               "{pre_lo}-{pre_hi} C for {pre_t_lo}-{pre_t_hi} s")
+REFLOW_LIMITS = {
+    "DM3D-SF": ("X3", REFLOW_TEXT.format(**REFLOW_PROFILES["DM3D-SF"]), REFLOW_PROFILES["DM3D-SF"]["cycles"],
+                "DM3AT-SF-PEJM5.pdf", 10,
+                r"Do not immerse or clean the entire connector with cleaning solutions[\s\S]*"
+                r"Number of reflow cycles\s*:\s*(?P<cycles>\d+)\s*cycles max\.[\s\S]*?"
+                r"\b(?P<pre_t_lo>\d+) to (?P<pre_t_hi>\d+) seconds\s*Preheating[\s\S]*?"
+                r"\b(?P<zone_s>\d+)\s*seconds\s*Soldering[\s\S]*?"
+                r"\b(?P<pre_lo>\d+)[^\d\s]*\s+(?P<pre_hi>\d+)[^\d\s]*\s+(?P<minimum>\d+)[^\d\s]*\s*min\.\s*"
+                r"Peak:\s*(?P<peak>\d+)[^\d\s]*\s*MAX"),
+}
+# No batch washing (2026-12-06 review): MPN -> (designator, BOM line sentence). Hirose DM3 catalogue PDF page 11,
+# Precautions 1: "Do not immerse or clean the entire connector with cleaning solutions as this may affect proper
+# operation of the ejection mechanism and electrical performance of the connector". Cleaning solution left in the
+# contact area is the usual cause of a socket that tests good at the factory and later contacts the card
+# intermittently. The part must also be in REFLOW_LIMITS, whose regex ties this to the datasheet page. It goes into
+# the BOM line, the sensitive-parts box and a bullet of the reflow section.
+NO_WASH = {
+    "DM3D-SF": ("X3", "No washing: no immersion, spray or ultrasonic cleaning with X3 fitted and no cleaning solution "
+                      "into its card slot (Hirose precaution); if flux must be removed near X3, clean its joints "
+                      "locally only."),
+}
+
+
+def check_reflow_limits(bom_rows, geometry):
+    """Fail unless every REFLOW_LIMITS part is on the BOM under its designator, its side's reflow count fits its rating
+    (bottom side first, top side last: a bottom-side part goes through both reflows), its printed limit is REFLOW_TEXT
+    filled from its REFLOW_PROFILES entry and its regex has one named group per profile number, and its datasheet
+    (when the folder is present: Datasheet/ is not in git) still states every one of those numbers."""
+    for mpn, (ref, limit, cycles, pdf, page, rx) in REFLOW_LIMITS.items():
+        refs = next((row["_refs"] for row in bom_rows if row["Manufacturer Part Number"] == mpn), None)
+        if refs is None or ref not in refs:
+            raise ValueError(f"REFLOW_LIMITS: {mpn} is not on the BOM as {ref} (refs {refs})")
+        needed = 2 if geometry[ref]["layer"] == "Bottom" else 1
+        if cycles < needed:
+            raise ValueError(f"REFLOW_LIMITS: {ref} is on the {geometry[ref]['layer']} side and sees {needed} reflows, "
+                             f"but {mpn} is rated for {cycles}")
+        # 2026-12-07 verify: the printed text and cycle count are the profile's, and the regex captures every number
+        want = REFLOW_PROFILES.get(mpn)
+        if (want is None or limit != REFLOW_TEXT.format(**want) or cycles != want["cycles"]
+                or set(re.compile(rx).groupindex) != set(want)):
+            raise ValueError(f"REFLOW_LIMITS: {mpn}'s limit text, cycle count or regex groups are not those of its "
+                             f"REFLOW_PROFILES entry {want}")
+        path = os.path.join(DATASHEETS, pdf)
+        if not os.path.exists(path):
+            print(f"WARNING: {pdf} not found in Datasheet/; {mpn}'s reflow limit not re-read from the datasheet")
+            continue
+        with fitz.open(path) as doc:
+            m = re.search(rx, doc[page].get_text())
+        if not m:
+            raise ValueError(f"REFLOW_LIMITS: {pdf} page {page + 1} no longer matches {rx!r}")
+        got = {k: int(v) for k, v in m.groupdict().items()}
+        if got != want:
+            raise ValueError(f"REFLOW_LIMITS: {mpn}'s profile {want} != {pdf} page {page + 1} {got}")
+        print(f"REFLOW_LIMITS {mpn} ({ref}) re-read from {pdf} page {page + 1}: "
+              + ", ".join(f"{k} {got[k]}" for k in want))
+    for mpn, (ref, _) in NO_WASH.items():     # 2026-12-06 review: tied to the datasheet through REFLOW_LIMITS
+        if REFLOW_LIMITS.get(mpn, (None,))[0] != ref or "Do not immerse" not in REFLOW_LIMITS[mpn][5]:
+            raise ValueError(f"NO_WASH: {mpn} ({ref}) is not in REFLOW_LIMITS with the precaution in its regex")
+
 
 DESCRIPTION_OVERRIDES = {
     "ECS-3225SMV-120-FP-TR": "12 MHz HCMOS SMD oscillator, +-10 ppm, 1.62-3.63 V, 3.2 x 2.5 mm",
@@ -616,7 +761,7 @@ def pcbway_rows(rows, parts, geometry):
             f"{comment}: {spec}" if spec and comment != mpn else (spec or comment))
         package = PACKAGE_NAMES.get(row["Footprint"], row["Footprint"])
         kind = {"SMT": "SMD", "THT": "thru-hole", "Mixed": "SMD"}[row["Assembly Type"]]
-        note = PCBWAY_LINE_NOTES.get(mpn, "")
+        note = PCBWAY_LINE_NOTES.get(mpn, "") or edge_line_note(mpn)   # 2026-12-06: X3 / X4 from the mating gate
         led_refs = [ref for ref in refs if ref in leds]
         if led_refs:
             note = "Polarity: cathode = pad K; " + "; ".join(
@@ -741,6 +886,104 @@ MOVED_2026_12_02 = {
     "C161": (2.6500, 17.1500, "Bottom", 0), "R80": (40.8500, 3.9000, "Bottom", 90),
     "R82": (38.4000, 3.9500, "Bottom", 0),
 }
+# 2026-12-06 X3 turn (tools/route/x3_rot/README.md): the parts moved since the 2026-12-02 release, at their saved
+# positions on board 296763a9 (CPL Mid X, Mid Y = the pad-extent centre, Layer, Rotation as stored in the PcbDoc).
+# 2026-12-02 CPL rows: X3 43.8000, 11.4299, Bottom, 90; R80 40.8500, 3.9000, Bottom, 90. A part listed here is
+# checked here, not against MOVED_2026_12_02 (R80 moved in both). X3's Mid Y is the pad-extent centre, 11.42994 mm as
+# read from this board, which the CPL writes as 11.4299 (as on 2026-12-02 and on Rev 2), not 11.4300.
+MOVED_2026_12_06 = {
+    "X3": (44.0750, 11.4299, "Bottom", 270), "R80": (40.8500, 3.8000, "Bottom", 90),
+}
+# Their rows in the 2026-12-02 CPL (Asar_Feather_PCBWay_CPL.csv of the superseded 2026-12-02 assembly zip, now in
+# backups/), for the CHANGES section's "was" values.
+CPL_2026_12_02 = {
+    "X3": (43.8000, 11.4299, "Bottom", 90), "R80": (40.8500, 3.9000, "Bottom", 90),
+}
+# 2026-12-06 review: CPL_2026_12_02 was typed with nothing checking it. validate() re-reads that zip's CPL (backups/ is
+# git-ignored: checked when the file is there, and the run says which): the zip must be the released one (SHA-256 as
+# docs/release_2026-12-06.md), CPL_2026_12_02 must equal its rows, and MOVED_2026_12_06's parts must be the only rows
+# that differ from this release's CPL.
+CPL_2026_12_02_ZIP = os.path.join(ROOT, "backups",
+                                  "Asar_Feather_PCBWay_Assembly_2026-12-02_PROVISIONAL_x3-rot_superseded.zip")
+CPL_2026_12_02_ZIP_SHA256 = "BA0FDC9CEE3F0B11C0A67CE9D93BCB781A76269936BEA576E546F34C107259AC"
+
+
+def check_cpl_2026_12_02(cpl_rows):
+    """The 2026-12-02 'was' rows against the superseded zip in backups/, and the changed rows against
+    MOVED_2026_12_06 (cpl_rows: this release's CPL as read back by validate())."""
+    name = os.path.basename(CPL_2026_12_02_ZIP)
+    if not os.path.isfile(CPL_2026_12_02_ZIP):
+        print(f"WARNING: backups/{name} not found; CPL_2026_12_02 not re-read from the 2026-12-02 CPL")
+        return
+    if sha256(CPL_2026_12_02_ZIP) != CPL_2026_12_02_ZIP_SHA256:
+        raise ValueError(f"backups/{name} is not the released 2026-12-02 assembly zip (SHA-256 changed)")
+    with zipfile.ZipFile(CPL_2026_12_02_ZIP) as archive:
+        old = list(csv.DictReader(archive.read(CPL_FILENAME).decode("utf-8-sig").splitlines()))
+    key = ("Mid X", "Mid Y", "Layer", "Rotation")
+    was = {row["Designator"]: tuple(row[k] for k in key) for row in old}
+    now = {row["Designator"]: tuple(row[k] for k in key) for row in cpl_rows}
+    for ref, (x, y, layer, rot) in CPL_2026_12_02.items():
+        if was.get(ref) != (f"{x:.4f}mm", f"{y:.4f}mm", layer, str(rot)):
+            raise ValueError(f"CPL_2026_12_02[{ref}] {CPL_2026_12_02[ref]} != the 2026-12-02 CPL row {was.get(ref)}")
+    changed = {ref for ref in set(was) | set(now) if was.get(ref) != now.get(ref)}
+    if changed != set(MOVED_2026_12_06):
+        raise ValueError(f"CPL rows changed since 2026-12-02: {sorted(changed)}, the notes list {sorted(MOVED_2026_12_06)}")
+    print(f"CPL_2026_12_02 re-read from backups/{name}: {len(was)} rows, only {', '.join(sorted(changed))} changed")
+
+
+def mating_edge(ref):
+    """(edge word, gate result) for an edge connector, from tools/mating_gate.py's result on this PcbDoc (MATING,
+    filled by main()). Refuses (ValueError) unless the gate found ref's mating face at a board edge, pointing out of
+    the board: no connector-opening sentence of a gated connector is ever typed (2026-12-06, as Fab B and Rev 2)."""
+    import mating_gate
+    try:
+        return mating_gate.opening_edge(MATING, ref)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+
+
+def check_exempt_words(geometry):
+    """2026-12-06: X1 and X5 are EXEMPT from the mating gate (tools/mating.json, owner decision 2026-12-04), so their
+    edge words stay typed (X1 'left' and X5 'right' in PCBWAY_LINE_NOTES, the X1 / X5 bullets and PANEL). They hold
+    only for the placement the exemption names (mating_gate.exempt_part refuses otherwise) and only while that edge is
+    the board edge nearest the part's pads; X5's pin 1 is typed as its south contact."""
+    import mating_gate
+    for ref, word in (("X1", "left"), ("X5", "right")):
+        try:
+            mating_gate.exempt_part(MATING, ref)
+        except RuntimeError as exc:
+            raise ValueError(str(exc)) from None
+        nearest = min(("left", "right", "bottom", "top"), key=lambda edge: edge_distance(geometry, ref, edge)[0])
+        if nearest != word:
+            raise ValueError(f"{ref}: the notes type the {word} board edge, but its pads are nearest the {nearest} edge")
+    x5 = {p["pad"]: p for p in geometry["X5"]["pads"]}
+    if min(("1", "2", "3", "4"), key=lambda n: x5[n]["y"]) != "1":
+        raise ValueError("X5 pin 1 is no longer its south contact, as the notes say")
+
+
+def x3_card_note(geometry, facts):
+    """The X3 sentence of the notes, built from the mating gate's result (part, side, opening, edge; tools/mating.json)
+    and the board (contact tails, contact 1's end and net, CPL side and rotation). 2026-12-02 text, typed: "- X3
+    (Hirose DM3D-SF microSD, bottom side): per our placement record the card opening faces the right board edge;
+    please check it against the bottom drawing." -- the copper faced west."""
+    word, r = mating_edge("X3")
+    mirrored = {"left": "right", "right": "left"}.get(word, word)   # board_to_page mirrors the bottom drawing in x
+    pads = {p["pad"]: p for p in geometry["X3"]["pads"]}
+    contacts = {"pads": [pads[str(n)] for n in range(1, 9)]}         # the eight contact tails, not the shell pads
+    tails, _ = edge_distance({"X3": contacts}, "X3", word)
+    if r["edge"] in ("E", "W"):
+        end = "south" if pads["1"]["y"] < pads["8"]["y"] else "north"
+    else:
+        end = "west" if pads["1"]["x"] < pads["8"]["x"] else "east"
+    net1 = next((e["pad_net"] for e in facts["via_in_pad"] if e["ref"] == "X3" and e["pad"] == "1"), None)
+    if net1 is None or r.get("grip_out") is None:
+        raise ValueError("X3 pad 1 has no net in fab_facts.json, or the mating gate gave no card-end distance")
+    g = geometry["X3"]
+    return (f"- X3 ({r['part']}, {r['side'].lower()} side): the {r['opening']} faces the {word} board edge (top "
+            f"view; the {mirrored} side of the mirrored bottom drawing). Its mouth is {-max(r['face_out']):.2f} mm and "
+            f"its contact tails {tails:.2f} mm inside that edge; a fully inserted card stands {r['grip_out']:.2f} mm "
+            f"past it. Contact 1 ({net1}) is at the {end} end. CPL: {g['layer']}, rotation {g['rotation']}; align the "
+            "part to its pads, and check the opening on the first article.")
 
 
 # LEDs with several dies whose cathodes share one column: the drawings bar the column instead of dotting pad 1 (an
@@ -788,20 +1031,49 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
     pin1 = pin_one_parts(fitted)
     pin1_text = ", ".join(pin1[:-1]) + " and " + pin1[-1]
     x4 = {p["pad"]: p for p in geometry["X4"]["pads"]}
-    x4_pin1_side = "west" if x4["1"]["x"] < x4["2"]["x"] else "east"
+    # 2026-12-06: X4's edge from the mating gate; pin 1's side along that edge (2026-12-02: west/east, typed axis)
+    x4_word, x4_gate = mating_edge("X4")
+    if x4_gate["edge"] in ("N", "S"):
+        x4_pin1_side = "west" if x4["1"]["x"] < x4["2"]["x"] else "east"
+    else:
+        x4_pin1_side = "south" if x4["1"]["y"] < x4["2"]["y"] else "north"
+    x2_rows = [p for p in geometry["X2"]["pads"] if p["pad"].isdigit() and 17 <= int(p["pad"]) <= 28]
+    x2_edge = {min(("left", "right", "bottom", "top"),
+                   key=lambda e: edge_distance({"X2": {"pads": [p]}}, "X2", e)[0]) for p in x2_rows}
+    x4_header_text = " (the edge with the BAT / EN / USB header pins)" if x2_edge == {x4_word} else ""
     side_of = {ref: geometry[ref]["layer"].lower() for ref in parts}
-    # 2026-12-02 mounting-hole keepout: the moved parts, the left/right edge capacitors and the parts beside X1-MH1
-    for ref, (x, y, layer, rot) in MOVED_2026_12_02.items():
+    # 2026-12-02 mounting-hole keepout: the moved parts, the left/right edge capacitors and the parts beside X1-MH1.
+    # 2026-12-06: a part moved again by the X3 turn (R80) is checked against MOVED_2026_12_06 instead.
+    for ref, (x, y, layer, rot) in [(r, v) for r, v in MOVED_2026_12_02.items() if r not in MOVED_2026_12_06] \
+            + list(MOVED_2026_12_06.items()):
         item = geometry[ref]
         if abs(item["x"] - x) > 5e-4 or abs(item["y"] - y) > 5e-4 or item["layer"] != layer or item["rotation"] != rot:
             raise ValueError(f"{ref} is no longer where the CHANGES section says: {item['x']:.4f}, {item['y']:.4f}, "
                              f"{item['layer']}, {item['rotation']}")
-    c11_edge, c11_y = edge_distance(geometry, "C11", "right")
+    # 2026-12-06: the X3 sentence and the right-edge PANEL bullet, from the mating gate (edge, mouth, card end) and the
+    # board (X3's contact tails, X5's pads and C11 measured to that edge). X5 and C11 must sit on the edge X3 faces
+    # (within 1.5 mm of it), C11 perpendicular to it, all inside the straight stretch between the corner radii.
+    # 2026-12-02 check, typed: C11 along the right edge between y 15.5 and 20.3 mm.
+    x3_word, x3_gate = mating_edge("X3")
+    if x3_gate["edge_span"] != "short" or x3_word not in ("left", "right"):
+        raise ValueError(f"X3 faces the {x3_word} ({x3_gate['edge_span']}) edge; the PANEL notes expect a short edge")
+    x3_mouth = -max(x3_gate["face_out"])
+    x3_tails = edge_distance({"X3": {"pads": [pad_of(geometry, "X3", str(n)) for n in range(1, 9)]}}, "X3",
+                             x3_word)[0]
+    x5_edge, x5_y = edge_distance(geometry, "X5", x3_word)
+    c11_edge, c11_y = edge_distance(geometry, "C11", x3_word)
     c168_edge, c168_y = edge_distance(geometry, "C168", "left")
     c161_edge, c161_y = edge_distance(geometry, "C161", "left")
-    if not (15.5 < min(c11_y) <= max(c11_y) < 20.3 and 7.3 < min(c168_y + c161_y) <= max(c168_y + c161_y) < 20.3) \
+    if not (CORNER_RADIUS < min(c11_y + x5_y) <= max(c11_y + x5_y) < BOARD_HEIGHT - CORNER_RADIUS
+            and max(x5_edge, c11_edge, x3_tails, x3_mouth) < 1.5
+            and 7.3 < min(c168_y + c161_y) <= max(c168_y + c161_y) < 20.3) \
             or any(max(ys) - min(ys) > 0.001 for ys in (c11_y, c168_y, c161_y)):
-        raise ValueError("C11 / C168 / C161 no longer fit the PANEL notes (edge stretch, perpendicular)")
+        raise ValueError("X3 / X5 / C11 / C168 / C161 no longer fit the PANEL notes (edge stretch, perpendicular)")
+    x3_moves = []
+    for ref in ("X3", "R80"):   # the CPL's own values (geometry, as write_cpl formats them), then the 2026-12-02 rows
+        item, (wx, wy, wlayer, wrot) = geometry[ref], CPL_2026_12_02[ref]
+        x3_moves.append(f"- {ref}: {item['x']:.4f}, {item['y']:.4f}, {item['layer']}, {item['rotation']} (was "
+                        f"{wx:.4f}, {wy:.4f}, {wlayer}, {wrot}).")
     mh1 = pad_of(geometry, "X1", "MH1")
     c149_mh1 = pad_gap(pad_of(geometry, "C149", "1"), mh1)
     c168_mh1 = pad_gap(pad_of(geometry, "C168", "1"), mh1)
@@ -913,10 +1185,18 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "this board). No connection depends on them: you may clear any strip below your minimum.",
         "If any of A-G changes, this assembly release is re-issued.",
         "",
-        "CHANGES FROM THE 2026-11-28 RELEASE",
-        "Parts were moved away from the four mounting holes, so that screws, washers and",
-        "spacers do not sit on copper or parts. The BOM is unchanged (same lines, part",
-        "numbers and quantities). In the CPL and the drawings:",
+        "CHANGES FROM THE 2026-12-02 RELEASE",
+        # 2026-12-06 X3 turn; the 2026-12-02 section ("CHANGES FROM THE 2026-11-28 RELEASE") follows, re-titled
+        f"The bottom-side microSD socket X3 is turned {(MOVED_2026_12_06['X3'][3] - CPL_2026_12_02['X3'][3]) % 360} "
+        f"degrees: its card opening now faces the {x3_word} board edge (in the 2026-12-02 release it faced into "
+        f"the board). R80 (bottom side) moved {abs(MOVED_2026_12_06['R80'][1] - CPL_2026_12_02['R80'][1]):.2f} mm "
+        f"{'south' if MOVED_2026_12_06['R80'][1] < CPL_2026_12_02['R80'][1] else 'north'} to make room. The BOM is "
+        "unchanged (same lines, part numbers and quantities), and so are the side counts. In the CPL and the "
+        "drawings (Mid X, Mid Y, Layer, Rotation):",
+        *x3_moves,
+        "Against the 2026-11-28 release, the 2026-12-02 changes also apply: parts were",
+        "moved away from the four mounting holes, so that screws, washers and spacers",
+        "do not sit on copper or parts:",
         f"- R80 and R82 (0402 resistors) moved from the top to the bottom side: {counts['Top']} top "
         f"and {counts['Bottom']} bottom fitted designators (were 50 and 128).",
         "- R136 is turned to 180 degrees and U10 to 90 degrees.",
@@ -952,7 +1232,10 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"  \"{mpn['U1']}, {mpn['U2']}, {mpn['U3']}, {mpn['U4']},",
         f"  {mpn['U8']}: moisture sensitive, follow the MSL label, bake if floor life",
         f"  is exceeded. {mpn['U1']} (0.5 mm BGA) and {mpn['U3']}",
-        "  (0.8 mm FBGA): X-ray every board.\"",
+        "  (0.8 mm FBGA): X-ray every board." + "".join(   # 2026-12-06: REFLOW_LIMITS
+            f" {mpn_} ({ref}, {side_of[ref]} side): {limit}, {cycles} reflow cycles maximum." for mpn_, (ref, limit,
+            cycles, _, _, _) in REFLOW_LIMITS.items()) + "".join(   # 2026-12-06 review: NO_WASH
+            f" {ref}: do not wash (no immersion, spray or ultrasonic cleaning)." for ref, _ in NO_WASH.values()) + "\"",
         "- Do you accept alternatives/substitutes made in China = No.",
         "- Number of X-ray test = the number of boards ordered (U1 and U3 on every",
         "  board); please confirm what this field counts.",
@@ -1002,12 +1285,19 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"- The outline has {CORNER_RADIUS:.2f} mm corner radii and four 2.50 mm non-plated holes (X2's corner",
         "  holes), so the board edge needs routing; tabs or V-cut where you advise.",
         "- X1 (micro-USB B) overhangs the left short edge by 0.70 mm (flange 1.30 mm)",
-        "  between y 7.3 and 15.6 mm, and X5 (STEMMA QT) faces the right short edge:",
-        "  keep both connector mouths clear of rails, tabs and break-off residue (a",
-        "  routed gap of at least 2 mm along X1).",
-        "- No tab or V-cut on the right short edge between y 15.5 and 20.3 mm: C11, an",
-        f"  0402 ceramic capacitor, sits {c11_edge:.2f} mm inside it with its long axis perpendicular",
-        "  to the edge (flex-crack risk at a break-off point).",
+        "  between y 7.3 and 15.6 mm: keep its mouth clear of rails, tabs and break-off",
+        "  residue (a routed gap of at least 2 mm along X1).",
+        # 2026-12-06 X3 turn: the whole right short edge (2026-12-02: "No tab or V-cut on the right short edge between
+        # y 15.5 and 20.3 mm: C11 ...", X5 named with X1 above)
+        f"- No tab, rail, mouse bite or V-cut anywhere on the {x3_word} short edge (x = "
+        f"{BOARD_WIDTH if x3_word == 'right' else 0.0:.2f}, y {CORNER_RADIUS:.2f} to "
+        f"{BOARD_HEIGHT - CORNER_RADIUS:.2f} mm, between the corner radii), and leave it smooth: the card opening "
+        f"of the {side_of['X3']}-side microSD socket X3 faces it, {x3_mouth:.2f} mm inside it, with X3's contact "
+        f"tails {x3_tails:.2f} mm inside it (a break-off or V-cut there flexes their joints), and a card stands "
+        f"{x3_gate['grip_out']:.2f} mm past it once inserted; the mouth of the STEMMA QT connector X5 "
+        f"({side_of['X5']} side) faces it too, its pads {x5_edge:.2f} mm inside it; and C11, an 0402 ceramic "
+        f"capacitor ({side_of['C11']} side), sits {c11_edge:.2f} mm inside it with its long axis perpendicular to "
+        "the edge (flex-crack risk at a break-off point).",
         "- No tab or rail on the left short edge from y 7.3 mm to the corner at y 20.3 mm:",
         f"  the ceramic capacitors C168 (0603) and C161 (0402, both bottom side) sit {c168_edge:.2f} and "
         f"{c161_edge:.2f} mm inside it, both with their long axis perpendicular to the edge (flex-crack risk "
@@ -1065,6 +1355,18 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
             "  out against tombstoning. Most exposed: 0201: C38, C111, C117, C119, C120,",
             "  C121, C122, C133-C138, C155, C157, C158, C159; 0402: C3-C7, C161, R80,",
             "  R82; 0603: C168."]),
+        # 2026-12-06: REFLOW_LIMITS (Hirose DM3 catalogue: peak 250 C, 2 reflow cycles maximum)
+        *[f"- {ref} ({mpn_}, {side_of[ref]} side) is rated {limit}, {cycles} reflow cycles maximum (datasheet). "
+          + (f"On the bottom side it goes through both reflows, which uses up its rating: set both profiles within "
+             f"it, measured at {ref}; no third reflow pass and no hot-air rework at or near {ref} (ask us first if "
+             f"{ref} or a part beside it needs rework)." if side_of[ref] == "bottom" else
+             f"It is on the top side: one reflow (top side, last); set that profile within it, measured at {ref}.")
+          for mpn_, (ref, limit, cycles, _, _, _) in REFLOW_LIMITS.items()],
+        # 2026-12-06 review: NO_WASH (Hirose DM3 catalogue, Precautions 1)
+        *[f"- {ref} ({mpn_}) must not be washed: no immersion, in-line spray or ultrasonic cleaning of boards with "
+          f"{ref} fitted, and no cleaning solution into its card slot (Hirose, Precautions 1: do not immerse or clean "
+          f"the entire connector with cleaning solutions). If flux has to be removed near {ref}, clean its solder "
+          f"joints locally only." for mpn_, (ref, _) in NO_WASH.items()],
         f"- X1 ({parts['X1']['params'].get('MANF')} {mpn['X1']}, micro-USB B receptacle, top side): the",
         "  mouth overhangs the left (USB) board edge by 0.70 mm and the",
         "  flange by 1.30 mm; the maker's PCB-end line is on the board edge. Please",
@@ -1094,12 +1396,13 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "the headers ourselves.",
         f"- X5 ({mpn['X5']}, STEMMA QT, top side): the mouth faces the right board",
         "  edge. Pin 1 (GND) is the south contact; check against the top drawing.",
-        f"- X4 (JST {mpn['X4']}, side entry, top side): it lies flat with the mouth",
-        "  facing the top board edge (the edge with the BAT / EN / USB header",
-        f"  pins); the two fixing tabs sit at that edge. Pin 1 (the {x4_pin1_side} contact) is",
-        "  battery positive, pin 2 is GND.",
-        f"- X3 (Hirose {mpn['X3']} microSD, {side_of['X3']} side): per our placement record the card "
-        "opening faces the right board edge; please check it against the bottom drawing.",
+        # 2026-12-06: X4's side and edge from the mating gate (2026-12-02, typed: "top side ... facing the top board
+        # edge (the edge with the BAT / EN / USB header pins)"); the header-pin parenthesis only while X2's pads
+        # 17-28 (BAT, EN, USB ...) run along that same edge
+        f"- X4 (JST {mpn['X4']}, side entry, {x4_gate['side'].lower()} side): it lies flat with the mouth "
+        f"facing the {x4_word} board edge{x4_header_text}; the two fixing tabs sit at that edge. Pin 1 (the "
+        f"{x4_pin1_side} contact) is battery positive, pin 2 is GND.",
+        x3_card_note(geometry, facts),   # 2026-12-06: built from the mating gate and the board
         f"- U2 ({mpn['U2']}, QFN-64), U4 ({mpn['U4']}, WSON-8) and U10",
         f"  ({mpn['U10']}, TDFN-8): their exposed-pad lands have no net; the paste",
         "  layer prints them 1:1. Please apply your windowpane reduction.",
@@ -1163,7 +1466,13 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
            "  the through vias in pads;"] if thr['vias'] else
           ["- filling/capping of every laser via in a pad (no through via is in a pad);"]),
         "- the panel drawing and rail fiducials;",
+        *[f"- that both reflow profiles, measured at {ref}, stay within {ref}'s rating ({limit}, {cycles} cycles), "
+          f"with no third pass and no hot-air rework at or near {ref};" if side_of[ref] == "bottom" else
+          f"- that the top-side reflow profile, measured at {ref}, stays within {ref}'s rating ({limit});"
+          for mpn_, (ref, limit, cycles, _, _, _) in REFLOW_LIMITS.items()],   # 2026-12-06
         "- your bottom-side CPL rotation convention;",
+        f"- X3's card opening toward the {x3_word} board edge (CPL {geometry['X3']['layer']}, rotation "
+        f"{geometry['X3']['rotation']}) in your CAM and on the first article;",   # 2026-12-06
         "- authorized sourcing for U1 and U2, and any lines with no stock;",
         "- pin-in-paste of X1's two shell legs (or the hand-soldering fallback); X2",
         "  holes left empty, X2 headers bought and shipped loose with each board;",
@@ -1342,30 +1651,73 @@ def write_drawing(side, parts, geometry):
     return output, shown
 
 
+def pdf_string_end(blob, i):
+    """End offset of the PDF string object that starts at blob[i]: <hex> or (literal, with backslash escapes and
+    balanced parentheses); -1 if there is none (2026-12-06 review, for pin_pdf_id; Rev 2's function, ported)."""
+    if blob[i:i + 1] == b"<":
+        j = blob.find(b">", i)
+        return j + 1 if j > i and re.fullmatch(rb"[0-9A-Fa-f\s]*", blob[i + 1:j]) else -1
+    if blob[i:i + 1] != b"(":
+        return -1
+    depth, j = 0, i
+    while j < len(blob):
+        c = blob[j:j + 1]
+        if c == b"\\":
+            j += 2
+            continue
+        if c == b"(":
+            depth += 1
+        elif c == b")":
+            depth -= 1
+            if depth == 0:
+                return j + 1
+        j += 1
+    return -1
+
+
 def pin_pdf_id(path):
     """Replace PyMuPDF's random trailer /ID with the MD5 of the file's own bytes (with the /ID zeroed), as the PDF
     spec suggests, so that a re-run writes byte-identical drawings and therefore a byte-identical assembly ZIP
     (2026-12-02 Rev 2 review, ported: the random /ID was the only difference between runs). Both entries get the
-    same value, as for a newly written file. The trailer follows the xref table, and the length is kept, so no
-    offset moves."""
+    same value, as for a newly written file.
+    2026-12-06 review (Rev 2's fix, ported): MuPDF writes each /ID entry as <hex> or as an escaped (literal) string,
+    whichever is shorter, and the random second entry came out literal in 11 of 600 test saves on Rev 2 (PyMuPDF
+    1.28.2; about 1.8 % per drawing); the old hex-only match then stopped the release after the BOM, CPL, notes and
+    an unpinned drawing were written. Either form is accepted now, and the whole /ID array is rewritten as
+    [<MD5><MD5>]. The trailer follows the xref table, which startxref points to (checked), so a change in the
+    trailer's length moves no offset; and since only the /ID array differs between saves, the pinned file is the
+    same whichever form MuPDF chose."""
+    name = os.path.basename(path)
     with open(path, "rb") as handle:
         blob = handle.read()
-    found = list(re.finditer(rb"/ID\[<([0-9A-F]{32})><([0-9A-F]{32})>\]", blob))
-    if len(found) != 1 or blob.rfind(b"trailer") > found[0].start():
-        raise ValueError(f"{os.path.basename(path)}: expected one trailer /ID of two 16-byte strings")
-    start, end = found[0].span()
+    tail = blob.rfind(b"trailer")
+    xref = re.search(rb"startxref\s+(\d+)\s+%%EOF\s*$", blob)
+    found = list(re.finditer(rb"/ID\s*\[", blob[tail:])) if tail >= 0 else []
+    if not xref or int(xref.group(1)) >= tail or len(found) != 1:
+        raise ValueError(f"{name}: expected one trailer /ID after the xref table")
+    start, pos = tail + found[0].start(), tail + found[0].end()
+    for _ in range(2):
+        while blob[pos:pos + 1].isspace():
+            pos += 1
+        pos = pdf_string_end(blob, pos)
+        if pos < 0:
+            raise ValueError(f"{name}: the trailer /ID is not two PDF strings")
+    while blob[pos:pos + 1].isspace():
+        pos += 1
+    if blob[pos:pos + 1] != b"]":
+        raise ValueError(f"{name}: the trailer /ID is not two PDF strings")
+    end = pos + 1
     zeroed = blob[:start] + b"/ID[<" + b"0" * 32 + b"><" + b"0" * 32 + b">]" + blob[end:]
     digest = hashlib.md5(zeroed).hexdigest().upper().encode("ascii")
     pinned = blob[:start] + b"/ID[<" + digest + b"><" + digest + b">]" + blob[end:]
-    if len(pinned) != len(blob):
-        raise ValueError(f"{os.path.basename(path)}: /ID pinning changed the file length")
     with open(path, "wb") as handle:
         handle.write(pinned)
     document = fitz.open(path)
-    good = document.page_count == 3 and not document.is_repaired
+    good = (document.page_count == 3 and not document.is_repaired
+            and document.xref_get_key(-1, "ID")[1].upper().count(digest.decode("ascii")) == 2)
     document.close()
     if not good:
-        raise ValueError(f"{os.path.basename(path)}: unreadable after /ID pinning")
+        raise ValueError(f"{name}: unreadable after /ID pinning")
 
 
 # ------------------------------------------------------------- validation --
@@ -1439,6 +1791,7 @@ def validate(outputs, parts, geometry, bom_rows, drawing_refs):
             raise ValueError(f"CPL row differs from the PcbDoc: {row}")
         if int(row["Rotation"]) not in {0, 90, 180, 270}:
             raise ValueError(f"invalid CPL rotation: {row}")
+    check_cpl_2026_12_02(cpl_rows)   # 2026-12-06 review: the CHANGES section's "was" rows and its changed-row set
     cpl_set = set(cpl_seen)
     for row in buy:
         refs = row["Designator"].split(",")
@@ -1471,6 +1824,12 @@ def validate(outputs, parts, geometry, bom_rows, drawing_refs):
         notes = handle.read()
     if max(map(len, notes.splitlines())) > 88:
         raise ValueError("a notes line is over 88 characters")
+    for mpn, (ref, text) in NO_WASH.items():     # 2026-12-06 review: the no-wash rule reached the BOM line and notes
+        row = next((r for r in bom_all if r["Mfg Part #"] == mpn), None)
+        if row is None or text not in row["Your Instructions / Notes"] or \
+                not re.search(rf"- {re.escape(ref)} \({re.escape(mpn)}\) must not be washed", notes) or \
+                f"{ref}: do not wash" not in " ".join(notes.split()):
+            raise ValueError(f"NO_WASH: {ref}'s no-wash rule is missing from the BOM line or the notes")
     if "PROVISIONAL" not in notes.splitlines()[1]:
         raise ValueError("the notes do not open with the PROVISIONAL banner")
     # the notes name the fabrication ZIP: it must exist, carry the current FAB notes, and describe this PcbDoc
@@ -1518,12 +1877,23 @@ def write_zip(outputs):
 
 
 def main():
+    global ASSEMBLY
     configure()
     # release gate (2026-11-19): no component body may sit on another part or its pads; the DRC does not check this
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import release_body_gate
     try:
         release_body_gate.gate(PCB)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+    # release gate (2026-12-06, ported from Zulu_A7_Fab_B 2026-12-03 through Rev 2): every connector mates out of the
+    # board at an edge and its card/plug envelope is clear of other parts (X1, X2, X5 dated exemptions,
+    # tools/mating.json); a FAIL stops here, before anything is written. The notes take the connector-opening words
+    # from this result.
+    import mating_gate
+    try:
+        MATING.clear()
+        MATING.update(mating_gate.gate(PCB))
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
     os.makedirs(ASSEMBLY, exist_ok=True)
@@ -1534,20 +1904,37 @@ def main():
         raise ValueError(f"schematic/PCB mismatch: missing PCB={sorted(set(parts) - board_refs)}, "
                          f"extra PCB={sorted(board_refs - set(parts))}")
     geometry = component_geometry(board_components, pads)
+    check_exempt_words(geometry)   # 2026-12-06: X1 / X5 typed edge words against the exempted placement
     facts, totals = load_fab_facts()
     check_mpns(parts)
     check_loose(parts)
     bom_rows = make_bom(parts, geometry)
+    check_reflow_limits(bom_rows, geometry)   # 2026-12-06: DM3D-SF on the bottom side, 2 reflows
 
-    outputs = {
-        "bom": write_bom(bom_rows, parts, geometry),
-        "cpl": write_cpl(parts, geometry),
-        "notes": write_notes(parts, geometry, bom_rows, facts, totals),
-    }
-    outputs["top"], top_refs = write_drawing("Top", parts, geometry)
-    outputs["bottom"], bottom_refs = write_drawing("Bottom", parts, geometry)
-    validate(outputs, parts, geometry, bom_rows, {"Top": top_refs, "Bottom": bottom_refs})
-    outputs["zip"] = write_zip(outputs)
+    # 2026-12-06 review (Rev 2's fix, ported): every output is written, validated and zipped in a staging folder
+    # beside assembly/ (same volume), and moved into assembly/ only after all of that passed, so a failed run leaves
+    # assembly/ as it was (before, a failure after write_bom left loose files that no longer matched the zip). The
+    # staging folder is removed on exit, pass or fail.
+    final_dir = ASSEMBLY
+    with tempfile.TemporaryDirectory(prefix=".assembly_staging_", dir=os.path.dirname(final_dir),
+                                     ignore_cleanup_errors=True) as staging:
+        ASSEMBLY = staging
+        try:
+            outputs = {
+                "bom": write_bom(bom_rows, parts, geometry),
+                "cpl": write_cpl(parts, geometry),
+                "notes": write_notes(parts, geometry, bom_rows, facts, totals),
+            }
+            outputs["top"], top_refs = write_drawing("Top", parts, geometry)
+            outputs["bottom"], bottom_refs = write_drawing("Bottom", parts, geometry)
+            validate(outputs, parts, geometry, bom_rows, {"Top": top_refs, "Bottom": bottom_refs})
+            outputs["zip"] = write_zip(outputs)
+        finally:
+            ASSEMBLY = final_dir
+        for key in ("bom", "cpl", "notes", "top", "bottom", "zip"):   # the zip last
+            target = os.path.join(final_dir, os.path.basename(outputs[key]))
+            os.replace(outputs[key], target)
+            outputs[key] = target
 
     fitted = fitted_refs(parts)
     counts = assembly_counts(parts, geometry)
