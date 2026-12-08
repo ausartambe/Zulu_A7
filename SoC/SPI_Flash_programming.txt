@@ -1,0 +1,64 @@
+
+how to program the SPI FLASH of the zulu a7 with vivado?
+
+The Zulu A7 uses a **Winbond W25Q128JVSIQ, 128 Mbit / 16 MB** configuration flash. In your installed Vivado 2026.1, the matching memory entry is **`w25q128jvq-spi-x1_x2_x4`**.
+
+**Before connecting Vivado:** the board documentation warns that FT2232H ADBUS5 is connected to FPGA DONE. Some JTAG profiles can drive it against the FPGA; Vivado’s behavior on this board has not been verified. Resolve and bench-check this first. See the `JTAG warning`.
+
+### Programming procedure
+
+1. Open a **Zulu-specific** Vivado project. For a first test, use the `LED blink project`, which targets the HDI-optimized board. Its existing XDC already specifies `CONFIG_MODE SPIx4`; add this setting to the XDC and regenerate the bitstream:
+
+   ```tcl
+   set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 4 [current_design]
+   ```
+
+2. In Vivado, select **Tools → Generate Memory Configuration File**:
+   - Format: **MCS**
+   - Memory part: **`w25q128jvq-spi-x1_x2_x4`**
+   - Interface: **SPIx4**
+   - Load the generated `.bit` file **up** at address **`0x00000000`**.
+
+3. After resolving the JTAG concern, open **Hardware Manager → Open Target → Auto Connect**. Right-click the `xc7a35t` device and choose **Add Configuration Memory Device**. Select the same Winbond part.
+
+4. Choose **Program Configuration Memory Device**, select the `.mcs`, and enable **Erase, Program, and Verify**. Accept the prompt to load the temporary flash-programming bridge if shown. **Erasing can destroy existing flash contents.**
+
+5. Power-cycle the board and check that the design starts without JTAG programming. The Zulu schematic specifies **Master SPI mode `M[2:0] = 001`**.
+
+The LED project and flash flow have **not been verified on the physical board**. Also, the experimental Linux designs have separate SDRAM electrical and timing concerns and should not yet be programmed onto hardware. See the `Zulu platform status`.
+
+###################################################################
+
+how to erase the SPI flash to factory reset?
+
+To blank the Zulu A7’s SPI flash in Vivado:
+
+1. First resolve the board’s `JTAG/DONE contention warning`.
+2. In **Hardware Manager**, connect to the FPGA and add configuration memory **`w25q128jvq-spi-x1_x2_x4`** if it is not already listed.
+3. Right-click the flash → **Program Configuration Memory Device**.
+4. Choose **Entire Configuration Memory Device**. Check **Erase** and **Blank Check**; uncheck **Program** and **Verify**.
+5. Click **OK** and wait for both operations to succeed. If Vivado insists on a configuration file, select a valid one but keep **Program** unchecked.
+6. Power-cycle the board. With blank flash, the FPGA will remain unconfigured until programmed again.
+
+**This deletes all data in the flash**, not just the bitstream. It does not restore an original image or reset the separate FTDI EEPROM; flash protection and security settings may also remain unchanged. Back up anything needed first.
+
+[AMD: configuration-memory operations](https://docs.amd.com/r/2026.1-English/ug908-vivado-programming-debugging/Programming-a-Configuration-Memory-Device)
+
+
+###################################################################################
+ I'm getting this error. i also need to provide a data file name?
+ 
+No **data file** is needed. The error refers to the empty **Filename** field near the top: that is the *output* `.mcs` file.
+
+1. Dismiss the error and enter a filename, for example `blinking_led1.mcs`, using the **Filename** browse button.
+2. **Uncheck “Load data files.”** Keep “Load bitstream files” checked.
+3. Click **OK** to generate the `.mcs`. This does **not** erase or program the flash.
+
+To erase afterward, use Hardware Manager as described earlier: select **Entire Configuration Memory Device**, check **Erase** and **Blank Check**, and uncheck **Program** and **Verify**. Supply the `.mcs` if Vivado requires it. This erases all flash data.
+
+Resolve the `JTAG/DONE contention concern` before connecting for the erase.
+
+
+##############################################################
+mcs file path
+C:/Users/tambe/AppData/Roaming/Xilinx/Vivado/

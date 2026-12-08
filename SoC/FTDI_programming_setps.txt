@@ -1,0 +1,18 @@
+
+1. Identify and read the device
+Open PowerShell and run:
+
+& 'C:\AMDDesignTools\2026.1\Vivado\bin\program_ftdi.bat' -list
+Your Zulu was previously listed at 0x121. Locations can change, so use the current value:
+& 'C:\AMDDesignTools\2026.1\Vivado\bin\program_ftdi.bat' -read -location 0x121
+
+2. Program it — only after electrical qualification
+Replace 0x121 with the current location. Use a unique serial number for each board:
+
+& 'C:\AMDDesignTools\2026.1\Vivado\bin\program_ftdi.bat' -write -ftdi FT2232H -serial ZULU00001 -vendor Zulu -board ZuluA7 -desc "Zulu A7" -location 0x121
+
+This persistently changes the EEPROM; -serial sets the new serial number, while -location selects the device. If writing fails, do not erase or retry blindly: the EEPROM could be partially programmed.
+
+3. Verify
+Run -list again, then -read using the newly reported location. The manufacturer should be Xilinx and the serial ZULU00001. Only after the JTAG pin behavior is verified should you open the target in Vivado.
+
