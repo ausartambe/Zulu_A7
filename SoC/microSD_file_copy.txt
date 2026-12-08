@@ -1,0 +1,24 @@
+what are the steps and command to copy the firmware to the micro sd card using powershell?
+
+
+#########################
+1. Insert the microSD card into your PC. In PowerShell, identify its drive letter and confirm it is **FAT32**:
+
+   ```powershell
+   Get-Volume | Format-Table DriveLetter, FileSystemLabel, FileSystem, Size
+   ```
+
+2. Replace `E:` below with the card’s actual drive letter, then run:
+
+   ```powershell
+   $drive = 'E:'
+   $source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\microSD_RGB_LED\firmware\blink_sd.bin'
+   $destination = "$drive\BOOT.BIN"
+
+   Copy-Item -LiteralPath $source -Destination $destination -ErrorAction Stop
+   Get-FileHash -LiteralPath $source, $destination -Algorithm SHA256 | Format-Table Path, Hash
+   ```
+
+   The two hashes should match. This replaces any existing `BOOT.BIN`.
+
+3. Eject the card in Windows, then insert it into X3 with the board powered off. The FPGA also needs the separate `bitstream`; resolve the previously noted JTAG safety concern before programming.
