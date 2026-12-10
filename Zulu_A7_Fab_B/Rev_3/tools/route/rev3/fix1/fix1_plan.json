@@ -1,0 +1,41 @@
+{
+ "moves": [
+  {
+   "ref": "LD6",
+   "x": 35.5,
+   "y": 19.97,
+   "dx": 0.0,
+   "dy": -0.03
+  }
+ ],
+ "remove": [],
+ "remove_vias": [],
+ "tracks": [],
+ "vias": [],
+ "mask_rules": [
+  {
+   "name": "SolderMaskExpansion_LD6",
+   "scope": "InComponent('LD6')",
+   "expansion_mm": 0.0,
+   "pads": [
+    "LD6-K",
+    "LD6-A"
+   ]
+  },
+  {
+   "name": "SolderMaskExpansion_R84",
+   "scope": "InComponent('R84')",
+   "expansion_mm": 0.0,
+   "pads": [
+    "R84-1",
+    "R84-2"
+   ]
+  }
+ ],
+ "_meta": {
+  "stage": "Fab B Rev 3 fix 1 (solder-mask slivers LD6 / R84 vs X1), 2026-12-10",
+  "apply_to": "tools/route/rev3/final/model_saved.json md5 fe25541bffca51b27d6d7b42d31b00ae (PcbDoc 704a641bb742b2581d059ae0d5f79ad3) with compose_plan.apply; on the PcbDoc: FabB3_Fix1.pas (LD6 translation + the two mask rules + mask-cache refresh); no copper script (the copper delta is empty)",
+  "moves_note": "pure translation, rotation 180 kept; x/y = NEW origin; LD6 owns its cathode dot (Top Overlay arc) and its hidden designator/comment, which ride along; the free LD6 label text stays",
+  "mask_rules_note": "new SolderMaskExpansion rules, scope1 InComponent, scope2 All, AnyNet, SameLayer, expansion 0 (1:1 openings, as SolderMaskExpansion_U1); a script-created rule lands at priority 1, above SolderMaskExpansion (All, 0.05)"
+ }
+}

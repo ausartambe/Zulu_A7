@@ -1,0 +1,30 @@
+{
+ "remove": [],
+ "remove_vias": [
+  {
+   "net": "CHAN23",
+   "x": 41.15,
+   "y": 6.2,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  },
+  {
+   "net": "CHAN23",
+   "x": 37.0,
+   "y": 6.65,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  }
+ ],
+ "_meta": {
+  "why": "CHAN23 L2-L3 halves of the Top-L2-L3 stacks at (37.00,6.65) and (41.15,6.20): after the Top piece is pruned they join nothing (both L3 tracks meet at the via point)"
+ }
+}

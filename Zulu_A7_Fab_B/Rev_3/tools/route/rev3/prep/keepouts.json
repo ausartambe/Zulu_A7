@@ -1,0 +1,270 @@
+{
+ "_note": "Router keepouts (no-net pads ref KO in after_rip.json) and the predicted USB pair. The predicted pair is the Rev 2 east end (corner + leg) shifted +2.54, joined to the kept runs by straight extensions; both legs grow 2.54 mm, so the Rev 2 P/N match holds. It is the hand-route proposal, not yet copper: judge it with usb_metrics.",
+ "usb_pair_predicted": [
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 30.5879,
+   "y1": 19.85,
+   "x2": 33.1279,
+   "y2": 19.85
+  },
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 33.1279,
+   "y1": 19.85,
+   "x2": 33.19,
+   "y2": 19.9121
+  },
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 33.19,
+   "y1": 19.9121,
+   "x2": 33.19,
+   "y2": 20.85
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 30.7121,
+   "y1": 19.55,
+   "x2": 33.2521,
+   "y2": 19.55
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 33.2521,
+   "y1": 19.55,
+   "x2": 33.49,
+   "y2": 19.7879
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 33.49,
+   "y1": 19.7879,
+   "x2": 33.49,
+   "y2": 20.85
+  }
+ ],
+ "usb_pair_remove": [
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 30.5879,
+   "y1": 19.85,
+   "x2": 30.65,
+   "y2": 19.9121
+  },
+  {
+   "net": "USB_D_P",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 30.65,
+   "y1": 19.9121,
+   "x2": 30.65,
+   "y2": 20.85
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 30.7121,
+   "y1": 19.55,
+   "x2": 30.95,
+   "y2": 19.7879
+  },
+  {
+   "net": "USB_D_N",
+   "layer": "Top Layer",
+   "w": 0.15,
+   "x1": 30.95,
+   "y1": 19.7879,
+   "x2": 30.95,
+   "y2": 20.85
+  }
+ ],
+ "usb_lengths": {
+  "USB_D_P": {
+   "kept_mm": 11.1605,
+   "predicted_added_mm": 3.5657,
+   "total_mm": 14.7262
+  },
+  "USB_D_N": {
+   "kept_mm": 10.7877,
+   "predicted_added_mm": 3.9385,
+   "total_mm": 14.7262
+  },
+  "mismatch_mm": 0.0
+ },
+ "keepouts": [
+  {
+   "name": "USB_TOP_0",
+   "box": [
+    30.5129,
+    19.775,
+    33.2029,
+    19.925
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "why": "predicted USB_D_P copper (the hand-route draws it; the router must leave it free)"
+  },
+  {
+   "name": "USB_L2_0",
+   "box": [
+    30.4129,
+    19.675,
+    33.3029,
+    20.025
+   ],
+   "layers": [
+    "L2-GND"
+   ],
+   "why": "L2 reference under the predicted USB_D_P: no via land (router adds its 0.09) within 0.10 + 0.09"
+  },
+  {
+   "name": "USB_TOP_1",
+   "box": [
+    33.0529,
+    19.775,
+    33.265,
+    19.9871
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "why": "predicted USB_D_P copper (the hand-route draws it; the router must leave it free)"
+  },
+  {
+   "name": "USB_L2_1",
+   "box": [
+    32.9529,
+    19.675,
+    33.365,
+    20.0871
+   ],
+   "layers": [
+    "L2-GND"
+   ],
+   "why": "L2 reference under the predicted USB_D_P: no via land (router adds its 0.09) within 0.10 + 0.09"
+  },
+  {
+   "name": "USB_TOP_2",
+   "box": [
+    33.115,
+    19.8371,
+    33.265,
+    20.925
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "why": "predicted USB_D_P copper (the hand-route draws it; the router must leave it free)"
+  },
+  {
+   "name": "USB_L2_2",
+   "box": [
+    33.015,
+    19.7371,
+    33.365,
+    21.025
+   ],
+   "layers": [
+    "L2-GND"
+   ],
+   "why": "L2 reference under the predicted USB_D_P: no via land (router adds its 0.09) within 0.10 + 0.09"
+  },
+  {
+   "name": "USB_TOP_3",
+   "box": [
+    30.6371,
+    19.475,
+    33.3271,
+    19.625
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "why": "predicted USB_D_N copper (the hand-route draws it; the router must leave it free)"
+  },
+  {
+   "name": "USB_L2_3",
+   "box": [
+    30.5371,
+    19.375,
+    33.4271,
+    19.725
+   ],
+   "layers": [
+    "L2-GND"
+   ],
+   "why": "L2 reference under the predicted USB_D_N: no via land (router adds its 0.09) within 0.10 + 0.09"
+  },
+  {
+   "name": "USB_TOP_4",
+   "box": [
+    33.1771,
+    19.475,
+    33.565,
+    19.8629
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "why": "predicted USB_D_N copper (the hand-route draws it; the router must leave it free)"
+  },
+  {
+   "name": "USB_L2_4",
+   "box": [
+    33.0771,
+    19.375,
+    33.665,
+    19.9629
+   ],
+   "layers": [
+    "L2-GND"
+   ],
+   "why": "L2 reference under the predicted USB_D_N: no via land (router adds its 0.09) within 0.10 + 0.09"
+  },
+  {
+   "name": "USB_TOP_5",
+   "box": [
+    33.415,
+    19.7129,
+    33.565,
+    20.925
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "why": "predicted USB_D_N copper (the hand-route draws it; the router must leave it free)"
+  },
+  {
+   "name": "USB_L2_5",
+   "box": [
+    33.315,
+    19.6129,
+    33.665,
+    21.025
+   ],
+   "layers": [
+    "L2-GND"
+   ],
+   "why": "L2 reference under the predicted USB_D_N: no via land (router adds its 0.09) within 0.10 + 0.09"
+  }
+ ],
+ "edge_min_mm": 0.4,
+ "l2_under_mm": 0.1
+}

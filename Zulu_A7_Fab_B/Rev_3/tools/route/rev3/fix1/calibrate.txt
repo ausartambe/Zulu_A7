@@ -1,0 +1,35 @@
+=== CALIBRATION 1: released Gerbers (GTS/GBS 2026-12-07 of PcbDoc e7c1957d) vs openings built from prep/base_cur.json + the released PcbDoc's Pads6/Rules6
+  rule SolderMaskExpansion_U2     prio 1 scope InComponent('U2')      exp 1.378mil tent top/bottom FALSE/None
+  rule SolderMaskExpansion_Vias   prio 2 scope IsVia                  exp 0mil bottom 0mil tent top/bottom TRUE/TRUE
+  rule SolderMaskExpansion_U1     prio 3 scope InComponent('U1')      exp 0mil tent top/bottom FALSE/None
+  rule SolderMaskExpansion_X3     prio 4 scope InComponent('X3')      exp 1.5748mil tent top/bottom FALSE/None
+  rule SolderMaskExpansion        prio 5 scope All                    exp 1.9685mil tent top/bottom FALSE/None
+  MinimumSolderMaskSliver 0.1000 mm; pads with MANUAL mask 0, tented pads 0
+  base_cur pads 902, vias 2059 (1018 reach Top or Bottom), size warnings 0
+  Top (GTS): 486 flashes, 486 openings predicted, 486 matched exactly (position 0.15 um, aperture 0.15 um), 0 flashes unexplained
+  Bottom (GBS): 478 flashes, 478 openings predicted, 478 matched exactly (position 0.15 um, aperture 0.15 um), 0 flashes unexplained
+  side     opening kind / expansion / rule                   matched   missed
+  Bottom   circle e=0.0500 SolderMaskExpansion                    45        0
+  Bottom   obround e=0.0500 SolderMaskExpansion                    2        0
+  Bottom   octagon e=0.0500 SolderMaskExpansion                   11        0
+  Bottom   rect e=0.0500 SolderMaskExpansion                     420        0
+  Top      circle e=0.0500 SolderMaskExpansion                    45        0
+  Top      obround e=0.0500 SolderMaskExpansion                    2        0
+  Top      octagon e=0.0500 SolderMaskExpansion                   11        0
+  Top      rect e=0.0350 SolderMaskExpansion_U2                   65        0
+  Top      rect e=0.0400 SolderMaskExpansion_X3                   12        0
+  Top      rect e=0.0500 SolderMaskExpansion                     111        0
+  Top      roundrect e=0.0000 SolderMaskExpansion_U1             238        0
+  Top      roundrect e=0.0500 SolderMaskExpansion                  2        0
+  -> every via is tented: the flash count equals the pad-opening count on both sides (1018 vias reach an outer layer and none has a flash).
+
+=== CALIBRATION 2: Altium DRC 2026-12-10 03:51 on the saved Rev 3 board (704a641b) vs this checker on final/model_saved.json
+  side     pad        pad            Altium  sliver.py      diff
+  Top      LD6-A      X1-MH2          0.034     0.0335   -0.0005
+  Top      LD6-K      X1-1            0.034     0.0335   -0.0005
+  Top      LD6-K      X1-MH2          0.048     0.0483   +0.0003
+  Bottom   R84-2      X1-MH1          0.066     0.0657   -0.0003
+  Altium violations 4, reproduced 4, worst |diff| 0.0005 mm (Altium prints 3 decimals), extra pairs < 0.10 reported by sliver.py: 0
+
+=== CALIBRATION 3: the released board (prep/base_cur.json, DRC 0) -- nothing below the rule
+  webs < 0.10 on base_cur: 0   (overlapping pairs 12)

@@ -1,0 +1,51 @@
+{
+ "base_cur.json": {
+  "drc_total": 34,
+  "drc_new_vs_base_cur": 0,
+  "new": [],
+  "through_vias_in_smd_pads": []
+ },
+ "base_new.json": {
+  "drc_total": 59,
+  "drc_new_vs_base_cur": 25,
+  "new": [
+   "clearance Top Layer -0.0131 < 0.090: p X3-G4(GND)@15.600,17.650 | t LD4_A Top Layer w0.076 (14.850,17.225)-(14.875,17.250)",
+   "clearance Top Layer -0.0324 < 0.090: p X3-1(SD-DAT2)@5.300,10.760 | t VU Top Layer w0.400 (5.325,9.425)-(6.100,10.200)",
+   "clearance Top Layer -0.0324 < 0.090: p X3-1(SD-DAT2)@5.300,10.760 | t VU Top Layer w0.400 (6.100,10.200)-(6.125,10.200)",
+   "clearance Top Layer -0.0381 < 0.090: p BTN-1(VCC3V3)@17.400,10.845 | t CHAN21 Top Layer w0.076 (17.325,11.525)-(18.675,10.175)",
+   "clearance Top Layer -0.0381 < 0.090: p BTN-2(VCC3V3)@17.400,14.995 | t PWR_PGOODALL Top Layer w0.076 (17.400,14.400)-(17.400,15.200)",
+   "clearance Top Layer -0.0381 < 0.090: p BTN-2(VCC3V3)@17.400,14.995 | t PWR_PGOODALL Top Layer w0.076 (17.400,15.200)-(18.000,15.800)",
+   "clearance Top Layer -0.0381 < 0.090: p X3-4(VCC3V3)@5.100,14.060 | t LD4_A Top Layer w0.076 (3.450,13.825)-(8.375,16.075)",
+   "clearance Top Layer -0.0381 < 0.090: p X3-5(SD-CLK)@5.300,15.160 | t LD4_A Top Layer w0.076 (3.450,13.825)-(8.375,16.075)",
+   "clearance Top Layer -0.0381 < 0.090: p X3-G3(GND)@15.600,11.950 | t SD-CMD Top Layer w0.076 (14.475,13.475)-(15.800,12.150)",
+   "clearance Top Layer -0.0381 < 0.090: p X3-G4(GND)@15.600,17.650 | t LD4_A Top Layer w0.076 (14.875,17.250)-(21.050,17.250)",
+   "clearance Top Layer -0.0900 < 0.090: p X3-7(SD-DAT0)@5.300,17.360 | v GND 6.050,16.875 Top>Bot 0.35/0.20",
+   "clearance Top Layer -0.1000 < 0.090: p X3-1(SD-DAT2)@5.300,10.760 | t USB5V0 Top Layer w0.200 (3.200,13.725)-(6.500,10.425)",
+   "clearance Top Layer -0.1000 < 0.090: p X3-2(SD-DAT3)@5.700,11.860 | t USB5V0 Top Layer w0.200 (3.200,13.725)-(6.500,10.425)",
+   "clearance Top Layer -0.1000 < 0.090: p X3-5(SD-CLK)@5.300,15.160 | t USB5V0 Top Layer w0.200 (4.175,14.450)-(6.300,16.575)",
+   "clearance Top Layer -0.1000 < 0.090: p X3-6(GND)@5.100,16.260 | t USB5V0 Top Layer w0.200 (4.175,14.450)-(6.300,16.575)",
+   "clearance Top Layer -0.1500 < 0.090: p X3-8(SD-DAT1)@5.300,18.460 | v GND 5.225,18.175 Top>L2- 0.30/0.15",
+   "clearance Top Layer -0.1500 < 0.090: p X3-G3(GND)@15.600,11.950 | v SD-CMD 15.800,12.150 Top>L2- 0.30/0.15",
+   "clearance Top Layer -0.1750 < 0.090: p X3-8(SD-DAT1)@5.300,18.460 | v GND 4.600,18.425 Top>Bot 0.35/0.20",
+   "clearance Top Layer 0.0017 < 0.090: p X3-1(SD-DAT2)@5.300,10.760 | v VU 6.125,10.200 Top>Bot 0.35/0.20",
+   "clearance Top Layer 0.0119 < 0.090: p X3-G4(GND)@15.600,17.650 | t LD4_A Top Layer w0.076 (13.900,17.225)-(14.850,17.225)",
+   "clearance Top Layer 0.0167 < 0.090: p X3-4(VCC3V3)@5.100,14.060 | t USB5V0 Top Layer w0.200 (4.175,14.450)-(6.300,16.575)",
+   "clearance Top Layer 0.0228 < 0.090: p X3-G3(GND)@15.600,11.950 | t SD-CLK Top Layer w0.076 (14.825,11.000)-(16.275,10.775)",
+   "clearance Top Layer 0.0308 < 0.090: p X3-3(SD-CMD)@5.300,12.960 | t USB5V0 Top Layer w0.200 (3.200,13.725)-(6.500,10.425)",
+   "clearance Top Layer 0.0317 < 0.090: p BTN-2(VCC3V3)@17.400,14.995 | t PWR_PGOODALL Top Layer w0.076 (16.650,13.650)-(17.400,14.400)",
+   "clearance Top Layer 0.0750 < 0.090: p X3-4(VCC3V3)@5.100,14.060 | t USB5V0 Top Layer w0.200 (4.150,14.450)-(4.175,14.450)"
+  ],
+  "through_vias_in_smd_pads": [
+   "GND 0.575,6.200 Top>Bot 0.35/0.20: [('X3-G1(GND)', 0.175)]",
+   "GND 4.600,18.425 Top>Bot 0.35/0.20: [('X3-8(SD-DAT1)', 0.175)]",
+   "GND 4.800,16.600 Top>Bot 0.35/0.20: [('X3-6(GND)', 0.175)]",
+   "GND 6.050,16.875 Top>Bot 0.35/0.20: [('X3-7(SD-DAT0)', 0.09)]"
+  ]
+ },
+ "after_rip_noko.json": {
+  "drc_total": 34,
+  "drc_new_vs_base_cur": 0,
+  "new": [],
+  "through_vias_in_smd_pads": []
+ }
+}

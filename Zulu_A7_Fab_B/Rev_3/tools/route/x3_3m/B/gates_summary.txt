@@ -1,0 +1,356 @@
+{
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_2\\tools\\route\\x3_3m\\B\\plan_B.json",
+ "md5": "\\ac8af4e604a8c34e0f85b53b6c673925",
+ "moves": 0,
+ "route_check_official": {
+  "rc": 0,
+  "tail": [
+   "plan: 200 tracks, 66 vias, 116 removed; board then: 5768 tracks, 2058 vias",
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ]
+ },
+ "widthcheck": {
+  "rc": 0,
+  "tail": [
+   "width violations 0 of 200 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}"
+  ]
+ },
+ "native_keys": {
+  "rc": 0,
+  "out": [
+   "plan_B.json: 116 track + 50 via removals; native-key misses: 0 tracks, 0 vias; duplicate keys in plan: 0"
+  ]
+ },
+ "emit": {
+  "judge_base_cur": [],
+  "judge_base_new": [],
+  "indep_base_cur": [],
+  "indep_base_new": [],
+  "kill_tracks": 116,
+  "kill_vias": 50,
+  "same_kill_sets_cur_new": true
+ },
+ "plan_dup": {
+  "remove_t": 0,
+  "remove_v": 0,
+  "add_t": 0,
+  "add_v": 0,
+  "zero_len_add": 0,
+  "remove_and_readd_same_key": 1
+ },
+ "prune_stubs": [
+  "0 tracks, 0 vias dead; open after prune: 0 {}"
+ ],
+ "route_conn": [
+  "open connections 0 on 0 nets"
+ ],
+ "judge_official": {
+  "emit_problems": 0,
+  "open_exact": 0,
+  "drc_counts": {
+   "unmoved_base": 34,
+   "base_moved": 59,
+   "result": 34,
+   "new_vs_unmoved": 0,
+   "fixed_vs_unmoved": 0
+  },
+  "drc_new": [],
+  "through_via_in_smd_pad": [],
+  "uvia_in_smd_pad_new": 12
+ },
+ "route_check_sdram": {
+  "rc": 0,
+  "tail": [
+   "plan: 200 tracks, 66 vias, 116 removed; board then: 5768 tracks, 2058 vias",
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ]
+ },
+ "dead": {
+  "tracks": 0,
+  "vias": 0
+ },
+ "open": {
+  "total": 0,
+  "by_net": {}
+ },
+ "drc_sdram": {
+  "base_cur": 34,
+  "result": 34,
+  "new": 0,
+  "new_list": [],
+  "fixed": 0
+ },
+ "new_through_via_pad_dam_mm": [
+  [
+   "VU 4.875,9.500 Top>Bot 0.35/0.20",
+   0.1,
+   "L8-2"
+  ],
+  [
+   "GND 4.275,16.925 Top>Bot 0.35/0.20",
+   0.1004,
+   "X3-6"
+  ],
+  [
+   "GND 2.140,7.825 Top>Bot 0.35/0.20",
+   0.1044,
+   "C78-1"
+  ],
+  [
+   "GND 4.325,20.350 Top>Bot 0.35/0.20",
+   0.1045,
+   "C149-1"
+  ],
+  [
+   "GND 6.275,16.775 Top>Bot 0.35/0.20",
+   0.1163,
+   "X3-7"
+  ],
+  [
+   "VU 13.850,13.950 Top>Bot 0.35/0.20",
+   0.225,
+   "C80-1"
+  ],
+  [
+   "SD-DAT1 7.875,18.325 Top>Bot 0.35/0.20",
+   0.325,
+   "U7-1"
+  ]
+ ],
+ "via_in_pad": {
+  "through_overlap": [],
+  "through_touch_1um": [
+   [
+    "EE-CLK 27.625,18.425 Top>Bot 0.35/0.20",
+    "U2-62(EE-CLK)",
+    -0.0
+   ],
+   [
+    "LD4_A 3.700,13.825 Top>Bot 0.35/0.20",
+    "R108-2(LD4_A)",
+    -0.0
+   ],
+   [
+    "GND 2.325,9.825 Top>Bot 0.35/0.20",
+    "C147-1(GND)",
+    -0.0
+   ],
+   [
+    "GND 3.725,5.475 Top>Bot 0.35/0.20",
+    "C151-1(GND)",
+    -0.0
+   ],
+   [
+    "GND 7.300,4.675 Top>Bot 0.35/0.20",
+    "C160-1(GND)",
+    0.0
+   ],
+   [
+    "GND 4.750,4.600 Top>Bot 0.35/0.20",
+    "R102-2(GND)",
+    -0.0
+   ],
+   [
+    "GND 2.725,11.725 Top>Bot 0.35/0.20",
+    "R103-2(GND)",
+    0.0
+   ],
+   [
+    "GND 6.775,5.950 Top>Bot 0.35/0.20",
+    "R114-2(GND)",
+    -0.0
+   ],
+   [
+    "VCC3V3 58.200,3.500 Top>Bot 0.35/0.20",
+    "R1-4(VCC3V3)",
+    -0.0
+   ],
+   [
+    "VCC3V3 58.200,3.500 Top>Bot 0.35/0.20",
+    "R1-3(VCC3V3)",
+    -0.0001
+   ]
+  ],
+  "through_judge_hits": [],
+  "uvia_in_smd_total": 140,
+  "uvia_in_smd_new": 12,
+  "uvia_in_smd_new_list": [
+   [
+    "GND 15.050,16.950 Top>L2- 0.30/0.15",
+    [
+     "X3-G4(GND)"
+    ]
+   ],
+   [
+    "GND 15.050,11.250 Top>L2- 0.30/0.15",
+    [
+     "X3-G3(GND)"
+    ]
+   ],
+   [
+    "GND 1.700,18.700 Top>L2- 0.30/0.15",
+    [
+     "X3-G2(GND)"
+    ]
+   ],
+   [
+    "GND 0.700,5.675 Top>L2- 0.30/0.15",
+    [
+     "X3-G1(GND)"
+    ]
+   ],
+   [
+    "GND 4.500,15.950 Top>L2- 0.30/0.15",
+    [
+     "X3-6(GND)"
+    ]
+   ],
+   [
+    "VCC3V3 17.150,14.575 Top>L2- 0.30/0.15",
+    [
+     "BTN-2(VCC3V3)"
+    ]
+   ],
+   [
+    "VCC3V3 4.500,13.775 Top>L2- 0.30/0.15",
+    [
+     "X3-4(VCC3V3)"
+    ]
+   ],
+   [
+    "SD-DAT3 6.300,12.025 Top>L2- 0.30/0.15",
+    [
+     "X3-2(SD-DAT3)"
+    ]
+   ],
+   [
+    "GND 2.200,6.575 Top>L2- 0.30/0.15",
+    [
+     "X3-G1(GND)"
+    ]
+   ],
+   [
+    "GND 3.200,19.725 Top>L2- 0.30/0.15",
+    [
+     "X3-G2(GND)"
+    ]
+   ],
+   [
+    "GND 16.075,12.625 Top>L2- 0.30/0.15",
+    [
+     "X3-G3(GND)"
+    ]
+   ],
+   [
+    "GND 16.075,18.325 Top>L2- 0.30/0.15",
+    [
+     "X3-G4(GND)"
+    ]
+   ]
+  ]
+ },
+ "x3_rules": {
+  "top_keepout_hits": [],
+  "through_via_g_ring_hits": [],
+  "through_via_min_land_to_G_mm": {
+   "g1": 0.85,
+   "g2": 0.8328
+  },
+  "new_copper_edge_below_0.40": [],
+  "new_copper_min_edge_mm": 0.55,
+  "power_width_violations": []
+ },
+ "usb": {
+  "plan_touches_usb_d": 0,
+  "geom_equal_base_cur": true,
+  "P_mm": 12.1863,
+  "N_mm": 12.1863
+ },
+ "counts": {
+  "remove_tracks": 116,
+  "remove_vias": 50,
+  "add_tracks": 200,
+  "add_vias": 66,
+  "remove_track_mm": 109.48,
+  "add_track_mm": 152.05,
+  "vias_added_by_span": {
+   "buried L3-L4": 16,
+   "laser L2-L3": 13,
+   "laser L4-L5": 5,
+   "laser L5-Bottom": 3,
+   "laser Top-L2": 22,
+   "through": 7
+  },
+  "vias_removed_by_span": {
+   "buried L3-L4": 6,
+   "laser L2-L3": 13,
+   "laser L4-L5": 3,
+   "laser L5-Bottom": 1,
+   "laser Top-L2": 18,
+   "through": 9
+  },
+  "tracks_added_by_layer": {
+   "Bottom Layer": 8,
+   "Top Layer": 62,
+   "L3-SIG": 25,
+   "L4-SIG": 105
+  },
+  "tracks_removed_by_layer": {
+   "Top Layer": 94,
+   "L3-SIG": 4,
+   "L4-SIG": 4,
+   "Bottom Layer": 14
+  },
+  "added_by_net": {
+   "GND": 17,
+   "PWR_PGOODALL": 3,
+   "CHAN21": 11,
+   "SD-CMD": 13,
+   "N$BTN": 5,
+   "SD-DAT2": 19,
+   "SD-DAT3": 21,
+   "SD-DAT1": 5,
+   "USB5V0": 6,
+   "VU": 16,
+   "LD4_A": 96,
+   "PWR_CHRG": 14,
+   "SD-CLK": 17,
+   "SD-DAT0": 15,
+   "VCC3V3": 8
+  },
+  "removed_by_net": {
+   "USB5V0": 40,
+   "GND": 13,
+   "VU": 27,
+   "PWR_PGOODALL": 3,
+   "PWR_CHRG": 6,
+   "LD4_A": 9,
+   "VCC3V3": 9,
+   "N$BTN": 8,
+   "CHAN21": 12,
+   "SD-CLK": 1,
+   "SD-DAT3": 7,
+   "SD-DAT2": 3,
+   "SD-DAT1": 9,
+   "SD-DAT0": 10,
+   "SD-CMD": 9
+  },
+  "result": {
+   "tracks": 5768,
+   "vias": 2058
+  },
+  "new_through_vias": [
+   "GND 6.275,16.775 Top>Bot 0.35/0.20",
+   "GND 4.275,16.925 Top>Bot 0.35/0.20",
+   "GND 4.325,20.350 Top>Bot 0.35/0.20",
+   "GND 2.140,7.825 Top>Bot 0.35/0.20",
+   "VU 13.850,13.950 Top>Bot 0.35/0.20",
+   "VU 4.875,9.500 Top>Bot 0.35/0.20",
+   "SD-DAT1 7.875,18.325 Top>Bot 0.35/0.20"
+  ]
+ }
+}

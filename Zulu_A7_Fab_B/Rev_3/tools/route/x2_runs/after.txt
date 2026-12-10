@@ -1,0 +1,25 @@
+tools: Zulu_A7_Fab_B/Rev_3/tools
+== rev2: the released board (release_gate model/comps, mating_gate board.json zulu_a7_fab_b.PcbDoc)
+  body gate   X2 housings: X2[1-10] x 35.56..60.96 y 22.86..25.40; X2[11-20] x 0.00..25.40 y 22.86..25.40; X2[21-30] x 35.56..60.96 y 0.00..2.54; X2[31-40] x 0.00..25.40 y 0.00..2.54
+  body gate   PASS: 0 fail, 15 warn (14 involve an X2 housing)
+  mating gate X2 housings: housing pads 1-10 x 35.56..60.96 y 22.86..25.40; housing pads 11-20 x 0.00..25.40 y 22.86..25.40; housing pads 21-30 x 35.56..60.96 y 0.00..2.54; housing pads 31-40 x 0.00..25.40 y 0.00..2.54
+  mating gate X1 ok=True edge=north face_out=[0.708, 0.709] grip=None
+  mating gate X4 ok=True edge=south face_out=[-0.5, -0.5] grip=1.5
+  mating gate PASS: 0 fail, 0 warn
+== moved: model_rev3_moved.json (pads == the in-memory rev2 + X1/X4 +2.54 + X2-10/30 model)
+  body gate   X2 housings: X2[1-9] x 38.10..60.96 y 22.86..25.40; X2[10-20] x 0.00..27.94 y 22.86..25.40; X2[21-29] x 38.10..60.96 y 0.00..2.54; X2[30-40] x 0.00..27.94 y 0.00..2.54
+  body gate   FAIL Bottom body_pad      R84        X1         MH1   -0.566 mm
+  body gate   FAIL Top    body_pad      LD6        X1         MH2   -0.266 mm
+  body gate   FAIL Bottom body_pad      R86        X1         MH1   -0.184 mm
+  body gate   FAIL: 3 fail, 15 warn (14 involve an X2 housing)
+  mating gate X2 housings: housing pads 1-9 x 38.10..60.96 y 22.86..25.40; housing pads 10-20 x 0.00..27.94 y 22.86..25.40; housing pads 21-29 x 38.10..60.96 y 0.00..2.54; housing pads 30-40 x 0.00..27.94 y 0.00..2.54
+  mating gate X1 ok=True edge=north face_out=[0.708, 0.709] grip=None
+  mating gate X4 ok=True edge=south face_out=[-0.5, -0.5] grip=1.5
+  mating gate PASS: 0 fail, 0 warn
+== owner: rev2 + X1 +2.54, X4 +2.00, X2-10/30 at 26.67, LD6/R136/R84/R86 at the decided spots
+  body gate   X2 housings: X2[1-9] x 38.10..60.96 y 22.86..25.40; X2[10-20] x 0.00..27.94 y 22.86..25.40; X2[21-29] x 38.10..60.96 y 0.00..2.54; X2[30-40] x 0.00..27.94 y 0.00..2.54
+  body gate   PASS: 0 fail, 15 warn (14 involve an X2 housing)
+  mating gate X2 housings: housing pads 1-9 x 38.10..60.96 y 22.86..25.40; housing pads 10-20 x 0.00..27.94 y 22.86..25.40; housing pads 21-29 x 38.10..60.96 y 0.00..2.54; housing pads 30-40 x 0.00..27.94 y 0.00..2.54
+  mating gate X1 ok=True edge=north face_out=[0.708, 0.709] grip=None
+  mating gate X4 ok=True edge=south face_out=[-0.5, -0.5] grip=1.5
+  mating gate PASS: 0 fail, 0 warn

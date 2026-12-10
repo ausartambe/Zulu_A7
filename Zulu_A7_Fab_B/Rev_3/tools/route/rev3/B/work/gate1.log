@@ -1,0 +1,648 @@
+{
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\B\\work\\plan_routed.json",
+ "md5": "\\6efb6d4887d91ea9fa89ba0174e702fc",
+ "moves": 0,
+ "G2_route_check_official": {
+  "rc": 0,
+  "tail": [
+   "plan: 122 tracks, 47 vias, 136 removed; board then: 5677 tracks, 2076 vias",
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ]
+ },
+ "G3_widthcheck": {
+  "rc": 0,
+  "tail": [
+   "width violations 0 of 122 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}"
+  ]
+ },
+ "G1_emit": {
+  "judge_base_cur": [],
+  "judge_base_new": [],
+  "indep_base_cur": [],
+  "indep_base_new": [],
+  "kill_tracks": 136,
+  "kill_vias": 30,
+  "remove_tracks": 136,
+  "remove_vias": 30,
+  "same_kill_sets_cur_new": true
+ },
+ "G1_plan_dup": {
+  "remove_tracks_dup": 0,
+  "remove_vias_dup": 0,
+  "add_tracks_dup": 0,
+  "add_vias_dup": 0,
+  "zero_len_add": 0,
+  "short_add_lt_0.01": 0
+ },
+ "G4_prune_official": [
+  "0 tracks, 0 vias dead; open after prune: 0 {}"
+ ],
+ "G4_route_conn_official": [
+  "open connections 0 on 0 nets"
+ ],
+ "G5_judge_official": {
+  "open_exact": 0,
+  "drc_counts": {
+   "unmoved_base": 34,
+   "base_moved": 107,
+   "result": 31,
+   "new_vs_unmoved": 0,
+   "fixed_vs_unmoved": 3
+  },
+  "through_via_in_smd_pad_result": [],
+  "dup_tracks_result": 23,
+  "dup_vias_result": 0,
+  "emit_problems": 0,
+  "drc_new": [],
+  "uvia_in_smd_pad_new": 13,
+  "usb": {
+   "P_mm": 14.7263,
+   "N_mm": 14.7263,
+   "mismatch_mm": 0.0,
+   "layers": [
+    "Top Layer"
+   ],
+   "widths": [
+    0.15
+   ],
+   "vias": 0,
+   "segments": [
+    12,
+    24
+   ],
+   "coupled_mm_tol0.005": 11.691,
+   "coupled_mm_tol0.010": 12.092,
+   "coupled_mm_tol0.030": 12.929,
+   "min_gap_mm": 0.15
+  }
+ },
+ "G2_route_check_sdram_edge0.30": {
+  "rc": 0,
+  "tail": [
+   "plan: 122 tracks, 47 vias, 136 removed; board then: 5677 tracks, 2076 vias",
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ]
+ },
+ "G2_route_check_sdram_edge0.40": {
+  "rc": 0,
+  "tail": [
+   "plan: 122 tracks, 47 vias, 136 removed; board then: 5677 tracks, 2076 vias",
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ]
+ },
+ "G4_dead": {
+  "tracks": 0,
+  "vias": 0
+ },
+ "G4_open": {
+  "total": 0,
+  "by_net": {}
+ },
+ "G5_drc_sdram": {
+  "base_cur": 34,
+  "result": 31,
+  "new": 0,
+  "new_list": [],
+  "fixed": 3
+ },
+ "G5_edge_new_copper": {
+  "violations_below_0.40": [],
+  "min_edge_gap_new_mm": 0.4119
+ },
+ "G5_hole_to_hole_new_vias": {
+  "below_0.24": [
+   [
+    "GND 31.720,21.000 Top>L2- 0.30/0.15",
+    "N$BTN 31.675,20.850 L3->L4- 0.27/0.15",
+    "N$BTN",
+    0.0066
+   ],
+   [
+    "GND 31.720,21.000 Top>L2- 0.30/0.15",
+    "CHAN11 31.750,21.250 L3->L4- 0.27/0.15",
+    "CHAN11",
+    0.1018
+   ],
+   [
+    "GND 31.720,21.550 Top>L2- 0.30/0.15",
+    "CHAN11 31.750,21.250 L3->L4- 0.27/0.15",
+    "CHAN11",
+    0.1515
+   ],
+   [
+    "GND 31.720,21.550 Top>L2- 0.30/0.15",
+    "N$BTN 31.400,21.750 L4->L5- 0.30/0.15",
+    "N$BTN",
+    0.2274
+   ],
+   [
+    "GND 31.720,21.550 Top>L2- 0.30/0.15",
+    "N$BTN 31.400,21.750 L5->Bot 0.30/0.15",
+    "N$BTN",
+    0.2274
+   ],
+   [
+    "FT-RXTX-LED 31.750,19.100 Top>L2- 0.30/0.15",
+    "N$LD0R 31.800,18.900 L5->Bot 0.30/0.15",
+    "N$LD0R",
+    0.0562
+   ],
+   [
+    "FT-RXTX-LED 31.750,19.100 Top>L2- 0.30/0.15",
+    "N$LD0R 31.800,18.900 L4->L5- 0.30/0.15",
+    "N$LD0R",
+    0.0562
+   ],
+   [
+    "FT-RXTX-LED 31.750,19.100 L2->L3- 0.30/0.15",
+    "N$LD0R 31.800,18.900 L5->Bot 0.30/0.15",
+    "N$LD0R",
+    0.0562
+   ],
+   [
+    "FT-RXTX-LED 31.750,19.100 L2->L3- 0.30/0.15",
+    "N$LD0R 31.800,18.900 L4->L5- 0.30/0.15",
+    "N$LD0R",
+    0.0562
+   ],
+   [
+    "GND 34.390,7.400 Top>L2- 0.30/0.15",
+    "CHAN26 34.050,7.350 L3->L4- 0.27/0.15",
+    "CHAN26",
+    0.1937
+   ],
+   [
+    "TDI 35.650,0.750 Top>L2- 0.30/0.15",
+    "TDO 35.750,0.650 L5->Bot 0.30/0.15",
+    "TDO",
+    -0.0086
+   ],
+   [
+    "TDI 35.650,0.750 Top>L2- 0.30/0.15",
+    "TDO 35.750,0.650 L4->L5- 0.30/0.15",
+    "TDO",
+    -0.0086
+   ],
+   [
+    "TDI 35.650,0.750 L2->L3- 0.30/0.15",
+    "TDO 35.750,0.650 L5->Bot 0.30/0.15",
+    "TDO",
+    -0.0086
+   ],
+   [
+    "TDI 35.650,0.750 L2->L3- 0.30/0.15",
+    "TDO 35.750,0.650 L4->L5- 0.30/0.15",
+    "TDO",
+    -0.0086
+   ],
+   [
+    "N$BTN 31.400,21.750 L4->L5- 0.30/0.15",
+    "GND 31.720,21.550 Top>L2- 0.30/0.15",
+    "GND",
+    0.2274
+   ],
+   [
+    "N$BTN 31.400,21.750 L5->Bot 0.30/0.15",
+    "GND 31.720,21.550 Top>L2- 0.30/0.15",
+    "GND",
+    0.2274
+   ]
+  ],
+  "min_mm": -0.0086
+ },
+ "G6_via_in_pad": {
+  "through_overlap": [],
+  "through_touch_within_1um": [
+   [
+    "EE-CLK 27.625,18.425 Top>Bot 0.35/0.20",
+    "U2-62(EE-CLK)",
+    -0.0
+   ],
+   [
+    "LD4_A 3.700,13.825 Top>Bot 0.35/0.20",
+    "R108-2(LD4_A)",
+    -0.0
+   ],
+   [
+    "GND 2.325,9.825 Top>Bot 0.35/0.20",
+    "C147-1(GND)",
+    -0.0
+   ],
+   [
+    "GND 3.725,5.475 Top>Bot 0.35/0.20",
+    "C151-1(GND)",
+    -0.0
+   ],
+   [
+    "GND 7.300,4.675 Top>Bot 0.35/0.20",
+    "C160-1(GND)",
+    0.0
+   ],
+   [
+    "GND 4.750,4.600 Top>Bot 0.35/0.20",
+    "R102-2(GND)",
+    -0.0
+   ],
+   [
+    "GND 2.725,11.725 Top>Bot 0.35/0.20",
+    "R103-2(GND)",
+    0.0
+   ],
+   [
+    "GND 6.775,5.950 Top>Bot 0.35/0.20",
+    "R114-2(GND)",
+    -0.0
+   ],
+   [
+    "VCC3V3 58.200,3.500 Top>Bot 0.35/0.20",
+    "R1-4(VCC3V3)",
+    -0.0
+   ],
+   [
+    "VCC3V3 58.200,3.500 Top>Bot 0.35/0.20",
+    "R1-3(VCC3V3)",
+    -0.0001
+   ]
+  ],
+  "through_judge_hits": [],
+  "uvia_in_smd_new": 13,
+  "uvia_in_smd_new_list": [
+   [
+    "GND 30.400,23.950 Top>L2- 0.30/0.15",
+    [
+     "X1-MP1(GND)"
+    ]
+   ],
+   [
+    "GND 31.720,21.000 Top>L2- 0.30/0.15",
+    [
+     "X1-5(GND)"
+    ]
+   ],
+   [
+    "GND 31.720,21.550 Top>L2- 0.30/0.15",
+    [
+     "X1-5(GND)"
+    ]
+   ],
+   [
+    "GND 31.750,23.600 Top>L2- 0.30/0.15",
+    [
+     "X1-MP2(GND)"
+    ]
+   ],
+   [
+    "GND 32.300,23.600 Top>L2- 0.30/0.15",
+    [
+     "X1-MP2(GND)"
+    ]
+   ],
+   [
+    "GND 33.750,23.600 Top>L2- 0.30/0.15",
+    [
+     "X1-MP3(GND)"
+    ]
+   ],
+   [
+    "GND 34.300,23.600 Top>L2- 0.30/0.15",
+    [
+     "X1-MP3(GND)"
+    ]
+   ],
+   [
+    "GND 35.550,23.500 Top>L2- 0.30/0.15",
+    [
+     "X1-MP4(GND)"
+    ]
+   ],
+   [
+    "FT-RXTX-LED 31.750,19.100 Top>L2- 0.30/0.15",
+    [
+     "U2-54(FT-RXTX-LED)"
+    ]
+   ],
+   [
+    "FT-RXTX-LED 34.450,19.700 Top>L2- 0.30/0.15",
+    [
+     "LD6-K(FT-RXTX-LED)"
+    ]
+   ],
+   [
+    "GND 34.390,6.550 Top>L2- 0.30/0.15",
+    [
+     "X4-2(GND)"
+    ]
+   ],
+   [
+    "GND 34.390,7.400 Top>L2- 0.30/0.15",
+    [
+     "X4-2(GND)"
+    ]
+   ],
+   [
+    "LED2 33.225,20.625 L5->Bot 0.30/0.15",
+    [
+     "R84-1(LED2)"
+    ]
+   ]
+  ]
+ },
+ "G7_usb": {
+  "base_cur": {
+   "P_mm": 12.1863,
+   "N_mm": 12.1863,
+   "mismatch_mm": 0.0,
+   "layers": [
+    "Top Layer"
+   ],
+   "widths": [
+    0.15
+   ],
+   "vias": 0,
+   "segments": [
+    11,
+    23
+   ],
+   "coupled_mm_tol0.005": 9.151,
+   "coupled_mm_tol0.010": 9.552,
+   "coupled_mm_tol0.030": 10.389,
+   "min_gap_mm": 0.15
+  },
+  "result": {
+   "P_mm": 14.7263,
+   "N_mm": 14.7263,
+   "mismatch_mm": 0.0,
+   "layers": [
+    "Top Layer"
+   ],
+   "widths": [
+    0.15
+   ],
+   "vias": 0,
+   "segments": [
+    12,
+    24
+   ],
+   "coupled_mm_tol0.005": 11.691,
+   "coupled_mm_tol0.010": 12.092,
+   "coupled_mm_tol0.030": 12.929,
+   "min_gap_mm": 0.15
+  },
+  "non_gnd_L2_land_within_0.19_of_pair": [
+   [
+    "FT-VPHY 25.175,15.400 L2->L3- 0.30/0.15",
+    -0.15
+   ],
+   [
+    "N$LD0G 24.425,15.700 Top>Bot 0.35/0.20",
+    0.125
+   ]
+  ]
+ },
+ "G7_body_check": {
+  "rc": 1,
+  "tail": [
+   "Bottom body_pad      X2[21-29]  C37        2       0.060",
+   "Bottom body_pad      X2[30-40]  C4         1       0.060",
+   "Bottom body_pad      X2[21-29]  C8         2       0.060",
+   "Bottom body_pad      X2[30-40]  L4         2       0.060",
+   "Bottom body_pad      X2[30-40]  L5         2       0.060",
+   "Bottom body_pad      X2[21-29]  L6         2       0.060",
+   "Bottom body_pad      X2[21-29]  L7         2       0.060",
+   "Bottom body_body     R10        X2[21-29]          0.060",
+   "Bottom body_pad      X2[21-29]  R10        2       0.060",
+   "Bottom body_body     R11        X2[21-29]          0.060",
+   "Bottom body_pad      X2[21-29]  R11        2       0.060",
+   "body_check: 15 pair findings (gap < 0.10 mm or max-tolerance overlap)"
+  ]
+ },
+ "counts": {
+  "remove_tracks": 136,
+  "remove_vias": 30,
+  "add_tracks": 122,
+  "add_vias": 47,
+  "add_track_mm": 156.04,
+  "remove_track_mm": 126.23,
+  "add_track_mm_excl_readded": 156.04,
+  "vias_added_by_type": {
+   "buried L3-L4": 9,
+   "laser L2-L3": 10,
+   "laser L4-L5": 5,
+   "laser L5-Bottom": 5,
+   "laser Top-L2": 17,
+   "through": 1
+  },
+  "vias_removed_by_type": {
+   "buried L3-L4": 3,
+   "laser L2-L3": 7,
+   "laser L4-L5": 3,
+   "laser L5-Bottom": 3,
+   "laser Top-L2": 10,
+   "through": 4
+  },
+  "added_tracks_by_layer": {
+   "Top Layer": 45,
+   "L4-SIG": 20,
+   "L3-SIG": 49,
+   "Bottom Layer": 8
+  },
+  "removed_tracks_by_layer": {
+   "Bottom Layer": 28,
+   "Top Layer": 51,
+   "L3-SIG": 49,
+   "L4-SIG": 8
+  },
+  "added_mm_by_layer": {
+   "Bottom Layer": 4.57,
+   "L3-SIG": 48.81,
+   "L4-SIG": 16.87,
+   "Top Layer": 85.8
+  },
+  "removed_mm_by_layer": {
+   "Bottom Layer": 15.7,
+   "L3-SIG": 35.38,
+   "L4-SIG": 12.24,
+   "Top Layer": 62.91
+  },
+  "added_by_net": {
+   "VU": 11,
+   "N$BTN": 5,
+   "CHAN13": 14,
+   "USB_D_P": 3,
+   "USB_D_N": 3,
+   "USB5V0": 3,
+   "FT-RXTX-LED": 9,
+   "NetLD6_A": 1,
+   "VCC3V3": 1,
+   "CHAN10": 5,
+   "CHAN7": 3,
+   "LED0_R": 2,
+   "FPGA-TCK": 2,
+   "CHAN12": 3,
+   "TDI": 9,
+   "CHAN19": 10,
+   "CHAN25": 20,
+   "CHAN23": 4,
+   "VBATT": 1,
+   "CHAN20": 7,
+   "GND": 19,
+   "LED2": 5,
+   "UART_FT_RTS#": 26,
+   "D3": 3
+  },
+  "removed_by_net": {
+   "N$BTN": 4,
+   "LED2": 23,
+   "FPGA-TCK": 1,
+   "CHAN12": 1,
+   "VCC3V3": 2,
+   "FT-RXTX-LED": 7,
+   "VU": 16,
+   "VBATT": 1,
+   "USB_D_P": 2,
+   "USB_D_N": 2,
+   "USB5V0": 3,
+   "CHAN19": 2,
+   "CHAN10": 8,
+   "TDI": 12,
+   "GND": 11,
+   "CHAN7": 1,
+   "CHAN25": 19,
+   "CHAN13": 12,
+   "CHAN23": 5,
+   "UART_FT_RTS#": 31,
+   "LED0_R": 1,
+   "CHAN20": 1,
+   "D3": 1
+  },
+  "result": {
+   "tracks": 5677,
+   "vias": 2076,
+   "through": 324
+  },
+  "base_cur": {
+   "tracks": 5691,
+   "vias": 2059,
+   "through": 327
+  }
+ },
+ "power_widths": {
+  "VU": {
+   "result_min_w": 0.2,
+   "base_cur_min_w": 0.2,
+   "new_widths_mm": {
+    "0.2": 8.832,
+    "0.4": 2.362
+   },
+   "new_vias": []
+  },
+  "USB5V0": {
+   "result_min_w": 0.2,
+   "base_cur_min_w": 0.2,
+   "new_widths_mm": {
+    "0.25": 3.631
+   },
+   "new_vias": []
+  },
+  "VBATT": {
+   "result_min_w": 0.2,
+   "base_cur_min_w": 0.2,
+   "new_widths_mm": {
+    "0.3": 2.939
+   },
+   "new_vias": []
+  }
+ },
+ "lengths": {
+  "CHAN7": {
+   "base_cur": 19.8964,
+   "result": 30.4497,
+   "vias_result": 11
+  },
+  "CHAN20": {
+   "base_cur": 17.4169,
+   "result": 28.4358,
+   "vias_result": 4
+  },
+  "CHAN13": {
+   "base_cur": 52.9785,
+   "result": 52.471,
+   "vias_result": 6
+  },
+  "CHAN10": {
+   "base_cur": 44.5622,
+   "result": 44.1448,
+   "vias_result": 8
+  },
+  "CHAN12": {
+   "base_cur": 56.528,
+   "result": 57.6759,
+   "vias_result": 15
+  },
+  "CHAN19": {
+   "base_cur": 98.3162,
+   "result": 98.4839,
+   "vias_result": 32
+  },
+  "CHAN23": {
+   "base_cur": 45.4215,
+   "result": 44.7112,
+   "vias_result": 18
+  },
+  "CHAN25": {
+   "base_cur": 45.0217,
+   "result": 43.3744,
+   "vias_result": 10
+  },
+  "TDI": {
+   "base_cur": 58.491,
+   "result": 60.2875,
+   "vias_result": 12
+  },
+  "FT-RXTX-LED": {
+   "base_cur": 2.8753,
+   "result": 3.6508,
+   "vias_result": 4
+  },
+  "UART_FT_RTS#": {
+   "base_cur": 33.4024,
+   "result": 35.0275,
+   "vias_result": 16
+  },
+  "LED2": {
+   "base_cur": 40.6477,
+   "result": 34.5245,
+   "vias_result": 21
+  },
+  "N$BTN": {
+   "base_cur": 26.2954,
+   "result": 26.3786,
+   "vias_result": 11
+  }
+ },
+ "dq_changes": {
+  "D3": {
+   "base_cur_mm": 19.1158,
+   "result_mm": 19.1158,
+   "delta_mm": 0.0,
+   "vias": [
+    2,
+    4
+   ]
+  }
+ }
+}
+G8_planeweb_base_cur L2-GND raw {'components': 5, 'components_with_net_objects': 1, 'main_area_mm2': 1441.79, 'objects': 176, 'objects_off_main': 0}
+G8_planeweb_base_cur L2-GND open0.125 {'components': 9, 'components_with_net_objects': 1, 'main_area_mm2': 1427.63, 'objects': 176, 'objects_off_main': 0}
+G8_planeweb_base_cur L5-VCC3V3 raw {'components': 4, 'components_with_net_objects': 1, 'main_area_mm2': 1414.94, 'objects': 99, 'objects_off_main': 0}
+G8_planeweb_base_cur L5-VCC3V3 open0.125 {'components': 13, 'components_with_net_objects': 1, 'main_area_mm2': 1393.12, 'objects': 99, 'objects_off_main': 0}
+G8_planeweb_result L2-GND raw {'components': 5, 'components_with_net_objects': 1, 'main_area_mm2': 1442.31, 'objects': 182, 'objects_off_main': 0}
+G8_planeweb_result L2-GND open0.125 {'components': 9, 'components_with_net_objects': 1, 'main_area_mm2': 1428.0, 'objects': 182, 'objects_off_main': 0}
+G8_planeweb_result L5-VCC3V3 raw {'components': 4, 'components_with_net_objects': 1, 'main_area_mm2': 1415.58, 'objects': 99, 'objects_off_main': 0}
+G8_planeweb_result L5-VCC3V3 open0.125 {'components': 13, 'components_with_net_objects': 1, 'main_area_mm2': 1392.94, 'objects': 99, 'objects_off_main': 0}

@@ -1,0 +1,436 @@
+{
+ "tag": "fix1",
+ "twin": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\fix1\\twin_plan.json",
+ "twin_md5": "b1524f216e53581e224820fc2633b425",
+ "twin_moves": 0,
+ "model_saved_md5": "fe25541bffca51b27d6d7b42d31b00ae",
+ "base_moved_md5": "4fbc32e511e9fcb16f60b62488991d9f",
+ "pcb_md5": "704a641bb742b2581d059ae0d5f79ad3",
+ "G0_emit_vs_twin": {
+  "emit": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\fix1\\fix1_plan.json",
+  "emit_md5": "4a910b3710abc3b769a99a23e4f045c6",
+  "same_remove": true,
+  "same_remove_vias": true,
+  "same_tracks": true,
+  "same_vias": true,
+  "pads_differing_after_apply": [],
+  "moves": [
+   [
+    "LD6",
+    35.5,
+    19.97,
+    0.0,
+    -0.03
+   ]
+  ]
+ },
+ "CLI_route_check": {
+  "rc": 0,
+  "tail": [
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ]
+ },
+ "CLI_widthcheck": {
+  "rc": 0,
+  "tail": [
+   "width violations 0 of 0 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}"
+  ]
+ },
+ "CLI_judge": {
+  "rc": 0,
+  "emit_problems": 0,
+  "open_exact": 0,
+  "drc_counts": {
+   "unmoved_base": 31,
+   "base_moved": 31,
+   "result": 31,
+   "new_vs_unmoved": 0,
+   "fixed_vs_unmoved": 0
+  },
+  "drc_new": [],
+  "through_via_in_smd_pad_result": [],
+  "uvia_in_smd_pad_new": [],
+  "uvia_in_smd_pad_result_total": 151,
+  "uvia_in_smd_pad_unmoved_base": 151,
+  "new_through_vias": [],
+  "dup_tracks_result": 23,
+  "dup_vias_result": 0,
+  "usb": {
+   "P_mm": 14.7263,
+   "N_mm": 14.7263,
+   "mismatch_mm": 0.0,
+   "layers": [
+    "Top Layer"
+   ],
+   "widths": [
+    0.15
+   ],
+   "vias": 0,
+   "segments": [
+    12,
+    24
+   ],
+   "coupled_mm_tol0.005": 11.691,
+   "coupled_mm_tol0.010": 12.092,
+   "coupled_mm_tol0.030": 12.929,
+   "min_gap_mm": 0.15
+  },
+  "counts": {
+   "tracks_added": 0,
+   "tracks_removed": 0,
+   "vias_added": 0,
+   "vias_removed": 0,
+   "tracks_readded_identical": 0,
+   "vias_readded_identical": 0,
+   "vias_added_by_type": {},
+   "vias_removed_by_type": {},
+   "net_via_change_by_type": {},
+   "added_track_mm": 0,
+   "removed_track_mm": 0,
+   "added_track_mm_excl_readded": 0,
+   "board_tracks": 5677,
+   "board_vias": 2076,
+   "board_vias_unmoved": 2076,
+   "board_tracks_unmoved": 5677,
+   "board_via_types": {
+    "buried L3-L4": 415,
+    "laser L2-L3": 317,
+    "laser Top-L2": 363,
+    "laser L5-Bottom": 337,
+    "laser L4-L5": 320,
+    "through": 324
+   },
+   "unmoved_via_types": {
+    "buried L3-L4": 415,
+    "laser L2-L3": 317,
+    "laser Top-L2": 363,
+    "laser L5-Bottom": 337,
+    "laser L4-L5": 320,
+    "through": 324
+   }
+  }
+ },
+ "CLI_prune_stubs": {
+  "rc": 0,
+  "tail": [
+   "0 tracks, 0 vias dead; open after prune: 0 {}"
+  ]
+ },
+ "CLI_route_conn": {
+  "rc": 0,
+  "tail": [
+   "open connections 0 on 0 nets"
+  ]
+ },
+ "CLI_body_check": {
+  "rc": 1,
+  "n": 15,
+  "saved_rc": 1,
+  "saved_n": 15,
+  "only_in_result": [],
+  "only_in_saved": [],
+  "overlap_lines": [
+   "Bottom body_pad      U7         C149       2       0.000"
+  ]
+ },
+ "result_same_as_judge": true,
+ "removals_found": {
+  "tracks": 0,
+  "tracks_total": 0,
+  "vias": 0,
+  "vias_total": 0
+ },
+ "RC_sdram_edge0.30": {
+  "rc": 0,
+  "tail": [
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ],
+  "violation_lines": []
+ },
+ "RC_sdram_edge0.40": {
+  "rc": 0,
+  "tail": [
+   "violations: 0",
+   "open connections after the plan: 0 on 0 nets",
+   "PASS"
+  ],
+  "violation_lines": []
+ },
+ "dead": {
+  "tracks": 0,
+  "vias": 0
+ },
+ "open": {
+  "total": 0,
+  "by_net": {}
+ },
+ "DRC_sdram": {
+  "saved": 31,
+  "result": 31,
+  "new": 0,
+  "new_list": [],
+  "fixed": 0
+ },
+ "edge_new": {
+  "below_0.40": [],
+  "min": 99
+ },
+ "hole_hole_new": {
+  "shared_below_0.24": [],
+  "min_shared": 99,
+  "disjoint_below_0.24": [],
+  "board_disjoint_pairs_below_0.24 (n, n<0.05)": {
+   "saved": [
+    163,
+    44
+   ],
+   "result": [
+    163,
+    44
+   ]
+  }
+ },
+ "via_in_smd": {
+  "through_overlap": [],
+  "through_touch_new": [],
+  "through_touch_total": 10,
+  "new_through_near_smd_lt_0.15": [],
+  "new_uvia_in_smd": [],
+  "new_uvia_in_smd_n": 0
+ },
+ "usb": {
+  "saved": {
+   "P_mm": 14.7263,
+   "N_mm": 14.7263,
+   "mismatch_mm": 0.0,
+   "layers": [
+    "Top Layer"
+   ],
+   "widths": [
+    0.15
+   ],
+   "vias": 0,
+   "segments": [
+    12,
+    24
+   ],
+   "coupled_mm_tol0.005": 11.691,
+   "coupled_mm_tol0.010": 12.092,
+   "coupled_mm_tol0.030": 12.929,
+   "min_gap_mm": 0.15
+  },
+  "result": {
+   "P_mm": 14.7263,
+   "N_mm": 14.7263,
+   "mismatch_mm": 0.0,
+   "layers": [
+    "Top Layer"
+   ],
+   "widths": [
+    0.15
+   ],
+   "vias": 0,
+   "segments": [
+    12,
+    24
+   ],
+   "coupled_mm_tol0.005": 11.691,
+   "coupled_mm_tol0.010": 12.092,
+   "coupled_mm_tol0.030": 12.929,
+   "min_gap_mm": 0.15
+  },
+  "geom_hash": "5d6a7101e77d43830ff03f6fe53fffd4"
+ },
+ "usb_L2_ref": {
+  "result": [
+   [
+    "FT-VPHY 25.175,15.400 L2->L3- 0.30/0.15",
+    -0.24
+   ],
+   [
+    "N$LD0G 24.425,15.700 Top>Bot 0.35/0.20",
+    0.035
+   ]
+  ],
+  "saved": [
+   [
+    "FT-VPHY 25.175,15.400 L2->L3- 0.30/0.15",
+    -0.24
+   ],
+   [
+    "N$LD0G 24.425,15.700 Top>Bot 0.35/0.20",
+    0.035
+   ]
+  ],
+  "new": []
+ },
+ "usb_new_top_copper_within_0.20": [],
+ "power": {
+  "VU": {
+   "result_min_w": 0.2,
+   "saved_min_w": 0.2,
+   "new_min_w": 0,
+   "new_mm_by_w": {},
+   "removed_mm_by_w": {},
+   "new_vias": [],
+   "new_layers": []
+  },
+  "USB5V0": {
+   "result_min_w": 0.2,
+   "saved_min_w": 0.2,
+   "new_min_w": 0,
+   "new_mm_by_w": {},
+   "removed_mm_by_w": {},
+   "new_vias": [],
+   "new_layers": []
+  },
+  "VBATT": {
+   "result_min_w": 0.2,
+   "saved_min_w": 0.2,
+   "new_min_w": 0,
+   "new_mm_by_w": {},
+   "removed_mm_by_w": {},
+   "new_vias": [],
+   "new_layers": []
+  }
+ },
+ "nets_touched": [],
+ "lengths": {},
+ "sdram_touched": {},
+ "lasers": {
+  "saved": 1337,
+  "removed": 0,
+  "added": 0,
+  "expect_formula": 1337,
+  "result_count": 1337
+ },
+ "counts": {
+  "remove_tracks": 0,
+  "remove_vias": 0,
+  "add_tracks": 0,
+  "add_vias": 0,
+  "add_mm": 0,
+  "remove_mm": 0,
+  "vias_added_by_type": {},
+  "vias_removed_by_type": {},
+  "via_sites_added": 0,
+  "board_tracks": 5677,
+  "board_vias": 2076,
+  "board_through": 324,
+  "base_through": 324
+ },
+ "new_stack_sites_ge3": [],
+ "planeweb": {
+  "result": {
+   "L2-GND": {
+    "raw": {
+     "components": 5,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1442.31,
+     "objects": 182,
+     "objects_off_main": 0
+    },
+    "open0.125": {
+     "components": 9,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1428.0,
+     "objects": 182,
+     "objects_off_main": 0
+    }
+   },
+   "L5-VCC3V3": {
+    "raw": {
+     "components": 4,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1415.58,
+     "objects": 99,
+     "objects_off_main": 0
+    },
+    "open0.125": {
+     "components": 13,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1392.94,
+     "objects": 99,
+     "objects_off_main": 0
+    }
+   }
+  },
+  "saved": {
+   "L2-GND": {
+    "raw": {
+     "components": 5,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1442.31,
+     "objects": 182,
+     "objects_off_main": 0
+    },
+    "open0.125": {
+     "components": 9,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1428.0,
+     "objects": 182,
+     "objects_off_main": 0
+    }
+   },
+   "L5-VCC3V3": {
+    "raw": {
+     "components": 4,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1415.58,
+     "objects": 99,
+     "objects_off_main": 0
+    },
+    "open0.125": {
+     "components": 13,
+     "components_with_net_objects": 1,
+     "main_area_mm2": 1392.94,
+     "objects": 99,
+     "objects_off_main": 0
+    }
+   }
+  }
+ },
+ "sliver": {
+  "rule": 0.09999979999999999,
+  "rules_planned": [
+   "SolderMaskExpansion_LD6",
+   "SolderMaskExpansion_R84"
+  ],
+  "saved_below_rule": 4,
+  "result_below_rule": 0,
+  "saved_below_0.11": 34,
+  "result_below_0.11": 27,
+  "gone": [
+   "0.0335 Top LD6-A/X1-MH2",
+   "0.0335 Top LD6-K/X1-1",
+   "0.0483 Top LD6-K/X1-MH2",
+   "0.0657 Bottom X1-MH1/R84-2",
+   "0.1001 Bottom R84-1/R81-2",
+   "0.1001 Bottom R84-1/R82-1",
+   "0.1001 Bottom R84-2/R81-1"
+  ],
+  "new_or_changed": [],
+  "overlaps": [
+   12,
+   12
+  ]
+ },
+ "unchanged": {
+  "pads_changed": [
+   "LD6-A",
+   "LD6-K"
+  ],
+  "pads_changed_outside_moves": [],
+  "tracks_identical": true,
+  "vias_identical": true,
+  "counts": [
+   902,
+   5677,
+   2076
+  ]
+ }
+}

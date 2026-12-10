@@ -1,0 +1,17 @@
+# Altium writes these beside the project on every save/compile; git history replaces them.
+Imported zulu_a7.PrjPcb/History/
+Imported zulu_a7.PrjPcb/__Previews/
+Imported zulu_a7.PrjPcb/Project Logs for */
+# Outputs copied over from the HDI_Optimized project: they describe that board, not Fab B.
+Imported zulu_a7.PrjPcb/Project Outputs for zulu_a7_hdi_optimized/
+# Pre-edit copies written by mark_microvias.py and by hand before each scripted edit; git history replaces them.
+*.pre-microvia*
+backups/
+# Rev 2 reroute: debug renders written by the routing agents (the plans and scripts beside them are kept).
+tools/route/rev2/**/*.png
+
+# No-PMOD sync reroute (2026-11-20): debug renders written by the routing agents.
+tools/route/sync/**/*.png
+
+# Rev 3 reroute (2026-12-10): debug renders written by the routing agents (the plans, scripts and models are kept).
+tools/route/rev3/**/*.png

@@ -1,0 +1,7046 @@
+{
+ "_note": "Ripped objects with their reasons (C conflict, F feeder of an old land, D owner decision, S stack partner); pad checks of the new lands (gap within rule + 0.15 listed); pair checks of the predicted USB copper against the after-rip board; dead copper left (compose_plan prunes it).",
+ "summary": {
+  "tracks": 100,
+  "vias": 20,
+  "through_vias": 4,
+  "split_tracks": 16,
+  "kept_pieces": 18,
+  "ripped_copper_mm_net_of_pieces": 38.989,
+  "longest_whole_ripped_track_mm": 2.8,
+  "by_category": {
+   "track C": 50,
+   "track D": 49,
+   "track F": 14,
+   "via C": 11,
+   "via D": 8,
+   "via F": 2,
+   "via S": 1
+  },
+  "sdram_nets_touched": [
+   "D3"
+  ],
+  "sdram_vias": [
+   "D3 (33.9750,8.9250) Top Layer>Bottom Layer 0.35/0.20"
+  ],
+  "by_net": {
+   "CHAN10": {
+    "tracks": 2,
+    "vias": 2,
+    "through_vias": 0,
+    "track_mm": 0.622,
+    "track_mm_net_of_kept_pieces": 0.622,
+    "split": 0
+   },
+   "CHAN12": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 1.8,
+    "track_mm_net_of_kept_pieces": 1.634,
+    "split": 1
+   },
+   "CHAN13": {
+    "tracks": 6,
+    "vias": 3,
+    "through_vias": 0,
+    "track_mm": 11.025,
+    "track_mm_net_of_kept_pieces": 3.294,
+    "split": 3
+   },
+   "CHAN19": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 3.975,
+    "track_mm_net_of_kept_pieces": 2.234,
+    "split": 1
+   },
+   "CHAN20": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 0.666,
+    "track_mm_net_of_kept_pieces": 0.666,
+    "split": 0
+   },
+   "CHAN23": {
+    "tracks": 5,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 4.596,
+    "track_mm_net_of_kept_pieces": 4.596,
+    "split": 0
+   },
+   "CHAN25": {
+    "tracks": 2,
+    "vias": 2,
+    "through_vias": 0,
+    "track_mm": 6.725,
+    "track_mm_net_of_kept_pieces": 2.02,
+    "split": 2
+   },
+   "CHAN7": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 2.3,
+    "track_mm_net_of_kept_pieces": 2.3,
+    "split": 0
+   },
+   "D3": {
+    "tracks": 0,
+    "vias": 1,
+    "through_vias": 1,
+    "track_mm": 0.0
+   },
+   "FPGA-TCK": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 0.591,
+    "track_mm_net_of_kept_pieces": 0.591,
+    "split": 0
+   },
+   "FT-RXTX-LED": {
+    "tracks": 7,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 2.575,
+    "track_mm_net_of_kept_pieces": 2.575,
+    "split": 0
+   },
+   "GND": {
+    "tracks": 1,
+    "vias": 4,
+    "through_vias": 2,
+    "track_mm": 0.2,
+    "track_mm_net_of_kept_pieces": 0.2,
+    "split": 0
+   },
+   "LED0_R": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 0.591,
+    "track_mm_net_of_kept_pieces": 0.591,
+    "split": 0
+   },
+   "LED2": {
+    "tracks": 11,
+    "vias": 1,
+    "through_vias": 1,
+    "track_mm": 5.194,
+    "track_mm_net_of_kept_pieces": 2.599,
+    "split": 5
+   },
+   "N$BTN": {
+    "tracks": 2,
+    "vias": 2,
+    "through_vias": 0,
+    "track_mm": 1.24,
+    "track_mm_net_of_kept_pieces": 0.817,
+    "split": 1
+   },
+   "TDI": {
+    "tracks": 2,
+    "vias": 4,
+    "through_vias": 0,
+    "track_mm": 1.575,
+    "track_mm_net_of_kept_pieces": 1.575,
+    "split": 0
+   },
+   "UART_FT_RTS#": {
+    "tracks": 31,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 6.419,
+    "track_mm_net_of_kept_pieces": 6.419,
+    "split": 0
+   },
+   "USB5V0": {
+    "tracks": 3,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 0.434,
+    "track_mm_net_of_kept_pieces": 0.434,
+    "split": 0
+   },
+   "USB_D_N": {
+    "tracks": 2,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 1.399,
+    "track_mm_net_of_kept_pieces": 1.399,
+    "split": 0
+   },
+   "USB_D_P": {
+    "tracks": 2,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 1.026,
+    "track_mm_net_of_kept_pieces": 1.026,
+    "split": 0
+   },
+   "VBATT": {
+    "tracks": 1,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 0.772,
+    "track_mm_net_of_kept_pieces": 0.772,
+    "split": 0
+   },
+   "VCC3V3": {
+    "tracks": 1,
+    "vias": 1,
+    "through_vias": 0,
+    "track_mm": 0.46,
+    "track_mm_net_of_kept_pieces": 0.46,
+    "split": 0
+   },
+   "VU": {
+    "tracks": 16,
+    "vias": 0,
+    "through_vias": 0,
+    "track_mm": 10.109,
+    "track_mm_net_of_kept_pieces": 2.166,
+    "split": 3
+   }
+  },
+  "pad_pad_violations": [],
+  "pair_check_violations": [],
+  "dead_after_rip": {
+   "tracks": 357,
+   "vias": 100
+  },
+  "opens_after_rip": 29,
+  "open_nets": 24
+ },
+ "pad_checks": [
+  {
+   "a": "LD6-K(FT-RXTX-LED)@(34.6999,20.0000)",
+   "b": "X1-1(USB5V0)@(34.3200,21.2585)",
+   "gap": 0.1335,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "LD6-K(FT-RXTX-LED)@(34.6999,20.0000)",
+   "b": "X1-MH2(GND)@(35.5201,21.2585)",
+   "gap": 0.1642,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "LD6-K(FT-RXTX-LED)@(34.6999,20.0000)",
+   "b": "U2-49(FT-VCORE)@(34.2500,18.9750)",
+   "gap": 0.2,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "LD6-A(NetLD6_A)@(36.3001,20.0000)",
+   "b": "X1-MH2(GND)@(35.5201,21.2585)",
+   "gap": 0.1483,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "R84-2(N$LD2A)@(31.5000,20.1500)",
+   "b": "X1-MH1(GND)@(30.5199,21.2585)",
+   "gap": 0.1864,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "R84-2(N$LD2A)@(31.5000,20.1500)",
+   "b": "R81-1(VCC3V3)@(31.2000,19.0500)",
+   "gap": 0.2,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "R84-1(LED2)@(32.8000,20.1500)",
+   "b": "R82-1(VCC3V3)@(33.5000,19.0500)",
+   "gap": 0.2,
+   "rule": 0.09,
+   "ok": true
+  },
+  {
+   "a": "R84-1(LED2)@(32.8000,20.1500)",
+   "b": "R81-2(N$LD0R)@(32.5000,19.0500)",
+   "gap": 0.2,
+   "rule": 0.09,
+   "ok": true
+  }
+ ],
+ "pad_edge": [
+  {
+   "pad": "X1-MP1(GND)@(29.8201,23.9585)",
+   "edge_mm": 0.4915
+  },
+  {
+   "pad": "X1-MP2(GND)@(32.0200,23.9585)",
+   "edge_mm": 0.4915
+  },
+  {
+   "pad": "X1-MP3(GND)@(34.0200,23.9585)",
+   "edge_mm": 0.4915
+  },
+  {
+   "pad": "X1-MP4(GND)@(36.2199,23.9585)",
+   "edge_mm": 0.4915
+  },
+  {
+   "pad": "X1-MS1(GND)@(29.5199,23.9585)",
+   "edge_mm": 0.5365
+  },
+  {
+   "pad": "X1-MS2(GND)@(36.5201,23.9585)",
+   "edge_mm": 0.5365
+  },
+  {
+   "pad": "X4-MP1()@(30.0400,2.0000)",
+   "edge_mm": 0.3
+  },
+  {
+   "pad": "X4-MP2()@(36.7400,2.0000)",
+   "edge_mm": 0.3
+  },
+  {
+   "pad": "X2-10(CHAN7)@(26.6700,24.1300)",
+   "edge_mm": 0.508
+  },
+  {
+   "pad": "X2-30(CHAN20)@(26.6700,1.2700)",
+   "edge_mm": 0.508
+  }
+ ],
+ "pair_checks": [
+  {
+   "seg": "USB_D_P Top Layer w0.1500 (33.1900,19.9121)-(33.1900,20.8500)",
+   "obj": "pad X1-2(USB_D_N)@(33.6700,21.2585)",
+   "gap": 0.205,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "pad U2-51(GND)@(33.2500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "pad U2-52()@(32.7500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "pad U2-53()@(32.2500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "pad U2-54(FT-RXTX-LED)@(31.7500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "pad U2-55(FT-RXTX-LED)@(31.2500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "pad U2-56(VCC3V3)@(30.7500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (30.7121,19.5500)-(33.2521,19.5500)",
+   "obj": "via GND (33.2500,18.9750) Top Layer>L2-GND 0.30/0.15",
+   "gap": 0.35,
+   "l2_void_gap": null,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.2521,19.5500)-(33.4900,19.7879)",
+   "obj": "pad U2-51(GND)@(33.2500,18.9750)",
+   "gap": 0.125,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.2521,19.5500)-(33.4900,19.7879)",
+   "obj": "track VCC3V3 Top Layer w0.0762 (33.6500,19.2500)-(33.6500,19.5250)",
+   "gap": 0.1859,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.2521,19.5500)-(33.4900,19.7879)",
+   "obj": "track VCC3V3 Top Layer w0.0762 (33.6500,19.5250)-(34.0000,19.7000)",
+   "gap": 0.1859,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.2521,19.5500)-(33.4900,19.7879)",
+   "obj": "via VCC3V3 (34.0000,19.7000) Top Layer>L2-GND 0.30/0.15",
+   "gap": 0.2925,
+   "l2_void_gap": 0.2025,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.2521,19.5500)-(33.4900,19.7879)",
+   "obj": "via VCC3V3 (34.0000,19.7000) L2-GND>L3-SIG 0.30/0.15",
+   "gap": 0.2925,
+   "l2_void_gap": 0.2025,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.4900,19.7879)-(33.4900,20.8500)",
+   "obj": "pad X1-3(USB_D_P)@(33.0200,21.2585)",
+   "gap": 0.195,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.4900,19.7879)-(33.4900,20.8500)",
+   "obj": "track VCC3V3 Top Layer w0.0762 (33.6500,19.2500)-(33.6500,19.5250)",
+   "gap": 0.1947,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.4900,19.7879)-(33.4900,20.8500)",
+   "obj": "track VCC3V3 Top Layer w0.0762 (33.6500,19.5250)-(34.0000,19.7000)",
+   "gap": 0.1947,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.4900,19.7879)-(33.4900,20.8500)",
+   "obj": "via VCC3V3 (34.0000,19.7000) Top Layer>L2-GND 0.30/0.15",
+   "gap": 0.2925,
+   "l2_void_gap": 0.2025,
+   "ok": true
+  },
+  {
+   "seg": "USB_D_N Top Layer w0.1500 (33.4900,19.7879)-(33.4900,20.8500)",
+   "obj": "via VCC3V3 (34.0000,19.7000) L2-GND>L3-SIG 0.30/0.15",
+   "gap": 0.2925,
+   "l2_void_gap": 0.2025,
+   "ok": true
+  }
+ ],
+ "items": [
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$BTN",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.0,
+    "y1": 21.525,
+    "x2": 31.225,
+    "y2": 21.7
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)",
+    "F: end in old R86-2(N$BTN)@(31.5000,22.0498)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.475,
+    "y1": 21.2,
+    "x2": 30.55,
+    "y2": 21.375
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)",
+    "F: end in old R84-1(LED2)@(30.2000,20.8499)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.55,
+    "y1": 21.375,
+    "x2": 30.7,
+    "y2": 21.525
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.7,
+    "y1": 21.525,
+    "x2": 30.7,
+    "y2": 21.7
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.7,
+    "y1": 21.7,
+    "x2": 30.725,
+    "y2": 21.725
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.725,
+    "y1": 21.725,
+    "x2": 30.975,
+    "y2": 22.325
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "LED2",
+     "layer": "Bottom Layer",
+     "w": 0.0762,
+     "x1": 30.861,
+     "y1": 22.0513,
+     "x2": 30.975,
+     "y2": 22.325
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.075,
+    "y1": 22.65,
+    "x2": 31.925,
+    "y2": 22.65
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new R86-2(N$BTN)@(31.7500,22.3000)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "LED2",
+     "layer": "Bottom Layer",
+     "w": 0.0762,
+     "x1": 31.075,
+     "y1": 22.65,
+     "x2": 31.1619,
+     "y2": 22.65
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.925,
+    "y1": 22.65,
+    "x2": 32.025,
+    "y2": 22.55
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new R86-2(N$BTN)@(31.7500,22.3000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 32.025,
+    "y1": 22.55,
+    "x2": 33.85,
+    "y2": 22.55
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new R86-2(N$BTN)@(31.7500,22.3000)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "LED2",
+     "layer": "Bottom Layer",
+     "w": 0.0762,
+     "x1": 32.3381,
+     "y1": 22.55,
+     "x2": 33.85,
+     "y2": 22.55
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.725,
+    "y1": 21.55,
+    "x2": 34.725,
+    "y2": 21.975
+   },
+   "why": [
+    "C: Bottom Layer 0.0838 < 0.09 to new X1-MH2(GND)@(35.5201,21.2585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "LED2",
+     "layer": "Bottom Layer",
+     "w": 0.0762,
+     "x1": 34.725,
+     "y1": 21.5943,
+     "x2": 34.725,
+     "y2": 21.975
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.725,
+    "y1": 21.55,
+    "x2": 34.825,
+    "y2": 21.45
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MH2(GND)@(35.5201,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 36.8,
+    "y1": 22.9,
+    "x2": 37.2177,
+    "y2": 23.3177
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X1-MS2(GND)@(36.5201,23.9585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.2868,
+    "y1": 23.15,
+    "x2": 26.2868,
+    "y2": 24.95
+   },
+   "why": [
+    "C: Bottom Layer -0.0381 < 0.09 to new X2-10(CHAN7)@(26.6700,24.1300)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN12",
+     "layer": "Bottom Layer",
+     "w": 0.0762,
+     "x1": 26.2868,
+     "y1": 23.15,
+     "x2": 26.2868,
+     "y2": 23.3155
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VCC3V3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.575,
+    "y1": 19.175,
+    "x2": 35.9,
+    "y2": 18.85
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new R136-2(NetLD6_A)@(35.9000,19.1000)",
+    "F: end in old R136-1(VCC3V3)@(36.0000,18.7500)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 34.025,
+    "y1": 20.025,
+    "x2": 34.05,
+    "y2": 20.05
+   },
+   "why": [
+    "F: end in old LD6-K(FT-RXTX-LED)@(34.3998,20.4000)",
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 33.975,
+    "y1": 20.025,
+    "x2": 34.025,
+    "y2": 20.025
+   },
+   "why": [
+    "F: end in old LD6-K(FT-RXTX-LED)@(34.3998,20.4000)",
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 33.95,
+    "y1": 20.0,
+    "x2": 33.975,
+    "y2": 20.025
+   },
+   "why": [
+    "F: end in old LD6-K(FT-RXTX-LED)@(34.3998,20.4000)",
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 32.525,
+    "y1": 20.0,
+    "x2": 33.95,
+    "y2": 20.0
+   },
+   "why": [
+    "F: end in old LD6-K(FT-RXTX-LED)@(34.3998,20.4000)",
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)",
+    "D: Top 0.0369 < 0.09 to the predicted USB_D_P",
+    "D: Top -0.0252 < 0.09 to the predicted USB_D_P",
+    "D: Top -0.1131 < 0.09 to the predicted USB_D_P",
+    "D: Top -0.1131 < 0.09 to the predicted USB_D_N"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 31.875,
+    "y1": 19.35,
+    "x2": 32.525,
+    "y2": 20.0
+   },
+   "why": [
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)",
+    "D: Top -0.1131 < 0.09 to the predicted USB_D_P",
+    "D: Top -0.1131 < 0.09 to the predicted USB_D_N"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 31.85,
+    "y1": 19.325,
+    "x2": 31.875,
+    "y2": 19.35
+   },
+   "why": [
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)",
+    "D: Top 0.0869 < 0.09 to the predicted USB_D_N"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "FT-RXTX-LED",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 31.85,
+    "y1": 19.25,
+    "x2": 31.85,
+    "y2": 19.325
+   },
+   "why": [
+    "D: FT-RXTX-LED Top copper outside the U2-54/55 joiner (owner: U2-54/55 laser via-in-pad to L3, under the USB pair, stacked microvia up at LD6-K)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 33.95,
+    "y1": 5.7,
+    "x2": 34.175,
+    "y2": 5.925
+   },
+   "why": [
+    "C: Top Layer -0.0250 < 0.09 to new X4-2(GND)@(34.3900,7.7500)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "VU",
+     "layer": "Top Layer",
+     "w": 0.2,
+     "x1": 33.95,
+     "y1": 5.7,
+     "x2": 34.05,
+     "y2": 5.8
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 34.175,
+    "y1": 5.925,
+    "x2": 34.2,
+    "y2": 5.925
+   },
+   "why": [
+    "C: Top Layer -0.0250 < 0.09 to new X4-2(GND)@(34.3900,7.7500)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 34.2,
+    "y1": 5.925,
+    "x2": 34.225,
+    "y2": 5.95
+   },
+   "why": [
+    "C: Top Layer -0.0500 < 0.09 to new X4-2(GND)@(34.3900,7.7500)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 34.225,
+    "y1": 5.95,
+    "x2": 34.5,
+    "y2": 5.95
+   },
+   "why": [
+    "C: Top Layer -0.0500 < 0.09 to new X4-2(GND)@(34.3900,7.7500)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 34.5,
+    "y1": 5.95,
+    "x2": 36.525,
+    "y2": 3.925
+   },
+   "why": [
+    "C: Top Layer -0.0500 < 0.09 to new X4-2(GND)@(34.3900,7.7500)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "VU",
+     "layer": "Top Layer",
+     "w": 0.2,
+     "x1": 34.65,
+     "y1": 5.8,
+     "x2": 36.525,
+     "y2": 3.925
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.525,
+    "y1": 3.85,
+    "x2": 36.525,
+    "y2": 3.925
+   },
+   "why": [
+    "C: Top Layer 0.0500 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.525,
+    "y1": 3.85,
+    "x2": 36.55,
+    "y2": 3.825
+   },
+   "why": [
+    "C: Top Layer 0.0250 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.55,
+    "y1": 3.8,
+    "x2": 36.55,
+    "y2": 3.825
+   },
+   "why": [
+    "C: Top Layer -0.0000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.55,
+    "y1": 3.8,
+    "x2": 36.575,
+    "y2": 3.75
+   },
+   "why": [
+    "C: Top Layer -0.0500 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.575,
+    "y1": 3.75,
+    "x2": 36.85,
+    "y2": 3.475
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.85,
+    "y1": 3.475,
+    "x2": 36.9,
+    "y2": 3.45
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.9,
+    "y1": 3.45,
+    "x2": 36.925,
+    "y2": 3.45
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.925,
+    "y1": 3.45,
+    "x2": 36.95,
+    "y2": 3.425
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 36.95,
+    "y1": 3.425,
+    "x2": 37.1,
+    "y2": 3.4
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 37.1,
+    "y1": 3.4,
+    "x2": 37.275,
+    "y2": 3.375
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 37.275,
+    "y1": 3.375,
+    "x2": 42.825,
+    "y2": 2.95
+   },
+   "why": [
+    "C: Top Layer -0.1000 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "VU",
+     "layer": "Top Layer",
+     "w": 0.2,
+     "x1": 37.69,
+     "y1": 3.3432,
+     "x2": 42.825,
+     "y2": 2.95
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "VBATT",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 29.3,
+    "y1": 6.025,
+    "x2": 30.0,
+    "y2": 6.35
+   },
+   "why": [
+    "F: end in old X4-1(VBATT)@(30.3900,7.7500)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 30.5879,
+    "y1": 19.85,
+    "x2": 30.65,
+    "y2": 19.9121
+   },
+   "why": [
+    "D: USB pair corner/leg at the old X1 (replaced by the same copper +2.54)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 30.65,
+    "y1": 19.9121,
+    "x2": 30.65,
+    "y2": 20.85
+   },
+   "why": [
+    "F: end in old X1-3(USB_D_P)@(30.4800,21.2585)",
+    "C: Top Layer -0.0750 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)",
+    "D: USB pair corner/leg at the old X1 (replaced by the same copper +2.54)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 30.7121,
+    "y1": 19.55,
+    "x2": 30.95,
+    "y2": 19.7879
+   },
+   "why": [
+    "D: USB pair corner/leg at the old X1 (replaced by the same copper +2.54)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 30.95,
+    "y1": 19.7879,
+    "x2": 30.95,
+    "y2": 20.85
+   },
+   "why": [
+    "F: end in old X1-2(USB_D_N)@(31.1300,21.2585)",
+    "C: Top Layer -0.0750 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)",
+    "D: USB pair corner/leg at the old X1 (replaced by the same copper +2.54)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 31.55,
+    "y1": 22.0,
+    "x2": 31.625,
+    "y2": 21.775
+   },
+   "why": [
+    "F: end in old X1-1(USB5V0)@(31.7800,21.2585)",
+    "C: Top Layer -0.1000 < 0.09 to new X1-5(GND)@(31.7201,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 31.525,
+    "y1": 22.05,
+    "x2": 31.55,
+    "y2": 22.0
+   },
+   "why": [
+    "C: Top Layer -0.0335 < 0.09 to new X1-5(GND)@(31.7201,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 31.425,
+    "y1": 22.15,
+    "x2": 31.525,
+    "y2": 22.05
+   },
+   "why": [
+    "C: Top Layer 0.0165 < 0.09 to new X1-5(GND)@(31.7201,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN19",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.65,
+    "y1": 3.9,
+    "x2": 38.8,
+    "y2": 1.475
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN19",
+     "layer": "Top Layer",
+     "w": 0.0762,
+     "x1": 35.65,
+     "y1": 3.9,
+     "x2": 35.8578,
+     "y2": 3.74
+    },
+    {
+     "net": "CHAN19",
+     "layer": "Top Layer",
+     "w": 0.0762,
+     "x1": 37.6281,
+     "y1": 2.3772,
+     "x2": 38.8,
+     "y2": 1.475
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN10",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 31.35,
+    "y1": 22.85,
+    "x2": 31.7,
+    "y2": 22.5
+   },
+   "why": [
+    "D: USB5V0 corridor north of the new X1-2..5 (USB5V0 nopath without this): CHAN10 Top dogleg and its Top-L2-L3 stack at (31.725, 22.375) block the way to the kept USB5V0 run (31.425, 22.15)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN10",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 31.7,
+    "y1": 22.5,
+    "x2": 31.725,
+    "y2": 22.375
+   },
+   "why": [
+    "D: USB5V0 corridor north of the new X1-2..5 (USB5V0 nopath without this): CHAN10 Top dogleg and its Top-L2-L3 stack at (31.725, 22.375) block the way to the kept USB5V0 run (31.425, 22.15)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 34.35,
+    "y1": 4.2,
+    "x2": 34.35,
+    "y2": 5.575
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): TDI Top hop walls x 34.35 from CHAN19 to X4-2"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "GND",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 28.825,
+    "y1": 20.875,
+    "x2": 29.025,
+    "y2": 20.875
+   },
+   "why": [
+    "F: end in old X1-5(GND)@(29.1801,21.2585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN7",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.25,
+    "y1": 21.25,
+    "x2": 37.25,
+    "y2": 23.55
+   },
+   "why": [
+    "F: end in old X2-10(CHAN7)@(36.8300,24.1300)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.44,
+    "y1": 0.36,
+    "x2": 42.26,
+    "y2": 0.36
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN25",
+     "layer": "Top Layer",
+     "w": 0.0762,
+     "x1": 37.6281,
+     "y1": 0.36,
+     "x2": 42.26,
+     "y2": 0.36
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.8,
+    "y1": 1.0,
+    "x2": 36.44,
+    "y2": 0.36
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN25",
+     "layer": "Top Layer",
+     "w": 0.0762,
+     "x1": 35.8,
+     "y1": 1.0,
+     "x2": 35.8519,
+     "y2": 0.9481
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN13",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 26.1,
+    "y1": 23.45,
+    "x2": 26.2419,
+    "y2": 23.225
+   },
+   "why": [
+    "C: Top Layer 0.0872 < 0.09 to new X2-10(CHAN7)@(26.6700,24.1300)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.35,
+    "y1": 3.65,
+    "x2": 38.2,
+    "y2": 4.5
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new X4-MP2()@(36.7400,2.0000)",
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): CHAN23 Top diagonal across the X4-MP2 neck"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.0,
+    "y1": 3.7,
+    "x2": 37.35,
+    "y2": 3.65
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.8,
+    "y1": 3.9,
+    "x2": 37.0,
+    "y2": 3.7
+   },
+   "why": [
+    "C: Top Layer -0.0381 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.8,
+    "y1": 3.9,
+    "x2": 36.8,
+    "y2": 4.0
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): CHAN23 Top wall east of X4-MP2"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.8,
+    "y1": 4.0,
+    "x2": 37.0,
+    "y2": 6.65
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): CHAN23 Top wall east of X4-MP2"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.85,
+    "y1": 19.3,
+    "x2": 36.65,
+    "y2": 19.275
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.775,
+    "y1": 19.3,
+    "x2": 33.85,
+    "y2": 19.3
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.75,
+    "y1": 19.325,
+    "x2": 33.775,
+    "y2": 19.3
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.675,
+    "y1": 19.325,
+    "x2": 33.75,
+    "y2": 19.325
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.65,
+    "y1": 19.35,
+    "x2": 33.675,
+    "y2": 19.325
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.575,
+    "y1": 19.35,
+    "x2": 33.65,
+    "y2": 19.35
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.55,
+    "y1": 19.375,
+    "x2": 33.575,
+    "y2": 19.35
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.5,
+    "y1": 19.375,
+    "x2": 33.55,
+    "y2": 19.375
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.475,
+    "y1": 19.4,
+    "x2": 33.5,
+    "y2": 19.375
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.4,
+    "y1": 19.4,
+    "x2": 33.475,
+    "y2": 19.4
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.375,
+    "y1": 19.425,
+    "x2": 33.4,
+    "y2": 19.4
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.3,
+    "y1": 19.425,
+    "x2": 33.375,
+    "y2": 19.425
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.275,
+    "y1": 19.45,
+    "x2": 33.3,
+    "y2": 19.425
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.2,
+    "y1": 19.45,
+    "x2": 33.275,
+    "y2": 19.45
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.175,
+    "y1": 19.475,
+    "x2": 33.2,
+    "y2": 19.45
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.125,
+    "y1": 19.475,
+    "x2": 33.175,
+    "y2": 19.475
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.1,
+    "y1": 19.5,
+    "x2": 33.125,
+    "y2": 19.475
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.025,
+    "y1": 19.5,
+    "x2": 33.1,
+    "y2": 19.5
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.0,
+    "y1": 19.525,
+    "x2": 33.025,
+    "y2": 19.5
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.925,
+    "y1": 19.525,
+    "x2": 33.0,
+    "y2": 19.525
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.9,
+    "y1": 19.55,
+    "x2": 32.925,
+    "y2": 19.525
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.825,
+    "y1": 19.55,
+    "x2": 32.9,
+    "y2": 19.55
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.8,
+    "y1": 19.575,
+    "x2": 32.825,
+    "y2": 19.55
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.625,
+    "y1": 19.725,
+    "x2": 32.8,
+    "y2": 19.575
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.4,
+    "y1": 19.775,
+    "x2": 32.625,
+    "y2": 19.725
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.35,
+    "y1": 19.8,
+    "x2": 32.4,
+    "y2": 19.775
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.15,
+    "y1": 19.8,
+    "x2": 32.35,
+    "y2": 19.8
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.1,
+    "y1": 19.775,
+    "x2": 32.15,
+    "y2": 19.8
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 31.975,
+    "y1": 19.65,
+    "x2": 32.1,
+    "y2": 19.775
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 31.95,
+    "y1": 19.6,
+    "x2": 31.975,
+    "y2": 19.65
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 31.95,
+    "y1": 18.15,
+    "x2": 31.95,
+    "y2": 19.6
+   },
+   "why": [
+    "D: UART_FT_RTS# L3 run (31.95,18.15)-(36.65,19.275) walls the U2-54/55 via-in-pad in on L3 (FT-RXTX-LED unroutable without it: router_a trial); re-routed by the router"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.35,
+    "y1": 4.0,
+    "x2": 34.35,
+    "y2": 4.2
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): TDI L3 stub of the hop"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.425,
+    "y1": 21.075,
+    "x2": 34.825,
+    "y2": 21.45
+   },
+   "why": [
+    "C: L3-SIG -0.0381 < 0.09 to new X1-MH2(GND)@(35.5201,21.2585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "LED2",
+     "layer": "L3-SIG",
+     "w": 0.0762,
+     "x1": 34.425,
+     "y1": 21.075,
+     "x2": 34.6577,
+     "y2": 21.2932
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.8,
+    "y1": 22.9,
+    "x2": 37.2177,
+    "y2": 23.3177
+   },
+   "why": [
+    "C: L3-SIG -0.0381 < 0.09 to new X1-MS2(GND)@(36.5201,23.9585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN20",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.275,
+    "y1": 2.4,
+    "x2": 36.65,
+    "y2": 1.85
+   },
+   "why": [
+    "F: end in old X2-30(CHAN20)@(36.8300,1.2700)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$BTN",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 31.0,
+    "y1": 21.525,
+    "x2": 31.675,
+    "y2": 20.85
+   },
+   "why": [
+    "C: L4-SIG -0.0381 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "N$BTN",
+     "layer": "L4-SIG",
+     "w": 0.0762,
+     "x1": 31.376,
+     "y1": 21.149,
+     "x2": 31.675,
+     "y2": 20.85
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 26.1,
+    "y1": 23.183,
+    "x2": 26.1,
+    "y2": 23.45
+   },
+   "why": [
+    "C: L4-SIG 0.0872 < 0.09 to new X2-10(CHAN7)@(26.6700,24.1300)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 34.64,
+    "y1": 22.9637,
+    "x2": 40.325,
+    "y2": 22.925
+   },
+   "why": [
+    "C: L4-SIG 0.0607 < 0.09 to new X1-MS2(GND)@(36.5201,23.9585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN13",
+     "layer": "L4-SIG",
+     "w": 0.0762,
+     "x1": 34.64,
+     "y1": 22.9637,
+     "x2": 35.8679,
+     "y2": 22.9553
+    },
+    {
+     "net": "CHAN13",
+     "layer": "L4-SIG",
+     "w": 0.0762,
+     "x1": 37.1625,
+     "y1": 22.9465,
+     "x2": 40.325,
+     "y2": 22.925
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 29.3,
+    "y1": 23.0,
+    "x2": 33.3131,
+    "y2": 22.9727
+   },
+   "why": [
+    "C: L4-SIG 0.0154 < 0.09 to new X1-MS1(GND)@(29.5199,23.9585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN13",
+     "layer": "L4-SIG",
+     "w": 0.0762,
+     "x1": 30.1995,
+     "y1": 22.9939,
+     "x2": 33.3131,
+     "y2": 22.9727
+    }
+   ]
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 29.075,
+    "y1": 23.225,
+    "x2": 29.3,
+    "y2": 23.0
+   },
+   "why": [
+    "C: L4-SIG -0.0381 < 0.09 to new X1-MS1(GND)@(29.5199,23.9585)"
+   ],
+   "kept_pieces": []
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 28.6,
+    "y1": 23.225,
+    "x2": 29.075,
+    "y2": 23.225
+   },
+   "why": [
+    "C: L4-SIG -0.0381 < 0.09 to new X1-MS1(GND)@(29.5199,23.9585)"
+   ],
+   "kept_pieces": [
+    {
+     "net": "CHAN13",
+     "layer": "L4-SIG",
+     "w": 0.0762,
+     "x1": 28.6,
+     "y1": 23.225,
+     "x2": 28.8268,
+     "y2": 23.225
+    }
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "VCC3V3",
+    "x": 33.65,
+    "y": 19.525,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "D: non-GND via, L2 void 0.0837 mm (< 0.10) from the predicted USB_D_N copper (owner: no non-GND via under the pair)",
+    "D: Top land 0.0740 < 0.09 to the predicted USB_D_N",
+    "D: non-GND via, L2 void -0.0160 mm (< 0.10) from the predicted USB_D_N copper (owner: no non-GND via under the pair)",
+    "D: Top land 0.0828 < 0.09 to the predicted USB_D_N",
+    "D: non-GND via, L2 void -0.0072 mm (< 0.10) from the predicted USB_D_N copper (owner: no non-GND via under the pair)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 32.475,
+    "y": 9.025,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "C: Top Layer land -0.1500 < 0.09 to new X4-1(VBATT)@(32.3900,7.7500)",
+    "F: in old X4-2(GND)@(32.3900,7.7500)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 32.39,
+    "y": 7.75,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "C: Top Layer land -0.1500 < 0.09 to new X4-1(VBATT)@(32.3900,7.7500)",
+    "F: in old X4-2(GND)@(32.3900,7.7500)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN10",
+    "x": 31.725,
+    "y": 22.375,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "D: USB5V0 corridor north of the new X1-2..5 (USB5V0 nopath without this): CHAN10 Top dogleg and its Top-L2-L3 stack at (31.725, 22.375) block the way to the kept USB5V0 run (31.425, 22.15)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN10",
+    "x": 31.725,
+    "y": 22.375,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "why": [
+    "D: USB5V0 corridor north of the new X1-2..5 (USB5V0 nopath without this): CHAN10 Top dogleg and its Top-L2-L3 stack at (31.725, 22.375) block the way to the kept USB5V0 run (31.425, 22.15)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "TDI",
+    "x": 34.35,
+    "y": 4.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): TDI hop stack"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "TDI",
+    "x": 34.35,
+    "y": 4.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): TDI hop stack"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "TDI",
+    "x": 34.35,
+    "y": 5.575,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): TDI hop stack"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "TDI",
+    "x": 34.35,
+    "y": 5.575,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): TDI hop stack"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "N$BTN",
+    "x": 31.0,
+    "y": 21.525,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "why": [
+    "C: L5-VCC3V3 land -0.1500 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)",
+    "C: hole-to-hole 0.0492 < 0.24 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "N$BTN",
+    "x": 31.0,
+    "y": 21.525,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   "why": [
+    "C: L4-SIG land -0.1500 < 0.09 to new X1-MH1(GND)@(30.5199,21.2585)",
+    "C: hole-to-hole 0.0492 < 0.24 to new X1-MH1(GND)@(30.5199,21.2585)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "LED2",
+    "x": 34.825,
+    "y": 21.45,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "why": [
+    "C: Top Layer land -0.1750 < 0.09 to new X1-MH2(GND)@(35.5201,21.2585)",
+    "C: hole-to-hole 0.1960 < 0.24 to new X1-MH2(GND)@(35.5201,21.2585)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN25",
+    "x": 35.8,
+    "y": 1.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "why": [
+    "S: stack partner of CHAN25 (35.8000,1.0000) Top Layer>L2-GND 0.30/0.15"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN25",
+    "x": 35.8,
+    "y": 1.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "C: Top Layer land 0.0400 < 0.09 to new X4-MP2()@(36.7400,2.0000)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN13",
+    "x": 26.1,
+    "y": 23.45,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   "why": [
+    "C: L3-SIG land -0.0097 < 0.09 to new X2-10(CHAN7)@(26.6700,24.1300)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN13",
+    "x": 26.1,
+    "y": 23.45,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   "why": [
+    "C: L2-GND land -0.0247 < 0.09 to new X2-10(CHAN7)@(26.6700,24.1300)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "CHAN13",
+    "x": 26.1,
+    "y": 23.45,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": [
+    "C: Top Layer land -0.0247 < 0.09 to new X2-10(CHAN7)@(26.6700,24.1300)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 34.475,
+    "y": 9.0,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "why": [
+    "C: same-net THROUGH via land in new SMD pad new X4-2(GND)@(34.3900,7.7500) (owner rule)"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 37.15,
+    "y": 4.0,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "why": [
+    "D: VU corridor under X4 (the new X4-2 / X4-MP2 lands took the old VU path; VU nopath without this): C8-1 GND plane tie in the 0.65 mm neck X4-MP2 / SD-CMD via"
+   ]
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "D3",
+    "x": 33.975,
+    "y": 8.925,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   "why": [
+    "C: Top Layer land -0.1750 < 0.09 to new X4-2(GND)@(34.3900,7.7500)"
+   ]
+  }
+ ],
+ "kept_with_note": [
+  {
+   "kind": "track",
+   "obj": {
+    "net": "GND",
+    "layer": "Top Layer",
+    "w": 0.5,
+    "x1": 29.5199,
+    "y1": 23.9585,
+    "x2": 32.02,
+    "y2": 23.9585
+   },
+   "why": "feeder of old X1-MP2(GND)@(29.4800,23.9585) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "GND",
+    "layer": "Top Layer",
+    "w": 0.5,
+    "x1": 29.5199,
+    "y1": 23.9585,
+    "x2": 32.02,
+    "y2": 23.9585
+   },
+   "why": "feeder of old X1-MP3(GND)@(31.4800,23.9585) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "NetLD6_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.9,
+    "y1": 19.45,
+    "x2": 35.9,
+    "y2": 20.05
+   },
+   "why": "feeder of old LD6-A(NetLD6_A)@(36.0000,20.4000) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "NetLD6_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.9,
+    "y1": 19.45,
+    "x2": 35.9,
+    "y2": 20.05
+   },
+   "why": "feeder of old R136-2(NetLD6_A)@(36.0000,19.3500) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$LD2A",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.375,
+    "y1": 19.65,
+    "x2": 31.225,
+    "y2": 20.5
+   },
+   "why": "feeder of old R84-2(N$LD2A)@(31.5000,20.8499) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "N$BTN",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.775,
+    "y1": 22.35,
+    "x2": 33.775,
+    "y2": 22.35
+   },
+   "why": "feeder of old R86-2(N$BTN)@(31.5000,22.0498) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "track",
+   "obj": {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 29.675,
+    "y1": 21.7,
+    "x2": 29.925,
+    "y2": 21.7
+   },
+   "why": "feeder of old R86-1(GND)@(30.2000,22.0498) kept: it still reaches a new land of its net"
+  },
+  {
+   "kind": "via",
+   "obj": {
+    "net": "GND",
+    "x": 30.4,
+    "y": 23.95,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   "why": "kept: same-net hole-to-hole 0.5051 to new X1-MS1(GND)@(29.5199,23.9585) is a slot artefact of the circle model (0.1551)"
+  }
+ ],
+ "dead_after_rip": {
+  "tracks": [
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.25,
+    "x1": 34.475,
+    "y1": 9.0,
+    "x2": 34.75,
+    "y2": 8.6
+   },
+   {
+    "net": "D3",
+    "layer": "Bottom Layer",
+    "w": 0.1,
+    "x1": 33.975,
+    "y1": 8.925,
+    "x2": 34.3499,
+    "y2": 6.97
+   },
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 29.675,
+    "y1": 21.7,
+    "x2": 29.925,
+    "y2": 21.7
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.2177,
+    "y1": 23.3177,
+    "x2": 37.3474,
+    "y2": 23.3333
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.2868,
+    "y1": 24.95,
+    "x2": 26.3768,
+    "y2": 25.04
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 20.6,
+    "y1": 22.9,
+    "x2": 36.8,
+    "y2": 22.9
+   },
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.5,
+    "x1": 37.15,
+    "y1": 4.0,
+    "x2": 37.1502,
+    "y2": 3.05
+   },
+   {
+    "net": "VCC3V3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.575,
+    "y1": 19.175,
+    "x2": 35.575,
+    "y2": 19.6
+   },
+   {
+    "net": "NetLD6_A",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.9,
+    "y1": 19.45,
+    "x2": 35.9,
+    "y2": 20.05
+   },
+   {
+    "net": "VBATT",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 20.75,
+    "y1": 5.825,
+    "x2": 29.3,
+    "y2": 6.025
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 26.3879,
+    "y1": 19.85,
+    "x2": 30.5879,
+    "y2": 19.85
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 26.5121,
+    "y1": 19.55,
+    "x2": 30.7121,
+    "y2": 19.55
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 31.4,
+    "y1": 22.15,
+    "x2": 31.425,
+    "y2": 22.15
+   },
+   {
+    "net": "CHAN7",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.25,
+    "y1": 21.25,
+    "x2": 37.5,
+    "y2": 21.0
+   },
+   {
+    "net": "CHAN13",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 12.335,
+    "y1": 23.225,
+    "x2": 26.2419,
+    "y2": 23.225
+   },
+   {
+    "net": "CHAN10",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 22.1,
+    "y1": 22.85,
+    "x2": 31.35,
+    "y2": 22.85
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 38.2,
+    "y1": 4.5,
+    "x2": 38.2,
+    "y2": 4.55
+   },
+   {
+    "net": "CHAN10",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 31.725,
+    "y1": 22.375,
+    "x2": 31.725,
+    "y2": 22.4
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.35,
+    "y1": 4.0,
+    "x2": 35.1,
+    "y2": 4.0
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.2,
+    "y1": 5.7,
+    "x2": 34.35,
+    "y2": 5.575
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.2177,
+    "y1": 23.3177,
+    "x2": 37.3474,
+    "y2": 23.3333
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 35.3,
+    "y1": 1.0,
+    "x2": 35.8,
+    "y2": 1.0
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 26.3,
+    "y1": 22.9,
+    "x2": 36.8,
+    "y2": 22.9
+   },
+   {
+    "net": "D3",
+    "layer": "L3-SIG",
+    "w": 0.125,
+    "x1": 33.975,
+    "y1": 8.925,
+    "x2": 34.625,
+    "y2": 6.45
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 26.1,
+    "y1": 23.183,
+    "x2": 26.363,
+    "y2": 22.92
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.861,
+    "y1": 22.0513,
+    "x2": 30.975,
+    "y2": 22.325
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.075,
+    "y1": 22.65,
+    "x2": 31.1619,
+    "y2": 22.65
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 32.3381,
+    "y1": 22.55,
+    "x2": 33.85,
+    "y2": 22.55
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.725,
+    "y1": 21.5943,
+    "x2": 34.725,
+    "y2": 21.975
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.2868,
+    "y1": 23.15,
+    "x2": 26.2868,
+    "y2": 23.3155
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 33.95,
+    "y1": 5.7,
+    "x2": 34.05,
+    "y2": 5.8
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 34.65,
+    "y1": 5.8,
+    "x2": 36.525,
+    "y2": 3.925
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 37.69,
+    "y1": 3.3432,
+    "x2": 42.825,
+    "y2": 2.95
+   },
+   {
+    "net": "CHAN19",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.65,
+    "y1": 3.9,
+    "x2": 35.8578,
+    "y2": 3.74
+   },
+   {
+    "net": "CHAN19",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.6281,
+    "y1": 2.3772,
+    "x2": 38.8,
+    "y2": 1.475
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 37.6281,
+    "y1": 0.36,
+    "x2": 42.26,
+    "y2": 0.36
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 35.8,
+    "y1": 1.0,
+    "x2": 35.8519,
+    "y2": 0.9481
+   },
+   {
+    "net": "LED2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.425,
+    "y1": 21.075,
+    "x2": 34.6577,
+    "y2": 21.2932
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 31.376,
+    "y1": 21.149,
+    "x2": 31.675,
+    "y2": 20.85
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 34.64,
+    "y1": 22.9637,
+    "x2": 35.8679,
+    "y2": 22.9553
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 37.1625,
+    "y1": 22.9465,
+    "x2": 40.325,
+    "y2": 22.925
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 30.1995,
+    "y1": 22.9939,
+    "x2": 33.3131,
+    "y2": 22.9727
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 28.6,
+    "y1": 23.225,
+    "x2": 28.8268,
+    "y2": 23.225
+   },
+   {
+    "net": "GND",
+    "layer": "Bottom Layer",
+    "w": 0.25,
+    "x1": 34.75,
+    "y1": 6.17,
+    "x2": 34.75,
+    "y2": 8.6
+   },
+   {
+    "net": "D3",
+    "layer": "Bottom Layer",
+    "w": 0.1,
+    "x1": 34.3499,
+    "y1": 5.3701,
+    "x2": 34.3499,
+    "y2": 6.97
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 30.975,
+    "y1": 22.325,
+    "x2": 31.0,
+    "y2": 22.35
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.0,
+    "y1": 22.575,
+    "x2": 31.075,
+    "y2": 22.65
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 33.85,
+    "y1": 22.55,
+    "x2": 33.9,
+    "y2": 22.525
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.7,
+    "y1": 22.025,
+    "x2": 34.725,
+    "y2": 21.975
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.3474,
+    "y1": 23.3333,
+    "x2": 37.5018,
+    "y2": 23.4582
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 20.5481,
+    "y1": 22.8481,
+    "x2": 20.6,
+    "y2": 22.9
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.3768,
+    "y1": 25.04,
+    "x2": 37.5,
+    "y2": 25.04
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 16.25,
+    "y1": 23.15,
+    "x2": 26.2868,
+    "y2": 23.15
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 16.05,
+    "y1": 4.975,
+    "x2": 33.95,
+    "y2": 5.7
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 42.825,
+    "y1": 2.95,
+    "x2": 42.85,
+    "y2": 2.95
+   },
+   {
+    "net": "VBATT",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 19.275,
+    "y1": 5.45,
+    "x2": 20.75,
+    "y2": 5.825
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 26.0879,
+    "y1": 19.55,
+    "x2": 26.3879,
+    "y2": 19.85
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 26.2121,
+    "y1": 19.25,
+    "x2": 26.5121,
+    "y2": 19.55
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 31.375,
+    "y1": 22.175,
+    "x2": 31.4,
+    "y2": 22.15
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 36.65,
+    "y1": 19.275,
+    "x2": 39.45,
+    "y2": 18.8
+   },
+   {
+    "net": "CHAN19",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 34.2,
+    "y1": 3.9,
+    "x2": 35.65,
+    "y2": 3.9
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 42.26,
+    "y1": 0.36,
+    "x2": 42.9,
+    "y2": 1.0
+   },
+   {
+    "net": "CHAN10",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 21.7,
+    "y1": 22.45,
+    "x2": 22.1,
+    "y2": 22.85
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 38.2,
+    "y1": 4.55,
+    "x2": 38.35,
+    "y2": 4.7
+   },
+   {
+    "net": "CHAN13",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 11.43,
+    "y1": 24.13,
+    "x2": 12.335,
+    "y2": 23.225
+   },
+   {
+    "net": "CHAN10",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 31.725,
+    "y1": 22.375,
+    "x2": 40.1,
+    "y2": 22.4
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 35.1,
+    "y1": 4.0,
+    "x2": 36.9362,
+    "y2": 2.1638
+   },
+   {
+    "net": "LED2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.075,
+    "y1": 20.725,
+    "x2": 34.425,
+    "y2": 21.075
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.3474,
+    "y1": 23.3333,
+    "x2": 37.5018,
+    "y2": 23.4582
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.45,
+    "y1": 21.075,
+    "x2": 26.3,
+    "y2": 22.9
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 27.6,
+    "y1": 6.8,
+    "x2": 32.2,
+    "y2": 5.7
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.8,
+    "y1": 1.5,
+    "x2": 35.3,
+    "y2": 1.0
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.65,
+    "y1": 6.65,
+    "x2": 37.0,
+    "y2": 6.65
+   },
+   {
+    "net": "D3",
+    "layer": "L3-SIG",
+    "w": 0.125,
+    "x1": 34.625,
+    "y1": 6.45,
+    "x2": 43.1,
+    "y2": 5.075
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 34.56,
+    "y1": 22.88,
+    "x2": 34.64,
+    "y2": 22.9637
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 33.3131,
+    "y1": 22.9727,
+    "x2": 33.4,
+    "y2": 22.88
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 28.505,
+    "y1": 23.225,
+    "x2": 28.6,
+    "y2": 23.225
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 26.363,
+    "y1": 22.92,
+    "x2": 28.2,
+    "y2": 22.92
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 40.325,
+    "y1": 22.925,
+    "x2": 44.625,
+    "y2": 22.775
+   },
+   {
+    "net": "D3",
+    "layer": "Bottom Layer",
+    "w": 0.1,
+    "x1": 34.3499,
+    "y1": 5.3701,
+    "x2": 34.5499,
+    "y2": 5.1701
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 31.0,
+    "y1": 22.35,
+    "x2": 31.0,
+    "y2": 22.575
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 33.9,
+    "y1": 22.525,
+    "x2": 34.175,
+    "y2": 22.25
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.5,
+    "y1": 22.225,
+    "x2": 34.7,
+    "y2": 22.025
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.5018,
+    "y1": 23.4582,
+    "x2": 37.6267,
+    "y2": 23.6126
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 16.15,
+    "y1": 23.3,
+    "x2": 16.25,
+    "y2": 23.15
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 42.85,
+    "y1": 2.95,
+    "x2": 42.875,
+    "y2": 2.925
+   },
+   {
+    "net": "VBATT",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 17.0,
+    "y1": 5.425,
+    "x2": 19.275,
+    "y2": 5.45
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.7379,
+    "y1": 19.55,
+    "x2": 26.0879,
+    "y2": 19.55
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.8621,
+    "y1": 19.25,
+    "x2": 26.2121,
+    "y2": 19.25
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 28.225,
+    "y1": 22.2,
+    "x2": 31.375,
+    "y2": 22.175
+   },
+   {
+    "net": "CHAN19",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 23.825,
+    "y1": 4.6,
+    "x2": 34.2,
+    "y2": 3.9
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.45,
+    "y1": 18.8,
+    "x2": 39.7,
+    "y2": 18.55
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 38.35,
+    "y1": 4.7,
+    "x2": 40.25,
+    "y2": 5.6
+   },
+   {
+    "net": "CHAN10",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 21.25,
+    "y1": 22.9,
+    "x2": 21.7,
+    "y2": 22.45
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.9362,
+    "y1": 2.1638,
+    "x2": 37.276,
+    "y2": 2.1088
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 30.3,
+    "y1": 20.1,
+    "x2": 31.675,
+    "y2": 20.85
+   },
+   {
+    "net": "LED2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.075,
+    "y1": 20.725,
+    "x2": 34.65,
+    "y2": 20.15
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.5018,
+    "y1": 23.4582,
+    "x2": 37.6267,
+    "y2": 23.6126
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.325,
+    "y1": 20.95,
+    "x2": 24.45,
+    "y2": 21.075
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.5,
+    "y1": 21.0,
+    "x2": 38.25,
+    "y2": 21.0
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.6,
+    "y1": 2.2,
+    "x2": 34.8,
+    "y2": 1.5
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.55,
+    "y1": 6.75,
+    "x2": 36.65,
+    "y2": 6.65
+   },
+   {
+    "net": "CHAN10",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 40.1,
+    "y1": 22.4,
+    "x2": 40.2,
+    "y2": 22.3
+   },
+   {
+    "net": "D3",
+    "layer": "L3-SIG",
+    "w": 0.125,
+    "x1": 43.1,
+    "y1": 5.075,
+    "x2": 43.825,
+    "y2": 4.4
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 33.4,
+    "y1": 22.88,
+    "x2": 34.56,
+    "y2": 22.88
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 28.2,
+    "y1": 22.92,
+    "x2": 28.505,
+    "y2": 23.225
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 44.625,
+    "y1": 22.775,
+    "x2": 46.2,
+    "y2": 22.45
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.175,
+    "y1": 22.25,
+    "x2": 34.45,
+    "y2": 22.25
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.475,
+    "y1": 22.225,
+    "x2": 34.5,
+    "y2": 22.225
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.6267,
+    "y1": 23.6126,
+    "x2": 37.6423,
+    "y2": 23.7423
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 42.9,
+    "y1": 1.0,
+    "x2": 43.6,
+    "y2": 0.3
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 14.8,
+    "y1": 23.3,
+    "x2": 16.15,
+    "y2": 23.3
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 42.875,
+    "y1": 2.925,
+    "x2": 46.4,
+    "y2": 2.85
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 24.8,
+    "y1": 18.6121,
+    "x2": 25.7379,
+    "y2": 19.55
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 18.4879,
+    "x2": 25.8621,
+    "y2": 19.25
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 28.05,
+    "y1": 22.225,
+    "x2": 28.225,
+    "y2": 22.2
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.7,
+    "y1": 17.9,
+    "x2": 39.7,
+    "y2": 18.55
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 40.25,
+    "y1": 5.6,
+    "x2": 41.15,
+    "y2": 6.2
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.276,
+    "y1": 2.1088,
+    "x2": 37.5986,
+    "y2": 1.8284
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.6267,
+    "y1": 23.6126,
+    "x2": 37.6423,
+    "y2": 23.7423
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.3,
+    "y1": 20.9,
+    "x2": 24.325,
+    "y2": 20.95
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 27.0,
+    "y1": 18.6,
+    "x2": 30.3,
+    "y2": 20.1
+   },
+   {
+    "net": "LED2",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 34.65,
+    "y1": 20.15,
+    "x2": 37.15,
+    "y2": 20.15
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 38.25,
+    "y1": 21.0,
+    "x2": 39.95,
+    "y2": 19.3
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.8,
+    "y1": 3.0,
+    "x2": 34.6,
+    "y2": 2.2
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 36.3,
+    "y1": 7.1,
+    "x2": 36.55,
+    "y2": 6.75
+   },
+   {
+    "net": "CHAN10",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 40.2,
+    "y1": 22.3,
+    "x2": 41.0,
+    "y2": 22.3
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 46.2,
+    "y1": 22.45,
+    "x2": 50.475,
+    "y2": 22.45
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.2,
+    "x1": 16.675,
+    "y1": 4.975,
+    "x2": 17.0,
+    "y2": 5.425
+   },
+   {
+    "net": "LED2",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.45,
+    "y1": 22.25,
+    "x2": 34.475,
+    "y2": 22.225
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 37.6423,
+    "y1": 23.7423,
+    "x2": 38.3,
+    "y2": 24.4
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 43.6,
+    "y1": 0.3,
+    "x2": 47.3,
+    "y2": 0.3
+   },
+   {
+    "net": "CHAN12",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 13.97,
+    "y1": 24.13,
+    "x2": 14.8,
+    "y2": 23.3
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 46.4,
+    "y1": 2.85,
+    "x2": 46.425,
+    "y2": 2.85
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 24.8,
+    "y1": 15.1879,
+    "x2": 24.8,
+    "y2": 18.6121
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 18.15,
+    "x2": 25.1,
+    "y2": 18.4879
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.9,
+    "y1": 22.225,
+    "x2": 28.05,
+    "y2": 22.225
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.7,
+    "y1": 17.9,
+    "x2": 40.35,
+    "y2": 17.25
+   },
+   {
+    "net": "D3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 43.825,
+    "y1": 4.4,
+    "x2": 44.475,
+    "y2": 6.55
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.5986,
+    "y1": 1.8284,
+    "x2": 37.7592,
+    "y2": 1.4675
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.6423,
+    "y1": 23.7423,
+    "x2": 38.3,
+    "y2": 24.4
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.3,
+    "y1": 20.375,
+    "x2": 24.3,
+    "y2": 20.9
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 39.95,
+    "y1": 19.0,
+    "x2": 39.95,
+    "y2": 19.3
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.1,
+    "y1": 3.0,
+    "x2": 33.8,
+    "y2": 3.0
+   },
+   {
+    "net": "CHAN10",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 20.28,
+    "y1": 22.9,
+    "x2": 21.25,
+    "y2": 22.9
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 50.475,
+    "y1": 22.45,
+    "x2": 50.525,
+    "y2": 22.4
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.2,
+    "x1": 16.675,
+    "y1": 2.975,
+    "x2": 16.675,
+    "y2": 4.975
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 47.3,
+    "y1": 0.3,
+    "x2": 47.9,
+    "y2": 0.9
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 35.5,
+    "y1": 7.9,
+    "x2": 36.3,
+    "y2": 7.1
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 46.425,
+    "y1": 2.85,
+    "x2": 46.45,
+    "y2": 2.825
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 24.8,
+    "y1": 15.1879,
+    "x2": 25.0879,
+    "y2": 14.9
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 18.15,
+    "x2": 25.3,
+    "y2": 17.95
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.75,
+    "y1": 22.2,
+    "x2": 27.9,
+    "y2": 22.225
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 40.35,
+    "y1": 17.25,
+    "x2": 42.4,
+    "y2": 17.25
+   },
+   {
+    "net": "D3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 44.475,
+    "y1": 6.55,
+    "x2": 44.475,
+    "y2": 7.15
+   },
+   {
+    "net": "TDI",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 37.7592,
+    "y1": 1.4675,
+    "x2": 38.3,
+    "y2": 0.9
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.075,
+    "y1": 20.15,
+    "x2": 24.3,
+    "y2": 20.375
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.6,
+    "y1": 2.5,
+    "x2": 24.1,
+    "y2": 3.0
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 41.15,
+    "y1": 6.2,
+    "x2": 44.5,
+    "y2": 6.2
+   },
+   {
+    "net": "CHAN10",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 19.05,
+    "y1": 24.13,
+    "x2": 20.28,
+    "y2": 22.9
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 25.4,
+    "y1": 17.0,
+    "x2": 27.0,
+    "y2": 18.6
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 50.525,
+    "y1": 22.4,
+    "x2": 52.8,
+    "y2": 20.45
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.325,
+    "y1": 2.75,
+    "x2": 16.675,
+    "y2": 2.975
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 47.9,
+    "y1": 0.9,
+    "x2": 47.9,
+    "y2": 2.0
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 35.5,
+    "y1": 7.9,
+    "x2": 35.5,
+    "y2": 9.6
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 46.45,
+    "y1": 2.825,
+    "x2": 49.925,
+    "y2": 2.85
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.0879,
+    "y1": 14.9,
+    "x2": 25.55,
+    "y2": 14.9
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.3,
+    "y1": 17.65,
+    "x2": 25.3,
+    "y2": 17.95
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.675,
+    "y1": 22.175,
+    "x2": 27.75,
+    "y2": 22.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 38.3,
+    "y1": 24.4,
+    "x2": 39.0,
+    "y2": 25.1
+   },
+   {
+    "net": "D3",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 44.4001,
+    "y1": 7.4,
+    "x2": 44.475,
+    "y2": 7.15
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 24.075,
+    "y1": 18.2,
+    "x2": 24.075,
+    "y2": 20.15
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.6,
+    "y1": 2.0,
+    "x2": 23.6,
+    "y2": 2.5
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 44.5,
+    "y1": 6.2,
+    "x2": 45.2,
+    "y2": 6.9
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 23.725,
+    "y1": 16.85,
+    "x2": 25.4,
+    "y2": 17.0
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 38.3,
+    "y1": 24.4,
+    "x2": 39.0,
+    "y2": 25.1
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 39.95,
+    "y1": 19.0,
+    "x2": 41.95,
+    "y2": 19.0
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 52.8,
+    "y1": 20.45,
+    "x2": 53.075,
+    "y2": 20.15
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.3,
+    "y1": 2.75,
+    "x2": 14.325,
+    "y2": 2.75
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 34.3,
+    "y1": 10.8,
+    "x2": 35.5,
+    "y2": 9.6
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 49.925,
+    "y1": 2.85,
+    "x2": 50.175,
+    "y2": 2.875
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.55,
+    "y1": 14.9,
+    "x2": 25.65,
+    "y2": 14.8
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 17.45,
+    "x2": 25.3,
+    "y2": 17.65
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.65,
+    "y1": 22.15,
+    "x2": 27.675,
+    "y2": 22.175
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.0,
+    "y1": 25.1,
+    "x2": 39.5,
+    "y2": 25.1
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 42.4,
+    "y1": 17.25,
+    "x2": 43.55,
+    "y2": 16.45
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 22.7,
+    "y1": 1.1,
+    "x2": 23.6,
+    "y2": 2.0
+   },
+   {
+    "net": "TDI",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 38.3,
+    "y1": 0.9,
+    "x2": 38.84,
+    "y2": 0.36
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 39.0,
+    "y1": 25.1,
+    "x2": 47.3,
+    "y2": 25.1
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 41.95,
+    "y1": 19.0,
+    "x2": 42.6,
+    "y2": 18.35
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.275,
+    "y1": 2.725,
+    "x2": 14.3,
+    "y2": 2.75
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 33.85,
+    "y1": 10.8,
+    "x2": 34.3,
+    "y2": 10.8
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 50.175,
+    "y1": 2.875,
+    "x2": 50.45,
+    "y2": 2.9
+   },
+   {
+    "net": "USB_D_P",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.65,
+    "y1": 14.8,
+    "x2": 26.075,
+    "y2": 14.8
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 17.25,
+    "x2": 25.1,
+    "y2": 17.45
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.625,
+    "y1": 22.15,
+    "x2": 27.65,
+    "y2": 22.15
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.5,
+    "y1": 25.1,
+    "x2": 39.8,
+    "y2": 25.0
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 23.325,
+    "y1": 16.85,
+    "x2": 23.725,
+    "y2": 16.85
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 53.075,
+    "y1": 20.15,
+    "x2": 53.525,
+    "y2": 19.7
+   },
+   {
+    "net": "TDI",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 38.84,
+    "y1": 0.36,
+    "x2": 42.76,
+    "y2": 0.36
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 47.3,
+    "y1": 25.1,
+    "x2": 49.4,
+    "y2": 23.0
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 42.6,
+    "y1": 18.35,
+    "x2": 42.95,
+    "y2": 18.35
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 47.9,
+    "y1": 2.0,
+    "x2": 49.0,
+    "y2": 4.3
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 45.2,
+    "y1": 6.9,
+    "x2": 45.55,
+    "y2": 7.25
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.25,
+    "y1": 2.725,
+    "x2": 14.275,
+    "y2": 2.725
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 50.45,
+    "y1": 2.9,
+    "x2": 50.7,
+    "y2": 2.925
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 17.25,
+    "x2": 25.3,
+    "y2": 17.05
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.6,
+    "y1": 22.125,
+    "x2": 27.625,
+    "y2": 22.15
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 39.8,
+    "y1": 25.0,
+    "x2": 41.0,
+    "y2": 23.7
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 21.9,
+    "y1": 0.3,
+    "x2": 22.7,
+    "y2": 1.1
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 22.7,
+    "y1": 16.225,
+    "x2": 23.325,
+    "y2": 16.85
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 53.525,
+    "y1": 14.825,
+    "x2": 53.525,
+    "y2": 19.7
+   },
+   {
+    "net": "TDI",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 42.76,
+    "y1": 0.36,
+    "x2": 43.4,
+    "y2": 1.0
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 43.55,
+    "y1": 16.45,
+    "x2": 44.5,
+    "y2": 16.45
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 49.4,
+    "y1": 23.0,
+    "x2": 51.6,
+    "y2": 22.8
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 42.95,
+    "y1": 18.35,
+    "x2": 43.05,
+    "y2": 18.45
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 45.55,
+    "y1": 7.25,
+    "x2": 47.2,
+    "y2": 7.25
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.225,
+    "y1": 2.7,
+    "x2": 14.25,
+    "y2": 2.725
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 50.7,
+    "y1": 2.925,
+    "x2": 55.175,
+    "y2": 2.95
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.3,
+    "y1": 16.75,
+    "x2": 25.3,
+    "y2": 17.05
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.575,
+    "y1": 22.125,
+    "x2": 27.6,
+    "y2": 22.125
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 14.94,
+    "y1": 0.3,
+    "x2": 21.9,
+    "y2": 0.3
+   },
+   {
+    "net": "N$BTN",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 22.325,
+    "y1": 16.225,
+    "x2": 22.7,
+    "y2": 16.225
+   },
+   {
+    "net": "CHAN25",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 49.0,
+    "y1": 4.3,
+    "x2": 49.0,
+    "y2": 4.9
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 33.7,
+    "y1": 10.65,
+    "x2": 33.85,
+    "y2": 10.8
+   },
+   {
+    "net": "CHAN13",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 51.525,
+    "y1": 12.825,
+    "x2": 53.525,
+    "y2": 14.825
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 51.6,
+    "y1": 22.8,
+    "x2": 53.8,
+    "y2": 22.0
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 43.05,
+    "y1": 18.45,
+    "x2": 43.3,
+    "y2": 18.45
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 47.2,
+    "y1": 7.25,
+    "x2": 47.45,
+    "y2": 7.0
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.075,
+    "y1": 2.675,
+    "x2": 14.225,
+    "y2": 2.7
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 55.175,
+    "y1": 2.95,
+    "x2": 55.2,
+    "y2": 2.95
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 16.55,
+    "x2": 25.3,
+    "y2": 16.75
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.55,
+    "y1": 22.1,
+    "x2": 27.575,
+    "y2": 22.125
+   },
+   {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 43.4,
+    "y1": 1.0,
+    "x2": 44.1,
+    "y2": 0.3
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 13.97,
+    "y1": 1.27,
+    "x2": 14.94,
+    "y2": 0.3
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 44.5,
+    "y1": 16.45,
+    "x2": 44.75,
+    "y2": 16.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 41.0,
+    "y1": 23.7,
+    "x2": 42.3,
+    "y2": 22.6
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 32.0,
+    "y1": 10.65,
+    "x2": 33.7,
+    "y2": 10.65
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 53.8,
+    "y1": 22.0,
+    "x2": 55.4,
+    "y2": 20.1
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 43.3,
+    "y1": 18.45,
+    "x2": 43.65,
+    "y2": 18.1
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.05,
+    "y1": 2.675,
+    "x2": 14.075,
+    "y2": 2.675
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 55.2,
+    "y1": 2.95,
+    "x2": 55.225,
+    "y2": 2.975
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 16.35,
+    "x2": 25.1,
+    "y2": 16.55
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.525,
+    "y1": 22.1,
+    "x2": 27.55,
+    "y2": 22.1
+   },
+   {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 44.1,
+    "y1": 0.3,
+    "x2": 57.3,
+    "y2": 0.3
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 47.875,
+    "y1": 6.325,
+    "x2": 49.0,
+    "y2": 4.9
+   },
+   {
+    "net": "CHAN13",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 50.9,
+    "y1": 12.8999,
+    "x2": 51.525,
+    "y2": 12.825
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 44.75,
+    "y1": 16.2,
+    "x2": 44.85,
+    "y2": 16.15
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 47.45,
+    "y1": 7.0,
+    "x2": 48.15,
+    "y2": 7.0
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 31.6,
+    "y1": 11.05,
+    "x2": 32.0,
+    "y2": 10.65
+   },
+   {
+    "net": "CHAN7",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 43.65,
+    "y1": 18.1,
+    "x2": 44.4,
+    "y2": 18.1
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.025,
+    "y1": 2.65,
+    "x2": 14.05,
+    "y2": 2.675
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 55.4,
+    "y1": 20.1,
+    "x2": 59.5,
+    "y2": 17.9
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 55.225,
+    "y1": 2.975,
+    "x2": 55.475,
+    "y2": 2.975
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 16.35,
+    "x2": 25.3,
+    "y2": 16.15
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.5,
+    "y1": 22.075,
+    "x2": 27.525,
+    "y2": 22.1
+   },
+   {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 57.3,
+    "y1": 0.3,
+    "x2": 57.7,
+    "y2": 0.5
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 42.3,
+    "y1": 22.6,
+    "x2": 45.7,
+    "y2": 22.6
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 47.85,
+    "y1": 6.975,
+    "x2": 47.875,
+    "y2": 6.325
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 44.85,
+    "y1": 16.15,
+    "x2": 45.65,
+    "y2": 16.15
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 14.0,
+    "y1": 2.65,
+    "x2": 14.025,
+    "y2": 2.65
+   },
+   {
+    "net": "FPGA-TCK",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 59.5,
+    "y1": 17.9,
+    "x2": 59.9,
+    "y2": 17.5
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 55.475,
+    "y1": 2.975,
+    "x2": 55.5,
+    "y2": 2.95
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.3,
+    "y1": 15.85,
+    "x2": 25.3,
+    "y2": 16.15
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.475,
+    "y1": 22.075,
+    "x2": 27.5,
+    "y2": 22.075
+   },
+   {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 57.7,
+    "y1": 0.5,
+    "x2": 60.1,
+    "y2": 3.0
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 45.7,
+    "y1": 22.6,
+    "x2": 45.9,
+    "y2": 22.8
+   },
+   {
+    "net": "CHAN25",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 47.85,
+    "y1": 6.975,
+    "x2": 47.9,
+    "y2": 7.4
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 48.15,
+    "y1": 7.0,
+    "x2": 48.15,
+    "y2": 7.55
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 29.0,
+    "y1": 11.85,
+    "x2": 31.6,
+    "y2": 11.05
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 13.975,
+    "y1": 2.625,
+    "x2": 14.0,
+    "y2": 2.65
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 55.5,
+    "y1": 2.95,
+    "x2": 55.525,
+    "y2": 2.95
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 15.65,
+    "x2": 25.3,
+    "y2": 15.85
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.425,
+    "y1": 22.025,
+    "x2": 27.475,
+    "y2": 22.075
+   },
+   {
+    "net": "TDI",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 60.1,
+    "y1": 3.0,
+    "x2": 61.76,
+    "y2": 3.72
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 48.15,
+    "y1": 7.55,
+    "x2": 48.4,
+    "y2": 7.8
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 45.65,
+    "y1": 16.15,
+    "x2": 48.85,
+    "y2": 16.15
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 12.0,
+    "y1": 2.625,
+    "x2": 13.975,
+    "y2": 2.625
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 27.35,
+    "y1": 11.95,
+    "x2": 29.0,
+    "y2": 11.85
+   },
+   {
+    "net": "VU",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 55.525,
+    "y1": 2.95,
+    "x2": 56.75,
+    "y2": 1.725
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 15.3121,
+    "x2": 25.1,
+    "y2": 15.65
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 27.4,
+    "y1": 22.025,
+    "x2": 27.425,
+    "y2": 22.025
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 48.85,
+    "y1": 16.15,
+    "x2": 48.95,
+    "y2": 16.05
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 45.9,
+    "y1": 22.8,
+    "x2": 51.3,
+    "y2": 22.6
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 9.975,
+    "y1": 3.325,
+    "x2": 12.0,
+    "y2": 2.625
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 26.85,
+    "y1": 11.5,
+    "x2": 27.35,
+    "y2": 11.95
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.1,
+    "y1": 15.3121,
+    "x2": 25.2121,
+    "y2": 15.2
+   },
+   {
+    "net": "USB5V0",
+    "layer": "Top Layer",
+    "w": 0.2,
+    "x1": 25.875,
+    "y1": 21.725,
+    "x2": 27.4,
+    "y2": 22.025
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 48.95,
+    "y1": 16.05,
+    "x2": 49.4,
+    "y2": 15.75
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 51.3,
+    "y1": 22.6,
+    "x2": 52.5,
+    "y2": 21.4
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 9.95,
+    "y1": 3.35,
+    "x2": 9.975,
+    "y2": 3.325
+   },
+   {
+    "net": "CHAN23",
+    "layer": "Bottom Layer",
+    "w": 0.0762,
+    "x1": 23.8,
+    "y1": 10.9,
+    "x2": 26.85,
+    "y2": 11.5
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.2121,
+    "y1": 15.2,
+    "x2": 25.55,
+    "y2": 15.2
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 49.4,
+    "y1": 15.75,
+    "x2": 50.35,
+    "y2": 14.8
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 52.5,
+    "y1": 21.4,
+    "x2": 53.9,
+    "y2": 21.4
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 9.925,
+    "y1": 3.35,
+    "x2": 9.95,
+    "y2": 3.35
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.55,
+    "y1": 15.2,
+    "x2": 25.65,
+    "y2": 15.3
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 50.35,
+    "y1": 12.15,
+    "x2": 50.35,
+    "y2": 14.8
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 9.875,
+    "y1": 3.375,
+    "x2": 9.925,
+    "y2": 3.35
+   },
+   {
+    "net": "USB_D_N",
+    "layer": "Top Layer",
+    "w": 0.15,
+    "x1": 25.65,
+    "y1": 15.3,
+    "x2": 26.075,
+    "y2": 15.3
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 53.9,
+    "y1": 21.4,
+    "x2": 55.0,
+    "y2": 21.6
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 23.1,
+    "y1": 10.9,
+    "x2": 23.8,
+    "y2": 10.9
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 9.375,
+    "y1": 3.875,
+    "x2": 9.875,
+    "y2": 3.375
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.35,
+    "y1": 12.15,
+    "x2": 50.65,
+    "y2": 11.15
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 21.05,
+    "y1": 8.85,
+    "x2": 23.1,
+    "y2": 10.9
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 9.35,
+    "y1": 3.875,
+    "x2": 9.375,
+    "y2": 3.875
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 55.0,
+    "y1": 21.6,
+    "x2": 55.4,
+    "y2": 20.9
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 20.15,
+    "y1": 8.65,
+    "x2": 21.05,
+    "y2": 8.85
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.15,
+    "y1": 4.2,
+    "x2": 9.35,
+    "y2": 3.875
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 50.4001,
+    "y1": 11.4,
+    "x2": 50.65,
+    "y2": 11.15
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 55.4,
+    "y1": 20.9,
+    "x2": 56.4,
+    "y2": 19.9
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.2,
+    "y1": 7.7,
+    "x2": 20.15,
+    "y2": 8.65
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.125,
+    "y1": 4.225,
+    "x2": 6.15,
+    "y2": 4.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 56.4,
+    "y1": 19.9,
+    "x2": 56.6,
+    "y2": 19.9
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 19.2,
+    "y1": 7.1,
+    "x2": 19.2,
+    "y2": 7.7
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.1,
+    "y1": 4.225,
+    "x2": 6.125,
+    "y2": 4.225
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 18.95,
+    "y1": 2.8,
+    "x2": 19.2,
+    "y2": 7.1
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.075,
+    "y1": 4.25,
+    "x2": 6.1,
+    "y2": 4.225
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 56.6,
+    "y1": 19.9,
+    "x2": 57.1,
+    "y2": 19.9
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 6.05,
+    "y1": 4.25,
+    "x2": 6.075,
+    "y2": 4.25
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 57.1,
+    "y1": 19.9,
+    "x2": 57.4,
+    "y2": 19.6
+   },
+   {
+    "net": "CHAN23",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 18.95,
+    "y1": 2.8,
+    "x2": 19.05,
+    "y2": 1.27
+   },
+   {
+    "net": "VBATT",
+    "layer": "Bottom Layer",
+    "w": 0.4,
+    "x1": 5.95,
+    "y1": 4.35,
+    "x2": 6.05,
+    "y2": 4.25
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 57.4,
+    "y1": 19.6,
+    "x2": 57.7,
+    "y2": 18.6
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 57.7,
+    "y1": 18.6,
+    "x2": 59.2,
+    "y2": 17.1
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 59.2,
+    "y1": 17.1,
+    "x2": 59.5,
+    "y2": 17.1
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 59.5,
+    "y1": 17.1,
+    "x2": 59.9,
+    "y2": 16.7
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 59.9,
+    "y1": 16.7,
+    "x2": 60.5,
+    "y2": 14.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 60.4,
+    "y1": 13.1,
+    "x2": 60.5,
+    "y2": 14.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 60.4,
+    "y1": 10.2,
+    "x2": 60.4,
+    "y2": 13.1
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 60.4,
+    "y1": 9.1,
+    "x2": 60.4,
+    "y2": 10.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 60.1,
+    "y1": 8.8,
+    "x2": 60.4,
+    "y2": 9.1
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 60.1,
+    "y1": 8.0,
+    "x2": 60.1,
+    "y2": 8.8
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 58.4,
+    "y1": 6.3,
+    "x2": 60.1,
+    "y2": 8.0
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 58.0,
+    "y1": 5.8,
+    "x2": 58.4,
+    "y2": 6.3
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 55.9,
+    "y1": 3.7,
+    "x2": 58.0,
+    "y2": 5.8
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 54.0,
+    "y1": 3.7,
+    "x2": 55.9,
+    "y2": 3.7
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 54.0,
+    "y1": 3.7,
+    "x2": 54.2,
+    "y2": 4.0
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 54.2,
+    "y1": 4.0,
+    "x2": 54.2,
+    "y2": 4.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 54.0,
+    "y1": 4.4,
+    "x2": 54.2,
+    "y2": 4.2
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 53.4,
+    "y1": 4.5,
+    "x2": 54.0,
+    "y2": 4.4
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 51.9,
+    "y1": 5.4,
+    "x2": 53.4,
+    "y2": 4.5
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L4-SIG",
+    "w": 0.0762,
+    "x1": 49.6,
+    "y1": 7.5,
+    "x2": 51.9,
+    "y2": 5.4
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 49.6,
+    "y1": 7.5,
+    "x2": 49.8,
+    "y2": 7.9
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 49.8,
+    "y1": 7.9,
+    "x2": 49.825,
+    "y2": 7.9
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 49.825,
+    "y1": 7.9,
+    "x2": 50.425,
+    "y2": 8.5
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.425,
+    "y1": 8.5,
+    "x2": 50.45,
+    "y2": 8.55
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.45,
+    "y1": 8.55,
+    "x2": 50.575,
+    "y2": 9.225
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.575,
+    "y1": 9.225,
+    "x2": 50.575,
+    "y2": 9.25
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.575,
+    "y1": 9.25,
+    "x2": 50.6,
+    "y2": 9.275
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.6,
+    "y1": 9.275,
+    "x2": 50.6,
+    "y2": 9.475
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.575,
+    "y1": 9.5,
+    "x2": 50.6,
+    "y2": 9.475
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.575,
+    "y1": 9.5,
+    "x2": 50.575,
+    "y2": 9.525
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.45,
+    "y1": 9.65,
+    "x2": 50.575,
+    "y2": 9.525
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.4,
+    "y1": 9.675,
+    "x2": 50.45,
+    "y2": 9.65
+   },
+   {
+    "net": "LED0_R",
+    "layer": "L3-SIG",
+    "w": 0.0762,
+    "x1": 50.025,
+    "y1": 9.825,
+    "x2": 50.4,
+    "y2": 9.675
+   },
+   {
+    "net": "LED0_R",
+    "layer": "Top Layer",
+    "w": 0.0762,
+    "x1": 49.975,
+    "y1": 9.875,
+    "x2": 50.025,
+    "y2": 9.825
+   }
+  ],
+  "vias": [
+   {
+    "net": "UART_FT_RTS#",
+    "x": 36.65,
+    "y": 19.275,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 36.65,
+    "y": 19.275,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "GND",
+    "x": 28.825,
+    "y": 20.875,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 37.0,
+    "y": 6.65,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 37.0,
+    "y": 6.65,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "VCC3V3",
+    "x": 35.575,
+    "y": 19.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "VCC3V3",
+    "x": 35.575,
+    "y": 19.6,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "VCC3V3",
+    "x": 35.575,
+    "y": 19.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "VCC3V3",
+    "x": 35.575,
+    "y": 19.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 31.675,
+    "y": 20.85,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "GND",
+    "x": 29.675,
+    "y": 21.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "GND",
+    "x": 29.675,
+    "y": 21.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "GND",
+    "x": 29.675,
+    "y": 21.7,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "GND",
+    "x": 29.675,
+    "y": 21.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN7",
+    "x": 37.5,
+    "y": 21.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN7",
+    "x": 37.5,
+    "y": 21.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 42.9,
+    "y": 1.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 42.9,
+    "y": 1.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 42.9,
+    "y": 1.0,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 42.9,
+    "y": 1.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 42.9,
+    "y": 1.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "VBATT",
+    "x": 17.0,
+    "y": 5.425,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN19",
+    "x": 23.825,
+    "y": 4.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN10",
+    "x": 21.25,
+    "y": 22.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN10",
+    "x": 21.25,
+    "y": 22.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "D3",
+    "x": 43.825,
+    "y": 4.4,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 27.0,
+    "y": 18.6,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 41.15,
+    "y": 6.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 41.15,
+    "y": 6.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 36.3,
+    "y": 7.1,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 38.3,
+    "y": 24.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 38.3,
+    "y": 24.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "FPGA-TCK",
+    "x": 38.3,
+    "y": 24.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "FPGA-TCK",
+    "x": 38.3,
+    "y": 24.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN7",
+    "x": 39.95,
+    "y": 19.0,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "TDI",
+    "x": 38.3,
+    "y": 0.9,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 42.4,
+    "y": 17.25,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 42.4,
+    "y": 17.25,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "N$BTN",
+    "x": 23.725,
+    "y": 16.85,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 47.9,
+    "y": 2.0,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 45.2,
+    "y": 6.9,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN13",
+    "x": 53.075,
+    "y": 20.15,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 43.55,
+    "y": 16.45,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 22.7,
+    "y": 1.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 22.7,
+    "y": 1.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 49.0,
+    "y": 4.3,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 33.85,
+    "y": 10.8,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 33.85,
+    "y": 10.8,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 33.85,
+    "y": 10.8,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 44.5,
+    "y": 16.45,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "TDI",
+    "x": 43.4,
+    "y": 1.0,
+    "size": 0.35,
+    "hole": 0.2,
+    "span": [
+     "Top Layer",
+     "L2-GND",
+     "L3-SIG",
+     "L4-SIG",
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 41.0,
+    "y": 23.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 41.0,
+    "y": 23.7,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 49.0,
+    "y": 4.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN25",
+    "x": 49.0,
+    "y": 4.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 47.45,
+    "y": 7.0,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "CHAN13",
+    "x": 51.525,
+    "y": 12.825,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN13",
+    "x": 51.525,
+    "y": 12.825,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 42.3,
+    "y": 22.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 42.3,
+    "y": 22.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "FPGA-TCK",
+    "x": 55.4,
+    "y": 20.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "FPGA-TCK",
+    "x": 55.4,
+    "y": 20.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 48.15,
+    "y": 7.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 48.15,
+    "y": 7.0,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 31.6,
+    "y": 11.05,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 45.65,
+    "y": 16.15,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 45.9,
+    "y": 22.8,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 45.9,
+    "y": 22.8,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 45.9,
+    "y": 22.8,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 29.0,
+    "y": 11.85,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 29.0,
+    "y": 11.85,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 53.9,
+    "y": 21.4,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 53.9,
+    "y": 21.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 53.9,
+    "y": 21.4,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 23.8,
+    "y": 10.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L5-VCC3V3",
+     "Bottom Layer"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 23.8,
+    "y": 10.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L4-SIG",
+     "L5-VCC3V3"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 50.35,
+    "y": 12.15,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 55.0,
+    "y": 21.6,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 55.0,
+    "y": 21.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 55.0,
+    "y": 21.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 50.65,
+    "y": 11.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "UART_FT_RTS#",
+    "x": 50.65,
+    "y": 11.15,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 56.6,
+    "y": 19.9,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 56.6,
+    "y": 19.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 56.6,
+    "y": 19.9,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "CHAN23",
+    "x": 18.95,
+    "y": 2.8,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 57.7,
+    "y": 18.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 57.7,
+    "y": 18.6,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 60.4,
+    "y": 13.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 60.4,
+    "y": 13.1,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 60.4,
+    "y": 10.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 60.4,
+    "y": 10.2,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 60.1,
+    "y": 8.8,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 60.1,
+    "y": 8.8,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 58.4,
+    "y": 6.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 58.4,
+    "y": 6.3,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 54.0,
+    "y": 3.7,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 49.6,
+    "y": 7.5,
+    "size": 0.27,
+    "hole": 0.15,
+    "span": [
+     "L3-SIG",
+     "L4-SIG"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 50.025,
+    "y": 9.825,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "Top Layer",
+     "L2-GND"
+    ]
+   },
+   {
+    "net": "LED0_R",
+    "x": 50.025,
+    "y": 9.825,
+    "size": 0.3,
+    "hole": 0.15,
+    "span": [
+     "L2-GND",
+     "L3-SIG"
+    ]
+   }
+  ]
+ }
+}
