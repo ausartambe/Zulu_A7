@@ -1,0 +1,24 @@
+indep_check final: PASS
+compose: pads 902, tracks 5677 -> 5696 (-5 +24), vias 2076 -> 2074 (-6 +4)
+clearance: 32 new/moved items, min 0.1269; < 0.10: 0; < 0.09: 0
+   0.1269  via FT-RXTX-LED (31.9000,21.9000) 0.27/0.15 L3-SIG..L4-SIG  <->  track CHAN9 L4-SIG w0.0762 (30.8500,22.2000)-(39.4000,22.2000)
+   0.1338  track FT-RXTX-LED L3-SIG w0.0762 (34.7900,20.3600)-(34.0500,21.1000)  <->  track LED2 L3-SIG w0.0762 (34.6500,20.1500)-(37.1500,20.1500)
+   0.1338  track FT-RXTX-LED L3-SIG w0.0762 (36.3600,20.3600)-(34.7900,20.3600)  <->  track LED2 L3-SIG w0.0762 (34.6500,20.1500)-(37.1500,20.1500)
+   0.1338  track FT-RXTX-LED L3-SIG w0.0762 (36.4500,20.4500)-(36.3600,20.3600)  <->  track LED2 L3-SIG w0.0762 (34.6500,20.1500)-(37.1500,20.1500)
+   0.1369  track FT-RXTX-LED L3-SIG w0.0762 (36.1000,19.6000)-(36.9000,19.6000)  <->  via UART_FT_RTS# (36.6500,19.2750) 0.30/0.15 L2-GND..L3-SIG
+   0.1469  track FT-RXTX-LED L3-SIG w0.0762 (31.3800,22.4200)-(29.1000,22.4200)  <->  via CHAN11 (29.3500,22.1000) 0.27/0.15 L3-SIG..L4-SIG
+connect: FT-RXTX-LED 1 island(s) (U2-54/55 + LD6-K together: True), NetLD6_A 1 island(s), R136-1 -> L5 plane: True, hanging new ends 0
+edge: new / moved copper min 2.9419 from the outline (rule 0.40)
+usb: pair pads/tracks/vias identical: True; P 14.7263 N 14.7263; new L2 vias (land gap, antipad gap at 0.09): [('via FT-RXTX-LED (28.6751,20.5250) 0.30/0.15 Top Layer..L2-GND', 0.45, 0.36), ('via FT-RXTX-LED (28.6751,20.5250) 0.30/0.15 L2-GND..L3-SIG', 0.45, 0.36)]; moved Top pads to the pair: [('R136-2', 1.345), ('R136-1', 1.345), ('LD6-K', 0.15), ('LD6-A', 0.15)]
+vias: added {'L3-SIG..L4-SIG 0.27/0.15': 2, 'Top Layer..L2-GND 0.30/0.15': 1, 'L2-GND..L3-SIG 0.30/0.15': 1}; through added 0; lasers 1337 -> 1334 (expect), buried 415 -> 416, through 324 -> 324
+   per laser pair: {'laser L2-GND..L3-SIG': 316, 'laser L4-SIG..L5-VCC3V3': 319, 'laser L5-VCC3V3..Bottom Layer': 337, 'laser Top Layer..L2-GND': 362}
+   holes: shared-layer min [(0.372, 'via FT-RXTX-LED (31.9000,21.9000) 0.27/0.15 L3-SIG..L4-SIG', 'via N$BTN (31.4000,21.7500) 0.30/0.15 L4-SIG..L5-VCC3V3')]; disjoint < 0.24: []; microvia in SMD pad (inside margin): [('via FT-RXTX-LED (28.6751,20.5250) 0.30/0.15 Top Layer..L2-GND', 'LD6-K', 0.3)]
+mask: vias tented (SolderMaskExpansion_Vias); mover openings: R136-2 SolderMaskExpansion e0.050, R136-1 SolderMaskExpansion e0.050, LD6-K SolderMaskExpansion_LD6 e0.000, LD6-A SolderMaskExpansion_LD6 e0.000; min web 0.1250; merged []
+   R136-2 Top: [(0.2, 'R136-1', 0.05), (0.245, 'LD6-A', 0.0), (0.4906, 'LD6-K', 0.0)]
+   R136-1 Top: [(0.2, 'R136-2', 0.05), (0.245, 'LD6-A', 0.0)]
+   LD6-K Top: [(0.4906, 'R136-2', 0.05)]
+   LD6-A Top: [(0.125, 'C155-1', 0.05), (0.245, 'R136-1', 0.05), (0.245, 'R136-2', 0.05)]
+body: LD6 Top nearest [(0.345, 'R136'), (0.5892, 'X1')]; R136 Top nearest [(0.345, 'LD6'), (1.1167, 'C155')]
+   X1 mech body -> LD6 pads 0.1557, LD6 max body -> X1 mech body 0.5293; datasheet shell -> LD6 pads 0.1970 / body 0.6227; mated plug overmold (y >= 26.1085, off-board) -> LD6 body 5.1835
+silk: dot (28.6750, 21.4750): copper (0.3, 'LD6-K'), opening (0.3, 'LD6-K'), silk (1.1036, 'text C7'), bodies (0.35, 'LD6'); K nearest True, lead 0.4250
+      label (24.0700, 20.9200) ink [23.995, 20.845, 26.2786, 21.795]: copper (0.3463, 'LD6-A'), opening (0.3463, 'LD6-A'), silk (0.319, 'text C7'), bodies (0.445, 'C155'), to the LD6 body 0.7964

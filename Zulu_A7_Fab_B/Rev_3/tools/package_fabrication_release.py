@@ -83,6 +83,12 @@ had been edited outside Altium), so a parameters-only ECO (4 values) was execute
 5482fda2, SHA-256 B537F7F9...555C; copper, mask, silk and drills unchanged (route_model identical, every primitive
 stream identical as a set); DRC 06:07:26 0/0 (32 rules); Gerbers 06:08:39, NC drill 06:09:07 (G85), content identical
 to the 04:49/04:50 export. tools/param_sync_gate.py now runs first in main().
+LD6 MOVE (2026-12-10 evening, tools/route/rev3/ld6/APPLY.md): LD6 (35.50, 19.97) rot 180 -> (27.875, 20.525) rot 0
+west of X1, R136 -> (27.30, 21.42), local re-route (5 tracks + 6 vias out, 24 tracks + 4 vias in). Board saved
+17:08:55, laser vias verified (1334): MD5 8201ef14, SHA-256 88D9BDB3...BC4F; DRC 17:10:24 0/0 (32 rules,
+docs/drc_rev3_ld6.drc); Gerbers 17:12:35, NC drill 17:13:14 (G85). Drills from its DRR and tools/fab_facts.json:
+TXT unchanged (T02 324, T04 2, T05 58), TX3 415 -> 416, TX6 363 -> 362, TX7 317 -> 316, TX9 320 -> 319, TX10 337
+unchanged; microvias 1337 -> 1334.
 """
 
 import argparse
@@ -139,8 +145,10 @@ def names_order(data):
 # dots, the earlier 2026-11-20 release: SHA-256 0E5D64CE9B6596E442BBEAF72FC2C6AA30F55D9187B764ED43418729873FA074, MD5
 # 5fea13046ef71090519f5d357c1d96e5; 2026-11-11 release board: SHA-256
 # D77DE904DF044841C4E7B6727630BF219601B3013EDB0ED3DE31465C5D03B472, MD5 330237878e325c882fca3f689b55ec0c)
-EXPECTED_PCB_SHA256 = "B537F7F9B7D1311AB73C3611332DF82A1C52009DBFF457D5839D9B434033555C"
-EXPECTED_PCB_MD5 = "5482fda227a01d7fcce53c3bcf4cffd1"
+# (2026-12-10 06:05:33 parameter-ECO board, before the LD6 move: SHA-256
+# B537F7F9B7D1311AB73C3611332DF82A1C52009DBFF457D5839D9B434033555C, MD5 5482fda227a01d7fcce53c3bcf4cffd1)
+EXPECTED_PCB_SHA256 = "88D9BDB34F5645A1561AC37CCCB0FFA9B0CF59928D541E4DD58C10844B71BC4F"
+EXPECTED_PCB_MD5 = "8201ef149ca2da2dc0ea7814ab25f9a1"
 BASE = "zulu_a7_fab_b"
 OUTLINE = (0.0, 0.0, 69.85, 25.40)  # GM profile, mm
 GERBER_EXTENSIONS = [
@@ -171,12 +179,14 @@ ROUND_DRILL_EXTENSIONS = ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]
 # 328 -> 327, TX3 407 -> 409, TX6 355 -> 356, TX7 313 -> 314, TX9 316 -> 318, TX10 333 -> 335.
 # 2026-12-10 Fab B Rev 3 (docs/rev3_layout.md), from its zulu_a7_fab_b.DRR (04:50) and tools/fab_facts.json: TXT T02
 # 327 -> 324, TX3 409 -> 415, TX6 356 -> 363, TX7 314 -> 317, TX9 318 -> 320, TX10 335 -> 337.
+# 2026-12-10 LD6 move (tools/route/rev3/ld6/APPLY.md), from its zulu_a7_fab_b.DRR (17:13) and tools/fab_facts.json:
+# TXT unchanged, TX3 415 -> 416, TX6 363 -> 362, TX7 317 -> 316, TX9 320 -> 319, TX10 337 unchanged.
 EXPECTED_ROUND_DRILLS = {
     "TXT": {"02": 324, "04": 2, "05": 58},
-    "TX3": {"01": 415},
-    "TX6": {"01": 363},
-    "TX7": {"01": 317},
-    "TX9": {"01": 320},
+    "TX3": {"01": 416},
+    "TX6": {"01": 362},
+    "TX7": {"01": 316},
+    "TX9": {"01": 319},
     "TX10": {"01": 337},
 }
 EXPECTED_TOOL_SIZES = {
@@ -187,12 +197,13 @@ EXPECTED_TOOL_SIZES = {
     "TX9": {"01": 0.15},
     "TX10": {"01": 0.15},
 }
-# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (Rev 3 2026-12-10: 363 + 317 + 320 + 337 = 1337;
+# TX6 + TX7 + TX9 + TX10; the DRR's "MicroVia Totals" must agree (Rev 3 LD6 move 2026-12-10: 362 + 316 + 319 +
+# 337 = 1334; first Rev 3 issue 2026-12-10: 363 + 317 + 320 + 337 = 1337;
 # Rev 2 2026-12-07: 356 + 314 + 318 + 335 = 1323; 2026-12-03: 355 + 313 + 316 + 333 = 1317; 2026-11-28:
 # 350 + 312 + 315 + 332 = 1309; 2026-11-20:
 # 344 + 307 + 312 + 330 = 1293).
 # (2026-11-11 release: 321 + 307 + 281 + 295 = 1204; Rev 1: 1161)
-EXPECTED_MICROVIA_TOTAL = 1337
+EXPECTED_MICROVIA_TOTAL = 1334
 # The .LDP maps the same seven drill files to the same layers on every Fab B and no-PMOD export,
 # so do EXPECTED_ENTRIES and the extensions.
 EXPECTED_LAYER_MAP = {

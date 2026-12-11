@@ -3,7 +3,7 @@
 Owner's request: "make a fab b Rev_3 revision where X1 is between x2 header pin 9 and 10, and X4 is between x2 header
 pin 29 and 30? X2 header pins gaps will have to updated on the schematics". Decisions taken with the owner:
 
-- LD6 goes right of X1, by U2.
+- LD6 goes right of X1, by U2. **Changed the same evening:** LD6 moved left (west) of X1; U2 stays (see "LD6 move").
 - The top silkscreen title is "ZULU A7"; "REV 2.6" goes on the bottom silkscreen.
 - X2 ships loose as 2x PRPC009SAAN-RC + 2x PRPC011SAAN-RC (9 + 11 per row). Rev 2 used 4x PRPC010SAAN-RC.
 - Scope: through the PCBWay release. Nothing is committed without the owner's yes.
@@ -21,14 +21,14 @@ Rev 3 started as a copy of Rev 2 at the 2026-12-07 release board (md5 `e7c1957d`
 | X1 micro-USB | (30.48, 21.2585) | (33.02, 21.2585), +2.54 mm, the Fab B Rev 1 position |
 | X1 slots MS1/MS2 | (26.9799 / 33.9801, 23.9585) | (29.5199 / 36.5201, 23.9585) |
 | X4 battery header | (31.39, 4.90) | (33.39, 4.90), +2.00 mm |
-| LD6 (Top) | (35.20, 20.40) r180 | (35.50, 19.97) r180 |
-| R136 (Top) | (36.00, 19.05) r90 | (35.60, 19.10) r0 |
+| LD6 (Top) | (35.20, 20.40) r180 | (35.50, 19.97) r180; LD6 move: **(27.875, 20.525) r0**, west of X1 |
+| R136 (Top) | (36.00, 19.05) r90 | (35.60, 19.10) r0; LD6 move: **(27.30, 21.42) r0** |
 | R84 (Bottom) | (30.85, 20.85) r0 | (32.15, 20.15) r180 |
 | R86 (Bottom) | (30.85, 22.05) r0 | (31.75, 22.95) r270 |
 | Top title | "ZULU A7 2.2" at (37.70, 3.77) | "ZULU A7" at (38.00, 3.77) |
 | Bottom silk | none | "REV 2.6", mirrored, anchor (57.30, 15.90) |
 | Mask | board 0.05 mm everywhere but U1/U2/X3/vias | plus SolderMaskExpansion_LD6 and _R84 = 0 mm (1:1) |
-| Vias | 2,059 (327 through, 1,323 laser) | 2,076 (324 through, 1,337 laser) |
+| Vias | 2,059 (327 through, 1,323 laser) | 2,076 (324 through, 1,337 laser); LD6 move: **2,074 (324 through, 1,334 laser)** |
 | USB_D_P / USB_D_N | 12.186 mm each | 14.726 mm each (+2.54 mm with X1), same 0.15/0.15 on Top, no vias |
 
 No part was added or removed. Every X2 pad keeps its net, so the pin-to-net map and the FPGA constraints do not
@@ -129,6 +129,10 @@ first build; superseded by the parameter ECO below, which changed no copper). Ch
 (`docs/drc_rev3_fix1.drc`).
 
 ## Release (2026-12-10)
+
+**Superseded the same evening** by the LD6 re-issue (section "LD6 move" below: board 8201ef14, fab zip
+`CFB9E7E8`, asm zip `662696CA`). This section and the next describe the morning release (board 5482fda2); its files
+are in `backups/rev3_eco_release_2026-12-10/`.
 
 The release was built twice on 2026-12-10. The first build (04:49-05:01, board 491e5e8d) is kept in
 `backups/rev3_first_build_2026-12-10/` and was never sent. The independent review then found the PcbDoc's X2/X4
@@ -286,10 +290,108 @@ schematic/gate, assembly/docs), all `ok`. Nothing above nit was found. The confi
 
 The documentation nits were fixed. The rest are open below.
 
+## LD6 move (2026-12-10 evening)
+
+**Request.** The owner asked whether U2 could move east, to sit centred between X4 and X1, and suggested LD6 move to
+the left of X1. Verdict given: moving U2 means re-routing the whole FT2232H fan-out (its east corridor to U1 would
+close to about 0.3 mm) for a purely cosmetic gain; LD6 fits west of X1. Owner: **"LD6 only, keep U2."**
+
+**Plan.** Workflow `wf_cc9dc0ff-274`: three planners, judge chose **C** (`tools/route/rev3/ld6/DECISION.md`;
+`final/final_plan.json` md5 `39a5951b`), applied per `tools/route/rev3/ld6/APPLY.md`.
+
+- LD6 (35.50, 19.97) rot 180 -> **(27.875, 20.525) rot 0**, Top. K (FT-RXTX-LED) at (28.6751, 20.525), now EAST like
+  LD1-LD5; A (NetLD6_A) at (27.0749, 20.525).
+- R136 (35.60, 19.10) -> **(27.30, 21.42) rot 0**, Top.
+- Copper: 5 tracks + 6 vias out, 24 tracks + 4 vias in, nets FT-RXTX-LED / NetLD6_A / VCC3V3 only. FT runs on L3,
+  hops CHAN11 through two buried L3-L4 vias and enters LD6-K through a Top-L2 + L2-L3 stack in the pad (0.30 mm
+  inside it). R136-1 joins the VCC3V3 stack at (25.70, 20.575).
+- Silk: the "LD6" label to (24.07, 20.92), the cathode dot to (28.675, 21.475).
+- U2, the schematic and the netlist are unchanged.
+
+**Apply (Altium, PID 344 after the owner signed in again; the first instance had lost its licence and could open no
+document).** Backups `backups/zulu_a7_fab_b.PcbDoc.pre-ld6` (5482fda2) and `backups/fab_facts.json.rev3-5482fda2`.
+Scripts PlaceLD6L, CopperLD6 ("removed 5 tracks and 6 vias, placed 4 vias and 24 tracks", no missing net), SilkLD6,
+Repour All, RebuildConnLD6 (0 connection objects), CheckLD6 PASS. Saved 17:08:55 (`...PcbDoc.pre-microvia-ld6`,
+md5 ee485671), then `mark_microvias.py` marked the 2 new laser vias: **board md5 `8201ef149ca2da2dc0ea7814ab25f9a1`,
+SHA-256 `88D9BDB3...BC4F`**, `--verify` 1334. Reopened: CheckLD6 PASS again.
+
+**DRC 17:10:24: 0/0**, the same 32 rules, Component Clearance in batch (`docs/drc_rev3_ld6.drc`). The DRC left the
+document marked modified; it was closed **without saving**, so the released file is the verified one.
+
+**Checks on the saved board:**
+
+- route_model -> `tools/route/rev3/ld6/final/model_saved_ld6.json`; compare_saved **MATCH 902 / 5696 / 2074**;
+  prune_stubs 0 dead; route_conn 0 open.
+- `fix1/sliver.py`: 0 webs < 0.10 mm, 27 < 0.11, the same rows as before. LD6's 1:1 mask opening is still needed:
+  its tightest web is now **0.1251 mm to C155-1** (0.05 mm expansion would leave 0.075 mm).
+- release_body_gate PASS (0 fail, the same 15 X2 warnings); mating_gate PASS.
+- fab_facts against the morning release: through 324 (unchanged), Top-L2 363 -> 362, L2-L3 317 -> 316, L3-L4
+  buried 415 -> 416, L4-L5 320 -> 319, L5-Bot 337; total 2076 -> 2074; L2-L5 stacked sites 53 -> 52; HDI sites
+  901 -> 902; still no through via in an SMD pad; via_in_pad 151 (LD6-K entry moved).
+
+**Exports:** Gerbers 17:12:35, NC drill 17:13:14 (G85 ticked by hand). TXT, TX10 and SlotHoles are byte-identical
+to the morning export; TX3/TX6/TX7/TX9 changed by the via counts above. Schematic PDF 17:15 (the wizard reset after
+the Altium restart, so it was stepped through: Current Project, all 8 files, BOM/Open PDF/OutJob unticked); sheets
+1-7 pixel-identical, page 8 (PCB print) shows the new LD6/R136; md5 `2f008282`.
+
+**Release re-issued (same date 2026-12-10, same file names):**
+
+- Fabrication: `FAB_B_REV_3_PCBWAY_FABRICATION_RELEASE PASS`, 23 entries, SHA-256 **`CFB9E7E8...81C3`** (the last
+  of three same-content builds; the earlier A3137DE2 / BCD699F6 differ only in the FAB NOTES file time). Against the
+  morning zip: FAB NOTES, the four laser/buried drill files, DRR and the Gerbers differ. GBL/GBO/GBP/GBS/GM are
+  semantically identical (`cam_semantic_diff.py`): GBL by Altium D-code renumbering and draw order, the others only in
+  G04 comments and dates.
+- Assembly: `ASSEMBLY_RELEASE PASS`, SHA-256 **`662696CA...CC73`**. CPL: only the LD6 (27.8750, 20.5250, Top, 0) and
+  R136 (27.3000, 21.4200, Top, 0) rows. BOM: only the LED polarity texts. Notes: the PCB SHA-256 and the 0603 LED
+  paragraph (LD1-LD6 all K east, LD6 at X 28.68). Top drawing changed; bottom drawing byte-identical.
+- Illustrations re-rendered (`tools/route/illustration/base.json` = the LD6 model, `comps.json` re-read; previous
+  inputs in `backups/illustration_rev3_eco/`).
+
+**Tools changed** (pre-edit copies in `backups/rev3_eco_release_2026-12-10/tools/`):
+
+- `fab_notes.py`: the copper delta against Rev 2 is the Rev 3 plan and the LD6 plan composed
+  (`rev3_copper_delta()`: later removals cancel earlier additions and vice versa, via spans keyed by their two ends).
+  main() refuses unless it equals a direct diff of the Rev 2 release copper (`route/rev3/prep/base_cur.json`, md5
+  pinned) and the PcbDoc's own copper (`board_copper()`, via `fab_facts.read_board`): 138 tracks / 34 vias out,
+  143 tracks / 49 vias in, 24 nets. Via keys include land and hole size. The sliver model must carry the same copper. The sliver model is
+  the LD6 one. EQ 4 names each 1:1 opening's neighbour (LD6 by C155, R84 by X1).
+- `package_fabrication_release.py`: board hashes, drill table, microvias 1334.
+- `generate_jlcpcb_assembly.py`: no "LD6 turned 180 degrees" text left. LD0's note says it faces opposite to
+  LD1-LD6. `led_polarity_notes()` refuses unless LD1-LD6 all have K east and LD0's cathode column (pads 2/4/6) is
+  west. The BOM says "All 0603 LEDs (LD1-LD6) face the same way; LD0, the RGB LED, faces the other way".
+  `led_k_text()` groups cathode columns. EAST/WEST need the columns at least 0.10 mm apart in x (`LED_SIDE_TOL`), so a
+  part turned 90/270 is refused too, and main() runs this gate before any output file is opened.
+- `board_illustration.py`: RELEASED_MD5.
+- Negative tests (scratch): a dropped or shifted plan object makes the copper check refuse; a flipped LD0 or LD6
+  makes the generator refuse.
+
+**Independent review.** Workflow `wf_dd6ee311-5fb`, four lenses (layout, CAM, assembly, tools), each finding
+checked by an adversarial verifier. No blocker or major finding. The layout lens independently confirmed the copper
+delta, nets, polarity, clearances (min 0.1269 mm, new buried via to CHAN9 on L4), copper to edge 2.94 mm, the K-pad
+stack, mask webs and the CAM diff.
+
+| Finding | Verdict | Action |
+|---|---|---|
+| BOM LD1-LD6 rows said "All LEDs face the same way" while LD0's row says it faces the other way | minor, confirmed | Text scoped to the 0603 LEDs, LD0 named |
+| The new LD0 guard checked only LD1-LD6, not LD0's own west side | minor, confirmed | LD0's cathode column now checked too |
+| The fab_notes via-total check could not catch a wrong composition; through-via spans keyed two ways; a re-added object refused instead of cancelling | nit (verified) | Direct-diff check, span keys normalised, re-adds cancel |
+| Release record still described the morning release | minor, confirmed | This section and the "Superseded" line |
+| The Windows user path in the LDP header (fab zip) and DRC reports | pre-existing | Unchanged; the same path is already on origin/master (owner's earlier call) |
+| "LD6" label: the "6" covers 0.024 mm of the USB5V0 through-via drill, the "D" a GND microvia | nit | **Accepted.** Every through via is plugged and capped, every microvia filled (FAB NOTES); 25 other through vias already sit under top silk. On any later re-issue move the label 0.10 mm down, to (24.07, 20.82) |
+| Top drawing: X1's pad-extent box crosses the east 0.2 mm of LD6's K pad | nit | **Accepted.** The bodies clear by about 0.6 mm (body gate PASS); the red cathode bar is clear of the box |
+| Backup's "previous exports" folder holds the LD6 DRC report | nit | `backups/rev3_eco_release_2026-12-10/NOTE.txt` says so; the morning release's report is `docs/drc_rev3_eco.drc`, this re-issue's `docs/drc_rev3_ld6.drc` |
+| "Two packages share every file name" | refuted | Same-day re-issue; the morning files are in the backup |
+
+**Fix check.** Workflow `wf_c61a1ac2-1de`, two adversarial verifiers (tools, record): both ok. Their remaining
+points were fixed: the LED gate ran after the BOM file was opened (a refusal would have left a header-only BOM) and
+let LD0 turned 90/270 pass; via keys lacked land/hole; the copper check's "after" side was the model, not the
+PcbDoc; three record wording nits. Re-run: FAB NOTES, BOM, CPL and assembly notes byte-identical; negative tests
+(LD0 turned 90 and 180, LD6 turned 90, a via land changed in the plan) all refuse.
+
 ## Not done / open
 
-- **Committed on master 2026-12-10, not pushed.** The repository is public, and the order number must
-  stay out of every file.
+- **The morning release is committed on master (e109edb), not pushed. The LD6 move is NOT committed yet.** The
+  repository is public, and the order number must stay out of every file.
 - The Wurth 11-pin second source 61301111121 in `tools/bom_audit.py` is unverified and marked "verify before
   ordering". The 9-pin 61300911121 was found.
 - `tools/FabB_SyncBodies.pas` is the Rev 2 sync script. It refuses on Rev 3 because the moved parts fail its

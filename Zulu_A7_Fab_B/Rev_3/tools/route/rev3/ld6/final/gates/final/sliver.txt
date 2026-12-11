@@ -1,0 +1,32 @@
+sliver rule 0.1000; current: 27 webs < 0.11 (0 < rule), result: 27 < 0.11 (0 < rule); overlaps 12 / 12
+  RESULT 0.1000 Bottom U8-6       PWR_FB1        C148-1     GND
+  RESULT 0.1000 Bottom U8-7       PWR_FB3        C148-1     GND
+  RESULT 0.1000 Bottom U8-8       PWR_VC3        C148-1     GND
+  RESULT 0.1000 Bottom C167-2     VU             C148-1     GND
+  RESULT 0.1000 Bottom L8-1       PWR_SW         C147-1     GND
+  RESULT 0.1000 Bottom L8-2       VU             C147-2     VU
+  RESULT 0.1000 Bottom L9-1       PWR_SW1        L8-1       PWR_SW
+  RESULT 0.1000 Bottom L9-2       PWR_FB1        C168-2     PWR_FB1
+  RESULT 0.1000 Bottom R117-1     PWR_VC3        C148-2     VU
+  RESULT 0.1000 Bottom R117-2     PWR_VC3_RC     C148-2     VU
+  RESULT 0.1000 Bottom R114-1     PWR_FB2        C163-1     VCC1V8
+  RESULT 0.1000 Bottom R117-1     PWR_VC3        C164-2     PWR_VC3
+  RESULT 0.1000 Bottom U7-1       VU             C149-2     VU
+  RESULT 0.1000 Bottom L8-2       VU             C150-1     GND
+  RESULT 0.1000 Bottom L8-2       VU             C150-2     USB5V0
+  RESULT 0.1000 Bottom R113-1     VCC1V8         L2-1       PWR_SW2
+  RESULT 0.1000 Bottom R113-2     PWR_FB2        L2-1       PWR_SW2
+  RESULT 0.1002 Bottom R24-1      CLK-12M-SHARED R1-2       RST#
+  RESULT 0.1035 Top    R132-1     SDRAM-D13      R131-1     SDRAM-D12
+  RESULT 0.1061 Bottom U8-23      VBATT          U8-22      
+  RESULT 0.1061 Bottom U8-15      PWR_PGOODALL   U8-14      PWR_SWCD3
+  RESULT 0.1061 Bottom U8-28      VU             U8-1       VU
+  RESULT 0.1061 Bottom U8-9       PWR_SWAB3      U8-8       PWR_VC3
+  RESULT 0.1099 Bottom C147-2     VU             C78-2      VU
+  RESULT 0.1099 Bottom C148-2     VU             C80-1      GND
+  RESULT 0.1099 Bottom C148-2     VU             C80-2      VCC3V3
+  RESULT 0.1100 Bottom L9-1       PWR_SW1        R103-1     PWR_CLPROG
+  mover {'pad': 'R136-2', 'net': 'NetLD6_A', 'side': 'Top', 'e': 0.05, 'rule': 'SolderMaskExpansion', 'nearest_webs': [(0.2, 'R136-1'), (0.245, 'LD6-A'), (0.4907, 'LD6-K')], 'merged_with': []}
+  mover {'pad': 'R136-1', 'net': 'VCC3V3', 'side': 'Top', 'e': 0.05, 'rule': 'SolderMaskExpansion', 'nearest_webs': [(0.2, 'R136-2'), (0.245, 'LD6-A'), (0.8264, 'C155-1')], 'merged_with': []}
+  mover {'pad': 'LD6-K', 'net': 'FT-RXTX-LED', 'side': 'Top', 'e': 0.0, 'rule': 'SolderMaskExpansion_LD6', 'nearest_webs': [(0.4907, 'R136-2'), (0.6483, 'X1-MH1'), (0.69, 'U2-59')], 'merged_with': []}
+  mover {'pad': 'LD6-A', 'net': 'NetLD6_A', 'side': 'Top', 'e': 0.0, 'rule': 'SolderMaskExpansion_LD6', 'nearest_webs': [(0.1251, 'C155-1'), (0.245, 'R136-1'), (0.245, 'R136-2')], 'merged_with': []}

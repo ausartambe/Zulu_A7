@@ -163,6 +163,14 @@ and each outer dot on the nearest side of its outline that is clear of every oth
 clear keeps its side). validate() reads both PDFs back (drawing_clash_problems): no two words may overlap and no pin-1
 dot may touch another part's outline or a cathode bar (an outer dot: no outline, bar, pad, word or dot at all). The
 BOM, CPL and notes are unchanged; in the drawings only those labels and dots moved.
+
+LD6 MOVE (2026-12-10 evening, tools/route/rev3/ld6/APPLY.md): LD6 moved west of X1 to (27.875, 20.525) and is now rot
+0 like LD1-LD5 (pad K EAST), R136 to (27.30, 21.42). The 'LD6 turned 180 degrees' texts are gone: the BOM note of the
+0603 LEDs comes from led_polarity_notes() as before (now "All 0603 LEDs (LD1-LD6) face the same way; LD0, the RGB LED,
+faces the other way (see its line)"), its non-uniform wording no
+longer names LD6, and LD0's note says its cathodes face opposite to LD1-LD6, which led_polarity_notes() now enforces
+(LD0_OPPOSITE_SIDE). Dates stay 2026-12-10 (same-day re-issue; the earlier 2026-12-10 package is in
+backups/rev3_eco_release_2026-12-10/).
 """
 
 import argparse
@@ -687,7 +695,7 @@ PCBWAY_LINE_NOTES = {
     "19-337/R6GHBHC-A01/2T": (
         "Water-clear lens. Polarity: cathodes on the WEST side, the cathode-mark column (board footprint "
         "pads 2, 4, 6; datasheet Rev.4 numbers them 1, 2, 3, Rev.6 like the footprint); anodes on the east "
-        "side (opposite to LD1-LD5; LD6, turned 180 degrees, faces the same way as LD0). "
+        "side (opposite to the 0603 LEDs LD1-LD6, whose cathodes all face east). "
         "The drawing's red bar and the silkscreen dot mark the cathode column."
     ),
     "105017-0001": (
@@ -1087,11 +1095,26 @@ def board_vippo():
 
 
 def led_k_text(leds, refs):
-    """Fab B: 'X 23.00 mm' when the cathodes share one column, else 'LD1 K at X ..., LD2 K at X ...'."""
-    xs = {round(leds[ref][1], 2) for ref in refs}
-    if len(xs) == 1:
-        return f"X {xs.pop():.2f} mm"
-    return ", ".join(f"{ref} K at X {leds[ref][1]:.2f} mm" for ref in refs)
+    """Fab B: 'X 23.00 mm' when the cathodes share one column, else one entry per column,
+    'X 23.00 mm for LD1, LD2; X 28.68 mm for LD6' (2026-12-10 LD6 move: LD6 faces east too, in its own column)."""
+    cols = defaultdict(list)
+    for ref in refs:
+        cols[round(leds[ref][1], 2)].append(ref)
+    if len(cols) == 1:
+        return f"X {next(iter(cols)):.2f} mm"
+    return "; ".join(f"X {x:.2f} mm for {', '.join(rs)}" for x, rs in sorted(cols.items()))
+
+
+# LD0's BOM note (PCBWAY_LINE_NOTES, 19-337/R6GHBHC-A01/2T) and the assembly notes say its cathodes are on the WEST
+# side, opposite to LD1-LD6, whose pad K is EAST; led_polarity_notes() checks both halves against the board
+LD0_OPPOSITE_SIDE = "EAST"
+LED_SIDE_TOL = 0.10   # mm: K and A (or LD0's two pad columns) must be this far apart in x to count as EAST / WEST
+
+
+def led_span(leds):
+    """'LD1-LD6' for the A/K LEDs (led_polarity_notes() guarantees exactly LD1..LD6)."""
+    refs = sorted(leds, key=bom_audit.natkey)
+    return f"{refs[0]}-{refs[-1]}"
 
 
 def led_polarity_notes(geometry):
@@ -1100,8 +1123,26 @@ def led_polarity_notes(geometry):
     for ref, item in geometry.items():
         names = {pad["pad"]: pad for pad in item["pads"]}
         if set(names) == {"A", "K"}:
-            side = "EAST" if names["K"]["x"] > names["A"]["x"] else "WEST"
+            dx = names["K"]["x"] - names["A"]["x"]
+            side = "EAST" if dx > LED_SIDE_TOL else "WEST" if dx < -LED_SIDE_TOL else "NEITHER (turned 90/270)"
             notes[ref] = (side, names["K"]["x"], names["A"]["x"])
+    off = sorted(ref for ref, (side, _, _) in notes.items() if side != LD0_OPPOSITE_SIDE)
+    if sorted(notes, key=bom_audit.natkey) != ["LD%d" % n for n in range(1, 7)] or off:
+        raise SystemExit(f"LD0's note says LD1-LD6 all have pad K on the {LD0_OPPOSITE_SIDE} side; the board has "
+                         f"A/K LEDs {sorted(notes)} with {off} facing the other way")
+    # LD0 itself: its cathode column (LED_CATHODE_PADS, pads 2/4/6) must sit on the other side of pads 1/3/5
+    ld0 = geometry.get("LD0")
+    cath = LED_CATHODE_PADS.get(ld0["footprint"], ()) if ld0 else ()
+    kx = [pad["x"] for pad in ld0["pads"] if pad["pad"] in cath] if cath else []
+    ax = [pad["x"] for pad in ld0["pads"] if pad["pad"] not in cath] if cath else []
+    if not kx or not ax or ld0["layer"] != "Top":
+        raise SystemExit("LD0 is not a Top-side part with a known cathode column; its polarity note cannot be checked")
+    ld0_side = ("EAST" if min(kx) > max(ax) + LED_SIDE_TOL else "WEST" if max(kx) + LED_SIDE_TOL < min(ax)
+                else "NEITHER (columns not separated in x: turned 90/270?)")
+    want = {"EAST": "WEST", "WEST": "EAST"}[LD0_OPPOSITE_SIDE]
+    if ld0_side != want:
+        raise SystemExit(f"LD0's cathode column (pads {', '.join(cath)}) is {ld0_side}; its notes say {want}, "
+                         f"opposite to LD1-LD6")
     return notes
 
 
@@ -1170,8 +1211,9 @@ def pcbway_rows(rows, parts, geometry):
             where = led_k_text(leds, [ref for ref in refs if ref in leds])
             uniform = len({s for s, _, _ in leds.values()}) == 1
             note = (f"Polarity: cathode = pad K on the {side} side ({where}); anode = pad A. "
-                    + ("All LEDs face the same way." if uniform else
-                       "Not all LEDs face the same way (LD6 is turned 180 degrees): follow the drawing per designator."))
+                    + (f"All 0603 LEDs ({led_span(leds)}) face the same way; LD0, the RGB LED, faces the other way "
+                       "(see its line)." if uniform else
+                       "Not all LEDs face the same way: follow the drawing per designator."))
         out.append({
             "Designator": row["Designator"], "Qty": row["Qty per PCB"], "Manufacturer": row["Manufacturer"],
             "Mfg Part #": mpn, "Description / Value": description, "Package/Footprint": package, "Type": kind,
@@ -1458,8 +1500,8 @@ def write_notes_pcbway(parts, geometry, bom_rows):
     vias = u1_via_census(geometry)
     leds = led_polarity_notes(geometry)
     led_refs = ", ".join(sorted(leds, key=bom_audit.natkey))
-    # 2026-11-28 LED port: LD6 sits rotated 180 (cathode WEST) while LD1-LD5 face EAST, so the note lists one line per
-    # facing (as the Asar Feather generator does) instead of asserting that all 0603 LEDs face the same way.
+    # 2026-11-28 LED port: LD6 sat rotated 180 (cathode WEST) while LD1-LD5 faced EAST, so the note lists one line per
+    # facing (as the Asar Feather generator does); since the 2026-12-10 LD6 move all six face EAST (one line).
     led_groups = []
     for side in ("EAST", "WEST"):
         refs = sorted((r for r in leds if leds[r][0] == side), key=bom_audit.natkey)
@@ -2694,6 +2736,7 @@ def main():
         check_loose(parts, geometry)     # 2026-11-21: J1 and X2 are bought and shipped loose
     bom_rows = make_bom(parts, geometry)
     check_reflow_limits(bom_rows, geometry)
+    led_polarity_notes(geometry)   # LED / LD0 polarity gate (2026-12-10 LD6 move): refuse before any output is opened
 
     outputs = {
         "bom": write_bom(bom_rows, parts, geometry),

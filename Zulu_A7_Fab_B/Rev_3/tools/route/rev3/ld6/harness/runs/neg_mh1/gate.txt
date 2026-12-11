@@ -1,0 +1,45 @@
+gate_ld6 neg_mh1: FAIL
+PASS inputs            current 4fbc32e5, pcb 5482fda2, base_moved 63f40a88, twin 24e8d3bd (0+0 removed, 0+0 added)
+PASS placement         LD6 (30.5200, 21.2600) r90 TOP, R136 (29.5000, 21.3000) r270 BOTTOM; dot -> [30.495, 23.035] (placement.json agrees)
+PASS base_moved        only LD6/R136 pads may differ from CURRENT; moved: ['LD6-A', 'LD6-K', 'R136-1', 'R136-2']
+PASS route_check       official CLI, edge 0.30: violations: 0 | open connections after the plan: 3 on 3 nets | PASS
+PASS widthcheck        width violations 0 of 0 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+FAIL judge             drc {'unmoved_base': 31, 'base_moved': 37, 'result': 37, 'new_vs_unmoved': 6, 'fixed_vs_unmoved': 0}; drc_new 6, emit problems 0, open 3, through-in-SMD 0, dup t/v 23/0 (current 23/0)
+       problems: open 3 ['FT-RXTX-LED', 'NetLD6_A', 'VCC3V3']
+       problems: drc_new 6
+FAIL prune_stubs       9 tracks, 8 vias dead; open after prune: 3 {'NetLD6_A': 1, 'VCC3V3': 1, 'FT-RXTX-LED': 1}; in process dead 9/8; result == judge result: True
+       problems: dead copper: 9 tracks 8 vias
+FAIL route_conn        open connections 3 on 3 nets; in process 3 {'NetLD6_A': 1, 'VCC3V3': 1, 'FT-RXTX-LED': 1}
+PASS route_check_0.40  in process, edge 0.40, SDRAM-D rules: violations: 0 | open connections after the plan: 3 on 3 nets | PASS
+FAIL drc_sdram         exact DRC with SDRAM-D rules: current 31, result 37, new 6, fixed 0
+PASS ownership         removed 0 tracks + 0 vias, added 0 tracks + 0 vias on no net in 0 cluster(s); 0 problem(s)
+PASS via_types         new vias by type {}
+PASS edge_new          new / moved copper to the board edge: min 2.8899 (rule 0.40)
+FAIL copper_margin     4 moved/new items, min gap to other nets -0.1 (rule 0.09, aim 0.10): 6 below rule, 0 below aim
+       below_rule: ('LD6-K(FT-RXTX-LED)@30.520,22.060', -0.1, 'USB5V0 Top Layer w0.200 (28.225,22.200)-(31.375,22.175)', 0.09)
+       below_rule: ('LD6-K(FT-RXTX-LED)@30.520,22.060', -0.0381, 'CHAN10 Top Layer w0.076 (21.750,22.500)-(34.750,22.500)', 0.09)
+       below_rule: ('LD6-K(FT-RXTX-LED)@30.520,22.060', 0.0, 'X1-MH1(GND)@30.520,21.259', 0.09)
+       below_rule: ('LD6-A(NetLD6_A)@30.520,20.460', 0.0, 'X1-MH1(GND)@30.520,21.259', 0.09)
+       below_rule: ('LD6-A(NetLD6_A)@30.520,20.460', 0.0849, 'USB_D_P Top Layer w0.150 (26.388,19.850)-(30.588,19.850)', 0.09)
+       below_rule: ('LD6-A(NetLD6_A)@30.520,20.460', 0.0849, 'USB_D_P Top Layer w0.150 (30.588,19.850)-(33.128,19.850)', 0.09)
+PASS hole_hole         new vias: min hole gap on a shared layer n/a (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)
+PASS through_over_smd  through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0
+PASS via_in_smd_new    microvia-in-SMD-pad pairs: current 151, result 150, new 0 (0 not fully inside the pad)
+PASS usb               hash 5d6a7101e77d43830ff03f6fe53fffd4, P 14.7263 N 14.7263, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0; new Top copper within 0.20: 0
+PASS lasers            lasers 1337 -> 1337 (mark_microvias --expect 1337); Top-L2 363, L2-L3 317, L4-L5 320, L5-Bot 337; through 324 -> 324, buried 415 -> 415
+PASS planeweb          L2 main 1442.31 -> 1442.31 mm2, L5 main 1415.58 -> 1415.58 mm2 (raw); off-main objects not increased
+FAIL body_check        findings 19 (current 15): new 4, gone 0
+FAIL comp_clearance    LD6 nearest body [(-0.9855, 'X1', 0.254)]; R136 nearest body [(0.85, 'C156', 0.254)] (Altium Component Clearance 0.254, X2 0.05)
+       below_rule: (-0.9855, 'X1', 0.254)
+FAIL sliver            webs < 0.10: 2 (current 0); < 0.11: 29 (current 27); new or changed < 0.11: 2
+       problems: 2 webs below 0.100
+       problems: a moved pad's mask opening merges with another net's opening (no dam): [('LD6-K', ('X1-MH1', 'GND')), ('LD6-A', ('X1-MH1', 'GND'))]
+FAIL silk              findings copper 0->2, opening 15->17; dot [30.495, 23.035] K nearest False lead 0.4205 worst copper -0.2000 opening -0.2000; label [37.14, 19.6] worst copper 0.5017 opening 0.4517, 6.1450 from LD6 body
+       problems: 2 new copper-metric silk findings
+       problems: 2 new opening-metric silk findings
+       problems: dot nearest pad is X1-MP1, not LD6-K
+       problems: dot copper metric below 0.254: [(-0.2, 'copper X1-MP1'), (0.2205, 'copper X1-MS1')]
+       problems: dot opening metric below 0.254: [(-0.2, 'opening X1-MP1'), (0.1701, 'opening X1-MS1')]
+       problems: dot over a body: [(-0.2, 'body X1')]
+       problems: label 6.145 mm from LD6 body (max 1.00)
+       warnings: nearest part to the label is (0.5017, 'Q1') (LD6 at 6.145)

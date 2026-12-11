@@ -1,8 +1,8 @@
 ZULU A7 FAB B REV 3 - PCBWAY FABRICATION NOTES
 Revision: Zulu A7 Fab B Rev 3  (top silkscreen title "ZULU A7", bottom silkscreen "REV 2.6"; Fab B Rev 2 reads "ZULU A7 2.2", Rev 1 "ZULU A7 2.0")
 Release date: 2026-12-10
-PCB SHA-256: B537F7F9B7D1311AB73C3611332DF82A1C52009DBFF457D5839D9B434033555C
-Source: zulu_a7_fab_b.PcbDoc (MD5 5482fda227a01d7fcce53c3bcf4cffd1)
+PCB SHA-256: 88D9BDB34F5645A1561AC37CCCB0FFA9B0CF59928D541E4DD58C10844B71BC4F
+Source: zulu_a7_fab_b.PcbDoc (MD5 8201ef149ca2da2dc0ea7814ab25f9a1)
 
 ORDER AND CAM GATE
 This is a bare-board, six-layer, two-step sequential HDI release of the Zulu
@@ -35,26 +35,26 @@ X1 (micro-USB, Molex 105017-0001) moved 2.54 mm east (30.48, 21.26) ->
 plated slots MS1/MS2 (see X1 PLATED SLOTS) moved with it; the micro-USB
 still overhangs the north edge. X4 (battery header) moved 2.00 mm east
 (31.39, 4.90) -> (33.39, 4.90). Parts placed differently (part centre, same
-footprint and side): LD6 (35.20, 20.40) -> (35.50, 19.97) (Top); R84 (30.85,
-20.85) -> (32.15, 20.15), rot 0 -> 180 (Bottom); R86 (30.85, 22.05) ->
-(31.75, 22.95), rot 0 -> 270 (Bottom); R136 (36.00, 19.05) -> (35.60,
-19.10), rot 90 -> 0 (Top); X1 (30.48, 21.26) -> (33.02, 21.26) (Top); X4
-(31.39, 4.90) -> (33.39, 4.90) (Top).
+footprint and side): LD6 (35.20, 20.40) -> (27.87, 20.53), rot 180 -> 0
+(Top); R84 (30.85, 20.85) -> (32.15, 20.15), rot 0 -> 180 (Bottom); R86
+(30.85, 22.05) -> (31.75, 22.95), rot 0 -> 270 (Bottom); R136 (36.00, 19.05)
+-> (27.30, 21.42), rot 90 -> 0 (Top); X1 (30.48, 21.26) -> (33.02, 21.26)
+(Top); X4 (31.39, 4.90) -> (33.39, 4.90) (Top).
 Copper: 24 nets were re-routed locally around the moved parts (CHAN7,
 CHAN10, CHAN12, CHAN13, CHAN19, CHAN20, CHAN23, CHAN25, D3, FPGA-TCK,
 FT-RXTX-LED, GND, LED2, LED0_R, N$BTN, NetLD6_A, TDI, UART_FT_RTS#, USB5V0,
-USB_D_N, USB_D_P, VBATT, VCC3V3 and VU); 136 track segments and 30 vias were
-removed and 122 track segments and 47 vias added. USB_D_P / USB_D_N follow
+USB_D_N, USB_D_P, VBATT, VCC3V3 and VU); 138 track segments and 34 vias were
+removed and 143 track segments and 49 vias added. USB_D_P / USB_D_N follow
 X1: 12.186 / 12.186 -> 14.726 / 14.726 mm long, the 0.15 mm parallel run
 8.277 -> 10.817 mm, same 0.15 mm width and gap on Top, no vias. Via objects
-2,059 -> 2,076: through vias 327 -> 324, Top-L2 356 -> 363, L2-L3 314 ->
-317, L3-L4 buried 409 -> 415, L4-L5 318 -> 320, L5-Bottom 335 -> 337 (laser
-microvias 1,323 -> 1,337); still no through via in any SMD pad.
+2,059 -> 2,074: through vias 327 -> 324, Top-L2 356 -> 362, L2-L3 314 ->
+316, L3-L4 buried 409 -> 416, L4-L5 318 -> 319, L5-Bottom 335 -> 337 (laser
+microvias 1,323 -> 1,334); still no through via in any SMD pad.
 Solder mask: the openings of LD6 (Top, 2 pads) and R84 (Bottom, 2 pads) are
 1:1 with their copper (0.90 x 0.90 mm and 0.70 x 0.90 mm in GTS / GBS)
-instead of the board's 0.05 mm expansion, so that the webs to X1's pads keep
-the 0.10 mm minimum (see ENGINEERING QUESTIONS). The other openings moved
-with their pads.
+instead of the board's 0.05 mm expansion, so that the webs to the
+neighbouring pads keep the 0.10 mm minimum (see ENGINEERING QUESTIONS). The
+other openings moved with their pads.
 Silkscreen: the top title "ZULU A7 2.2" at (37.70, 3.77) is now "ZULU A7" at
 (38.00, 3.77), and the bottom silkscreen carries "REV 2.6" at (57.30, 15.90)
 (mirrored, so that it reads from the bottom side). The labels "C20", "C7"
@@ -132,7 +132,7 @@ planarize the receiving microvias and buried vias before the next buildup
 step. Confirm the complete lamination and fill/cap process in the CAM
 response.
 
-There is NO L2-L5 drill in this data. At 53 XY sites an L2-L3 microvia, an
+There is NO L2-L5 drill in this data. At 52 XY sites an L2-L3 microvia, an
 L3-L4 buried via and an L4-L5 microvia coincide (30 of them also carry
 Top-L2 and L5-Bottom microvias, i.e. full Top-to-Bottom stacks). These are
 three separate drills (TX7, TX3, TX9) stacked on filled vias, exactly as
@@ -146,14 +146,14 @@ L3-L4 buried vias: 0.15 mm hole / 0.27 mm land
 Signal through vias: 0.20 mm hole / 0.35 mm land
 
   Top -> Bottom signal through vias:   324   (RoundHoles.TXT, T02)
-  Top -> L2 microvias:                 363   (RoundHoles.TX6)
-  L2 -> L3 microvias:                  317   (RoundHoles.TX7)
-  L3 -> L4 buried vias:                415   (RoundHoles.TX3)
-  L4 -> L5 microvias:                  320   (RoundHoles.TX9)
+  Top -> L2 microvias:                 362   (RoundHoles.TX6)
+  L2 -> L3 microvias:                  316   (RoundHoles.TX7)
+  L3 -> L4 buried vias:                416   (RoundHoles.TX3)
+  L4 -> L5 microvias:                  319   (RoundHoles.TX9)
   L5 -> Bottom microvias:              337   (RoundHoles.TX10)
-  Total laser-microvia records:      1,337
-  Total via objects:                 2,076
-  Physical blind/buried XY sites:      901
+  Total laser-microvia records:      1,334
+  Total via objects:                 2,074
+  Physical blind/buried XY sites:      902
 
 Plated component holes, all in RoundHoles.TXT (Top-Bottom):
   0.85   mm x2   X1 MH1/MH2 (USB connector shell pegs, 1.45 mm round lands)
@@ -241,7 +241,7 @@ Stack key: T-2 Top-L2, 2-3 L2-L3, 3-4b L3-L4 buried, 4-5 L4-L5, 5-B L5-Bottom.
   LD2   K    Top    Top-L2 uvia  GND            hole in pad  ( 22.650,  12.225) T-2
   LD3   K    Top    Top-L2 uvia  GND            hole in pad  ( 22.650,  15.425) T-2
   LD5   K    Top    Top-L2 uvia  GND            hole in pad  ( 22.650,  13.825) T-2
-  LD6   K    Top    Top-L2 uvia  FT-RXTX-LED    hole in pad  ( 34.450,  19.700) T-2+2-3
+  LD6   K    Top    Top-L2 uvia  FT-RXTX-LED    hole in pad  ( 28.675,  20.525) T-2+2-3
   Q1    3    Top    Top-L2 uvia  CLK-12M-SHARED hole on edge ( 42.725,  18.025) T-2+2-3+3-4b
   R1    2    Bottom L5-Bot uvia  RST#           hole on edge ( 58.650,   5.250) 3-4b+4-5+5-B
   R4    1    Top    Top-L2 uvia  PROG#          hole on edge ( 59.875,  15.550) T-2
@@ -400,8 +400,8 @@ Microvias (not in a pad; "stacked" = an adjacent drill sits under it):
   Bottom L5-Bot uvia ( 36.143,   2.400) VCC3V3    opening C7-2    hole margin 0.075 mm, copper gap to it 0.050 mm
 PLEASE PLUG ALL 324 THROUGH VIAS (resin- or copper-filled, IPC-4761 type VI
 or VII), so that mask registration cannot expose an open hole beside a pad,
-and state the method in the CAM response. PLEASE FILL AND CAP ALL 1,337
-MICROVIAS AND ALL 415 BURIED VIAS. That includes the 95 microvias that carry
+and state the method in the CAM response. PLEASE FILL AND CAP ALL 1,334
+MICROVIAS AND ALL 416 BURIED VIAS. That includes the 95 microvias that carry
 no stack (63 Top-L2, 29 L5-Bottom, 2 L2-L3, 1 L4-L5; 30 of them are not in a
 pad), which the stacking alone would not require to be filled.
 Annular rings as drawn: laser microvias 0.075 mm (0.15/0.30), L3-L4 buried
@@ -410,8 +410,8 @@ Minimum hole-to-hole spacing (DRC rule): 0.24 mm.
 The L3-L4 buried via is a 0.15 mm mechanical drill through the 1.065 mm
 core, aspect ratio about 7.1:1. Please confirm this is acceptable, as on the
 previous HDI Zulu A7 board.
-Stacks on buried vias: 115 L2-L3 microvias sit directly on L3-L4 buried vias
-and 127 buried vias carry an L4-L5 microvia, so the buried vias must be
+Stacks on buried vias: 114 L2-L3 microvias sit directly on L3-L4 buried vias
+and 126 buried vias carry an L4-L5 microvia, so the buried vias must be
 filled and capped before the L2/L5 lamination.
 
 BGA
@@ -487,12 +487,12 @@ ENGINEERING QUESTIONS (PLEASE ANSWER IN THE EQ)
 4. Solder-mask openings on LD6 (Top) and R84 (Bottom), new in Fab B Rev
    3: their pads use a 0 mm mask expansion, i.e. the GTS/GBS openings are
    1:1 with the copper (LD6 0.90 x 0.90 mm, R84 0.70 x 0.90 mm), because
-   both sit next to X1's pads, where the board's 0.05 mm expansion would
-   leave a mask web under the 0.10 mm minimum. As drawn the narrowest web is
-   0.1135 mm at LD6 (to X1-1, Top) and 0.1364 mm at R84 (to X1-MH1, Bottom).
-   Can these 1:1 openings and webs be held? Please do not enlarge the LD6 or
-   R84 openings without approval, and do not remove the webs (no gang
-   opening).
+   each sits next to another part's pads (LD6 by C155, R84 by X1), where the
+   board's 0.05 mm expansion would leave a mask web under the 0.10 mm
+   minimum. As drawn the narrowest web is 0.1251 mm at LD6 (to C155-1, Top)
+   and 0.1364 mm at R84 (to X1-MH1, Bottom). Can these 1:1 openings and webs
+   be held? Please do not enlarge the LD6 or R84 openings without approval,
+   and do not remove the webs (no gang opening).
 5. Projected hole overlaps: at 7 places, vias of two different nets that
    share no copper layer overlap in plan view (1 of them exactly coaxial).
    Each pair is listed below by the two drills that overlap, net span (x, y)
@@ -533,15 +533,15 @@ FILE MAP
   zulu_a7_fab_b.DRR                  Drill sizes and counts
 
 FINAL VERIFICATION
-Altium DRC 2026-12-10 06:07:26: 0 warnings, 0 rule violations. Un-routed
+Altium DRC 2026-12-10 17:10:24: 0 warnings, 0 rule violations. Un-routed
 nets, short circuits, every clearance rule, silkscreen, solder-mask sliver,
 net-antenna and component-body clearance checks report 0 (every part carries
 a 3D body at its datasheet maximum height; J1's 8.51 mm is the insulator
 height from DigiKey's parametric data). The board was saved at 2026-12-10
-06:05:33 with no edit between the DRC run and the save.
-Source MD5 5482fda2.
-Gerbers (exported 2026-12-10 06:08:39): metric RS-274X, 0.0001 mm coordinate resolution
-NC Drill (exported 2026-12-10 06:09:07): metric Excellon 4:4, separate round/slot files,
+17:09:19 with no edit between the DRC run and the save.
+Source MD5 8201ef14.
+Gerbers (exported 2026-12-10 17:12:35): metric RS-274X, 0.0001 mm coordinate resolution
+NC Drill (exported 2026-12-10 17:13:14): metric Excellon 4:4, separate round/slot files,
 G85 plated slots
 Every drill hit was matched one-to-one against the PcbDoc via and pad
 positions (0 missing, 0 extra in every drill file).

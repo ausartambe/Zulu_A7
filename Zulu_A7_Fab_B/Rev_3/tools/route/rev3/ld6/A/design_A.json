@@ -1,0 +1,25 @@
+{"_comment": "planner A, LD6 west of X1: FT-RXTX-LED keeps the released L3 lead-out from the U2-54 stack to (34.15,19.4), runs east on L3 around the CHAN19 buried via (37.5,19.8), back west north of LED2, hops the CHAN11/CLK wall on L4 (two buried L3-L4), crosses north of MH1 on L3 and drops into a Top-L2/L2-L3 stack in LD6-K; NetLD6_A and VCC3V3 on Top (VCC3V3 tapped from the C155 via at (25.7,20.575))",
+ "remove_tracks": [
+  ["FT-RXTX-LED", "L3-SIG", 0.0762, 34.15, 19.4, 34.45, 19.7],
+  ["NetLD6_A", "Top Layer", 0.1, 35.9, 19.1, 35.9, 19.45],
+  ["NetLD6_A", "Top Layer", 0.0762, 35.9, 19.45, 35.9, 20.05],
+  ["VCC3V3", "Top Layer", 0.1, 35.3, 19.1, 35.575, 19.175],
+  ["VCC3V3", "Top Layer", 0.0762, 35.575, 19.175, 35.575, 19.6]],
+ "remove_vias": [
+  ["FT-RXTX-LED", 34.45, 19.7, "Top Layer", "L2-GND"],
+  ["FT-RXTX-LED", 34.45, 19.7, "L2-GND", "L3-SIG"],
+  ["VCC3V3", 35.575, 19.6, "Top Layer", "L2-GND"],
+  ["VCC3V3", 35.575, 19.6, "L2-GND", "L3-SIG"],
+  ["VCC3V3", 35.575, 19.6, "L3-SIG", "L4-SIG"],
+  ["VCC3V3", 35.575, 19.6, "L4-SIG", "L5-VCC3V3"]],
+ "paths": [
+  {"net": "FT-RXTX-LED", "layer": "L3-SIG", "w": 0.0762, "pts": [[34.15, 19.4], [35.95, 19.4], [36.13, 19.58], [36.9, 19.58], [36.98, 19.5], [37.6, 19.5], [37.85, 19.75], [37.85, 19.95], [37.41, 20.39], [34.73, 20.39], [34.2, 20.92], [34.07, 21.05], [32.55, 21.05]]},
+  {"net": "FT-RXTX-LED", "layer": "L4-SIG", "w": 0.0762, "pts": [[32.55, 21.05], [31.83, 21.8]]},
+  {"net": "FT-RXTX-LED", "layer": "L3-SIG", "w": 0.0762, "pts": [[31.83, 21.8], [31.21, 22.42], [29.1001, 22.42], [28.7001, 22.02], [28.7001, 20.55]]},
+  {"net": "NetLD6_A", "layer": "Top Layer", "w": 0.1, "pts": [[27.45, 21.4], [27.45, 20.85]]},
+  {"net": "VCC3V3", "layer": "Top Layer", "w": 0.1, "pts": [[25.7, 20.575], [26.525, 21.4], [26.85, 21.4]]}],
+ "vias": [
+  {"net": "FT-RXTX-LED", "x": 32.55, "y": 21.05, "size": 0.27, "hole": 0.15, "from": "L3-SIG", "to": "L4-SIG"},
+  {"net": "FT-RXTX-LED", "x": 31.83, "y": 21.8, "size": 0.27, "hole": 0.15, "from": "L3-SIG", "to": "L4-SIG"},
+  {"net": "FT-RXTX-LED", "x": 28.7001, "y": 20.55, "size": 0.3, "hole": 0.15, "from": "Top Layer", "to": "L2-GND"},
+  {"net": "FT-RXTX-LED", "x": 28.7001, "y": 20.55, "size": 0.3, "hole": 0.15, "from": "L2-GND", "to": "L3-SIG"}]}

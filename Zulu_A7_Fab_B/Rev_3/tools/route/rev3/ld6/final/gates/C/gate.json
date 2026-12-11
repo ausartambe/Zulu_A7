@@ -1,0 +1,1401 @@
+{
+ "tag": "C",
+ "base_moved": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\ld6\\C\\place\\base_moved.json",
+ "twin": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\ld6\\C\\plan_twin.json",
+ "spots": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\ld6\\C\\spots.json",
+ "placement": {
+  "current": {
+   "LD6": {
+    "x": 35.5,
+    "y": 19.97,
+    "rot": 180.0,
+    "layer": "TOP",
+    "angle_off_quarter": 0.0
+   },
+   "R136": {
+    "x": 35.6,
+    "y": 19.1,
+    "rot": 0.0,
+    "layer": "TOP",
+    "angle_off_quarter": 0.0
+   }
+  },
+  "new": {
+   "LD6": {
+    "x": 27.875,
+    "y": 20.525,
+    "rot": 0.0,
+    "layer": "TOP",
+    "angle_off_quarter": 0.0
+   },
+   "R136": {
+    "x": 27.3,
+    "y": 21.42,
+    "rot": 0.0,
+    "layer": "TOP",
+    "angle_off_quarter": 0.0
+   }
+  },
+  "placement_json": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_3\\tools\\route\\rev3\\ld6\\C\\place\\placement.json",
+  "dot_rides_to": [
+   29.65,
+   20.55
+  ],
+  "dot_override": {
+   "x": 28.675,
+   "y": 21.475
+  }
+ },
+ "verdict": "PASS",
+ "checks": {
+  "inputs": {
+   "status": "PASS",
+   "summary": "current 4fbc32e5, pcb 5482fda2, base_moved f86cc90e, twin 39a5951b (5+6 removed, 24+4 added)",
+   "md5": {
+    "current_model": "4fbc32e511e9fcb16f60b62488991d9f",
+    "pcb": "5482fda227a01d7fcce53c3bcf4cffd1",
+    "base_moved": "f86cc90edd899aaf90c8a292ab406a17",
+    "twin": "39a5951b6a7e2bc8abbeceff0bbd8428"
+   },
+   "problems": []
+  },
+  "placement": {
+   "status": "PASS",
+   "summary": "LD6 (27.8750, 20.5250) r0 TOP, R136 (27.3000, 21.4200) r0 TOP; dot -> [29.65, 20.55] (placement.json agrees)",
+   "problems": []
+  },
+  "base_moved": {
+   "status": "PASS",
+   "summary": "only LD6/R136 pads may differ from CURRENT; moved: ['LD6-A', 'LD6-K', 'R136-1', 'R136-2']",
+   "problems": [],
+   "moved_pads": [
+    "LD6-A",
+    "LD6-K",
+    "R136-1",
+    "R136-2"
+   ],
+   "counts": [
+    902,
+    5677,
+    2076
+   ]
+  },
+  "route_check": {
+   "status": "PASS",
+   "summary": "official CLI, edge 0.30: violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "rc": 0
+  },
+  "widthcheck": {
+   "status": "PASS",
+   "summary": "width violations 0 of 24 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}",
+   "rc": 0,
+   "violations": 0
+  },
+  "judge": {
+   "status": "PASS",
+   "summary": "drc {'unmoved_base': 31, 'base_moved': 31, 'result': 31, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)",
+   "problems": [],
+   "drc_new": [],
+   "emit_problems": [],
+   "uvia_in_smd_pad_new": [
+    [
+     "FT-RXTX-LED 28.675,20.525 Top>L2- 0.30/0.15",
+     [
+      [
+       "LD6-K(FT-RXTX-LED)",
+       0.15
+      ]
+     ]
+    ]
+   ],
+   "counts": {
+    "tracks_added": 24,
+    "tracks_removed": 5,
+    "vias_added": 4,
+    "vias_removed": 6,
+    "tracks_readded_identical": 0,
+    "vias_readded_identical": 0,
+    "vias_added_by_type": {
+     "buried L3-L4": 2,
+     "laser Top-L2": 1,
+     "laser L2-L3": 1
+    },
+    "vias_removed_by_type": {
+     "laser L2-L3": 2,
+     "laser Top-L2": 2,
+     "laser L4-L5": 1,
+     "buried L3-L4": 1
+    },
+    "net_via_change_by_type": {
+     "buried L3-L4": 1,
+     "laser L2-L3": -1,
+     "laser L4-L5": -1,
+     "laser Top-L2": -1
+    },
+    "added_track_mm": 18.52,
+    "removed_track_mm": 2.08,
+    "added_track_mm_excl_readded": 18.52,
+    "board_tracks": 5696,
+    "board_vias": 2074,
+    "board_vias_unmoved": 2076,
+    "board_tracks_unmoved": 5677,
+    "board_via_types": {
+     "buried L3-L4": 416,
+     "laser L2-L3": 316,
+     "laser Top-L2": 362,
+     "laser L5-Bottom": 337,
+     "laser L4-L5": 319,
+     "through": 324
+    },
+    "unmoved_via_types": {
+     "buried L3-L4": 415,
+     "laser L2-L3": 317,
+     "laser Top-L2": 363,
+     "laser L5-Bottom": 337,
+     "laser L4-L5": 320,
+     "through": 324
+    }
+   }
+  },
+  "prune_stubs": {
+   "status": "PASS",
+   "summary": "0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True",
+   "problems": [],
+   "dead": []
+  },
+  "route_conn": {
+   "status": "PASS",
+   "summary": "open connections 0 on 0 nets; in process 0 {}",
+   "open": 0
+  },
+  "route_check_0.40": {
+   "status": "PASS",
+   "summary": "in process, edge 0.40, SDRAM-D rules: violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "violations": []
+  },
+  "drc_sdram": {
+   "status": "PASS",
+   "summary": "exact DRC with SDRAM-D rules: current 31, result 31, new 0, fixed 0",
+   "new": []
+  },
+  "ownership": {
+   "status": "PASS",
+   "summary": "removed 5 tracks + 6 vias, added 24 tracks + 4 vias on ['FT-RXTX-LED', 'NetLD6_A', 'VCC3V3'] in 3 cluster(s); 0 problem(s)",
+   "problems": [],
+   "removed": [
+    "VCC3V3 Top Layer w0.100 (35.300,19.100)-(35.575,19.175)",
+    "NetLD6_A Top Layer w0.100 (35.900,19.100)-(35.900,19.450)",
+    "VCC3V3 Top Layer w0.076 (35.575,19.175)-(35.575,19.600)",
+    "NetLD6_A Top Layer w0.076 (35.900,19.450)-(35.900,20.050)",
+    "FT-RXTX-LED L3-SIG w0.076 (34.150,19.400)-(34.450,19.700)",
+    "FT-RXTX-LED 34.450,19.700 L2->L3- 0.30/0.15",
+    "FT-RXTX-LED 34.450,19.700 Top>L2- 0.30/0.15",
+    "VCC3V3 35.575,19.600 L4->L5- 0.30/0.15",
+    "VCC3V3 35.575,19.600 L3->L4- 0.27/0.15",
+    "VCC3V3 35.575,19.600 L2->L3- 0.30/0.15",
+    "VCC3V3 35.575,19.600 Top>L2- 0.30/0.15"
+   ],
+   "added": [
+    "FT-RXTX-LED L3-SIG w0.076 (34.150,19.400)-(35.900,19.400)",
+    "FT-RXTX-LED L3-SIG w0.076 (35.900,19.400)-(36.100,19.600)",
+    "FT-RXTX-LED L3-SIG w0.076 (36.100,19.600)-(36.900,19.600)",
+    "FT-RXTX-LED L3-SIG w0.076 (36.900,19.600)-(37.050,19.450)",
+    "FT-RXTX-LED L3-SIG w0.076 (37.050,19.450)-(37.650,19.450)",
+    "FT-RXTX-LED L3-SIG w0.076 (37.650,19.450)-(37.900,19.700)",
+    "FT-RXTX-LED L3-SIG w0.076 (37.900,19.700)-(37.900,20.000)",
+    "FT-RXTX-LED L3-SIG w0.076 (37.900,20.000)-(37.450,20.450)",
+    "FT-RXTX-LED L3-SIG w0.076 (37.450,20.450)-(36.450,20.450)",
+    "FT-RXTX-LED L3-SIG w0.076 (36.450,20.450)-(36.360,20.360)",
+    "FT-RXTX-LED L3-SIG w0.076 (36.360,20.360)-(34.790,20.360)",
+    "FT-RXTX-LED L3-SIG w0.076 (34.790,20.360)-(34.050,21.100)",
+    "FT-RXTX-LED L3-SIG w0.076 (34.050,21.100)-(32.700,21.100)",
+    "FT-RXTX-LED L3-SIG w0.076 (32.700,21.100)-(32.450,21.350)",
+    "FT-RXTX-LED L4-SIG w0.076 (32.450,21.350)-(31.900,21.900)",
+    "FT-RXTX-LED L3-SIG w0.076 (31.900,21.900)-(31.380,22.420)",
+    "FT-RXTX-LED L3-SIG w0.076 (31.380,22.420)-(29.100,22.420)",
+    "FT-RXTX-LED L3-SIG w0.076 (29.100,22.420)-(29.000,22.320)",
+    "FT-RXTX-LED L3-SIG w0.076 (29.000,22.320)-(29.000,20.850)",
+    "FT-RXTX-LED L3-SIG w0.076 (29.000,20.850)-(28.675,20.525)",
+    "NetLD6_A Top Layer w0.100 (27.600,21.420)-(27.600,21.075)",
+    "NetLD6_A Top Layer w0.100 (27.600,21.075)-(27.400,20.875)",
+    "VCC3V3 Top Layer w0.100 (25.700,20.575)-(26.545,21.420)",
+    "VCC3V3 Top Layer w0.100 (26.545,21.420)-(27.000,21.420)",
+    "FT-RXTX-LED 32.450,21.350 L3->L4- 0.27/0.15",
+    "FT-RXTX-LED 31.900,21.900 L3->L4- 0.27/0.15",
+    "FT-RXTX-LED 28.675,20.525 Top>L2- 0.30/0.15",
+    "FT-RXTX-LED 28.675,20.525 L2->L3- 0.30/0.15"
+   ],
+   "clusters": [
+    {
+     "net": "FT-RXTX-LED",
+     "items": 24,
+     "pads": [
+      "LD6-K"
+     ],
+     "existing_copper_touched": [
+      "FT-RXTX-LED L3-SIG w0.076 (33.600,19.400)-(34.150,19.400)"
+     ]
+    },
+    {
+     "net": "NetLD6_A",
+     "items": 2,
+     "pads": [
+      "LD6-A",
+      "R136-2"
+     ],
+     "existing_copper_touched": []
+    },
+    {
+     "net": "VCC3V3",
+     "items": 2,
+     "pads": [
+      "R136-1"
+     ],
+     "existing_copper_touched": [
+      "VCC3V3 25.700,20.575 Top>L2- 0.30/0.15",
+      "VCC3V3 Top Layer w0.076 (25.700,20.350)-(25.700,20.575)"
+     ]
+    }
+   ],
+   "nets_touched": [
+    "FT-RXTX-LED",
+    "NetLD6_A",
+    "VCC3V3"
+   ]
+  },
+  "via_types": {
+   "status": "PASS",
+   "summary": "new vias by type {'buried L3-L4': 2, 'laser Top-L2': 1, 'laser L2-L3': 1}",
+   "bad": []
+  },
+  "edge_new": {
+   "status": "PASS",
+   "summary": "new / moved copper to the board edge: min 2.9419 (rule 0.40)",
+   "below": []
+  },
+  "copper_margin": {
+   "status": "PASS",
+   "summary": "32 moved/new items, min gap to other nets 0.1269 (rule 0.09, aim 0.10): 0 below rule, 0 below aim",
+   "below_rule": [],
+   "below_aim": [],
+   "items": [
+    {
+     "item": "R136-2(NetLD6_A)@27.600,21.420",
+     "nearest": [
+      [
+       0.3557,
+       "USB5V0 Top Layer w0.200 (27.400,22.025)-(27.425,22.025)"
+      ],
+      [
+       0.3557,
+       "USB5V0 Top Layer w0.200 (27.425,22.025)-(27.475,22.075)"
+      ],
+      [
+       0.3561,
+       "USB5V0 Top Layer w0.200 (25.875,21.725)-(27.400,22.025)"
+      ]
+     ]
+    },
+    {
+     "item": "R136-1(VCC3V3)@27.000,21.420",
+     "nearest": [
+      [
+       0.2403,
+       "USB5V0 Top Layer w0.200 (25.875,21.725)-(27.400,22.025)"
+      ],
+      [
+       0.295,
+       "LD6-A(NetLD6_A)@27.075,20.525"
+      ],
+      [
+       0.4,
+       "NetLD6_A Top Layer w0.100 (27.600,21.420)-(27.600,21.075)"
+      ]
+     ]
+    },
+    {
+     "item": "LD6-K(FT-RXTX-LED)@28.675,20.525",
+     "nearest": [
+      [
+       0.15,
+       "USB_D_P Top Layer w0.150 (26.388,19.850)-(30.588,19.850)"
+      ],
+      [
+       0.45,
+       "USB_D_N Top Layer w0.150 (26.512,19.550)-(30.712,19.550)"
+      ],
+      [
+       0.5592,
+       "R136-2(NetLD6_A)@27.600,21.420"
+      ]
+     ]
+    },
+    {
+     "item": "LD6-A(NetLD6_A)@27.075,20.525",
+     "nearest": [
+      [
+       0.15,
+       "USB_D_P Top Layer w0.150 (26.388,19.850)-(30.588,19.850)"
+      ],
+      [
+       0.175,
+       "C155-1(GND)@26.300,20.250"
+      ],
+      [
+       0.2518,
+       "USB_D_P Top Layer w0.150 (26.088,19.550)-(26.388,19.850)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (34.150,19.400)-(35.900,19.400)",
+     "nearest": [
+      [
+       0.1473,
+       "VCC3V3 34.000,19.700 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.1623,
+       "VCC3V3 34.000,19.700 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.295,
+       "UART_FT_RTS# L3-SIG w0.076 (36.125,19.100)-(36.250,19.225)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (35.900,19.400)-(36.100,19.600)",
+     "nearest": [
+      [
+       0.2107,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ],
+      [
+       0.295,
+       "UART_FT_RTS# L3-SIG w0.076 (36.125,19.100)-(36.250,19.225)"
+      ],
+      [
+       0.295,
+       "UART_FT_RTS# L3-SIG w0.076 (36.250,19.225)-(36.300,19.250)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (36.100,19.600)-(36.900,19.600)",
+     "nearest": [
+      [
+       0.1369,
+       "UART_FT_RTS# 36.650,19.275 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.1608,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ],
+      [
+       0.2488,
+       "UART_FT_RTS# L3-SIG w0.076 (36.600,19.250)-(36.650,19.275)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (36.900,19.600)-(37.050,19.450)",
+     "nearest": [
+      [
+       0.1608,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ],
+      [
+       0.2185,
+       "UART_FT_RTS# 36.650,19.275 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.3304,
+       "UART_FT_RTS# L3-SIG w0.076 (36.600,19.250)-(36.650,19.275)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (37.050,19.450)-(37.650,19.450)",
+     "nearest": [
+      [
+       0.1769,
+       "CHAN19 37.500,19.800 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.2485,
+       "UART_FT_RTS# 36.650,19.275 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.2738,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (37.650,19.450)-(37.900,19.700)",
+     "nearest": [
+      [
+       0.1805,
+       "CHAN19 37.500,19.800 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.2774,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ],
+      [
+       0.4238,
+       "LED1 L3-SIG w0.076 (36.400,18.950)-(39.500,18.950)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (37.900,19.700)-(37.900,20.000)",
+     "nearest": [
+      [
+       0.2269,
+       "CHAN19 37.500,19.800 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.3238,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ],
+      [
+       0.519,
+       "LED2 37.200,20.100 L2->L3- 0.30/0.15"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (37.900,20.000)-(37.450,20.450)",
+     "nearest": [
+      [
+       0.2362,
+       "LED2 37.200,20.100 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.2512,
+       "CHAN19 37.500,19.800 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.3481,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (37.450,20.450)-(36.450,20.450)",
+     "nearest": [
+      [
+       0.1619,
+       "LED2 37.200,20.100 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.2238,
+       "LED2 L3-SIG w0.076 (34.650,20.150)-(37.150,20.150)"
+      ],
+      [
+       0.2238,
+       "LED2 L3-SIG w0.076 (37.150,20.150)-(37.200,20.100)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (36.450,20.450)-(36.360,20.360)",
+     "nearest": [
+      [
+       0.1338,
+       "LED2 L3-SIG w0.076 (34.650,20.150)-(37.150,20.150)"
+      ],
+      [
+       0.4116,
+       "CHAN19 L3-SIG w0.076 (32.700,20.100)-(37.500,19.800)"
+      ],
+      [
+       0.4661,
+       "X1-MH2(GND)@35.520,21.259"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (36.360,20.360)-(34.790,20.360)",
+     "nearest": [
+      [
+       0.1338,
+       "LED2 L3-SIG w0.076 (34.650,20.150)-(37.150,20.150)"
+      ],
+      [
+       0.1354,
+       "X1-MH2(GND)@35.520,21.259"
+      ],
+      [
+       0.1713,
+       "LED2 L3-SIG w0.076 (34.075,20.725)-(34.650,20.150)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (34.790,20.360)-(34.050,21.100)",
+     "nearest": [
+      [
+       0.1338,
+       "LED2 L3-SIG w0.076 (34.650,20.150)-(37.150,20.150)"
+      ],
+      [
+       0.1713,
+       "LED2 L3-SIG w0.076 (33.350,20.750)-(34.075,20.725)"
+      ],
+      [
+       0.1713,
+       "LED2 L3-SIG w0.076 (34.075,20.725)-(34.650,20.150)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (34.050,21.100)-(32.700,21.100)",
+     "nearest": [
+      [
+       0.1769,
+       "LED2 33.350,20.750 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.2738,
+       "LED2 L3-SIG w0.076 (33.350,20.750)-(34.075,20.725)"
+      ],
+      [
+       0.2996,
+       "LED2 L3-SIG w0.076 (34.075,20.725)-(34.650,20.150)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (32.700,21.100)-(32.450,21.350)",
+     "nearest": [
+      [
+       0.3834,
+       "CHAN11 L3-SIG w0.076 (31.725,21.275)-(32.425,21.975)"
+      ],
+      [
+       0.534,
+       "CHAN11 31.750,21.250 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.534,
+       "CLK-12M-FT 32.125,20.675 L3->L4- 0.27/0.15"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L4-SIG w0.076 (32.450,21.350)-(31.900,21.900)",
+     "nearest": [
+      [
+       0.2238,
+       "CHAN9 L4-SIG w0.076 (30.850,22.200)-(39.400,22.200)"
+      ],
+      [
+       0.3339,
+       "N$BTN 31.400,21.750 L4->L5- 0.30/0.15"
+      ],
+      [
+       0.3926,
+       "CHAN11 31.750,21.250 L3->L4- 0.27/0.15"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (31.900,21.900)-(31.380,22.420)",
+     "nearest": [
+      [
+       0.2038,
+       "CHAN22 L3-SIG w0.076 (28.900,22.700)-(39.200,22.700)"
+      ],
+      [
+       0.242,
+       "CHAN11 L3-SIG w0.076 (31.725,21.275)-(32.425,21.975)"
+      ],
+      [
+       0.4038,
+       "LED0_R L3-SIG w0.076 (26.300,22.900)-(36.800,22.900)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (31.380,22.420)-(29.100,22.420)",
+     "nearest": [
+      [
+       0.1469,
+       "CHAN11 29.350,22.100 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.1938,
+       "CHAN11 L3-SIG w0.076 (29.350,22.100)-(29.400,22.150)"
+      ],
+      [
+       0.1938,
+       "CHAN11 L3-SIG w0.076 (29.400,22.150)-(30.850,22.150)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (29.100,22.420)-(29.000,22.320)",
+     "nearest": [
+      [
+       0.2038,
+       "CHAN22 L3-SIG w0.076 (28.900,22.700)-(39.200,22.700)"
+      ],
+      [
+       0.23,
+       "CHAN11 29.350,22.100 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.2632,
+       "CHAN22 L3-SIG w0.076 (28.288,22.087)-(28.900,22.700)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (29.000,22.320)-(29.000,20.850)",
+     "nearest": [
+      [
+       0.1769,
+       "CHAN11 29.350,22.100 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.2632,
+       "CHAN22 L3-SIG w0.076 (28.288,22.087)-(28.900,22.700)"
+      ],
+      [
+       0.2738,
+       "CHAN11 L3-SIG w0.076 (29.350,22.100)-(29.400,22.150)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED L3-SIG w0.076 (29.000,20.850)-(28.675,20.525)",
+     "nearest": [
+      [
+       0.6092,
+       "GND 29.600,20.325 L2->L3- 0.30/0.15"
+      ],
+      [
+       0.6242,
+       "GND 29.600,20.325 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.9831,
+       "N$BTN L3-SIG w0.076 (27.000,18.600)-(30.300,20.100)"
+      ]
+     ]
+    },
+    {
+     "item": "NetLD6_A Top Layer w0.100 (27.600,21.420)-(27.600,21.075)",
+     "nearest": [
+      [
+       0.4,
+       "R136-1(VCC3V3)@27.000,21.420"
+      ],
+      [
+       0.4798,
+       "USB5V0 Top Layer w0.200 (27.400,22.025)-(27.425,22.025)"
+      ],
+      [
+       0.4798,
+       "USB5V0 Top Layer w0.200 (27.425,22.025)-(27.475,22.075)"
+      ]
+     ]
+    },
+    {
+     "item": "NetLD6_A Top Layer w0.100 (27.600,21.075)-(27.400,20.875)",
+     "nearest": [
+      [
+       0.4061,
+       "R136-1(VCC3V3)@27.000,21.420"
+      ],
+      [
+       0.5682,
+       "VCC3V3 Top Layer w0.100 (26.545,21.420)-(27.000,21.420)"
+      ],
+      [
+       0.583,
+       "LD6-K(FT-RXTX-LED)@28.675,20.525"
+      ]
+     ]
+    },
+    {
+     "item": "VCC3V3 Top Layer w0.100 (25.700,20.575)-(26.545,21.420)",
+     "nearest": [
+      [
+       0.2786,
+       "USB5V0 Top Layer w0.200 (25.875,21.725)-(27.400,22.025)"
+      ],
+      [
+       0.3212,
+       "LD6-A(NetLD6_A)@27.075,20.525"
+      ],
+      [
+       0.3919,
+       "C155-1(GND)@26.300,20.250"
+      ]
+     ]
+    },
+    {
+     "item": "VCC3V3 Top Layer w0.100 (26.545,21.420)-(27.000,21.420)",
+     "nearest": [
+      [
+       0.2786,
+       "USB5V0 Top Layer w0.200 (25.875,21.725)-(27.400,22.025)"
+      ],
+      [
+       0.395,
+       "LD6-A(NetLD6_A)@27.075,20.525"
+      ],
+      [
+       0.4,
+       "R136-2(NetLD6_A)@27.600,21.420"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED 32.450,21.350 L3->L4- 0.27/0.15",
+     "nearest": [
+      [
+       0.2865,
+       "CHAN11 L3-SIG w0.076 (31.725,21.275)-(32.425,21.975)"
+      ],
+      [
+       0.4371,
+       "CHAN11 31.750,21.250 L3->L4- 0.27/0.15"
+      ],
+      [
+       0.4519,
+       "CHAN11 L3-SIG w0.076 (32.425,21.975)-(32.450,21.975)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED 31.900,21.900 L3->L4- 0.27/0.15",
+     "nearest": [
+      [
+       0.1269,
+       "CHAN9 L4-SIG w0.076 (30.850,22.200)-(39.400,22.200)"
+      ],
+      [
+       0.1451,
+       "CHAN11 L3-SIG w0.076 (31.725,21.275)-(32.425,21.975)"
+      ],
+      [
+       0.237,
+       "N$BTN 31.400,21.750 L4->L5- 0.30/0.15"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED 28.675,20.525 Top>L2- 0.30/0.15",
+     "nearest": [
+      [
+       0.45,
+       "USB_D_P Top Layer w0.150 (26.388,19.850)-(30.588,19.850)"
+      ]
+     ]
+    },
+    {
+     "item": "FT-RXTX-LED 28.675,20.525 L2->L3- 0.30/0.15",
+     "nearest": [
+      [
+       0.8712,
+       "N$BTN L3-SIG w0.076 (27.000,18.600)-(30.300,20.100)"
+      ],
+      [
+       1.5383,
+       "CLK-12M-FT L3-SIG w0.076 (28.900,18.600)-(31.900,20.600)"
+      ]
+     ]
+    }
+   ]
+  },
+  "hole_hole": {
+   "status": "PASS",
+   "summary": "new vias: min hole gap on a shared layer 0.372 (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)",
+   "shared_below": [],
+   "disjoint_below": []
+  },
+  "through_over_smd": {
+   "status": "PASS",
+   "summary": "through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0",
+   "overlap": [],
+   "new_tangent": []
+  },
+  "via_in_smd_new": {
+   "status": "PASS",
+   "summary": "microvia-in-SMD-pad pairs: current 151, result 151, new 1 (0 not fully inside the pad)",
+   "new": [
+    [
+     "FT-RXTX-LED 28.675,20.525 Top>L2- 0.30/0.15",
+     "LD6-K(FT-RXTX-LED)",
+     0.3
+    ]
+   ],
+   "partial": [],
+   "gone": [
+    [
+     "FT-RXTX-LED 34.450,19.700 Top>L2- 0.30/0.15",
+     "LD6-K(FT-RXTX-LED)",
+     0.03
+    ]
+   ]
+  },
+  "usb": {
+   "status": "PASS",
+   "summary": "hash 5d6a7101e77d43830ff03f6fe53fffd4, P 14.7263 N 14.7263, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0; new Top copper within 0.20: 0",
+   "problems": [],
+   "current": {
+    "P_mm": 14.7263,
+    "N_mm": 14.7263,
+    "mismatch_mm": 0.0,
+    "layers": [
+     "Top Layer"
+    ],
+    "widths": [
+     0.15
+    ],
+    "vias": 0,
+    "segments": [
+     12,
+     24
+    ],
+    "coupled_mm_tol0.005": 11.691,
+    "coupled_mm_tol0.010": 12.092,
+    "coupled_mm_tol0.030": 12.929,
+    "min_gap_mm": 0.15
+   },
+   "result": {
+    "P_mm": 14.7263,
+    "N_mm": 14.7263,
+    "mismatch_mm": 0.0,
+    "layers": [
+     "Top Layer"
+    ],
+    "widths": [
+     0.15
+    ],
+    "vias": 0,
+    "segments": [
+     12,
+     24
+    ],
+    "coupled_mm_tol0.005": 11.691,
+    "coupled_mm_tol0.010": 12.092,
+    "coupled_mm_tol0.030": 12.929,
+    "min_gap_mm": 0.15
+   },
+   "geom_hash": "5d6a7101e77d43830ff03f6fe53fffd4",
+   "l2_new": [],
+   "l2_result": [
+    [
+     "FT-VPHY 25.175,15.400 L2->L3- 0.30/0.15",
+     -0.24
+    ],
+    [
+     "N$LD0G 24.425,15.700 Top>Bot 0.35/0.20",
+     -0.05
+    ]
+   ],
+   "new_top_within_0_20": []
+  },
+  "lasers": {
+   "status": "PASS",
+   "summary": "lasers 1337 -> 1334 (mark_microvias --expect 1334); Top-L2 362, L2-L3 316, L4-L5 319, L5-Bot 337; through 324 -> 324, buried 415 -> 416",
+   "current": {
+    "lasers": 1337,
+    "by_type": {
+     "buried L3-L4": 415,
+     "laser L2-L3": 317,
+     "laser L4-L5": 320,
+     "laser L5-Bot": 337,
+     "laser Top-L2": 363,
+     "through": 324
+    },
+    "total": 2076
+   },
+   "result": {
+    "lasers": 1334,
+    "by_type": {
+     "buried L3-L4": 416,
+     "laser L2-L3": 316,
+     "laser L4-L5": 319,
+     "laser L5-Bot": 337,
+     "laser Top-L2": 362,
+     "through": 324
+    },
+    "total": 2074
+   },
+   "expect": 1334
+  },
+  "planeweb": {
+   "status": "PASS",
+   "summary": "L2 main 1442.31 -> 1442.49 mm2, L5 main 1415.58 -> 1415.58 mm2 (raw); off-main objects not increased",
+   "problems": [],
+   "current": {
+    "L2-GND": {
+     "raw": {
+      "components": 5,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1442.31,
+      "objects": 182,
+      "objects_off_main": 0
+     },
+     "open0.125": {
+      "components": 9,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1428.0,
+      "objects": 182,
+      "objects_off_main": 0
+     }
+    },
+    "L5-VCC3V3": {
+     "raw": {
+      "components": 4,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1415.58,
+      "objects": 99,
+      "objects_off_main": 0
+     },
+     "open0.125": {
+      "components": 13,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1392.94,
+      "objects": 99,
+      "objects_off_main": 0
+     }
+    }
+   },
+   "result": {
+    "L2-GND": {
+     "raw": {
+      "components": 5,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1442.49,
+      "objects": 182,
+      "objects_off_main": 0
+     },
+     "open0.125": {
+      "components": 9,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1428.19,
+      "objects": 182,
+      "objects_off_main": 0
+     }
+    },
+    "L5-VCC3V3": {
+     "raw": {
+      "components": 4,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1415.58,
+      "objects": 98,
+      "objects_off_main": 0
+     },
+     "open0.125": {
+      "components": 13,
+      "components_with_net_objects": 1,
+      "main_area_mm2": 1392.94,
+      "objects": 98,
+      "objects_off_main": 0
+     }
+    }
+   }
+  },
+  "body_check": {
+   "status": "PASS",
+   "summary": "findings 15 (current 15): new 0, gone 0",
+   "new": [],
+   "gone": [],
+   "result_lines": [
+    "Bottom body_body     R10        X2[21-29]          0.060",
+    "Bottom body_body     R11        X2[21-29]          0.060",
+    "Bottom body_pad      U7         C149       2       0.000",
+    "Bottom body_pad      X2[21-29]  C36        2       0.060",
+    "Bottom body_pad      X2[21-29]  C37        2       0.060",
+    "Bottom body_pad      X2[21-29]  C8         2       0.060",
+    "Bottom body_pad      X2[21-29]  L6         2       0.060",
+    "Bottom body_pad      X2[21-29]  L7         2       0.060",
+    "Bottom body_pad      X2[21-29]  R10        2       0.060",
+    "Bottom body_pad      X2[21-29]  R11        2       0.060",
+    "Bottom body_pad      X2[30-40]  C139       2       0.060",
+    "Bottom body_pad      X2[30-40]  C3         2       0.060",
+    "Bottom body_pad      X2[30-40]  C4         1       0.060",
+    "Bottom body_pad      X2[30-40]  L4         2       0.060",
+    "Bottom body_pad      X2[30-40]  L5         2       0.060"
+   ]
+  },
+  "comp_clearance": {
+   "status": "PASS",
+   "summary": "LD6 nearest body [(0.345, 'R136', 0.254)]; R136 nearest body [(0.345, 'LD6', 0.254)] (Altium Component Clearance 0.254, X2 0.05)",
+   "below_rule": [],
+   "result": {
+    "LD6": {
+     "side": "Top",
+     "body": [
+      [
+       27.075,
+       20.125,
+       28.675,
+       20.925
+      ]
+     ],
+     "nearest": [
+      [
+       0.345,
+       "R136",
+       0.254
+      ],
+      [
+       0.5892,
+       "X1",
+       0.254
+      ],
+      [
+       0.7751,
+       "C155",
+       0.254
+      ],
+      [
+       1.075,
+       "U2",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R136": {
+     "side": "Top",
+     "body": [
+      [
+       27.0,
+       21.27,
+       27.6,
+       21.57
+      ]
+     ],
+     "nearest": [
+      [
+       0.345,
+       "LD6",
+       0.254
+      ],
+      [
+       1.1167,
+       "C155",
+       0.254
+      ],
+      [
+       1.6449,
+       "X1",
+       0.254
+      ],
+      [
+       2.22,
+       "U2",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    }
+   },
+   "current": {
+    "LD6": {
+     "side": "Top",
+     "body": [
+      [
+       34.7,
+       19.57,
+       36.3,
+       20.37
+      ]
+     ],
+     "nearest": [
+      [
+       0.32,
+       "R136",
+       0.254
+      ],
+      [
+       0.52,
+       "U2",
+       0.254
+      ],
+      [
+       0.7045,
+       "X1",
+       0.254
+      ],
+      [
+       2.8317,
+       "C157",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R136": {
+     "side": "Top",
+     "body": [
+      [
+       35.3,
+       18.95,
+       35.9,
+       19.25
+      ]
+     ],
+     "nearest": [
+      [
+       0.3,
+       "U2",
+       0.254
+      ],
+      [
+       0.32,
+       "LD6",
+       0.254
+      ],
+      [
+       1.8245,
+       "X1",
+       0.254
+      ],
+      [
+       2.9601,
+       "C157",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    }
+   }
+  },
+  "sliver": {
+   "status": "PASS",
+   "summary": "webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0",
+   "problems": [],
+   "new_or_changed": [],
+   "gone": [],
+   "movers": [
+    {
+     "pad": "R136-2",
+     "net": "NetLD6_A",
+     "side": "Top",
+     "e": 0.05,
+     "rule": "SolderMaskExpansion",
+     "nearest_webs": [
+      [
+       0.2,
+       "R136-1"
+      ],
+      [
+       0.245,
+       "LD6-A"
+      ],
+      [
+       0.4907,
+       "LD6-K"
+      ]
+     ],
+     "merged_with": []
+    },
+    {
+     "pad": "R136-1",
+     "net": "VCC3V3",
+     "side": "Top",
+     "e": 0.05,
+     "rule": "SolderMaskExpansion",
+     "nearest_webs": [
+      [
+       0.2,
+       "R136-2"
+      ],
+      [
+       0.245,
+       "LD6-A"
+      ],
+      [
+       0.8264,
+       "C155-1"
+      ]
+     ],
+     "merged_with": []
+    },
+    {
+     "pad": "LD6-K",
+     "net": "FT-RXTX-LED",
+     "side": "Top",
+     "e": 0.0,
+     "rule": "SolderMaskExpansion_LD6",
+     "nearest_webs": [
+      [
+       0.4907,
+       "R136-2"
+      ],
+      [
+       0.6483,
+       "X1-MH1"
+      ],
+      [
+       0.69,
+       "U2-59"
+      ]
+     ],
+     "merged_with": []
+    },
+    {
+     "pad": "LD6-A",
+     "net": "NetLD6_A",
+     "side": "Top",
+     "e": 0.0,
+     "rule": "SolderMaskExpansion_LD6",
+     "nearest_webs": [
+      [
+       0.1251,
+       "C155-1"
+      ],
+      [
+       0.245,
+       "R136-1"
+      ],
+      [
+       0.245,
+       "R136-2"
+      ]
+     ],
+     "merged_with": []
+    }
+   ],
+   "rules_movers": {
+    "R136-2": [
+     "SolderMaskExpansion",
+     0.05
+    ],
+    "R136-1": [
+     "SolderMaskExpansion",
+     0.05
+    ],
+    "LD6-K": [
+     "SolderMaskExpansion_LD6",
+     0.0
+    ],
+    "LD6-A": [
+     "SolderMaskExpansion_LD6",
+     0.0
+    ]
+   }
+  },
+  "silk": {
+   "status": "PASS",
+   "summary": "findings copper 0->0, opening 15->15; dot [28.675, 21.475] K nearest True lead 0.4250 worst copper 0.3000 opening 0.3000; label [24.07, 20.92] worst copper 0.3190 opening 0.3190, 0.7967 from LD6 body",
+   "problems": [],
+   "warnings": [],
+   "dot": {
+    "at": [
+     28.675,
+     21.475
+    ],
+    "outer_radius": 0.2,
+    "nearest_pads_copper_edge": [
+     [
+      0.3,
+      "LD6-K"
+     ],
+     [
+      0.725,
+      "R136-2"
+     ],
+     [
+      0.9326,
+      "X1-MH1"
+     ]
+    ],
+    "k_is_nearest": true,
+    "lead_mm": 0.425,
+    "worst_copper": [
+     0.3,
+     "copper LD6-K",
+     0.254
+    ],
+    "below_rule_copper": [],
+    "over_body": [],
+    "worst_opening": [
+     0.3,
+     "opening LD6-K",
+     0.254
+    ],
+    "below_rule_opening": [],
+    "own_body_gap": 0.35
+   },
+   "label": {
+    "at": [
+     24.07,
+     20.92
+    ],
+    "rot": 0.0,
+    "h": 0.8,
+    "stroke": 0.15,
+    "ink_box": [
+     23.995,
+     20.845,
+     26.2783,
+     21.795
+    ],
+    "worst_copper": [
+     0.319,
+     "text 'C8'@(23.590,22.189)",
+     0.254
+    ],
+    "below_rule_copper": [],
+    "over_body": [],
+    "worst_opening": [
+     0.319,
+     "text 'C8'@(23.590,22.189)",
+     0.254
+    ],
+    "below_rule_opening": [],
+    "nearest_parts": [
+     [
+      0.3466,
+      "LD6"
+     ],
+     [
+      0.445,
+      "C155"
+     ],
+     [
+      0.5717,
+      "R136"
+     ],
+     [
+      1.5313,
+      "U2"
+     ]
+    ],
+    "gap_to_LD6_body": 0.7967
+   },
+   "moved_overlay": [
+    [
+     "arc",
+     [
+      33.725,
+      19.945
+     ],
+     [
+      28.675,
+      21.475
+     ]
+    ]
+   ],
+   "label_font": {
+    "font_kind": "stroke",
+    "stroke_font_type": 1,
+    "h": 0.8,
+    "stroke": 0.15,
+    "mirrored": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+gate_ld6 C: PASS
+PASS inputs            current 4fbc32e5, pcb 5482fda2, base_moved f86cc90e, twin 39a5951b (5+6 removed, 24+4 added)
+PASS placement         LD6 (27.8750, 20.5250) r0 TOP, R136 (27.3000, 21.4200) r0 TOP; dot -> [29.65, 20.55] (placement.json agrees)
+PASS base_moved        only LD6/R136 pads may differ from CURRENT; moved: ['LD6-A', 'LD6-K', 'R136-1', 'R136-2']
+PASS route_check       official CLI, edge 0.30: violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS widthcheck        width violations 0 of 24 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS judge             drc {'unmoved_base': 31, 'base_moved': 31, 'result': 31, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)
+PASS prune_stubs       0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True
+PASS route_conn        open connections 0 on 0 nets; in process 0 {}
+PASS route_check_0.40  in process, edge 0.40, SDRAM-D rules: violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS drc_sdram         exact DRC with SDRAM-D rules: current 31, result 31, new 0, fixed 0
+PASS ownership         removed 5 tracks + 6 vias, added 24 tracks + 4 vias on ['FT-RXTX-LED', 'NetLD6_A', 'VCC3V3'] in 3 cluster(s); 0 problem(s)
+PASS via_types         new vias by type {'buried L3-L4': 2, 'laser Top-L2': 1, 'laser L2-L3': 1}
+PASS edge_new          new / moved copper to the board edge: min 2.9419 (rule 0.40)
+PASS copper_margin     32 moved/new items, min gap to other nets 0.1269 (rule 0.09, aim 0.10): 0 below rule, 0 below aim
+PASS hole_hole         new vias: min hole gap on a shared layer 0.372 (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)
+PASS through_over_smd  through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0
+PASS via_in_smd_new    microvia-in-SMD-pad pairs: current 151, result 151, new 1 (0 not fully inside the pad)
+PASS usb               hash 5d6a7101e77d43830ff03f6fe53fffd4, P 14.7263 N 14.7263, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0; new Top copper within 0.20: 0
+PASS lasers            lasers 1337 -> 1334 (mark_microvias --expect 1334); Top-L2 362, L2-L3 316, L4-L5 319, L5-Bot 337; through 324 -> 324, buried 415 -> 416
+PASS planeweb          L2 main 1442.31 -> 1442.49 mm2, L5 main 1415.58 -> 1415.58 mm2 (raw); off-main objects not increased
+PASS body_check        findings 15 (current 15): new 0, gone 0
+PASS comp_clearance    LD6 nearest body [(0.345, 'R136', 0.254)]; R136 nearest body [(0.345, 'LD6', 0.254)] (Altium Component Clearance 0.254, X2 0.05)
+PASS sliver            webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0
+PASS silk              findings copper 0->0, opening 15->15; dot [28.675, 21.475] K nearest True lead 0.4250 worst copper 0.3000 opening 0.3000; label [24.07, 20.92] worst copper 0.3190 opening 0.3190, 0.7967 from LD6 body

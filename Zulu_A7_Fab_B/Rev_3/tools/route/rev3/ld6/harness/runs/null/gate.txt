@@ -1,0 +1,25 @@
+gate_ld6 null: PASS
+PASS inputs            current 4fbc32e5, pcb 5482fda2, base_moved 4fbc32e5, twin 24e8d3bd (0+0 removed, 0+0 added)
+PASS placement         LD6 (35.5000, 19.9700) r180 TOP, R136 (35.6000, 19.1000) r0 TOP; dot -> [33.725, 19.945] (placement.json agrees)
+PASS base_moved        only LD6/R136 pads may differ from CURRENT; moved: none
+PASS route_check       official CLI, edge 0.30: violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS widthcheck        width violations 0 of 0 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS judge             drc {'unmoved_base': 31, 'base_moved': 31, 'result': 31, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)
+PASS prune_stubs       0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True
+PASS route_conn        open connections 0 on 0 nets; in process 0 {}
+PASS route_check_0.40  in process, edge 0.40, SDRAM-D rules: violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS drc_sdram         exact DRC with SDRAM-D rules: current 31, result 31, new 0, fixed 0
+PASS ownership         removed 0 tracks + 0 vias, added 0 tracks + 0 vias on no net in 0 cluster(s); 0 problem(s)
+PASS via_types         new vias by type {}
+PASS edge_new          new / moved copper to the board edge: min n/a (rule 0.40)
+PASS copper_margin     0 moved/new items, min gap to other nets None (rule 0.09, aim 0.10): 0 below rule, 0 below aim
+PASS hole_hole         new vias: min hole gap on a shared layer n/a (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)
+PASS through_over_smd  through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0
+PASS via_in_smd_new    microvia-in-SMD-pad pairs: current 151, result 151, new 0 (0 not fully inside the pad)
+PASS usb               hash 5d6a7101e77d43830ff03f6fe53fffd4, P 14.7263 N 14.7263, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0; new Top copper within 0.20: 0
+PASS lasers            lasers 1337 -> 1337 (mark_microvias --expect 1337); Top-L2 363, L2-L3 317, L4-L5 320, L5-Bot 337; through 324 -> 324, buried 415 -> 415
+PASS planeweb          L2 main 1442.31 -> 1442.31 mm2, L5 main 1415.58 -> 1415.58 mm2 (raw); off-main objects not increased
+PASS body_check        findings 15 (current 15): new 0, gone 0
+PASS comp_clearance    LD6 nearest body [(0.32, 'R136', 0.254)]; R136 nearest body [(0.3, 'U2', 0.254)] (Altium Component Clearance 0.254, X2 0.05)
+PASS sliver            webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0
+PASS silk              findings copper 0->0, opening 15->15; dot [33.725, 19.945] K nearest True lead 0.0701 worst copper 0.3249 opening 0.3249; label [37.14, 19.6] worst copper 0.3149 opening 0.3149, 0.7650 from LD6 body

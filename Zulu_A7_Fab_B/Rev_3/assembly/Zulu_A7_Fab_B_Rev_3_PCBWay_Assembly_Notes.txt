@@ -1,7 +1,7 @@
 ZULU A7 FAB B REV 3 - PCBWAY ASSEMBLY NOTES
 Release date: 2026-12-10
 Source: untracked working copy, not yet in git (the PCB SHA-256 below identifies it)
-PCB SHA-256: B537F7F9B7D1311AB73C3611332DF82A1C52009DBFF457D5839D9B434033555C
+PCB SHA-256: 88D9BDB34F5645A1561AC37CCCB0FFA9B0CF59928D541E4DD58C10844B71BC4F
 
 UPLOAD SET
 PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.
@@ -195,9 +195,9 @@ SPECIAL COMPONENT INSTRUCTIONS
   DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each
   position from its own reel and check the reels on the first article.
 - 0603 LEDs LD1, LD2, LD3, LD4, LD5, LD6 (cathode = pad K, anode = pad A):
-  LD1, LD2, LD3, LD4, LD5: pad K on the EAST side (X 23.00 mm);
-  LD6: pad K on the WEST side (X 34.70 mm).
-  The two groups face opposite ways. The drawings mark each cathode
+  LD1, LD2, LD3, LD4, LD5, LD6: pad K on the EAST side (X 23.00 mm for LD1, LD2, LD3,
+  LD4, LD5; X 28.68 mm for LD6).
+  All face the same way. The drawings mark each cathode
   with a red bar, the silkscreen with a dot beside pad K.
 - LD0 (Everlight 19-337/R6GHBHC-A01/2T, 1.6 x 1.6 mm): cathodes are on the WEST side,
   the cathode-mark column (board footprint pads 2, 4, 6), anodes on the east

@@ -71,7 +71,7 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '5482fda227a01d7fcce53c3bcf4cffd1'    # Fab B Rev 3 2026-12-10 after the parameter ECO (first build 491e5e8d; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot; 2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d)
+RELEASED_MD5 = '8201ef149ca2da2dc0ea7814ab25f9a1'    # Fab B Rev 3 2026-12-10 LD6 move (parameter ECO 5482fda2; first build 491e5e8d; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot; 2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d)
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'

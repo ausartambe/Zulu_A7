@@ -84,6 +84,14 @@ PARAMETER SYNC GATE (2026-12-10, review of the Rev 3 release): tools/rev3_x2_sch
 X4's NOTE in the SchDocs and no ECO carried them to the PcbDoc, which still held Rev 2's text; nothing compared the
 two. main() now refuses, before anything is written, while tools/param_sync_gate.py finds any component parameter or
 comment of the PcbDoc that differs from the schematic (fix: Design > Update PCB Document, parameters only).
+
+LD6 MOVE (2026-12-10 evening, owner's choice "LD6 only, keep U2"; tools/route/rev3/ld6/APPLY.md): LD6 moved west of
+X1 to (27.875, 20.525) rot 0 (cathode east), R136 to (27.30, 21.42), and the FT-RXTX-LED / NetLD6_A / VCC3V3
+hook-up was re-routed (tools/route/rev3/ld6/final/final_plan.json: 5 tracks + 6 vias out, 24 tracks + 4 vias in).
+Still a first issue against the Rev 2 2026-12-07 release: the copper delta is now the two plans composed
+(rev3_copper_delta(); it equals a direct diff of the Rev 2 copper and the saved board: 138 tracks / 34 vias out,
+143 tracks / 49 vias in, 24 nets), the sliver model is the LD6 one, and LD6's narrowest mask web is now to C155
+(so EQ 4 names each 1:1 opening's neighbour instead of saying both sit next to X1).
 """
 import collections
 import datetime
@@ -110,10 +118,17 @@ PREV_COMPONENTS = os.path.join(HERE, 'route', 'rev3', 'release_rev2_2026-12-07_c
 PREV_RELEASE = 'Fab B Rev 2 2026-12-07'      # in the prose: "the Fab B Rev 2 2026-12-07 release"
 PREV_DATE = '2026-12-07'
 REV3_PLAN = os.path.join(HERE, 'route', 'rev3', 'final_plan.json')         # the copper plan applied 2026-12-10
+# the LD6 move applied after it the same evening (on top of REV3_PLAN's result); the note composes the two
+LD6_PLAN = os.path.join(HERE, 'route', 'rev3', 'ld6', 'final', 'final_plan.json')
+# the Rev 2 2026-12-07 release copper (route_model extract of the released PcbDoc e7c1957d): main() requires the composed
+# delta to equal a direct diff of this and SLIVER_MODEL (the saved board), tracks and vias as multisets
+REV2_COPPER = os.path.join(HERE, 'route', 'rev3', 'prep', 'base_cur.json')
+REV2_COPPER_MD5 = 'bb513e6c222d8b51413f0078f785af78'
 FIX1_PLAN = os.path.join(HERE, 'route', 'rev3', 'fix1', 'fix1_plan.json')  # the LD6/R84 mask rules + LD6 -0.03 mm
-# the saved board's copper model (tools/route_model.py, extracted after Fix1 and checked MATCH by compare_saved), for the
+# the saved board's copper model (tools/route_model.py, extracted after the LD6 move and checked MATCH by compare_saved
+# against tools/route/rev3/ld6/final/final_plan.json; was route/rev3/fix1/model_saved_fix1.json), for the
 # Gerber-calibrated mask-web measurement of tools/route/rev3/fix1/sliver.py; main() refuses it if LD6/R84 differ
-SLIVER_MODEL = os.path.join(HERE, 'route', 'rev3', 'fix1', 'model_saved_fix1.json')
+SLIVER_MODEL = os.path.join(HERE, 'route', 'rev3', 'ld6', 'final', 'model_saved_ld6.json')
 HEIGHTS = os.path.join(HERE, 'body_heights.json')
 BASE = 'zulu_a7_fab_b'
 RELEASE_NAME = 'Zulu A7 Fab B Rev 3'
@@ -279,6 +294,75 @@ def changed_since_superseded():
             elif data(name, old) != data(name, new):
                 changed.append(name)
     return changed, gto
+
+
+def copper_track_key(t):
+    """A track as (net, layer, width, ends sorted), rounded to 0.1 um: plans and route_model extracts agree on it."""
+    a, b = (round(t['x1'], 4), round(t['y1'], 4)), (round(t['x2'], 4), round(t['y2'], 4))
+    return (t['net'], t['layer'], round(t['w'], 4)) + tuple(sorted([a, b]))
+
+
+def copper_via_key(v):
+    """A via as (net, x, y, land, hole, first layer, last layer): plan removals and route_model extracts list the
+    whole span (a through via names all six layers), plan additions only 'from' / 'to', so the span is cut to its two
+    ends."""
+    ends = (v['span'][0], v['span'][-1]) if 'span' in v else (v['from'], v['to'])
+    return (v['net'], round(v['x'], 4), round(v['y'], 4), round(v['size'], 4), round(v['hole'], 4)) + tuple(ends)
+
+
+def board_copper(path):
+    """The PcbDoc's free tracks and vias (tools/fab_facts.read_board) in route_model's naming, for the copper checks."""
+    import fab_facts
+    names = {'Top': 'Top Layer', 'Bottom': 'Bottom Layer'}
+    b = fab_facts.read_board(path)
+    if any(t['poly'] not in (-1, 65535) for t in b['tracks']):
+        raise SystemExit('the PcbDoc has polygon-owned tracks; board_copper() compares free tracks only')
+    return {'tracks': [dict(net=t['net'] or '', layer=names.get(t['layer'], t['layer']), w=t['width'], x1=t['x1'],
+                            y1=t['y1'], x2=t['x2'], y2=t['y2']) for t in b['tracks']],
+            'vias': [dict(net=v['net'] or '', x=v['x'], y=v['y'], size=v['size'], hole=v['hole'],
+                          span=[names.get(v['span'][0], v['span'][0]), names.get(v['span'][-1], v['span'][-1])])
+                     for v in b['vias']]}
+
+
+def rev3_copper_delta():
+    """The copper change against the Rev 2 release: REV3_PLAN, then LD6_PLAN applied to its result. A later removal
+    of an earlier addition cancels it, and so does a later addition of an earlier removal (copper put back); any other
+    removal was Rev 2 copper. Returns (removed tracks, added tracks, removed vias, added vias, nets) as key lists."""
+    first, second = json.load(open(REV3_PLAN)), json.load(open(LD6_PLAN))
+    if second.get('moves') or first.get('moves'):
+        raise SystemExit('a copper plan carries part moves; rev3_copper_delta() composes copper only')
+    tk, vk = copper_track_key, copper_via_key
+    rem_t, add_t = [tk(t) for t in first['remove']], [tk(t) for t in first['tracks']]
+    rem_v, add_v = [vk(v) for v in first['remove_vias']], [vk(v) for v in first['vias']]
+    for gone, came, rem, add, key in ((second['remove'], second['tracks'], rem_t, add_t, tk),
+                                      (second['remove_vias'], second['vias'], rem_v, add_v, vk)):
+        for o in gone:
+            k = key(o)
+            if k in add:
+                add.remove(k)
+            else:
+                rem.append(k)
+        for o in came:
+            k = key(o)
+            if k in rem:
+                rem.remove(k)
+            else:
+                add.append(k)
+    if set(rem_t) & set(add_t) or set(rem_v) & set(add_v):
+        raise SystemExit('the composed Rev 3 copper delta removes and adds the same object')
+    nets = sorted({k[0] for k in rem_t + add_t + rem_v + add_v}, key=natkey)
+    return rem_t, add_t, rem_v, add_v, nets
+
+
+def direct_copper_delta(before, after):
+    """(removed tracks, added tracks, removed vias, added vias) between two copper sets (route_model extract paths or
+    board_copper() dicts), as multisets."""
+    a, b = [json.load(open(x)) if isinstance(x, str) else x for x in (before, after)]
+    ta = collections.Counter(copper_track_key(t) for t in a['tracks'])
+    tb = collections.Counter(copper_track_key(t) for t in b['tracks'])
+    va = collections.Counter(copper_via_key(v) for v in a['vias'])
+    vb = collections.Counter(copper_via_key(v) for v in b['vias'])
+    return ta - tb, tb - ta, va - vb, vb - va
 
 
 def relocated_parts(B):
@@ -517,8 +601,24 @@ def main():
     ep = [e for e in vip if e['ref'] == 'U2' and e['pad'] == 'EP']
     x4_2 = [e for e in vip if e['ref'] == 'X4' and e['pad'] == '2']
 
-    plan = json.load(open(REV3_PLAN))
-    rnets = sorted({o['net'] for k in ('remove', 'remove_vias', 'tracks', 'vias') for o in plan[k]}, key=natkey)
+    crem_t, cadd_t, crem_v, cadd_v, rnets = rev3_copper_delta()
+    if S24['via_total'] - len(crem_v) + len(cadd_v) != F['via_total']:
+        raise SystemExit('Rev 2 vias %d - %d + %d != %d on the board: the composed copper plans are not the board'
+                         % (S24['via_total'], len(crem_v), len(cadd_v), F['via_total']))
+    # the composed plans must be exactly what changed between the Rev 2 release copper and the PcbDoc's own copper,
+    # and SLIVER_MODEL (the mask-web measurement above) must carry that same copper
+    if hashlib.md5(open(REV2_COPPER, 'rb').read()).hexdigest() != REV2_COPPER_MD5:
+        raise SystemExit('%s is not the Rev 2 release extract (md5 %s)' % (REV2_COPPER, REV2_COPPER_MD5))
+    board_cu = board_copper(PCB)
+    if any(sum(x.values()) for x in direct_copper_delta(SLIVER_MODEL, board_cu)):
+        raise SystemExit('%s does not carry the PcbDoc\'s copper: re-extract it (tools/route_model.py)' % SLIVER_MODEL)
+    direct = direct_copper_delta(REV2_COPPER, board_cu)
+    composed = tuple(collections.Counter(x) for x in (crem_t, cadd_t, crem_v, cadd_v))
+    if direct != composed:
+        raise SystemExit('the composed copper plans differ from the Rev 2 -> saved board diff: %s'
+                         % ['%s %d vs %d' % (n, sum(d.values()), sum(c.values()))
+                            for n, d, c in zip(('removed tracks', 'added tracks', 'removed vias', 'added vias'),
+                                               direct, composed) if d != c])
     andj = lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]  # noqa: E731
     fmtp = lambda a, b: '%s (%.2f, %.2f) -> (%.2f, %.2f)%s' % (  # noqa: E731
         '', a[3], a[4], b[3], b[4], '' if abs(a[2] - b[2]) < 0.001 else ', rot %g -> %g' % (a[2], b[2]))
@@ -592,8 +692,8 @@ def main():
               'no vias. Via objects %s -> %s: through vias %d -> %d, Top-L2 %d -> %d, L2-L3 %d -> %d, L3-L4 buried '
               '%d -> %d, L4-L5 %d -> %d, L5-Bottom %d -> %d (laser microvias %s -> %s); still no through via in any '
               'SMD pad.'
-              % (len(rnets), andj(rnets), len(plan['remove']), len(plan['remove_vias']), len(plan['tracks']),
-                 len(plan['vias']), pusb['USB_D_P'], pusb['USB_D_N'], usb['USB_D_P'], usb['USB_D_N'], pcoupled,
+              % (len(rnets), andj(rnets), len(crem_t), len(crem_v), len(cadd_t),
+                 len(cadd_v), pusb['USB_D_P'], pusb['USB_D_N'], usb['USB_D_P'], usb['USB_D_N'], pcoupled,
                  coupled, format(S24['via_total'], ','), format(F['via_total'], ','),
                  sgeo['Top-Bottom'], n['Top-Bottom'], sgeo['Top-L2-GND'], n['Top-L2-GND'],
                  sgeo['L2-GND-L3-SIG'], n['L2-GND-L3-SIG'], sgeo['L3-SIG-L4-SIG'], n['L3-SIG-L4-SIG'],
@@ -601,7 +701,7 @@ def main():
                  format(suvia, ','), format(uvia, ',')))
     L += wrap('Solder mask: the openings of LD6 (Top, %d pads) and R84 (Bottom, %d pads) are 1:1 with their copper '
               '(%.2f x %.2f mm and %.2f x %.2f mm in GTS / GBS) instead of the board\'s 0.05 mm expansion, so that the '
-              'webs to X1\'s pads keep the 0.10 mm minimum (see ENGINEERING QUESTIONS). The other openings moved '
+              'webs to the neighbouring pads keep the 0.10 mm minimum (see ENGINEERING QUESTIONS). The other openings moved '
               'with their pads.'
               % (one_to_one['LD6'][1], one_to_one['R84'][1], one_to_one['LD6'][2], one_to_one['LD6'][3],
                  one_to_one['R84'][2], one_to_one['R84'][3]))
@@ -900,12 +1000,12 @@ def main():
         'the U2 openings without approval.',
         'Solder-mask openings on LD6 (Top) and R84 (Bottom), new in Fab B Rev 3: their pads use a 0 mm mask '
         'expansion, i.e. the GTS/GBS openings are 1:1 with the copper (LD6 %.2f x %.2f mm, R84 %.2f x %.2f mm), '
-        'because both sit next to X1\'s pads, where the board\'s 0.05 mm expansion would leave a mask web under the '
-        '0.10 mm minimum. As drawn the narrowest web is %.4f mm at LD6 (to %s, %s) and %.4f mm at R84 (to %s, %s). '
+        'because each sits next to another part\'s pads (LD6 by %s, R84 by %s), where the board\'s 0.05 mm '
+        'expansion would leave a mask web under the 0.10 mm minimum. As drawn the narrowest web is %.4f mm at LD6 (to %s, %s) and %.4f mm at R84 (to %s, %s). '
         'Can these 1:1 openings and webs be held? Please do not enlarge the LD6 or R84 openings without approval, '
         'and do not remove the webs (no gang opening).'
         % (one_to_one['LD6'][2], one_to_one['LD6'][3], one_to_one['R84'][2], one_to_one['R84'][3],
-           webs121['LD6'][0], webs121['LD6'][1], webs121['LD6'][2], webs121['R84'][0], webs121['R84'][1],
+           webs121['LD6'][1].split('-')[0], webs121['R84'][1].split('-')[0], webs121['LD6'][0], webs121['LD6'][1], webs121['LD6'][2], webs121['R84'][0], webs121['R84'][1],
            webs121['R84'][2]),
         'Projected hole overlaps: at %d places, vias of two different nets that share no copper layer overlap '
         'in plan view (%d of them exactly coaxial). Each pair is listed below by the two drills that overlap, '

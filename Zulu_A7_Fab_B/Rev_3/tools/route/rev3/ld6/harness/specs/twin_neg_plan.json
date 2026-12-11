@@ -1,0 +1,10 @@
+{"_comment": "NEGATIVE harness test, deliberately bad: removes the kept U2-54 source microvia, adds a GND track, a 0.25/0.10 VCC3V3 via that serves nothing beside the USB pair, and a NetLD6_A track on L2",
+ "moves": [],
+ "remove": [],
+ "remove_vias": [
+  {"net": "FT-RXTX-LED", "x": 31.75, "y": 19.1, "size": 0.3, "hole": 0.15, "span": ["Top Layer", "L2-GND"]}],
+ "tracks": [
+  {"net": "GND", "layer": "Top Layer", "w": 0.1, "x1": 27.0, "y1": 20.9, "x2": 27.6, "y2": 20.9},
+  {"net": "NetLD6_A", "layer": "L2-GND", "w": 0.1, "x1": 36.3001, "y1": 19.97, "x2": 36.3001, "y2": 20.3}],
+ "vias": [
+  {"net": "VCC3V3", "x": 28.4, "y": 20.12, "size": 0.25, "hole": 0.10, "span": ["Top Layer", "L2-GND"]}]}
