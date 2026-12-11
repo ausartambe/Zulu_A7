@@ -390,8 +390,8 @@ PcbDoc; three record wording nits. Re-run: FAB NOTES, BOM, CPL and assembly note
 
 ## Not done / open
 
-- **The morning release is committed on master (e109edb), not pushed. The LD6 move is NOT committed yet.** The
-  repository is public, and the order number must stay out of every file.
+- **Both releases are committed on master and NOT pushed: the morning release in e109edb, the LD6 move in
+  58294cc.** The repository is public, and the order number must stay out of every file.
 - The Wurth 11-pin second source 61301111121 in `tools/bom_audit.py` is unverified and marked "verify before
   ordering". The 9-pin 61300911121 was found.
 - `tools/FabB_SyncBodies.pas` is the Rev 2 sync script. It refuses on Rev 3 because the moved parts fail its
