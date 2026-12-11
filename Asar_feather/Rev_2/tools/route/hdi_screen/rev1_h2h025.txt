@@ -1,0 +1,39 @@
+md5 = "296763a971ef03fac0e2caeac021bec1"
+mode = {"sdram": "either", "h2h_diff": 0.25, "relaxed": false}
+counts = {"pads": 848, "vias": 1805, "tracks": 4964, "hole_pads": 34, "smd_pads": 814}
+sites_total = 906
+xy_sites = 906
+xy_with_two_nets = 0
+staggered_pairs_within_0p6 = 207
+site_weights = {"1": 342, "2": 406, "3": 95, "4": 58, "5": 5}
+candidates = 6
+candidate_flags = {"U1-field": 1, "U3-field": 0, "GND/VCC3V3": 0, "SDRAM net": 1}
+interfaces_before = {"Top-L2 on L2-L3": 285, "L2-L3 on buried": 141, "L4-L5 on buried": 107, "L5-Bot on L4-L5": 257, "L2-L3+L3-L4+L4-L5 coincident": 63, "laser-on-laser": 542, "laser-on-buried": 248}
+interfaces_after = {"Top-L2 on L2-L3": 282, "L2-L3 on buried": 141, "L4-L5 on buried": 107, "L5-Bot on L4-L5": 254, "L2-L3+L3-L4+L4-L5 coincident": 63, "laser-on-laser": 536, "laser-on-buried": 248}
+min_pitch_selected = 2.5939
+plane_merge_sites = 3
+void_under_tracks_total = 0.938
+conflict_edges = 0
+selected_sites = 6
+selected_weights = {"2": 6}
+via_objects_removed = 12
+net_via_reduction = 6
+laser_records_removed = 12
+buried_removed = 0
+through_added = 6
+census_before = {"Top-Bot": 109, "Top-L2": 400, "L2-L3": 329, "L3-L4": 316, "L4-L5": 311, "L5-Bot": 340}
+census_after = {"Top-Bot": 115, "Top-L2": 397, "L2-L3": 326, "L3-L4": 316, "L4-L5": 308, "L5-Bot": 337}
+total_before = 1805
+total_after = 1799
+span_vias_at_passing_sites = {"Top-L2": 3, "L2-L3": 3, "L3-L4": 0, "L4-L5": 3, "L5-Bot": 3}
+rejected_first_reason = {"via-spacing": 475, "top-pad": 250, "bottom-pad": 125, "Top-track": 31, "L3-SIG-track": 5, "L4-SIG-track": 9, "Bottom-track": 2, "x3-keepout": 3}
+rejected_all_reasons = {"top-pad": 544, "bottom-pad": 527, "via-spacing": 475, "L3-SIG-track": 453, "Top-track": 418, "L4-SIG-track": 417, "Bottom-track": 317, "analog-gate": 8, "x3-keepout": 5, "L5-VCC3V3-track": 3}
+rejected_sole_reason = {"bottom-pad": 45, "top-pad": 28, "L4-SIG-track": 5, "Top-track": 4, "x3-keepout": 3, "via-spacing": 2, "L3-SIG-track": 2, "Bottom-track": 2}
+rules_used {"clearance": 0.07619999999999999, "sdram_inner": 0.09999979999999999, "sdram_clk": 0.19999959999999997, "plane_thruvia": 0.17500092, "npth": 0.24999949999999999, "plane_npth": 0.39999919999999994, "hole_to_hole": 0.23999952, "through_hole": 0.19999959999999997, "through_land": 0.3499993, "noplug_cu": 0.0762, "noplug_mask": 0.1, "edge_land": 0.4, "mount_keep": 2.5, "ko_grow": 0.05, "analog_gap": 0.3, "pitch_same_net": 0.44, "pitch_diff_net": 0.45, "mask_rules": [[1, ["C3"], 0.019999959999999997], [2, ["U2"], 0.035001199999999996], [4, ["U1"], 0.0], [5, ["X3"], 0.039999919999999994], [6, "All", 0.04999989999999999]], "mask_cache_mismatches": 0, "u1_box": [19.65, 6.68, 29.15, 16.18], "u3_box": [31.4, 7.83, 38.6, 15.03], "mount_holes": [[2.54, 2.54], [2.54, 20.32], [48.26, 2.54], [48.26, 20.32]]}
+selected:
+  VCC1V0         (7.5750, 8.7000) L4-L5+L5-Bot w2 ['new L2 void', 'L5 web 0.032<3mil (voids merge)'] void-under 0.000 []
+  VBATT          (13.0500, 18.9000) Top-L2+L2-L3 w2 ['new L5 void', 'L5 web -0.238<3mil (voids merge)'] void-under 0.000 []
+  VCC1V8         (15.3750, 20.0500) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.000 []
+  N$LD0R         (43.3000, 5.4500) Top-L2+L2-L3 w2 ['new L5 void'] void-under 0.000 []
+  VCC1V0         (21.3500, 11.2750) L4-L5+L5-Bot w2 ['U1-field', 'new L2 void', 'L2 web -0.075<3mil (voids merge)'] void-under 0.370 [('L3-SIG', 'VCCADC', 0.0049), ('L3-SIG', 'VCCADC', 0.0044), ('Bottom', 'SD-DAT0', 0.3606)]
+  A5             (38.9250, 8.2500) Top-L2+L2-L3 w2 ['SDRAM-net', 'new L5 void'] void-under 0.568 [('Top', 'A4', 0.2299), ('Top', 'A4', 0.3385)]

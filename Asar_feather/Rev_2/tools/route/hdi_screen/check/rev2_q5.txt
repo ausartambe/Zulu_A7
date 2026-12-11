@@ -1,0 +1,30 @@
+rules: clr 0.0762 sdram 0.1000 sdclk 0.2000 npth 0.2500 h2h 0.2400 th 0.2000/0.3500 | variant blind 0.2032 mdiff 0.2500 msame 0.2000
+pads whose stored mask value/mode differ from rule: 0 [] modes Counter({1: 880})
+outline verts 9 mount [(2.54, 2.54), (2.54, 20.32), (48.26, 2.54), (48.26, 20.32)] keepouts [[38.3, 10.855, 40.4, 13.455], [42.5, 7.805, 44.6, 16.405]]
+sites 895 passing 9
+  PASS ('BTN', 29.825, 5.975) ['L2-L3', 'L3-L4', 'Top-L2']
+  PASS ('VCC1V0', 7.575, 8.7) ['L4-L5', 'L5-Bot']
+  PASS ('SD-CMD', 37.645, 12.62) ['L3-L4', 'L4-L5', 'L5-Bot']
+  PASS ('VBATT', 13.05, 18.9) ['L2-L3', 'Top-L2']
+  PASS ('VCC1V8', 15.375, 20.05) ['L4-L5', 'L5-Bot']
+  PASS ('N$LD0R', 43.3, 5.45) ['L2-L3', 'Top-L2']
+  PASS ('VCC1V0', 21.35, 11.275) ['L4-L5', 'L5-Bot']
+  PASS ('BTN', 40.55, 8.375) ['L2-L3', 'Top-L2']
+  PASS ('A5', 39.075, 9.2) ['L2-L3', 'Top-L2']
+screen sites 895 key match 895
+screen pass 9 mine 9 agree 9 screen-only [] mine-only []
+first reason mine   {'bottom-pad': 152, 'top-pad': 301, 'via-spacing': 378, 'x3-keepout': 4, 'L4-SIG-track': 10, 'Top-track': 32, 'L3-SIG-track': 6, 'Bottom-track': 3}
+first reason screen {'bottom-pad': 114, 'top-pad': 251, 'via-spacing': 472, 'x3-keepout': 4, 'L4-SIG-track': 9, 'Top-track': 29, 'L3-SIG-track': 5, 'Bottom-track': 2}
+KO_NEED 0.07619999999999999
+first-reason disagreements 98
+all-fail mine   {'top-pad': 549, 'bottom-pad': 512, 'L3-SIG-track': 434, 'L4-SIG-track': 414, 'Top-track': 409, 'via-spacing': 378, 'Bottom-track': 302, 'analog-gate': 9, 'x3-keepout': 6, 'L5-VCC3V3-track': 3}
+all-fail screen {'top-pad': 549, 'bottom-pad': 512, 'via-spacing': 472, 'L3-SIG-track': 434, 'L4-SIG-track': 414, 'Top-track': 409, 'Bottom-track': 302, 'analog-gate': 9, 'x3-keepout': 6, 'L5-VCC3V3-track': 3}
+per-site test disagreements {('via-spacing', 'screen'): 96, ('via-spacing', 'mine'): 2}
+  ('via-spacing', 'screen') (('TDI', 9.95, 3.2), {'vl_Top': (0.0019127311891525556, {'obj': 'via Top-L2', 'net': 'TDO', 'gap': 0.0781, 'need': 0.0762}), 'vl_L2': (0.0019127311891525556, {'obj': 'via L2-L3', 'net': 'TDO', 'gap': 0.0781, 'need': 0.0762}), 'vl_L3': (0.0019127311891525556, {'obj': 'via L2-L3', 'net': 'TDO', 'gap': 0.0781, 'need': 0.0762}), 'tr_L3': (0.014115167098741166, {'obj': 'track', 'net': 'TDO', 'gap': 0.0903, 'need': 0.0762}), 'pd_Bot': (-0.09824679939716857, {'obj': 'pad R18-2', 'net': 'FT-REF', 'gap': -0.022, 'need': 0.0762, 'th': False}), 'noplug_Top': (-0.25119965, {'pad': 'U2-17', 'net': 'TDI', 'why': 'land-cu', 'cu_gap': -0.175, 'hole_mask': -0.1}), 'noplug_Bot': (-0.10002539999999842, {'pad': 'R18-2', 'net': 'FT-REF', 'why': 'hole-mask', 'cu_gap': -0.022, 'hole_mask': -0.0})})
+  ('via-spacing', 'screen') (('GNDADC', 22.9125, 6.9425), {'drill': (0.017797005462829807, {'other': 'GNDADC', 'span': 'L5-Bot', 'gap': 0.221, 'need': 0.2032, 'same': True}), 'tr_Top': (-0.021799550000000528, {'obj': 'track', 'net': 'D14', 'gap': 0.0544, 'need': 0.0762}), 'noplug_Top': (-0.25119965, {'pad': 'U1-A13', 'net': 'GNDADC', 'why': 'land-cu', 'cu_gap': -0.175, 'hole_mask': -0.1})})
+  ('via-spacing', 'screen') (('GND', 13.175, 9.875), {'noplug_Bot': (-0.25119965, {'pad': 'R102-2', 'net': 'GND', 'why': 'land-cu', 'cu_gap': -0.175, 'hole_mask': -0.1})})
+  ('via-spacing', 'mine') (('VCC3V3', 25.9, 12.4301), {'drill': (-0.008018249801208494, {'other': 'GND', 'span': 'Top-Bot', 'gap': 0.242, 'need': 0.25, 'same': False}), 'vl_Top': (0.015782050198791503, {'obj': 'via Top-Bot', 'net': 'GND', 'gap': 0.092, 'need': 0.0762}), 'tr_Top': (-0.03930015000000228, {'obj': 'track', 'net': 'FLASH-D03', 'gap': 0.0369, 'need': 0.0762}), 'vl_L2': (0.015782050198791503, {'obj': 'via Top-Bot', 'net': 'GND', 'gap': 0.092, 'need': 0.0762}), 'vl_L3': (0.015782050198791503, {'obj': 'via Top-Bot', 'net': 'GND', 'gap': 0.092, 'need': 0.0762}), 'vl_L4': (0.015782050198791503, {'obj': 'via Top-Bot', 'net': 'GND', 'gap': 0.092, 'need': 0.0762}), 'vl_L5': (0.015782050198791503, {'obj': 'via Top-Bot', 'net': 'GND', 'gap': 0.092, 'need': 0.0762}), 'vl_Bot': (0.015782050198791503, {'obj': 'via Top-Bot', 'net': 'GND', 'gap': 0.092, 'need': 0.0762}), 'tr_Bot': (-0.23265937859319263, {'obj': 'track', 'net': 'GND', 'gap': -0.1565, 'need': 0.0762}), 'pd_Bot': (-0.2510878900000012, {'obj': 'pad C90-2', 'net': 'GND', 'gap': -0.1749, 'need': 0.0762, 'th': False}), 'noplug_Top': (-0.25119965, {'pad': 'U1-M7', 'net': 'VCC3V3', 'why': 'land-cu', 'cu_gap': -0.175, 'hole_mask': -0.1}), 'noplug_Bot': (-0.2510878900000012, {'pad': 'C90-2', 'net': 'GND', 'why': 'land-cu', 'cu_gap': -0.1749, 'hole_mask': -0.1})})
+  ('via-spacing', 'mine') (('BS0', 25.9, 15.4301), {'drill': (-0.0031466271904713183, {'other': 'CHAN20', 'span': 'L3-L4', 'gap': 0.2469, 'need': 0.25, 'same': False}), 'tr_Top': (-0.03929760999999818, {'obj': 'track', 'net': 'AIN16_P', 'gap': 0.0369, 'need': 0.0762}), 'vl_L3': (0.011853842809528656, {'obj': 'via L3-L4', 'net': 'CHAN20', 'gap': 0.1119, 'need': 0.1}), 'tr_L3': (-0.013991681152621796, {'obj': 'track', 'net': 'CHAN20', 'gap': 0.086, 'need': 0.1}), 'vl_L4': (0.011853842809528656, {'obj': 'via L3-L4', 'net': 'CHAN20', 'gap': 0.1119, 'need': 0.1}), 'tr_L4': (-0.26835907859319263, {'obj': 'track', 'net': 'LDQM', 'gap': -0.1684, 'need': 0.1}), 'tr_Bot': (-0.17962557804460444, {'obj': 'track', 'net': 'FPGA-TMS', 'gap': -0.1034, 'need': 0.0762}), 'pd_Bot': (-0.15128874999999942, {'obj': 'pad C109-2', 'net': 'GND', 'gap': -0.0751, 'need': 0.0762, 'th': False}), 'noplug_Top': (-0.25119965, {'pad': 'U1-V7', 'net': 'BS0', 'why': 'land-cu', 'cu_gap': -0.175, 'hole_mask': -0.1}), 'noplug_Bot': (-0.15128874999999942, {'pad': 'C109-2', 'net': 'GND', 'why': 'land-cu', 'cu_gap': -0.0751, 'hole_mask': -0.0501})})
+sole-reason mine {'bottom-pad': 52, 'x3-keepout': 4, 'top-pad': 28, 'L4-SIG-track': 4, 'L3-SIG-track': 3, 'Top-track': 6, 'Bottom-track': 3, 'via-spacing': 1}
+via-spacing sites 378 hole-fail 330 land-only 48
+hole-fail where the WORST drill is same-net 10

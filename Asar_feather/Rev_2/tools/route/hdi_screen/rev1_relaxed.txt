@@ -1,0 +1,96 @@
+md5 = "296763a971ef03fac0e2caeac021bec1"
+mode = {"sdram": "either", "h2h_diff": null, "relaxed": true}
+counts = {"pads": 848, "vias": 1805, "tracks": 4964, "hole_pads": 34, "smd_pads": 814}
+sites_total = 906
+xy_sites = 906
+xy_with_two_nets = 0
+staggered_pairs_within_0p6 = 207
+site_weights = {"1": 342, "2": 406, "3": 95, "4": 58, "5": 5}
+candidates = 63
+candidate_flags = {"U1-field": 2, "U3-field": 4, "GND/VCC3V3": 27, "SDRAM net": 4}
+interfaces_before = {"Top-L2 on L2-L3": 285, "L2-L3 on buried": 141, "L4-L5 on buried": 107, "L5-Bot on L4-L5": 257, "L2-L3+L3-L4+L4-L5 coincident": 63, "laser-on-laser": 542, "laser-on-buried": 248}
+interfaces_after = {"Top-L2 on L2-L3": 270, "L2-L3 on buried": 134, "L4-L5 on buried": 94, "L5-Bot on L4-L5": 231, "L2-L3+L3-L4+L4-L5 coincident": 59, "laser-on-laser": 501, "laser-on-buried": 228}
+min_pitch_selected = 0.5423
+plane_merge_sites = 23
+void_under_tracks_total = 13.786
+conflict_edges = 0
+selected_sites = 63
+selected_weights = {"1": 22, "2": 25, "3": 12, "4": 4}
+via_objects_removed = 124
+net_via_reduction = 61
+laser_records_removed = 108
+buried_removed = 16
+through_added = 63
+census_before = {"Top-Bot": 109, "Top-L2": 400, "L2-L3": 329, "L3-L4": 316, "L4-L5": 311, "L5-Bot": 340}
+census_after = {"Top-Bot": 172, "Top-L2": 374, "L2-L3": 313, "L3-L4": 300, "L4-L5": 282, "L5-Bot": 303}
+total_before = 1805
+total_after = 1744
+span_vias_at_passing_sites = {"Top-L2": 26, "L2-L3": 16, "L3-L4": 16, "L4-L5": 29, "L5-Bot": 37}
+rejected_first_reason = {"via-spacing": 471, "top-pad": 92, "bottom-pad": 102, "Top-track": 104, "L3-SIG-track": 33, "L4-SIG-track": 32, "Bottom-track": 6, "x3-keepout": 3}
+rejected_all_reasons = {"via-spacing": 471, "L3-SIG-track": 453, "Top-track": 418, "L4-SIG-track": 417, "Bottom-track": 317, "bottom-pad": 262, "top-pad": 230, "x3-keepout": 5, "L5-VCC3V3-track": 3}
+rejected_sole_reason = {"top-pad": 24, "via-spacing": 23, "bottom-pad": 23, "L4-SIG-track": 21, "Top-track": 18, "L3-SIG-track": 9, "Bottom-track": 6, "x3-keepout": 3}
+rules_used {"clearance": 0.07619999999999999, "sdram_inner": 0.09999979999999999, "sdram_clk": 0.19999959999999997, "plane_thruvia": 0.17500092, "npth": 0.24999949999999999, "plane_npth": 0.39999919999999994, "hole_to_hole": 0.23999952, "through_hole": 0.19999959999999997, "through_land": 0.3499993, "noplug_cu": null, "noplug_mask": null, "edge_land": 0.07619999999999999, "mount_keep": 0.0, "ko_grow": 0.05, "analog_gap": 0.0, "pitch_same_net": 0.44, "pitch_diff_net": 0.44, "mask_rules": [[1, ["C3"], 0.019999959999999997], [2, ["U2"], 0.035001199999999996], [4, ["U1"], 0.0], [5, ["X3"], 0.039999919999999994], [6, "All", 0.04999989999999999]], "mask_cache_mismatches": 0, "u1_box": [19.65, 6.68, 29.15, 16.18], "u3_box": [31.4, 7.83, 38.6, 15.03], "mount_holes": [[2.54, 2.54], [2.54, 20.32], [48.26, 2.54], [48.26, 20.32]]}
+selected:
+  VCC3V3         (48.8000, 11.5550) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  SD-DAT3        (48.8000, 9.3548) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.361 [('L4-SIG', 'SD-CLK', 0.3606)]
+  SD-DAT2        (48.8000, 8.2550) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.953 [('L4-SIG', 'SD-CLK', 0.3103), ('L4-SIG', 'SD-CLK', 0.0354), ('L4-SIG', 'SD-CLK', 0.025), ('L4-SIG', 'SD-CLK', 0.1414), ('L4-SIG', 'SD-CLK', 0.0559), ('L4-SIG', 'SD-CLK', 0.25), ('L4-SIG', 'SD-CLK', 0.0354), ('L4-SIG', 'SD-CLK', 0.025), ('L4-SIG', 'SD-CLK', 0.0354), ('L4-SIG', 'SD-CLK', 0.0397)]
+  SD-DAT1        (48.8000, 15.9550) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.000 []
+  SD-DAT0        (48.8000, 14.8549) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.000 []
+  SD-CMD         (48.8000, 10.4549) L3-L4+L4-L5+L5-Bot w3 ['new L2 void'] void-under 0.361 [('L4-SIG', 'SD-CLK', 0.3606)]
+  VCC3V3         (40.8500, 3.1500) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC3V3         (2.5800, 5.8500) Top-L2+L2-L3+L3-L4+L4-L5 w4 ['power-net'] void-under 0.000 []
+  PWR_PGOODALL   (5.8100, 3.4000) Top-L2+L2-L3 w2 ['new L5 void'] void-under 0.000 []
+  PWR_CHRG       (6.9500, 4.3300) Top-L2+L2-L3 w2 ['new L5 void', 'L5 web -0.007<3mil (voids merge)'] void-under 0.000 []
+  GND            (2.0000, 17.4500) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  GND            (6.8350, 6.4000) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  GND            (6.8350, 2.6750) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  FT-RXTX-LED    (3.9250, 7.1000) Top-L2+L2-L3 w2 ['new L5 void'] void-under 0.000 []
+  VCC1V0         (7.5750, 8.7000) L4-L5+L5-Bot w2 ['new L2 void', 'L5 web 0.032<3mil (voids merge)'] void-under 0.000 []
+  UART_FT_CTS#   (11.3500, 4.6500) L3-L4+L4-L5+L5-Bot w3 ['new L2 void', 'L5 web 0.041<3mil (voids merge)'] void-under 0.733 [('L3-SIG', 'TDO', 0.0699), ('L3-SIG', 'TDO', 0.0707), ('L3-SIG', 'TDO', 0.25), ('L3-SIG', 'TDO', 0.081), ('L3-SIG', 'RST#', 0.2598), ('Bottom', 'CLK-12M-FT', 0.002)]
+  TMS            (10.1250, 4.5000) L3-L4+L4-L5+L5-Bot w3 ['new L2 void', 'L2 web -0.149<3mil (voids merge)'] void-under 1.039 [('Top', 'RST#', 0.0827), ('Top', 'RST#', 0.025), ('Top', 'RST#', 0.0354), ('Top', 'RST#', 0.025), ('Top', 'RST#', 0.2475), ('Top', 'RST#', 0.0817), ('Bottom', 'FT-REF', 0.2872), ('Bottom', 'FT-REF', 0.2549)]
+  SDRAM-CS#      (36.6750, 14.7750) Top-L2+L2-L3+L3-L4 w3 ['U3-field', 'SDRAM-net', 'L2 web -0.149<3mil (voids merge)', 'new L5 void', 'L5 web -0.149<3mil (voids merge)'] void-under 0.387 [('L3-SIG', 'A3', 0.1868), ('L3-SIG', 'A3', 0.0031), ('L4-SIG', 'A2', 0.1969)]
+  SD-DAT0        (21.6000, 18.9999) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.520 [('Top', 'CLK-12M-SHARED', 0.2603), ('L4-SIG', 'SD-DAT1', 0.2593)]
+  PWR_PROG       (12.6750, 16.4750) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.000 []
+  PWR_FB2        (12.5500, 18.0500) L3-L4+L4-L5+L5-Bot w3 ['new L2 void', 'L2 web 0.012<3mil (voids merge)', 'L5 web -0.103<3mil (voids merge)'] void-under 0.000 []
+  PROG#          (13.5500, 4.4750) L3-L4+L4-L5+L5-Bot w3 ['new L2 void'] void-under 0.735 [('L3-SIG', 'TDO', 0.0181), ('L3-SIG', 'TDO', 0.0559), ('L3-SIG', 'TDO', 0.0707), ('L3-SIG', 'TDO', 0.3303), ('L4-SIG', 'TDI', 0.2598)]
+  GND            (24.3200, 2.8450) L4-L5+L5-Bot w2 ['power-net', 'L5 web -0.199<3mil (voids merge)'] void-under 0.000 []
+  GND            (4.1250, 10.1300) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  EE-DATA        (15.4250, 4.6750) L3-L4+L4-L5+L5-Bot w3 ['new L2 void'] void-under 1.196 [('L3-SIG', 'TDO', 0.1968), ('L3-SIG', 'TDO', 0.2598), ('L4-SIG', 'TDI', 0.2598), ('L4-SIG', 'RST#', 0.3053), ('L4-SIG', 'RST#', 0.1061), ('L4-SIG', 'RST#', 0.0681)]
+  EE-CLK         (9.5150, 12.4750) L3-L4+L4-L5+L5-Bot w3 ['new L2 void', 'L2 web -0.101<3mil (voids merge)', 'L5 web -0.076<3mil (voids merge)'] void-under 0.756 [('L3-SIG', 'EE-CS', 0.3088), ('L3-SIG', 'EE-CS', 0.2449), ('L4-SIG', 'PWR_PGOODALL', 0.2027)]
+  A7             (37.2000, 9.0750) Top-L2+L2-L3+L3-L4 w3 ['U3-field', 'SDRAM-net', 'L2 web 0.053<3mil (voids merge)', 'new L5 void'] void-under 1.905 [('L3-SIG', 'LED2', 0.2549), ('L3-SIG', 'LED2', 0.0354), ('L3-SIG', 'LED2', 0.025), ('L3-SIG', 'LED2', 0.1868), ('L3-SIG', 'A8', 0.0012), ('L4-SIG', 'ANALOG-IO1', 0.2549), ('L4-SIG', 'ANALOG-IO1', 0.0354), ('L4-SIG', 'ANALOG-IO1', 0.025), ('L4-SIG', 'ANALOG-IO1', 0.1768), ('L4-SIG', 'ANALOG-IO1', 0.025), ('L4-SIG', 'ANALOG-IO1', 0.0354), ('L4-SIG', 'ANALOG-IO1', 0.25), ('L4-SIG', 'ANALOG-IO1', 0.0354), ('L4-SIG', 'ANALOG-IO1', 0.025), ('L4-SIG', 'ANALOG-IO1', 0.1768), ('L4-SIG', 'ANALOG-IO1', 0.0031), ('Bottom', 'SD-CLK', 0.3588)]
+  A1             (37.0750, 13.8750) Top-L2+L2-L3+L3-L4 w3 ['U3-field', 'SDRAM-net', 'L2 web -0.222<3mil (voids merge)', 'new L5 void', 'L5 web -0.222<3mil (voids merge)'] void-under 1.174 [('L3-SIG', 'A3', 0.1969), ('L4-SIG', 'ANALOG-IO0', 0.2549), ('L4-SIG', 'ANALOG-IO0', 0.0559), ('L4-SIG', 'ANALOG-IO0', 0.1225), ('Bottom', 'D6', 0.0317), ('Bottom', 'D6', 0.2), ('Bottom', 'D6', 0.0354), ('Bottom', 'D6', 0.025), ('Bottom', 'D6', 0.2518)]
+  VBATT          (13.0500, 18.9000) Top-L2+L2-L3 w2 ['new L5 void', 'L5 web -0.238<3mil (voids merge)'] void-under 0.000 []
+  VCC3V3         (10.7000, 19.5750) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC1V8         (15.3750, 20.0500) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.000 []
+  PWR_VC3        (5.4500, 19.7500) L4-L5+L5-Bot w2 ['new L2 void', 'L5 web 0.024<3mil (voids merge)'] void-under 0.361 [('L4-SIG', 'PWR_FB3', 0.3606)]
+  PWR_PGOODALL   (7.6750, 9.3000) L4-L5+L5-Bot w2 ['new L2 void', 'L5 web 0.032<3mil (voids merge)'] void-under 0.000 []
+  PWR_FB3        (5.4500, 19.1500) L4-L5+L5-Bot w2 ['new L2 void', 'L5 web 0.024<3mil (voids merge)'] void-under 0.000 []
+  LD4_A          (10.2750, 9.0250) L4-L5+L5-Bot w2 ['new L2 void'] void-under 0.000 []
+  GND            (14.7500, 14.6000) L2-L3+L3-L4+L4-L5+L5-Bot w4 ['power-net', 'L5 web 0.016<3mil (voids merge)'] void-under 0.000 []
+  GND            (16.3750, 11.5250) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  N$LD0R         (39.4250, 4.7750) Top-L2+L2-L3 w2 ['L2 web -0.012<3mil (voids merge)', 'new L5 void', 'L5 web -0.012<3mil (voids merge)'] void-under 0.000 []
+  N$LD0R         (43.3000, 5.4500) Top-L2+L2-L3 w2 ['new L5 void'] void-under 0.000 []
+  VCC3V3         (45.1250, 8.9750) Top-L2+L2-L3+L3-L4+L4-L5 w4 ['power-net'] void-under 0.000 []
+  GND            (50.1250, 6.4250) Top-L2 w1 ['power-net', 'new L5 void', 'L5 web 0.075<3mil (voids merge)'] void-under 0.000 []
+  VCC3V3         (45.2750, 6.0250) Top-L2+L2-L3+L3-L4+L4-L5 w4 ['power-net'] void-under 0.000 []
+  VCC3V3         (34.3000, 11.8000) L5-Bot w1 ['U3-field', 'power-net', 'new L2 void'] void-under 0.000 []
+  VCC3V3         (22.7000, 4.7000) L5-Bot w1 ['power-net', 'new L2 void', 'L2 web 0.015<3mil (voids merge)'] void-under 0.000 []
+  VCC3V3         (30.3000, 2.7000) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC3V3         (33.5000, 2.7000) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC3V3         (33.5000, 4.1000) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC3V3         (30.3000, 5.5000) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC3V3         (14.1500, 4.4750) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.456 [('L3-SIG', 'TDO', 0.0354), ('L3-SIG', 'TDO', 0.0559), ('L3-SIG', 'TDO', 0.1053), ('L3-SIG', 'TDO', 0.1354), ('L3-SIG', 'TDO', 0.0559), ('L3-SIG', 'TDO', 0.0681)]
+  VCC3V3         (24.7750, 2.5500) L5-Bot w1 ['power-net', 'new L2 void'] void-under 0.000 []
+  VCC1V0         (20.3750, 3.8000) L4-L5+L5-Bot w2 ['new L2 void', 'L2 web 0.043<3mil (voids merge)'] void-under 0.000 []
+  VCC1V0         (21.3500, 11.2750) L4-L5+L5-Bot w2 ['U1-field', 'new L2 void', 'L2 web -0.075<3mil (voids merge)'] void-under 0.370 [('L3-SIG', 'VCCADC', 0.0049), ('L3-SIG', 'VCCADC', 0.0044), ('Bottom', 'SD-DAT0', 0.3606)]
+  GND            (38.7500, 16.7750) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  GND            (18.9750, 2.6750) Top-L2 w1 ['power-net', 'new L5 void', 'L5 web -0.138<3mil (voids merge)'] void-under 0.000 []
+  GND            (17.8500, 4.5500) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  GND            (41.0500, 13.5000) Top-L2 w1 ['power-net', 'new L5 void'] void-under 0.000 []
+  FLASH-D03      (46.7250, 16.0500) Top-L2+L2-L3 w2 ['new L5 void'] void-under 0.000 []
+  EN             (8.2500, 4.1500) L4-L5+L5-Bot w2 ['new L2 void', 'L5 web 0.062<3mil (voids merge)'] void-under 0.154 [('L4-SIG', 'RST#', 0.1544)]
+  EE-DATA-DO     (14.7500, 4.6500) L3-L4+L4-L5+L5-Bot w3 ['new L2 void'] void-under 1.111 [('L3-SIG', 'TDO', 0.2803), ('L3-SIG', 'TDO', 0.0354), ('L3-SIG', 'TDO', 0.025), ('L3-SIG', 'TDO', 0.1768), ('L3-SIG', 'TDO', 0.0559), ('L3-SIG', 'TDO', 0.275), ('L3-SIG', 'TDO', 0.0028), ('L4-SIG', 'RST#', 0.2598)]
+  AIN15_N        (22.3000, 16.9250) L3-L4+L4-L5+L5-Bot w3 ['new L2 void', 'L2 web -0.140<3mil (voids merge)'] void-under 0.646 [('L4-SIG', 'CHAN17', 0.1164), ('L4-SIG', 'CHAN17', 0.1203), ('L4-SIG', 'CHAN16', 0.324), ('Bottom', 'SD-CLK', 0.0852)]
+  AIN15_N        (38.1750, 16.9750) Top-L2+L2-L3 w2 ['new L5 void'] void-under 0.000 []
+  A5             (38.9250, 8.2500) Top-L2+L2-L3 w2 ['SDRAM-net', 'new L5 void'] void-under 0.568 [('Top', 'A4', 0.2299), ('Top', 'A4', 0.3385)]
+  GND            (27.3999, 7.9300) Top-L2 w1 ['U1-field', 'power-net', 'new L5 void'] void-under 0.000 []
