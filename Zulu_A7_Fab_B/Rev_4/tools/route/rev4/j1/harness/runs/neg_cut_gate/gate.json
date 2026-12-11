@@ -1,0 +1,1118 @@
+{
+ "tag": "neg_cut",
+ "base_moved": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\harness\\runs\\neg_cut_place\\base_moved.json",
+ "twin": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\harness\\specs\\twin_empty.json",
+ "spots": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\harness\\specs\\spots_null.json",
+ "placement": {
+  "current": {},
+  "new": {},
+  "movers": [],
+  "j1_delta": null,
+  "calibration": {
+   "pads_checked": 0,
+   "max_err_mm": 0.0,
+   "by_pattern_side_rot": {}
+  },
+  "placement_json": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\harness\\runs\\neg_cut_place\\placement.json"
+ },
+ "verdict": "FAIL",
+ "checks": {
+  "inputs": {
+   "status": "PASS",
+   "summary": "current 024ff3fc, pcb e7c1957d (patched), base_moved a2987777, twin d53e7d97 (0+0 removed, 0+0 added), spots 8a80554c; outline east 68.5800 (2.7000 in); comps_jtag == post-JTAG Components6 for 207 parts",
+   "md5": {
+    "current_model": "024ff3fce62585df47be5ccb7775f362",
+    "pcb": "e7c1957dae58028baa9ffde699cb468b",
+    "base_moved": "a2987777f9d06cdc3451037c72b57a27",
+    "twin": "d53e7d974ef8359d0f14aeb4c2b85401",
+    "spots": "8a80554c91d9fca8acb82f023de02f11",
+    "jtag_placement": "fd9b01dc111b01d5abbaa062b7436d76",
+    "jtag_comps": "9542bd0aa4309ef294f6e927262d8519"
+   },
+   "problems": [],
+   "pcb": "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/j1/scratch/pre_jtag.PcbDoc",
+   "pcb_mode": "patched"
+  },
+  "placement": {
+   "status": "WARN",
+   "summary": "movers none; -; footprint model 0 pads max 0.00000 (placement.json agrees)",
+   "problems": [],
+   "warnings": [
+    "outline cut but J1 not moved"
+   ]
+  },
+  "base_moved": {
+   "status": "PASS",
+   "summary": "only the movers' pads, the board width and the outline block differ from CURRENT; 0 moved pads; board {'w': 69.85, 'h': 25.4} -> {'w': 68.58, 'h': 25.4}",
+   "problems": [],
+   "moved_pads": [],
+   "counts": [
+    902,
+    5733,
+    2070
+   ]
+  },
+  "outline": {
+   "status": "PASS",
+   "summary": "east 68.5800; Board6 [[0.0, 0.0], [68.58, 0.0], [68.58, 25.4], [0.0, 25.4]]; region [[[-0.0, -0.0], [68.58, -0.0], [68.58, 25.4], [-0.0, 25.4]]]; Mech 1 edge tracks 4 free; polygons {'L2_GND_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]], 'L5_VCC3V3_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]]}; pullback {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}} (measured before {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}})",
+   "problems": [],
+   "expected": {
+    "east_old": 69.85,
+    "east": 68.58,
+    "h": 25.4,
+    "board6": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      68.58,
+      0.0
+     ],
+     [
+      68.58,
+      25.4
+     ],
+     [
+      0.0,
+      25.4
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "board_regions": [
+     {
+      "name": "Layer Stack Region 1",
+      "cutout": "TRUE",
+      "points": [
+       [
+        -0.0,
+        -0.0
+       ],
+       [
+        68.58,
+        -0.0
+       ],
+       [
+        68.58,
+        25.4
+       ],
+       [
+        -0.0,
+        25.4
+       ]
+      ]
+     }
+    ],
+    "mech1_tracks": [
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       0.0,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       25.4,
+       68.58,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       68.58,
+       0.0,
+       68.58,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       68.58,
+       0.0,
+       0.1
+      ]
+     }
+    ],
+    "polygons": {
+     "L2_GND_PLANE": {
+      "layer": "MID3",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        68.33,
+        0.25
+       ],
+       [
+        68.33,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ]
+     },
+     "L5_VCC3V3_PLANE": {
+      "layer": "MID4",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        68.33,
+        0.25
+       ],
+       [
+        68.33,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ]
+     }
+    },
+    "plane_pullback_old": {
+     "L2_GND_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     },
+     "L5_VCC3V3_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     }
+    },
+    "plane_pullback": {
+     "L2_GND_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     },
+     "L5_VCC3V3_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     }
+    }
+   },
+   "native_before": {
+    "board6": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      69.85,
+      0.0
+     ],
+     [
+      69.85,
+      25.4
+     ],
+     [
+      0.0,
+      25.4
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "board6_kinds": [
+     0
+    ],
+    "board_regions": [
+     {
+      "name": "Layer Stack Region 1",
+      "cutout": "TRUE",
+      "points": [
+       [
+        -0.0,
+        -0.0
+       ],
+       [
+        69.85,
+        -0.0
+       ],
+       [
+        69.85,
+        25.4
+       ],
+       [
+        -0.0,
+        25.4
+       ]
+      ]
+     }
+    ],
+    "mech1_tracks": [
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       0.0,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       25.4,
+       69.85,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       69.85,
+       0.0,
+       69.85,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       69.85,
+       0.0,
+       0.1
+      ]
+     }
+    ],
+    "polygons": {
+     "L2_GND_PLANE": {
+      "layer": "MID3",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        69.6,
+        0.25
+       ],
+       [
+        69.6,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ],
+      "kinds": [
+       0
+      ]
+     },
+     "L5_VCC3V3_PLANE": {
+      "layer": "MID4",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        69.6,
+        0.25
+       ],
+       [
+        69.6,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ],
+      "kinds": [
+       0
+      ]
+     }
+    }
+   }
+  },
+  "route_check": {
+   "status": "PASS",
+   "summary": "official CLI, edge 0.30 on the new outline: violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "rc": 0
+  },
+  "widthcheck": {
+   "status": "PASS",
+   "summary": "width violations 0 of 0 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}",
+   "rc": 0,
+   "violations": 0
+  },
+  "judge": {
+   "status": "PASS",
+   "summary": "drc {'unmoved_base': 34, 'base_moved': 34, 'result': 34, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)",
+   "problems": [],
+   "drc_new": [],
+   "emit_problems": [],
+   "uvia_in_smd_pad_new": [],
+   "counts": {
+    "tracks_added": 0,
+    "tracks_removed": 0,
+    "vias_added": 0,
+    "vias_removed": 0,
+    "tracks_readded_identical": 0,
+    "vias_readded_identical": 0,
+    "vias_added_by_type": {},
+    "vias_removed_by_type": {},
+    "net_via_change_by_type": {},
+    "added_track_mm": 0,
+    "removed_track_mm": 0,
+    "added_track_mm_excl_readded": 0,
+    "board_tracks": 5733,
+    "board_vias": 2070,
+    "board_vias_unmoved": 2070,
+    "board_tracks_unmoved": 5733,
+    "board_via_types": {
+     "buried L3-L4": 409,
+     "laser L4-L5": 320,
+     "laser L5-Bottom": 334,
+     "laser L2-L3": 319,
+     "laser Top-L2": 361,
+     "through": 327
+    },
+    "unmoved_via_types": {
+     "buried L3-L4": 409,
+     "laser L4-L5": 320,
+     "laser L5-Bottom": 334,
+     "laser L2-L3": 319,
+     "laser Top-L2": 361,
+     "through": 327
+    }
+   }
+  },
+  "prune_stubs": {
+   "status": "PASS",
+   "summary": "0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True",
+   "problems": []
+  },
+  "route_conn": {
+   "status": "PASS",
+   "summary": "open connections 0 on 0 nets; in process 0 {}",
+   "open": 0,
+   "problems": []
+  },
+  "route_check_0.40": {
+   "status": "PASS",
+   "summary": "in process, edge 0.40 on the new outline, SDRAM rules on 55 derived SDRAM nets, 15 X3 keep-outs as obstacles: violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "problems": []
+  },
+  "drc_sdram": {
+   "status": "PASS",
+   "summary": "exact DRC (edge 0.30 on each model's own outline) with SDRAM rules: current 34, result 34, new 0, fixed 0",
+   "problems": [],
+   "new": []
+  },
+  "ownership": {
+   "status": "PASS",
+   "summary": "removed 0 tracks + 0 vias, added 0 tracks + 0 vias on 0 nets [] in 0 added cluster(s)",
+   "problems": [],
+   "warnings": [],
+   "clusters": [],
+   "removed": [],
+   "added": [],
+   "nets_touched": []
+  },
+  "sdram": {
+   "status": "PASS",
+   "summary": "55 SDRAM nets: 529 tracks / 112 vias, identical to CURRENT: True",
+   "problems": []
+  },
+  "pmod": {
+   "status": "PASS",
+   "summary": "net copper length change (mm): none",
+   "nets": {
+    "PMOD-1": {
+     "len_current": 17.866,
+     "len_result": 17.866,
+     "change": 0.0,
+     "vias": [
+      2,
+      2
+     ]
+    },
+    "PMOD-10": {
+     "len_current": 13.689,
+     "len_result": 13.689,
+     "change": 0.0,
+     "vias": [
+      5,
+      5
+     ]
+    },
+    "PMOD-2": {
+     "len_current": 13.334,
+     "len_result": 13.334,
+     "change": 0.0,
+     "vias": [
+      8,
+      8
+     ]
+    },
+    "PMOD-3": {
+     "len_current": 7.777,
+     "len_result": 7.777,
+     "change": 0.0,
+     "vias": [
+      3,
+      3
+     ]
+    },
+    "PMOD-4": {
+     "len_current": 4.356,
+     "len_result": 4.356,
+     "change": 0.0,
+     "vias": [
+      0,
+      0
+     ]
+    },
+    "PMOD-7": {
+     "len_current": 18.979,
+     "len_result": 18.979,
+     "change": 0.0,
+     "vias": [
+      3,
+      3
+     ]
+    },
+    "PMOD-8": {
+     "len_current": 11.248,
+     "len_result": 11.248,
+     "change": 0.0,
+     "vias": [
+      1,
+      1
+     ]
+    },
+    "PMOD-9": {
+     "len_current": 6.306,
+     "len_result": 6.306,
+     "change": 0.0,
+     "vias": [
+      0,
+      0
+     ]
+    },
+    "JA1": {
+     "len_current": 14.174,
+     "len_result": 14.174,
+     "change": 0.0,
+     "vias": [
+      8,
+      8
+     ]
+    },
+    "JA10": {
+     "len_current": 13.126,
+     "len_result": 13.126,
+     "change": 0.0,
+     "vias": [
+      7,
+      7
+     ]
+    },
+    "JA2": {
+     "len_current": 8.009,
+     "len_result": 8.009,
+     "change": 0.0,
+     "vias": [
+      5,
+      5
+     ]
+    },
+    "JA3": {
+     "len_current": 13.046,
+     "len_result": 13.046,
+     "change": 0.0,
+     "vias": [
+      11,
+      11
+     ]
+    },
+    "JA4": {
+     "len_current": 20.938,
+     "len_result": 20.938,
+     "change": 0.0,
+     "vias": [
+      6,
+      6
+     ]
+    },
+    "JA7": {
+     "len_current": 11.807,
+     "len_result": 11.807,
+     "change": 0.0,
+     "vias": [
+      5,
+      5
+     ]
+    },
+    "JA8": {
+     "len_current": 13.021,
+     "len_result": 13.021,
+     "change": 0.0,
+     "vias": [
+      11,
+      11
+     ]
+    },
+    "JA9": {
+     "len_current": 14.079,
+     "len_result": 14.079,
+     "change": 0.0,
+     "vias": [
+      5,
+      5
+     ]
+    }
+   }
+  },
+  "via_types": {
+   "status": "PASS",
+   "summary": "new vias by type {}",
+   "problems": []
+  },
+  "edge_new": {
+   "status": "PASS",
+   "summary": "new / moved copper to the new outline: min n/a (rule 0.40)",
+   "problems": [],
+   "min_by_item": []
+  },
+  "edge_all": {
+   "status": "FAIL",
+   "summary": "every copper object to the new east edge x 68.5800: min -0.0298 (rule 0.40; CURRENT to its edge 1.2402); J1 pad copper to the east edge -0.0298; per edge {'west': 0.3899, 'south': 0.2619, 'east': -0.0298, 'north': 0.2619}; outside the outline 6",
+   "problems": [
+    "outside the outline: (-0.0298, 'J1-7(PMOD-7)@67.670,19.050')",
+    "outside the outline: (-0.0298, 'J1-8(PMOD-8)@67.670,16.510')",
+    "outside the outline: (-0.0298, 'J1-9(PMOD-9)@67.670,13.970')",
+    "outside the outline: (-0.0298, 'J1-10(PMOD-10)@67.670,11.430')",
+    "outside the outline: (-0.0298, 'J1-11(GND)@67.670,8.890')",
+    "outside the outline: (-0.0298, 'J1-12(VCC3V3)@67.670,6.350')",
+    "< 0.40 from the east edge: (-0.0298, 'J1-10(PMOD-10)@67.670,11.430')",
+    "< 0.40 from the east edge: (-0.0298, 'J1-11(GND)@67.670,8.890')",
+    "< 0.40 from the east edge: (-0.0298, 'J1-12(VCC3V3)@67.670,6.350')",
+    "< 0.40 from the east edge: (-0.0298, 'J1-7(PMOD-7)@67.670,19.050')",
+    "< 0.40 from the east edge: (-0.0298, 'J1-8(PMOD-8)@67.670,16.510')",
+    "< 0.40 from the east edge: (-0.0298, 'J1-9(PMOD-9)@67.670,13.970')"
+   ],
+   "per_edge": {
+    "west": [
+     0.3899,
+     "C78-1(GND)@1.140,7.050"
+    ],
+    "south": [
+     0.2619,
+     "ANALOG-IO0 L4-SIG w0.076 (3.810,1.270)-(4.780,0.300)"
+    ],
+    "east": [
+     -0.0298,
+     "J1-12(VCC3V3)@67.670,6.350"
+    ],
+    "north": [
+     0.2619,
+     "FPGA-TCK L4-SIG w0.076 (38.300,24.400)-(39.000,25.100)"
+    ]
+   },
+   "east_below": [
+    [
+     -0.0298,
+     "J1-10(PMOD-10)@67.670,11.430"
+    ],
+    [
+     -0.0298,
+     "J1-11(GND)@67.670,8.890"
+    ],
+    [
+     -0.0298,
+     "J1-12(VCC3V3)@67.670,6.350"
+    ],
+    [
+     -0.0298,
+     "J1-7(PMOD-7)@67.670,19.050"
+    ],
+    [
+     -0.0298,
+     "J1-8(PMOD-8)@67.670,16.510"
+    ],
+    [
+     -0.0298,
+     "J1-9(PMOD-9)@67.670,13.970"
+    ]
+   ],
+   "outside": [
+    [
+     -0.0298,
+     "J1-7(PMOD-7)@67.670,19.050"
+    ],
+    [
+     -0.0298,
+     "J1-8(PMOD-8)@67.670,16.510"
+    ],
+    [
+     -0.0298,
+     "J1-9(PMOD-9)@67.670,13.970"
+    ],
+    [
+     -0.0298,
+     "J1-10(PMOD-10)@67.670,11.430"
+    ],
+    [
+     -0.0298,
+     "J1-11(GND)@67.670,8.890"
+    ],
+    [
+     -0.0298,
+     "J1-12(VCC3V3)@67.670,6.350"
+    ]
+   ],
+   "j1_pad_to_east": -0.02980000000000871
+  },
+  "copper_margin": {
+   "status": "PASS",
+   "summary": "0 moved-pad layers / new items, min gap to other nets None (rule 0.09, aim 0.10): 0 below rule, 0 below aim",
+   "problems": [],
+   "warnings": [],
+   "below_rule": [],
+   "below_aim": [],
+   "items": []
+  },
+  "hole_hole": {
+   "status": "PASS",
+   "summary": "0 new vias + 0 moved TH holes: min hole gap on a shared layer n/a (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)",
+   "problems": [],
+   "disjoint_below": []
+  },
+  "through_over_smd": {
+   "status": "PASS",
+   "summary": "through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0",
+   "problems": [],
+   "warnings": []
+  },
+  "via_in_smd_new": {
+   "status": "PASS",
+   "summary": "microvia-in-SMD-pad pairs: current 138, result 138, new 0 (0 not fully inside the pad)",
+   "warnings": [],
+   "new": []
+  },
+  "hand_gap": {
+   "status": "PASS",
+   "summary": "J1 copper (square pin 1, octagons) to SMD pad copper: Top min (3.5903, 'J1-1', 'R4-5') (Rev 2 3.5903), Bottom min (0.5902, 'J1-2', 'R93-2') (Rev 2 0.5902); < 0.50: 0",
+   "problems": [],
+   "warnings": [],
+   "sides": {
+    "Top Layer": {
+     "rev2_min": [
+      3.5903,
+      "J1-1",
+      "R4-5",
+      "Top Layer",
+      "TMS"
+     ],
+     "result_min": [
+      3.5903,
+      "J1-1",
+      "R4-5",
+      "Top Layer",
+      "TMS"
+     ],
+     "result_nearest": [
+      [
+       3.5903,
+       "J1-1",
+       "R4-5",
+       "Top Layer",
+       "TMS"
+      ],
+      [
+       3.5903,
+       "J1-1",
+       "R4-6",
+       "Top Layer",
+       "TCK"
+      ],
+      [
+       3.5903,
+       "J1-1",
+       "R4-7",
+       "Top Layer",
+       "FPGA-DONE"
+      ],
+      [
+       3.5903,
+       "J1-2",
+       "R4-2",
+       "Top Layer",
+       "DONE"
+      ],
+      [
+       3.5903,
+       "J1-2",
+       "R4-3",
+       "Top Layer",
+       "TDI"
+      ],
+      [
+       3.5919,
+       "J1-1",
+       "R4-4",
+       "Top Layer",
+       "TDO"
+      ]
+     ]
+    },
+    "Bottom Layer": {
+     "rev2_min": [
+      0.5902,
+      "J1-2",
+      "R93-2",
+      "Bottom Layer",
+      "VCC3V3"
+     ],
+     "result_min": [
+      0.5902,
+      "J1-2",
+      "R93-2",
+      "Bottom Layer",
+      "VCC3V3"
+     ],
+     "result_nearest": [
+      [
+       0.5902,
+       "J1-2",
+       "R93-2",
+       "Bottom Layer",
+       "VCC3V3"
+      ],
+      [
+       0.5902,
+       "J1-3",
+       "R90-2",
+       "Bottom Layer",
+       "VCC3V3"
+      ],
+      [
+       0.5902,
+       "J1-4",
+       "R32-2",
+       "Bottom Layer",
+       "JA9"
+      ],
+      [
+       0.5902,
+       "J1-5",
+       "R29-2",
+       "Bottom Layer",
+       "PMOD-4"
+      ],
+      [
+       0.5957,
+       "J1-6",
+       "R26-2",
+       "Bottom Layer",
+       "PMOD-1"
+      ],
+      [
+       1.1186,
+       "J1-1",
+       "R93-2",
+       "Bottom Layer",
+       "VCC3V3"
+      ]
+     ]
+    }
+   }
+  },
+  "g_ring": {
+   "status": "PASS",
+   "summary": "through vias with the land edge < 0.63 from X3 G1/G2: 0 (current 0)",
+   "problems": []
+  },
+  "keepouts": {
+   "status": "PASS",
+   "summary": "X3 Top keep-outs: Top copper overlapping one 0 (current 0), new 0; new / moved copper within 0.09: 0",
+   "problems": []
+  },
+  "usb": {
+   "status": "PASS",
+   "summary": "hash 8e4660cf3c4d702dc00fb57ce9212718 (current 8e4660cf3c4d702dc00fb57ce9212718), P 12.1863 N 12.1863, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0",
+   "problems": [],
+   "geom_hash": "8e4660cf3c4d702dc00fb57ce9212718"
+  },
+  "lasers": {
+   "status": "PASS",
+   "summary": "lasers 1334 -> 1334 (mark_microvias --expect 1334); Top-L2 361 -> 361, L2-L3 319 -> 319, L4-L5 320 -> 320, L5-Bot 334 -> 334; buried 409 -> 409, through 327 -> 327; vias 2070 -> 2070",
+   "current": {
+    "lasers": 1334,
+    "by_type": {
+     "buried L3-L4": 409,
+     "laser L2-L3": 319,
+     "laser L4-L5": 320,
+     "laser L5-Bot": 334,
+     "laser Top-L2": 361,
+     "through": 327
+    },
+    "total": 2070
+   },
+   "result": {
+    "lasers": 1334,
+    "by_type": {
+     "buried L3-L4": 409,
+     "laser L2-L3": 319,
+     "laser L4-L5": 320,
+     "laser L5-Bot": 334,
+     "laser Top-L2": 361,
+     "through": 327
+    },
+    "total": 2070
+   },
+   "expect": 1334
+  },
+  "octilinear": {
+   "status": "PASS",
+   "summary": "0 added tracks: off 0/45/90 0 (0 exempted), junctions of added tracks 0, under 90 deg 0; added tracks < 0.06 mm 0",
+   "problems": [],
+   "warnings": [],
+   "junctions": []
+  },
+  "planeweb": {
+   "status": "PASS",
+   "summary": "pour model on each model's own outline: L2 main 1440.57 -> 1413.37 mm2, L5 main 1414.57 -> 1387.38 mm2 (raw); off-main objects 0 -> 0",
+   "problems": []
+  },
+  "relief": {
+   "status": "WARN",
+   "summary": "thermal spokes (model, 0.15 / gap 0.20): J1-5 4->4, J1-11 4->3, J1-6 4->4, J1-12 4->3, JP3-3 4->4, JP4-3 4->4; other TH plane pads losing spokes 0",
+   "problems": [],
+   "warnings": [
+    "J1-11: 3 of 4 spokes on L2-GND (model): [('+x', 'J1-10(PMOD-10)@67.670,11.430', 1.4352)]",
+    "J1-12: 3 of 4 spokes on L5-VCC3V3 (model): [('+x', 'J1-11(GND)@67.670,8.890', 1.4352)]"
+   ]
+  },
+  "body_check": {
+   "status": "PASS",
+   "summary": "findings 18 (current 18): new or worse 0 (0 overlaps), gone 0",
+   "problems": [],
+   "warnings": []
+  },
+  "comp_clearance": {
+   "status": "PASS",
+   "summary": "movers' bodies below Altium Component Clearance (0.254, X2 0.05), new: 0; nearest {}",
+   "problems": [],
+   "result": {}
+  },
+  "sliver": {
+   "status": "PASS",
+   "summary": "webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0; moved pad openings 0",
+   "problems": [],
+   "warnings": [],
+   "new_or_changed": [],
+   "gone": []
+  },
+  "outside": {
+   "status": "FAIL",
+   "summary": "bodies nearest the east edge [(-0.36, 'Top', 'J1'), (5.13, 'Bottom', 'R26')]; J1 Mechanical 7 east x n/a; overlay ink east-most [(63.6, 'arc J1 layer 33')]; polygons east 68.33 (edge 68.5800)",
+   "problems": [
+    "J1 body [63.86, 5.08, 68.94, 20.32] past the east edge by 0.3600"
+   ],
+   "bodies_east": [
+    [
+     -0.36,
+     "Top",
+     "J1"
+    ],
+    [
+     5.13,
+     "Bottom",
+     "R26"
+    ],
+    [
+     5.13,
+     "Bottom",
+     "R29"
+    ],
+    [
+     5.13,
+     "Bottom",
+     "R32"
+    ],
+    [
+     5.13,
+     "Bottom",
+     "R90"
+    ],
+    [
+     5.13,
+     "Bottom",
+     "R93"
+    ]
+   ]
+  },
+  "silk": {
+   "status": "FAIL",
+   "summary": "findings copper 0->0, opening 20->20; title 'ZULU A7 2.2' at (37.70, 3.77) box [37.61, 3.68, 51.6567, 5.16] (unchanged); rev none; J1 dot at [63.4, 19.05] worst copper (0.5902, 'copper J1-1') opening (0.5402, 'opening J1-1')",
+   "problems": [
+    "the change needs spots \"title\" {\"text\": 'ZULU A7', \"x\", \"y\"} (Top): got None",
+    "the change needs spots \"rev\" {\"text\": 'REV 2.7', \"x\", \"y\", mirrored Bottom}: got None"
+   ],
+   "warnings": [],
+   "title": {
+    "before": {
+     "text": "ZULU A7 2.2",
+     "x": 37.7,
+     "y": 3.77,
+     "rot": 0.0,
+     "h": 1.3,
+     "stroke": 0.18,
+     "box": [
+      37.61,
+      3.68,
+      51.6567,
+      5.16
+     ]
+    },
+    "after": {
+     "text": "ZULU A7 2.2",
+     "x": 37.7,
+     "y": 3.77,
+     "rot": 0.0,
+     "h": 1.3,
+     "stroke": 0.18,
+     "box": [
+      37.61,
+      3.68,
+      51.6567,
+      5.16
+     ],
+     "idx": 43
+    },
+    "changed": false
+   },
+   "title_gaps": null,
+   "rev": null,
+   "rev_gaps": null,
+   "dot": [
+    {
+     "at": [
+      63.4,
+      19.05
+     ],
+     "r": 0.1,
+     "w": 0.2,
+     "worst_copper": [
+      0.5902,
+      "copper J1-1"
+     ],
+     "below_copper": [],
+     "worst_opening": [
+      0.5402,
+      "opening J1-1"
+     ],
+     "below_opening": [],
+     "nearest_pad_copper": [
+      [
+       0.5902,
+       "J1-1"
+      ],
+      [
+       1.5847,
+       "J1-2"
+      ]
+     ]
+    }
+   ],
+   "dot_current": [
+    {
+     "at": [
+      63.4,
+      19.05
+     ],
+     "r": 0.1,
+     "w": 0.2,
+     "worst_copper": [
+      0.5902,
+      "copper J1-1"
+     ],
+     "below_copper": [],
+     "worst_opening": [
+      0.5402,
+      "opening J1-1"
+     ],
+     "below_opening": [],
+     "nearest_pad_copper": [
+      [
+       0.5902,
+       "J1-1"
+      ],
+      [
+       1.5847,
+       "J1-2"
+      ]
+     ]
+    }
+   ]
+  },
+  "mating": {
+   "status": "FAIL",
+   "summary": "mating_gate judge on the KiCad dump with the JTAG + J1-step movers and the outline [68.58, 25.4]: fails 0, warns 0; J1 side Top, fit residual 0.0, mates up (+Z, out of the top side); J1 outer column to the east edge 0.9100 (Rev 2 2.18); J1 body east x 68.9400 (-0.3600 inside)",
+   "problems": [
+    "J1 outer column (pins 7-12) 0.9100 mm from the east edge, Rev 2 2.18: a Pmod module no longer sits as before",
+    "J1 body reaches x 68.9400 past the edge 68.5800"
+   ],
+   "warnings": []
+  }
+ }
+}

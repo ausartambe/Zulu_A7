@@ -1,0 +1,34 @@
+WARNING: moved parts NOT at their no-PMOD site (no 0.001 mm cross-check for them): ['C11', 'C12', 'C13', 'R35']
+calibration: 112 pads of 1X03-NOSILK TOP rot 0, 742C083 BOTTOM rot 0, C0402 BOTTOM rot 0, C0402 BOTTOM rot 270, C0603 BOTTOM rot 0, C0603 BOTTOM rot 270, C0603 BOTTOM rot 90, R0402 BOTTOM rot 0, R0402 BOTTOM rot 180, R0402 BOTTOM rot 270 predicted from Components6, max error 0.00012 mm
+no-PMOD board: max error 0.00012 mm (own placement + spec at no-PMOD sites: ['JP3', 'JP4', 'R34']); pad records patched == no-PMOD's for 14 pads
+JP3  (64.3000, 21.6800) rot   0 TOP    -> (11.4200, 21.0000) rot   0 TOP
+JP4  (64.3000, 3.7200) rot   0 TOP    -> (3.8000, 21.0000) rot   0 TOP
+C11  (5.2999, 21.3900) rot   0 BOTTOM -> (4.6499, 22.3400) rot   0 BOTTOM
+C12  (7.5998, 21.3900) rot   0 BOTTOM -> (6.9498, 22.3400) rot   0 BOTTOM
+C13  (2.5999, 21.4400) rot   0 BOTTOM -> (2.1500, 19.5900) rot 180 BOTTOM
+R34  (11.4200, 19.2900) rot   0 BOTTOM -> (14.4200, 17.5900) rot  90 BOTTOM
+R35  (9.8998, 21.3900) rot   0 BOTTOM -> (10.5700, 22.3400) rot 180 BOTTOM
+   C11-1  GND      (4.6499, 21.3900) -> (3.9999, 22.3400) 0.7000x0.9000
+   C11-2  VCC3V3   (5.9499, 21.3900) -> (5.2999, 22.3400) 0.7000x0.9000
+   C12-1  GND      (6.9498, 21.3900) -> (6.2998, 22.3400) 0.7000x0.9000
+   C12-2  VCC3V3   (8.2498, 21.3900) -> (7.5998, 22.3400) 0.7000x0.9000
+   C13-1  GND      (1.7500, 21.4400) -> (2.9999, 19.5900) 1.1000x1.0000
+   C13-2  VCC3V3   (3.4498, 21.4400) -> (1.3001, 19.5900) 1.1001x1.0000
+   JP3-1  TCK      (61.7600, 21.6800) -> (8.8800, 21.0000) 1.5240x1.5240 Bottom land [1.3, 1.3]
+   JP3-2  TMS      (64.3000, 21.6800) -> (11.4200, 21.0000) 1.5240x1.5240 Bottom land [1.3, 1.3]
+   JP3-3  GND      (66.8400, 21.6800) -> (13.9600, 21.0000) 1.5240x1.5240 Bottom land [1.3, 1.3]
+   JP4-1  TDI      (61.7600, 3.7200) -> (1.2600, 21.0000) 1.5240x1.5240 Bottom land [1.3, 1.3]
+   JP4-2  TDO      (64.3000, 3.7200) -> (3.8000, 21.0000) 1.5240x1.5240 Bottom land [1.3, 1.3]
+   JP4-3  VCC3V3   (66.8400, 3.7200) -> (6.3400, 21.0000) 1.5240x1.5240 Bottom land [1.3, 1.3]
+   R34-1  SD-DAT0  (11.0200, 20.1899) -> (13.5201, 17.1899) 0.9000x0.5002
+   R34-2  SD-DAT1  (11.8201, 20.1899) -> (13.5201, 17.9901) 0.9000x0.5002
+   R34-3  SD-DAT2  (12.6199, 20.1899) -> (13.5201, 18.7899) 0.9000x0.5001
+   R34-4  SD-DAT3  (13.4200, 20.1899) -> (13.5201, 19.5900) 0.9000x0.5001
+   R34-5  VCC3V3   (13.4200, 18.3901) -> (15.3199, 19.5900) 0.8999x0.5001
+   R34-6  VCC3V3   (12.6199, 18.3901) -> (15.3199, 18.7899) 0.8999x0.5001
+   R34-7  VCC3V3   (11.8201, 18.3901) -> (15.3199, 17.9901) 0.8999x0.5002
+   R34-8  VCC3V3   (11.0200, 18.3901) -> (15.3199, 17.1899) 0.8999x0.5002
+   R35-1  SD-CMD   (9.2498, 21.3900) -> (11.2200, 22.3400) 0.7000x0.9000
+   R35-2  VCC3V3   (10.5498, 21.3900) -> (9.9200, 22.3400) 0.7000x0.9000
+keep-outs in model.json: SLOT8 Top Layer, SLOT7 Top Layer, SLOT6 Top Layer, SLOT5 Top Layer, SLOT4 Top Layer, SLOT3 Top Layer, SLOT2 Top Layer, SLOT1 Top Layer, X3STRIP Top Layer, G1RING L5, G2RING L5, NP_STRIP Top Layer, NP_G1N Top Layer, NP_G1E Top Layer, NP_G1S Top Layer
+wrote tools/route/rev4/jtag/final/{base_moved.json, model.json, placement.json, comps_jtag.json}

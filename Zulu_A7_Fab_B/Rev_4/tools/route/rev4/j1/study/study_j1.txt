@@ -1,0 +1,82 @@
+post-JTAG model 024ff3fc (902 pads, 5733 tracks, 2070 vias); new east edge 68.58; J1 dx -1.27
+J1 now: columns x [65.13, 67.67], rows y 6.35..19.05, pad 1.8796, drill 1.016; outer column to edge 2.1800; pad copper to edge 1.2402
+J1 moved: columns x [63.86, 66.4]; outer column to the new edge 2.1800; pad copper to the new edge 1.2402; Pads6 shapes {'1': 2, '2': 3, '3': 3, '4': 3, '5': 3, '6': 3, '7': 3, '8': 3, '9': 3, '10': 3, '11': 3, '12': 3}
+objects within 1.5 mm of J1's NEW pads (model rect copper): 120; overlapping or < 0.09 to another net: 14
+   v VCC3V3         n   4  min gap new -0.1750 (old 0.5752)  layers ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   v PMOD-3         n   3  min gap new -0.1500 (old 0.9402)  layers ['L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   t VCC3V3         n   4  min gap new -0.1000 (old 0.6402)  layers ['Bottom Layer']
+   t PMOD-9         n   5  min gap new -0.0381 (old -0.0381)  layers ['Bottom Layer']
+   t PMOD-4         n   3  min gap new -0.0381 (old -0.0381)  layers ['Bottom Layer']
+   t PMOD-3         n   7  min gap new -0.0381 (old -0.0381)  layers ['L3-SIG', 'Bottom Layer']
+   t PMOD-1         n   5  min gap new -0.0381 (old -0.0381)  layers ['L4-SIG', 'Bottom Layer']
+   t JA9            n   2  min gap new -0.0381 (old 0.7021)  layers ['Bottom Layer']
+   t PMOD-10        n   6  min gap new -0.0381 (old -0.0381)  layers ['Top Layer']
+   t PMOD-8         n   7  min gap new -0.0381 (old -0.0381)  layers ['L3-SIG', 'Bottom Layer']
+   t PMOD-7         n  12  min gap new -0.0381 (old -0.0381)  layers ['Top Layer', 'L3-SIG']
+   t TDO            n   3  min gap new -0.0381 (old 0.6342)  layers ['L3-SIG']
+   t PMOD-2         n  10  min gap new -0.0381 (old -0.0381)  layers ['Top Layer', 'L4-SIG']
+   p R93            n   2  min gap new 0.0000 (old 0.5902)  layers ['Bottom Layer']
+   p R90            n   2  min gap new 0.0000 (old 0.5902)  layers ['Bottom Layer']
+   p R32            n   2  min gap new 0.0000 (old 0.5902)  layers ['Bottom Layer']
+   p R29            n   2  min gap new 0.0000 (old 0.5902)  layers ['Bottom Layer']
+   p R26            n   2  min gap new 0.0000 (old 0.5902)  layers ['Bottom Layer']
+   v PMOD-1         n   2  min gap new 0.0102 (old 0.2260)  layers ['L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   t UART_FT_CTS#   n   2  min gap new 0.0320 (old 1.3020)  layers ['Bottom Layer']
+   t TDI            n   6  min gap new 0.0320 (old 1.3020)  layers ['L3-SIG', 'L4-SIG', 'Bottom Layer']
+   t JA4            n   4  min gap new 0.0320 (old 1.3020)  layers ['Top Layer', 'Bottom Layer']
+   t JA1            n   1  min gap new 0.0320 (old 1.3020)  layers ['Bottom Layer']
+   v TDI            n   2  min gap new 0.0561 (old 1.1832)  layers ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   v JA4            n   1  min gap new 0.2952 (old 1.5652)  layers ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   v PMOD-2         n   3  min gap new 0.3702 (old 1.6402)  layers ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG']
+   v PMOD-8         n   1  min gap new 0.4452 (old 1.7152)  layers ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   v PMOD-7         n   2  min gap new 0.7702 (old 2.0402)  layers ['Top Layer', 'L2-GND', 'L3-SIG']
+   p R99            n   1  min gap new 1.3703 (old 2.6403)  layers ['Bottom Layer']
+   p R92            n   1  min gap new 1.3703 (old 2.6403)  layers ['Bottom Layer']
+   p R31            n   1  min gap new 1.3703 (old 2.6403)  layers ['Bottom Layer']
+   p R28            n   1  min gap new 1.3703 (old 2.6403)  layers ['Bottom Layer']
+   p R25            n   1  min gap new 1.3703 (old 2.6403)  layers ['Bottom Layer']
+   p R5             n   1  min gap new 1.3703 (old 2.6403)  layers ['Bottom Layer']
+   t TCK            n   3  min gap new 1.3821 (old 2.6521)  layers ['L4-SIG']
+   v JA1            n   1  min gap new 1.3952 (old 2.6652)  layers ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+   t JA8            n   1  min gap new 1.4822 (old 2.7522)  layers ['Bottom Layer']
+   t FPGA-TCK       n   2  min gap new 1.4822 (old 2.7522)  layers ['Bottom Layer']
+   t CLK-12M-FPGA   n   2  min gap new 1.4822 (old 2.7522)  layers ['Bottom Layer']
+parts (pad extent or body) within 3 mm of J1's NEW pad extent [62.9202, 5.4102, 67.3398, 19.9898]: 14
+   -0.6797 Bottom R29        pads [62.7, 8.34, 63.6, 8.64] body [[62.85, 8.34, 63.45, 8.64]]
+   -0.6797 Bottom R32        pads [62.7, 11.18, 63.6, 11.48] body [[62.85, 11.18, 63.45, 11.48]]
+   -0.6797 Bottom R90        pads [62.7, 14.02, 63.6, 14.32] body [[62.85, 14.02, 63.45, 14.32]]
+   -0.6797 Bottom R93        pads [62.7, 16.86, 63.6, 17.16] body [[62.85, 16.86, 63.45, 17.16]]
+   -0.3898 Bottom R26        pads [62.7, 5.5, 63.6, 5.8] body [[62.85, 5.5, 63.45, 5.8]]
+   1.3704 Bottom R25        pads [60.65, 5.5, 61.55, 5.8] body [[60.8, 5.5, 61.4, 5.8]]
+   1.3704 Bottom R28        pads [60.65, 8.34, 61.55, 8.64] body [[60.8, 8.34, 61.4, 8.64]]
+   1.3704 Bottom R31        pads [60.65, 11.18, 61.55, 11.48] body [[60.8, 11.18, 61.4, 11.48]]
+   1.3704 Bottom R5         pads [60.65, 14.02, 61.55, 14.32] body [[60.8, 14.02, 61.4, 14.32]]
+   1.3704 Bottom R92        pads [60.65, 16.86, 61.55, 17.16] body [[60.8, 16.86, 61.4, 17.16]]
+   1.3704 Bottom R99        pads [60.65, 19.7, 61.55, 20.0] body [[60.8, 19.7, 61.4, 20.0]]
+   2.3203 Top    R4         pads [58.0, 15.153, 60.6, 21.203] body [[58.5, 14.978, 60.1, 21.378]]
+   2.4682 Bottom X2         pads [0.508, 0.508, 60.452, 24.892] body []
+   2.4682 Top    X2         pads [0.508, 0.508, 60.452, 24.892] body []
+hand-solder gap Rev 2 / CURRENT Top Layer: min (3.5903, 'J1-1', 'R4-5', 'Top Layer', 'TMS'); < 0.50: 0 []
+     five nearest: [(3.5903, 'J1-1', 'R4-5'), (3.5903, 'J1-1', 'R4-6'), (3.5903, 'J1-1', 'R4-7'), (3.5903, 'J1-2', 'R4-2'), (3.5903, 'J1-2', 'R4-3')]
+hand-solder gap Rev 2 / CURRENT Bottom Layer: min (0.5902, 'J1-2', 'R93-2', 'Bottom Layer', 'VCC3V3'); < 0.50: 0 []
+     five nearest: [(0.5902, 'J1-2', 'R93-2'), (0.5902, 'J1-3', 'R90-2'), (0.5902, 'J1-4', 'R32-2'), (0.5902, 'J1-5', 'R29-2'), (0.5957, 'J1-6', 'R26-2')]
+hand-solder gap J1 moved alone Top Layer: min (2.3203, 'J1-1', 'R4-5', 'Top Layer', 'TMS'); < 0.50: 0 []
+     five nearest: [(2.3203, 'J1-1', 'R4-5'), (2.3203, 'J1-1', 'R4-6'), (2.3203, 'J1-1', 'R4-7'), (2.3203, 'J1-2', 'R4-2'), (2.3203, 'J1-2', 'R4-3')]
+hand-solder gap J1 moved alone Bottom Layer: min (0.0, 'J1-2', 'R93-1', 'Bottom Layer', 'UART_FT_CTS#'); < 0.50: 10 [(0.0, 'J1-2', 'R93-1'), (0.0, 'J1-2', 'R93-2'), (0.0, 'J1-3', 'R90-1'), (0.0, 'J1-3', 'R90-2'), (0.0, 'J1-4', 'R32-1'), (0.0, 'J1-4', 'R32-2'), (0.0, 'J1-5', 'R29-1'), (0.0, 'J1-5', 'R29-2'), (0.0, 'J1-6', 'R26-2'), (0.0001, 'J1-6', 'R26-1')]
+     five nearest: [(0.0, 'J1-2', 'R93-1'), (0.0, 'J1-2', 'R93-2'), (0.0, 'J1-3', 'R90-1'), (0.0, 'J1-3', 'R90-2'), (0.0, 'J1-4', 'R32-1')]
+hand-solder gap Rev 2, model rect metric, Top Layer: min (3.5903, 'J1-1', 'R4-5', 'Top Layer')
+hand-solder gap Rev 2, model rect metric, Bottom Layer: min (0.5902, 'J1-2', 'R93-2', 'Bottom Layer')
+copper objects with extent < 0.40 from the NEW edge x 68.58 (bbox metric): 6 (pads 6, tracks 0, vias 0); past the new edge: 6
+   new -0.0298 (old 1.2402) p J1-10(PMOD-10)@67.670,11.430
+   new -0.0298 (old 1.2402) p J1-11(GND)@67.670,8.890
+   new -0.0298 (old 1.2402) p J1-12(VCC3V3)@67.670,6.350
+   new -0.0298 (old 1.2402) p J1-7(PMOD-7)@67.670,19.050
+   new -0.0298 (old 1.2402) p J1-8(PMOD-8)@67.670,16.510
+   new -0.0298 (old 1.2402) p J1-9(PMOD-9)@67.670,13.970
+CURRENT minimum copper-to-east-edge (bbox): pads 1.2402, tracks 2.1419, vias 5.8500
+CURRENT minimum copper-to-edge (all four edges, bbox): (0.2619, 'ANALOG-IO0 L3-SIG w0.076 (34.900,1.000)-(35.600,0.300)')
+largest cut keeping the J1 edge relation: see the free-strip scan below (information only)
+   cut 1.27 (2.700 in, east 68.58): J1 inner column x 63.86; other-net pads clashing (< 0.09): ['R26', 'R29', 'R32', 'R90', 'R93']; tracks/vias clashing: 9
+   cut 2.54 (2.650 in, east 67.31): J1 inner column x 62.59; other-net pads clashing (< 0.09): ['R26', 'R29', 'R32', 'R90', 'R93']; tracks/vias clashing: 19
+   cut 3.81 (2.600 in, east 66.04): J1 inner column x 61.32; other-net pads clashing (< 0.09): ['R25', 'R26', 'R28', 'R29', 'R31', 'R32', 'R4', 'R5', 'R90', 'R92', 'R93', 'R99']; tracks/vias clashing: 81
+   cut 5.08 (2.550 in, east 64.77): J1 inner column x 60.05; other-net pads clashing (< 0.09): ['R24', 'R25', 'R26', 'R28', 'R29', 'R30', 'R32', 'R33', 'R4', 'R90', 'R92', 'R93', 'R99']; tracks/vias clashing: 207

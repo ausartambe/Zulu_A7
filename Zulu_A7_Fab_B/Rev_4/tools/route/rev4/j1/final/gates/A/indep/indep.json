@@ -1,0 +1,685 @@
+{
+ "tag": "A",
+ "md5": {
+  "current": "024ff3fce62585df47be5ccb7775f362",
+  "base_moved": "61238c89f503c70bcbef22430cd0b63f",
+  "twin": "08da7ba25479925357b97bc530416767",
+  "pcb_scratch": "e7c1957dae58028baa9ffde699cb468b"
+ },
+ "counts": {
+  "pads": 902,
+  "moved_pads": 22,
+  "parts_moved": [
+   "J1",
+   "R26",
+   "R29",
+   "R32",
+   "R90",
+   "R93"
+  ],
+  "tracks": 5729,
+  "vias": 2069,
+  "removed_tracks": 65,
+  "removed_vias": 14,
+  "added_tracks": 61,
+  "added_vias": 13
+ },
+ "j1": {
+  "pads_shifted_exactly": true,
+  "bad": [],
+  "outer_x": [
+   66.4
+  ],
+  "inner_x": [
+   63.86
+  ],
+  "outer_to_east_edge": 2.18,
+  "pin_net": {
+   "1": "PMOD-1",
+   "2": "PMOD-2",
+   "3": "PMOD-3",
+   "4": "PMOD-4",
+   "5": "GND",
+   "6": "VCC3V3",
+   "7": "PMOD-7",
+   "8": "PMOD-8",
+   "9": "PMOD-9",
+   "10": "PMOD-10",
+   "11": "GND",
+   "12": "VCC3V3"
+  },
+  "copper_to_east_edge": 1.2402
+ },
+ "clearance": {
+  "items": 96,
+  "min": 0.1138,
+  "tightest": [
+   [
+    0.1138,
+    "track PMOD-7 L3-SIG w0.0762 (62.5500,13.8900)-(62.5500,17.7800)",
+    "track PMOD-8 L3-SIG w0.0762 (62.7400,11.0400)-(62.7400,15.2400)",
+    "L3-SIG"
+   ],
+   [
+    0.1138,
+    "track PMOD-8 L3-SIG w0.0762 (62.7400,11.0400)-(62.7400,15.2400)",
+    "track PMOD-7 L3-SIG w0.0762 (61.9600,13.3000)-(62.5500,13.8900)",
+    "L3-SIG"
+   ],
+   [
+    0.1138,
+    "track PMOD-8 L3-SIG w0.0762 (62.7400,15.2400)-(64.0950,15.2400)",
+    "track PMOD-7 L3-SIG w0.0762 (62.5500,13.8900)-(62.5500,17.7800)",
+    "L3-SIG"
+   ],
+   [
+    0.1169,
+    "via PMOD-2 (62.0500,8.4000) 0.27/0.15 L3-SIG..L4-SIG",
+    "track TDI L4-SIG w0.0762 (61.7600,3.7200)-(61.7600,11.7100)",
+    "L4-SIG"
+   ],
+   [
+    0.1269,
+    "via PMOD-3 (62.1000,7.3000) 0.35/0.20 Top Layer..Bottom Layer",
+    "track TDI L4-SIG w0.0762 (61.7600,3.7200)-(61.7600,11.7100)",
+    "L4-SIG"
+   ],
+   [
+    0.129,
+    "track PMOD-2 L4-SIG w0.0762 (61.9800,12.3800)-(62.5500,12.9500)",
+    "track PMOD-3 L4-SIG w0.0762 (62.7000,12.8100)-(63.8600,13.9700)",
+    "L4-SIG"
+   ],
+   [
+    0.129,
+    "track PMOD-2 L4-SIG w0.0762 (62.5500,12.9500)-(62.5500,15.2000)",
+    "track PMOD-3 L4-SIG w0.0762 (62.7000,12.8100)-(63.8600,13.9700)",
+    "L4-SIG"
+   ],
+   [
+    0.129,
+    "track PMOD-3 L4-SIG w0.0762 (62.7000,12.8100)-(63.8600,13.9700)",
+    "track PMOD-2 L4-SIG w0.0762 (62.5500,12.9500)-(62.5500,15.2000)",
+    "L4-SIG"
+   ],
+   [
+    0.129,
+    "track PMOD-3 L4-SIG w0.0762 (62.7000,7.3000)-(62.7000,12.8100)",
+    "track PMOD-2 L4-SIG w0.0762 (62.5500,12.9500)-(62.5500,15.2000)",
+    "L4-SIG"
+   ],
+   [
+    0.1321,
+    "pad J1-5 (GND)",
+    "track PMOD-4 Bottom Layer w0.0762 (62.4000,8.1900)-(62.7500,8.5400)",
+    "Bottom Layer"
+   ]
+  ],
+  "below_0.10": []
+ },
+ "connect": {
+  "pad_islands": {
+   "GND": 1,
+   "JA1": 1,
+   "JA4": 1,
+   "JA9": 1,
+   "PMOD-1": 1,
+   "PMOD-10": 1,
+   "PMOD-2": 1,
+   "PMOD-3": 1,
+   "PMOD-4": 1,
+   "PMOD-7": 1,
+   "PMOD-8": 1,
+   "PMOD-9": 1,
+   "TDI": 1,
+   "TDO": 1,
+   "UART_FT_CTS#": 1,
+   "VCC3V3": 1
+  },
+  "hanging_ends": []
+ },
+ "edge": {
+  "new_or_moved_min": [
+   [
+    1.2402,
+    "E",
+    "pad J1-10 (PMOD-10)"
+   ],
+   [
+    1.2402,
+    "E",
+    "pad J1-11 (GND)"
+   ],
+   [
+    1.2402,
+    "E",
+    "pad J1-12 (VCC3V3)"
+   ]
+  ],
+  "all_copper_per_edge": {
+   "W": [
+    0.3899,
+    "pad C78-1 (GND)"
+   ],
+   "S": [
+    0.2619,
+    "track ANALOG-IO0 L4-SIG w0.0762 (3.8100,1.2700)-(4.7800,0.3000)"
+   ],
+   "E": [
+    1.2402,
+    "pad J1-12 (VCC3V3)"
+   ],
+   "N": [
+    0.2619,
+    "track FPGA-TCK L4-SIG w0.0762 (38.3000,24.4000)-(39.0000,25.1000)"
+   ]
+  },
+  "outside": []
+ },
+ "untouched": {
+  "usb_identical": true,
+  "sdram_nets": 55,
+  "sdram_identical": true
+ },
+ "vias": {
+  "added_by_class": {
+   "through": 4,
+   "laser L4-SIG..L5-VCC3V3": 1,
+   "laser L5-VCC3V3..Bottom Layer": 3,
+   "laser L2-GND..L3-SIG": 2,
+   "buried": 1,
+   "laser Top Layer..L2-GND": 2
+  },
+  "removed_by_class": {
+   "buried": 2,
+   "laser L4-SIG..L5-VCC3V3": 2,
+   "laser L5-VCC3V3..Bottom Layer": 2,
+   "laser L2-GND..L3-SIG": 1,
+   "laser Top Layer..L2-GND": 1,
+   "through": 6
+  },
+  "new_through": [
+   "via JA4 (62.3500,9.4000) 0.35/0.20 Top Layer..Bottom Layer",
+   "via PMOD-3 (62.1000,7.3000) 0.35/0.20 Top Layer..Bottom Layer",
+   "via PMOD-8 (60.7500,10.7500) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TDI (62.1000,15.2500) 0.35/0.20 Top Layer..Bottom Layer"
+  ],
+  "removed_through": [
+   "via TDI (62.8500,15.3500) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TDI (62.7500,12.7000) 0.35/0.20 Top Layer..Bottom Layer",
+   "via PMOD-8 (62.3000,11.0000) 0.35/0.20 Top Layer..Bottom Layer",
+   "via JA4 (62.4500,9.1000) 0.35/0.20 Top Layer..Bottom Layer",
+   "via VCC3V3 (63.4400,16.5800) 0.35/0.20 Top Layer..Bottom Layer",
+   "via VCC3V3 (63.4400,13.7400) 0.35/0.20 Top Layer..Bottom Layer"
+  ],
+  "current": {
+   "all": 2070,
+   "buried": 409,
+   "laser L2-GND..L3-SIG": 319,
+   "laser L4-SIG..L5-VCC3V3": 320,
+   "laser L5-VCC3V3..Bottom Layer": 334,
+   "laser Top Layer..L2-GND": 361,
+   "lasers": 1334,
+   "through": 327
+  },
+  "result": {
+   "all": 2069,
+   "buried": 408,
+   "laser L2-GND..L3-SIG": 320,
+   "laser L4-SIG..L5-VCC3V3": 319,
+   "laser L5-VCC3V3..Bottom Layer": 335,
+   "laser Top Layer..L2-GND": 362,
+   "lasers": 1336,
+   "through": 325
+  },
+  "hole_shared_min": [
+   [
+    0.3565,
+    "via JA4 (62.3500,9.4000) 0.35/0.20 Top Layer..Bottom Layer",
+    "via PMOD-7 (62.0000,9.0000) 0.30/0.15 L2-GND..L3-SIG"
+   ],
+   [
+    0.3565,
+    "via JA4 (62.3500,9.4000) 0.35/0.20 Top Layer..Bottom Layer",
+    "via PMOD-7 (62.0000,9.0000) 0.30/0.15 Top Layer..L2-GND"
+   ],
+   [
+    0.4521,
+    "via PMOD-2 (62.0500,8.4000) 0.27/0.15 L3-SIG..L4-SIG",
+    "via PMOD-7 (62.0000,9.0000) 0.30/0.15 L2-GND..L3-SIG"
+   ]
+  ],
+  "hole_disjoint_below_0.24": [],
+  "through_over_smd": [],
+  "microvia_in_smd": [
+   [
+    "via PMOD-1 (62.1000,5.3501) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R26-2",
+    -0.0,
+    "new via",
+    "same net"
+   ],
+   [
+    "via VCC3V3 (62.1000,13.8701) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R90-2",
+    -0.0,
+    "new via",
+    "same net"
+   ],
+   [
+    "via VCC3V3 (62.1000,18.6999) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R93-2",
+    -0.0,
+    "new via",
+    "same net"
+   ]
+  ]
+ },
+ "mask": {
+  "min_web": 0.2,
+  "merged": [],
+  "tightest": [
+   [
+    0.2,
+    "R26-1",
+    "Bottom",
+    "R26-2"
+   ],
+   [
+    0.2,
+    "R26-2",
+    "Bottom",
+    "R26-1"
+   ],
+   [
+    0.2,
+    "R29-1",
+    "Bottom",
+    "R29-2"
+   ],
+   [
+    0.2,
+    "R29-2",
+    "Bottom",
+    "R29-1"
+   ],
+   [
+    0.2,
+    "R32-1",
+    "Bottom",
+    "R32-2"
+   ],
+   [
+    0.2,
+    "R32-2",
+    "Bottom",
+    "R32-1"
+   ]
+  ]
+ },
+ "hand_gap": {
+  "Top": [
+   [
+    2.3203,
+    "J1-1",
+    "R4-5"
+   ],
+   [
+    2.3203,
+    "J1-1",
+    "R4-6"
+   ],
+   [
+    2.3203,
+    "J1-1",
+    "R4-7"
+   ],
+   [
+    2.3203,
+    "J1-2",
+    "R4-2"
+   ]
+  ],
+  "Bottom": [
+   [
+    0.6702,
+    "J1-1",
+    "R93-1"
+   ],
+   [
+    0.6702,
+    "J1-1",
+    "R93-2"
+   ],
+   [
+    0.6702,
+    "J1-3",
+    "R90-1"
+   ],
+   [
+    0.6702,
+    "J1-3",
+    "R90-2"
+   ],
+   [
+    0.6702,
+    "J1-4",
+    "R32-1"
+   ],
+   [
+    0.6702,
+    "J1-4",
+    "R32-2"
+   ]
+  ],
+  "movers": {
+   "R93": [
+    0.6702,
+    "J1-1",
+    "R93-1"
+   ],
+   "R90": [
+    0.6702,
+    "J1-3",
+    "R90-1"
+   ],
+   "R32": [
+    0.6702,
+    "J1-4",
+    "R32-1"
+   ],
+   "R29": [
+    0.6702,
+    "J1-5",
+    "R29-1"
+   ],
+   "R26": [
+    0.6702,
+    "J1-6",
+    "R26-1"
+   ]
+  }
+ },
+ "relief": {
+  "J1-5": {
+   "spokes": 4,
+   "worst": [
+    0.1772,
+    "via JA4 (62.3500,9.4000) 0.35/0.20 Top Layer..Bottom Layer"
+   ],
+   "by_dir": {
+    "+x": [
+     9.0,
+     ""
+    ],
+    "-x": [
+     0.1772,
+     "via JA4 (62.3500,9.4000) 0.35/0.20 Top Layer..Bottom Layer"
+    ],
+    "+y": [
+     0.2454,
+     "pad J1-4 (PMOD-4)"
+    ],
+    "-y": [
+     0.2454,
+     "pad J1-6 (VCC3V3)"
+    ]
+   }
+  },
+  "J1-11": {
+   "spokes": 4,
+   "worst": [
+    0.2454,
+    "pad J1-10 (PMOD-10)"
+   ],
+   "by_dir": {
+    "+x": [
+     9.0,
+     ""
+    ],
+    "-x": [
+     9.0,
+     ""
+    ],
+    "+y": [
+     0.2454,
+     "pad J1-10 (PMOD-10)"
+    ],
+    "-y": [
+     0.2454,
+     "pad J1-12 (VCC3V3)"
+    ]
+   }
+  },
+  "J1-6": {
+   "spokes": 4,
+   "worst": [
+    0.2454,
+    "pad J1-5 (GND)"
+   ],
+   "by_dir": {
+    "+x": [
+     9.0,
+     ""
+    ],
+    "-x": [
+     9.0,
+     ""
+    ],
+    "+y": [
+     0.2454,
+     "pad J1-5 (GND)"
+    ],
+    "-y": [
+     9.0,
+     ""
+    ]
+   }
+  },
+  "J1-12": {
+   "spokes": 4,
+   "worst": [
+    0.2454,
+    "pad J1-11 (GND)"
+   ],
+   "by_dir": {
+    "+x": [
+     9.0,
+     ""
+    ],
+    "-x": [
+     9.0,
+     ""
+    ],
+    "+y": [
+     0.2454,
+     "pad J1-11 (GND)"
+    ],
+    "-y": [
+     9.0,
+     ""
+    ]
+   }
+  }
+ },
+ "nets": {
+  "PMOD-1": {
+   "len": [
+    17.87,
+    17.93,
+    0.06
+   ],
+   "vias": [
+    2,
+    2
+   ]
+  },
+  "PMOD-2": {
+   "len": [
+    13.33,
+    11.66,
+    -1.67
+   ],
+   "vias": [
+    8,
+    8
+   ]
+  },
+  "PMOD-3": {
+   "len": [
+    7.78,
+    9.23,
+    1.45
+   ],
+   "vias": [
+    3,
+    1
+   ]
+  },
+  "PMOD-4": {
+   "len": [
+    4.36,
+    4.14,
+    -0.21
+   ],
+   "vias": [
+    0,
+    0
+   ]
+  },
+  "PMOD-7": {
+   "len": [
+    18.98,
+    19.08,
+    0.11
+   ],
+   "vias": [
+    3,
+    3
+   ]
+  },
+  "PMOD-8": {
+   "len": [
+    11.25,
+    11.84,
+    0.59
+   ],
+   "vias": [
+    1,
+    3
+   ]
+  },
+  "PMOD-9": {
+   "len": [
+    6.31,
+    6.35,
+    0.04
+   ],
+   "vias": [
+    0,
+    0
+   ]
+  },
+  "PMOD-10": {
+   "len": [
+    13.69,
+    9.89,
+    -3.8
+   ],
+   "vias": [
+    5,
+    5
+   ]
+  },
+  "JA1": {
+   "len": [
+    14.17,
+    13.43,
+    -0.74
+   ],
+   "vias": [
+    8,
+    8
+   ]
+  },
+  "JA4": {
+   "len": [
+    20.94,
+    20.65,
+    -0.29
+   ],
+   "vias": [
+    6,
+    6
+   ]
+  },
+  "JA9": {
+   "len": [
+    14.08,
+    13.22,
+    -0.86
+   ],
+   "vias": [
+    5,
+    5
+   ]
+  },
+  "TDI": {
+   "len": [
+    103.84,
+    103.99,
+    0.16
+   ],
+   "vias": [
+    17,
+    16
+   ]
+  },
+  "TDO": {
+   "len": [
+    108.51,
+    105.71,
+    -2.8
+   ],
+   "vias": [
+    32,
+    32
+   ]
+  },
+  "UART_FT_CTS#": {
+   "len": [
+    34.87,
+    34.41,
+    -0.46
+   ],
+   "vias": [
+    17,
+    17
+   ]
+  }
+ },
+ "census": {
+  "touched_nets": [
+   "GND",
+   "JA1",
+   "JA4",
+   "JA9",
+   "PMOD-1",
+   "PMOD-10",
+   "PMOD-2",
+   "PMOD-3",
+   "PMOD-4",
+   "PMOD-7",
+   "PMOD-8",
+   "PMOD-9",
+   "TDI",
+   "TDO",
+   "UART_FT_CTS#",
+   "VCC3V3"
+  ],
+  "west_of_x55": []
+ },
+ "fails": [],
+ "warns": [],
+ "result": "PASS"
+}

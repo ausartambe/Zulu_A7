@@ -1,0 +1,28 @@
+indep_jtag final3: PASS  (base_moved 273f5f2c, twin 136bf037, current bb513e6c, pcb e7c1957d)
+compose: pads 902 (22 moved), tracks 5691 -> 5733 (-62 +104), vias 2059 -> 2070 (-9 +20); removal keys unique: True
+clearance: 146 moved-pad / new items, min 0.1030; < 0.10: 0; < 0.09: 0
+   0.1030  pad JP3-1 (TCK)  <->  via VCC3V3 (9.9200,21.3800) 0.35/0.20 Top Layer..Bottom Layer  [L5-VCC3V3]
+   0.1045  track TDO L4-SIG w0.0762 (11.1000,2.4250)-(6.1750,7.3500)  <->  via USB5V0 (5.9000,7.2500) 0.30/0.15 L4-SIG..L5-VCC3V3  [L4-SIG]
+   0.1045  track TDO L4-SIG w0.0762 (6.1750,7.3500)-(6.1750,8.0750)  <->  via USB5V0 (5.9000,7.2500) 0.30/0.15 L4-SIG..L5-VCC3V3  [L4-SIG]
+   0.1049  track TDO Bottom Layer w0.0762 (13.5750,2.1750)-(17.0250,2.1750)  <->  pad X2-34 (CHAN24)  [Bottom Layer]
+   0.1051  track TCK L3-SIG w0.0762 (11.0250,20.0750)-(10.2250,20.8750)  <->  via SD-CMD (10.1000,20.5500) 0.35/0.20 Top Layer..Bottom Layer  [L3-SIG]
+   0.1051  track TCK Top Layer w0.0762 (23.8000,12.1750)-(24.5500,11.4250)  <->  via FT-VPHY (24.6750,11.7500) 0.35/0.20 Top Layer..Bottom Layer  [Top Layer]
+connect: pad islands per touched net {'GND': 1, 'SD-CMD': 1, 'SD-DAT0': 1, 'SD-DAT1': 1, 'SD-DAT2': 1, 'SD-DAT3': 1, 'TCK': 1, 'TDI': 1, 'TDO': 1, 'TMS': 1, 'VCC1V0': 1, 'VCC3V3': 1, 'VU': 1}; hanging new track ends 0
+edge: new tracks / vias min (1.1501, 'track VCC3V3 Bottom Layer w0.3 (1.3001,19.5900)-(1.3001,17.7500)') (rule 0.40); moved pads min (0.498, 'pad JP4-1 (TDI)')
+untouched: USB pair identical True; 55 SDRAM nets identical True
+vias: added {'laser L5-VCC3V3..Bottom Layer': 6, 'through': 1, 'laser Top Layer..L2-GND': 5, 'laser L2-GND..L3-SIG': 5, 'laser L4-SIG..L5-VCC3V3': 3}; removed {'laser L5-VCC3V3..Bottom Layer': 7, 'laser L4-SIG..L5-VCC3V3': 1, 'through': 1}
+   new through 1 ['via TDI (61.7600,3.7200) 0.35/0.20 Top Layer..Bottom Layer']; removed through 1
+   totals: all 2059 -> 2070, lasers 1323 -> 1334 (mark_microvias --expect 1334), buried 409 -> 409, through 327 -> 327
+   per pair: {'laser L2-GND..L3-SIG': (314, 319), 'laser L4-SIG..L5-VCC3V3': (318, 320), 'laser L5-VCC3V3..Bottom Layer': (335, 334), 'laser Top Layer..L2-GND': (356, 361)}
+   holes: shared-layer min [(0.3803, 'via TCK (26.7250,11.6250) 0.30/0.15 L2-GND..L3-SIG', 'via FPGA-TCK (26.2000,11.7000) 0.27/0.15 L3-SIG..L4-SIG')]; disjoint-span < 0.24: 7 (min [(0.0268, 'via TCK (26.7250,11.6250) 0.30/0.15 L2-GND..L3-SIG', 'via N$LD1A (26.7000,11.8000) 0.30/0.15 L4-SIG..L5-VCC3V3')])
+   through-via land over an SMD pad: 0; microvia / SMD pad overlaps (new vias or moved pads): [('via SD-DAT3 (13.2500,19.4500) 0.30/0.15 L5-VCC3V3..Bottom Layer', 'R34-4', -0.04, 'kept via / moved pad', 'same net'), ('via VCC3V3 (5.2999,22.3400) 0.30/0.15 L5-VCC3V3..Bottom Layer', 'C11-2', 0.2, 'new via', 'same net'), ('via VCC3V3 (15.3199,17.9900) 0.30/0.15 L5-VCC3V3..Bottom Layer', 'R34-7', 0.1, 'new via', 'same net')]
+mask (moved pads, pad + Rules6 expansion; JP Bottom 1.30): min web 0.1400; merged []; tightest [(0.14, 'C11-1', 'Bottom', 'JP4-2'), (0.14, 'C12-1', 'Bottom', 'JP4-3'), (0.14, 'JP3-1', 'Bottom', 'R35-2'), (0.14, 'JP3-2', 'Bottom', 'R35-1'), (0.14, 'JP4-2', 'Bottom', 'C11-1'), (0.14, 'JP4-3', 'Bottom', 'C12-1')]
+jtag TCK JP3-1: branch 28.329 mm, header -> U2 pin 28.329 mm, net 63.93 -> 88.25 (+24.32), vias 20 -> 26
+jtag TMS JP3-2: branch 40.88 mm, header -> U2 pin 49.951 mm, net 49.82 -> 84.74 (+34.92), vias 31 -> 33
+jtag TDI JP4-1: branch 46.051 mm, header -> U2 pin 57.485 mm, net 58.49 -> 103.84 (+45.34), vias 12 -> 17
+jtag TDO JP4-2: branch 46.285 mm, header -> U2 pin 53.338 mm, net 62.94 -> 108.51 (+45.57), vias 28 -> 32
+jtag total net length change +150.15 mm
+census: 13 nets touched ['GND', 'SD-CMD', 'SD-DAT0', 'SD-DAT1', 'SD-DAT2', 'SD-DAT3', 'TCK', 'TDI', 'TDO', 'TMS', 'VCC1V0', 'VCC3V3', 'VU']
+   outside the row area (W x<=17.5 y>=15.0, E 3.0 around the old JP holes): {'TCK': {'rem_t': 0, 'add_t': 15, 'rem_v': 0, 'add_v': 4, 'rem_len': 0.0, 'add_len': 21.57}, 'TDI': {'rem_t': 0, 'add_t': 10, 'rem_v': 0, 'add_v': 4, 'rem_len': 0.0, 'add_len': 42.25}, 'TDO': {'rem_t': 0, 'add_t': 28, 'rem_v': 0, 'add_v': 4, 'rem_len': 0.0, 'add_len': 41.89}, 'TMS': {'rem_t': 0, 'add_t': 9, 'rem_v': 0, 'add_v': 2, 'rem_len': 0.0, 'add_len': 35.06}}
+   non-JTAG nets changed outside the row area: 0 []
+   new vias outside the row area: ['via TCK (26.7250,11.6250) 0.30/0.15 Top Layer..L2-GND', 'via TCK (26.7250,11.6250) 0.30/0.15 L2-GND..L3-SIG', 'via TMS (11.0750,13.9750) 0.30/0.15 L4-SIG..L5-VCC3V3', 'via TMS (11.0750,13.9750) 0.30/0.15 L5-VCC3V3..Bottom Layer', 'via TDI (26.7750,4.7250) 0.30/0.15 Top Layer..L2-GND', 'via TDI (26.7750,4.7250) 0.30/0.15 L2-GND..L3-SIG', 'via TDI (25.0750,3.9750) 0.30/0.15 Top Layer..L2-GND', 'via TDI (25.0750,3.9750) 0.30/0.15 L2-GND..L3-SIG', 'via TDO (24.8000,4.9750) 0.30/0.15 L4-SIG..L5-VCC3V3', 'via TDO (24.8000,4.9750) 0.30/0.15 L5-VCC3V3..Bottom Layer', 'via TDO (11.1000,2.4250) 0.30/0.15 L4-SIG..L5-VCC3V3', 'via TDO (11.1000,2.4250) 0.30/0.15 L5-VCC3V3..Bottom Layer', 'via TCK (25.0750,12.3000) 0.30/0.15 Top Layer..L2-GND', 'via TCK (25.0750,12.3000) 0.30/0.15 L2-GND..L3-SIG']

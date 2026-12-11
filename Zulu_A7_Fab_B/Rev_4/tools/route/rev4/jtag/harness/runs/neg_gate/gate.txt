@@ -1,0 +1,88 @@
+gate_jtag neg_noRip: FAIL
+PASS inputs            current bb513e6c, pcb e7c1957d, base_moved 3ff61273, twin 24e8d3bd (0+0 removed, 0+0 added), spots 93ce76a8; comps.json == Components6 for 207 parts
+PASS placement         moved ['JP3', 'JP4', 'C11', 'C12', 'C13', 'R34', 'R35']; JP3 (11.4200, 21.0000) r0, JP4 (3.8000, 21.0000) r0, C11 (5.2999, 22.3400) r0, C12 (7.5998, 22.3400) r0, C13 (2.1500, 19.5900) r0, R34 (14.4200, 17.5900) r90, R35 (9.8998, 22.3400) r0; footprint model 112 pads max 0.00012; no-PMOD max 0.00012 (placement.json agrees)
+PASS base_moved        only the movers' pads may differ from CURRENT; 22 moved pads
+PASS route_check       official CLI, edge 0.30: violations: 0 | open connections after the plan: 17 on 9 nets | PASS
+PASS widthcheck        width violations 0 of 0 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+FAIL judge             drc {'unmoved_base': 34, 'base_moved': 79, 'result': 79, 'new_vs_unmoved': 45, 'fixed_vs_unmoved': 0}; drc_new 45, emit problems 0, open 17, through-in-SMD 2, dup t/v 23/0 (current 23/0)
+       problem: open 17 ['GND', 'SD-CMD', 'SD-DAT0', 'SD-DAT1', 'TCK', 'TDI', 'TDO', 'TMS', 'VCC3V3']
+       problem: drc_new 45
+       problem: through via in SMD pad 2
+       problem: clearance Bottom Layer -0.0120 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.500,20.025)-(9.500,20.050)
+       problem: clearance Bottom Layer -0.0370 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.175,19.800)-(8.300,20.075)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-1(TCK)@8.880,21.000 | t SD-CMD Bottom Layer w0.076 (9.250,21.390)-(10.100,20.550)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.190)-(11.420,20.320)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.320)-(11.900,20.800)
+FAIL prune_stubs       48 tracks, 15 vias dead; open after prune: 17 {'VCC3V3': 8, 'GND': 1, 'SD-CMD': 1, 'SD-DAT0': 1, 'SD-DAT1': 1, 'TDI': 2, 'TDO': 1, 'TMS': 1, 'TCK': 1}; in process dead 48/15; result == judge result: True
+       problem: dead copper: 48 tracks 15 vias
+       problem: SD-DAT3 Bottom Layer w0.076 (13.020,20.190)-(13.420,20.190)
+       problem: SD-DAT2 Bottom Layer w0.076 (12.800,19.850)-(12.925,19.550)
+       problem: SD-DAT1 Bottom Layer w0.076 (11.420,20.190)-(11.820,20.190)
+       problem: SD-DAT0 Bottom Layer w0.076 (10.125,18.325)-(10.825,19.850)
+       problem: SD-DAT0 Bottom Layer w0.076 (10.620,20.190)-(11.020,20.190)
+       problem: SD-DAT0 Bottom Layer w0.076 (10.620,20.190)-(11.000,19.810)
+       problem: VCC3V3 13.225,18.050 L5->Bot 0.30/0.15
+FAIL route_conn        open connections 17 on 9 nets | VCC3V3 8, TDI 2, GND 1, SD-CMD 1, SD-DAT0 1, SD-DAT1 1, TDO 1, TMS 1, TCK 1; in process 17 {'VCC3V3': 8, 'GND': 1, 'SD-CMD': 1, 'SD-DAT0': 1, 'SD-DAT1': 1, 'TDI': 2, 'TDO': 1, 'TMS': 1, 'TCK': 1}
+       problem: open GND 1
+       problem: open SD-CMD 1
+       problem: open SD-DAT0 1
+       problem: open SD-DAT1 1
+       problem: open TCK 1
+       problem: open TDI 2
+       problem: open TDO 1
+       problem: open TMS 1
+PASS route_check_0.40  in process, edge 0.40, SDRAM rules on 55 derived SDRAM nets, 15 X3 keep-outs as obstacles: violations: 0 | open connections after the plan: 17 on 9 nets | PASS
+FAIL drc_sdram         exact DRC with SDRAM rules on every SDRAM net: current 34, result 79, new 45, fixed 0
+       problem: clearance Bottom Layer -0.0120 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.500,20.025)-(9.500,20.050)
+       problem: clearance Bottom Layer -0.0370 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.175,19.800)-(8.300,20.075)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-1(TCK)@8.880,21.000 | t SD-CMD Bottom Layer w0.076 (9.250,21.390)-(10.100,20.550)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.190)-(11.420,20.320)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.320)-(11.900,20.800)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.900,20.800)-(14.950,20.800)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p JP3-3(GND)@13.960,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.900,20.800)-(14.950,20.800)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p R34-1(SD-DAT0)@13.520,17.190 | t SD-DAT2 Bottom Layer w0.076 (13.400,16.750)-(13.525,17.550)
+PASS bottom_land       6 pads with a Bottom land; 1 same-net Bottom contacts, 0 only on the 1.524 annulus
+PASS ownership         removed 0 tracks + 0 vias, added 0 tracks + 0 vias on 0 nets [] in 0 added cluster(s)
+PASS sdram             55 SDRAM nets (U3 39 + series R119..R134): 529 tracks / 112 vias, identical to CURRENT: True
+FAIL jtag              TCK JP3-1 branch None mm, net +0.00 mm (63.93 -> 63.93); TMS JP3-2 branch None mm, net +0.00 mm (49.82 -> 49.82); TDI JP4-1 branch None mm, net +0.00 mm (58.49 -> 58.49); TDO JP4-2 branch None mm, net +0.00 mm (62.94 -> 62.94)
+       problem: JP3-1 (TCK): no copper path to the rest of the net
+       problem: JP3-2 (TMS): no copper path to the rest of the net
+       problem: JP4-1 (TDI): no copper path to the rest of the net
+       problem: JP4-2 (TDO): no copper path to the rest of the net
+PASS via_types         new vias by type {}
+PASS edge_new          new / moved copper to the board edge: min 0.498 (rule 0.40)
+FAIL copper_margin     52 moved-pad layers / new items, min gap to other nets -0.25 (rule 0.09, aim 0.10): 36 below rule, 4 below aim
+       problem: ('R34-8(VCC3V3)@15.320,17.190 [Bottom Layer]', 0.0306, 'VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550) on Bottom Layer', 0.09)
+       problem: ('R34-7(VCC3V3)@15.320,17.990 [Bottom Layer]', -0.1551, 'VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550) on Bottom Layer', 0.09)
+       problem: ('R34-6(VCC3V3)@15.320,18.790 [Bottom Layer]', -0.2, 'VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550) on Bottom Layer', 0.09)
+       problem: ('R34-5(VCC3V3)@15.320,19.590 [Bottom Layer]', -0.2, 'VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550) on Bottom Layer', 0.09)
+       problem: ('R34-4(SD-DAT3)@13.520,19.590 [Bottom Layer]', 0.0751, 'SD-DAT2 Bottom Layer w0.076 (12.950,19.300)-(13.100,19.150) on Bottom Layer', 0.09)
+       problem: ('R34-4(SD-DAT3)@13.520,19.590 [Bottom Layer]', 0.082, 'SD-DAT2 Bottom Layer w0.076 (12.925,19.550)-(12.950,19.525) on Bottom Layer', 0.09)
+       problem: ('R34-4(SD-DAT3)@13.520,19.590 [Bottom Layer]', 0.082, 'SD-DAT2 Bottom Layer w0.076 (12.950,19.300)-(12.950,19.525) on Bottom Layer', 0.09)
+       problem: ('R34-2(SD-DAT1)@13.520,17.990 [Bottom Layer]', -0.15, 'VCC3V3 13.225,18.050 L5->Bot 0.30/0.15 on Bottom Layer', 0.09)
+       warning: ('R34-2(SD-DAT1)@13.520,17.990 [Bottom Layer]', 0.0951, 'VCC3V3 12.825,18.050 L5->Bot 0.30/0.15 on Bottom Layer')
+       warning: ('JP3-3(GND)@13.960,21.000 [L4-SIG]', 0.098, 'SD-DAT1 14.950,20.800 L4->L5- 0.30/0.15 on L4-SIG')
+       warning: ('JP3-3(GND)@13.960,21.000 [L5-VCC3V3]', 0.098, 'SD-DAT1 14.950,20.800 L4->L5- 0.30/0.15 on L5-VCC3V3')
+       warning: ('JP3-3(GND)@13.960,21.000 [L5-VCC3V3]', 0.098, 'SD-DAT1 14.950,20.800 L5->Bot 0.30/0.15 on L5-VCC3V3')
+FAIL hole_hole         0 new vias + 6 moved TH holes: min hole gap on a shared layer 0.0839 (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)
+       problem: ('JP4-3(VCC3V3)@6.340,21.000', 'VCC3V3 5.675,21.050 L5->Bot 0.30/0.15', 0.0839)
+       problem: ('JP4-2(TDO)@3.800,21.000', 'VCC3V3 3.025,21.050 L5->Bot 0.30/0.15', 0.1936)
+FAIL through_over_smd  through-via lands overlapping an SMD pad: 2 (current 0); tangent 10 (current 10), new tangent 0
+       problem: ('GND 6.950,22.140 Top>Bot 0.35/0.20', 'C12-1', 0.175)
+       problem: ('GND 4.650,22.150 Top>Bot 0.35/0.20', 'C11-1', 0.175)
+WARN via_in_smd_new    microvia-in-SMD-pad pairs: current 141, result 137, new 2 (1 not fully inside the pad)
+       warning: ('SD-DAT3 13.250,19.450 L5->Bot 0.30/0.15', 'R34-4(SD-DAT3)', -0.04)
+PASS g_ring            through vias with the land edge < 0.63 from X3 G1/G2: 0 (current 0); TH holes nearer than 0.63: [(0.5691, 'JP4-1 hole', 'G2'), (0.6156, 'JP4-2 hole', 'G2')]
+PASS keepouts          13 Top keep-outs (SLOT8, SLOT7, SLOT6, SLOT5, SLOT4, SLOT3, SLOT2, SLOT1, X3STRIP, NP_STRIP, NP_G1N, NP_G1E, NP_G1S): Top copper overlapping one 0 (current 0), new 0; new / moved copper within 0.09: 0 (nearest 0.288)
+PASS usb               hash 8e4660cf3c4d702dc00fb57ce9212718 (current 8e4660cf3c4d702dc00fb57ce9212718), P 12.1863 N 12.1863, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0
+PASS lasers            lasers 1323 -> 1323 (mark_microvias --expect 1323); Top-L2 356 -> 356, L2-L3 314 -> 314, L4-L5 318 -> 318, L5-Bot 335 -> 335; buried 409 -> 409, through 327 -> 327; vias 2059 -> 2059
+PASS planeweb          L2 main 1441.79 -> 1441.86 mm2, L5 main 1414.94 -> 1414.96 mm2 (raw); off-main objects 0 -> 0
+PASS relief            thermal spokes (model, 0.15 / gap 0.20): JP3-3 [13.96, 21.0] on L2 4 -> 4, JP4-3 [6.34, 21.0] on L5 4 -> 4; other TH plane pads losing spokes 0
+WARN body_check        findings 18 (current 15): new or worse 3 (0 overlaps), gone 0
+       warning: Bottom body_pad X2[11-20] C11 2 0.070
+       warning: Bottom body_pad X2[11-20] C12 2 0.070
+       warning: Bottom body_pad X2[11-20] R35 2 0.070
+PASS comp_clearance    movers' bodies below Altium Component Clearance (0.254, X2 0.05), new: 0; nearest {'C11': [(0.27, 'X2[11-20]', 0.05)], 'C12': [(0.27, 'X2[11-20]', 0.05)], 'C13': [(2.0, 'C149', 0.254)], 'R34': [(1.445, 'C84', 0.254)], 'R35': [(0.27, 'X2[11-20]', 0.05)]}; JP3/JP4 have no body (exempt), pad extents below the rule: 2 (listed, guess at Altium's no-body case)
+PASS sliver            webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0; moved / re-landed pad openings 28
+WARN silk              findings copper 0->0, opening 19->20; X2 labels worst copper (0.2552, '1V0') opening (0.254, '1V0'), to JP pads copper (0.352, '1V0', 'JP4-1') opening (0.302, '1V0', 'JP4-1'); hidden ['X3', 'R34', 'JP3', 'JP4']; title 'ZULU A7 2.2' -> 'ZULU A7 2.7' at (37.70, 3.77) h 1.30 stroke 0.18
+       warning: 1 new opening-metric silk findings: [('arc U7 (7.825, 20.4, 7.825, 20.4)', 'opening JP3-1', 0.205)]

@@ -1,0 +1,126 @@
+{
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\B\\v6\\plan.json",
+ "emit_problems": [],
+ "open_exact": 0,
+ "open_nets_exact": [],
+ "dup_tracks_result": 23,
+ "dup_vias_result": 0,
+ "zero_len_tracks_plan": 0,
+ "short_tracks_plan_lt_0.01": 0,
+ "drc_counts": {
+  "unmoved_base": 34,
+  "base_moved": 111,
+  "result": 34,
+  "new_vs_unmoved": 0,
+  "fixed_vs_unmoved": 0
+ },
+ "drc_new": [],
+ "through_via_in_smd_pad_result": [],
+ "uvia_in_smd_pad_result_total": 141,
+ "uvia_in_smd_pad_unmoved_base": 138,
+ "uvia_in_smd_pad_new": [
+  [
+   "VCC3V3 60.800,2.810 L5->Bot 0.30/0.15",
+   [
+    [
+     "R90-2(VCC3V3)",
+     0.15
+    ]
+   ]
+  ],
+  [
+   "VCC3V3 60.800,22.590 L5->Bot 0.30/0.15",
+   [
+    [
+     "R93-2(VCC3V3)",
+     0.15
+    ]
+   ]
+  ],
+  [
+   "JA1 62.850,22.590 L5->Bot 0.30/0.15",
+   [
+    [
+     "R26-1(JA1)",
+     0.15
+    ]
+   ]
+  ]
+ ],
+ "new_through_vias": [
+  "JA4 62.450,9.850 Top>Bot 0.35/0.20",
+  "PMOD-2 62.475,10.875 Top>Bot 0.35/0.20"
+ ],
+ "counts": {
+  "tracks_added": 70,
+  "tracks_removed": 78,
+  "vias_added": 8,
+  "vias_removed": 23,
+  "tracks_readded_identical": 0,
+  "vias_readded_identical": 0,
+  "vias_added_by_type": {
+   "laser L5-Bottom": 4,
+   "laser L4-L5": 2,
+   "through": 2
+  },
+  "vias_removed_by_type": {
+   "buried L3-L4": 3,
+   "laser L4-L5": 3,
+   "laser L5-Bottom": 3,
+   "laser L2-L3": 3,
+   "laser Top-L2": 3,
+   "through": 8
+  },
+  "net_via_change_by_type": {
+   "buried L3-L4": -3,
+   "laser L2-L3": -3,
+   "laser L4-L5": -1,
+   "laser L5-Bottom": 1,
+   "laser Top-L2": -3,
+   "through": -6
+  },
+  "added_track_mm": 123.96,
+  "removed_track_mm": 138.12,
+  "added_track_mm_excl_readded": 123.96,
+  "board_tracks": 5725,
+  "board_vias": 2055,
+  "board_vias_unmoved": 2070,
+  "board_tracks_unmoved": 5733,
+  "board_via_types": {
+   "buried L3-L4": 406,
+   "laser L5-Bottom": 335,
+   "laser L4-L5": 319,
+   "through": 321,
+   "laser L2-L3": 316,
+   "laser Top-L2": 358
+  },
+  "unmoved_via_types": {
+   "buried L3-L4": 409,
+   "laser L4-L5": 320,
+   "laser L5-Bottom": 334,
+   "laser L2-L3": 319,
+   "laser Top-L2": 361,
+   "through": 327
+  }
+ },
+ "usb": {
+  "P_mm": 12.1863,
+  "N_mm": 12.1863,
+  "mismatch_mm": 0.0,
+  "layers": [
+   "Top Layer"
+  ],
+  "widths": [
+   0.15
+  ],
+  "vias": 0,
+  "segments": [
+   11,
+   23
+  ],
+  "coupled_mm_tol0.005": 9.151,
+  "coupled_mm_tol0.010": 9.552,
+  "coupled_mm_tol0.030": 10.389,
+  "min_gap_mm": 0.15
+ }
+}

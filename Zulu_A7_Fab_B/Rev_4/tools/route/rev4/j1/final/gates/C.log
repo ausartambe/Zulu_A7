@@ -1,0 +1,46 @@
+gate_j1 C: PASS
+PASS inputs            current 024ff3fc, pcb e7c1957d (patched), base_moved eb5dc131, twin 4475c6fa (53+9 removed, 51+6 added), spots b6723b5a; outline east 68.5800 (2.7000 in); comps_jtag == post-JTAG Components6 for 207 parts
+PASS placement         movers ['J1', 'R26', 'R29', 'R32', 'R90', 'R93']; J1 (65.1300, 12.7000) r90 TOP, R26 (62.0000, 5.6500) r270 BOTTOM, R29 (62.0000, 7.2700) r270 BOTTOM, R32 (61.9000, 10.2500) r270 BOTTOM, R90 (61.8200, 13.3500) r90 BOTTOM, R93 (61.7000, 17.6500) r0 BOTTOM; footprint model 132 pads max 0.00010 (placement.json agrees)
+PASS base_moved        only the movers' pads, the board width and the outline block differ from CURRENT; 22 moved pads; board {'w': 69.85, 'h': 25.4} -> {'w': 68.58, 'h': 25.4}
+PASS outline           east 68.5800; Board6 [[0.0, 0.0], [68.58, 0.0], [68.58, 25.4], [0.0, 25.4]]; region [[[-0.0, -0.0], [68.58, -0.0], [68.58, 25.4], [-0.0, 25.4]]]; Mech 1 edge tracks 4 free; polygons {'L2_GND_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]], 'L5_VCC3V3_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]]}; pullback {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}} (measured before {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}})
+PASS route_check       official CLI, edge 0.30 on the new outline: violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS widthcheck        width violations 0 of 51 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS judge             drc {'unmoved_base': 34, 'base_moved': 111, 'result': 34, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)
+PASS prune_stubs       0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True
+PASS route_conn        open connections 0 on 0 nets; in process 0 {}
+PASS route_check_0.40  in process, edge 0.40 on the new outline, SDRAM rules on 55 derived SDRAM nets, 15 X3 keep-outs as obstacles: violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS drc_sdram         exact DRC (edge 0.30 on each model's own outline) with SDRAM rules: current 34, result 34, new 0, fixed 0
+PASS ownership         removed 53 tracks + 9 vias, added 51 tracks + 6 vias on 15 nets ['JA1', 'JA4', 'JA9', 'PMOD-1', 'PMOD-10', 'PMOD-2', 'PMOD-3', 'PMOD-4', 'PMOD-7', 'PMOD-8', 'PMOD-9', 'TDI', 'TDO', 'UART_FT_CTS#', 'VCC3V3'] in 19 added cluster(s)
+PASS sdram             55 SDRAM nets: 529 tracks / 112 vias, identical to CURRENT: True
+PASS pmod              net copper length change (mm): PMOD-1 +0.06, PMOD-10 -0.27, PMOD-2 -0.19, PMOD-3 -0.64, PMOD-4 +4.08, PMOD-7 +0.33, PMOD-8 -0.06, PMOD-9 +1.50, JA1 -0.84, JA4 +0.94, JA9 -2.02
+PASS via_types         new vias by type {'laser L4-L5': 2, 'laser L5-Bot': 2, 'buried L3-L4': 1, 'through': 1}
+PASS edge_new          new / moved copper to the new outline: min 1.2402 (rule 0.40)
+PASS edge_all          every copper object to the new east edge x 68.5800: min 1.2402 (rule 0.40; CURRENT to its edge 1.2402); J1 pad copper to the east edge 1.2402; per edge {'west': 0.3899, 'south': 0.2619, 'east': 1.2402, 'north': 0.2619}; outside the outline 0
+PASS copper_margin     139 moved-pad layers / new items, min gap to other nets 0.1369 (rule 0.09, aim 0.10): 0 below rule, 0 below aim
+PASS hole_hole         6 new vias + 12 moved TH holes: min hole gap on a shared layer 0.347 (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)
+PASS through_over_smd  through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0
+PASS via_in_smd_new    microvia-in-SMD-pad pairs: current 138, result 138, new 0 (0 not fully inside the pad)
+WARN hand_gap          J1 copper (square pin 1, octagons) to SMD pad copper: Top min (2.3203, 'J1-1', 'R4-5') (Rev 2 3.5903), Bottom min (0.7702, 'J1-6', 'R26-1') (Rev 2 0.5902); < 0.50: 0
+       warning: (2.3203, 'J1-1', 'R4-5', 'Top Layer', 'TMS', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-1', 'R4-6', 'Top Layer', 'TCK', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-1', 'R4-7', 'Top Layer', 'FPGA-DONE', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-2', 'R4-2', 'Top Layer', 'DONE', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-2', 'R4-3', 'Top Layer', 'TDI', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3228, 'J1-1', 'R4-4', 'Top Layer', 'TDO', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3611, 'J1-2', 'R4-1', 'Top Layer', 'PROG#', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.39, 'J1-2', 'R4-4', 'Top Layer', 'TDO', 'below the Rev 2 Top minimum 3.5903')
+PASS g_ring            through vias with the land edge < 0.63 from X3 G1/G2: 0 (current 0)
+PASS keepouts          X3 Top keep-outs: Top copper overlapping one 0 (current 0), new 0; new / moved copper within 0.09: 0
+PASS usb               hash 8e4660cf3c4d702dc00fb57ce9212718 (current 8e4660cf3c4d702dc00fb57ce9212718), P 12.1863 N 12.1863, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0
+PASS lasers            lasers 1334 -> 1334 (mark_microvias --expect 1334); Top-L2 361 -> 361, L2-L3 319 -> 319, L4-L5 320 -> 320, L5-Bot 334 -> 334; buried 409 -> 409, through 327 -> 324; vias 2070 -> 2067
+PASS octilinear        51 added tracks: off 0/45/90 0 (0 exempted), junctions of added tracks 45, under 90 deg 0; added tracks < 0.06 mm 0
+PASS planeweb          pour model on each model's own outline: L2 main 1440.57 -> 1410.07 mm2, L5 main 1414.57 -> 1383.31 mm2 (raw); off-main objects 0 -> 0
+WARN relief            thermal spokes (model, 0.15 / gap 0.20): J1-5 4->3, J1-11 4->4, J1-6 4->4, J1-12 4->4, JP3-3 4->4, JP4-3 4->4; other TH plane pads losing spokes 0
+       warning: J1-5: 3 of 4 spokes on L2-GND (model): [('-x', 'JA4 62.450,9.100 Top>Bot 0.35/0.20', -0.0828)]
+PASS body_check        findings 18 (current 18): new or worse 0 (0 overlaps), gone 0
+PASS comp_clearance    movers' bodies below Altium Component Clearance (0.254, X2 0.05), new: 0; nearest {'J1': [(2.49, 'R4', 0.254)], 'R26': [(0.4501, 'R25', 0.254)], 'R29': [(0.8918, 'R28', 0.254)], 'R32': [(0.7207, 'R31', 0.254)], 'R90': [(0.4581, 'R5', 0.254)], 'R93': [(0.34, 'R92', 0.254)]}
+PASS sliver            webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0; moved pad openings 34
+PASS outside           bodies nearest the east edge [(0.91, 'Top', 'J1'), (6.43, 'Bottom', 'R26')]; J1 Mechanical 7 east x 67.7716; overlay ink east-most [(62.33, 'arc J1 layer 33')]; polygons east 68.33 (edge 68.5800)
+PASS silk              findings copper 0->0, opening 20->20; title 'ZULU A7' at (40.30, 3.77) box [40.21, 3.68, 49.0567, 5.16] worst copper (0.394, "text 'C19'@(38.303,2.411)") opening (0.394, "text 'C19'@(38.303,2.411)"); rev 'REV 2.7' at (49.00, 15.20) h 1.00 / 0.15 mirrored box [42.2583, 15.125, 49.075, 16.275] worst copper (0.375, 'copper R134-2') opening (0.325, 'opening R134-2'), to J1 13.8452; J1 dot at [62.13, 19.05] worst copper (0.5902, 'copper J1-1') opening (0.5402, 'opening J1-1')
+PASS mating            mating_gate judge on the KiCad dump with the JTAG + J1-step movers and the outline [68.58, 25.4]: fails 0, warns 0; J1 side Top, fit residual 0.0, mates up (+Z, out of the top side); J1 outer column to the east edge 2.1800 (Rev 2 2.18); J1 body east x 67.6700 (0.9100 inside)
+C exit 0

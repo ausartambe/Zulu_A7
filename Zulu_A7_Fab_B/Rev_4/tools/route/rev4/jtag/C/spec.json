@@ -1,0 +1,48 @@
+{
+ "_note": "Planner C (minimal change). JP3, JP4 and R34 at the owner's sites. C11/C12 slid 0.65 west so their existing GND through vias sit between the pads (kept, no through via in a pad); R35 turned 180 so its existing SD-CMD and VCC3V3 through vias each face their own pad (both kept); C13 at the owner's site turned 180 so its GND pad faces C149-1 (1.6 mm GND strap, no new via). R34: no site near its current one fits between C84-1 and the JP3 row (2.70 mm footprint, 2.66 mm free), so the owner's site is used.",
+ "parts": {
+  "JP4": {
+   "x": 3.8,
+   "y": 21.0,
+   "rot": 0,
+   "layer": "TOP"
+  },
+  "JP3": {
+   "x": 11.42,
+   "y": 21.0,
+   "rot": 0,
+   "layer": "TOP"
+  },
+  "C11": {
+   "x": 4.6499,
+   "y": 22.34,
+   "rot": 0,
+   "layer": "BOTTOM"
+  },
+  "C12": {
+   "x": 6.9498,
+   "y": 22.34,
+   "rot": 0,
+   "layer": "BOTTOM"
+  },
+  "R35": {
+   "x": 10.57,
+   "y": 22.34,
+   "rot": 180,
+   "layer": "BOTTOM"
+  },
+  "C13": {
+   "x": 2.15,
+   "y": 19.59,
+   "rot": 180,
+   "layer": "BOTTOM"
+  },
+  "R34": {
+   "x": 14.42,
+   "y": 17.59,
+   "rot": 90,
+   "layer": "BOTTOM"
+  }
+ },
+ "jp_bottom_land": 1.3
+}

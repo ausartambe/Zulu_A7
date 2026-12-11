@@ -1,0 +1,480 @@
+{
+ "tracks": [
+  {
+   "net": "VU",
+   "layer": "Top Layer",
+   "w": 0.4,
+   "x1": 5.325,
+   "y1": 9.425,
+   "x2": 6.55,
+   "y2": 9.75
+  },
+  {
+   "net": "VU",
+   "layer": "Top Layer",
+   "w": 0.4,
+   "x1": 5.85,
+   "y1": 8.85,
+   "x2": 6.55,
+   "y2": 9.75
+  },
+  {
+   "net": "VU",
+   "layer": "Top Layer",
+   "w": 0.4,
+   "x1": 6.55,
+   "y1": 9.75,
+   "x2": 7.025,
+   "y2": 11.175
+  },
+  {
+   "net": "VU",
+   "layer": "Top Layer",
+   "w": 0.4,
+   "x1": 8.475,
+   "y1": 11.675,
+   "x2": 9.4,
+   "y2": 7.45
+  },
+  {
+   "net": "VU",
+   "layer": "L3-SIG",
+   "w": 1.1,
+   "x1": 11.65,
+   "y1": 11.85,
+   "x2": 12.0,
+   "y2": 10.9
+  },
+  {
+   "net": "VU",
+   "layer": "L3-SIG",
+   "w": 1.1,
+   "x1": 12.0,
+   "y1": 10.9,
+   "x2": 12.0,
+   "y2": 9.35
+  },
+  {
+   "net": "GND",
+   "layer": "Bottom Layer",
+   "w": 0.3,
+   "x1": 5.1,
+   "y1": 20.3,
+   "x2": 5.1,
+   "y2": 19.6
+  },
+  {
+   "net": "GND",
+   "layer": "Bottom Layer",
+   "w": 0.3,
+   "x1": 4.275,
+   "y1": 16.85,
+   "x2": 4.9,
+   "y2": 16.95
+  },
+  {
+   "net": "GND",
+   "layer": "Bottom Layer",
+   "w": 0.3,
+   "x1": 6.275,
+   "y1": 16.775,
+   "x2": 6.45,
+   "y2": 17.3
+  },
+  {
+   "net": "GND",
+   "layer": "Bottom Layer",
+   "w": 0.3,
+   "x1": 2.2,
+   "y1": 7.65,
+   "x2": 1.55,
+   "y2": 7.45
+  }
+ ],
+ "vias": [
+  {
+   "net": "VU",
+   "x": 5.85,
+   "y": 8.85,
+   "size": 0.35,
+   "hole": 0.2,
+   "from": "Top Layer",
+   "to": "Bottom Layer",
+   "span": [
+    "Top Layer",
+    "L2-GND",
+    "L3-SIG",
+    "L4-SIG",
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 11.65,
+   "y": 11.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L4-SIG",
+   "to": "L5-VCC3V3",
+   "span": [
+    "L4-SIG",
+    "L5-VCC3V3"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 11.65,
+   "y": 11.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L5-VCC3V3",
+   "to": "Bottom Layer",
+   "span": [
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 11.65,
+   "y": 11.85,
+   "size": 0.27,
+   "hole": 0.15,
+   "from": "L3-SIG",
+   "to": "L4-SIG",
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 12.15,
+   "y": 11.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L4-SIG",
+   "to": "L5-VCC3V3",
+   "span": [
+    "L4-SIG",
+    "L5-VCC3V3"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 12.15,
+   "y": 11.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L5-VCC3V3",
+   "to": "Bottom Layer",
+   "span": [
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "VU",
+   "x": 12.15,
+   "y": 11.85,
+   "size": 0.27,
+   "hole": 0.15,
+   "from": "L3-SIG",
+   "to": "L4-SIG",
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 1.0,
+   "y": 6.1,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 1.9,
+   "y": 6.1,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 2.0,
+   "y": 19.25,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 2.9,
+   "y": 19.25,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 15.6,
+   "y": 11.5,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 15.6,
+   "y": 12.4,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 15.6,
+   "y": 17.2,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 15.6,
+   "y": 18.1,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 5.1,
+   "y": 16.26,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 5.1,
+   "y": 20.3,
+   "size": 0.35,
+   "hole": 0.2,
+   "from": "Top Layer",
+   "to": "Bottom Layer",
+   "span": [
+    "Top Layer",
+    "L2-GND",
+    "L3-SIG",
+    "L4-SIG",
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 4.275,
+   "y": 16.85,
+   "size": 0.35,
+   "hole": 0.2,
+   "from": "Top Layer",
+   "to": "Bottom Layer",
+   "span": [
+    "Top Layer",
+    "L2-GND",
+    "L3-SIG",
+    "L4-SIG",
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 6.275,
+   "y": 16.775,
+   "size": 0.35,
+   "hole": 0.2,
+   "from": "Top Layer",
+   "to": "Bottom Layer",
+   "span": [
+    "Top Layer",
+    "L2-GND",
+    "L3-SIG",
+    "L4-SIG",
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 2.2,
+   "y": 7.65,
+   "size": 0.35,
+   "hole": 0.2,
+   "from": "Top Layer",
+   "to": "Bottom Layer",
+   "span": [
+    "Top Layer",
+    "L2-GND",
+    "L3-SIG",
+    "L4-SIG",
+    "L5-VCC3V3",
+    "Bottom Layer"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 5.1,
+   "y": 14.06,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 5.1,
+   "y": 14.06,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L2-GND",
+   "to": "L3-SIG",
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 5.1,
+   "y": 14.06,
+   "size": 0.27,
+   "hole": 0.15,
+   "from": "L3-SIG",
+   "to": "L4-SIG",
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 5.1,
+   "y": 14.06,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L4-SIG",
+   "to": "L5-VCC3V3",
+   "span": [
+    "L4-SIG",
+    "L5-VCC3V3"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 17.25,
+   "y": 14.75,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "span": [
+    "Top Layer",
+    "L2-GND"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 17.25,
+   "y": 14.75,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L2-GND",
+   "to": "L3-SIG",
+   "span": [
+    "L2-GND",
+    "L3-SIG"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 17.25,
+   "y": 14.75,
+   "size": 0.27,
+   "hole": 0.15,
+   "from": "L3-SIG",
+   "to": "L4-SIG",
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "x": 17.25,
+   "y": 14.75,
+   "size": 0.3,
+   "hole": 0.15,
+   "from": "L4-SIG",
+   "to": "L5-VCC3V3",
+   "span": [
+    "L4-SIG",
+    "L5-VCC3V3"
+   ]
+  }
+ ]
+}

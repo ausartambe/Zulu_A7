@@ -1,0 +1,339 @@
+{
+ "md5": {
+  "final_plan.json": "3fb3ee95753735cbcd2aa928facd1db4",
+  "base_moved.json": "cca12d47b57e0aabeaa29119fa937c7c",
+  "placement.json": "1cb3c014367290e2718ecbddf7e74065",
+  "spots.json": "9748eaff5e5eddcbf796e5a67edee9aa",
+  "result_model": "06e4dc73609e154a6013bfee055559aa",
+  "post_jtag_model": "024ff3fce62585df47be5ccb7775f362",
+  "jtag_final_plan": "136bf03725683c330466db0c77f0d661"
+ },
+ "copper_tables": {
+  "RT": 78,
+  "RV": 23,
+  "T": 70,
+  "V": 8,
+  "equal": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "copper_movers": true,
+ "check_tables": {
+  "at": [
+   70,
+   true
+  ],
+  "av": [
+   8,
+   true
+  ],
+  "rt": [
+   78,
+   true
+  ],
+  "rv": [
+   23,
+   true
+  ]
+ },
+ "check_sites": {
+  "n": 19,
+  "equal": true,
+  "counts": [
+   [
+    0,
+    13
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    2
+   ]
+  ]
+ },
+ "pcb_copy": {
+  "path": "C:/Users/tambe/AppData/Local/Temp/claude/4f46ee6af972add9/cb02897e-21a5-48d4-9f87-57145adc4da2/scratchpad/j1prove\\pre_jtag.PcbDoc.copy",
+  "md5": "e7c1957dae58028baa9ffde699cb468b",
+  "backup_md5_after": "e7c1957dae58028baa9ffde699cb468b",
+  "mode": "pre-JTAG backup + JTAG plan"
+ },
+ "native": {
+  "origin_mm": [
+   0.0,
+   0.0
+  ],
+  "tracks_post_jtag": 5733,
+  "vias_post_jtag": 2070,
+  "post_jtag_model": [
+   5733,
+   2070
+  ],
+  "native_equals_post_jtag_model": [
+   true,
+   true
+  ],
+  "base_moved_equals_post_jtag_model": [
+   true,
+   true
+  ],
+  "removal_keys": [
+   78,
+   23
+  ],
+  "misses": {
+   "native_rt": 0,
+   "native_rv": 0,
+   "base_rt": 0,
+   "base_rv": 0,
+   "native_added_present": 0,
+   "base_added_present": 0
+  }
+ },
+ "native_outline": {
+  "mech1_four_old_edges": true,
+  "board6": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    69.85,
+    0.0
+   ],
+   [
+    69.85,
+    25.4
+   ],
+   [
+    0.0,
+    25.4
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "board6_ok": true,
+  "planes_ok": true,
+  "planes": {
+   "L2_GND_PLANE": [
+    [
+     0.25,
+     0.25
+    ],
+    [
+     69.6,
+     0.25
+    ],
+    [
+     69.6,
+     25.15
+    ],
+    [
+     0.25,
+     25.15
+    ],
+    [
+     0.25,
+     0.25
+    ]
+   ],
+   "L5_VCC3V3_PLANE": [
+    [
+     0.25,
+     0.25
+    ],
+    [
+     69.6,
+     0.25
+    ],
+    [
+     69.6,
+     25.15
+    ],
+    [
+     0.25,
+     25.15
+    ],
+    [
+     0.25,
+     0.25
+    ]
+   ]
+  },
+  "regions": [
+   {
+    "name": "Layer Stack Region 1",
+    "cutout": "TRUE",
+    "points": [
+     [
+      -0.0,
+      -0.0
+     ],
+     [
+      69.85,
+      -0.0
+     ],
+     [
+      69.85,
+      25.4
+     ],
+     [
+      -0.0,
+      25.4
+     ]
+    ]
+   }
+  ]
+ },
+ "native_parts": {
+  "mode": "patched",
+  "movers_at_current_hidden": true,
+  "patterns": {
+   "J1": "2X06",
+   "R26": "R0201",
+   "R29": "R0201",
+   "R32": "R0201",
+   "R90": "R0201",
+   "R93": "R0201"
+  }
+ },
+ "native_silk": {
+  "geom_cur_md5": "454dfb83190888f2bd7ba5089d87b93e",
+  "title_ok": true,
+  "j1_dot_ok": true,
+  "title": [
+   {
+    "idx": 43,
+    "layer": 33,
+    "text": "ZULU A7 2.2",
+    "ref": null,
+    "x": 37.7000008,
+    "y": 3.7700000799999995,
+    "h": 1.29999994,
+    "rot": 0.0,
+    "stroke": 0.17999964,
+    "kind": "free",
+    "shown": true,
+    "box": [
+     37.610000979999995,
+     3.6800002599999995,
+     51.65709997998,
+     5.159999839999999
+    ]
+   }
+  ]
+ },
+ "corpus": {
+  "files": 300,
+  "members": 155,
+  "identifiers": 763
+ },
+ "scripts": {
+  "FabB4_J1Place": {
+   "md5": "9526a2acc9f237556409b624be8a9815",
+   "prjscr_md5": "78e6fdd5b5b6bfb586c4e40de8e68273",
+   "prjscr_ok": true,
+   "members": 30,
+   "external_identifiers": 30,
+   "declared": 65,
+   "unproven_members": [],
+   "unproven_identifiers": [],
+   "Local_or_Near_identifier": false,
+   "CR": false,
+   "non_ascii": false,
+   "guard_ends_with": true,
+   "guard_first": true,
+   "refusals_before_writes": true,
+   "do_not_save_on_post_fail": true
+  },
+  "FabB4_Outline": {
+   "md5": "96c4f9c190c82aec9b36924fd8d9e7a3",
+   "prjscr_md5": "22695183ececb8a6f783656f69fd7bdb",
+   "prjscr_ok": true,
+   "members": 58,
+   "external_identifiers": 48,
+   "declared": 84,
+   "unproven_members": [],
+   "unproven_identifiers": [],
+   "Local_or_Near_identifier": false,
+   "CR": false,
+   "non_ascii": false,
+   "guard_ends_with": true,
+   "guard_first": true,
+   "refusals_before_writes": true,
+   "do_not_save_on_post_fail": true
+  },
+  "FabBCopper_Rev4J1": {
+   "md5": "9c0c0a94cdeace52a4bffb7d8f0f1b2e",
+   "prjscr_md5": "0f7e7f19b8a930dd31b84233b34b989a",
+   "prjscr_ok": true,
+   "members": 39,
+   "external_identifiers": 42,
+   "declared": 65,
+   "unproven_members": [],
+   "unproven_identifiers": [],
+   "Local_or_Near_identifier": false,
+   "CR": false,
+   "non_ascii": false,
+   "guard_ends_with": true,
+   "refusals_before_writes": true
+  },
+  "FabB4_Title": {
+   "md5": "b911318cac21ee07829065a7fd6b5d17",
+   "prjscr_md5": "19ee2bfe4405703d3a0670a429addafa",
+   "prjscr_ok": true,
+   "members": 47,
+   "external_identifiers": 38,
+   "declared": 65,
+   "unproven_members": [],
+   "unproven_identifiers": [],
+   "Local_or_Near_identifier": false,
+   "CR": false,
+   "non_ascii": false,
+   "guard_ends_with": true,
+   "guard_first": true,
+   "refusals_before_writes": true,
+   "do_not_save_on_post_fail": true
+  },
+  "FabB4_J1Conn": {
+   "md5": "062f0c60d1e670e65e8cb2011249c962",
+   "prjscr_md5": "9a2943e860319d819e74ffd73a19935c",
+   "prjscr_ok": true,
+   "members": 34,
+   "external_identifiers": 26,
+   "declared": 18,
+   "unproven_members": [],
+   "unproven_identifiers": [],
+   "Local_or_Near_identifier": false,
+   "CR": false,
+   "non_ascii": false,
+   "guard_ends_with": true,
+   "guard_first": true,
+   "conn_is_fabb4_conn": true
+  },
+  "FabB4_J1Check": {
+   "md5": "07e2316c7dcf1d5c4318fe3b3c65f52a",
+   "prjscr_md5": "a5e3c54d330834ac460fd9c747e89fc8",
+   "prjscr_ok": true,
+   "members": 58,
+   "external_identifiers": 52,
+   "declared": 125,
+   "unproven_members": [],
+   "unproven_identifiers": [],
+   "Local_or_Near_identifier": false,
+   "CR": false,
+   "non_ascii": false,
+   "guard_ends_with": true,
+   "guard_first": true,
+   "read_only": true
+  }
+ },
+ "problems": []
+}

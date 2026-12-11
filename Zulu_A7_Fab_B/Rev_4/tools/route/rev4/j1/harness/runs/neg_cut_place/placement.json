@@ -1,0 +1,418 @@
+{
+ "spec": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\harness\\specs\\neg_cut.json",
+ "spec_md5": "b4df672a8f5b0345f49bbce504e3479b",
+ "base_model": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\jtag\\final\\gates\\final3\\result_model.json",
+ "base_model_md5": "024ff3fce62585df47be5ccb7775f362",
+ "pcb": "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/j1/scratch/pre_jtag.PcbDoc",
+ "pcb_md5": "e7c1957dae58028baa9ffde699cb468b",
+ "pcb_mode": "patched",
+ "outline_east": 68.58,
+ "current": {},
+ "new": {},
+ "moved": [],
+ "pads": {},
+ "pads_before": {},
+ "pad_record_rot_after": {},
+ "calibration": {
+  "pads_checked": 0,
+  "max_err_mm": 0.0,
+  "by_pattern_side_rot": {}
+ },
+ "owned_primitives_ride_along": [],
+ "j1_edge_relation": {
+  "origin": [
+   66.4,
+   12.7
+  ],
+  "outer_column_x": 67.67,
+  "outer_to_edge": 0.91,
+  "rev2_outer_to_edge": 2.18,
+  "pad_copper_to_edge": -0.0298
+ },
+ "outline": {
+  "east_old": 69.85,
+  "east": 68.58,
+  "h": 25.4,
+  "board6": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    68.58,
+    0.0
+   ],
+   [
+    68.58,
+    25.4
+   ],
+   [
+    0.0,
+    25.4
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "board_regions": [
+   {
+    "name": "Layer Stack Region 1",
+    "cutout": "TRUE",
+    "points": [
+     [
+      -0.0,
+      -0.0
+     ],
+     [
+      68.58,
+      -0.0
+     ],
+     [
+      68.58,
+      25.4
+     ],
+     [
+      -0.0,
+      25.4
+     ]
+    ]
+   }
+  ],
+  "mech1_tracks": [
+   {
+    "free": true,
+    "geom": [
+     0.0,
+     0.0,
+     0.0,
+     25.4,
+     0.1
+    ]
+   },
+   {
+    "free": true,
+    "geom": [
+     0.0,
+     25.4,
+     68.58,
+     25.4,
+     0.1
+    ]
+   },
+   {
+    "free": true,
+    "geom": [
+     68.58,
+     0.0,
+     68.58,
+     25.4,
+     0.1
+    ]
+   },
+   {
+    "free": true,
+    "geom": [
+     0.0,
+     0.0,
+     68.58,
+     0.0,
+     0.1
+    ]
+   }
+  ],
+  "polygons": {
+   "L2_GND_PLANE": {
+    "layer": "MID3",
+    "vertices": [
+     [
+      0.25,
+      0.25
+     ],
+     [
+      68.33,
+      0.25
+     ],
+     [
+      68.33,
+      25.15
+     ],
+     [
+      0.25,
+      25.15
+     ],
+     [
+      0.25,
+      0.25
+     ]
+    ]
+   },
+   "L5_VCC3V3_PLANE": {
+    "layer": "MID4",
+    "vertices": [
+     [
+      0.25,
+      0.25
+     ],
+     [
+      68.33,
+      0.25
+     ],
+     [
+      68.33,
+      25.15
+     ],
+     [
+      0.25,
+      25.15
+     ],
+     [
+      0.25,
+      0.25
+     ]
+    ]
+   }
+  },
+  "plane_pullback_old": {
+   "L2_GND_PLANE": {
+    "W": 0.25,
+    "S": 0.25,
+    "E": 0.25,
+    "N": 0.25
+   },
+   "L5_VCC3V3_PLANE": {
+    "W": 0.25,
+    "S": 0.25,
+    "E": 0.25,
+    "N": 0.25
+   }
+  },
+  "plane_pullback": {
+   "L2_GND_PLANE": {
+    "W": 0.25,
+    "S": 0.25,
+    "E": 0.25,
+    "N": 0.25
+   },
+   "L5_VCC3V3_PLANE": {
+    "W": 0.25,
+    "S": 0.25,
+    "E": 0.25,
+    "N": 0.25
+   }
+  }
+ },
+ "keepouts": [
+  {
+   "name": "SLOT8",
+   "box": [
+    9.45,
+    18.13,
+    12.95,
+    18.79
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT7",
+   "box": [
+    9.45,
+    17.03,
+    12.95,
+    17.69
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT6",
+   "box": [
+    9.45,
+    15.93,
+    12.95,
+    16.59
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT5",
+   "box": [
+    9.45,
+    14.83,
+    12.95,
+    15.49
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT4",
+   "box": [
+    9.45,
+    13.73,
+    12.95,
+    14.39
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT3",
+   "box": [
+    9.45,
+    12.63,
+    12.95,
+    13.29
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT2",
+   "box": [
+    9.45,
+    11.53,
+    13.35,
+    12.19
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "SLOT1",
+   "box": [
+    9.45,
+    10.43,
+    12.95,
+    11.09
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "X3STRIP",
+   "box": [
+    3.5,
+    19.35,
+    16.3,
+    19.95
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "PcbDoc keep-out fill",
+   "clearance": 0.09
+  },
+  {
+   "name": "G1RING",
+   "box": [
+    -0.04,
+    4.86,
+    2.94,
+    7.34
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "source": "keepouts.json G-ring (through vias only)",
+   "clearance": 0.0
+  },
+  {
+   "name": "G2RING",
+   "box": [
+    0.96,
+    18.01,
+    3.94,
+    20.49
+   ],
+   "layers": [
+    "L5-VCC3V3"
+   ],
+   "source": "keepouts.json G-ring (through vias only)",
+   "clearance": 0.0
+  },
+  {
+   "name": "NP_STRIP",
+   "box": [
+    3.4,
+    19.35,
+    16.3,
+    19.95
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "no-PMOD prep.py KEEP (X3_DX -1.70)",
+   "clearance": 0.09
+  },
+  {
+   "name": "NP_G1N",
+   "box": [
+    0.3,
+    6.8,
+    2.6,
+    7.3
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "no-PMOD prep.py KEEP (X3_DX -1.70)",
+   "clearance": 0.09
+  },
+  {
+   "name": "NP_G1E",
+   "box": [
+    2.4,
+    5.0,
+    2.9,
+    7.3
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "no-PMOD prep.py KEEP (X3_DX -1.70)",
+   "clearance": 0.09
+  },
+  {
+   "name": "NP_G1S",
+   "box": [
+    0.3,
+    4.9,
+    2.9,
+    5.4
+   ],
+   "layers": [
+    "Top Layer"
+   ],
+   "source": "no-PMOD prep.py KEEP (X3_DX -1.70)",
+   "clearance": 0.09
+  }
+ ],
+ "warnings": []
+}

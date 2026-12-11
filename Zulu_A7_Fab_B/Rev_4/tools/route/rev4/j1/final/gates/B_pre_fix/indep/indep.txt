@@ -1,0 +1,25 @@
+indep_j1 B: PASS  (base_moved cca12d47, twin 3fb3ee95, current 024ff3fc, scratch pcb e7c1957d)
+compose: pads 902 (22 mover pads, parts moved ['J1', 'R26', 'R29', 'R32', 'R90', 'R93']), tracks 5733 -> 5725 (-78 +70), vias 2070 -> 2055 (-23 +8); removal keys unique: True
+j1: 12 pads = CURRENT shifted (-1.27, 0), same pin -> net map: True; columns x [63.86] / [66.4]; outer column to the east edge 2.18 (Rev 2 2.18); pad copper to the edge 1.2402
+clearance: 100 moved-pad / new items, min 0.1124; < 0.10: 0; < 0.09: 0 (J1 pads as their 1.8796 squares: conservative)
+   0.1124  track PMOD-7 Bottom Layer w0.0762 (60.1000,12.4750)-(61.4750,13.8500)  <->  via CHAN19 (60.0000,12.8000) 0.30/0.15 L5-VCC3V3..Bottom Layer  [Bottom Layer]
+   0.1252  pad R32-2 (JA9)  <->  via VCC1V8 (58.3000,10.0000) 0.35/0.20 Top Layer..Bottom Layer  [Bottom Layer]
+   0.1289  track PMOD-2 Bottom Layer w0.0762 (59.3499,9.2000)-(60.7250,10.5750)  <->  track PMOD-4 Bottom Layer w0.0762 (60.8001,9.8500)-(60.8001,10.3600)  [Bottom Layer]
+   0.1289  track PMOD-4 Bottom Layer w0.0762 (60.8001,10.3600)-(62.7900,10.3600)  <->  track PMOD-2 Bottom Layer w0.0762 (59.3499,9.2000)-(60.7250,10.5750)  [Bottom Layer]
+   0.1289  track PMOD-4 Bottom Layer w0.0762 (60.8001,9.8500)-(60.8001,10.3600)  <->  track PMOD-2 Bottom Layer w0.0762 (59.3499,9.2000)-(60.7250,10.5750)  [Bottom Layer]
+   0.1301  track PMOD-10 Top Layer w0.0762 (60.1700,13.7800)-(60.7500,13.2000)  <->  via LED0_R (60.4000,13.1000) 0.30/0.15 Top Layer..L2-GND  [Top Layer]
+connect: pad islands per touched net {'GND': 1, 'JA1': 1, 'JA4': 1, 'JA9': 1, 'PMOD-1': 1, 'PMOD-10': 1, 'PMOD-2': 1, 'PMOD-3': 1, 'PMOD-4': 1, 'PMOD-7': 1, 'PMOD-8': 1, 'PMOD-9': 1, 'TDI': 1, 'TDO': 1, 'UART_FT_CTS#': 1, 'VCC3V3': 1}; hanging new track ends 0
+edge (68.58 x 25.40): new / moved copper min (1.2402, 'E', 'pad J1-10 (PMOD-10)'); all copper per edge {'W': 0.3899, 'S': 0.2619, 'E': 1.2402, 'N': 0.2619}; outside 0
+   east-edge nearest: 1.2402 pad J1-12 (VCC3V3)
+untouched: USB pair identical True; 55 SDRAM nets identical True
+vias: added {'laser L5-VCC3V3..Bottom Layer': 4, 'laser L4-SIG..L5-VCC3V3': 2, 'through': 2}; removed {'buried': 3, 'laser L4-SIG..L5-VCC3V3': 3, 'laser L5-VCC3V3..Bottom Layer': 3, 'laser L2-GND..L3-SIG': 3, 'laser Top Layer..L2-GND': 3, 'through': 8}
+   new through 2 ['via JA4 (62.4500,9.8500) 0.35/0.20 Top Layer..Bottom Layer', 'via PMOD-2 (62.4750,10.8750) 0.35/0.20 Top Layer..Bottom Layer']; removed through 8
+   totals: all 2070 -> 2055, lasers 1334 -> 1328 (mark_microvias --expect 1328), buried 409 -> 406, through 327 -> 321
+   per pair: {'laser L2-GND..L3-SIG': (319, 316), 'laser L4-SIG..L5-VCC3V3': (320, 319), 'laser L5-VCC3V3..Bottom Layer': (334, 335), 'laser Top Layer..L2-GND': (361, 358)}
+   holes: shared-layer min [(0.8253, 'via JA4 (62.4500,9.8500) 0.35/0.20 Top Layer..Bottom Layer', 'via PMOD-2 (62.4750,10.8750) 0.35/0.20 Top Layer..Bottom Layer')]; disjoint-span < 0.24: 0
+   through-via land over an SMD pad: 0; microvia / SMD pad overlaps (new vias or moved pads): 3 [('R90-2', -0.0, 'same net'), ('R93-2', -0.0, 'same net'), ('R26-1', -0.0001, 'same net')]
+mask (moved pads, pad + Rules6 expansion; J1 lands as 1.8796 squares): min web 0.2000; merged []; tightest [(0.2, 'R26-1', 'Bottom', 'R26-2'), (0.2, 'R26-2', 'Bottom', 'R26-1'), (0.2, 'R29-1', 'Bottom', 'R29-2'), (0.2, 'R29-2', 'Bottom', 'R29-1'), (0.2, 'R32-1', 'Bottom', 'R32-2'), (0.2, 'R32-2', 'Bottom', 'R32-1')]
+hand_gap (own octagons): Bottom min (1.3704, 'J1-1', 'R99-2'); Top min (2.3203, 'J1-1', 'R4-5'); re-placed parts {'R26': 2.4502, 'R29': 1.4118, 'R32': 3.4371, 'R90': 3.0642, 'R93': 2.8073}
+relief (own spoke model, 0.15 wide, gap 0.20 + 0.05, clearance 0.09 / thru 0.175): {'J1-5': (4, 0.2454), 'J1-11': (4, 0.2454), 'J1-6': (4, 0.2454), 'J1-12': (4, 0.2454)}
+nets (length mm before / after / delta, vias before / after): {'PMOD-1': {'len': [17.87, 3.71, -14.16], 'vias': [2, 0]}, 'PMOD-2': {'len': [13.33, 10.74, -2.6], 'vias': [8, 1]}, 'PMOD-3': {'len': [7.78, 6.77, -1.01], 'vias': [3, 2]}, 'PMOD-4': {'len': [4.36, 4.01, -0.34], 'vias': [0, 0]}, 'PMOD-7': {'len': [18.98, 12.53, -6.45], 'vias': [3, 0]}, 'PMOD-8': {'len': [11.25, 10.01, -1.23], 'vias': [1, 0]}, 'PMOD-9': {'len': [6.31, 9.34, 3.04], 'vias': [0, 0]}, 'PMOD-10': {'len': [13.69, 11.13, -2.56], 'vias': [5, 5]}, 'JA1': {'len': [14.17, 29.59, 15.41], 'vias': [8, 9]}, 'JA4': {'len': [20.94, 20.9, -0.04], 'vias': [6, 6]}, 'JA9': {'len': [14.08, 8.77, -5.31], 'vias': [5, 5]}, 'TDI': {'len': [103.84, 104.15, 0.31], 'vias': [17, 15]}, 'TDO': {'len': [108.51, 105.3, -3.21], 'vias': [32, 32]}, 'UART_FT_CTS#': {'len': [34.87, 39.72, 4.85], 'vias': [17, 17]}}
+census: 16 nets touched ['GND', 'JA1', 'JA4', 'JA9', 'PMOD-1', 'PMOD-10', 'PMOD-2', 'PMOD-3', 'PMOD-4', 'PMOD-7', 'PMOD-8', 'PMOD-9', 'TDI', 'TDO', 'UART_FT_CTS#', 'VCC3V3']; changed objects west of x 55.0: 0 []

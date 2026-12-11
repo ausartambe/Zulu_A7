@@ -1,0 +1,429 @@
+{
+ "tag": "B",
+ "md5": {
+  "current": "bb513e6c222d8b51413f0078f785af78",
+  "base_moved": "3ff612736beb1c8f15653bc171f8baed",
+  "twin": "32f07599a4b553e09b3d262e2c6a2454",
+  "pcb": "e7c1957dae58028baa9ffde699cb468b"
+ },
+ "counts": {
+  "pads": 902,
+  "moved_pads": 22,
+  "tracks": 5735,
+  "vias": 2073,
+  "removed_tracks": 70,
+  "removed_vias": 18,
+  "added_tracks": 114,
+  "added_vias": 32
+ },
+ "clearance": {
+  "items": 168,
+  "min": 0.1,
+  "tightest": [
+   [
+    0.1,
+    "track VU Bottom Layer w0.2 (8.6500,17.4250)-(8.6500,13.6750)",
+    "pad L3-1 (NetL3_1)",
+    "Bottom Layer"
+   ],
+   [
+    0.1019,
+    "track TMS L4-SIG w0.0762 (13.5000,14.8500)-(13.5000,14.5500)",
+    "via PWR_CHRG (13.7750,14.7000) 0.27/0.15 L3-SIG..L4-SIG",
+    "L4-SIG"
+   ],
+   [
+    0.1033,
+    "track SD-DAT0 Bottom Layer w0.0762 (12.1750,16.0000)-(13.1750,17.0000)",
+    "pad C84-1 (GND)",
+    "Bottom Layer"
+   ],
+   [
+    0.104,
+    "track TMS Bottom Layer w0.0762 (25.2500,11.9000)-(27.0250,11.9000)",
+    "track CHAN23 Bottom Layer w0.0762 (26.8500,11.5000)-(27.3500,11.9500)",
+    "Bottom Layer"
+   ],
+   [
+    0.104,
+    "track TMS Bottom Layer w0.0762 (27.0250,11.9000)-(27.2750,12.1500)",
+    "track CHAN23 Bottom Layer w0.0762 (26.8500,11.5000)-(27.3500,11.9500)",
+    "Bottom Layer"
+   ],
+   [
+    0.1044,
+    "track SD-DAT0 Bottom Layer w0.0762 (11.0500,16.0000)-(12.1750,16.0000)",
+    "track VCC1V0 Bottom Layer w0.4 (11.3000,15.5750)-(14.0000,15.8250)",
+    "Bottom Layer"
+   ],
+   [
+    0.1092,
+    "track TDI Top Layer w0.0762 (5.7500,6.9000)-(7.1500,6.9000)",
+    "track USB5V0 Top Layer w0.4 (7.3000,7.2250)-(7.3250,7.2000)",
+    "Top Layer"
+   ],
+   [
+    0.1092,
+    "track TDI Top Layer w0.0762 (7.1500,6.9000)-(8.0000,6.0500)",
+    "track USB5V0 Top Layer w0.4 (7.3000,7.2250)-(7.3250,7.2000)",
+    "Top Layer"
+   ],
+   [
+    0.1119,
+    "track TCK L4-SIG w0.0762 (11.3500,13.5750)-(11.3500,11.7000)",
+    "via VU (11.6500,11.8500) 0.30/0.15 L4-SIG..L5-VCC3V3",
+    "L4-SIG"
+   ],
+   [
+    0.1119,
+    "track TCK L4-SIG w0.0762 (20.8250,7.3250)-(20.8250,6.9000)",
+    "via A0 (21.1500,7.0500) 0.35/0.20 Top Layer..Bottom Layer",
+    "L4-SIG"
+   ]
+  ],
+  "below_0.10": []
+ },
+ "connect": {
+  "pad_islands": {
+   "GND": 1,
+   "SD-CMD": 1,
+   "SD-DAT0": 1,
+   "SD-DAT1": 1,
+   "SD-DAT2": 1,
+   "SD-DAT3": 1,
+   "TCK": 1,
+   "TDI": 1,
+   "TDO": 1,
+   "TMS": 1,
+   "VCC1V0": 1,
+   "VCC3V3": 1,
+   "VU": 1
+  },
+  "hanging_ends": []
+ },
+ "edge": {
+  "new_min": [
+   0.425,
+   "via GND (0.6000,18.6000) 0.35/0.20 Top Layer..Bottom Layer"
+  ],
+  "moved_pad_min": [
+   0.498,
+   "pad JP4-1 (TDI)"
+  ]
+ },
+ "untouched": {
+  "usb_identical": true,
+  "sdram_nets": 55,
+  "sdram_identical": true,
+  "usb_track_hash_own": "0238d6bbcccc66808351b89749178f07"
+ },
+ "vias": {
+  "added_by_class": {
+   "laser L4-SIG..L5-VCC3V3": 5,
+   "laser L5-VCC3V3..Bottom Layer": 10,
+   "buried": 7,
+   "through": 6,
+   "laser Top Layer..L2-GND": 2,
+   "laser L2-GND..L3-SIG": 2
+  },
+  "removed_by_class": {
+   "laser L5-VCC3V3..Bottom Layer": 9,
+   "laser L4-SIG..L5-VCC3V3": 3,
+   "buried": 1,
+   "through": 5
+  },
+  "new_through": [
+   "via GND (7.6200,21.3800) 0.35/0.20 Top Layer..Bottom Layer",
+   "via GND (0.6000,18.6000) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TDI (61.7600,3.7200) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TMS (15.9500,14.1250) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TDO (11.4250,5.0250) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TDO (26.7000,1.8250) 0.35/0.20 Top Layer..Bottom Layer"
+  ],
+  "removed_through": [
+   "via VCC3V3 (9.9200,21.3800) 0.35/0.20 Top Layer..Bottom Layer",
+   "via VCC3V3 (7.6200,21.3800) 0.35/0.20 Top Layer..Bottom Layer",
+   "via GND (6.9498,22.1400) 0.35/0.20 Top Layer..Bottom Layer",
+   "via GND (4.6499,22.1500) 0.35/0.20 Top Layer..Bottom Layer",
+   "via GND (1.7500,22.2500) 0.35/0.20 Top Layer..Bottom Layer"
+  ],
+  "current": {
+   "all": 2059,
+   "buried": 409,
+   "laser L2-GND..L3-SIG": 314,
+   "laser L4-SIG..L5-VCC3V3": 318,
+   "laser L5-VCC3V3..Bottom Layer": 335,
+   "laser Top Layer..L2-GND": 356,
+   "lasers": 1323,
+   "through": 327
+  },
+  "result": {
+   "all": 2073,
+   "buried": 415,
+   "laser L2-GND..L3-SIG": 316,
+   "laser L4-SIG..L5-VCC3V3": 320,
+   "laser L5-VCC3V3..Bottom Layer": 336,
+   "laser Top Layer..L2-GND": 358,
+   "lasers": 1330,
+   "through": 328
+  },
+  "hole_shared_min": [
+   [
+    0.2743,
+    "via TDI (26.5500,7.2500) 0.30/0.15 L2-GND..L3-SIG",
+    "via LED0_B (26.8500,7.5500) 0.27/0.15 L3-SIG..L4-SIG"
+   ],
+   [
+    0.2757,
+    "via TCK (14.6000,11.3500) 0.30/0.15 L4-SIG..L5-VCC3V3",
+    "via PWR_PGOODALL (15.0250,11.3750) 0.30/0.15 L4-SIG..L5-VCC3V3"
+   ],
+   [
+    0.2757,
+    "via TCK (14.6000,11.3500) 0.30/0.15 L4-SIG..L5-VCC3V3",
+    "via PWR_PGOODALL (15.0250,11.3750) 0.30/0.15 L5-VCC3V3..Bottom Layer"
+   ]
+  ],
+  "hole_disjoint_below_0.24": [
+   [
+    0.1509,
+    "via VCC3V3 (15.3199,17.9901) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "via GND (15.6000,18.1000) 0.30/0.15 Top Layer..L2-GND"
+   ],
+   [
+    0.19,
+    "via TDI (26.5500,7.2500) 0.30/0.15 L2-GND..L3-SIG",
+    "via CAS# (26.3500,6.9750) 0.30/0.15 L4-SIG..L5-VCC3V3"
+   ],
+   [
+    0.19,
+    "via TDI (26.5500,7.2500) 0.30/0.15 L2-GND..L3-SIG",
+    "via CAS# (26.3500,6.9750) 0.30/0.15 L5-VCC3V3..Bottom Layer"
+   ],
+   [
+    0.19,
+    "via TDI (26.5500,7.2500) 0.30/0.15 Top Layer..L2-GND",
+    "via CAS# (26.3500,6.9750) 0.30/0.15 L4-SIG..L5-VCC3V3"
+   ],
+   [
+    0.19,
+    "via TDI (26.5500,7.2500) 0.30/0.15 Top Layer..L2-GND",
+    "via CAS# (26.3500,6.9750) 0.30/0.15 L5-VCC3V3..Bottom Layer"
+   ]
+  ],
+  "through_over_smd": [],
+  "microvia_in_smd": [
+   [
+    "via SD-DAT1 (13.5201,17.9901) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R34-2",
+    0.1001,
+    "new via",
+    "same net"
+   ],
+   [
+    "via SD-DAT3 (13.2500,19.5000) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R34-4",
+    0.0101,
+    "new via",
+    "same net"
+   ],
+   [
+    "via VCC3V3 (5.9499,22.3400) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "C11-2",
+    0.2,
+    "new via",
+    "same net"
+   ],
+   [
+    "via VCC3V3 (8.2498,22.3400) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "C12-2",
+    0.2,
+    "new via",
+    "same net"
+   ],
+   [
+    "via VCC3V3 (10.5498,22.3400) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R35-2",
+    0.2,
+    "new via",
+    "same net"
+   ],
+   [
+    "via VCC3V3 (15.3199,17.9901) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+    "R34-7",
+    0.1001,
+    "new via",
+    "same net"
+   ]
+  ]
+ },
+ "mask": {
+  "min_web": 0.14,
+  "merged": [],
+  "tightest": [
+   [
+    0.14,
+    "C11-2",
+    "Bottom",
+    "JP4-3"
+   ],
+   [
+    0.14,
+    "C12-2",
+    "Bottom",
+    "JP3-1"
+   ],
+   [
+    0.14,
+    "JP3-1",
+    "Bottom",
+    "C12-2"
+   ],
+   [
+    0.14,
+    "JP4-3",
+    "Bottom",
+    "C11-2"
+   ],
+   [
+    0.14,
+    "R35-1",
+    "Bottom",
+    "JP3-1"
+   ],
+   [
+    0.16,
+    "C13-1",
+    "Bottom",
+    "JP4-1"
+   ]
+  ]
+ },
+ "jtag": {
+  "TCK": {
+   "header": "JP3-1",
+   "branch_mm": 30.219,
+   "to_U2_pin_mm": 39.144,
+   "net_len_before": 63.93,
+   "net_len_after": 90.39,
+   "delta": 26.45,
+   "vias_before": 20,
+   "vias_after": 25
+  },
+  "TMS": {
+   "header": "JP3-2",
+   "branch_mm": 33.962,
+   "to_U2_pin_mm": 35.787,
+   "net_len_before": 49.82,
+   "net_len_after": 77.94,
+   "delta": 28.12,
+   "vias_before": 31,
+   "vias_after": 35
+  },
+  "TDI": {
+   "header": "JP4-1",
+   "branch_mm": 42.353,
+   "to_U2_pin_mm": 44.793,
+   "net_len_before": 58.49,
+   "net_len_after": 100.27,
+   "delta": 41.77,
+   "vias_before": 12,
+   "vias_after": 21
+  },
+  "TDO": {
+   "header": "JP4-2",
+   "branch_mm": 39.105,
+   "to_U2_pin_mm": 47.338,
+   "net_len_before": 62.94,
+   "net_len_after": 101.44,
+   "delta": 38.5,
+   "vias_before": 28,
+   "vias_after": 30
+  }
+ },
+ "jtag_total_delta": 134.84,
+ "census": {
+  "touched_nets": [
+   "GND",
+   "SD-CMD",
+   "SD-DAT0",
+   "SD-DAT1",
+   "SD-DAT2",
+   "SD-DAT3",
+   "TCK",
+   "TDI",
+   "TDO",
+   "TMS",
+   "VCC1V0",
+   "VCC3V3",
+   "VU"
+  ],
+  "outside_row": {
+   "TCK": {
+    "rem_t": 0,
+    "add_t": 16,
+    "rem_v": 0,
+    "add_v": 5,
+    "rem_len": 0.0,
+    "add_len": 26.43
+   },
+   "TDI": {
+    "rem_t": 0,
+    "add_t": 24,
+    "rem_v": 0,
+    "add_v": 8,
+    "rem_len": 0.0,
+    "add_len": 41.77
+   },
+   "TDO": {
+    "rem_t": 0,
+    "add_t": 13,
+    "rem_v": 0,
+    "add_v": 2,
+    "rem_len": 0.0,
+    "add_len": 34.49
+   },
+   "TMS": {
+    "rem_t": 0,
+    "add_t": 22,
+    "rem_v": 0,
+    "add_v": 3,
+    "rem_len": 0.0,
+    "add_len": 27.38
+   },
+   "VU": {
+    "rem_t": 0,
+    "add_t": 1,
+    "rem_v": 0,
+    "add_v": 0,
+    "rem_len": 0.0,
+    "add_len": 3.75
+   }
+  },
+  "non_jtag_nets_outside_row": [
+   "VU"
+  ],
+  "outside_vias": [
+   "via TMS (15.9500,14.1250) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TMS (27.1000,9.1000) 0.30/0.15 L4-SIG..L5-VCC3V3",
+   "via TMS (27.1000,9.1000) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+   "via TDI (24.1250,3.9750) 0.30/0.15 Top Layer..L2-GND",
+   "via TDI (24.1250,3.9750) 0.30/0.15 L2-GND..L3-SIG",
+   "via TDI (24.6250,4.5250) 0.27/0.15 L3-SIG..L4-SIG",
+   "via TDI (24.2000,4.9750) 0.27/0.15 L3-SIG..L4-SIG",
+   "via TDI (24.4000,5.9250) 0.27/0.15 L3-SIG..L4-SIG",
+   "via TDI (26.1000,7.3250) 0.27/0.15 L3-SIG..L4-SIG",
+   "via TDI (26.5500,7.2500) 0.30/0.15 Top Layer..L2-GND",
+   "via TDI (26.5500,7.2500) 0.30/0.15 L2-GND..L3-SIG",
+   "via TDO (11.4250,5.0250) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TDO (26.7000,1.8250) 0.35/0.20 Top Layer..Bottom Layer",
+   "via TCK (14.6000,11.3500) 0.30/0.15 L4-SIG..L5-VCC3V3",
+   "via TCK (14.6000,11.3500) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+   "via TCK (22.0000,8.5000) 0.30/0.15 L4-SIG..L5-VCC3V3",
+   "via TCK (22.0000,8.5000) 0.30/0.15 L5-VCC3V3..Bottom Layer",
+   "via TCK (21.9000,5.3500) 0.27/0.15 L3-SIG..L4-SIG"
+  ]
+ },
+ "fails": [],
+ "result": "PASS"
+}

@@ -1,0 +1,35 @@
+sliver rule 0.1000; current: 27 webs < 0.11 (0 < rule), result: 27 < 0.11 (0 < rule)
+  mover {'pad': 'J1-1', 'net': 'PMOD-1', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-2', 'net': 'PMOD-2', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-3', 'net': 'PMOD-3', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-4', 'net': 'PMOD-4', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-5', 'net': 'GND', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-6', 'net': 'VCC3V3', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-7', 'net': 'PMOD-7', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-8', 'net': 'PMOD-8', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-9', 'net': 'PMOD-9', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-10', 'net': 'PMOD-10', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-11', 'net': 'GND', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-12', 'net': 'VCC3V3', 'side': 'Top', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'R93-2', 'net': 'VCC3V3', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R93-1'), (0.5702, 'J1-1'), (0.8079, 'R99-2')], 'merged_with': []}
+  mover {'pad': 'R93-1', 'net': 'UART_FT_CTS#', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R93-2'), (0.5702, 'J1-1'), (0.7525, 'R92-2')], 'merged_with': []}
+  mover {'pad': 'R90-2', 'net': 'VCC3V3', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R90-1'), (0.3001, 'R5-2'), (0.5702, 'J1-3')], 'merged_with': []}
+  mover {'pad': 'R90-1', 'net': 'TDI', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R90-2'), (0.3001, 'R5-2'), (0.5702, 'J1-3')], 'merged_with': []}
+  mover {'pad': 'R32-2', 'net': 'JA9', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R32-1'), (0.3001, 'R31-2'), (0.5702, 'J1-4')], 'merged_with': []}
+  mover {'pad': 'R32-1', 'net': 'PMOD-9', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R32-2'), (0.3001, 'R31-2'), (0.5702, 'J1-4')], 'merged_with': []}
+  mover {'pad': 'R29-2', 'net': 'PMOD-4', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R29-1'), (0.3001, 'R28-2'), (0.5702, 'J1-5')], 'merged_with': []}
+  mover {'pad': 'R29-1', 'net': 'JA4', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R29-2'), (0.3001, 'R28-2'), (0.5702, 'J1-5')], 'merged_with': []}
+  mover {'pad': 'R26-2', 'net': 'PMOD-1', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R26-1'), (0.3001, 'R25-2'), (0.6467, 'J1-6')], 'merged_with': []}
+  mover {'pad': 'R26-1', 'net': 'JA1', 'side': 'Bottom', 'nearest_webs': [(0.1999, 'R26-2'), (0.3001, 'R25-2'), (0.5702, 'J1-6')], 'merged_with': []}
+  mover {'pad': 'J1-1', 'net': 'PMOD-1', 'side': 'Bottom', 'nearest_webs': [(0.5702, 'R93-1'), (0.5702, 'R93-2'), (1.2703, 'R99-2')], 'merged_with': []}
+  mover {'pad': 'J1-2', 'net': 'PMOD-2', 'side': 'Bottom', 'nearest_webs': [(1.0361, 'R93-1'), (1.2703, 'R92-2'), (1.3543, 'R90-1')], 'merged_with': []}
+  mover {'pad': 'J1-3', 'net': 'PMOD-3', 'side': 'Bottom', 'nearest_webs': [(0.5702, 'R90-1'), (0.5702, 'R90-2'), (1.2703, 'R5-2')], 'merged_with': []}
+  mover {'pad': 'J1-4', 'net': 'PMOD-4', 'side': 'Bottom', 'nearest_webs': [(0.5702, 'R32-1'), (0.5702, 'R32-2'), (1.2703, 'R31-2')], 'merged_with': []}
+  mover {'pad': 'J1-5', 'net': 'GND', 'side': 'Bottom', 'nearest_webs': [(0.5702, 'R29-1'), (0.5702, 'R29-2'), (1.2703, 'R28-2')], 'merged_with': []}
+  mover {'pad': 'J1-6', 'net': 'VCC3V3', 'side': 'Bottom', 'nearest_webs': [(0.5702, 'R26-1'), (0.6467, 'R26-2'), (1.213, 'R29-2')], 'merged_with': []}
+  mover {'pad': 'J1-7', 'net': 'PMOD-7', 'side': 'Bottom', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-8', 'net': 'PMOD-8', 'side': 'Bottom', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-9', 'net': 'PMOD-9', 'side': 'Bottom', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-10', 'net': 'PMOD-10', 'side': 'Bottom', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-11', 'net': 'GND', 'side': 'Bottom', 'nearest_webs': [], 'merged_with': []}
+  mover {'pad': 'J1-12', 'net': 'VCC3V3', 'side': 'Bottom', 'nearest_webs': [], 'merged_with': []}

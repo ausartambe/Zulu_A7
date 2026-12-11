@@ -1,0 +1,108 @@
+native inventory of tools/route/rev4/j1/scratch/pre_jtag.PcbDoc
+board origin ('0mil', '0mil'); outline [(0, 0.0, 0.0), (0, 69.85, 0.0), (0, 69.85, 25.4), (0, 0.0, 25.4), (0, 0.0, 0.0)]
+board regions: [{'name': 'Layer Stack Region 1', 'layer': 'KEEPOUT', 'cutout': 'TRUE', 'kind': 'BoardRegion', 'points_mm': [(-0.0, -0.0), (69.85, -0.0), (69.85, 25.4), (-0.0, 25.4)]}]
+polygon L2_GND_PLANE layer MID3 net GND pullback {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25} vertices [(0, 0.25, 0.25), (0, 69.6, 0.25), (0, 69.6, 25.15), (0, 0.25, 25.15), (0, 0.25, 0.25)] settings {'POURINDEX': '0', 'POUROVER': 'TRUE', 'REMOVEDEAD': 'TRUE', 'HATCHSTYLE': 'Solid', 'GRIDSIZE': '1.9685mil', 'TRACKWIDTH': '3.937mil', 'MINPRIMLENGTH': '3mil', 'REMOVENECKS': 'FALSE', 'POUROVERSTYLE': '1', 'IGNOREVIOLATIONS': 'FALSE', 'KEEPOUT': 'FALSE', 'POLYGONTYPE': 'Polygon'}
+polygon L5_VCC3V3_PLANE layer MID4 net VCC3V3 pullback {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25} vertices [(0, 0.25, 0.25), (0, 69.6, 0.25), (0, 69.6, 25.15), (0, 0.25, 25.15), (0, 0.25, 0.25)] settings {'POURINDEX': '1', 'POUROVER': 'TRUE', 'REMOVEDEAD': 'TRUE', 'HATCHSTYLE': 'Solid', 'GRIDSIZE': '1.9685mil', 'TRACKWIDTH': '3.937mil', 'MINPRIMLENGTH': '3mil', 'REMOVENECKS': 'FALSE', 'POUROVERSTYLE': '1', 'IGNOREVIOLATIONS': 'FALSE', 'KEEPOUT': 'FALSE', 'POLYGONTYPE': 'Polygon'}
+mechanical layers enabled: {'Mechanical 1': 'Mechanical 1', 'Mechanical 2': 'Route Tool Path', 'Mechanical 3': 'Mechanical 3', 'Mechanical 4': 'Mechanical 4', 'Mechanical 7': 'Mechanical 7', 'Mechanical 8': 'Mechanical 8', 'Mechanical 11': 'Top Glue Points', 'Mechanical 12': 'Bottom Glue Points', 'Mechanical 13': 'Mechanical 13'}
+primitive counts by kind / layer: {'arc': {'Mechanical 7': 4, 'Mechanical 3': 6, 'Mechanical 2': 4, 'Bottom Overlay': 3, 'Top Overlay': 14}, 'body': {'Mechanical 13': 205}, 'fill': {'Top Paste': 9, 'Top Layer': 9}, 'region': {'Mechanical 8': 3, 'Mechanical 3': 230, 'Mechanical 11': 40, 'Mechanical 4': 212, 'Mechanical 12': 97, 'L2-GND': 1, 'L5-VCC3V3': 1}, 'sbregion': {'Mechanical 8': 3, 'Mechanical 3': 230, 'Mechanical 11': 40, 'Mechanical 4': 212, 'Mechanical 12': 97, 'L2-GND': 1, 'L5-VCC3V3': 1}, 'text': {'Mechanical 3': 4, 'Top Overlay': 134, 'Bottom Overlay': 320}, 'track': {'Mechanical 7': 81, 'Mechanical 8': 138, 'Bottom Layer': 1492, 'Mechanical 1': 4, 'Top Layer': 1587, 'Mechanical 3': 215, 'Mechanical 4': 104, 'Mechanical 2': 4, 'L3-SIG': 1223, 'L4-SIG': 1389, 'Mechanical 16': 1, 'Top Overlay': 21, 'Bottom Overlay': 1}}
+poured (polygon-owned) primitives: {'count': 4, 'by_layer': {'L2-GND': 2, 'L5-VCC3V3': 2}, 'east_max_x': 69.6}
+FREE non-copper primitives reaching x >= 55.00: 9
+   track   Mechanical 1     [0.0, 25.4, 69.85, 25.4, 0.1] 
+   track   Mechanical 1     [69.85, 0.0, 69.85, 25.4, 0.1] 
+   track   Mechanical 1     [0.0, 0.0, 69.85, 0.0, 0.1] 
+   text    Top Overlay      [58.633, 13.85, 0.8, 0.0, 0, 0.15] R4
+   text    Top Overlay      [53.5432, 2.411, 0.8, 0.0, 0, 0.15] RST
+   text    Top Overlay      [56.4832, 2.411, 0.8, 0.0, 0, 0.15] VU
+   text    Top Overlay      [60.09, 2.411, 0.8, 90.0, 0, 0.15] GND
+   text    Top Overlay      [53.9432, 22.189, 0.8, 0.0, 0, 0.15] C0
+   text    Top Overlay      [57.55, 20.8554, 0.8, 90.0, 0, 0.15] CLK
+J1-owned primitives: 8
+   track   Mechanical 7     [63.86, 5.08, 63.86, 20.32, 0.2032] box [63.7584, 4.9784, 63.9616, 20.4216] 
+   track   Mechanical 7     [63.86, 20.32, 68.94, 20.32, 0.2032] box [63.7584, 20.2184, 69.0416, 20.4216] 
+   track   Mechanical 7     [68.94, 5.08, 68.94, 20.32, 0.2032] box [68.8384, 4.9784, 69.0416, 20.4216] 
+   track   Mechanical 7     [63.86, 5.08, 68.94, 5.08, 0.2032] box [63.7584, 4.9784, 69.0416, 5.1816] 
+   arc     Top Overlay      [63.4, 19.05, 0.1, 0.0, 360.0, 0.2] box [63.2, 18.85, 63.6, 19.25] 
+   text    Top Overlay      [65.8622, 21.082, 0.8001, 0.0, 0, 0.1524] box [65.8622, 21.082, 67.196, 21.8821] J1
+   text    Top Overlay      [64.0251, 2.7051, 1.524, 0.0, 0, 0.254] box [64.0251, 2.7051, 75.7096, 4.2291] Pmod 2x6
+   body    Mechanical 13    4 box [63.86, 5.08, 68.94, 20.32] {'MODELID': '{736613C5-695C-4472-ABEE-A09C64AF21D1}', 'MODEL.NAME': '', 'BODYPROJECTION': '0', 'OVERALLHEIGHT': '335.0394mil', 'STANDOFFHEIGHT': '0mil', 'MODEL.2D.X': '2614.1732mil', 'MODEL.2D.Y': '500mil', 'MODEL.2D.ROTATION': '0.000', 'MODEL.3D.DZ': '0mil', 'IDENTIFIER': '', 'MODEL.MODELTYPE': '0', 'BODYCOLOR3D': '8421504'}
+non-poured primitives (any layer, any owner) reaching x >= 69.55: 13
+   track   Mechanical 1     ref None [0.0, 25.4, 69.85, 25.4, 0.1] box [-0.05, 25.35, 69.9, 25.45]
+   track   Mechanical 1     ref None [69.85, 0.0, 69.85, 25.4, 0.1] box [69.8, -0.05, 69.9, 25.45]
+   track   Mechanical 1     ref None [0.0, 0.0, 69.85, 0.0, 0.1] box [-0.05, -0.05, 69.9, 0.05]
+   text    Top Overlay      ref X1 [25.8699, 14.0576, 1.524, 0.0, 0, 0.254] box [25.8699, 14.0576, 69.5584, 15.5816]
+   text    Top Overlay      ref Q1 [39.9039, 15.4524, 1.524, 0.0, 0, 0.254] box [39.9039, 15.4524, 83.5924, 16.9764]
+   text    Top Overlay      ref JP4 [63.2967, -2.3633, 1.524, 0.0, 0, 0.254] box [63.2967, -2.3633, 87.1732, -0.8393]
+   text    Top Overlay      ref JP3 [63.2967, 15.5967, 1.524, 0.0, 0, 0.254] box [63.2967, 15.5967, 87.1732, 17.1207]
+   text    Top Overlay      ref J1 [64.0251, 2.7051, 1.524, 0.0, 0, 0.254] box [64.0251, 2.7051, 75.7096, 4.2291]
+   text    Bottom Overlay   ref R93 [66.5283, 17.9752, 1.524, 0.0, 1, 0.254] box [66.5283, 17.9752, 70.5928, 19.4992]
+   text    Bottom Overlay   ref R90 [66.5283, 15.1352, 1.524, 0.0, 1, 0.254] box [66.5283, 15.1352, 70.5928, 16.6592]
+   text    Bottom Overlay   ref R32 [66.5283, 12.2952, 1.524, 0.0, 1, 0.254] box [66.5283, 12.2952, 70.5928, 13.8192]
+   text    Bottom Overlay   ref R29 [66.5283, 9.4552, 1.524, 0.0, 1, 0.254] box [66.5283, 9.4552, 70.5928, 10.9792]
+   text    Bottom Overlay   ref R26 [66.5283, 6.6152, 1.524, 0.0, 1, 0.254] box [66.5283, 6.6152, 70.5928, 8.1392]
+rules (66):
+   *SolderMaskExpansion_U2             SolderMaskExpansion          en TRUE  pri 1   InComponent('U2') | All {"EXPANSION": "1.378mil", "ISTENTINGTOP": "FALSE"}
+   *ComponentClearance_X2              ComponentClearance           en TRUE  pri 1   InComponent('X2') | All {"GAP": "1.9685mil", "COLLISIONCHECKMODE": "3", "VERTICALGAP": "1.9685mil", "SHOWDISTANCES": "FALSE"}
+   *ComponentClearance_R131R132        ComponentClearance           en TRUE  pri 2   InComponent('R131') | InComponent('R132') {"GAP": "0mil", "COLLISIONCHECKMODE": "3", "VERTICALGAP": "0mil", "SHOWDISTANCES": "FALSE"}
+   *AnnularRing_X1                     MinimumAnnularRing           en TRUE  pri 1   InComponent('X1') | All {"MINIMUMRING": "5.5118mil"}
+   *Clearance_X1MS_L5Plane             Clearance                    en TRUE  pri 1   InComponent('X1') | InNamedPolygon('L5_VCC3V3_PLANE') {"GAP": "3.937mil", "GENERICCLEARANCE": "3.937mil", "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE", "OBJECTCLEARANCES": ""}
+   *HoleSize_X1                        HoleSize                     en TRUE  pri 1   InComponent('X1') | All {"ABSOLUTEVALUES": "TRUE", "MAXLIMIT": "51.1811mil", "MINLIMIT": "7.874mil", "MAXPERCENT": "80.000", "MINPERCENT": "20.000"}
+   *PolygonConnect_Vias                PolygonConnect               en TRUE  pri 1   IsVia | All {"CONNECTSTYLE": "Direct", "RELIEFCONDUCTORWIDTH": "10mil", "RELIEFENTRIES": "4", "POLYGONRELIEFANGLE": "90 Angle", "AIRGAPWIDTH": "10mil"}
+   *Clearance_Plane_ThruVia            Clearance                    en TRUE  pri 2   (InNamedPolygon('L2_GND_PLANE') Or InNamedPolygon('L5_VCC3V3_PLANE')) | IsThruVia {"GAP": "6.8898mil", "GENERICCLEARANCE": "6.8898mil", "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE", "OBJECTCLEARANCES": ""}
+   *PlaneClearance_uVia                PlaneClearance               en TRUE  pri 1   IsMicroVia | All {"CLEARANCE": "6.4961mil"}
+   *HoleSize_uVia                      HoleSize                     en TRUE  pri 2   IsMicroVia | All {"ABSOLUTEVALUES": "TRUE", "MAXLIMIT": "5.9055mil", "MINLIMIT": "5.9055mil", "MAXPERCENT": "80.000", "MINPERCENT": "20.000"}
+   *HoleSize_Buried                    HoleSize                     en TRUE  pri 3   IsBuriedVia | All {"ABSOLUTEVALUES": "TRUE", "MAXLIMIT": "21.6535mil", "MINLIMIT": "5.9055mil", "MAXPERCENT": "80.000", "MINPERCENT": "20.000"}
+   *RoutingVias_uVia                   RoutingVias                  en TRUE  pri 1   IsMicroVia | All {"HOLEWIDTH": "5.9055mil", "WIDTH": "11.811mil", "VIASTYLE": "Through Hole", "MINHOLEWIDTH": "5.9055mil", "MINWIDTH": "11.811mil", "MAXHOLEWIDTH": "5.9055mil", "MAXWIDTH": "11.811mil"}
+   *RoutingVias_Buried                 RoutingVias                  en TRUE  pri 2   IsBuriedVia | All {"HOLEWIDTH": "5.9055mil", "WIDTH": "10.6299mil", "VIASTYLE": "Through Hole", "MINHOLEWIDTH": "5.9055mil", "MINWIDTH": "10.6299mil", "MAXHOLEWIDTH": "5.9055mil", "MAXWIDTH": "10.6299mil"}
+   *PlaneConnect_Vias                  PlaneConnect                 en TRUE  pri 1   IsVia | All {"PLANECONNECTSTYLE": "Direct", "RELIEFEXPANSION": "20mil", "RELIEFENTRIES": "4", "RELIEFCONDUCTORWIDTH": "10mil", "RELIEFAIRGAP": "10mil"}
+   *SolderMaskExpansion_Vias           SolderMaskExpansion          en TRUE  pri 2   IsVia | All {"EXPANSION": "0mil", "ISTENTINGTOP": "TRUE", "USESEPARATEEXPANSIONS": "TRUE", "EXPANSIONBOTTOM": "0mil", "ISTENTINGBOTTOM": "TRUE"}
+   *Width_SDRAM                        Width                        en TRUE  pri 1   InNetClass('SDRAM_DATA') Or InNetClass('SDRAM_ADDR') Or InNetClass('SDRAM_CTRL') | All {"MAXLIMIT": "5.9055mil", "MINLIMIT": "3mil", "PREFEREDWIDTH": "4.9213mil", "TOPLAYER_PREFWIDTH": "3mil", "MIDLAYER1_MINWIDTH": "3.937mil", "MIDLAYER2_MINWIDTH": "3.937mil", "MIDLAYER3_PREFWIDTH": "3mil", "MIDLAYER4_PREFWIDTH": "3mil", "MIDLAYER5_PREFWIDTH": "
+   *Clearance_SDRAM_CLK                Clearance                    en TRUE  pri 3   InNet('SDRAM-CLK') And (OnLayer('L3-SIG') Or OnLayer('L4-SIG')) | All {"GAP": "7.874mil", "GENERICCLEARANCE": "7.874mil", "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE", "OBJECTCLEARANCES": ""}
+   *Clearance_SDRAM_INNER              Clearance                    en TRUE  pri 4   (InNetClass('SDRAM_DATA') Or InNetClass('SDRAM_ADDR') Or InNetClass('SDRAM_CTRL')) And (OnLayer('L3-SIG') Or OnLayer('L4-SIG')) | All {"GAP": "3.937mil", "GENERICCLEARANCE": "3.937mil", "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE", "OBJECTCLEARANCES": ""}
+   *Width_PWR_VCC3V3                   Width                        en TRUE  pri 2   InNet('VCC3V3') | All {"MAXLIMIT": "59.0551mil", "MINLIMIT": "3mil", "PREFEREDWIDTH": "41.3386mil", "TOPLAYER_PREFWIDTH": "7.874mil", "MIDLAYER1_MINWIDTH": "41.3386mil", "MIDLAYER2_MINWIDTH": "41.3386mil", "MIDLAYER3_PREFWIDTH": "7.874mil", "MIDLAYER4_PREFWIDTH": "7.874mil", "MIDLA
+   *Width_PWR_U8                       Width                        en TRUE  pri 3   InNet('VU') Or InNet('USB5V0') Or InNet('VBATT') | All {"MAXLIMIT": "59.0551mil", "MINLIMIT": "7.874mil", "PREFEREDWIDTH": "43.3071mil", "TOPLAYER_PREFWIDTH": "11.811mil", "MIDLAYER1_MINWIDTH": "43.3071mil", "MIDLAYER2_MINWIDTH": "43.3071mil", "MIDLAYER3_PREFWIDTH": "11.811mil", "MIDLAYER4_PREFWIDTH": "11.811mil",
+   *Width_PWR_VCC1V0                   Width                        en TRUE  pri 4   InNet('VCC1V0') | All {"MAXLIMIT": "59.0551mil", "MINLIMIT": "5.9055mil", "PREFEREDWIDTH": "19.685mil", "TOPLAYER_PREFWIDTH": "7.874mil", "MIDLAYER1_MINWIDTH": "19.685mil", "MIDLAYER2_MINWIDTH": "19.685mil", "MIDLAYER3_PREFWIDTH": "7.874mil", "MIDLAYER4_PREFWIDTH": "7.874mil", "MID
+   *SolderMaskExpansion_U1             SolderMaskExpansion          en TRUE  pri 3   InComponent('U1') | All {"EXPANSION": "0mil", "ISTENTINGTOP": "FALSE"}
+   *Width_PWR_SWITCH                   Width                        en TRUE  pri 5   InNetClass('PWR_SWITCH') | All {"MAXLIMIT": "59.0551mil", "MINLIMIT": "7.874mil", "PREFEREDWIDTH": "19.685mil"}
+   *Width_PWR_RAILS                    Width                        en TRUE  pri 6   InNetClass('PWR_RAILS') | All {"MAXLIMIT": "39.3701mil", "MINLIMIT": "5.9055mil", "PREFEREDWIDTH": "7.874mil", "BOTTOMLAYER_PREFWIDTH": "11.811mil", "MINIMP": "50.000000", "MAXIMP": "50.000000", "FAVIMP": "50.000000"}
+   *SolderMaskExpansion_X3             SolderMaskExpansion          en TRUE  pri 4   InComponent('X3') | All {"EXPANSION": "1.5748mil", "ISTENTINGTOP": "FALSE"}
+   *Schematic Supply Nets_7            SupplyNets                   en TRUE  pri 1   InNet('VCCADC') | All {"VOLTAGE": " 1.800"}
+   *Schematic Supply Nets_6            SupplyNets                   en TRUE  pri 2   InNet('VCC3V3') | All {"VOLTAGE": " 3.300"}
+   *Schematic Supply Nets_4            SupplyNets                   en TRUE  pri 3   InNet('VCC1V8') | All {"VOLTAGE": " 1.800"}
+   *Schematic Supply Nets_3            SupplyNets                   en TRUE  pri 4   InNet('GNDADC') | All {"VOLTAGE": " 0.000"}
+   *Schematic Supply Nets_2            SupplyNets                   en TRUE  pri 5   InNet('GND') | All {"VOLTAGE": " 0.000"}
+   *Schematic Supply Nets_1            SupplyNets                   en TRUE  pri 6   InNet('VCC1V0') | All {"VOLTAGE": " 1.000"}
+   *UnpouredPolygon                    UnpouredPolygon              en TRUE  pri 1   All | All {}
+   *NetAntennae                        NetAntennae                  en TRUE  pri 1   All | All {"NETANTENNAETOLERANCE": "0mil"}
+   *SilkToBoardRegionClearance         SilkToBoardRegionClearance   en TRUE  pri 1   All | All {}
+   *SilkToSilkClearance                SilkToSilkClearance          en TRUE  pri 1   All | All {"SILKTOSILKCLEARANCE": "10mil"}
+   *SilkToSolderMaskClearance          SilkToSolderMaskClearance    en TRUE  pri 1   IsPad | All {"MINSILKSCREENTOMASKGAP": "10mil", "CLEARANCETOEXPOSEDCOPPER": "TRUE"}
+   *MinimumSolderMaskSliver            MinimumSolderMaskSliver      en TRUE  pri 1   All | All {"MINSOLDERMASKWIDTH": "3.937mil"}
+   *HoleToHoleClearance                HoleToHoleClearance          en TRUE  pri 1   All | All {"GAP": "9.4488mil", "ALLOWSTACKEDMICROVIAS": "TRUE"}
+   *DiffPairsRouting                   DiffPairsRouting             en TRUE  pri 1   All | All {"MAXLIMIT": "5.9055mil", "MINLIMIT": "5.9055mil", "MOSTFREQGAP": "5.9055mil", "TOPLAYER_MINWIDTH": "5.9055mil", "TOPLAYER_MAXWIDTH": "5.9055mil", "TOPLAYER_PREFWIDTH": "5.9055mil", "MIDLAYER1_MINWIDTH": "5.9055mil", "MIDLAYER1_MAXWIDTH": "5.9055mil", "MIDLAYE
+   *Fanout_BGA                         FanoutControl                en TRUE  pri 1   IsBGA | All {"BGADIR": "Out", "BGAVIAMODE": "Centered", "FANOUTSTYLE": "Auto", "FANOUTDIRECTION": "None", "VIAGRID": "1mil"}
+   *Fanout_LCC                         FanoutControl                en TRUE  pri 2   IsLCC | All {"BGADIR": "Out", "BGAVIAMODE": "Centered", "FANOUTSTYLE": "Auto", "FANOUTDIRECTION": "Alternating", "VIAGRID": "1mil"}
+   *Fanout_SOIC                        FanoutControl                en TRUE  pri 3   IsSOIC | All {"BGADIR": "Out", "BGAVIAMODE": "Centered", "FANOUTSTYLE": "Auto", "FANOUTDIRECTION": "Alternating", "VIAGRID": "1mil"}
+   *Fanout_Small                       FanoutControl                en TRUE  pri 4   (CompPinCount < 5) | All {"BGADIR": "Out", "BGAVIAMODE": "Centered", "FANOUTSTYLE": "Auto", "FANOUTDIRECTION": "OutThenIn", "VIAGRID": "1mil"}
+   *Fanout_Default                     FanoutControl                en TRUE  pri 5   All | All {"BGADIR": "Out", "BGAVIAMODE": "Centered", "FANOUTSTYLE": "Auto", "FANOUTDIRECTION": "Alternating", "VIAGRID": "1mil"}
+   *HoleSize                           HoleSize                     en TRUE  pri 4   All | All {"ABSOLUTEVALUES": "TRUE", "MAXLIMIT": "40.1575mil", "MINLIMIT": "7.874mil", "MAXPERCENT": "80.000", "MINPERCENT": "20.000"}
+   *LayerPairs                         LayerPairs                   en TRUE  pri 1   All | All {"ENFORCE": "TRUE"}
+   *Height                             Height                       en TRUE  pri 1   All | All {"MINHEIGHT": "0mil", "MAXHEIGHT": "1000mil", "PREFHEIGHT": "500mil"}
+   *ComponentClearance                 ComponentClearance           en TRUE  pri 3   All | All {"GAP": "10mil", "COLLISIONCHECKMODE": "3", "VERTICALGAP": "10mil", "SHOWDISTANCES": "FALSE"}
+   *AssemblyTestpoint                  AssemblyTestpoint            en TRUE  pri 1   All | All {"TESTPOINTUNDERCOMPONENT": "TRUE", "MINSIZE": "40mil", "MAXSIZE": "100mil", "PREFEREDSIZE": "60mil", "MINHOLESIZE": "0mil", "MAXHOLESIZE": "40mil", "PREFEREDHOLESIZE": "32mil", "TESTPOINTGRID": "1mil", "USEGRID": "TRUE", "GRIDTOLERANCE": "0.01mil", "ALLOWSIDE
+   *AssemblyTestPointUsage             AssemblyTestPointUsage       en TRUE  pri 1   All | All {}
+   *FabricationTestpoint               FabricationTestpoint         en TRUE  pri 1   All | All {"SIDE": "3", "TESTPOINTUNDERCOMPONENT": "TRUE", "MINSIZE": "40mil", "MAXSIZE": "100mil", "PREFEREDSIZE": "60mil", "MINHOLESIZE": "0mil", "MAXHOLESIZE": "40mil", "PREFEREDHOLESIZE": "32mil", "TESTPOINTGRID": "1mil", "ALLOWSIDETOP": "TRUE", "ALLOWSIDEBOTTOM": "
+   *FabricationTestPointUsage          FabricationTestPointUsage    en TRUE  pri 1   All | All {"VALID": "0", "ALLOWMULTIPLE": "FALSE"}
+   *RoutingTopology                    RoutingTopology              en TRUE  pri 1   All | All {"TOPOLOGY": "Shortest"}
+   *SolderMaskExpansion                SolderMaskExpansion          en TRUE  pri 5   All | All {"EXPANSION": "1.9685mil", "ISTENTINGTOP": "FALSE"}
+   *PasteMaskExpansion                 PasteMaskExpansion           en TRUE  pri 1   All | All {"EXPANSION": "0mil"}
+   *RoutingVias                        RoutingVias                  en TRUE  pri 3   IsThruVia | All {"HOLEWIDTH": "7.874mil", "WIDTH": "13.7795mil", "VIASTYLE": "Through Hole", "MINHOLEWIDTH": "7.874mil", "MINWIDTH": "13.7795mil", "MAXHOLEWIDTH": "7.874mil", "MAXWIDTH": "13.7795mil"}
+   *RoutingCorners                     RoutingCorners               en TRUE  pri 1   All | All {"CORNERSTYLE": "45-Degree", "MINSETBACK": "3.937mil", "MAXSETBACK": "100mil"}
+   *RoutingLayers                      RoutingLayers                en TRUE  pri 1   All | All {"TOP LAYER_V5": "TRUE", "MID LAYER 1_V5": "TRUE", "MID LAYER 2_V5": "TRUE", "MID LAYER 3_V5": "TRUE", "MID LAYER 4_V5": "TRUE", "MID LAYER 5_V5": "TRUE", "MID LAYER 6_V5": "TRUE", "MID LAYER 7_V5": "TRUE", "MID LAYER 8_V5": "TRUE", "MID LAYER 9_V5": "TRUE", "
+   *RoutingPriority                    RoutingPriority              en TRUE  pri 1   All | All {"ROUTINGPRIORITY": "0"}
+   *Width                              Width                        en TRUE  pri 7   All | All {"MAXLIMIT": "19.685mil", "MINLIMIT": "3mil", "PREFEREDWIDTH": "3mil"}
+   *PolygonConnect                     PolygonConnect               en TRUE  pri 2   All | All {"CONNECTSTYLE": "Relief", "RELIEFCONDUCTORWIDTH": "5.9055mil", "RELIEFENTRIES": "4", "POLYGONRELIEFANGLE": "90 Angle", "AIRGAPWIDTH": "7.874mil"}
+   *PlaneClearance                     PlaneClearance               en TRUE  pri 2   All | All {"CLEARANCE": "9.8425mil"}
+   *PlaneConnect                       PlaneConnect                 en TRUE  pri 2   All | All {"PLANECONNECTSTYLE": "Relief", "RELIEFEXPANSION": "20mil", "RELIEFENTRIES": "4", "RELIEFCONDUCTORWIDTH": "9.8425mil", "RELIEFAIRGAP": "9.8425mil"}
+   *Clearance                          Clearance                    en TRUE  pri 5   All | All {"GAP": "3.5433mil", "GENERICCLEARANCE": "3.5433mil", "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE", "OBJECTCLEARANCES": ""}
+   *UnRoutedNet                        UnRoutedNet                  en TRUE  pri 1   All | All {}
+   *ShortCircuit                       ShortCircuit                 en TRUE  pri 1   All | All {"ALLOWED": "FALSE"}

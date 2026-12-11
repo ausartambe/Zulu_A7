@@ -1,0 +1,674 @@
+{
+ "plan": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\jtag\\harness\\specs\\twin_empty.json",
+ "emit_problems": [],
+ "open_exact": 17,
+ "open_nets_exact": [
+  "GND",
+  "SD-CMD",
+  "SD-DAT0",
+  "SD-DAT1",
+  "TCK",
+  "TDI",
+  "TDO",
+  "TMS",
+  "VCC3V3"
+ ],
+ "dup_tracks_result": 23,
+ "dup_vias_result": 0,
+ "zero_len_tracks_plan": 0,
+ "short_tracks_plan_lt_0.01": 0,
+ "drc_counts": {
+  "unmoved_base": 34,
+  "base_moved": 79,
+  "result": 79,
+  "new_vs_unmoved": 45,
+  "fixed_vs_unmoved": 0
+ },
+ "drc_new": [
+  "clearance Bottom Layer -0.0120 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.500,20.025)-(9.500,20.050)",
+  "clearance Bottom Layer -0.0370 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.175,19.800)-(8.300,20.075)",
+  "clearance Bottom Layer -0.0381 < 0.090: p JP3-1(TCK)@8.880,21.000 | t SD-CMD Bottom Layer w0.076 (9.250,21.390)-(10.100,20.550)",
+  "clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.190)-(11.420,20.320)",
+  "clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.320)-(11.900,20.800)",
+  "clearance Bottom Layer -0.0381 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.900,20.800)-(14.950,20.800)",
+  "clearance Bottom Layer -0.0381 < 0.090: p JP3-3(GND)@13.960,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.900,20.800)-(14.950,20.800)",
+  "clearance Bottom Layer -0.0381 < 0.090: p R34-1(SD-DAT0)@13.520,17.190 | t SD-DAT2 Bottom Layer w0.076 (13.400,16.750)-(13.525,17.550)",
+  "clearance Bottom Layer -0.0381 < 0.090: p R34-2(SD-DAT1)@13.520,17.990 | t SD-DAT2 Bottom Layer w0.076 (13.525,17.550)-(13.825,17.850)",
+  "clearance Bottom Layer -0.0381 < 0.090: p R34-2(SD-DAT1)@13.520,17.990 | t SD-DAT2 Bottom Layer w0.076 (13.825,17.850)-(13.825,18.925)",
+  "clearance Bottom Layer -0.0620 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.475,20.100)-(9.500,20.050)",
+  "clearance Bottom Layer -0.0769 < 0.090: p JP4-2(TDO)@3.800,21.000 | t GND Bottom Layer w0.500 (4.650,21.390)-(4.650,22.150)",
+  "clearance Bottom Layer -0.1000 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VCC3V3 Bottom Layer w0.200 (7.620,21.380)-(8.250,21.390)",
+  "clearance Bottom Layer -0.1354 < 0.090: p JP4-2(TDO)@3.800,21.000 | v VCC3V3 3.025,21.050 L5->Bot 0.30/0.15",
+  "clearance Bottom Layer -0.1500 < 0.090: p R34-2(SD-DAT1)@13.520,17.990 | v VCC3V3 13.225,18.050 L5->Bot 0.30/0.15",
+  "clearance Bottom Layer -0.1551 < 0.090: p R34-7(VCC3V3)@15.320,17.990 | t VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550)",
+  "clearance Bottom Layer -0.1620 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.300,20.075)-(8.425,20.200)",
+  "clearance Bottom Layer -0.1620 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.425,20.200)-(8.450,20.200)",
+  "clearance Bottom Layer -0.1620 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.350,20.200)-(9.375,20.200)",
+  "clearance Bottom Layer -0.1620 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.375,20.200)-(9.475,20.100)",
+  "clearance Bottom Layer -0.1870 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.450,20.200)-(8.475,20.225)",
+  "clearance Bottom Layer -0.1870 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.475,20.225)-(8.500,20.225)",
+  "clearance Bottom Layer -0.1870 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.300,20.225)-(9.325,20.225)",
+  "clearance Bottom Layer -0.1870 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.325,20.225)-(9.350,20.200)",
+  "clearance Bottom Layer -0.1900 < 0.090: p JP4-3(VCC3V3)@6.340,21.000 | t GND Bottom Layer w0.380 (6.950,21.390)-(6.950,22.140)",
+  "clearance Bottom Layer -0.2000 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.500,20.225)-(8.525,20.250)",
+  "clearance Bottom Layer -0.2000 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (8.525,20.250)-(9.275,20.250)",
+  "clearance Bottom Layer -0.2000 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.275,20.250)-(9.300,20.225)",
+  "clearance Bottom Layer -0.2000 < 0.090: p R34-5(VCC3V3)@15.320,19.590 | t VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550)",
+  "clearance Bottom Layer -0.2000 < 0.090: p R34-6(VCC3V3)@15.320,18.790 | t VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550)",
+  "clearance Bottom Layer -0.2500 < 0.090: p JP4-1(TDI)@1.260,21.000 | t GND Bottom Layer w0.500 (1.750,21.440)-(1.750,22.250)",
+  "clearance Bottom Layer 0.0100 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.190)-(11.450,20.160)",
+  "clearance Bottom Layer 0.0100 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.420,20.190)-(11.820,20.190)",
+  "clearance Bottom Layer 0.0130 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.500,20.025)-(9.525,20.000)",
+  "clearance Bottom Layer 0.0306 < 0.090: p R34-8(VCC3V3)@15.320,17.190 | t VCC1V0 Bottom Layer w0.400 (14.325,16.150)-(15.375,20.550)",
+  "clearance Bottom Layer 0.0380 < 0.090: p JP3-1(TCK)@8.880,21.000 | t VU Bottom Layer w0.400 (9.525,20.000)-(9.625,19.800)",
+  "clearance Bottom Layer 0.0404 < 0.090: p JP3-2(TMS)@11.420,21.000 | t SD-DAT1 Bottom Layer w0.076 (11.450,19.100)-(11.450,20.160)",
+  "clearance Bottom Layer 0.0719 < 0.090: p R34-1(SD-DAT0)@13.520,17.190 | t SD-DAT2 Bottom Layer w0.076 (13.525,17.550)-(13.825,17.850)",
+  "clearance Bottom Layer 0.0739 < 0.090: p JP3-3(GND)@13.960,21.000 | t VCC1V0 Bottom Layer w0.400 (14.650,21.775)-(15.375,21.050)",
+  "clearance Bottom Layer 0.0751 < 0.090: p R34-4(SD-DAT3)@13.520,19.590 | t SD-DAT2 Bottom Layer w0.076 (12.950,19.300)-(13.100,19.150)",
+  "clearance Bottom Layer 0.0757 < 0.090: p JP3-3(GND)@13.960,21.000 | t VCC1V0 Bottom Layer w0.400 (14.525,22.725)-(14.650,21.775)",
+  "clearance Bottom Layer 0.0820 < 0.090: p R34-4(SD-DAT3)@13.520,19.590 | t SD-DAT2 Bottom Layer w0.076 (12.925,19.550)-(12.950,19.525)",
+  "clearance Bottom Layer 0.0820 < 0.090: p R34-4(SD-DAT3)@13.520,19.590 | t SD-DAT2 Bottom Layer w0.076 (12.950,19.300)-(12.950,19.525)",
+  "clearance L5-VCC3V3 -0.1354 < 0.090: p JP4-2(TDO)@3.800,21.000 | v VCC3V3 3.025,21.050 L5->Bot 0.30/0.15",
+  "hole-pad 0.1936: via VCC3V3 3.025,21.050 L5->Bot 0.30/0.15 | pad JP4-2(TDO)@3.800,21.000"
+ ],
+ "through_via_in_smd_pad_result": [
+  [
+   "GND 6.950,22.140 Top>Bot 0.35/0.20",
+   [
+    [
+     "C12-1(GND)",
+     0.175
+    ]
+   ]
+  ],
+  [
+   "GND 4.650,22.150 Top>Bot 0.35/0.20",
+   [
+    [
+     "C11-1(GND)",
+     0.175
+    ]
+   ]
+  ]
+ ],
+ "uvia_in_smd_pad_result_total": 137,
+ "uvia_in_smd_pad_unmoved_base": 141,
+ "uvia_in_smd_pad_new": [
+  [
+   "SD-DAT3 13.250,19.450 L5->Bot 0.30/0.15",
+   [
+    [
+     "R34-4(SD-DAT3)",
+     0.15
+    ]
+   ]
+  ]
+ ],
+ "new_through_vias": [],
+ "counts": {
+  "tracks_added": 0,
+  "tracks_removed": 0,
+  "vias_added": 0,
+  "vias_removed": 0,
+  "tracks_readded_identical": 0,
+  "vias_readded_identical": 0,
+  "vias_added_by_type": {},
+  "vias_removed_by_type": {},
+  "net_via_change_by_type": {},
+  "added_track_mm": 0,
+  "removed_track_mm": 0,
+  "added_track_mm_excl_readded": 0,
+  "board_tracks": 5691,
+  "board_vias": 2059,
+  "board_vias_unmoved": 2059,
+  "board_tracks_unmoved": 5691,
+  "board_via_types": {
+   "buried L3-L4": 409,
+   "laser L4-L5": 318,
+   "laser L5-Bottom": 335,
+   "laser L2-L3": 314,
+   "laser Top-L2": 356,
+   "through": 327
+  },
+  "unmoved_via_types": {
+   "buried L3-L4": 409,
+   "laser L4-L5": 318,
+   "laser L5-Bottom": 335,
+   "laser L2-L3": 314,
+   "laser Top-L2": 356,
+   "through": 327
+  }
+ },
+ "usb": {
+  "P_mm": 12.1863,
+  "N_mm": 12.1863,
+  "mismatch_mm": 0.0,
+  "layers": [
+   "Top Layer"
+  ],
+  "widths": [
+   0.15
+  ],
+  "vias": 0,
+  "segments": [
+   11,
+   23
+  ],
+  "coupled_mm_tol0.005": 9.151,
+  "coupled_mm_tol0.010": 9.552,
+  "coupled_mm_tol0.030": 10.389,
+  "min_gap_mm": 0.15,
+  "geom": [
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      15.312
+     ],
+     [
+      25.1,
+      15.65
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      15.312
+     ],
+     [
+      25.212,
+      15.2
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      15.65
+     ],
+     [
+      25.3,
+      15.85
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      16.35
+     ],
+     [
+      25.1,
+      16.55
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      16.35
+     ],
+     [
+      25.3,
+      16.15
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      16.55
+     ],
+     [
+      25.3,
+      16.75
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      17.25
+     ],
+     [
+      25.1,
+      17.45
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      17.25
+     ],
+     [
+      25.3,
+      17.05
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      17.45
+     ],
+     [
+      25.3,
+      17.65
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      18.15
+     ],
+     [
+      25.1,
+      18.488
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      18.15
+     ],
+     [
+      25.3,
+      17.95
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.1,
+      18.488
+     ],
+     [
+      25.862,
+      19.25
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.212,
+      15.2
+     ],
+     [
+      25.55,
+      15.2
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.3,
+      15.85
+     ],
+     [
+      25.3,
+      16.15
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.3,
+      16.75
+     ],
+     [
+      25.3,
+      17.05
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.3,
+      17.65
+     ],
+     [
+      25.3,
+      17.95
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.55,
+      15.2
+     ],
+     [
+      25.65,
+      15.3
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.65,
+      15.3
+     ],
+     [
+      26.075,
+      15.3
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.862,
+      19.25
+     ],
+     [
+      26.212,
+      19.25
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      26.212,
+      19.25
+     ],
+     [
+      26.512,
+      19.55
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      26.512,
+      19.55
+     ],
+     [
+      30.712,
+      19.55
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      30.712,
+      19.55
+     ],
+     [
+      30.95,
+      19.788
+     ]
+    ]
+   ],
+   [
+    "USB_D_N",
+    "Top Layer",
+    0.15,
+    [
+     [
+      30.95,
+      19.788
+     ],
+     [
+      30.95,
+      20.85
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      24.8,
+      15.188
+     ],
+     [
+      24.8,
+      18.612
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      24.8,
+      15.188
+     ],
+     [
+      25.088,
+      14.9
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      24.8,
+      18.612
+     ],
+     [
+      25.738,
+      19.55
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.088,
+      14.9
+     ],
+     [
+      25.55,
+      14.9
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.55,
+      14.9
+     ],
+     [
+      25.65,
+      14.8
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.65,
+      14.8
+     ],
+     [
+      26.075,
+      14.8
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      25.738,
+      19.55
+     ],
+     [
+      26.088,
+      19.55
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      26.088,
+      19.55
+     ],
+     [
+      26.388,
+      19.85
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      26.388,
+      19.85
+     ],
+     [
+      30.588,
+      19.85
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      30.588,
+      19.85
+     ],
+     [
+      30.65,
+      19.912
+     ]
+    ]
+   ],
+   [
+    "USB_D_P",
+    "Top Layer",
+    0.15,
+    [
+     [
+      30.65,
+      19.912
+     ],
+     [
+      30.65,
+      20.85
+     ]
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1192 @@
+{
+ "_note": "route_conn.islands on after_rip_noko.json (planes L2 GND / L5 VCC3V3 join every via reaching them). open = islands - 1 per net.",
+ "base_cur_open": 0,
+ "base_new_open": 11,
+ "base_new_open_by_net": {
+  "VCC3V3": 2,
+  "GND": 3,
+  "SD-CLK": 1,
+  "SD-CMD": 1,
+  "SD-DAT2": 1,
+  "SD-DAT0": 1,
+  "SD-DAT1": 1,
+  "SD-DAT3": 1
+ },
+ "after_rip_open": 31,
+ "after_rip_open_by_net": {
+  "VCC3V3": 2,
+  "GND": 9,
+  "VU": 3,
+  "CHAN21": 1,
+  "USB5V0": 1,
+  "PWR_CHRG": 1,
+  "PWR_PGOODALL": 1,
+  "SD-CLK": 1,
+  "SD-CMD": 2,
+  "SD-DAT2": 2,
+  "SD-DAT0": 2,
+  "SD-DAT1": 1,
+  "SD-DAT3": 2,
+  "LD4_A": 1,
+  "N$BTN": 2
+ },
+ "nets_to_route": [
+  "CHAN21",
+  "GND",
+  "LD4_A",
+  "N$BTN",
+  "PWR_CHRG",
+  "PWR_PGOODALL",
+  "SD-CLK",
+  "SD-CMD",
+  "SD-DAT0",
+  "SD-DAT1",
+  "SD-DAT2",
+  "SD-DAT3",
+  "USB5V0",
+  "VCC3V3",
+  "VU"
+ ],
+ "opens": [
+  {
+   "net": "CHAN21",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "X2-31"
+     ],
+     "tracks": 8,
+     "vias": 3,
+     "plane": false,
+     "bbox": [
+      18.675,
+      1.27,
+      24.675,
+      10.175
+     ],
+     "gap_to_nearest_island_mm": 1.909
+    },
+    {
+     "pads": [
+      "U1-U15"
+     ],
+     "tracks": 27,
+     "vias": 16,
+     "plane": false,
+     "bbox": [
+      16.7,
+      6.4,
+      57.4,
+      25.1
+     ],
+     "gap_to_nearest_island_mm": 1.909
+    }
+   ]
+  },
+  {
+   "net": "GND",
+   "open_connections": 9,
+   "islands": [
+    {
+     "pads": [
+      "LD5-K",
+      "U7-2",
+      "C167-1",
+      "R116-2",
+      "R114-2",
+      "C160-1",
+      "C159-1",
+      "C158-1",
+      "C157-1",
+      "C156-1",
+      "C155-1",
+      "X4-2",
+      "X2-21",
+      "X2-1",
+      "X2-17",
+      "X1-5",
+      "X1-MP1",
+      "X1-MP2",
+      "X1-MP3",
+      "X1-MP4",
+      "X1-MH1",
+      "X1-MH2",
+      "X1-MS1",
+      "X1-MS2",
+      "U10-5",
+      "U8-29",
+      "U8-27",
+      "U8-16",
+      "U8-13",
+      "U8-10",
+      "U8-3",
+      "U4-4",
+      "U3-6",
+      "U3-12",
+      "U3-28",
+      "U3-41",
+      "U3-46",
+      "U3-52",
+      "U3-54",
+      "U2-1",
+      "U2-35",
+      "U2-51",
+      "U2-5",
+      "U2-25",
+      "U2-10",
+      "U2-11",
+      "U2-13",
+      "U2-15",
+      "U2-47",
+      "U2-EP",
+      "U1-W12",
+      "U1-V18",
+      "U1-U9",
+      "U1-U6",
+      "U1-T19",
+      "U1-N9",
+      "U1-N13",
+      "U1-N12",
+      "U1-M9",
+      "U1-M13",
+      "U1-H9",
+      "U1-G9",
+      "U1-B11",
+      "U1-A11",
+      "U1-C7",
+      "U1-G7",
+      "U1-L9",
+      "U1-L8",
+      "U1-L19",
+      "U1-L11",
+      "U1-K8",
+      "U1-J9",
+      "U1-J8",
+      "U1-J12",
+      "U1-J11",
+      "U1-H8",
+      "U1-H7",
+      "U1-H18",
+      "U1-H12",
+      "U1-H11",
+      "U1-G8",
+      "U1-G11",
+      "U1-F19",
+      "U1-E17",
+      "U1-C19",
+      "U1-C10",
+      "U1-B9",
+      "U1-B7",
+      "U1-B14",
+      "U1-A9",
+      "U1-A7",
+      "U1-A19",
+      "U1-W1",
+      "U1-P2",
+      "U1-G1",
+      "U1-F3",
+      "U1-F2",
+      "U1-F1",
+      "U1-E3",
+      "U1-E2",
+      "U1-E1",
+      "U1-D3",
+      "U1-C6",
+      "U1-C5",
+      "U1-C4",
+      "U1-C3",
+      "U1-C2",
+      "U1-C1",
+      "U1-B6",
+      "U1-B5",
+      "U1-B4",
+      "U1-B3",
+      "U1-B1",
+      "U1-A6",
+      "U1-A5",
+      "U1-A4",
+      "U1-A3",
+      "U1-A1",
+      "R103-2",
+      "R102-2",
+      "R86-1",
+      "R22-1",
+      "R21-1",
+      "R18-1",
+      "R17-2",
+      "R15-1",
+      "R13-2",
+      "R11-1",
+      "R5-1",
+      "Q1-2",
+      "LD3-K",
+      "LD2-K",
+      "LD1-K",
+      "L6-1",
+      "JP3-3",
+      "J1-5",
+      "J1-11",
+      "C154-1",
+      "C153-1",
+      "C152-1",
+      "C151-1",
+      "C150-1",
+      "C148-1",
+      "C147-1",
+      "C146-2",
+      "C145-2",
+      "C144-2",
+      "C143-2",
+      "C142-2",
+      "C141-2",
+      "C140-2",
+      "C139-1",
+      "C138-1",
+      "C137-1",
+      "C136-1",
+      "C135-1",
+      "C134-1",
+      "C133-1",
+      "C122-2",
+      "C121-2",
+      "C120-2",
+      "C119-2",
+      "C118-2",
+      "C117-2",
+      "C116-2",
+      "C115-2",
+      "C114-2",
+      "C113-2",
+      "C112-2",
+      "C111-2",
+      "C110-2",
+      "C109-2",
+      "C108-2",
+      "C107-2",
+      "C106-2",
+      "C105-2",
+      "C104-2",
+      "C103-2",
+      "C102-2",
+      "C101-2",
+      "C100-2",
+      "C99-2",
+      "C98-2",
+      "C97-2",
+      "C96-2",
+      "C95-2",
+      "C94-2",
+      "C93-2",
+      "C92-2",
+      "C91-2",
+      "C90-2",
+      "C89-2",
+      "C88-2",
+      "C87-2",
+      "C86-2",
+      "C85-2",
+      "C84-1",
+      "C82-1",
+      "C80-1",
+      "C41-1",
+      "C40-1",
+      "C38-1",
+      "C13-1",
+      "C12-1",
+      "C11-1",
+      "C9-1",
+      "C8-1",
+      "C7-1",
+      "C6-1",
+      "C5-1",
+      "C4-1",
+      "C3-1"
+     ],
+     "tracks": 297,
+     "vias": 212,
+     "plane": true,
+     "bbox": [
+      1.75,
+      1.2,
+      67.67,
+      24.13
+     ],
+     "gap_to_nearest_island_mm": 2.087
+    },
+    {
+     "pads": [
+      "C168-1"
+     ],
+     "tracks": 2,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      6.05,
+      16.875,
+      6.45,
+      17.625
+     ],
+     "gap_to_nearest_island_mm": 0.901
+    },
+    {
+     "pads": [
+      "C161-1"
+     ],
+     "tracks": 2,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      4.8,
+      16.6,
+      5.15,
+      17.125
+     ],
+     "gap_to_nearest_island_mm": 0.453
+    },
+    {
+     "pads": [
+      "C149-1"
+     ],
+     "tracks": 2,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      4.6,
+      18.425,
+      5.1,
+      19.35
+     ],
+     "gap_to_nearest_island_mm": 1.412
+    },
+    {
+     "pads": [
+      "C78-1"
+     ],
+     "tracks": 2,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      0.575,
+      6.2,
+      1.14,
+      7.05
+     ],
+     "gap_to_nearest_island_mm": 0.881
+    },
+    {
+     "pads": [
+      "X3-6"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.1,
+      16.26,
+      5.1,
+      16.26
+     ],
+     "gap_to_nearest_island_mm": 0.453
+    },
+    {
+     "pads": [
+      "X3-G1"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      1.45,
+      6.1,
+      1.45,
+      6.1
+     ],
+     "gap_to_nearest_island_mm": 0.881
+    },
+    {
+     "pads": [
+      "X3-G2"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      2.45,
+      19.25,
+      2.45,
+      19.25
+     ],
+     "gap_to_nearest_island_mm": 2.202
+    },
+    {
+     "pads": [
+      "X3-G3"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      15.6,
+      11.95,
+      15.6,
+      11.95
+     ],
+     "gap_to_nearest_island_mm": 2.387
+    },
+    {
+     "pads": [
+      "X3-G4"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      15.6,
+      17.65,
+      15.6,
+      17.65
+     ],
+     "gap_to_nearest_island_mm": 2.353
+    }
+   ]
+  },
+  {
+   "net": "LD4_A",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "R108-2"
+     ],
+     "tracks": 2,
+     "vias": 1,
+     "plane": false,
+     "bbox": [
+      3.175,
+      13.475,
+      3.7,
+      13.825
+     ],
+     "gap_to_nearest_island_mm": 18.054
+    },
+    {
+     "pads": [
+      "LD4-A"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      21.4,
+      17.385,
+      21.4,
+      17.385
+     ],
+     "gap_to_nearest_island_mm": 18.054
+    }
+   ]
+  },
+  {
+   "net": "N$BTN",
+   "open_connections": 2,
+   "islands": [
+    {
+     "pads": [
+      "R86-2",
+      "R85-1"
+     ],
+     "tracks": 23,
+     "vias": 7,
+     "plane": false,
+     "bbox": [
+      21.925,
+      15.175,
+      36.9,
+      22.35
+     ],
+     "gap_to_nearest_island_mm": 2.382
+    },
+    {
+     "pads": [
+      "BTN-3"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      19.55,
+      10.845,
+      19.55,
+      10.845
+     ],
+     "gap_to_nearest_island_mm": 4.15
+    },
+    {
+     "pads": [
+      "BTN-4"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      19.55,
+      14.995,
+      19.55,
+      14.995
+     ],
+     "gap_to_nearest_island_mm": 2.382
+    }
+   ]
+  },
+  {
+   "net": "PWR_CHRG",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "U8-21"
+     ],
+     "tracks": 2,
+     "vias": 5,
+     "plane": false,
+     "bbox": [
+      7.85,
+      7.2,
+      8.575,
+      8.625
+     ],
+     "gap_to_nearest_island_mm": 5.304
+    },
+    {
+     "pads": [
+      "LD4-K"
+     ],
+     "tracks": 60,
+     "vias": 4,
+     "plane": false,
+     "bbox": [
+      12.275,
+      12.425,
+      23.0,
+      18.175
+     ],
+     "gap_to_nearest_island_mm": 5.304
+    }
+   ]
+  },
+  {
+   "net": "PWR_PGOODALL",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "U8-15",
+      "R107-2"
+     ],
+     "tracks": 17,
+     "vias": 5,
+     "plane": false,
+     "bbox": [
+      10.85,
+      7.2,
+      16.65,
+      13.65
+     ],
+     "gap_to_nearest_island_mm": 2.539
+    },
+    {
+     "pads": [
+      "LD3-A"
+     ],
+     "tracks": 1,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      18.0,
+      15.785,
+      21.4,
+      15.8
+     ],
+     "gap_to_nearest_island_mm": 2.539
+    }
+   ]
+  },
+  {
+   "net": "SD-CLK",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "U1-U8"
+     ],
+     "tracks": 25,
+     "vias": 12,
+     "plane": false,
+     "bbox": [
+      16.275,
+      8.4,
+      45.4,
+      13.0
+     ],
+     "gap_to_nearest_island_mm": 11.819
+    },
+    {
+     "pads": [
+      "X3-5"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.3,
+      15.16,
+      5.3,
+      15.16
+     ],
+     "gap_to_nearest_island_mm": 11.819
+    }
+   ]
+  },
+  {
+   "net": "SD-CMD",
+   "open_connections": 2,
+   "islands": [
+    {
+     "pads": [
+      "U1-U7"
+     ],
+     "tracks": 42,
+     "vias": 18,
+     "plane": false,
+     "bbox": [
+      15.8,
+      0.35,
+      47.0,
+      12.15
+     ],
+     "gap_to_nearest_island_mm": 3.153
+    },
+    {
+     "pads": [
+      "R35-1"
+     ],
+     "tracks": 4,
+     "vias": 1,
+     "plane": false,
+     "bbox": [
+      9.25,
+      13.6,
+      13.0,
+      21.39
+     ],
+     "gap_to_nearest_island_mm": 3.153
+    },
+    {
+     "pads": [
+      "X3-3"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.3,
+      12.96,
+      5.3,
+      12.96
+     ],
+     "gap_to_nearest_island_mm": 7.676
+    }
+   ]
+  },
+  {
+   "net": "SD-DAT0",
+   "open_connections": 2,
+   "islands": [
+    {
+     "pads": [
+      "U1-C15"
+     ],
+     "tracks": 71,
+     "vias": 18,
+     "plane": false,
+     "bbox": [
+      14.675,
+      9.6,
+      49.225,
+      19.2
+     ],
+     "gap_to_nearest_island_mm": 1.921
+    },
+    {
+     "pads": [
+      "R34-1"
+     ],
+     "tracks": 11,
+     "vias": 3,
+     "plane": false,
+     "bbox": [
+      10.125,
+      10.7,
+      13.1,
+      20.19
+     ],
+     "gap_to_nearest_island_mm": 1.921
+    },
+    {
+     "pads": [
+      "X3-7"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.3,
+      17.36,
+      5.3,
+      17.36
+     ],
+     "gap_to_nearest_island_mm": 4.855
+    }
+   ]
+  },
+  {
+   "net": "SD-DAT1",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "U1-B15",
+      "R34-2"
+     ],
+     "tracks": 63,
+     "vias": 16,
+     "plane": false,
+     "bbox": [
+      11.42,
+      7.975,
+      48.9,
+      21.15
+     ],
+     "gap_to_nearest_island_mm": 6.183
+    },
+    {
+     "pads": [
+      "X3-8"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.3,
+      18.46,
+      5.3,
+      18.46
+     ],
+     "gap_to_nearest_island_mm": 6.183
+    }
+   ]
+  },
+  {
+   "net": "SD-DAT2",
+   "open_connections": 2,
+   "islands": [
+    {
+     "pads": [
+      "U1-L3"
+     ],
+     "tracks": 20,
+     "vias": 12,
+     "plane": false,
+     "bbox": [
+      17.05,
+      11.4,
+      42.9,
+      19.7
+     ],
+     "gap_to_nearest_island_mm": 3.225
+    },
+    {
+     "pads": [
+      "R34-3"
+     ],
+     "tracks": 10,
+     "vias": 5,
+     "plane": false,
+     "bbox": [
+      12.62,
+      16.3,
+      13.85,
+      20.19
+     ],
+     "gap_to_nearest_island_mm": 3.225
+    },
+    {
+     "pads": [
+      "X3-1"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.3,
+      10.76,
+      5.3,
+      10.76
+     ],
+     "gap_to_nearest_island_mm": 10.074
+    }
+   ]
+  },
+  {
+   "net": "SD-DAT3",
+   "open_connections": 2,
+   "islands": [
+    {
+     "pads": [
+      "U1-A16"
+     ],
+     "tracks": 29,
+     "vias": 3,
+     "plane": false,
+     "bbox": [
+      12.7,
+      14.4,
+      49.4,
+      20.1
+     ],
+     "gap_to_nearest_island_mm": 0.985
+    },
+    {
+     "pads": [
+      "R34-4"
+     ],
+     "tracks": 6,
+     "vias": 5,
+     "plane": false,
+     "bbox": [
+      13.02,
+      15.3,
+      13.42,
+      20.19
+     ],
+     "gap_to_nearest_island_mm": 0.985
+    },
+    {
+     "pads": [
+      "X3-2"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.7,
+      11.86,
+      5.7,
+      11.86
+     ],
+     "gap_to_nearest_island_mm": 7.447
+    }
+   ]
+  },
+  {
+   "net": "USB5V0",
+   "open_connections": 1,
+   "islands": [
+    {
+     "pads": [
+      "X1-1"
+     ],
+     "tracks": 42,
+     "vias": 1,
+     "plane": false,
+     "bbox": [
+      13.175,
+      19.075,
+      31.78,
+      22.225
+     ],
+     "gap_to_nearest_island_mm": 10.926
+    },
+    {
+     "pads": [
+      "U8-25",
+      "C150-2"
+     ],
+     "tracks": 48,
+     "vias": 11,
+     "plane": false,
+     "bbox": [
+      5.55,
+      5.8,
+      16.9,
+      10.425
+     ],
+     "gap_to_nearest_island_mm": 10.926
+    }
+   ]
+  },
+  {
+   "net": "VCC3V3",
+   "open_connections": 2,
+   "islands": [
+    {
+     "pads": [
+      "R136-1",
+      "R118-1",
+      "R115-1",
+      "C159-2",
+      "C158-2",
+      "C157-2",
+      "C156-2",
+      "C155-2",
+      "X2-18",
+      "U10-8",
+      "U8-12",
+      "U4-8",
+      "U3-1",
+      "U3-3",
+      "U3-9",
+      "U3-14",
+      "U3-27",
+      "U3-43",
+      "U3-49",
+      "U2-50",
+      "U2-20",
+      "U2-56",
+      "U2-42",
+      "U2-31",
+      "U1-V9",
+      "U1-V6",
+      "U1-V11",
+      "U1-U13",
+      "U1-R17",
+      "U1-N8",
+      "U1-N7",
+      "U1-M8",
+      "U1-M7",
+      "U1-M17",
+      "U1-M12",
+      "U1-L7",
+      "U1-L13",
+      "U1-L12",
+      "U1-K7",
+      "U1-K13",
+      "U1-K12",
+      "U1-J7",
+      "U1-G13",
+      "U1-G12",
+      "U1-F17",
+      "U1-C18",
+      "U1-C14",
+      "U1-B19",
+      "U1-V1",
+      "U1-R1",
+      "U1-K1",
+      "U1-H3",
+      "R107-1",
+      "R99-2",
+      "R98-2",
+      "R97-2",
+      "R96-2",
+      "R94-2",
+      "R93-2",
+      "R92-2",
+      "R91-2",
+      "R90-2",
+      "R82-1",
+      "R81-1",
+      "R80-1",
+      "R35-2",
+      "R34-8",
+      "R34-7",
+      "R34-6",
+      "R34-5",
+      "R23-1",
+      "R20-2",
+      "R19-2",
+      "R7-2",
+      "R6-2",
+      "R4-8",
+      "R2-2",
+      "R1-4",
+      "R1-3",
+      "Q1-1",
+      "Q1-4",
+      "L5-2",
+      "L4-2",
+      "JP4-3",
+      "J1-6",
+      "J1-12",
+      "C146-1",
+      "C145-1",
+      "C138-2",
+      "C137-2",
+      "C136-2",
+      "C135-2",
+      "C134-2",
+      "C133-2",
+      "C122-1",
+      "C121-1",
+      "C120-1",
+      "C119-1",
+      "C118-1",
+      "C117-1",
+      "C116-1",
+      "C115-1",
+      "C114-1",
+      "C113-1",
+      "C112-1",
+      "C111-1",
+      "C110-1",
+      "C109-1",
+      "C108-1",
+      "C107-1",
+      "C106-1",
+      "C105-1",
+      "C104-1",
+      "C103-1",
+      "C102-1",
+      "C101-1",
+      "C100-1",
+      "C99-1",
+      "C98-1",
+      "C97-1",
+      "C80-2",
+      "C38-2",
+      "C13-2",
+      "C12-2",
+      "C11-2",
+      "C9-2",
+      "C8-2",
+      "C7-2",
+      "C6-2",
+      "C5-2",
+      "C4-2",
+      "C3-2",
+      "BTN-1"
+     ],
+     "tracks": 154,
+     "vias": 118,
+     "plane": true,
+     "bbox": [
+      3.025,
+      1.0,
+      67.67,
+      24.13
+     ],
+     "gap_to_nearest_island_mm": 0.813
+    },
+    {
+     "pads": [
+      "X3-4"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      5.1,
+      14.06,
+      5.1,
+      14.06
+     ],
+     "gap_to_nearest_island_mm": 0.813
+    },
+    {
+     "pads": [
+      "BTN-2"
+     ],
+     "tracks": 0,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      17.4,
+      14.995,
+      17.4,
+      14.995
+     ],
+     "gap_to_nearest_island_mm": 1.236
+    }
+   ]
+  },
+  {
+   "net": "VU",
+   "open_connections": 3,
+   "islands": [
+    {
+     "pads": [
+      "U7-3",
+      "U7-1",
+      "C167-2",
+      "U8-28",
+      "U8-5",
+      "U8-1",
+      "C149-2"
+     ],
+     "tracks": 61,
+     "vias": 2,
+     "plane": false,
+     "bbox": [
+      6.125,
+      10.2,
+      9.85,
+      20.25
+     ],
+     "gap_to_nearest_island_mm": 1.114
+    },
+    {
+     "pads": [
+      "L8-2",
+      "U8-24",
+      "R108-1",
+      "C147-2",
+      "C78-2"
+     ],
+     "tracks": 25,
+     "vias": 1,
+     "plane": false,
+     "bbox": [
+      1.14,
+      8.3,
+      6.7,
+      13.475
+     ],
+     "gap_to_nearest_island_mm": 1.114
+    },
+    {
+     "pads": [
+      "C160-2",
+      "X2-22",
+      "U8-18",
+      "U8-11"
+     ],
+     "tracks": 69,
+     "vias": 18,
+     "plane": false,
+     "bbox": [
+      8.875,
+      1.27,
+      57.15,
+      9.35
+     ],
+     "gap_to_nearest_island_mm": 1.525
+    },
+    {
+     "pads": [
+      "C148-2"
+     ],
+     "tracks": 3,
+     "vias": 0,
+     "plane": false,
+     "bbox": [
+      11.075,
+      10.825,
+      11.925,
+      12.05
+     ],
+     "gap_to_nearest_island_mm": 1.525
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2228 @@
+{
+ "pcb": "tools/route/rev4/j1/scratch/pre_jtag.PcbDoc",
+ "board_origin": [
+  "0mil",
+  "0mil"
+ ],
+ "board_outline": [
+  [
+   0,
+   0.0,
+   0.0
+  ],
+  [
+   0,
+   69.85,
+   0.0
+  ],
+  [
+   0,
+   69.85,
+   25.4
+  ],
+  [
+   0,
+   0.0,
+   25.4
+  ],
+  [
+   0,
+   0.0,
+   0.0
+  ]
+ ],
+ "mech_layers": {
+  "Mechanical 1": {
+   "name": "Mechanical 1",
+   "enabled": "TRUE"
+  },
+  "Mechanical 2": {
+   "name": "Route Tool Path",
+   "enabled": "TRUE"
+  },
+  "Mechanical 3": {
+   "name": "Mechanical 3",
+   "enabled": "TRUE"
+  },
+  "Mechanical 4": {
+   "name": "Mechanical 4",
+   "enabled": "TRUE"
+  },
+  "Mechanical 5": {
+   "name": "Mechanical 5",
+   "enabled": "FALSE"
+  },
+  "Mechanical 6": {
+   "name": "Mechanical 6",
+   "enabled": "FALSE"
+  },
+  "Mechanical 7": {
+   "name": "Mechanical 7",
+   "enabled": "TRUE"
+  },
+  "Mechanical 8": {
+   "name": "Mechanical 8",
+   "enabled": "TRUE"
+  },
+  "Mechanical 9": {
+   "name": "Mechanical 9",
+   "enabled": "FALSE"
+  },
+  "Mechanical 10": {
+   "name": "Mechanical 10",
+   "enabled": "FALSE"
+  },
+  "Mechanical 11": {
+   "name": "Top Glue Points",
+   "enabled": "TRUE"
+  },
+  "Mechanical 12": {
+   "name": "Bottom Glue Points",
+   "enabled": "TRUE"
+  },
+  "Mechanical 13": {
+   "name": "Mechanical 13",
+   "enabled": "TRUE"
+  },
+  "Mechanical 14": {
+   "name": "Mechanical 14",
+   "enabled": "FALSE"
+  },
+  "Mechanical 15": {
+   "name": "Mechanical 15",
+   "enabled": "FALSE"
+  },
+  "Mechanical 16": {
+   "name": "Mechanical 16",
+   "enabled": "FALSE"
+  }
+ },
+ "board_regions": [
+  {
+   "name": "Layer Stack Region 1",
+   "layer": "KEEPOUT",
+   "cutout": "TRUE",
+   "kind": "BoardRegion",
+   "points_mm": [
+    [
+     -0.0,
+     -0.0
+    ],
+    [
+     69.85,
+     -0.0
+    ],
+    [
+     69.85,
+     25.4
+    ],
+    [
+     -0.0,
+     25.4
+    ]
+   ]
+  }
+ ],
+ "polygons": [
+  {
+   "name": "L2_GND_PLANE",
+   "layer": "MID3",
+   "net": "GND",
+   "vertices_mm": [
+    [
+     0,
+     0.25,
+     0.25
+    ],
+    [
+     0,
+     69.6,
+     0.25
+    ],
+    [
+     0,
+     69.6,
+     25.15
+    ],
+    [
+     0,
+     0.25,
+     25.15
+    ],
+    [
+     0,
+     0.25,
+     0.25
+    ]
+   ],
+   "pullback_mm": {
+    "W": 0.25,
+    "S": 0.25,
+    "E": 0.25,
+    "N": 0.25
+   },
+   "settings": {
+    "POURINDEX": "0",
+    "POUROVER": "TRUE",
+    "REMOVEDEAD": "TRUE",
+    "HATCHSTYLE": "Solid",
+    "GRIDSIZE": "1.9685mil",
+    "TRACKWIDTH": "3.937mil",
+    "MINPRIMLENGTH": "3mil",
+    "REMOVENECKS": "FALSE",
+    "POUROVERSTYLE": "1",
+    "IGNOREVIOLATIONS": "FALSE",
+    "KEEPOUT": "FALSE",
+    "POLYGONTYPE": "Polygon"
+   }
+  },
+  {
+   "name": "L5_VCC3V3_PLANE",
+   "layer": "MID4",
+   "net": "VCC3V3",
+   "vertices_mm": [
+    [
+     0,
+     0.25,
+     0.25
+    ],
+    [
+     0,
+     69.6,
+     0.25
+    ],
+    [
+     0,
+     69.6,
+     25.15
+    ],
+    [
+     0,
+     0.25,
+     25.15
+    ],
+    [
+     0,
+     0.25,
+     0.25
+    ]
+   ],
+   "pullback_mm": {
+    "W": 0.25,
+    "S": 0.25,
+    "E": 0.25,
+    "N": 0.25
+   },
+   "settings": {
+    "POURINDEX": "1",
+    "POUROVER": "TRUE",
+    "REMOVEDEAD": "TRUE",
+    "HATCHSTYLE": "Solid",
+    "GRIDSIZE": "1.9685mil",
+    "TRACKWIDTH": "3.937mil",
+    "MINPRIMLENGTH": "3mil",
+    "REMOVENECKS": "FALSE",
+    "POUROVERSTYLE": "1",
+    "IGNOREVIOLATIONS": "FALSE",
+    "KEEPOUT": "FALSE",
+    "POLYGONTYPE": "Polygon"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "NAME": "SolderMaskExpansion_U2",
+   "RULEKIND": "SolderMaskExpansion",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InComponent('U2')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "EXPANSION": "1.378mil",
+    "ISTENTINGTOP": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "ComponentClearance_X2",
+   "RULEKIND": "ComponentClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InComponent('X2')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "GAP": "1.9685mil",
+    "COLLISIONCHECKMODE": "3",
+    "VERTICALGAP": "1.9685mil",
+    "SHOWDISTANCES": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "ComponentClearance_R131R132",
+   "RULEKIND": "ComponentClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "InComponent('R131')",
+   "SCOPE2EXPRESSION": "InComponent('R132')",
+   "values": {
+    "GAP": "0mil",
+    "COLLISIONCHECKMODE": "3",
+    "VERTICALGAP": "0mil",
+    "SHOWDISTANCES": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "AnnularRing_X1",
+   "RULEKIND": "MinimumAnnularRing",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InComponent('X1')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MINIMUMRING": "5.5118mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Clearance_X1MS_L5Plane",
+   "RULEKIND": "Clearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InComponent('X1')",
+   "SCOPE2EXPRESSION": "InNamedPolygon('L5_VCC3V3_PLANE')",
+   "values": {
+    "GAP": "3.937mil",
+    "GENERICCLEARANCE": "3.937mil",
+    "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE",
+    "OBJECTCLEARANCES": ""
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "HoleSize_X1",
+   "RULEKIND": "HoleSize",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InComponent('X1')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ABSOLUTEVALUES": "TRUE",
+    "MAXLIMIT": "51.1811mil",
+    "MINLIMIT": "7.874mil",
+    "MAXPERCENT": "80.000",
+    "MINPERCENT": "20.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PolygonConnect_Vias",
+   "RULEKIND": "PolygonConnect",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "IsVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "CONNECTSTYLE": "Direct",
+    "RELIEFCONDUCTORWIDTH": "10mil",
+    "RELIEFENTRIES": "4",
+    "POLYGONRELIEFANGLE": "90 Angle",
+    "AIRGAPWIDTH": "10mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Clearance_Plane_ThruVia",
+   "RULEKIND": "Clearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "(InNamedPolygon('L2_GND_PLANE') Or InNamedPolygon('L5_VCC3V3_PLANE'))",
+   "SCOPE2EXPRESSION": "IsThruVia",
+   "values": {
+    "GAP": "6.8898mil",
+    "GENERICCLEARANCE": "6.8898mil",
+    "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE",
+    "OBJECTCLEARANCES": ""
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PlaneClearance_uVia",
+   "RULEKIND": "PlaneClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "IsMicroVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "CLEARANCE": "6.4961mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "HoleSize_uVia",
+   "RULEKIND": "HoleSize",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "IsMicroVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ABSOLUTEVALUES": "TRUE",
+    "MAXLIMIT": "5.9055mil",
+    "MINLIMIT": "5.9055mil",
+    "MAXPERCENT": "80.000",
+    "MINPERCENT": "20.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "HoleSize_Buried",
+   "RULEKIND": "HoleSize",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "IsBuriedVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ABSOLUTEVALUES": "TRUE",
+    "MAXLIMIT": "21.6535mil",
+    "MINLIMIT": "5.9055mil",
+    "MAXPERCENT": "80.000",
+    "MINPERCENT": "20.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingVias_uVia",
+   "RULEKIND": "RoutingVias",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "IsMicroVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "HOLEWIDTH": "5.9055mil",
+    "WIDTH": "11.811mil",
+    "VIASTYLE": "Through Hole",
+    "MINHOLEWIDTH": "5.9055mil",
+    "MINWIDTH": "11.811mil",
+    "MAXHOLEWIDTH": "5.9055mil",
+    "MAXWIDTH": "11.811mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingVias_Buried",
+   "RULEKIND": "RoutingVias",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "IsBuriedVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "HOLEWIDTH": "5.9055mil",
+    "WIDTH": "10.6299mil",
+    "VIASTYLE": "Through Hole",
+    "MINHOLEWIDTH": "5.9055mil",
+    "MINWIDTH": "10.6299mil",
+    "MAXHOLEWIDTH": "5.9055mil",
+    "MAXWIDTH": "10.6299mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PlaneConnect_Vias",
+   "RULEKIND": "PlaneConnect",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "IsVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "PLANECONNECTSTYLE": "Direct",
+    "RELIEFEXPANSION": "20mil",
+    "RELIEFENTRIES": "4",
+    "RELIEFCONDUCTORWIDTH": "10mil",
+    "RELIEFAIRGAP": "10mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "SolderMaskExpansion_Vias",
+   "RULEKIND": "SolderMaskExpansion",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "IsVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "EXPANSION": "0mil",
+    "ISTENTINGTOP": "TRUE",
+    "USESEPARATEEXPANSIONS": "TRUE",
+    "EXPANSIONBOTTOM": "0mil",
+    "ISTENTINGBOTTOM": "TRUE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width_SDRAM",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InNetClass('SDRAM_DATA') Or InNetClass('SDRAM_ADDR') Or InNetClass('SDRAM_CTRL')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "5.9055mil",
+    "MINLIMIT": "3mil",
+    "PREFEREDWIDTH": "4.9213mil",
+    "TOPLAYER_PREFWIDTH": "3mil",
+    "MIDLAYER1_MINWIDTH": "3.937mil",
+    "MIDLAYER2_MINWIDTH": "3.937mil",
+    "MIDLAYER3_PREFWIDTH": "3mil",
+    "MIDLAYER4_PREFWIDTH": "3mil",
+    "MIDLAYER5_PREFWIDTH": "3mil",
+    "MIDLAYER6_PREFWIDTH": "3mil",
+    "MIDLAYER7_PREFWIDTH": "3mil",
+    "MIDLAYER8_PREFWIDTH": "3mil",
+    "MIDLAYER9_PREFWIDTH": "3mil",
+    "MIDLAYER10_PREFWIDTH": "3mil",
+    "MIDLAYER11_PREFWIDTH": "3mil",
+    "MIDLAYER12_PREFWIDTH": "3mil",
+    "MIDLAYER13_PREFWIDTH": "3mil",
+    "MIDLAYER14_PREFWIDTH": "3mil",
+    "MIDLAYER15_PREFWIDTH": "3mil",
+    "MIDLAYER16_PREFWIDTH": "3mil",
+    "MIDLAYER17_PREFWIDTH": "3mil",
+    "MIDLAYER18_PREFWIDTH": "3mil",
+    "MIDLAYER19_PREFWIDTH": "3mil",
+    "MIDLAYER20_PREFWIDTH": "3mil",
+    "MIDLAYER21_PREFWIDTH": "3mil",
+    "MIDLAYER22_PREFWIDTH": "3mil",
+    "MIDLAYER23_PREFWIDTH": "3mil",
+    "MIDLAYER24_PREFWIDTH": "3mil",
+    "MIDLAYER25_PREFWIDTH": "3mil",
+    "MIDLAYER26_PREFWIDTH": "3mil",
+    "MIDLAYER27_PREFWIDTH": "3mil",
+    "MIDLAYER28_PREFWIDTH": "3mil",
+    "MIDLAYER29_PREFWIDTH": "3mil",
+    "MIDLAYER30_PREFWIDTH": "3mil",
+    "BOTTOMLAYER_MINWIDTH": "3.937mil",
+    "MINIMP": "50.000000",
+    "MAXIMP": "50.000000",
+    "FAVIMP": "50.000000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Clearance_SDRAM_CLK",
+   "RULEKIND": "Clearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "InNet('SDRAM-CLK') And (OnLayer('L3-SIG') Or OnLayer('L4-SIG'))",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "GAP": "7.874mil",
+    "GENERICCLEARANCE": "7.874mil",
+    "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE",
+    "OBJECTCLEARANCES": ""
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Clearance_SDRAM_INNER",
+   "RULEKIND": "Clearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "4",
+   "SCOPE1EXPRESSION": "(InNetClass('SDRAM_DATA') Or InNetClass('SDRAM_ADDR') Or InNetClass('SDRAM_CTRL')) And (OnLayer('L3-SIG') Or OnLayer('L4-SIG'))",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "GAP": "3.937mil",
+    "GENERICCLEARANCE": "3.937mil",
+    "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE",
+    "OBJECTCLEARANCES": ""
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width_PWR_VCC3V3",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "InNet('VCC3V3')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "59.0551mil",
+    "MINLIMIT": "3mil",
+    "PREFEREDWIDTH": "41.3386mil",
+    "TOPLAYER_PREFWIDTH": "7.874mil",
+    "MIDLAYER1_MINWIDTH": "41.3386mil",
+    "MIDLAYER2_MINWIDTH": "41.3386mil",
+    "MIDLAYER3_PREFWIDTH": "7.874mil",
+    "MIDLAYER4_PREFWIDTH": "7.874mil",
+    "MIDLAYER5_PREFWIDTH": "7.874mil",
+    "MIDLAYER6_PREFWIDTH": "7.874mil",
+    "MIDLAYER7_PREFWIDTH": "7.874mil",
+    "MIDLAYER8_PREFWIDTH": "7.874mil",
+    "MIDLAYER9_PREFWIDTH": "7.874mil",
+    "MIDLAYER10_PREFWIDTH": "7.874mil",
+    "MIDLAYER11_PREFWIDTH": "7.874mil",
+    "MIDLAYER12_PREFWIDTH": "7.874mil",
+    "MIDLAYER13_PREFWIDTH": "7.874mil",
+    "MIDLAYER14_PREFWIDTH": "7.874mil",
+    "MIDLAYER15_PREFWIDTH": "7.874mil",
+    "MIDLAYER16_PREFWIDTH": "7.874mil",
+    "MIDLAYER17_PREFWIDTH": "7.874mil",
+    "MIDLAYER18_PREFWIDTH": "7.874mil",
+    "MIDLAYER19_PREFWIDTH": "7.874mil",
+    "MIDLAYER20_PREFWIDTH": "7.874mil",
+    "MIDLAYER21_PREFWIDTH": "7.874mil",
+    "MIDLAYER22_PREFWIDTH": "7.874mil",
+    "MIDLAYER23_PREFWIDTH": "7.874mil",
+    "MIDLAYER24_PREFWIDTH": "7.874mil",
+    "MIDLAYER25_PREFWIDTH": "7.874mil",
+    "MIDLAYER26_PREFWIDTH": "7.874mil",
+    "MIDLAYER27_PREFWIDTH": "7.874mil",
+    "MIDLAYER28_PREFWIDTH": "7.874mil",
+    "MIDLAYER29_PREFWIDTH": "7.874mil",
+    "MIDLAYER30_PREFWIDTH": "7.874mil",
+    "BOTTOMLAYER_MINWIDTH": "7.874mil",
+    "BOTTOMLAYER_PREFWIDTH": "11.811mil",
+    "MINIMP": "50.000000",
+    "MAXIMP": "50.000000",
+    "FAVIMP": "50.000000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width_PWR_U8",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "InNet('VU') Or InNet('USB5V0') Or InNet('VBATT')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "59.0551mil",
+    "MINLIMIT": "7.874mil",
+    "PREFEREDWIDTH": "43.3071mil",
+    "TOPLAYER_PREFWIDTH": "11.811mil",
+    "MIDLAYER1_MINWIDTH": "43.3071mil",
+    "MIDLAYER2_MINWIDTH": "43.3071mil",
+    "MIDLAYER3_PREFWIDTH": "11.811mil",
+    "MIDLAYER4_PREFWIDTH": "11.811mil",
+    "MIDLAYER5_PREFWIDTH": "11.811mil",
+    "MIDLAYER6_PREFWIDTH": "11.811mil",
+    "MIDLAYER7_PREFWIDTH": "11.811mil",
+    "MIDLAYER8_PREFWIDTH": "11.811mil",
+    "MIDLAYER9_PREFWIDTH": "11.811mil",
+    "MIDLAYER10_PREFWIDTH": "11.811mil",
+    "MIDLAYER11_PREFWIDTH": "11.811mil",
+    "MIDLAYER12_PREFWIDTH": "11.811mil",
+    "MIDLAYER13_PREFWIDTH": "11.811mil",
+    "MIDLAYER14_PREFWIDTH": "11.811mil",
+    "MIDLAYER15_PREFWIDTH": "11.811mil",
+    "MIDLAYER16_PREFWIDTH": "11.811mil",
+    "MIDLAYER17_PREFWIDTH": "11.811mil",
+    "MIDLAYER18_PREFWIDTH": "11.811mil",
+    "MIDLAYER19_PREFWIDTH": "11.811mil",
+    "MIDLAYER20_PREFWIDTH": "11.811mil",
+    "MIDLAYER21_PREFWIDTH": "11.811mil",
+    "MIDLAYER22_PREFWIDTH": "11.811mil",
+    "MIDLAYER23_PREFWIDTH": "11.811mil",
+    "MIDLAYER24_PREFWIDTH": "11.811mil",
+    "MIDLAYER25_PREFWIDTH": "11.811mil",
+    "MIDLAYER26_PREFWIDTH": "11.811mil",
+    "MIDLAYER27_PREFWIDTH": "11.811mil",
+    "MIDLAYER28_PREFWIDTH": "11.811mil",
+    "MIDLAYER29_PREFWIDTH": "11.811mil",
+    "MIDLAYER30_PREFWIDTH": "11.811mil",
+    "BOTTOMLAYER_PREFWIDTH": "7.874mil",
+    "MINIMP": "50.000000",
+    "MAXIMP": "50.000000",
+    "FAVIMP": "50.000000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width_PWR_VCC1V0",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "4",
+   "SCOPE1EXPRESSION": "InNet('VCC1V0')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "59.0551mil",
+    "MINLIMIT": "5.9055mil",
+    "PREFEREDWIDTH": "19.685mil",
+    "TOPLAYER_PREFWIDTH": "7.874mil",
+    "MIDLAYER1_MINWIDTH": "19.685mil",
+    "MIDLAYER2_MINWIDTH": "19.685mil",
+    "MIDLAYER3_PREFWIDTH": "7.874mil",
+    "MIDLAYER4_PREFWIDTH": "7.874mil",
+    "MIDLAYER5_PREFWIDTH": "7.874mil",
+    "MIDLAYER6_PREFWIDTH": "7.874mil",
+    "MIDLAYER7_PREFWIDTH": "7.874mil",
+    "MIDLAYER8_PREFWIDTH": "7.874mil",
+    "MIDLAYER9_PREFWIDTH": "7.874mil",
+    "MIDLAYER10_PREFWIDTH": "7.874mil",
+    "MIDLAYER11_PREFWIDTH": "7.874mil",
+    "MIDLAYER12_PREFWIDTH": "7.874mil",
+    "MIDLAYER13_PREFWIDTH": "7.874mil",
+    "MIDLAYER14_PREFWIDTH": "7.874mil",
+    "MIDLAYER15_PREFWIDTH": "7.874mil",
+    "MIDLAYER16_PREFWIDTH": "7.874mil",
+    "MIDLAYER17_PREFWIDTH": "7.874mil",
+    "MIDLAYER18_PREFWIDTH": "7.874mil",
+    "MIDLAYER19_PREFWIDTH": "7.874mil",
+    "MIDLAYER20_PREFWIDTH": "7.874mil",
+    "MIDLAYER21_PREFWIDTH": "7.874mil",
+    "MIDLAYER22_PREFWIDTH": "7.874mil",
+    "MIDLAYER23_PREFWIDTH": "7.874mil",
+    "MIDLAYER24_PREFWIDTH": "7.874mil",
+    "MIDLAYER25_PREFWIDTH": "7.874mil",
+    "MIDLAYER26_PREFWIDTH": "7.874mil",
+    "MIDLAYER27_PREFWIDTH": "7.874mil",
+    "MIDLAYER28_PREFWIDTH": "7.874mil",
+    "MIDLAYER29_PREFWIDTH": "7.874mil",
+    "MIDLAYER30_PREFWIDTH": "7.874mil",
+    "BOTTOMLAYER_PREFWIDTH": "11.811mil",
+    "MINIMP": "50.000000",
+    "MAXIMP": "50.000000",
+    "FAVIMP": "50.000000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "SolderMaskExpansion_U1",
+   "RULEKIND": "SolderMaskExpansion",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "InComponent('U1')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "EXPANSION": "0mil",
+    "ISTENTINGTOP": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width_PWR_SWITCH",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "5",
+   "SCOPE1EXPRESSION": "InNetClass('PWR_SWITCH')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "59.0551mil",
+    "MINLIMIT": "7.874mil",
+    "PREFEREDWIDTH": "19.685mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width_PWR_RAILS",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "6",
+   "SCOPE1EXPRESSION": "InNetClass('PWR_RAILS')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "39.3701mil",
+    "MINLIMIT": "5.9055mil",
+    "PREFEREDWIDTH": "7.874mil",
+    "BOTTOMLAYER_PREFWIDTH": "11.811mil",
+    "MINIMP": "50.000000",
+    "MAXIMP": "50.000000",
+    "FAVIMP": "50.000000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "SolderMaskExpansion_X3",
+   "RULEKIND": "SolderMaskExpansion",
+   "ENABLED": "TRUE",
+   "PRIORITY": "4",
+   "SCOPE1EXPRESSION": "InComponent('X3')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "EXPANSION": "1.5748mil",
+    "ISTENTINGTOP": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Schematic Supply Nets_7",
+   "RULEKIND": "SupplyNets",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "InNet('VCCADC')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VOLTAGE": " 1.800"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Schematic Supply Nets_6",
+   "RULEKIND": "SupplyNets",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "InNet('VCC3V3')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VOLTAGE": " 3.300"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Schematic Supply Nets_4",
+   "RULEKIND": "SupplyNets",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "InNet('VCC1V8')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VOLTAGE": " 1.800"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Schematic Supply Nets_3",
+   "RULEKIND": "SupplyNets",
+   "ENABLED": "TRUE",
+   "PRIORITY": "4",
+   "SCOPE1EXPRESSION": "InNet('GNDADC')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VOLTAGE": " 0.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Schematic Supply Nets_2",
+   "RULEKIND": "SupplyNets",
+   "ENABLED": "TRUE",
+   "PRIORITY": "5",
+   "SCOPE1EXPRESSION": "InNet('GND')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VOLTAGE": " 0.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Schematic Supply Nets_1",
+   "RULEKIND": "SupplyNets",
+   "ENABLED": "TRUE",
+   "PRIORITY": "6",
+   "SCOPE1EXPRESSION": "InNet('VCC1V0')",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VOLTAGE": " 1.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "UnpouredPolygon",
+   "RULEKIND": "UnpouredPolygon",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {},
+   "edge_related": true
+  },
+  {
+   "NAME": "NetAntennae",
+   "RULEKIND": "NetAntennae",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "NETANTENNAETOLERANCE": "0mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "SilkToBoardRegionClearance",
+   "RULEKIND": "SilkToBoardRegionClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {},
+   "edge_related": true
+  },
+  {
+   "NAME": "SilkToSilkClearance",
+   "RULEKIND": "SilkToSilkClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "SILKTOSILKCLEARANCE": "10mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "SilkToSolderMaskClearance",
+   "RULEKIND": "SilkToSolderMaskClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "IsPad",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MINSILKSCREENTOMASKGAP": "10mil",
+    "CLEARANCETOEXPOSEDCOPPER": "TRUE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "MinimumSolderMaskSliver",
+   "RULEKIND": "MinimumSolderMaskSliver",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MINSOLDERMASKWIDTH": "3.937mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "HoleToHoleClearance",
+   "RULEKIND": "HoleToHoleClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "GAP": "9.4488mil",
+    "ALLOWSTACKEDMICROVIAS": "TRUE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "DiffPairsRouting",
+   "RULEKIND": "DiffPairsRouting",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "5.9055mil",
+    "MINLIMIT": "5.9055mil",
+    "MOSTFREQGAP": "5.9055mil",
+    "TOPLAYER_MINWIDTH": "5.9055mil",
+    "TOPLAYER_MAXWIDTH": "5.9055mil",
+    "TOPLAYER_PREFWIDTH": "5.9055mil",
+    "MIDLAYER1_MINWIDTH": "5.9055mil",
+    "MIDLAYER1_MAXWIDTH": "5.9055mil",
+    "MIDLAYER1_PREFWIDTH": "5.9055mil",
+    "MIDLAYER2_MINWIDTH": "5.9055mil",
+    "MIDLAYER2_MAXWIDTH": "5.9055mil",
+    "MIDLAYER2_PREFWIDTH": "5.9055mil",
+    "MIDLAYER3_MINWIDTH": "5.9055mil",
+    "MIDLAYER3_MAXWIDTH": "5.9055mil",
+    "MIDLAYER3_PREFWIDTH": "5.9055mil",
+    "MIDLAYER4_MINWIDTH": "5.9055mil",
+    "MIDLAYER4_MAXWIDTH": "5.9055mil",
+    "MIDLAYER4_PREFWIDTH": "5.9055mil",
+    "MIDLAYER5_MINWIDTH": "5.9055mil",
+    "MIDLAYER5_MAXWIDTH": "5.9055mil",
+    "MIDLAYER5_PREFWIDTH": "5.9055mil",
+    "MIDLAYER6_MINWIDTH": "5.9055mil",
+    "MIDLAYER6_MAXWIDTH": "5.9055mil",
+    "MIDLAYER6_PREFWIDTH": "5.9055mil",
+    "MIDLAYER7_MINWIDTH": "5.9055mil",
+    "MIDLAYER7_MAXWIDTH": "5.9055mil",
+    "MIDLAYER7_PREFWIDTH": "5.9055mil",
+    "MIDLAYER8_MINWIDTH": "5.9055mil",
+    "MIDLAYER8_MAXWIDTH": "5.9055mil",
+    "MIDLAYER8_PREFWIDTH": "5.9055mil",
+    "MIDLAYER9_MINWIDTH": "5.9055mil",
+    "MIDLAYER9_MAXWIDTH": "5.9055mil",
+    "MIDLAYER9_PREFWIDTH": "5.9055mil",
+    "MIDLAYER10_MINWIDTH": "5.9055mil",
+    "MIDLAYER10_MAXWIDTH": "5.9055mil",
+    "MIDLAYER10_PREFWIDTH": "5.9055mil",
+    "MIDLAYER11_MINWIDTH": "5.9055mil",
+    "MIDLAYER11_MAXWIDTH": "5.9055mil",
+    "MIDLAYER11_PREFWIDTH": "5.9055mil",
+    "MIDLAYER12_MINWIDTH": "5.9055mil",
+    "MIDLAYER12_MAXWIDTH": "5.9055mil",
+    "MIDLAYER12_PREFWIDTH": "5.9055mil",
+    "MIDLAYER13_MINWIDTH": "5.9055mil",
+    "MIDLAYER13_MAXWIDTH": "5.9055mil",
+    "MIDLAYER13_PREFWIDTH": "5.9055mil",
+    "MIDLAYER14_MINWIDTH": "5.9055mil",
+    "MIDLAYER14_MAXWIDTH": "5.9055mil",
+    "MIDLAYER14_PREFWIDTH": "5.9055mil",
+    "MIDLAYER15_MINWIDTH": "5.9055mil",
+    "MIDLAYER15_MAXWIDTH": "5.9055mil",
+    "MIDLAYER15_PREFWIDTH": "5.9055mil",
+    "MIDLAYER16_MINWIDTH": "5.9055mil",
+    "MIDLAYER16_MAXWIDTH": "5.9055mil",
+    "MIDLAYER16_PREFWIDTH": "5.9055mil",
+    "MIDLAYER17_MINWIDTH": "5.9055mil",
+    "MIDLAYER17_MAXWIDTH": "5.9055mil",
+    "MIDLAYER17_PREFWIDTH": "5.9055mil",
+    "MIDLAYER18_MINWIDTH": "5.9055mil",
+    "MIDLAYER18_MAXWIDTH": "5.9055mil",
+    "MIDLAYER18_PREFWIDTH": "5.9055mil",
+    "MIDLAYER19_MINWIDTH": "5.9055mil",
+    "MIDLAYER19_MAXWIDTH": "5.9055mil",
+    "MIDLAYER19_PREFWIDTH": "5.9055mil",
+    "MIDLAYER20_MINWIDTH": "5.9055mil",
+    "MIDLAYER20_MAXWIDTH": "5.9055mil",
+    "MIDLAYER20_PREFWIDTH": "5.9055mil",
+    "MIDLAYER21_MINWIDTH": "5.9055mil",
+    "MIDLAYER21_MAXWIDTH": "5.9055mil",
+    "MIDLAYER21_PREFWIDTH": "5.9055mil",
+    "MIDLAYER22_MINWIDTH": "5.9055mil",
+    "MIDLAYER22_MAXWIDTH": "5.9055mil",
+    "MIDLAYER22_PREFWIDTH": "5.9055mil",
+    "MIDLAYER23_MINWIDTH": "5.9055mil",
+    "MIDLAYER23_MAXWIDTH": "5.9055mil",
+    "MIDLAYER23_PREFWIDTH": "5.9055mil",
+    "MIDLAYER24_MINWIDTH": "5.9055mil",
+    "MIDLAYER24_MAXWIDTH": "5.9055mil",
+    "MIDLAYER24_PREFWIDTH": "5.9055mil",
+    "MIDLAYER25_MINWIDTH": "5.9055mil",
+    "MIDLAYER25_MAXWIDTH": "5.9055mil",
+    "MIDLAYER25_PREFWIDTH": "5.9055mil",
+    "MIDLAYER26_MINWIDTH": "5.9055mil",
+    "MIDLAYER26_MAXWIDTH": "5.9055mil",
+    "MIDLAYER26_PREFWIDTH": "5.9055mil",
+    "MIDLAYER27_MINWIDTH": "5.9055mil",
+    "MIDLAYER27_MAXWIDTH": "5.9055mil",
+    "MIDLAYER27_PREFWIDTH": "5.9055mil",
+    "MIDLAYER28_MINWIDTH": "5.9055mil",
+    "MIDLAYER28_MAXWIDTH": "5.9055mil",
+    "MIDLAYER28_PREFWIDTH": "5.9055mil",
+    "MIDLAYER29_MINWIDTH": "5.9055mil",
+    "MIDLAYER29_MAXWIDTH": "5.9055mil",
+    "MIDLAYER29_PREFWIDTH": "5.9055mil",
+    "MIDLAYER30_MINWIDTH": "5.9055mil",
+    "MIDLAYER30_MAXWIDTH": "5.9055mil",
+    "MIDLAYER30_PREFWIDTH": "5.9055mil",
+    "BOTTOMLAYER_MINWIDTH": "5.9055mil",
+    "BOTTOMLAYER_MAXWIDTH": "5.9055mil",
+    "BOTTOMLAYER_PREFWIDTH": "5.9055mil",
+    "MAXUNCOUPLEDLENGTH": "118.1102mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Fanout_BGA",
+   "RULEKIND": "FanoutControl",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "IsBGA",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "BGADIR": "Out",
+    "BGAVIAMODE": "Centered",
+    "FANOUTSTYLE": "Auto",
+    "FANOUTDIRECTION": "None",
+    "VIAGRID": "1mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Fanout_LCC",
+   "RULEKIND": "FanoutControl",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "IsLCC",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "BGADIR": "Out",
+    "BGAVIAMODE": "Centered",
+    "FANOUTSTYLE": "Auto",
+    "FANOUTDIRECTION": "Alternating",
+    "VIAGRID": "1mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Fanout_SOIC",
+   "RULEKIND": "FanoutControl",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "IsSOIC",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "BGADIR": "Out",
+    "BGAVIAMODE": "Centered",
+    "FANOUTSTYLE": "Auto",
+    "FANOUTDIRECTION": "Alternating",
+    "VIAGRID": "1mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Fanout_Small",
+   "RULEKIND": "FanoutControl",
+   "ENABLED": "TRUE",
+   "PRIORITY": "4",
+   "SCOPE1EXPRESSION": "(CompPinCount < 5)",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "BGADIR": "Out",
+    "BGAVIAMODE": "Centered",
+    "FANOUTSTYLE": "Auto",
+    "FANOUTDIRECTION": "OutThenIn",
+    "VIAGRID": "1mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Fanout_Default",
+   "RULEKIND": "FanoutControl",
+   "ENABLED": "TRUE",
+   "PRIORITY": "5",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "BGADIR": "Out",
+    "BGAVIAMODE": "Centered",
+    "FANOUTSTYLE": "Auto",
+    "FANOUTDIRECTION": "Alternating",
+    "VIAGRID": "1mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "HoleSize",
+   "RULEKIND": "HoleSize",
+   "ENABLED": "TRUE",
+   "PRIORITY": "4",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ABSOLUTEVALUES": "TRUE",
+    "MAXLIMIT": "40.1575mil",
+    "MINLIMIT": "7.874mil",
+    "MAXPERCENT": "80.000",
+    "MINPERCENT": "20.000"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "LayerPairs",
+   "RULEKIND": "LayerPairs",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ENFORCE": "TRUE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Height",
+   "RULEKIND": "Height",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MINHEIGHT": "0mil",
+    "MAXHEIGHT": "1000mil",
+    "PREFHEIGHT": "500mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "ComponentClearance",
+   "RULEKIND": "ComponentClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "GAP": "10mil",
+    "COLLISIONCHECKMODE": "3",
+    "VERTICALGAP": "10mil",
+    "SHOWDISTANCES": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "AssemblyTestpoint",
+   "RULEKIND": "AssemblyTestpoint",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "TESTPOINTUNDERCOMPONENT": "TRUE",
+    "MINSIZE": "40mil",
+    "MAXSIZE": "100mil",
+    "PREFEREDSIZE": "60mil",
+    "MINHOLESIZE": "0mil",
+    "MAXHOLESIZE": "40mil",
+    "PREFEREDHOLESIZE": "32mil",
+    "TESTPOINTGRID": "1mil",
+    "USEGRID": "TRUE",
+    "GRIDTOLERANCE": "0.01mil",
+    "ALLOWSIDETOP": "TRUE",
+    "ALLOWSIDEBOTTOM": "TRUE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "AssemblyTestPointUsage",
+   "RULEKIND": "AssemblyTestPointUsage",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {},
+   "edge_related": true
+  },
+  {
+   "NAME": "FabricationTestpoint",
+   "RULEKIND": "FabricationTestpoint",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "SIDE": "3",
+    "TESTPOINTUNDERCOMPONENT": "TRUE",
+    "MINSIZE": "40mil",
+    "MAXSIZE": "100mil",
+    "PREFEREDSIZE": "60mil",
+    "MINHOLESIZE": "0mil",
+    "MAXHOLESIZE": "40mil",
+    "PREFEREDHOLESIZE": "32mil",
+    "TESTPOINTGRID": "1mil",
+    "ALLOWSIDETOP": "TRUE",
+    "ALLOWSIDEBOTTOM": "TRUE",
+    "USEGRID": "TRUE",
+    "GRIDTOLERANCE": "0.01mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "FabricationTestPointUsage",
+   "RULEKIND": "FabricationTestPointUsage",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "VALID": "0",
+    "ALLOWMULTIPLE": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingTopology",
+   "RULEKIND": "RoutingTopology",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "TOPOLOGY": "Shortest"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "SolderMaskExpansion",
+   "RULEKIND": "SolderMaskExpansion",
+   "ENABLED": "TRUE",
+   "PRIORITY": "5",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "EXPANSION": "1.9685mil",
+    "ISTENTINGTOP": "FALSE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PasteMaskExpansion",
+   "RULEKIND": "PasteMaskExpansion",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "EXPANSION": "0mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingVias",
+   "RULEKIND": "RoutingVias",
+   "ENABLED": "TRUE",
+   "PRIORITY": "3",
+   "SCOPE1EXPRESSION": "IsThruVia",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "HOLEWIDTH": "7.874mil",
+    "WIDTH": "13.7795mil",
+    "VIASTYLE": "Through Hole",
+    "MINHOLEWIDTH": "7.874mil",
+    "MINWIDTH": "13.7795mil",
+    "MAXHOLEWIDTH": "7.874mil",
+    "MAXWIDTH": "13.7795mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingCorners",
+   "RULEKIND": "RoutingCorners",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "CORNERSTYLE": "45-Degree",
+    "MINSETBACK": "3.937mil",
+    "MAXSETBACK": "100mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingLayers",
+   "RULEKIND": "RoutingLayers",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "TOP LAYER_V5": "TRUE",
+    "MID LAYER 1_V5": "TRUE",
+    "MID LAYER 2_V5": "TRUE",
+    "MID LAYER 3_V5": "TRUE",
+    "MID LAYER 4_V5": "TRUE",
+    "MID LAYER 5_V5": "TRUE",
+    "MID LAYER 6_V5": "TRUE",
+    "MID LAYER 7_V5": "TRUE",
+    "MID LAYER 8_V5": "TRUE",
+    "MID LAYER 9_V5": "TRUE",
+    "MID LAYER 10_V5": "TRUE",
+    "MID LAYER 11_V5": "TRUE",
+    "MID LAYER 12_V5": "TRUE",
+    "MID LAYER 13_V5": "TRUE",
+    "MID LAYER 14_V5": "TRUE",
+    "MID LAYER 15_V5": "TRUE",
+    "MID LAYER 16_V5": "TRUE",
+    "MID LAYER 17_V5": "TRUE",
+    "MID LAYER 18_V5": "TRUE",
+    "MID LAYER 19_V5": "TRUE",
+    "MID LAYER 20_V5": "TRUE",
+    "MID LAYER 21_V5": "TRUE",
+    "MID LAYER 22_V5": "TRUE",
+    "MID LAYER 23_V5": "TRUE",
+    "MID LAYER 24_V5": "TRUE",
+    "MID LAYER 25_V5": "TRUE",
+    "MID LAYER 26_V5": "TRUE",
+    "MID LAYER 27_V5": "TRUE",
+    "MID LAYER 28_V5": "TRUE",
+    "MID LAYER 29_V5": "TRUE",
+    "MID LAYER 30_V5": "TRUE",
+    "BOTTOM LAYER_V5": "TRUE"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "RoutingPriority",
+   "RULEKIND": "RoutingPriority",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ROUTINGPRIORITY": "0"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Width",
+   "RULEKIND": "Width",
+   "ENABLED": "TRUE",
+   "PRIORITY": "7",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "MAXLIMIT": "19.685mil",
+    "MINLIMIT": "3mil",
+    "PREFEREDWIDTH": "3mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PolygonConnect",
+   "RULEKIND": "PolygonConnect",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "CONNECTSTYLE": "Relief",
+    "RELIEFCONDUCTORWIDTH": "5.9055mil",
+    "RELIEFENTRIES": "4",
+    "POLYGONRELIEFANGLE": "90 Angle",
+    "AIRGAPWIDTH": "7.874mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PlaneClearance",
+   "RULEKIND": "PlaneClearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "CLEARANCE": "9.8425mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "PlaneConnect",
+   "RULEKIND": "PlaneConnect",
+   "ENABLED": "TRUE",
+   "PRIORITY": "2",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "PLANECONNECTSTYLE": "Relief",
+    "RELIEFEXPANSION": "20mil",
+    "RELIEFENTRIES": "4",
+    "RELIEFCONDUCTORWIDTH": "9.8425mil",
+    "RELIEFAIRGAP": "9.8425mil"
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "Clearance",
+   "RULEKIND": "Clearance",
+   "ENABLED": "TRUE",
+   "PRIORITY": "5",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "GAP": "3.5433mil",
+    "GENERICCLEARANCE": "3.5433mil",
+    "IGNOREPADTOPADCLEARANCEINFOOTPRINT": "FALSE",
+    "OBJECTCLEARANCES": ""
+   },
+   "edge_related": true
+  },
+  {
+   "NAME": "UnRoutedNet",
+   "RULEKIND": "UnRoutedNet",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {},
+   "edge_related": true
+  },
+  {
+   "NAME": "ShortCircuit",
+   "RULEKIND": "ShortCircuit",
+   "ENABLED": "TRUE",
+   "PRIORITY": "1",
+   "SCOPE1EXPRESSION": "All",
+   "SCOPE2EXPRESSION": "All",
+   "values": {
+    "ALLOWED": "FALSE"
+   },
+   "edge_related": true
+  }
+ ],
+ "counts": {
+  "arc": {
+   "Mechanical 7": 4,
+   "Mechanical 3": 6,
+   "Mechanical 2": 4,
+   "Bottom Overlay": 3,
+   "Top Overlay": 14
+  },
+  "body": {
+   "Mechanical 13": 205
+  },
+  "fill": {
+   "Top Paste": 9,
+   "Top Layer": 9
+  },
+  "region": {
+   "Mechanical 8": 3,
+   "Mechanical 3": 230,
+   "Mechanical 11": 40,
+   "Mechanical 4": 212,
+   "Mechanical 12": 97,
+   "L2-GND": 1,
+   "L5-VCC3V3": 1
+  },
+  "sbregion": {
+   "Mechanical 8": 3,
+   "Mechanical 3": 230,
+   "Mechanical 11": 40,
+   "Mechanical 4": 212,
+   "Mechanical 12": 97,
+   "L2-GND": 1,
+   "L5-VCC3V3": 1
+  },
+  "text": {
+   "Mechanical 3": 4,
+   "Top Overlay": 134,
+   "Bottom Overlay": 320
+  },
+  "track": {
+   "Mechanical 7": 81,
+   "Mechanical 8": 138,
+   "Bottom Layer": 1492,
+   "Mechanical 1": 4,
+   "Top Layer": 1587,
+   "Mechanical 3": 215,
+   "Mechanical 4": 104,
+   "Mechanical 2": 4,
+   "L3-SIG": 1223,
+   "L4-SIG": 1389,
+   "Mechanical 16": 1,
+   "Top Overlay": 21,
+   "Bottom Overlay": 1
+  }
+ },
+ "free_noncopper_east": [
+  {
+   "kind": "track",
+   "layer": 57,
+   "ref": null,
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    0.0,
+    25.4,
+    69.85,
+    25.4,
+    0.1
+   ],
+   "box": [
+    -0.05,
+    25.35,
+    69.9,
+    25.45
+   ],
+   "layer_name": "Mechanical 1"
+  },
+  {
+   "kind": "track",
+   "layer": 57,
+   "ref": null,
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    69.85,
+    0.0,
+    69.85,
+    25.4,
+    0.1
+   ],
+   "box": [
+    69.8,
+    -0.05,
+    69.9,
+    25.45
+   ],
+   "layer_name": "Mechanical 1"
+  },
+  {
+   "kind": "track",
+   "layer": 57,
+   "ref": null,
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    0.0,
+    0.0,
+    69.85,
+    0.0,
+    0.1
+   ],
+   "box": [
+    -0.05,
+    -0.05,
+    69.9,
+    0.05
+   ],
+   "layer_name": "Mechanical 1"
+  },
+  {
+   "kind": "text",
+   "idx": 7,
+   "layer": 33,
+   "ref": null,
+   "text": "R4",
+   "is_designator": false,
+   "geom": [
+    58.633,
+    13.85,
+    0.8,
+    0.0,
+    0,
+    0.15
+   ],
+   "box": [
+    58.633,
+    13.85,
+    59.9666,
+    14.65
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 26,
+   "layer": 33,
+   "ref": null,
+   "text": "RST",
+   "is_designator": false,
+   "geom": [
+    53.5432,
+    2.411,
+    0.8,
+    0.0,
+    0,
+    0.15
+   ],
+   "box": [
+    53.5432,
+    2.411,
+    55.6768,
+    3.211
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 28,
+   "layer": 33,
+   "ref": null,
+   "text": "VU",
+   "is_designator": false,
+   "geom": [
+    56.4832,
+    2.411,
+    0.8,
+    0.0,
+    0,
+    0.15
+   ],
+   "box": [
+    56.4832,
+    2.411,
+    57.8168,
+    3.211
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 29,
+   "layer": 33,
+   "ref": null,
+   "text": "GND",
+   "is_designator": false,
+   "geom": [
+    60.09,
+    2.411,
+    0.8,
+    90.0,
+    0,
+    0.15
+   ],
+   "box": [
+    57.9564,
+    1.611,
+    62.2236,
+    3.211
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 41,
+   "layer": 33,
+   "ref": null,
+   "text": "C0",
+   "is_designator": false,
+   "geom": [
+    53.9432,
+    22.189,
+    0.8,
+    0.0,
+    0,
+    0.15
+   ],
+   "box": [
+    53.9432,
+    22.189,
+    55.2768,
+    22.989
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 42,
+   "layer": 33,
+   "ref": null,
+   "text": "CLK",
+   "is_designator": false,
+   "geom": [
+    57.55,
+    20.8554,
+    0.8,
+    90.0,
+    0,
+    0.15
+   ],
+   "box": [
+    55.4164,
+    20.0554,
+    59.6836,
+    21.6554
+   ],
+   "layer_name": "Top Overlay"
+  }
+ ],
+ "j1_owned": [
+  {
+   "kind": "track",
+   "layer": 63,
+   "ref": "J1",
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    63.86,
+    5.08,
+    63.86,
+    20.32,
+    0.2032
+   ],
+   "box": [
+    63.7584,
+    4.9784,
+    63.9616,
+    20.4216
+   ],
+   "layer_name": "Mechanical 7"
+  },
+  {
+   "kind": "track",
+   "layer": 63,
+   "ref": "J1",
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    63.86,
+    20.32,
+    68.94,
+    20.32,
+    0.2032
+   ],
+   "box": [
+    63.7584,
+    20.2184,
+    69.0416,
+    20.4216
+   ],
+   "layer_name": "Mechanical 7"
+  },
+  {
+   "kind": "track",
+   "layer": 63,
+   "ref": "J1",
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    68.94,
+    5.08,
+    68.94,
+    20.32,
+    0.2032
+   ],
+   "box": [
+    68.8384,
+    4.9784,
+    69.0416,
+    20.4216
+   ],
+   "layer_name": "Mechanical 7"
+  },
+  {
+   "kind": "track",
+   "layer": 63,
+   "ref": "J1",
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    63.86,
+    5.08,
+    68.94,
+    5.08,
+    0.2032
+   ],
+   "box": [
+    63.7584,
+    4.9784,
+    69.0416,
+    5.1816
+   ],
+   "layer_name": "Mechanical 7"
+  },
+  {
+   "kind": "arc",
+   "layer": 33,
+   "ref": "J1",
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    63.4,
+    19.05,
+    0.1,
+    0.0,
+    360.0,
+    0.2
+   ],
+   "box": [
+    63.2,
+    18.85,
+    63.6,
+    19.25
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 110,
+   "layer": 33,
+   "ref": "J1",
+   "text": "J1",
+   "is_designator": true,
+   "geom": [
+    65.8622,
+    21.082,
+    0.8001,
+    0.0,
+    0,
+    0.1524
+   ],
+   "box": [
+    65.8622,
+    21.082,
+    67.196,
+    21.8821
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 111,
+   "layer": 33,
+   "ref": "J1",
+   "text": "Pmod 2x6",
+   "is_designator": false,
+   "geom": [
+    64.0251,
+    2.7051,
+    1.524,
+    0.0,
+    0,
+    0.254
+   ],
+   "box": [
+    64.0251,
+    2.7051,
+    75.7096,
+    4.2291
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "body",
+   "layer": 69,
+   "ref": "J1",
+   "npts": 4,
+   "box": [
+    63.86,
+    5.08,
+    68.94,
+    20.32
+   ],
+   "props": {
+    "MODELID": "{736613C5-695C-4472-ABEE-A09C64AF21D1}",
+    "MODEL.NAME": "",
+    "BODYPROJECTION": "0",
+    "OVERALLHEIGHT": "335.0394mil",
+    "STANDOFFHEIGHT": "0mil",
+    "MODEL.2D.X": "2614.1732mil",
+    "MODEL.2D.Y": "500mil",
+    "MODEL.2D.ROTATION": "0.000",
+    "MODEL.3D.DZ": "0mil",
+    "IDENTIFIER": "",
+    "MODEL.MODELTYPE": "0",
+    "BODYCOLOR3D": "8421504"
+   },
+   "raw_keys": [
+    "ARCRESOLUTION",
+    "BODYCOLOR3D",
+    "BODYOPACITY3D",
+    "BODYPROJECTION",
+    "CAVITYHEIGHT",
+    "IDENTIFIER",
+    "ISSHAPEBASED",
+    "KIND",
+    "MODEL.2D.ROTATION",
+    "MODEL.2D.X",
+    "MODEL.2D.Y",
+    "MODEL.3D.DZ",
+    "MODEL.3D.ROTX",
+    "MODEL.3D.ROTY",
+    "MODEL.3D.ROTZ",
+    "MODEL.CHECKSUM",
+    "MODEL.EMBED",
+    "MODEL.EXTRUDED.MAXZ",
+    "MODEL.EXTRUDED.MINZ",
+    "MODEL.MODELTYPE",
+    "MODEL.NAME",
+    "MODELID",
+    "NAME",
+    "OVERALLHEIGHT",
+    "STANDOFFHEIGHT",
+    "SUBPOLYINDEX",
+    "TEXTURE",
+    "TEXTURECENTERX",
+    "TEXTURECENTERY",
+    "TEXTUREROTATION",
+    "TEXTURESIZEX",
+    "TEXTURESIZEY",
+    "UNIONINDEX",
+    "V7_LAYER"
+   ],
+   "layer_name": "Mechanical 13"
+  }
+ ],
+ "reaching_old_edge_minus_0.3": [
+  {
+   "kind": "track",
+   "layer": 57,
+   "ref": null,
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    0.0,
+    25.4,
+    69.85,
+    25.4,
+    0.1
+   ],
+   "box": [
+    -0.05,
+    25.35,
+    69.9,
+    25.45
+   ],
+   "layer_name": "Mechanical 1"
+  },
+  {
+   "kind": "track",
+   "layer": 57,
+   "ref": null,
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    69.85,
+    0.0,
+    69.85,
+    25.4,
+    0.1
+   ],
+   "box": [
+    69.8,
+    -0.05,
+    69.9,
+    25.45
+   ],
+   "layer_name": "Mechanical 1"
+  },
+  {
+   "kind": "track",
+   "layer": 57,
+   "ref": null,
+   "keepout": false,
+   "net": null,
+   "poly": 65535,
+   "geom": [
+    0.0,
+    0.0,
+    69.85,
+    0.0,
+    0.1
+   ],
+   "box": [
+    -0.05,
+    -0.05,
+    69.9,
+    0.05
+   ],
+   "layer_name": "Mechanical 1"
+  },
+  {
+   "kind": "text",
+   "idx": 77,
+   "layer": 33,
+   "ref": "X1",
+   "text": "Molex 105017-0001 Micro-USB-B",
+   "is_designator": false,
+   "geom": [
+    25.8699,
+    14.0576,
+    1.524,
+    0.0,
+    0,
+    0.254
+   ],
+   "box": [
+    25.8699,
+    14.0576,
+    69.5584,
+    15.5816
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 95,
+   "layer": 33,
+   "ref": "Q1",
+   "text": "12MHz 10ppm (FPGA + FT2232HQ)",
+   "is_designator": false,
+   "geom": [
+    39.9039,
+    15.4524,
+    1.524,
+    0.0,
+    0,
+    0.254
+   ],
+   "box": [
+    39.9039,
+    15.4524,
+    83.5924,
+    16.9764
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 107,
+   "layer": 33,
+   "ref": "JP4",
+   "text": "JTAG TDI/TDO/3V3",
+   "is_designator": false,
+   "geom": [
+    63.2967,
+    -2.3633,
+    1.524,
+    0.0,
+    0,
+    0.254
+   ],
+   "box": [
+    63.2967,
+    -2.3633,
+    87.1732,
+    -0.8393
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 109,
+   "layer": 33,
+   "ref": "JP3",
+   "text": "JTAG TCK/TMS/GND",
+   "is_designator": false,
+   "geom": [
+    63.2967,
+    15.5967,
+    1.524,
+    0.0,
+    0,
+    0.254
+   ],
+   "box": [
+    63.2967,
+    15.5967,
+    87.1732,
+    17.1207
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 111,
+   "layer": 33,
+   "ref": "J1",
+   "text": "Pmod 2x6",
+   "is_designator": false,
+   "geom": [
+    64.0251,
+    2.7051,
+    1.524,
+    0.0,
+    0,
+    0.254
+   ],
+   "box": [
+    64.0251,
+    2.7051,
+    75.7096,
+    4.2291
+   ],
+   "layer_name": "Top Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 222,
+   "layer": 34,
+   "ref": "R93",
+   "text": "R93",
+   "is_designator": true,
+   "geom": [
+    66.5283,
+    17.9752,
+    1.524,
+    0.0,
+    1,
+    0.254
+   ],
+   "box": [
+    66.5283,
+    17.9752,
+    70.5928,
+    19.4992
+   ],
+   "layer_name": "Bottom Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 228,
+   "layer": 34,
+   "ref": "R90",
+   "text": "R90",
+   "is_designator": true,
+   "geom": [
+    66.5283,
+    15.1352,
+    1.524,
+    0.0,
+    1,
+    0.254
+   ],
+   "box": [
+    66.5283,
+    15.1352,
+    70.5928,
+    16.6592
+   ],
+   "layer_name": "Bottom Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 250,
+   "layer": 34,
+   "ref": "R32",
+   "text": "R32",
+   "is_designator": true,
+   "geom": [
+    66.5283,
+    12.2952,
+    1.524,
+    0.0,
+    1,
+    0.254
+   ],
+   "box": [
+    66.5283,
+    12.2952,
+    70.5928,
+    13.8192
+   ],
+   "layer_name": "Bottom Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 256,
+   "layer": 34,
+   "ref": "R29",
+   "text": "R29",
+   "is_designator": true,
+   "geom": [
+    66.5283,
+    9.4552,
+    1.524,
+    0.0,
+    1,
+    0.254
+   ],
+   "box": [
+    66.5283,
+    9.4552,
+    70.5928,
+    10.9792
+   ],
+   "layer_name": "Bottom Overlay"
+  },
+  {
+   "kind": "text",
+   "idx": 262,
+   "layer": 34,
+   "ref": "R26",
+   "text": "R26",
+   "is_designator": true,
+   "geom": [
+    66.5283,
+    6.6152,
+    1.524,
+    0.0,
+    1,
+    0.254
+   ],
+   "box": [
+    66.5283,
+    6.6152,
+    70.5928,
+    8.1392
+   ],
+   "layer_name": "Bottom Overlay"
+  }
+ ],
+ "poured_primitives": {
+  "count": 4,
+  "by_layer": {
+   "L2-GND": 2,
+   "L5-VCC3V3": 2
+  },
+  "east_max_x": 69.6
+ },
+ "east_from": 55.0
+}

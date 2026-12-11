@@ -1,0 +1,54 @@
+track PMOD-9     Bottom Layer (66.400,12.700)-(67.670,13.970) w0.0762
+track PMOD-4     Bottom Layer (63.900,11.430)-(65.130,11.430) w0.0762
+track PMOD-10    Top Layer  (66.400,10.160)-(67.670,11.430) w0.0762
+track PMOD-8     L3-SIG     (66.400,15.240)-(67.670,16.510) w0.0762
+track PMOD-7     L3-SIG     (66.400,17.780)-(67.670,19.050) w0.0762
+track PMOD-3     L3-SIG     (64.410,13.970)-(65.130,13.970) w0.0762
+track PMOD-2     L4-SIG     (64.710,16.510)-(65.130,16.510) w0.0762
+track PMOD-1     L4-SIG     (65.130,19.050)-(66.400,17.780) w0.0762
+track PMOD-9     Bottom Layer (64.250,12.700)-(66.400,12.700) w0.0762
+track PMOD-10    Top Layer  (63.540,10.160)-(66.400,10.160) w0.0762
+track PMOD-8     L3-SIG     (64.095,15.240)-(66.400,15.240) w0.0762
+track PMOD-7     L3-SIG     (63.680,17.780)-(66.400,17.780) w0.0762
+track PMOD-1     L4-SIG     (66.400,4.950)-(66.400,17.780) w0.0762
+track PMOD-9     Bottom Layer (63.550,12.000)-(64.250,12.700) w0.0762
+track PMOD-10    Top Layer  (63.100,10.600)-(63.540,10.160) w0.0762
+track PMOD-8     L3-SIG     (63.755,14.900)-(64.095,15.240) w0.0762
+track PMOD-7     L3-SIG     (63.100,17.200)-(63.680,17.780) w0.0762
+track PMOD-1     L4-SIG     (64.150,4.950)-(66.400,4.950) w0.0762
+track PMOD-9     Bottom Layer (62.850,12.000)-(63.550,12.000) w0.0762
+track PMOD-10    Top Layer  (63.100,10.600)-(63.100,14.400) w0.0762
+track PMOD-8     L3-SIG     (63.755,11.555)-(63.755,14.900) w0.0762
+track PMOD-7     L3-SIG     (63.100,15.900)-(63.100,17.200) w0.0762
+track PMOD-1     L4-SIG     (63.850,5.250)-(64.150,4.950) w0.0762
+track PMOD-9     Bottom Layer (62.850,11.330)-(62.850,12.000) w0.0762
+track PMOD-10    Top Layer  (62.900,14.600)-(63.100,14.400) w0.0762
+track PMOD-8     L3-SIG     (63.200,11.000)-(63.755,11.555) w0.0762
+track PMOD-7     L3-SIG     (63.100,15.900)-(63.160,15.600) w0.0762
+track PMOD-1     Bottom Layer (63.450,5.650)-(63.850,5.250) w0.0762
+track PMOD-10    Top Layer  (59.600,14.600)-(62.900,14.600) w0.0762
+track PMOD-8     L3-SIG     (62.300,11.000)-(63.200,11.000) w0.0762
+track PMOD-7     L3-SIG     (63.160,14.500)-(63.160,15.600) w0.0762
+track PMOD-7     L3-SIG     (62.550,13.890)-(63.160,14.500) w0.0762
+track PMOD-8     Bottom Layer (61.130,11.000)-(62.300,11.000) w0.0762
+track PMOD-10    Bottom Layer (59.180,14.600)-(59.600,14.600) w0.0762
+track PMOD-7     L3-SIG     (61.960,13.300)-(62.550,13.890) w0.0762
+track PMOD-8     Bottom Layer (60.800,11.330)-(61.130,11.000) w0.0762
+track PMOD-10    Bottom Layer (58.750,14.170)-(59.180,14.600) w0.0762
+track PMOD-7     L3-SIG     (61.960,9.300)-(61.960,13.300) w0.0762
+track PMOD-7     L3-SIG     (61.960,9.300)-(62.000,9.000) w0.0762
+track PMOD-7     Top Layer  (61.700,9.100)-(62.000,9.000) w0.0762
+track PMOD-7     Top Layer  (58.300,10.500)-(61.700,9.100) w0.0762
+track PMOD-7     Bottom Layer (58.300,10.500)-(58.750,11.330) w0.0762
+via   PMOD-1     (63.850,5.250) L4-SIG>L5-VCC3V3
+via   PMOD-1     (63.850,5.250) L5-VCC3V3>Bottom Layer
+via   PMOD-8     (62.300,11.000) Top Layer>Bottom Layer
+via   PMOD-10    (59.600,14.600) L5-VCC3V3>Bottom Layer
+via   PMOD-10    (59.600,14.600) L4-SIG>L5-VCC3V3
+via   PMOD-10    (59.600,14.600) L3-SIG>L4-SIG
+via   PMOD-10    (59.600,14.600) L2-GND>L3-SIG
+via   PMOD-10    (59.600,14.600) Top Layer>L2-GND
+via   PMOD-7     (62.000,9.000) L2-GND>L3-SIG
+via   PMOD-7     (62.000,9.000) Top Layer>L2-GND
+via   PMOD-7     (58.300,10.500) Top Layer>Bottom Layer
+42 tracks, 11 vias dead; open after prune: 5 {'PMOD-10': 1, 'PMOD-9': 1, 'PMOD-8': 1, 'PMOD-7': 1, 'PMOD-1': 1}

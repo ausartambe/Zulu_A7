@@ -1,0 +1,29 @@
+emit problems: none
+model DRC: current 34, result 34, new 0
+opens: 0
+dead copper on 16 touched nets: 0 tracks, 0 vias
+added-copper margin (min first; aim 0.10):
+   0.1369 t PMOD-7 L3- (62.170,17.780)-(62.170,13.510) | VCC3V3 61.820,17.000 Top>Bot 0.35/0.20
+   0.1369 t TDI L3- (61.450,16.750)-(61.450,12.450) | CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20
+   0.1369 t TDO L3- (61.700,8.800)-(61.700,4.300) | JA1 61.350,6.200 Top>Bot 0.35/0.20
+   0.1469 v TDI (61.600,12.300) Top-Bot | PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-
+   0.1519 v PMOD-3 (62.300,9.600) L4--L5- | PMOD-2 L4-SIG w0.076 (61.960,8.740)-(61.960,11.210) on L4-
+   0.1538 t PMOD-7 L3- (62.170,13.510)-(61.960,13.300) | PMOD-8 L3-SIG w0.076 (62.400,15.240)-(62.400,11.100)
+   0.1538 t PMOD-8 L3- (62.400,15.240)-(62.400,11.100) | PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510)
+   0.1538 t PMOD-8 L3- (64.095,15.240)-(62.400,15.240) | PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510)
+   0.1546 t TDO L3- (61.700,4.300)-(63.180,2.820) | TDI 61.760,3.720 Top>Bot 0.35/0.20
+   0.1669 v PMOD-3 (62.300,9.600) L3--L4- | PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-
+   0.1702 t VCC3V3 Bot (61.820,13.650)-(61.820,17.000) | R5-2(FPGA-TCK)@61.400,14.170
+   0.1702 v PMOD-3 (62.300,9.600) L5--Bot | R32-2(JA9)@61.900,9.950 on Bot
+added-via hole gaps (rule 0.24):
+   0.3470 v PMOD-3 (62.300,9.600) | via JA4 (62.450,9.100)
+   0.3470 v PMOD-3 (62.300,9.600) | via JA4 (62.450,9.100)
+   0.3470 v PMOD-3 (62.300,9.600) | via JA4 (62.450,9.100)
+   0.6602 v TDI (61.600,12.300) | via CLK-12M-FT (61.100,13.000)
+   1.2115 v PMOD-1 (62.400,4.950) | via TDI (61.760,3.720)
+   1.2115 v PMOD-1 (62.400,4.950) | via TDI (61.760,3.720)
+octilinear problems: 0 []
+hand gap Top Layer: [(2.3203, 'J1-1', 'R4-5', 'Top Layer', 'TMS'), (2.3203, 'J1-1', 'R4-6', 'Top Layer', 'TCK'), (2.3203, 'J1-1', 'R4-7', 'Top Layer', 'FPGA-DONE'), (2.3203, 'J1-2', 'R4-2', 'Top Layer', 'DONE')]
+hand gap Bottom Layer: [(0.7702, 'J1-6', 'R26-1', 'Bottom Layer', 'JA1'), (0.7702, 'J1-6', 'R29-2', 'Bottom Layer', 'PMOD-4'), (0.8305, 'J1-1', 'R93-2', 'Bottom Layer', 'VCC3V3'), (0.8589, 'J1-6', 'R26-2', 'Bottom Layer', 'PMOD-1')]
+new copper to the east edge: 2.1419
+plan: remove 53 tracks 9 vias; add 51 tracks 6 vias (net vias -3)

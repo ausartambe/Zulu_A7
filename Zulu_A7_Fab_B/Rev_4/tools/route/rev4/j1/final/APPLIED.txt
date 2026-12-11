@@ -1,0 +1,43 @@
+Fab B Rev 4 J1 / 2.70 in / title step: APPLIED 2026-12-11 (plan B v6, final_plan.json 3fb3ee95; fix-stage scripts)
+
+Before Altium
+  PcbDoc md5 71aeb8df5052a569c65c394511a652f5 (post-JTAG), mark_microvias --expect 1334 --verify: verified 1334
+  backup backups/zulu_a7_fab_b.PcbDoc.pre-j1 (71aeb8df); final/MD5SUMS.txt: 45 of 45 OK
+  scripts: FabB4_J1Place 9526a2ac, FabB4_Outline 96c4f9c1, FabBCopper_Rev4J1 9c0c0a94, FabB4_Title 4cb1269d,
+           FabB4_J1Conn 062f0c60, FabB4_J1Check 5c27fd0b
+
+Altium (X2 PID 344, one session)
+  PlaceJ1Rev4   OK: 6 parts placed; 22 of 22 pads within 0.001 mm; J1 dot (62.1300, 19.0500); designators and
+                comments hidden; J1 r90; R26 r0; R29 r180; R32 r180; R90 r180; R93 r180
+  OutlineRev4   OK: board 68.58 x 25.40 mm; before outline x 0 69.85 69.85 0, box 0..69.85 x 0..25.40;
+                planes 0.25..69.60 -> 0.25..68.33 (2 vertices moved of 4, each); after outline x 0 68.58 68.58 0
+  CopperRev4J1  Removed 78 tracks and 23 vias, placed 8 vias and 70 tracks. Missing nets: (none)
+  TitleRev4     OK. title before x 37.520..51.526 y 3.590..5.250 (offsets L -0.090 B -0.090 R -0.131 T 0.090);
+                title after x 40.120..49.144 y 3.590..5.250 (model 40.21..49.0567, 3.68..5.16);
+                REV 2.7 (Bottom, mirrored) x 42.352..49.150 y 14.975..16.275 (model 42.2583..49.075, 15.05..16.20)
+                -> exactly the predicted readback (APPLY.md step 4)
+  Repour All
+  RebuildConnRev4J1  removed 0 connection objects; 0 remain (connections_after_j1.txt: "0 after second")
+  CheckRev4J1   PASS (outline 0..68.58 x 0..25.40, planes 0.25..68.33, 70/70 tracks + 8/8 vias, 78+23 absent)
+  Save 07:38:31 -> 058756b32b11ac0d83a81da0223e3d01; close (no prompt)
+
+mark_microvias --expect 1328: marked 6 new (Top-L2 358, L2-L3 316, L4-L5 319, L5-Bot 335); --verify 1328
+  -> PcbDoc 4ab7ce28cb7ca568449b1161e50ce5f9 (07:38:55); backup renamed .pre-microvia-j1 (058756b3)
+
+Reopen: CheckRev4J1 PASS; DRC batch with Component Clearance ticked, 7:42:48 AM: 32 rules, 0 violations,
+  0 warnings, same rule list as docs/drc_rev4_jtag.drc -> docs/drc_rev4_j1.drc (f2f016e3). Closed with no prompt;
+  md5 still 4ab7ce28, --verify 1328.
+
+Saved board == plan
+  route_model (model_saved_j1.json): pads 902, tracks 5725, vias 2055, board 68.58 x 25.40
+  compare_saved: MATCH (902 / 5725 / 2055)
+  saved_outline: MATCH (Board6 outline, Layer Stack Region 1, Mech 1 edges, both planes, polygon count)
+  prune_stubs 0 dead, open 0; route_conn 0 open; sliver 27 < 0.11, 0 < 0.10 (unchanged)
+  release_body_gate PASS (0 fail, 18 warn, unchanged); mating_gate PASS (0 fail, 0 warn; J1 mates up)
+
+Found during the apply: tools/route_model.py placed the origin at edge-box centre - 34.925 (half of 69.85), so on
+the 68.58 board every model coordinate read +0.635 mm and compare_saved said DIFFER (all 902 pads shifted). The board
+was right; the reader was stale (APPLY.md section 6 listed only its board.w constant). Fixed: the board size is now
+measured from the Edge.Cuts line end points and the origin keeps the old arithmetic (centre + half the measured
+size). Regression: on the 69.85 pre-J1 backup it reproduces jtag/final/model_saved_rev4.json byte for byte
+(d8c6661a). route_model.py 4395ef4c -> fdbd6ef4.

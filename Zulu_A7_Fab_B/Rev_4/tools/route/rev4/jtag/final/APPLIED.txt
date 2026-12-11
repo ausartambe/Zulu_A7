@@ -1,0 +1,15 @@
+JTAG move APPLIED in Altium on 2026-12-11 (APPLY.md followed).
+PcbDoc md5 after save + mark_microvias: 71aeb8df5052a569c65c394511a652f5 (size 5149696, 07:01:15).
+  Altium save 07:00:52 -> c9433d0c95b00acd52ce6fcc8040020b; mark_microvias marked 19 new lasers -> 71aeb8df; verify 1334
+  (Top-L2 361, L2-L3 319, L4-L5 320, L5-Bot 334). Backup before microvia mark: zulu_a7_fab_b.PcbDoc.pre-microvia-jtag.
+Altium messages: PlaceJtag4 OK (7 parts, 22/22 pads); CopperRev4Jtag "Removed 62 tracks and 9 vias, placed 20 vias and
+  104 tracks. Missing nets:."; Repour All; RebuildConnRev4 "removed 0 after first re-analysis; 0 after second";
+  CheckRev4 PASS (before save and again after reopen).
+CheckRev4 title readback (Altium BoundingRectangle) of "ZULU A7 2.2" at (37.70, 3.77) h1.30 s0.18:
+  x 37.520..51.526, y 3.590..5.250 (ink model 37.61..51.6567, 3.68..5.16).
+compare_saved (base_moved + final_plan vs model_saved_rev4.json): MATCH, pads 902, tracks 5733, vias 2070.
+  model_saved_rev4.json is therefore equal to gates/final3/result_model.json (024ff3fc) in pads/tracks/vias.
+prune_stubs 0 dead / 0 open; route_conn 0 open; sliver 0 < 0.10, 27 < 0.11; release_body_gate PASS 0 fail 18 warn;
+mating_gate PASS 0 fail 0 warn.
+DRC (32 rules as docs/drc_j1_dot.drc, Component Clearance in Batch): 0 violations, 0 warnings -> docs/drc_rev4_jtag.drc
+  (md5 888096cb4901c1b8b54643e737edab46, 7:02:05 AM). Board closed without saving after the DRC.

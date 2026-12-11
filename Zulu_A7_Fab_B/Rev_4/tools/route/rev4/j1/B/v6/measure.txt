@@ -1,0 +1,33 @@
+copper_margin: 10 smallest new/moved-item gaps to other-net copper (gate exact)
+  0.1124  PMOD-7 Bottom Layer w0.076 (60.100,12.475)-(61.475,13.850)  ->  CHAN19 60.000,12.800 L5->Bot 0.30/0.15 on Bottom Layer
+  0.1252  R32-2(JA9)@58.750,9.850 [Bottom Layer]  ->  VCC1V8 58.300,10.000 Top>Bot 0.35/0.20 on Bottom Layer
+  0.1289  PMOD-2 Bottom Layer w0.076 (59.350,9.200)-(60.725,10.575)  ->  PMOD-4 Bottom Layer w0.076 (60.800,10.360)-(62.790,10.360) on Bottom Layer
+  0.1289  PMOD-4 Bottom Layer w0.076 (60.800,10.360)-(62.790,10.360)  ->  PMOD-2 Bottom Layer w0.076 (59.350,9.200)-(60.725,10.575) on Bottom Layer
+  0.1289  PMOD-4 Bottom Layer w0.076 (60.800,9.850)-(60.800,10.360)  ->  PMOD-2 Bottom Layer w0.076 (59.350,9.200)-(60.725,10.575) on Bottom Layer
+  0.1301  PMOD-10 Top Layer w0.076 (60.170,13.780)-(60.750,13.200)  ->  LED0_R 60.400,13.100 Top>L2- 0.30/0.15 on Top Layer
+  0.1301  PMOD-7 Bottom Layer w0.076 (58.750,11.400)-(59.825,12.475)  ->  JA8 58.700,11.800 L5->Bot 0.30/0.15 on Bottom Layer
+  0.1319  PMOD-7 Bottom Layer w0.076 (61.475,13.850)-(61.650,13.850)  ->  R5-2(FPGA-TCK)@61.400,14.170 on Bottom Layer
+  0.1319  PMOD-8 Bottom Layer w0.076 (61.120,11.010)-(61.750,11.010)  ->  R31-2(JA8)@61.400,11.330 on Bottom Layer
+  0.1338  PMOD-8 Bottom Layer w0.076 (60.800,11.330)-(61.120,11.010)  ->  PMOD-9 Bottom Layer w0.076 (60.300,10.800)-(61.900,10.800) on Bottom Layer
+hand gap per mover (J1 pads as their 1.8796 model squares = lower bound of the exact octagon gap), Bottom:
+  R26: 2.4502 (J1-1 to R26-1)
+  R29: 1.3702 (J1-5 to R29-1)
+  R32: 3.4202 (J1-5 to R32-1)
+  R90: 2.8073 (J1-6 to R90-1)
+  R93: 2.8073 (J1-1 to R93-1)
+edge distances of new / moved copper (copper edge to board edge, outline 68.58 x 25.40):
+  west  55.3119  track TDO L3-SIG (55.350,2.600)
+  south 2.5619  track TDO L3-SIG (55.350,2.600)
+  east  1.2402  pad J1-7
+  north 2.6600  via VCC3V3 60.800,22.590 L5-VCC3V3-Bottom Layer
+per mover pad-copper edge distance:
+  R26 W 62.7001, S 22.4400, E 4.9800, N 2.6600
+  R29 W 60.6502, S 9.7000, E 7.0300, N 15.4000
+  R32 W 58.6002, S 9.7000, E 9.0800, N 15.4000
+  R90 W 60.6502, S 2.6600, E 7.0300, N 22.4400
+  R93 W 60.6502, S 22.4400, E 7.0300, N 2.6600
+  J1  W 62.9202, S 5.4102, E 1.2402, N 5.4102
+added vias: Counter({'VCC3V3 L5-VCC3V3-Bottom Layer 0.30/0.15': 2, 'JA1 L4-SIG-L5-VCC3V3 0.30/0.15': 1, 'JA1 L5-VCC3V3-Bottom Layer 0.30/0.15': 1, 'JA4 Top Layer-Bottom Layer 0.35/0.20': 1, 'PMOD-3 L5-VCC3V3-Bottom Layer 0.30/0.15': 1, 'PMOD-3 L4-SIG-L5-VCC3V3 0.30/0.15': 1, 'PMOD-2 Top Layer-Bottom Layer 0.35/0.20': 1})
+removed vias: 23 Counter({'PMOD-2': 8, 'PMOD-3': 3, 'PMOD-7': 3, 'PMOD-1': 2, 'TDI': 2, 'VCC3V3': 2, 'PMOD-8': 1, 'JA1': 1, 'JA4': 1})
+removed tracks: 78 Counter({'PMOD-7': 13, 'PMOD-2': 11, 'PMOD-8': 8, 'PMOD-3': 7, 'PMOD-10': 6, 'TDI': 6, 'PMOD-9': 5, 'PMOD-1': 5, 'TDO': 4, 'PMOD-4': 3, 'JA4': 3, 'JA9': 2, 'UART_FT_CTS#': 2, 'VCC3V3': 2, 'JA1': 1})
+added tracks: 70 Counter({'PMOD-7': 12, 'PMOD-10': 8, 'PMOD-8': 7, 'PMOD-9': 7, 'PMOD-2': 6, 'TDI': 5, 'JA1': 5, 'TDO': 4, 'PMOD-3': 4, 'UART_FT_CTS#': 3, 'PMOD-4': 3, 'PMOD-1': 2, 'JA9': 2, 'JA4': 2}) widths Counter({0.0762: 70})

@@ -1,0 +1,10 @@
+pcb pre_jtag.PcbDoc (e7c1957d, patched); calibration: 132 pads of 2X06 TOP rot 90, R0201 BOTTOM rot 0, R0201 BOTTOM rot 180, R0201 BOTTOM rot 270, R0201 TOP rot 0, R0201 TOP rot 180, R0201 TOP rot 90, max error 0.00010 mm
+outline east 68.5800 (2.7000 in); polygons {'L2_GND_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15], [0.25, 0.25]], 'L5_VCC3V3_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15], [0.25, 0.25]]}; pullback {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}}
+J1    (66.4000, 12.7000) rot  90 TOP    -> (65.1300, 12.7000) rot  90 TOP
+R26   (63.1501, 5.6500) rot   0 BOTTOM -> (62.0000, 5.6500) rot 270 BOTTOM
+R29   (63.1501, 8.4900) rot   0 BOTTOM -> (62.0000, 7.2700) rot 270 BOTTOM
+R32   (63.1501, 11.3300) rot   0 BOTTOM -> (61.9000, 10.2500) rot 270 BOTTOM
+R90   (63.1501, 14.1700) rot   0 BOTTOM -> (61.8200, 13.3500) rot  90 BOTTOM
+R93   (63.1501, 17.0100) rot   0 BOTTOM -> (61.7000, 17.6500) rot   0 BOTTOM
+J1 outer column x 66.4000, to the east edge 2.1800 (Rev 2: 2.18)
+wrote tools/route/rev4/j1/C/place/{base_moved.json, model.json, placement.json, comps_j1.json}

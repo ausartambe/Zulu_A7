@@ -1,0 +1,97 @@
+gate_j1 j1_only: FAIL
+PASS inputs            current 024ff3fc, pcb e7c1957d (patched), base_moved ed19f0bb, twin d53e7d97 (0+0 removed, 0+0 added), spots da112ab9; outline east 68.5800 (2.7000 in); comps_jtag == post-JTAG Components6 for 207 parts
+PASS placement         movers ['J1']; J1 (65.1300, 12.7000) r90 TOP; footprint model 12 pads max 0.00000 (placement.json agrees)
+PASS base_moved        only the movers' pads, the board width and the outline block differ from CURRENT; 12 moved pads; board {'w': 69.85, 'h': 25.4} -> {'w': 68.58, 'h': 25.4}
+PASS outline           east 68.5800; Board6 [[0.0, 0.0], [68.58, 0.0], [68.58, 25.4], [0.0, 25.4]]; region [[[-0.0, -0.0], [68.58, -0.0], [68.58, 25.4], [-0.0, 25.4]]]; Mech 1 edge tracks 4 free; polygons {'L2_GND_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]], 'L5_VCC3V3_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]]}; pullback {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}} (measured before {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}})
+PASS route_check       official CLI, edge 0.30 on the new outline: violations: 0 | open connections after the plan: 1 on 1 nets | PASS
+PASS widthcheck        width violations 0 of 0 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+FAIL judge             drc {'unmoved_base': 34, 'base_moved': 121, 'result': 121, 'new_vs_unmoved': 87, 'fixed_vs_unmoved': 0}; drc_new 87, emit problems 0, open 1, through-in-SMD 0, dup t/v 23/0 (current 23/0)
+       problem: open 1 ['PMOD-1']
+       problem: drc_new 87
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-4(PMOD-4)@63.860,11.430 | t JA9 Bottom Layer w0.076 (61.620,9.500)-(63.450,11.330)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-4(PMOD-4)@63.860,11.430 | t PMOD-9 Bottom Layer w0.076 (62.850,12.000)-(63.550,12.000)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-4(PMOD-4)@63.860,11.430 | t PMOD-9 Bottom Layer w0.076 (63.550,12.000)-(64.250,12.700)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-5(GND)@63.860,8.890 | t PMOD-3 Bottom Layer w0.076 (62.300,9.600)-(63.100,9.700)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-5(GND)@63.860,8.890 | t PMOD-4 Bottom Layer w0.076 (63.450,8.490)-(63.900,8.940)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-5(GND)@63.860,8.890 | t PMOD-4 Bottom Layer w0.076 (63.900,8.940)-(63.900,11.430)
+FAIL prune_stubs       42 tracks, 11 vias dead; open after prune: 5 {'PMOD-10': 1, 'PMOD-9': 1, 'PMOD-8': 1, 'PMOD-7': 1, 'PMOD-1': 1}; in process dead 42/11; result == judge result: True
+       problem: dead copper: 42 tracks 11 vias
+       problem: PMOD-9 Bottom Layer w0.076 (66.400,12.700)-(67.670,13.970)
+       problem: PMOD-4 Bottom Layer w0.076 (63.900,11.430)-(65.130,11.430)
+       problem: PMOD-10 Top Layer w0.076 (66.400,10.160)-(67.670,11.430)
+       problem: PMOD-8 L3-SIG w0.076 (66.400,15.240)-(67.670,16.510)
+       problem: PMOD-7 L3-SIG w0.076 (66.400,17.780)-(67.670,19.050)
+       problem: PMOD-3 L3-SIG w0.076 (64.410,13.970)-(65.130,13.970)
+       problem: PMOD-1 63.850,5.250 L4->L5- 0.30/0.15
+FAIL route_conn        open connections 1 on 1 nets | PMOD-1 1; in process 1 {'PMOD-1': 1}
+       problem: open PMOD-1 1
+PASS route_check_0.40  in process, edge 0.40 on the new outline, SDRAM rules on 55 derived SDRAM nets, 15 X3 keep-outs as obstacles: violations: 0 | open connections after the plan: 1 on 1 nets | PASS
+FAIL drc_sdram         exact DRC (edge 0.30 on each model's own outline) with SDRAM rules: current 34, result 121, new 87, fixed 0
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-4(PMOD-4)@63.860,11.430 | t JA9 Bottom Layer w0.076 (61.620,9.500)-(63.450,11.330)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-4(PMOD-4)@63.860,11.430 | t PMOD-9 Bottom Layer w0.076 (62.850,12.000)-(63.550,12.000)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-4(PMOD-4)@63.860,11.430 | t PMOD-9 Bottom Layer w0.076 (63.550,12.000)-(64.250,12.700)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-5(GND)@63.860,8.890 | t PMOD-3 Bottom Layer w0.076 (62.300,9.600)-(63.100,9.700)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-5(GND)@63.860,8.890 | t PMOD-4 Bottom Layer w0.076 (63.450,8.490)-(63.900,8.940)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-5(GND)@63.860,8.890 | t PMOD-4 Bottom Layer w0.076 (63.900,8.940)-(63.900,11.430)
+       problem: clearance Bottom Layer -0.0381 < 0.090: p J1-6(VCC3V3)@63.860,6.350 | t PMOD-1 Bottom Layer w0.076 (63.450,5.650)-(63.850,5.250)
+       problem: clearance Bottom Layer -0.1000 < 0.090: p J1-2(PMOD-2)@63.860,16.510 | t VCC3V3 Bottom Layer w0.200 (63.440,16.580)-(63.450,17.010)
+PASS ownership         removed 0 tracks + 0 vias, added 0 tracks + 0 vias on 0 nets [] in 0 added cluster(s)
+PASS sdram             55 SDRAM nets: 529 tracks / 112 vias, identical to CURRENT: True
+PASS pmod              net copper length change (mm): none
+PASS via_types         new vias by type {}
+PASS edge_new          new / moved copper to the new outline: min 1.2402 (rule 0.40)
+PASS edge_all          every copper object to the new east edge x 68.5800: min 0.8719 (rule 0.40; CURRENT to its edge 1.2402); J1 pad copper to the east edge 1.2402; per edge {'west': 0.3899, 'south': 0.2619, 'east': 0.8719, 'north': 0.2619}; outside the outline 0
+FAIL copper_margin     72 moved-pad layers / new items, min gap to other nets -0.175 (rule 0.09, aim 0.10): 85 below rule, 0 below aim
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [Top Layer]', -0.175, 'VCC3V3 63.440,16.580 Top>Bot 0.35/0.20 on Top Layer', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [Top Layer]', 0.0561, 'TDI 62.850,15.350 Top>Bot 0.35/0.20 on Top Layer', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [L2-GND]', -0.175, 'VCC3V3 63.440,16.580 Top>Bot 0.35/0.20 on L2-GND', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [L2-GND]', 0.0561, 'TDI 62.850,15.350 Top>Bot 0.35/0.20 on L2-GND', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [L3-SIG]', -0.175, 'VCC3V3 63.440,16.580 Top>Bot 0.35/0.20 on L3-SIG', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [L3-SIG]', -0.0381, 'PMOD-7 L3-SIG w0.076 (63.100,15.900)-(63.100,17.200) on L3-SIG', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [L3-SIG]', -0.0381, 'PMOD-7 L3-SIG w0.076 (63.100,15.900)-(63.160,15.600) on L3-SIG', 0.09)
+       problem: ('J1-2(PMOD-2)@63.860,16.510 [L3-SIG]', -0.0381, 'PMOD-7 L3-SIG w0.076 (63.100,17.200)-(63.680,17.780) on L3-SIG', 0.09)
+FAIL hole_hole         0 new vias + 12 moved TH holes: min hole gap on a shared layer -0.1822 (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)
+       problem: ('J1-2(PMOD-2)@63.860,16.510', 'VCC3V3 63.440,16.580 Top>Bot 0.35/0.20', -0.1822)
+       problem: ('J1-3(PMOD-3)@63.860,13.970', 'VCC3V3 63.440,13.740 Top>Bot 0.35/0.20', -0.1291)
+PASS through_over_smd  through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0
+PASS via_in_smd_new    microvia-in-SMD-pad pairs: current 138, result 138, new 0 (0 not fully inside the pad)
+FAIL hand_gap          J1 copper (square pin 1, octagons) to SMD pad copper: Top min (2.3203, 'J1-1', 'R4-5') (Rev 2 3.5903), Bottom min (0.0, 'J1-2', 'R93-1') (Rev 2 0.5902); < 0.50: 10
+       problem: (0.0, 'J1-2', 'R93-1', 'Bottom Layer', 'UART_FT_CTS#')
+       problem: (0.0, 'J1-2', 'R93-2', 'Bottom Layer', 'VCC3V3')
+       problem: (0.0, 'J1-3', 'R90-1', 'Bottom Layer', 'TDI')
+       problem: (0.0, 'J1-3', 'R90-2', 'Bottom Layer', 'VCC3V3')
+       problem: (0.0, 'J1-4', 'R32-1', 'Bottom Layer', 'PMOD-9')
+       problem: (0.0, 'J1-4', 'R32-2', 'Bottom Layer', 'JA9')
+       problem: (0.0, 'J1-5', 'R29-1', 'Bottom Layer', 'JA4')
+       problem: (0.0, 'J1-5', 'R29-2', 'Bottom Layer', 'PMOD-4')
+       warning: (2.3203, 'J1-1', 'R4-5', 'Top Layer', 'TMS', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-1', 'R4-6', 'Top Layer', 'TCK', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-1', 'R4-7', 'Top Layer', 'FPGA-DONE', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-2', 'R4-2', 'Top Layer', 'DONE', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3203, 'J1-2', 'R4-3', 'Top Layer', 'TDI', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3228, 'J1-1', 'R4-4', 'Top Layer', 'TDO', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.3611, 'J1-2', 'R4-1', 'Top Layer', 'PROG#', 'below the Rev 2 Top minimum 3.5903')
+       warning: (2.39, 'J1-2', 'R4-4', 'Top Layer', 'TDO', 'below the Rev 2 Top minimum 3.5903')
+PASS g_ring            through vias with the land edge < 0.63 from X3 G1/G2: 0 (current 0)
+PASS keepouts          X3 Top keep-outs: Top copper overlapping one 0 (current 0), new 0; new / moved copper within 0.09: 0
+PASS usb               hash 8e4660cf3c4d702dc00fb57ce9212718 (current 8e4660cf3c4d702dc00fb57ce9212718), P 12.1863 N 12.1863, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0
+PASS lasers            lasers 1334 -> 1334 (mark_microvias --expect 1334); Top-L2 361 -> 361, L2-L3 319 -> 319, L4-L5 320 -> 320, L5-Bot 334 -> 334; buried 409 -> 409, through 327 -> 327; vias 2070 -> 2070
+PASS octilinear        0 added tracks: off 0/45/90 0 (0 exempted), junctions of added tracks 0, under 90 deg 0; added tracks < 0.06 mm 0
+FAIL planeweb          pour model on each model's own outline: L2 main 1440.57 -> 1409.76 mm2, L5 main 1414.57 -> 1383.16 mm2 (raw); off-main objects 0 -> 4
+       problem: L5-VCC3V3 raw: 2 plane-net objects off the main pour (current 0): [('v', 63.44, 16.58, 0), ('v', 63.44, 13.74, 0)]
+       problem: L5-VCC3V3 open0.125: 2 plane-net objects off the main pour (current 0): [('v', 63.44, 16.58, 0), ('v', 63.44, 13.74, 0)]
+WARN relief            thermal spokes (model, 0.15 / gap 0.20): J1-5 4->3, J1-11 4->4, J1-6 4->3, J1-12 4->4, JP3-3 4->4, JP4-3 4->4; other TH plane pads losing spokes 0
+       warning: J1-5: 3 of 4 spokes on L2-GND (model): [('-x', 'JA4 62.450,9.100 Top>Bot 0.35/0.20', -0.0828)]
+       warning: J1-6: 3 of 4 spokes on L5-VCC3V3 (model): [('-y', 'PMOD-1 63.850,5.250 L4->L5- 0.30/0.15', -0.305)]
+FAIL body_check        findings 23 (current 18): new or worse 5 (5 overlaps), gone 0
+       problem: Bottom body_pad R29 J1 5 -0.530
+       problem: Bottom body_pad R32 J1 4 -0.530
+       problem: Bottom body_pad R90 J1 3 -0.530
+       problem: Bottom body_pad R93 J1 2 -0.530
+       problem: Bottom body_pad R26 J1 6 -0.390
+PASS comp_clearance    movers' bodies below Altium Component Clearance (0.254, X2 0.05), new: 0; nearest {'J1': [(2.49, 'R4', 0.254)]}
+FAIL sliver            webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0; moved pad openings 24
+       problem: a moved pad's mask opening merges with another net's opening (no dam): [('J1-2', ('R93-1', 'UART_FT_CTS#')), ('J1-2', ('R93-2', 'VCC3V3')), ('J1-3', ('R90-1', 'TDI')), ('J1-3', ('R90-2', 'VCC3V3')), ('J1-4', ('R32-1', 'PMOD-9')), ('J1-4', ('R32-2', 'JA9')), ('J1-5', ('R29-1', 'JA4')), ('J1-5', ('R29-2', 'PMOD-4')), ('J1-6', ('R26-1', 'JA1')), ('J1-6', ('R26-2', 'PMOD-1'))]
+PASS outside           bodies nearest the east edge [(0.91, 'Top', 'J1'), (5.13, 'Bottom', 'R26')]; J1 Mechanical 7 east x 67.7716; overlay ink east-most [(62.33, 'arc J1 layer 33')]; polygons east 68.33 (edge 68.5800)
+PASS silk              findings copper 0->0, opening 20->20; title 'ZULU A7' at (40.30, 3.77) box [40.21, 3.68, 49.0567, 5.16] worst copper (0.394, "text 'C19'@(38.303,2.411)") opening (0.394, "text 'C19'@(38.303,2.411)"); rev 'REV 2.7' at (49.00, 15.20) h 1.00 / 0.15 mirrored box [42.2583, 15.125, 49.075, 16.275] worst copper (0.375, 'copper R134-2') opening (0.325, 'opening R134-2'), to J1 13.8452; J1 dot at [62.13, 19.05] worst copper (0.5902, 'copper J1-1') opening (0.5402, 'opening J1-1')
+PASS mating            mating_gate judge on the KiCad dump with the JTAG + J1-step movers and the outline [68.58, 25.4]: fails 0, warns 0; J1 side Top, fit residual 0.0, mates up (+Z, out of the top side); J1 outer column to the east edge 2.1800 (Rev 2 2.18); J1 body east x 67.6700 (0.9100 inside)

@@ -1,0 +1,3943 @@
+{
+ "tag": "C_v6",
+ "base_moved": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\C\\place\\base_moved.json",
+ "twin": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\C\\plan.json",
+ "spots": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\C\\spots.json",
+ "placement": {
+  "current": {
+   "J1": {
+    "x": 66.4,
+    "y": 12.7,
+    "rot": 90.0,
+    "layer": "TOP"
+   },
+   "R26": {
+    "x": 63.15007,
+    "y": 5.65,
+    "rot": 0.0,
+    "layer": "BOTTOM"
+   },
+   "R29": {
+    "x": 63.15007,
+    "y": 8.49,
+    "rot": 0.0,
+    "layer": "BOTTOM"
+   },
+   "R32": {
+    "x": 63.15007,
+    "y": 11.33,
+    "rot": 0.0,
+    "layer": "BOTTOM"
+   },
+   "R90": {
+    "x": 63.15007,
+    "y": 14.17,
+    "rot": 0.0,
+    "layer": "BOTTOM"
+   },
+   "R93": {
+    "x": 63.15007,
+    "y": 17.01,
+    "rot": 0.0,
+    "layer": "BOTTOM"
+   }
+  },
+  "new": {
+   "J1": {
+    "x": 65.13,
+    "y": 12.7,
+    "rot": 90.0,
+    "layer": "TOP",
+    "err": 0.0
+   },
+   "R26": {
+    "x": 62.0,
+    "y": 5.65,
+    "rot": 270.0,
+    "layer": "BOTTOM",
+    "err": 0.0
+   },
+   "R29": {
+    "x": 62.0,
+    "y": 7.27,
+    "rot": 270.0,
+    "layer": "BOTTOM",
+    "err": 0.0
+   },
+   "R32": {
+    "x": 61.9,
+    "y": 10.25,
+    "rot": 270.0,
+    "layer": "BOTTOM",
+    "err": 0.0
+   },
+   "R90": {
+    "x": 61.82,
+    "y": 13.35,
+    "rot": 90.0,
+    "layer": "BOTTOM",
+    "err": 0.0
+   },
+   "R93": {
+    "x": 61.7,
+    "y": 17.65,
+    "rot": 0.0,
+    "layer": "BOTTOM",
+    "err": 0.0
+   }
+  },
+  "movers": [
+   "J1",
+   "R26",
+   "R29",
+   "R32",
+   "R90",
+   "R93"
+  ],
+  "j1_delta": [
+   -1.27,
+   0.0
+  ],
+  "calibration": {
+   "pads_checked": 132,
+   "max_err_mm": 0.0001,
+   "by_pattern_side_rot": {
+    "2X06 TOP rot 90": {
+     "pads": 12,
+     "max_err": 0.0,
+     "parts": [
+      "J1"
+     ]
+    },
+    "R0201 BOTTOM rot 0": {
+     "pads": 90,
+     "max_err": 0.0001,
+     "parts": [
+      "R10",
+      "R101",
+      "R11",
+      "R115",
+      "R117",
+      "R119",
+      "R12",
+      "R120",
+      "R122",
+      "R126",
+      "R128",
+      "R13",
+      "R133",
+      "R134",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R19",
+      "R2",
+      "R20",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R5",
+      "R6",
+      "R7",
+      "R90",
+      "R91",
+      "R92",
+      "R93",
+      "R94",
+      "R96",
+      "R97",
+      "R98",
+      "R99"
+     ]
+    },
+    "R0201 BOTTOM rot 180": {
+     "pads": 6,
+     "max_err": 0.0001,
+     "parts": [
+      "R113",
+      "R114",
+      "R123"
+     ]
+    },
+    "R0201 BOTTOM rot 270": {
+     "pads": 10,
+     "max_err": 0.0001,
+     "parts": [
+      "R116",
+      "R118",
+      "R121",
+      "R124",
+      "R125"
+     ]
+    },
+    "R0201 TOP rot 0": {
+     "pads": 8,
+     "max_err": 0.0001,
+     "parts": [
+      "R127",
+      "R129",
+      "R130",
+      "R131"
+     ]
+    },
+    "R0201 TOP rot 180": {
+     "pads": 2,
+     "max_err": 0.0001,
+     "parts": [
+      "R132"
+     ]
+    },
+    "R0201 TOP rot 90": {
+     "pads": 4,
+     "max_err": 0.0001,
+     "parts": [
+      "R135",
+      "R136"
+     ]
+    }
+   }
+  },
+  "placement_json": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_4\\tools\\route\\rev4\\j1\\C\\place\\placement.json"
+ },
+ "verdict": "PASS",
+ "checks": {
+  "inputs": {
+   "status": "PASS",
+   "summary": "current 024ff3fc, pcb e7c1957d (patched), base_moved eb5dc131, twin 4475c6fa (53+9 removed, 51+6 added), spots b6723b5a; outline east 68.5800 (2.7000 in); comps_jtag == post-JTAG Components6 for 207 parts",
+   "md5": {
+    "current_model": "024ff3fce62585df47be5ccb7775f362",
+    "pcb": "e7c1957dae58028baa9ffde699cb468b",
+    "base_moved": "eb5dc13165dd71babcabf3a833062592",
+    "twin": "4475c6fa26d30a079132f5f4e7ba514f",
+    "spots": "b6723b5ae542d948afef513d2f4807cf",
+    "jtag_placement": "fd9b01dc111b01d5abbaa062b7436d76",
+    "jtag_comps": "9542bd0aa4309ef294f6e927262d8519"
+   },
+   "problems": [],
+   "pcb": "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/j1/scratch/pre_jtag.PcbDoc",
+   "pcb_mode": "patched"
+  },
+  "placement": {
+   "status": "PASS",
+   "summary": "movers ['J1', 'R26', 'R29', 'R32', 'R90', 'R93']; J1 (65.1300, 12.7000) r90 TOP, R26 (62.0000, 5.6500) r270 BOTTOM, R29 (62.0000, 7.2700) r270 BOTTOM, R32 (61.9000, 10.2500) r270 BOTTOM, R90 (61.8200, 13.3500) r90 BOTTOM, R93 (61.7000, 17.6500) r0 BOTTOM; footprint model 132 pads max 0.00010 (placement.json agrees)",
+   "problems": [],
+   "warnings": []
+  },
+  "base_moved": {
+   "status": "PASS",
+   "summary": "only the movers' pads, the board width and the outline block differ from CURRENT; 22 moved pads; board {'w': 69.85, 'h': 25.4} -> {'w': 68.58, 'h': 25.4}",
+   "problems": [],
+   "moved_pads": [
+    "J1-1",
+    "J1-10",
+    "J1-11",
+    "J1-12",
+    "J1-2",
+    "J1-3",
+    "J1-4",
+    "J1-5",
+    "J1-6",
+    "J1-7",
+    "J1-8",
+    "J1-9",
+    "R26-1",
+    "R26-2",
+    "R29-1",
+    "R29-2",
+    "R32-1",
+    "R32-2",
+    "R90-1",
+    "R90-2",
+    "R93-1",
+    "R93-2"
+   ],
+   "counts": [
+    902,
+    5733,
+    2070
+   ]
+  },
+  "outline": {
+   "status": "PASS",
+   "summary": "east 68.5800; Board6 [[0.0, 0.0], [68.58, 0.0], [68.58, 25.4], [0.0, 25.4]]; region [[[-0.0, -0.0], [68.58, -0.0], [68.58, 25.4], [-0.0, 25.4]]]; Mech 1 edge tracks 4 free; polygons {'L2_GND_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]], 'L5_VCC3V3_PLANE': [[0.25, 0.25], [68.33, 0.25], [68.33, 25.15], [0.25, 25.15]]}; pullback {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}} (measured before {'L2_GND_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}, 'L5_VCC3V3_PLANE': {'W': 0.25, 'S': 0.25, 'E': 0.25, 'N': 0.25}})",
+   "problems": [],
+   "expected": {
+    "east_old": 69.85,
+    "east": 68.58,
+    "h": 25.4,
+    "board6": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      68.58,
+      0.0
+     ],
+     [
+      68.58,
+      25.4
+     ],
+     [
+      0.0,
+      25.4
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "board_regions": [
+     {
+      "name": "Layer Stack Region 1",
+      "cutout": "TRUE",
+      "points": [
+       [
+        -0.0,
+        -0.0
+       ],
+       [
+        68.58,
+        -0.0
+       ],
+       [
+        68.58,
+        25.4
+       ],
+       [
+        -0.0,
+        25.4
+       ]
+      ]
+     }
+    ],
+    "mech1_tracks": [
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       0.0,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       25.4,
+       68.58,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       68.58,
+       0.0,
+       68.58,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       68.58,
+       0.0,
+       0.1
+      ]
+     }
+    ],
+    "polygons": {
+     "L2_GND_PLANE": {
+      "layer": "MID3",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        68.33,
+        0.25
+       ],
+       [
+        68.33,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ]
+     },
+     "L5_VCC3V3_PLANE": {
+      "layer": "MID4",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        68.33,
+        0.25
+       ],
+       [
+        68.33,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ]
+     }
+    },
+    "plane_pullback_old": {
+     "L2_GND_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     },
+     "L5_VCC3V3_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     }
+    },
+    "plane_pullback": {
+     "L2_GND_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     },
+     "L5_VCC3V3_PLANE": {
+      "W": 0.25,
+      "S": 0.25,
+      "E": 0.25,
+      "N": 0.25
+     }
+    }
+   },
+   "native_before": {
+    "board6": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      69.85,
+      0.0
+     ],
+     [
+      69.85,
+      25.4
+     ],
+     [
+      0.0,
+      25.4
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "board6_kinds": [
+     0
+    ],
+    "board_regions": [
+     {
+      "name": "Layer Stack Region 1",
+      "cutout": "TRUE",
+      "points": [
+       [
+        -0.0,
+        -0.0
+       ],
+       [
+        69.85,
+        -0.0
+       ],
+       [
+        69.85,
+        25.4
+       ],
+       [
+        -0.0,
+        25.4
+       ]
+      ]
+     }
+    ],
+    "mech1_tracks": [
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       0.0,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       25.4,
+       69.85,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       69.85,
+       0.0,
+       69.85,
+       25.4,
+       0.1
+      ]
+     },
+     {
+      "free": true,
+      "geom": [
+       0.0,
+       0.0,
+       69.85,
+       0.0,
+       0.1
+      ]
+     }
+    ],
+    "polygons": {
+     "L2_GND_PLANE": {
+      "layer": "MID3",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        69.6,
+        0.25
+       ],
+       [
+        69.6,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ],
+      "kinds": [
+       0
+      ]
+     },
+     "L5_VCC3V3_PLANE": {
+      "layer": "MID4",
+      "vertices": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        69.6,
+        0.25
+       ],
+       [
+        69.6,
+        25.15
+       ],
+       [
+        0.25,
+        25.15
+       ],
+       [
+        0.25,
+        0.25
+       ]
+      ],
+      "kinds": [
+       0
+      ]
+     }
+    }
+   }
+  },
+  "route_check": {
+   "status": "PASS",
+   "summary": "official CLI, edge 0.30 on the new outline: violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "rc": 0
+  },
+  "widthcheck": {
+   "status": "PASS",
+   "summary": "width violations 0 of 51 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}",
+   "rc": 0,
+   "violations": 0
+  },
+  "judge": {
+   "status": "PASS",
+   "summary": "drc {'unmoved_base': 34, 'base_moved': 111, 'result': 34, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)",
+   "problems": [],
+   "drc_new": [],
+   "emit_problems": [],
+   "uvia_in_smd_pad_new": [],
+   "counts": {
+    "tracks_added": 51,
+    "tracks_removed": 53,
+    "vias_added": 6,
+    "vias_removed": 9,
+    "tracks_readded_identical": 0,
+    "vias_readded_identical": 0,
+    "vias_added_by_type": {
+     "laser L4-L5": 2,
+     "laser L5-Bottom": 2,
+     "buried L3-L4": 1,
+     "through": 1
+    },
+    "vias_removed_by_type": {
+     "laser L4-L5": 2,
+     "laser L5-Bottom": 2,
+     "buried L3-L4": 1,
+     "through": 4
+    },
+    "net_via_change_by_type": {
+     "buried L3-L4": 0,
+     "laser L4-L5": 0,
+     "laser L5-Bottom": 0,
+     "through": -3
+    },
+    "added_track_mm": 86.69,
+    "removed_track_mm": 82.6,
+    "added_track_mm_excl_readded": 86.69,
+    "board_tracks": 5731,
+    "board_vias": 2067,
+    "board_vias_unmoved": 2070,
+    "board_tracks_unmoved": 5733,
+    "board_via_types": {
+     "buried L3-L4": 409,
+     "laser L2-L3": 319,
+     "laser Top-L2": 361,
+     "laser L5-Bottom": 334,
+     "laser L4-L5": 320,
+     "through": 324
+    },
+    "unmoved_via_types": {
+     "buried L3-L4": 409,
+     "laser L4-L5": 320,
+     "laser L5-Bottom": 334,
+     "laser L2-L3": 319,
+     "laser Top-L2": 361,
+     "through": 327
+    }
+   }
+  },
+  "prune_stubs": {
+   "status": "PASS",
+   "summary": "0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True",
+   "problems": []
+  },
+  "route_conn": {
+   "status": "PASS",
+   "summary": "open connections 0 on 0 nets; in process 0 {}",
+   "open": 0,
+   "problems": []
+  },
+  "route_check_0.40": {
+   "status": "PASS",
+   "summary": "in process, edge 0.40 on the new outline, SDRAM rules on 55 derived SDRAM nets, 15 X3 keep-outs as obstacles: violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "problems": []
+  },
+  "drc_sdram": {
+   "status": "PASS",
+   "summary": "exact DRC (edge 0.30 on each model's own outline) with SDRAM rules: current 34, result 34, new 0, fixed 0",
+   "problems": [],
+   "new": []
+  },
+  "ownership": {
+   "status": "PASS",
+   "summary": "removed 53 tracks + 9 vias, added 51 tracks + 6 vias on 15 nets ['JA1', 'JA4', 'JA9', 'PMOD-1', 'PMOD-10', 'PMOD-2', 'PMOD-3', 'PMOD-4', 'PMOD-7', 'PMOD-8', 'PMOD-9', 'TDI', 'TDO', 'UART_FT_CTS#', 'VCC3V3'] in 19 added cluster(s)",
+   "problems": [],
+   "warnings": [],
+   "clusters": [
+    {
+     "net": "PMOD-1",
+     "items": 6,
+     "pads": [
+      "J1-1",
+      "R26-2"
+     ],
+     "plane": false,
+     "existing_copper_touched": []
+    },
+    {
+     "net": "JA1",
+     "items": 2,
+     "pads": [
+      "R26-1"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "JA1 61.350,6.200 Top>Bot 0.35/0.20"
+     ]
+    },
+    {
+     "net": "PMOD-4",
+     "items": 3,
+     "pads": [
+      "R29-2"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-4 Bottom Layer w0.076 (63.900,11.430)-(65.130,11.430)"
+     ]
+    },
+    {
+     "net": "JA4",
+     "items": 2,
+     "pads": [
+      "R29-1"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "JA4 62.450,9.100 Top>Bot 0.35/0.20"
+     ]
+    },
+    {
+     "net": "PMOD-9",
+     "items": 1,
+     "pads": [
+      "J1-9"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-9 Bottom Layer w0.076 (64.250,12.700)-(66.400,12.700)"
+     ]
+    },
+    {
+     "net": "PMOD-9",
+     "items": 4,
+     "pads": [
+      "R32-1"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-9 Bottom Layer w0.076 (64.250,12.700)-(66.400,12.700)"
+     ]
+    },
+    {
+     "net": "JA9",
+     "items": 2,
+     "pads": [
+      "R32-2"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "JA9 Bottom Layer w0.076 (57.500,9.500)-(61.620,9.500)"
+     ]
+    },
+    {
+     "net": "PMOD-3",
+     "items": 6,
+     "pads": [
+      "J1-3"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-3 Bottom Layer w0.076 (61.950,9.040)-(62.300,9.600)"
+     ]
+    },
+    {
+     "net": "PMOD-8",
+     "items": 1,
+     "pads": [
+      "J1-8"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(66.400,15.240)"
+     ]
+    },
+    {
+     "net": "PMOD-8",
+     "items": 3,
+     "pads": [],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20",
+      "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(66.400,15.240)"
+     ]
+    },
+    {
+     "net": "PMOD-7",
+     "items": 1,
+     "pads": [
+      "J1-7"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(66.400,17.780)"
+     ]
+    },
+    {
+     "net": "PMOD-7",
+     "items": 3,
+     "pads": [],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300)",
+      "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(66.400,17.780)"
+     ]
+    },
+    {
+     "net": "PMOD-2",
+     "items": 3,
+     "pads": [],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-2 L4-SIG w0.076 (61.960,11.210)-(62.400,11.650)",
+      "PMOD-2 L4-SIG w0.076 (63.600,15.400)-(64.710,16.510)"
+     ]
+    },
+    {
+     "net": "PMOD-10",
+     "items": 1,
+     "pads": [
+      "J1-10"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-10 Top Layer w0.076 (63.540,10.160)-(66.400,10.160)"
+     ]
+    },
+    {
+     "net": "PMOD-10",
+     "items": 4,
+     "pads": [],
+     "plane": false,
+     "existing_copper_touched": [
+      "PMOD-10 59.600,14.600 Top>L2- 0.30/0.15",
+      "PMOD-10 Top Layer w0.076 (63.540,10.160)-(66.400,10.160)"
+     ]
+    },
+    {
+     "net": "TDI",
+     "items": 8,
+     "pads": [
+      "R90-1"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "TDI 60.800,17.400 L2->L3- 0.30/0.15",
+      "TDI L4-SIG w0.076 (61.760,3.720)-(61.760,11.710)"
+     ]
+    },
+    {
+     "net": "TDO",
+     "items": 3,
+     "pads": [],
+     "plane": false,
+     "existing_copper_touched": [
+      "TDO L3-SIG w0.076 (55.350,2.600)-(63.180,2.600)",
+      "TDO L3-SIG w0.076 (61.700,8.800)-(61.700,11.400)"
+     ]
+    },
+    {
+     "net": "UART_FT_CTS#",
+     "items": 1,
+     "pads": [
+      "R93-1"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "UART_FT_CTS# 61.100,17.350 L5->Bot 0.30/0.15"
+     ]
+    },
+    {
+     "net": "VCC3V3",
+     "items": 3,
+     "pads": [
+      "R90-2",
+      "R93-2"
+     ],
+     "plane": false,
+     "existing_copper_touched": [
+      "VCC3V3 61.820,17.000 Top>Bot 0.35/0.20",
+      "VCC3V3 Bottom Layer w0.200 (61.400,17.010)-(61.820,17.000)"
+     ]
+    }
+   ],
+   "removed": [
+    "PMOD-9 Bottom Layer w0.076 (66.400,12.700)-(67.670,13.970)",
+    "PMOD-9 Bottom Layer w0.076 (63.550,12.000)-(64.250,12.700)",
+    "PMOD-9 Bottom Layer w0.076 (62.850,12.000)-(63.550,12.000)",
+    "PMOD-9 Bottom Layer w0.076 (62.850,11.330)-(62.850,12.000)",
+    "PMOD-4 Bottom Layer w0.076 (63.900,8.940)-(63.900,11.430)",
+    "PMOD-4 Bottom Layer w0.076 (63.450,8.490)-(63.900,8.940)",
+    "PMOD-3 Bottom Layer w0.076 (62.300,9.600)-(63.100,9.700)",
+    "PMOD-1 Bottom Layer w0.076 (63.450,5.650)-(63.850,5.250)",
+    "UART_FT_CTS# Bottom Layer w0.076 (62.510,17.350)-(62.850,17.010)",
+    "UART_FT_CTS# Bottom Layer w0.076 (61.100,17.350)-(62.510,17.350)",
+    "TDI Bottom Layer w0.076 (62.850,15.350)-(62.850,14.170)",
+    "TDI Bottom Layer w0.076 (62.850,12.800)-(62.850,14.170)",
+    "TDI Bottom Layer w0.076 (62.750,12.700)-(62.850,12.800)",
+    "JA9 Bottom Layer w0.076 (61.620,9.500)-(63.450,11.330)",
+    "JA4 Bottom Layer w0.076 (62.850,8.490)-(62.850,8.700)",
+    "JA4 Bottom Layer w0.076 (62.450,9.100)-(62.850,8.700)",
+    "JA1 Bottom Layer w0.076 (61.350,6.200)-(62.850,5.650)",
+    "VCC3V3 Bottom Layer w0.200 (63.440,16.580)-(63.450,17.010)",
+    "VCC3V3 Bottom Layer w0.200 (63.440,13.740)-(63.450,14.170)",
+    "PMOD-10 Top Layer w0.076 (66.400,10.160)-(67.670,11.430)",
+    "PMOD-10 Top Layer w0.076 (63.100,10.600)-(63.540,10.160)",
+    "PMOD-10 Top Layer w0.076 (63.100,10.600)-(63.100,14.400)",
+    "PMOD-10 Top Layer w0.076 (62.900,14.600)-(63.100,14.400)",
+    "PMOD-10 Top Layer w0.076 (59.600,14.600)-(62.900,14.600)",
+    "PMOD-8 L3-SIG w0.076 (66.400,15.240)-(67.670,16.510)",
+    "PMOD-8 L3-SIG w0.076 (63.755,14.900)-(64.095,15.240)",
+    "PMOD-8 L3-SIG w0.076 (63.755,11.555)-(63.755,14.900)",
+    "PMOD-8 L3-SIG w0.076 (63.200,11.000)-(63.755,11.555)",
+    "PMOD-8 L3-SIG w0.076 (62.300,11.000)-(63.200,11.000)",
+    "PMOD-7 L3-SIG w0.076 (66.400,17.780)-(67.670,19.050)",
+    "PMOD-7 L3-SIG w0.076 (63.100,17.200)-(63.680,17.780)",
+    "PMOD-7 L3-SIG w0.076 (63.100,15.900)-(63.100,17.200)",
+    "PMOD-7 L3-SIG w0.076 (63.100,15.900)-(63.160,15.600)",
+    "PMOD-7 L3-SIG w0.076 (63.160,14.500)-(63.160,15.600)",
+    "PMOD-7 L3-SIG w0.076 (62.550,13.890)-(63.160,14.500)",
+    "PMOD-7 L3-SIG w0.076 (61.960,13.300)-(62.550,13.890)",
+    "PMOD-3 L3-SIG w0.076 (64.410,13.970)-(65.130,13.970)",
+    "PMOD-3 L3-SIG w0.076 (63.940,13.500)-(64.410,13.970)",
+    "PMOD-3 L3-SIG w0.076 (63.940,10.540)-(63.940,13.500)",
+    "PMOD-3 L3-SIG w0.076 (63.100,9.700)-(63.940,10.540)",
+    "TDO L3-SIG w0.076 (61.700,8.800)-(64.300,3.720)",
+    "TDO L3-SIG w0.076 (63.180,2.600)-(64.300,3.720)",
+    "TDI L3-SIG w0.076 (60.800,17.400)-(62.850,15.350)",
+    "PMOD-2 L4-SIG w0.076 (64.710,16.510)-(65.130,16.510)",
+    "PMOD-2 L4-SIG w0.076 (63.100,14.900)-(63.600,15.400)",
+    "PMOD-2 L4-SIG w0.076 (63.100,11.800)-(63.100,14.900)",
+    "PMOD-2 L4-SIG w0.076 (62.950,11.650)-(63.100,11.800)",
+    "PMOD-2 L4-SIG w0.076 (62.400,11.650)-(62.950,11.650)",
+    "PMOD-1 L4-SIG w0.076 (65.130,19.050)-(66.400,17.780)",
+    "PMOD-1 L4-SIG w0.076 (66.400,4.950)-(66.400,17.780)",
+    "PMOD-1 L4-SIG w0.076 (64.150,4.950)-(66.400,4.950)",
+    "PMOD-1 L4-SIG w0.076 (63.850,5.250)-(64.150,4.950)",
+    "TDI L4-SIG w0.076 (61.760,11.710)-(62.750,12.700)",
+    "PMOD-3 63.100,9.700 L3->L4- 0.27/0.15",
+    "PMOD-3 63.100,9.700 L4->L5- 0.30/0.15",
+    "PMOD-3 63.100,9.700 L5->Bot 0.30/0.15",
+    "PMOD-1 63.850,5.250 L4->L5- 0.30/0.15",
+    "PMOD-1 63.850,5.250 L5->Bot 0.30/0.15",
+    "TDI 62.850,15.350 Top>Bot 0.35/0.20",
+    "TDI 62.750,12.700 Top>Bot 0.35/0.20",
+    "VCC3V3 63.440,16.580 Top>Bot 0.35/0.20",
+    "VCC3V3 63.440,13.740 Top>Bot 0.35/0.20"
+   ],
+   "added": [
+    "PMOD-1 L4-SIG w0.076 (63.860,19.050)-(65.130,17.780)",
+    "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950)",
+    "PMOD-1 L4-SIG w0.076 (65.130,4.950)-(62.400,4.950)",
+    "PMOD-1 Bottom Layer w0.076 (62.400,4.950)-(62.000,5.350)",
+    "JA1 Bottom Layer w0.076 (61.350,6.200)-(61.750,6.200)",
+    "JA1 Bottom Layer w0.076 (61.750,6.200)-(62.000,5.950)",
+    "PMOD-4 Bottom Layer w0.076 (65.130,11.430)-(65.130,7.620)",
+    "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620)",
+    "PMOD-4 Bottom Layer w0.076 (62.650,7.620)-(62.000,6.970)",
+    "JA4 Bottom Layer w0.076 (62.450,9.100)-(62.450,8.020)",
+    "JA4 Bottom Layer w0.076 (62.450,8.020)-(62.000,7.570)",
+    "PMOD-9 Bottom Layer w0.076 (66.400,12.700)-(66.400,13.970)",
+    "PMOD-9 Bottom Layer w0.076 (64.250,12.700)-(62.700,12.700)",
+    "PMOD-9 Bottom Layer w0.076 (62.700,12.700)-(62.700,10.750)",
+    "PMOD-9 Bottom Layer w0.076 (62.700,10.750)-(62.500,10.550)",
+    "PMOD-9 Bottom Layer w0.076 (62.500,10.550)-(61.900,10.550)",
+    "JA9 Bottom Layer w0.076 (61.620,9.500)-(61.620,9.670)",
+    "JA9 Bottom Layer w0.076 (61.620,9.670)-(61.900,9.950)",
+    "PMOD-3 L3-SIG w0.076 (63.860,13.970)-(62.700,13.970)",
+    "PMOD-3 L3-SIG w0.076 (62.700,13.970)-(62.700,10.000)",
+    "PMOD-3 L3-SIG w0.076 (62.700,10.000)-(62.300,9.600)",
+    "PMOD-8 L3-SIG w0.076 (66.400,15.240)-(66.400,16.510)",
+    "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(62.400,15.240)",
+    "PMOD-8 L3-SIG w0.076 (62.400,15.240)-(62.400,11.100)",
+    "PMOD-8 L3-SIG w0.076 (62.400,11.100)-(62.300,11.000)",
+    "PMOD-7 L3-SIG w0.076 (66.400,17.780)-(66.400,19.050)",
+    "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(62.170,17.780)",
+    "PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510)",
+    "PMOD-7 L3-SIG w0.076 (62.170,13.510)-(61.960,13.300)",
+    "PMOD-2 L4-SIG w0.076 (62.400,11.650)-(62.650,11.900)",
+    "PMOD-2 L4-SIG w0.076 (62.650,11.900)-(62.650,15.400)",
+    "PMOD-2 L4-SIG w0.076 (62.650,15.400)-(63.600,15.400)",
+    "PMOD-10 Top Layer w0.076 (66.400,10.160)-(66.400,11.430)",
+    "PMOD-10 Top Layer w0.076 (63.540,10.160)-(62.700,10.160)",
+    "PMOD-10 Top Layer w0.076 (62.700,10.160)-(62.700,14.400)",
+    "PMOD-10 Top Layer w0.076 (62.700,14.400)-(62.500,14.600)",
+    "PMOD-10 Top Layer w0.076 (62.500,14.600)-(59.600,14.600)",
+    "TDI L3-SIG w0.076 (60.800,17.400)-(61.450,16.750)",
+    "TDI L3-SIG w0.076 (61.450,16.750)-(61.450,12.450)",
+    "TDI L3-SIG w0.076 (61.450,12.450)-(61.600,12.300)",
+    "TDI L4-SIG w0.076 (61.760,11.710)-(61.760,12.140)",
+    "TDI L4-SIG w0.076 (61.760,12.140)-(61.600,12.300)",
+    "TDI Bottom Layer w0.076 (61.600,12.300)-(61.600,12.830)",
+    "TDI Bottom Layer w0.076 (61.600,12.830)-(61.820,13.050)",
+    "TDO L3-SIG w0.076 (61.700,8.800)-(61.700,4.300)",
+    "TDO L3-SIG w0.076 (61.700,4.300)-(63.180,2.820)",
+    "TDO L3-SIG w0.076 (63.180,2.820)-(63.180,2.600)",
+    "UART_FT_CTS# Bottom Layer w0.076 (61.100,17.350)-(61.400,17.650)",
+    "VCC3V3 Bottom Layer w0.200 (62.000,17.650)-(62.000,17.180)",
+    "VCC3V3 Bottom Layer w0.200 (62.000,17.180)-(61.820,17.000)",
+    "VCC3V3 Bottom Layer w0.200 (61.820,13.650)-(61.820,17.000)",
+    "PMOD-1 62.400,4.950 L4->L5- 0.30/0.15",
+    "PMOD-1 62.400,4.950 L5->Bot 0.30/0.15",
+    "PMOD-3 62.300,9.600 L3->L4- 0.27/0.15",
+    "PMOD-3 62.300,9.600 L4->L5- 0.30/0.15",
+    "PMOD-3 62.300,9.600 L5->Bot 0.30/0.15",
+    "TDI 61.600,12.300 Top>Bot 0.35/0.20"
+   ],
+   "nets_touched": [
+    "JA1",
+    "JA4",
+    "JA9",
+    "PMOD-1",
+    "PMOD-10",
+    "PMOD-2",
+    "PMOD-3",
+    "PMOD-4",
+    "PMOD-7",
+    "PMOD-8",
+    "PMOD-9",
+    "TDI",
+    "TDO",
+    "UART_FT_CTS#",
+    "VCC3V3"
+   ]
+  },
+  "sdram": {
+   "status": "PASS",
+   "summary": "55 SDRAM nets: 529 tracks / 112 vias, identical to CURRENT: True",
+   "problems": []
+  },
+  "pmod": {
+   "status": "PASS",
+   "summary": "net copper length change (mm): PMOD-1 +0.06, PMOD-10 -0.27, PMOD-2 -0.19, PMOD-3 -0.64, PMOD-4 +4.08, PMOD-7 +0.33, PMOD-8 -0.06, PMOD-9 +1.50, JA1 -0.84, JA4 +0.94, JA9 -2.02",
+   "nets": {
+    "PMOD-1": {
+     "len_current": 17.866,
+     "len_result": 17.922,
+     "change": 0.056,
+     "vias": [
+      2,
+      2
+     ]
+    },
+    "PMOD-10": {
+     "len_current": 13.689,
+     "len_result": 13.421,
+     "change": -0.268,
+     "vias": [
+      5,
+      5
+     ]
+    },
+    "PMOD-2": {
+     "len_current": 13.334,
+     "len_result": 13.148,
+     "change": -0.186,
+     "vias": [
+      8,
+      8
+     ]
+    },
+    "PMOD-3": {
+     "len_current": 7.777,
+     "len_result": 7.134,
+     "change": -0.643,
+     "vias": [
+      3,
+      3
+     ]
+    },
+    "PMOD-4": {
+     "len_current": 4.356,
+     "len_result": 8.439,
+     "change": 4.083,
+     "vias": [
+      0,
+      0
+     ]
+    },
+    "PMOD-7": {
+     "len_current": 18.979,
+     "len_result": 19.307,
+     "change": 0.328,
+     "vias": [
+      3,
+      3
+     ]
+    },
+    "PMOD-8": {
+     "len_current": 11.248,
+     "len_result": 11.188,
+     "change": -0.06,
+     "vias": [
+      1,
+      1
+     ]
+    },
+    "PMOD-9": {
+     "len_current": 6.306,
+     "len_result": 7.803,
+     "change": 1.497,
+     "vias": [
+      0,
+      0
+     ]
+    },
+    "JA1": {
+     "len_current": 14.174,
+     "len_result": 13.33,
+     "change": -0.844,
+     "vias": [
+      8,
+      8
+     ]
+    },
+    "JA10": {
+     "len_current": 13.126,
+     "len_result": 13.126,
+     "change": 0.0,
+     "vias": [
+      7,
+      7
+     ]
+    },
+    "JA2": {
+     "len_current": 8.009,
+     "len_result": 8.009,
+     "change": 0.0,
+     "vias": [
+      5,
+      5
+     ]
+    },
+    "JA3": {
+     "len_current": 13.046,
+     "len_result": 13.046,
+     "change": 0.0,
+     "vias": [
+      11,
+      11
+     ]
+    },
+    "JA4": {
+     "len_current": 20.938,
+     "len_result": 21.878,
+     "change": 0.941,
+     "vias": [
+      6,
+      6
+     ]
+    },
+    "JA7": {
+     "len_current": 11.807,
+     "len_result": 11.807,
+     "change": 0.0,
+     "vias": [
+      5,
+      5
+     ]
+    },
+    "JA8": {
+     "len_current": 13.021,
+     "len_result": 13.021,
+     "change": 0.0,
+     "vias": [
+      11,
+      11
+     ]
+    },
+    "JA9": {
+     "len_current": 14.079,
+     "len_result": 12.057,
+     "change": -2.022,
+     "vias": [
+      5,
+      5
+     ]
+    }
+   }
+  },
+  "via_types": {
+   "status": "PASS",
+   "summary": "new vias by type {'laser L4-L5': 2, 'laser L5-Bot': 2, 'buried L3-L4': 1, 'through': 1}",
+   "problems": []
+  },
+  "edge_new": {
+   "status": "PASS",
+   "summary": "new / moved copper to the new outline: min 1.2402 (rule 0.40)",
+   "problems": [],
+   "min_by_item": [
+    [
+     1.2402,
+     "J1-10(PMOD-10)@66.400,11.430"
+    ],
+    [
+     1.2402,
+     "J1-11(GND)@66.400,8.890"
+    ],
+    [
+     1.2402,
+     "J1-12(VCC3V3)@66.400,6.350"
+    ],
+    [
+     1.2402,
+     "J1-7(PMOD-7)@66.400,19.050"
+    ],
+    [
+     1.2402,
+     "J1-8(PMOD-8)@66.400,16.510"
+    ],
+    [
+     1.2402,
+     "J1-9(PMOD-9)@66.400,13.970"
+    ]
+   ]
+  },
+  "edge_all": {
+   "status": "PASS",
+   "summary": "every copper object to the new east edge x 68.5800: min 1.2402 (rule 0.40; CURRENT to its edge 1.2402); J1 pad copper to the east edge 1.2402; per edge {'west': 0.3899, 'south': 0.2619, 'east': 1.2402, 'north': 0.2619}; outside the outline 0",
+   "problems": [],
+   "per_edge": {
+    "west": [
+     0.3899,
+     "C78-1(GND)@1.140,7.050"
+    ],
+    "south": [
+     0.2619,
+     "ANALOG-IO0 L4-SIG w0.076 (3.810,1.270)-(4.780,0.300)"
+    ],
+    "east": [
+     1.2402,
+     "J1-12(VCC3V3)@66.400,6.350"
+    ],
+    "north": [
+     0.2619,
+     "FPGA-TCK L4-SIG w0.076 (38.300,24.400)-(39.000,25.100)"
+    ]
+   },
+   "east_below": [],
+   "outside": [],
+   "j1_pad_to_east": 1.2401999999999873
+  },
+  "copper_margin": {
+   "status": "PASS",
+   "summary": "139 moved-pad layers / new items, min gap to other nets 0.1369 (rule 0.09, aim 0.10): 0 below rule, 0 below aim",
+   "problems": [],
+   "warnings": [],
+   "below_rule": [],
+   "below_aim": [],
+   "items": [
+    {
+     "item": "R93-2(VCC3V3)@62.000,17.650 [Bottom Layer]",
+     "nearest": [
+      [
+       0.4119,
+       "UART_FT_CTS# Bottom Layer w0.076 (61.100,17.350)-(61.400,17.650) on Bottom Layer"
+      ],
+      [
+       0.6148,
+       "UART_FT_CTS# 61.100,17.350 L5->Bot 0.30/0.15 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R93-1(UART_FT_CTS#)@61.400,17.650 [Bottom Layer]",
+     "nearest": [
+      [
+       0.34,
+       "R92-2(VCC3V3)@61.400,17.010 on Bottom Layer"
+      ],
+      [
+       0.35,
+       "VCC3V3 Bottom Layer w0.200 (62.000,17.650)-(62.000,17.180) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R90-2(VCC3V3)@61.820,13.650 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2508,
+       "R5-2(FPGA-TCK)@61.400,14.170 on Bottom Layer"
+      ],
+      [
+       0.4118,
+       "TDI Bottom Layer w0.076 (61.600,12.830)-(61.820,13.050) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R90-1(TDI)@61.820,13.050 [Bottom Layer]",
+     "nearest": [
+      [
+       0.35,
+       "VCC3V3 Bottom Layer w0.200 (61.820,13.650)-(61.820,17.000) on Bottom Layer"
+      ],
+      [
+       0.395,
+       "CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R32-2(JA9)@61.900,9.950 [Bottom Layer]",
+     "nearest": [
+      [
+       0.1702,
+       "PMOD-3 62.300,9.600 L5->Bot 0.30/0.15 on Bottom Layer"
+      ],
+      [
+       0.2821,
+       "PMOD-3 Bottom Layer w0.076 (61.950,9.040)-(62.300,9.600) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R32-1(PMOD-9)@61.900,10.550 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2155,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ],
+      [
+       0.2619,
+       "PMOD-8 Bottom Layer w0.076 (61.130,11.000)-(62.300,11.000) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R29-2(PMOD-4)@62.000,6.970 [Bottom Layer]",
+     "nearest": [
+      [
+       0.4119,
+       "JA4 Bottom Layer w0.076 (62.450,8.020)-(62.000,7.570) on Bottom Layer"
+      ],
+      [
+       0.5901,
+       "JA1 Bottom Layer w0.076 (61.350,6.200)-(61.750,6.200) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R29-1(JA4)@62.000,7.570 [Bottom Layer]",
+     "nearest": [
+      [
+       0.174,
+       "PMOD-4 Bottom Layer w0.076 (62.650,7.620)-(62.000,6.970) on Bottom Layer"
+      ],
+      [
+       0.4619,
+       "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R26-2(PMOD-1)@62.000,5.350 [Bottom Layer]",
+     "nearest": [
+      [
+       0.3001,
+       "R25-2(CLK-12M-FPGA)@61.400,5.650 on Bottom Layer"
+      ],
+      [
+       0.4119,
+       "JA1 Bottom Layer w0.076 (61.750,6.200)-(62.000,5.950) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "R26-1(JA1)@62.000,5.950 [Bottom Layer]",
+     "nearest": [
+      [
+       0.3001,
+       "R25-2(CLK-12M-FPGA)@61.400,5.650 on Bottom Layer"
+      ],
+      [
+       0.4119,
+       "PMOD-1 Bottom Layer w0.076 (62.400,4.950)-(62.000,5.350) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-1(PMOD-1)@63.860,19.050 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-1(PMOD-1)@63.860,19.050 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-1(PMOD-1)@63.860,19.050 [L3-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(62.170,17.780) on L3-SIG"
+      ],
+      [
+       0.2921,
+       "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(66.400,17.780) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-1(PMOD-1)@63.860,19.050 [L4-SIG]",
+     "nearest": []
+    },
+    {
+     "item": "J1-1(PMOD-1)@63.860,19.050 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-1(PMOD-1)@63.860,19.050 [Bottom Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-2(PMOD-2)@63.860,16.510 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-2(PMOD-2)@63.860,16.510 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-2(PMOD-2)@63.860,16.510 [L3-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(62.170,17.780) on L3-SIG"
+      ],
+      [
+       0.2921,
+       "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(66.400,17.780) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-2(PMOD-2)@63.860,16.510 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ],
+      [
+       0.4289,
+       "PMOD-1 L4-SIG w0.076 (63.860,19.050)-(65.130,17.780) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-2(PMOD-2)@63.860,16.510 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-2(PMOD-2)@63.860,16.510 [Bottom Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-3(PMOD-3)@63.860,13.970 [Top Layer]",
+     "nearest": [
+      [
+       0.1821,
+       "PMOD-10 Top Layer w0.076 (62.700,10.160)-(62.700,14.400) on Top Layer"
+      ],
+      [
+       0.1821,
+       "PMOD-10 Top Layer w0.076 (62.700,14.400)-(62.500,14.600) on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-3(PMOD-3)@63.860,13.970 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-3(PMOD-3)@63.860,13.970 [L3-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(62.400,15.240) on L3-SIG"
+      ],
+      [
+       0.2921,
+       "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(66.400,15.240) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-3(PMOD-3)@63.860,13.970 [L4-SIG]",
+     "nearest": [
+      [
+       0.2321,
+       "PMOD-2 L4-SIG w0.076 (62.650,11.900)-(62.650,15.400) on L4-SIG"
+      ],
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-3(PMOD-3)@63.860,13.970 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-3(PMOD-3)@63.860,13.970 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-9 Bottom Layer w0.076 (64.250,12.700)-(62.700,12.700) on Bottom Layer"
+      ],
+      [
+       0.2921,
+       "PMOD-9 Bottom Layer w0.076 (64.250,12.700)-(66.400,12.700) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-4(PMOD-4)@63.860,11.430 [Top Layer]",
+     "nearest": [
+      [
+       0.1821,
+       "PMOD-10 Top Layer w0.076 (62.700,10.160)-(62.700,14.400) on Top Layer"
+      ],
+      [
+       0.2921,
+       "PMOD-10 Top Layer w0.076 (63.540,10.160)-(62.700,10.160) on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-4(PMOD-4)@63.860,11.430 [L2-GND]",
+     "nearest": [
+      [
+       0.4452,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on L2-GND"
+      ]
+     ]
+    },
+    {
+     "item": "J1-4(PMOD-4)@63.860,11.430 [L3-SIG]",
+     "nearest": [
+      [
+       0.1821,
+       "PMOD-3 L3-SIG w0.076 (62.700,13.970)-(62.700,10.000) on L3-SIG"
+      ],
+      [
+       0.4452,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-4(PMOD-4)@63.860,11.430 [L4-SIG]",
+     "nearest": [
+      [
+       0.2321,
+       "PMOD-2 L4-SIG w0.076 (62.400,11.650)-(62.650,11.900) on L4-SIG"
+      ],
+      [
+       0.2321,
+       "PMOD-2 L4-SIG w0.076 (62.650,11.900)-(62.650,15.400) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-4(PMOD-4)@63.860,11.430 [L5-VCC3V3]",
+     "nearest": [
+      [
+       0.4452,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on L5-VCC3V3"
+      ]
+     ]
+    },
+    {
+     "item": "J1-4(PMOD-4)@63.860,11.430 [Bottom Layer]",
+     "nearest": [
+      [
+       0.1821,
+       "PMOD-9 Bottom Layer w0.076 (62.700,10.750)-(62.500,10.550) on Bottom Layer"
+      ],
+      [
+       0.1821,
+       "PMOD-9 Bottom Layer w0.076 (62.700,12.700)-(62.700,10.750) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-5(GND)@63.860,8.890 [Top Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-10 Top Layer w0.076 (63.540,10.160)-(62.700,10.160) on Top Layer"
+      ],
+      [
+       0.2921,
+       "PMOD-10 Top Layer w0.076 (63.540,10.160)-(66.400,10.160) on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-5(GND)@63.860,8.890 [L2-GND]",
+     "nearest": [
+      [
+       0.2952,
+       "JA4 62.450,9.100 Top>Bot 0.35/0.20 on L2-GND"
+      ],
+      [
+       0.3702,
+       "PMOD-2 62.400,8.300 L2->L3- 0.30/0.15 on L2-GND"
+      ]
+     ]
+    },
+    {
+     "item": "J1-5(GND)@63.860,8.890 [L3-SIG]",
+     "nearest": [
+      [
+       0.2402,
+       "PMOD-3 L3-SIG w0.076 (62.700,10.000)-(62.300,9.600) on L3-SIG"
+      ],
+      [
+       0.2402,
+       "PMOD-3 L3-SIG w0.076 (62.700,13.970)-(62.700,10.000) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-5(GND)@63.860,8.890 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ],
+      [
+       0.2952,
+       "JA4 62.450,9.100 Top>Bot 0.35/0.20 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-5(GND)@63.860,8.890 [L5-VCC3V3]",
+     "nearest": [
+      [
+       0.2952,
+       "JA4 62.450,9.100 Top>Bot 0.35/0.20 on L5-VCC3V3"
+      ],
+      [
+       0.4702,
+       "PMOD-3 62.300,9.600 L4->L5- 0.30/0.15 on L5-VCC3V3"
+      ]
+     ]
+    },
+    {
+     "item": "J1-5(GND)@63.860,8.890 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-4 Bottom Layer w0.076 (65.130,11.430)-(65.130,7.620) on Bottom Layer"
+      ],
+      [
+       0.2921,
+       "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-6(VCC3V3)@63.860,6.350 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-6(VCC3V3)@63.860,6.350 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-6(VCC3V3)@63.860,6.350 [L3-SIG]",
+     "nearest": []
+    },
+    {
+     "item": "J1-6(VCC3V3)@63.860,6.350 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ],
+      [
+       0.4221,
+       "PMOD-1 L4-SIG w0.076 (65.130,4.950)-(62.400,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-6(VCC3V3)@63.860,6.350 [L5-VCC3V3]",
+     "nearest": [
+      [
+       0.5445,
+       "PMOD-1 62.400,4.950 L4->L5- 0.30/0.15 on L5-VCC3V3"
+      ],
+      [
+       0.5445,
+       "PMOD-1 62.400,4.950 L5->Bot 0.30/0.15 on L5-VCC3V3"
+      ]
+     ]
+    },
+    {
+     "item": "J1-6(VCC3V3)@63.860,6.350 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620) on Bottom Layer"
+      ],
+      [
+       0.3864,
+       "PMOD-4 Bottom Layer w0.076 (62.650,7.620)-(62.000,6.970) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-7(PMOD-7)@66.400,19.050 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-7(PMOD-7)@66.400,19.050 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-7(PMOD-7)@66.400,19.050 [L3-SIG]",
+     "nearest": []
+    },
+    {
+     "item": "J1-7(PMOD-7)@66.400,19.050 [L4-SIG]",
+     "nearest": [
+      [
+       0.4289,
+       "PMOD-1 L4-SIG w0.076 (63.860,19.050)-(65.130,17.780) on L4-SIG"
+      ],
+      [
+       0.4289,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-7(PMOD-7)@66.400,19.050 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-7(PMOD-7)@66.400,19.050 [Bottom Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-8(PMOD-8)@66.400,16.510 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-8(PMOD-8)@66.400,16.510 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-8(PMOD-8)@66.400,16.510 [L3-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(66.400,17.780) on L3-SIG"
+      ],
+      [
+       0.2921,
+       "PMOD-7 L3-SIG w0.076 (66.400,17.780)-(66.400,19.050) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-8(PMOD-8)@66.400,16.510 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ],
+      [
+       0.4289,
+       "PMOD-1 L4-SIG w0.076 (63.860,19.050)-(65.130,17.780) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-8(PMOD-8)@66.400,16.510 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-8(PMOD-8)@66.400,16.510 [Bottom Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-9(PMOD-9)@66.400,13.970 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-9(PMOD-9)@66.400,13.970 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-9(PMOD-9)@66.400,13.970 [L3-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(66.400,15.240) on L3-SIG"
+      ],
+      [
+       0.2921,
+       "PMOD-8 L3-SIG w0.076 (66.400,15.240)-(66.400,16.510) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-9(PMOD-9)@66.400,13.970 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-9(PMOD-9)@66.400,13.970 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-9(PMOD-9)@66.400,13.970 [Bottom Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-10(PMOD-10)@66.400,11.430 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-10(PMOD-10)@66.400,11.430 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-10(PMOD-10)@66.400,11.430 [L3-SIG]",
+     "nearest": []
+    },
+    {
+     "item": "J1-10(PMOD-10)@66.400,11.430 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-10(PMOD-10)@66.400,11.430 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-10(PMOD-10)@66.400,11.430 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-4 Bottom Layer w0.076 (63.900,11.430)-(65.130,11.430) on Bottom Layer"
+      ],
+      [
+       0.2921,
+       "PMOD-4 Bottom Layer w0.076 (65.130,11.430)-(65.130,7.620) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-11(GND)@66.400,8.890 [Top Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-10 Top Layer w0.076 (63.540,10.160)-(66.400,10.160) on Top Layer"
+      ],
+      [
+       0.2921,
+       "PMOD-10 Top Layer w0.076 (66.400,10.160)-(66.400,11.430) on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-11(GND)@66.400,8.890 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-11(GND)@66.400,8.890 [L3-SIG]",
+     "nearest": []
+    },
+    {
+     "item": "J1-11(GND)@66.400,8.890 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-11(GND)@66.400,8.890 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-11(GND)@66.400,8.890 [Bottom Layer]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-4 Bottom Layer w0.076 (65.130,11.430)-(65.130,7.620) on Bottom Layer"
+      ],
+      [
+       0.4289,
+       "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "J1-12(VCC3V3)@66.400,6.350 [Top Layer]",
+     "nearest": []
+    },
+    {
+     "item": "J1-12(VCC3V3)@66.400,6.350 [L2-GND]",
+     "nearest": []
+    },
+    {
+     "item": "J1-12(VCC3V3)@66.400,6.350 [L3-SIG]",
+     "nearest": []
+    },
+    {
+     "item": "J1-12(VCC3V3)@66.400,6.350 [L4-SIG]",
+     "nearest": [
+      [
+       0.2921,
+       "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950) on L4-SIG"
+      ],
+      [
+       0.5283,
+       "PMOD-1 L4-SIG w0.076 (65.130,4.950)-(62.400,4.950) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "J1-12(VCC3V3)@66.400,6.350 [L5-VCC3V3]",
+     "nearest": []
+    },
+    {
+     "item": "J1-12(VCC3V3)@66.400,6.350 [Bottom Layer]",
+     "nearest": [
+      [
+       0.4289,
+       "PMOD-4 Bottom Layer w0.076 (65.130,11.430)-(65.130,7.620) on Bottom Layer"
+      ],
+      [
+       0.4289,
+       "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-1 L4-SIG w0.076 (63.860,19.050)-(65.130,17.780)",
+     "nearest": [
+      [
+       0.4289,
+       "J1-2(PMOD-2)@63.860,16.510 on L4-SIG"
+      ],
+      [
+       0.4289,
+       "J1-7(PMOD-7)@66.400,19.050 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-1 L4-SIG w0.076 (65.130,17.780)-(65.130,4.950)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-10(PMOD-10)@66.400,11.430 on L4-SIG"
+      ],
+      [
+       0.2921,
+       "J1-11(GND)@66.400,8.890 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-1 L4-SIG w0.076 (65.130,4.950)-(62.400,4.950)",
+     "nearest": [
+      [
+       0.4221,
+       "J1-6(VCC3V3)@63.860,6.350 on L4-SIG"
+      ],
+      [
+       0.5283,
+       "J1-12(VCC3V3)@66.400,6.350 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-1 Bottom Layer w0.076 (62.400,4.950)-(62.000,5.350)",
+     "nearest": [
+      [
+       0.4119,
+       "R26-1(JA1)@62.000,5.950 on Bottom Layer"
+      ],
+      [
+       0.4364,
+       "R25-2(CLK-12M-FPGA)@61.400,5.650 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "JA1 Bottom Layer w0.076 (61.350,6.200)-(61.750,6.200)",
+     "nearest": [
+      [
+       0.2369,
+       "CLK-12M-FPGA 60.900,6.200 Top>Bot 0.35/0.20 on Bottom Layer"
+      ],
+      [
+       0.242,
+       "CLK-12M-FPGA Bottom Layer w0.076 (60.900,6.200)-(61.400,5.700) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "JA1 Bottom Layer w0.076 (61.750,6.200)-(62.000,5.950)",
+     "nearest": [
+      [
+       0.3863,
+       "R25-2(CLK-12M-FPGA)@61.400,5.650 on Bottom Layer"
+      ],
+      [
+       0.4119,
+       "R26-2(PMOD-1)@62.000,5.350 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-4 Bottom Layer w0.076 (65.130,11.430)-(65.130,7.620)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-10(PMOD-10)@66.400,11.430 on Bottom Layer"
+      ],
+      [
+       0.2921,
+       "J1-11(GND)@66.400,8.890 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-5(GND)@63.860,8.890 on Bottom Layer"
+      ],
+      [
+       0.2921,
+       "J1-6(VCC3V3)@63.860,6.350 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-4 Bottom Layer w0.076 (62.650,7.620)-(62.000,6.970)",
+     "nearest": [
+      [
+       0.174,
+       "R29-1(JA4)@62.000,7.570 on Bottom Layer"
+      ],
+      [
+       0.3481,
+       "JA4 Bottom Layer w0.076 (62.450,8.020)-(62.000,7.570) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "JA4 Bottom Layer w0.076 (62.450,9.100)-(62.450,8.020)",
+     "nearest": [
+      [
+       0.316,
+       "PMOD-3 Bottom Layer w0.076 (61.950,9.040)-(62.300,9.600) on Bottom Layer"
+      ],
+      [
+       0.3339,
+       "PMOD-3 62.300,9.600 L5->Bot 0.30/0.15 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "JA4 Bottom Layer w0.076 (62.450,8.020)-(62.000,7.570)",
+     "nearest": [
+      [
+       0.3481,
+       "PMOD-4 Bottom Layer w0.076 (62.650,7.620)-(62.000,6.970) on Bottom Layer"
+      ],
+      [
+       0.3481,
+       "PMOD-4 Bottom Layer w0.076 (65.130,7.620)-(62.650,7.620) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-9 Bottom Layer w0.076 (66.400,12.700)-(66.400,13.970)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-10(PMOD-10)@66.400,11.430 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-9 Bottom Layer w0.076 (64.250,12.700)-(62.700,12.700)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-3(PMOD-3)@63.860,13.970 on Bottom Layer"
+      ],
+      [
+       0.2921,
+       "J1-4(PMOD-4)@63.860,11.430 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-9 Bottom Layer w0.076 (62.700,12.700)-(62.700,10.750)",
+     "nearest": [
+      [
+       0.1821,
+       "J1-4(PMOD-4)@63.860,11.430 on Bottom Layer"
+      ],
+      [
+       0.1869,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-9 Bottom Layer w0.076 (62.700,10.750)-(62.500,10.550)",
+     "nearest": [
+      [
+       0.1821,
+       "J1-4(PMOD-4)@63.860,11.430 on Bottom Layer"
+      ],
+      [
+       0.2465,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-9 Bottom Layer w0.076 (62.500,10.550)-(61.900,10.550)",
+     "nearest": [
+      [
+       0.2369,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ],
+      [
+       0.3738,
+       "PMOD-8 Bottom Layer w0.076 (61.130,11.000)-(62.300,11.000) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "JA9 Bottom Layer w0.076 (61.620,9.500)-(61.620,9.670)",
+     "nearest": [
+      [
+       0.4474,
+       "PMOD-3 Bottom Layer w0.076 (61.950,9.040)-(62.300,9.600) on Bottom Layer"
+      ],
+      [
+       0.4899,
+       "PMOD-3 Bottom Layer w0.076 (61.400,8.490)-(61.950,9.040) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "JA9 Bottom Layer w0.076 (61.620,9.670)-(61.900,9.950)",
+     "nearest": [
+      [
+       0.3434,
+       "PMOD-3 62.300,9.600 L5->Bot 0.30/0.15 on Bottom Layer"
+      ],
+      [
+       0.4119,
+       "R32-1(PMOD-9)@61.900,10.550 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-3 L3-SIG w0.076 (63.860,13.970)-(62.700,13.970)",
+     "nearest": [
+      [
+       0.2238,
+       "PMOD-8 L3-SIG w0.076 (62.400,15.240)-(62.400,11.100) on L3-SIG"
+      ],
+      [
+       0.4538,
+       "PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-3 L3-SIG w0.076 (62.700,13.970)-(62.700,10.000)",
+     "nearest": [
+      [
+       0.1821,
+       "J1-4(PMOD-4)@63.860,11.430 on L3-SIG"
+      ],
+      [
+       0.1869,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-3 L3-SIG w0.076 (62.700,10.000)-(62.300,9.600)",
+     "nearest": [
+      [
+       0.2402,
+       "J1-5(GND)@63.860,8.890 on L3-SIG"
+      ],
+      [
+       0.2638,
+       "PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-8 L3-SIG w0.076 (66.400,15.240)-(66.400,16.510)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-9(PMOD-9)@66.400,13.970 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-8 L3-SIG w0.076 (64.095,15.240)-(62.400,15.240)",
+     "nearest": [
+      [
+       0.1538,
+       "PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510) on L3-SIG"
+      ],
+      [
+       0.2921,
+       "J1-2(PMOD-2)@63.860,16.510 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-8 L3-SIG w0.076 (62.400,15.240)-(62.400,11.100)",
+     "nearest": [
+      [
+       0.1538,
+       "PMOD-7 L3-SIG w0.076 (62.170,13.510)-(61.960,13.300) on L3-SIG"
+      ],
+      [
+       0.1538,
+       "PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-8 L3-SIG w0.076 (62.400,11.100)-(62.300,11.000)",
+     "nearest": [
+      [
+       0.2238,
+       "PMOD-3 L3-SIG w0.076 (62.700,13.970)-(62.700,10.000) on L3-SIG"
+      ],
+      [
+       0.2638,
+       "PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-7 L3-SIG w0.076 (66.400,17.780)-(66.400,19.050)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-8(PMOD-8)@66.400,16.510 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-7 L3-SIG w0.076 (63.680,17.780)-(62.170,17.780)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-1(PMOD-1)@63.860,19.050 on L3-SIG"
+      ],
+      [
+       0.2921,
+       "J1-2(PMOD-2)@63.860,16.510 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-7 L3-SIG w0.076 (62.170,17.780)-(62.170,13.510)",
+     "nearest": [
+      [
+       0.1369,
+       "VCC3V3 61.820,17.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ],
+      [
+       0.1538,
+       "PMOD-8 L3-SIG w0.076 (62.400,15.240)-(62.400,11.100) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-7 L3-SIG w0.076 (62.170,13.510)-(61.960,13.300)",
+     "nearest": [
+      [
+       0.1538,
+       "PMOD-8 L3-SIG w0.076 (62.400,15.240)-(62.400,11.100) on L3-SIG"
+      ],
+      [
+       0.4338,
+       "TDI L3-SIG w0.076 (61.450,16.750)-(61.450,12.450) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-2 L4-SIG w0.076 (62.400,11.650)-(62.650,11.900)",
+     "nearest": [
+      [
+       0.2321,
+       "J1-4(PMOD-4)@63.860,11.430 on L4-SIG"
+      ],
+      [
+       0.4445,
+       "PMOD-8 62.300,11.000 Top>Bot 0.35/0.20 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-2 L4-SIG w0.076 (62.650,11.900)-(62.650,15.400)",
+     "nearest": [
+      [
+       0.2321,
+       "J1-3(PMOD-3)@63.860,13.970 on L4-SIG"
+      ],
+      [
+       0.2321,
+       "J1-4(PMOD-4)@63.860,11.430 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-2 L4-SIG w0.076 (62.650,15.400)-(63.600,15.400)",
+     "nearest": [
+      [
+       0.4521,
+       "J1-3(PMOD-3)@63.860,13.970 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-10 Top Layer w0.076 (66.400,10.160)-(66.400,11.430)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-11(GND)@66.400,8.890 on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-10 Top Layer w0.076 (63.540,10.160)-(62.700,10.160)",
+     "nearest": [
+      [
+       0.2921,
+       "J1-4(PMOD-4)@63.860,11.430 on Top Layer"
+      ],
+      [
+       0.2921,
+       "J1-5(GND)@63.860,8.890 on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-10 Top Layer w0.076 (62.700,10.160)-(62.700,14.400)",
+     "nearest": [
+      [
+       0.1821,
+       "J1-3(PMOD-3)@63.860,13.970 on Top Layer"
+      ],
+      [
+       0.1821,
+       "J1-4(PMOD-4)@63.860,11.430 on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-10 Top Layer w0.076 (62.700,14.400)-(62.500,14.600)",
+     "nearest": [
+      [
+       0.1821,
+       "J1-3(PMOD-3)@63.860,13.970 on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-10 Top Layer w0.076 (62.500,14.600)-(59.600,14.600)",
+     "nearest": [
+      [
+       0.2169,
+       "GND 60.100,14.170 Top>Bot 0.35/0.20 on Top Layer"
+      ],
+      [
+       0.2238,
+       "PROG# Top Layer w0.076 (59.300,12.850)-(59.300,14.750) on Top Layer"
+      ]
+     ]
+    },
+    {
+     "item": "TDI L3-SIG w0.076 (60.800,17.400)-(61.450,16.750)",
+     "nearest": [
+      [
+       0.2334,
+       "VCC3V3 61.820,17.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ],
+      [
+       0.3786,
+       "CLK-12M-FT L3-SIG w0.076 (60.200,18.200)-(61.100,13.000) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDI L3-SIG w0.076 (61.450,16.750)-(61.450,12.450)",
+     "nearest": [
+      [
+       0.1369,
+       "CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ],
+      [
+       0.2334,
+       "VCC3V3 61.820,17.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDI L3-SIG w0.076 (61.450,12.450)-(61.600,12.300)",
+     "nearest": [
+      [
+       0.2838,
+       "PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-SIG"
+      ],
+      [
+       0.4388,
+       "CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDI L4-SIG w0.076 (61.760,11.710)-(61.760,12.140)",
+     "nearest": [
+      [
+       0.4188,
+       "PMOD-2 L4-SIG w0.076 (61.960,11.210)-(62.400,11.650) on L4-SIG"
+      ],
+      [
+       0.4623,
+       "PMOD-2 L4-SIG w0.076 (61.960,8.740)-(61.960,11.210) on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDI L4-SIG w0.076 (61.760,12.140)-(61.600,12.300)",
+     "nearest": [
+      [
+       0.4238,
+       "CLK-12M-FT L4-SIG w0.076 (61.100,8.400)-(61.100,13.000) on L4-SIG"
+      ],
+      [
+       0.6471,
+       "CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDI Bottom Layer w0.076 (61.600,12.300)-(61.600,12.830)",
+     "nearest": [
+      [
+       0.315,
+       "CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ],
+      [
+       0.7512,
+       "JA8 Bottom Layer w0.076 (60.930,11.800)-(61.400,11.330) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "TDI Bottom Layer w0.076 (61.600,12.830)-(61.820,13.050)",
+     "nearest": [
+      [
+       0.315,
+       "CLK-12M-FT 61.100,13.000 Top>Bot 0.35/0.20 on Bottom Layer"
+      ],
+      [
+       0.4118,
+       "R90-2(VCC3V3)@61.820,13.650 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "TDO L3-SIG w0.076 (61.700,8.800)-(61.700,4.300)",
+     "nearest": [
+      [
+       0.1369,
+       "JA1 61.350,6.200 Top>Bot 0.35/0.20 on L3-SIG"
+      ],
+      [
+       0.1725,
+       "PMOD-7 62.000,9.000 L2->L3- 0.30/0.15 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDO L3-SIG w0.076 (61.700,4.300)-(63.180,2.820)",
+     "nearest": [
+      [
+       0.1546,
+       "TDI 61.760,3.720 Top>Bot 0.35/0.20 on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "TDO L3-SIG w0.076 (63.180,2.820)-(63.180,2.600)",
+     "nearest": []
+    },
+    {
+     "item": "UART_FT_CTS# Bottom Layer w0.076 (61.100,17.350)-(61.400,17.650)",
+     "nearest": [
+      [
+       0.2039,
+       "R92-2(VCC3V3)@61.400,17.010 on Bottom Layer"
+      ],
+      [
+       0.204,
+       "R92-1(TMS)@60.800,17.010 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "VCC3V3 Bottom Layer w0.200 (62.000,17.650)-(62.000,17.180)",
+     "nearest": [
+      [
+       0.35,
+       "R93-1(UART_FT_CTS#)@61.400,17.650 on Bottom Layer"
+      ],
+      [
+       0.4619,
+       "UART_FT_CTS# Bottom Layer w0.076 (61.100,17.350)-(61.400,17.650) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "VCC3V3 Bottom Layer w0.200 (62.000,17.180)-(61.820,17.000)",
+     "nearest": [
+      [
+       0.4445,
+       "R93-1(UART_FT_CTS#)@61.400,17.650 on Bottom Layer"
+      ],
+      [
+       0.5506,
+       "UART_FT_CTS# 61.100,17.350 L5->Bot 0.30/0.15 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "VCC3V3 Bottom Layer w0.200 (61.820,13.650)-(61.820,17.000)",
+     "nearest": [
+      [
+       0.1702,
+       "R5-2(FPGA-TCK)@61.400,14.170 on Bottom Layer"
+      ],
+      [
+       0.282,
+       "FPGA-TCK Bottom Layer w0.076 (59.900,15.670)-(61.400,14.170) on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-1 62.400,4.950 L4->L5- 0.30/0.15",
+     "nearest": [
+      [
+       0.4519,
+       "TDI L4-SIG w0.076 (61.760,3.720)-(61.760,11.710) on L4-SIG"
+      ],
+      [
+       0.5445,
+       "J1-6(VCC3V3)@63.860,6.350 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-1 62.400,4.950 L5->Bot 0.30/0.15",
+     "nearest": [
+      [
+       0.5445,
+       "J1-6(VCC3V3)@63.860,6.350 on Bottom Layer"
+      ],
+      [
+       0.5445,
+       "J1-6(VCC3V3)@63.860,6.350 on L5-VCC3V3"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-3 62.300,9.600 L3->L4- 0.27/0.15",
+     "nearest": [
+      [
+       0.1669,
+       "PMOD-2 L4-SIG w0.076 (61.960,8.740)-(61.960,11.210) on L4-SIG"
+      ],
+      [
+       0.1669,
+       "PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-3 62.300,9.600 L4->L5- 0.30/0.15",
+     "nearest": [
+      [
+       0.1519,
+       "PMOD-2 L4-SIG w0.076 (61.960,8.740)-(61.960,11.210) on L4-SIG"
+      ],
+      [
+       0.197,
+       "JA4 62.450,9.100 Top>Bot 0.35/0.20 on L4-SIG"
+      ]
+     ]
+    },
+    {
+     "item": "PMOD-3 62.300,9.600 L5->Bot 0.30/0.15",
+     "nearest": [
+      [
+       0.1702,
+       "R32-2(JA9)@61.900,9.950 on Bottom Layer"
+      ],
+      [
+       0.197,
+       "JA4 62.450,9.100 Top>Bot 0.35/0.20 on Bottom Layer"
+      ]
+     ]
+    },
+    {
+     "item": "TDI 61.600,12.300 Top>Bot 0.35/0.20",
+     "nearest": [
+      [
+       0.1469,
+       "PMOD-7 L3-SIG w0.076 (61.960,9.300)-(61.960,13.300) on L3-SIG"
+      ],
+      [
+       0.2869,
+       "CLK-12M-FT L4-SIG w0.076 (61.100,8.400)-(61.100,13.000) on L4-SIG"
+      ]
+     ]
+    }
+   ]
+  },
+  "hole_hole": {
+   "status": "PASS",
+   "summary": "6 new vias + 12 moved TH holes: min hole gap on a shared layer 0.347 (rule 0.24); 0 disjoint-span pairs < 0.24 (listed)",
+   "problems": [],
+   "disjoint_below": []
+  },
+  "through_over_smd": {
+   "status": "PASS",
+   "summary": "through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0",
+   "problems": [],
+   "warnings": []
+  },
+  "via_in_smd_new": {
+   "status": "PASS",
+   "summary": "microvia-in-SMD-pad pairs: current 138, result 138, new 0 (0 not fully inside the pad)",
+   "warnings": [],
+   "new": []
+  },
+  "hand_gap": {
+   "status": "WARN",
+   "summary": "J1 copper (square pin 1, octagons) to SMD pad copper: Top min (2.3203, 'J1-1', 'R4-5') (Rev 2 3.5903), Bottom min (0.7702, 'J1-6', 'R26-1') (Rev 2 0.5902); < 0.50: 0",
+   "problems": [],
+   "warnings": [
+    [
+     2.3203,
+     "J1-1",
+     "R4-5",
+     "Top Layer",
+     "TMS",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.3203,
+     "J1-1",
+     "R4-6",
+     "Top Layer",
+     "TCK",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.3203,
+     "J1-1",
+     "R4-7",
+     "Top Layer",
+     "FPGA-DONE",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.3203,
+     "J1-2",
+     "R4-2",
+     "Top Layer",
+     "DONE",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.3203,
+     "J1-2",
+     "R4-3",
+     "Top Layer",
+     "TDI",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.3228,
+     "J1-1",
+     "R4-4",
+     "Top Layer",
+     "TDO",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.3611,
+     "J1-2",
+     "R4-1",
+     "Top Layer",
+     "PROG#",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.39,
+     "J1-2",
+     "R4-4",
+     "Top Layer",
+     "TDO",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.4274,
+     "J1-3",
+     "R4-1",
+     "Top Layer",
+     "PROG#",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.4426,
+     "J1-1",
+     "R4-8",
+     "Top Layer",
+     "VCC3V3",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.4913,
+     "J1-1",
+     "R4-3",
+     "Top Layer",
+     "TDI",
+     "below the Rev 2 Top minimum 3.5903"
+    ],
+    [
+     2.6962,
+     "J1-2",
+     "R4-5",
+     "Top Layer",
+     "TMS",
+     "below the Rev 2 Top minimum 3.5903"
+    ]
+   ],
+   "sides": {
+    "Top Layer": {
+     "rev2_min": [
+      3.5903,
+      "J1-1",
+      "R4-5",
+      "Top Layer",
+      "TMS"
+     ],
+     "result_min": [
+      2.3203,
+      "J1-1",
+      "R4-5",
+      "Top Layer",
+      "TMS"
+     ],
+     "result_nearest": [
+      [
+       2.3203,
+       "J1-1",
+       "R4-5",
+       "Top Layer",
+       "TMS"
+      ],
+      [
+       2.3203,
+       "J1-1",
+       "R4-6",
+       "Top Layer",
+       "TCK"
+      ],
+      [
+       2.3203,
+       "J1-1",
+       "R4-7",
+       "Top Layer",
+       "FPGA-DONE"
+      ],
+      [
+       2.3203,
+       "J1-2",
+       "R4-2",
+       "Top Layer",
+       "DONE"
+      ],
+      [
+       2.3203,
+       "J1-2",
+       "R4-3",
+       "Top Layer",
+       "TDI"
+      ],
+      [
+       2.3228,
+       "J1-1",
+       "R4-4",
+       "Top Layer",
+       "TDO"
+      ]
+     ]
+    },
+    "Bottom Layer": {
+     "rev2_min": [
+      0.5902,
+      "J1-2",
+      "R93-2",
+      "Bottom Layer",
+      "VCC3V3"
+     ],
+     "result_min": [
+      0.7702,
+      "J1-6",
+      "R26-1",
+      "Bottom Layer",
+      "JA1"
+     ],
+     "result_nearest": [
+      [
+       0.7702,
+       "J1-6",
+       "R26-1",
+       "Bottom Layer",
+       "JA1"
+      ],
+      [
+       0.7702,
+       "J1-6",
+       "R29-2",
+       "Bottom Layer",
+       "PMOD-4"
+      ],
+      [
+       0.8305,
+       "J1-1",
+       "R93-2",
+       "Bottom Layer",
+       "VCC3V3"
+      ],
+      [
+       0.8589,
+       "J1-6",
+       "R26-2",
+       "Bottom Layer",
+       "PMOD-1"
+      ],
+      [
+       0.9082,
+       "J1-4",
+       "R32-1",
+       "Bottom Layer",
+       "PMOD-9"
+      ],
+      [
+       0.9295,
+       "J1-2",
+       "R93-2",
+       "Bottom Layer",
+       "VCC3V3"
+      ]
+     ]
+    }
+   }
+  },
+  "g_ring": {
+   "status": "PASS",
+   "summary": "through vias with the land edge < 0.63 from X3 G1/G2: 0 (current 0)",
+   "problems": []
+  },
+  "keepouts": {
+   "status": "PASS",
+   "summary": "X3 Top keep-outs: Top copper overlapping one 0 (current 0), new 0; new / moved copper within 0.09: 0",
+   "problems": []
+  },
+  "usb": {
+   "status": "PASS",
+   "summary": "hash 8e4660cf3c4d702dc00fb57ce9212718 (current 8e4660cf3c4d702dc00fb57ce9212718), P 12.1863 N 12.1863, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0",
+   "problems": [],
+   "geom_hash": "8e4660cf3c4d702dc00fb57ce9212718"
+  },
+  "lasers": {
+   "status": "PASS",
+   "summary": "lasers 1334 -> 1334 (mark_microvias --expect 1334); Top-L2 361 -> 361, L2-L3 319 -> 319, L4-L5 320 -> 320, L5-Bot 334 -> 334; buried 409 -> 409, through 327 -> 324; vias 2070 -> 2067",
+   "current": {
+    "lasers": 1334,
+    "by_type": {
+     "buried L3-L4": 409,
+     "laser L2-L3": 319,
+     "laser L4-L5": 320,
+     "laser L5-Bot": 334,
+     "laser Top-L2": 361,
+     "through": 327
+    },
+    "total": 2070
+   },
+   "result": {
+    "lasers": 1334,
+    "by_type": {
+     "buried L3-L4": 409,
+     "laser L2-L3": 319,
+     "laser L4-L5": 320,
+     "laser L5-Bot": 334,
+     "laser Top-L2": 361,
+     "through": 324
+    },
+    "total": 2067
+   },
+   "expect": 1334
+  },
+  "octilinear": {
+   "status": "PASS",
+   "summary": "51 added tracks: off 0/45/90 0 (0 exempted), junctions of added tracks 45, under 90 deg 0; added tracks < 0.06 mm 0",
+   "problems": [],
+   "warnings": [],
+   "junctions": [
+    {
+     "net": "PMOD-1",
+     "layer": "L4-SIG",
+     "at": [
+      65.13,
+      4.95
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-4",
+     "layer": "Bottom Layer",
+     "at": [
+      65.13,
+      11.43
+     ],
+     "n": 2,
+     "dirs": [
+      180.0,
+      270.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-4",
+     "layer": "Bottom Layer",
+     "at": [
+      65.13,
+      7.62
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-9",
+     "layer": "Bottom Layer",
+     "at": [
+      66.4,
+      12.7
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-9",
+     "layer": "Bottom Layer",
+     "at": [
+      62.7,
+      12.7
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      270.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "JA9",
+     "layer": "Bottom Layer",
+     "at": [
+      61.62,
+      9.5
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-3",
+     "layer": "L3-SIG",
+     "at": [
+      62.7,
+      13.97
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      270.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-8",
+     "layer": "L3-SIG",
+     "at": [
+      66.4,
+      15.24
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-8",
+     "layer": "L3-SIG",
+     "at": [
+      62.4,
+      15.24
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      270.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-7",
+     "layer": "L3-SIG",
+     "at": [
+      66.4,
+      17.78
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-7",
+     "layer": "L3-SIG",
+     "at": [
+      62.17,
+      17.78
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      270.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-2",
+     "layer": "L4-SIG",
+     "at": [
+      62.65,
+      15.4
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      270.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-10",
+     "layer": "Top Layer",
+     "at": [
+      66.4,
+      10.16
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "PMOD-10",
+     "layer": "Top Layer",
+     "at": [
+      62.7,
+      10.16
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      90.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "TDO",
+     "layer": "L3-SIG",
+     "at": [
+      63.18,
+      2.6
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      180.0
+     ],
+     "min_angle": 90.0
+    },
+    {
+     "net": "VCC3V3",
+     "layer": "Bottom Layer",
+     "at": [
+      61.82,
+      17.0
+     ],
+     "n": 3,
+     "dirs": [
+      45.0,
+      178.64,
+      270.0
+     ],
+     "min_angle": 91.364
+    },
+    {
+     "net": "PMOD-1",
+     "layer": "L4-SIG",
+     "at": [
+      65.13,
+      17.78
+     ],
+     "n": 2,
+     "dirs": [
+      135.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "JA1",
+     "layer": "Bottom Layer",
+     "at": [
+      61.75,
+      6.2
+     ],
+     "n": 2,
+     "dirs": [
+      180.0,
+      315.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-4",
+     "layer": "Bottom Layer",
+     "at": [
+      62.65,
+      7.62
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "JA4",
+     "layer": "Bottom Layer",
+     "at": [
+      62.45,
+      8.02
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-9",
+     "layer": "Bottom Layer",
+     "at": [
+      62.7,
+      10.75
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-9",
+     "layer": "Bottom Layer",
+     "at": [
+      62.5,
+      10.55
+     ],
+     "n": 2,
+     "dirs": [
+      45.0,
+      180.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "JA9",
+     "layer": "Bottom Layer",
+     "at": [
+      61.62,
+      9.67
+     ],
+     "n": 2,
+     "dirs": [
+      45.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-3",
+     "layer": "L3-SIG",
+     "at": [
+      62.7,
+      10.0
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-8",
+     "layer": "L3-SIG",
+     "at": [
+      62.4,
+      11.1
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-7",
+     "layer": "L3-SIG",
+     "at": [
+      62.17,
+      13.51
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-7",
+     "layer": "L3-SIG",
+     "at": [
+      61.96,
+      13.3
+     ],
+     "n": 2,
+     "dirs": [
+      45.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-2",
+     "layer": "L4-SIG",
+     "at": [
+      62.65,
+      11.9
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-2",
+     "layer": "L4-SIG",
+     "at": [
+      63.6,
+      15.4
+     ],
+     "n": 2,
+     "dirs": [
+      45.0,
+      180.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-10",
+     "layer": "Top Layer",
+     "at": [
+      62.7,
+      14.4
+     ],
+     "n": 2,
+     "dirs": [
+      135.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-10",
+     "layer": "Top Layer",
+     "at": [
+      62.5,
+      14.6
+     ],
+     "n": 2,
+     "dirs": [
+      180.0,
+      315.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "TDI",
+     "layer": "L3-SIG",
+     "at": [
+      61.45,
+      16.75
+     ],
+     "n": 2,
+     "dirs": [
+      135.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "TDI",
+     "layer": "L3-SIG",
+     "at": [
+      61.45,
+      12.45
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      315.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "TDI",
+     "layer": "L4-SIG",
+     "at": [
+      61.76,
+      12.14
+     ],
+     "n": 2,
+     "dirs": [
+      135.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "TDI",
+     "layer": "Bottom Layer",
+     "at": [
+      61.6,
+      12.83
+     ],
+     "n": 2,
+     "dirs": [
+      45.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "TDO",
+     "layer": "L3-SIG",
+     "at": [
+      61.7,
+      4.3
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      315.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "TDO",
+     "layer": "L3-SIG",
+     "at": [
+      63.18,
+      2.82
+     ],
+     "n": 2,
+     "dirs": [
+      135.0,
+      270.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "VCC3V3",
+     "layer": "Bottom Layer",
+     "at": [
+      62.0,
+      17.18
+     ],
+     "n": 2,
+     "dirs": [
+      90.0,
+      225.0
+     ],
+     "min_angle": 135.0
+    },
+    {
+     "net": "PMOD-9",
+     "layer": "Bottom Layer",
+     "at": [
+      64.25,
+      12.7
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      180.0
+     ],
+     "min_angle": 180.0
+    },
+    {
+     "net": "PMOD-8",
+     "layer": "L3-SIG",
+     "at": [
+      64.095,
+      15.24
+     ],
+     "n": 2,
+     "dirs": [
+      0.0,
+      180.0
+     ],
+     "min_angle": 180.0
+    }
+   ]
+  },
+  "planeweb": {
+   "status": "PASS",
+   "summary": "pour model on each model's own outline: L2 main 1440.57 -> 1410.07 mm2, L5 main 1414.57 -> 1383.31 mm2 (raw); off-main objects 0 -> 0",
+   "problems": []
+  },
+  "relief": {
+   "status": "WARN",
+   "summary": "thermal spokes (model, 0.15 / gap 0.20): J1-5 4->3, J1-11 4->4, J1-6 4->4, J1-12 4->4, JP3-3 4->4, JP4-3 4->4; other TH plane pads losing spokes 0",
+   "problems": [],
+   "warnings": [
+    "J1-5: 3 of 4 spokes on L2-GND (model): [('-x', 'JA4 62.450,9.100 Top>Bot 0.35/0.20', -0.0828)]"
+   ]
+  },
+  "body_check": {
+   "status": "PASS",
+   "summary": "findings 18 (current 18): new or worse 0 (0 overlaps), gone 0",
+   "problems": [],
+   "warnings": []
+  },
+  "comp_clearance": {
+   "status": "PASS",
+   "summary": "movers' bodies below Altium Component Clearance (0.254, X2 0.05), new: 0; nearest {'J1': [(2.49, 'R4', 0.254)], 'R26': [(0.4501, 'R25', 0.254)], 'R29': [(0.8918, 'R28', 0.254)], 'R32': [(0.7207, 'R31', 0.254)], 'R90': [(0.4581, 'R5', 0.254)], 'R93': [(0.34, 'R92', 0.254)]}",
+   "problems": [],
+   "result": {
+    "J1": {
+     "side": "Top",
+     "body": [
+      [
+       62.59,
+       5.08,
+       67.67,
+       20.32
+      ]
+     ],
+     "nearest": [
+      [
+       2.49,
+       "R4",
+       0.254
+      ],
+      [
+       5.3647,
+       "C145",
+       0.254
+      ],
+      [
+       5.3647,
+       "C142",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R26": {
+     "side": "Bottom",
+     "body": [
+      [
+       61.85,
+       5.3501,
+       62.15,
+       5.9501
+      ]
+     ],
+     "nearest": [
+      [
+       0.4501,
+       "R25",
+       0.254
+      ],
+      [
+       1.02,
+       "R29",
+       0.254
+      ],
+      [
+       2.4319,
+       "R28",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R29": {
+     "side": "Bottom",
+     "body": [
+      [
+       61.85,
+       6.9701,
+       62.15,
+       7.5701
+      ]
+     ],
+     "nearest": [
+      [
+       0.8918,
+       "R28",
+       0.254
+      ],
+      [
+       1.02,
+       "R26",
+       0.254
+      ],
+      [
+       1.2537,
+       "R25",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R32": {
+     "side": "Bottom",
+     "body": [
+      [
+       61.75,
+       9.9501,
+       62.05,
+       10.5501
+      ]
+     ],
+     "nearest": [
+      [
+       0.7207,
+       "R31",
+       0.254
+      ],
+      [
+       1.356,
+       "R28",
+       0.254
+      ],
+      [
+       2.38,
+       "R29",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R90": {
+     "side": "Bottom",
+     "body": [
+      [
+       61.67,
+       13.0499,
+       61.97,
+       13.6499
+      ]
+     ],
+     "nearest": [
+      [
+       0.4581,
+       "R5",
+       0.254
+      ],
+      [
+       1.593,
+       "R31",
+       0.254
+      ],
+      [
+       2.3494,
+       "R33",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    },
+    "R93": {
+     "side": "Bottom",
+     "body": [
+      [
+       61.3999,
+       17.5,
+       61.9999,
+       17.8
+      ]
+     ],
+     "nearest": [
+      [
+       0.34,
+       "R92",
+       0.254
+      ],
+      [
+       1.9,
+       "R99",
+       0.254
+      ],
+      [
+       2.078,
+       "R91",
+       0.254
+      ]
+     ],
+     "below_rule": []
+    }
+   }
+  },
+  "sliver": {
+   "status": "PASS",
+   "summary": "webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0; moved pad openings 34",
+   "problems": [],
+   "warnings": [],
+   "new_or_changed": [],
+   "gone": []
+  },
+  "outside": {
+   "status": "PASS",
+   "summary": "bodies nearest the east edge [(0.91, 'Top', 'J1'), (6.43, 'Bottom', 'R26')]; J1 Mechanical 7 east x 67.7716; overlay ink east-most [(62.33, 'arc J1 layer 33')]; polygons east 68.33 (edge 68.5800)",
+   "problems": [],
+   "bodies_east": [
+    [
+     0.91,
+     "Top",
+     "J1"
+    ],
+    [
+     6.43,
+     "Bottom",
+     "R26"
+    ],
+    [
+     6.43,
+     "Bottom",
+     "R29"
+    ],
+    [
+     6.53,
+     "Bottom",
+     "R32"
+    ],
+    [
+     6.5801,
+     "Bottom",
+     "R93"
+    ],
+    [
+     6.61,
+     "Bottom",
+     "R90"
+    ]
+   ]
+  },
+  "silk": {
+   "status": "PASS",
+   "summary": "findings copper 0->0, opening 20->20; title 'ZULU A7' at (40.30, 3.77) box [40.21, 3.68, 49.0567, 5.16] worst copper (0.394, \"text 'C19'@(38.303,2.411)\") opening (0.394, \"text 'C19'@(38.303,2.411)\"); rev 'REV 2.7' at (49.00, 15.20) h 1.00 / 0.15 mirrored box [42.2583, 15.125, 49.075, 16.275] worst copper (0.375, 'copper R134-2') opening (0.325, 'opening R134-2'), to J1 13.8452; J1 dot at [62.13, 19.05] worst copper (0.5902, 'copper J1-1') opening (0.5402, 'opening J1-1')",
+   "problems": [],
+   "warnings": [],
+   "title": {
+    "before": {
+     "text": "ZULU A7 2.2",
+     "x": 37.7,
+     "y": 3.77,
+     "rot": 0.0,
+     "h": 1.3,
+     "stroke": 0.18,
+     "box": [
+      37.61,
+      3.68,
+      51.6567,
+      5.16
+     ]
+    },
+    "after": {
+     "text": "ZULU A7",
+     "x": 40.3,
+     "y": 3.77,
+     "rot": 0.0,
+     "h": 1.3,
+     "stroke": 0.18,
+     "box": [
+      40.21,
+      3.68,
+      49.0567,
+      5.16
+     ],
+     "idx": 43
+    },
+    "changed": true
+   },
+   "title_gaps": {
+    "box": [
+     40.21,
+     3.68,
+     49.0567,
+     5.16
+    ],
+    "worst_copper": [
+     0.394,
+     "text 'C19'@(38.303,2.411)"
+    ],
+    "below_copper": [],
+    "bodies_hit": [],
+    "edge_copper": 3.68,
+    "worst_opening": [
+     0.394,
+     "text 'C19'@(38.303,2.411)"
+    ],
+    "below_opening": [],
+    "edge_opening": 3.68
+   },
+   "rev": {
+    "text": "REV 2.7",
+    "x": 49.0,
+    "y": 15.2,
+    "h": 1.0,
+    "stroke": 0.15,
+    "mirrored": true,
+    "box": [
+     42.2583,
+     15.125,
+     49.075,
+     16.275
+    ],
+    "idx": 1000000
+   },
+   "rev_gaps": {
+    "box": [
+     42.2583,
+     15.125,
+     49.075,
+     16.275
+    ],
+    "worst_copper": [
+     0.375,
+     "copper R134-2"
+    ],
+    "below_copper": [],
+    "bodies_hit": [],
+    "edge_copper": 9.125,
+    "worst_opening": [
+     0.325,
+     "opening R134-2"
+    ],
+    "below_opening": [],
+    "edge_opening": 9.125,
+    "gap_to_j1_pads": 13.8452
+   },
+   "dot": [
+    {
+     "at": [
+      62.13,
+      19.05
+     ],
+     "r": 0.1,
+     "w": 0.2,
+     "worst_copper": [
+      0.5902,
+      "copper J1-1"
+     ],
+     "below_copper": [],
+     "worst_opening": [
+      0.5402,
+      "opening J1-1"
+     ],
+     "below_opening": [],
+     "nearest_pad_copper": [
+      [
+       0.5902,
+       "J1-1"
+      ],
+      [
+       1.3336,
+       "R4-6"
+      ]
+     ]
+    }
+   ],
+   "dot_current": [
+    {
+     "at": [
+      63.4,
+      19.05
+     ],
+     "r": 0.1,
+     "w": 0.2,
+     "worst_copper": [
+      0.5902,
+      "copper J1-1"
+     ],
+     "below_copper": [],
+     "worst_opening": [
+      0.5402,
+      "opening J1-1"
+     ],
+     "below_opening": [],
+     "nearest_pad_copper": [
+      [
+       0.5902,
+       "J1-1"
+      ],
+      [
+       1.5847,
+       "J1-2"
+      ]
+     ]
+    }
+   ]
+  },
+  "mating": {
+   "status": "PASS",
+   "summary": "mating_gate judge on the KiCad dump with the JTAG + J1-step movers and the outline [68.58, 25.4]: fails 0, warns 0; J1 side Top, fit residual 0.0, mates up (+Z, out of the top side); J1 outer column to the east edge 2.1800 (Rev 2 2.18); J1 body east x 67.6700 (0.9100 inside)",
+   "problems": [],
+   "warnings": []
+  }
+ }
+}

@@ -1,0 +1,35 @@
+gate_jtag A_v3: PASS
+PASS inputs            current bb513e6c, pcb e7c1957d, base_moved 3ff61273, twin 50bb8e4d (66+17 removed, 149+48 added), spots 93ce76a8; comps.json == Components6 for 207 parts
+PASS placement         moved ['JP3', 'JP4', 'C11', 'C12', 'C13', 'R34', 'R35']; JP3 (11.4200, 21.0000) r0, JP4 (3.8000, 21.0000) r0, C11 (5.2999, 22.3400) r0, C12 (7.5998, 22.3400) r0, C13 (2.1500, 19.5900) r0, R34 (14.4200, 17.5900) r90, R35 (9.8998, 22.3400) r0; footprint model 112 pads max 0.00012; no-PMOD max 0.00012 (placement.json agrees)
+PASS base_moved        only the movers' pads may differ from CURRENT; 22 moved pads
+PASS route_check       official CLI, edge 0.30: violations: 0 | open connections after the plan: 1 on 1 nets | PASS
+PASS widthcheck        width violations 0 of 149 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS judge             drc {'unmoved_base': 34, 'base_moved': 79, 'result': 34, 'new_vs_unmoved': 0, 'fixed_vs_unmoved': 0}; drc_new 0, emit problems 0, open 0, through-in-SMD 0, dup t/v 23/0 (current 23/0)
+PASS prune_stubs       0 tracks, 0 vias dead; open after prune: 0 {}; in process dead 0/0; result == judge result: True
+PASS route_conn        open connections 0 on 0 nets; in process 0 {}
+PASS route_check_0.40  in process, edge 0.40, SDRAM rules on 55 derived SDRAM nets, 15 X3 keep-outs as obstacles: violations: 0 | open connections after the plan: 1 on 1 nets | PASS
+PASS drc_sdram         exact DRC with SDRAM rules on every SDRAM net: current 34, result 34, new 0, fixed 0
+PASS bottom_land       6 pads with a Bottom land; 0 same-net Bottom contacts, 0 only on the 1.524 annulus
+PASS ownership         removed 66 tracks + 17 vias, added 149 tracks + 48 vias on 13 nets ['GND', 'SD-CMD', 'SD-DAT0', 'SD-DAT1', 'SD-DAT2', 'SD-DAT3', 'TCK', 'TDI', 'TDO', 'TMS', 'VCC1V0', 'VCC3V3', 'VU'] in 22 added cluster(s)
+PASS sdram             55 SDRAM nets (U3 39 + series R119..R134): 529 tracks / 112 vias, identical to CURRENT: True
+PASS jtag              TCK JP3-1 branch 25.8363 mm, net +23.01 mm (63.93 -> 86.94); TMS JP3-2 branch 31.7997 mm, net +27.31 mm (49.82 -> 77.13); TDI JP4-1 branch 35.1891 mm, net +35.28 mm (58.49 -> 93.78); TDO JP4-2 branch 37.0555 mm, net +37.69 mm (62.94 -> 100.63)
+PASS via_types         new vias by type {'through': 4, 'laser L4-L5': 12, 'laser L5-Bot': 17, 'buried L3-L4': 5, 'laser L2-L3': 5, 'laser Top-L2': 5}
+PASS edge_new          new / moved copper to the board edge: min 0.425 (rule 0.40)
+PASS copper_margin     249 moved-pad layers / new items, min gap to other nets 0.1068 (rule 0.09, aim 0.10): 0 below rule, 0 below aim
+PASS hole_hole         48 new vias + 6 moved TH holes: min hole gap on a shared layer 0.2508 (rule 0.24); 16 disjoint-span pairs < 0.24 (listed)
+PASS through_over_smd  through-via lands overlapping an SMD pad: 0 (current 0); tangent 10 (current 10), new tangent 0
+PASS via_in_smd_new    microvia-in-SMD-pad pairs: current 141, result 141, new 6 (0 not fully inside the pad)
+PASS g_ring            through vias with the land edge < 0.63 from X3 G1/G2: 0 (current 0); TH holes nearer than 0.63: [(0.5691, 'JP4-1 hole', 'G2'), (0.6156, 'JP4-2 hole', 'G2')]
+PASS keepouts          13 Top keep-outs (SLOT8, SLOT7, SLOT6, SLOT5, SLOT4, SLOT3, SLOT2, SLOT1, X3STRIP, NP_STRIP, NP_G1N, NP_G1E, NP_G1S): Top copper overlapping one 0 (current 0), new 0; new / moved copper within 0.09: 0 (nearest 0.288)
+PASS usb               hash 8e4660cf3c4d702dc00fb57ce9212718 (current 8e4660cf3c4d702dc00fb57ce9212718), P 12.1863 N 12.1863, min gap 0.1500; L2 voids within 0.10: 2 (current 2), new 0
+PASS lasers            lasers 1323 -> 1351 (mark_microvias --expect 1351); Top-L2 356 -> 361, L2-L3 314 -> 319, L4-L5 318 -> 328, L5-Bot 335 -> 343; buried 409 -> 413, through 327 -> 326; vias 2059 -> 2090
+PASS planeweb          L2 main 1441.79 -> 1441.28 mm2, L5 main 1414.94 -> 1412.78 mm2 (raw); off-main objects 0 -> 0
+PASS relief            thermal spokes (model, 0.15 / gap 0.20): JP3-3 [13.96, 21.0] on L2 4 -> 4, JP4-3 [6.34, 21.0] on L5 4 -> 4; other TH plane pads losing spokes 0
+WARN body_check        findings 18 (current 15): new or worse 3 (0 overlaps), gone 0
+       warning: Bottom body_pad X2[11-20] C11 2 0.070
+       warning: Bottom body_pad X2[11-20] C12 2 0.070
+       warning: Bottom body_pad X2[11-20] R35 2 0.070
+PASS comp_clearance    movers' bodies below Altium Component Clearance (0.254, X2 0.05), new: 0; nearest {'C11': [(0.27, 'X2[11-20]', 0.05)], 'C12': [(0.27, 'X2[11-20]', 0.05)], 'C13': [(2.0, 'C149', 0.254)], 'R34': [(1.445, 'C84', 0.254)], 'R35': [(0.27, 'X2[11-20]', 0.05)]}; JP3/JP4 have no body (exempt), pad extents below the rule: 2 (listed, guess at Altium's no-body case)
+PASS sliver            webs < 0.10: 0 (current 0); < 0.11: 27 (current 27); new or changed < 0.11: 0; moved / re-landed pad openings 28
+WARN silk              findings copper 0->0, opening 19->20; X2 labels worst copper (0.2552, '1V0') opening (0.254, '1V0'), to JP pads copper (0.352, '1V0', 'JP4-1') opening (0.302, '1V0', 'JP4-1'); hidden ['X3', 'R34', 'JP3', 'JP4']; title 'ZULU A7 2.2' -> 'ZULU A7 2.7' at (37.70, 3.77) h 1.30 stroke 0.18
+       warning: 1 new opening-metric silk findings: [('arc U7 (7.825, 20.4, 7.825, 20.4)', 'opening JP3-1', 0.205)]
