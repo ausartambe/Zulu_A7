@@ -1,0 +1,172 @@
+== T0 as it is (nothing moved yet: C3, C12, C146 and R80 still in the way)
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates east, face 0.20..0.20 mm from the east edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: its body (x 36.95..50.80 y 4.88..17.98) overlaps 2 part(s): C3 pad 2 0.45, pad 1 0.45, body 0.25; C12 pad 2 0.03
+   | MATING GATE: 1 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.100 mm pad X3-G1 (GND); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.100 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE FAIL Bottom body_pad      C3         X3         A     -0.530 mm
+   | BODY GATE FAIL Bottom body_body_max C3         X3               -0.475 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C3         2     -0.450 mm
+   | BODY GATE FAIL Bottom body_body     C3         X3               -0.250 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C12        2     -0.030 mm
+   | BODY GATE: 5 fail, 7 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 5 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     both gates refuse the board while parts sit in the socket
+== design position, the four parts set aside
+   | MATING GATE X3   MOLEX-503398-1892        ok     Bottom side, mates east, face 0.20..0.20 mm from the east edge, an ejected card end 6.40 mm past it
+   | MATING GATE: 0 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.100 mm pad X3-G1 (GND); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.100 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   met     mating gate PASS, X3 ok
+   met     body gate PASS
+   X3: {'side': 'Bottom', 'angle': 270.0, 'dir_compass': 'east', 'edge_word': 'right', 'edge_span': 'short', 'face_out': [0.2, 0.2], 'grip_out': 6.4, 'pad_edge': [0.3, 'G1'], 'fit_residual': 0.0, 'mirror_residual': 16.5158}
+   met     front 0.20 past the edge, ejected card 6.40 past it, nearest pad 0.30 inside
+   met     the mirror image of the land pattern is far off (residual > 1 mm)
+   met     opening_edge() gives 'right' for the notes
+   round hardware, mm: {'A Top': 5.0, 'A Bottom': 4.7, 'B Top': 5.0, 'B Bottom': 5.0, 'C Top': 5.0, 'C Bottom': 3.7, 'D Top': 5.0, 'D Bottom': 3.7}  X3 at {'C': 2.1, 'D': 2.06}
+   met     fastener diameters: C and D Bottom 3.7 (3.8 at C alone), A 4.7, the rest 5.0
+   Screw heads, washers, spacers and support pins at the four 2.50 mm holes (top view, mm: A 2.54/2.54, B 2.54/20.32, C 48.26/2.54, D 48.26/20.32): round, no hex, largest diameter on the top side 5.0 mm at A, B, C and D, on the bottom side 5.0 mm at B, 4.7 mm at A, 3.7 mm at C and D (the pads of X3 are 2.10 and 2.06 mm from the centres of C and D on the bottom side). Do not drill the holes out.
+== X3 turned 180 degrees about its origin
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates west, face -36.95..-36.95 mm from the west edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): the card opening faces west, INTO the board: its mating face is 36.95 mm inside the outline along that direction (the microSD card path crosses the board to the west edge); the part sits 0.20 mm from the east edge with its back to it
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): pad A copper is 0.480 mm past the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: the card 11.0 x 15.0 in all three states: fully pushed (end 1.90 past the housing front), locked (2.80), ejected (6.20) (x 30.75..50.05 y 5.10..16.10) overlaps 14 part(s): C140 pad 1 1.30, pad 2 1.30, body 1.25; C141 pad 2 1.30, body 1.25, pad 1 0.80; C142 pad 1 1.30, pad 2 1
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: the finger on the card from the fully pushed position out to the card pulled free (inner end at the housing front) + 3 mm margin, 1 mm either side (x 18.95..35.05 y 4.10..17.10) overlaps 35 part(s): C140 pad 1 1.30, body 1.10; C141 pad 1 1.30, pad 2 1.30, body 1.25; C142 pad 
+   | MATING GATE: 4 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.060 mm pad X3-G4 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G3 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE FAIL X3: body_mech.json was derived for ('BOTTOM', 270, 'MOLEX-503398-1892'), the board has ('BOTTOM', 90, 'MOLEX-503398-1892')
+   | BODY GATE: 1 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 1 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     mating gate FAIL: opening faces into the board
+   met     body gate FAIL (rotation is not the one body_mech.json was derived for)
+== X3 moved 1 mm inboard
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates east, face -0.80..-0.80 mm from the east edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): mating face -0.80..-0.80 mm from the east edge (allowed 0.00..0.30; <0 = inside the board)
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: its body (x 35.95..50.00 y 4.88..17.98) overlaps 6 part(s): C142 pad 2 0.80, body 0.30; C98 pad 2 0.80, body 0.30; C140 pad 2 0.50; C4 pad 2 0.30, pad 1 0.30, body 0.10; C106 pad 2 0.23; C104 pad 2 0.10
+   | MATING GATE: 2 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.060 mm pad X3-G1 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE FAIL Bottom body_pad      X3         C142       2     -0.800 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C98        2     -0.800 mm
+   | BODY GATE FAIL Bottom body_body_max C142       X3               -0.550 mm
+   | BODY GATE FAIL Bottom body_body_max C98        X3               -0.550 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C140       2     -0.500 mm
+   | BODY GATE FAIL Bottom body_pad      C4         X3         A     -0.380 mm
+   | BODY GATE FAIL Bottom body_body_max C4         X3               -0.325 mm
+   | BODY GATE FAIL Bottom body_body     C142       X3               -0.300 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C4         2     -0.300 mm
+   | BODY GATE FAIL Bottom body_body     C98        X3               -0.300 mm
+   | BODY GATE FAIL Bottom body_body_max C140       X3               -0.250 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C106       2     -0.230 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C104       2     -0.100 mm
+   | BODY GATE FAIL Bottom body_body     C4         X3               -0.100 mm
+   | BODY GATE: 14 fail, 8 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 14 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     mating gate FAIL: housing front 0.80 mm inside the edge
+== X3 moved 0.0004 mm toward the edge (pads 0.2996 inside)
+   | MATING GATE X3   MOLEX-503398-1892        ok     Bottom side, mates east, face 0.20..0.20 mm from the east edge, an ejected card end 6.40 mm past it
+   | MATING GATE: 0 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.100 mm pad X3-G1 (GND); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.100 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   met     rounding passes
+== X3 moved 0.0010 mm toward the edge (pads 0.2990 inside)
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates east, face 0.20..0.20 mm from the east edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): pad G1 copper is 0.299 mm inside the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+   | MATING GATE: 1 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.101 mm pad X3-G1 (GND); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.101 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   met     mating gate FAIL on pad_edge_min
+== X3 moved 0.0500 mm toward the edge (pads 0.2500 inside)
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates east, face 0.25..0.25 mm from the east edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): pad G1 copper is 0.250 mm inside the board outline (needs >= 0.30 mm inside, tools/mating.json pad_edge_min)
+   | MATING GATE: 1 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.111 mm pad X3-G1 (GND); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.111 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   met     mating gate FAIL on pad_edge_min
+== X3 moved 0.19 mm inboard (front +0.01)
+   | MATING GATE X3   MOLEX-503398-1892        ok     Bottom side, mates east, face 0.01..0.01 mm from the east edge, an ejected card end 6.21 mm past it
+   | MATING GATE: 0 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.072 mm pad X3-G1 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.072 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE: 0 fail, 9 warn (gap 0.10 mm) on synthetic.PcbDoc
+   met     face window holds
+== X3 moved 0.21 mm inboard (front -0.01)
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates east, face -0.01..-0.01 mm from the east edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): mating face -0.01..-0.01 mm from the east edge (allowed 0.00..0.30; <0 = inside the board)
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: its body (x 36.74..50.79 y 4.88..17.98) overlaps 2 part(s): C142 pad 2 0.01; C98 pad 2 0.01
+   | MATING GATE: 2 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.070 mm pad X3-G1 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.070 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE FAIL Bottom body_pad      X3         C142       2     -0.010 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C98        2     -0.010 mm
+   | BODY GATE: 2 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 2 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     face window FAILs
+== reversed card (drawing note 9): a part placed beside the housing on the hole D side
+==    C142 at (45.80, 18.60)
+   | MATING GATE X3   MOLEX-503398-1892        FAIL   Bottom side, mates east, face 0.20..0.20 mm from the east edge
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: its body (x 36.95..50.80 y 4.88..17.98) overlaps 1 part(s): C142 pad 1 0.13, pad 2 0.13, body 0.01
+   | MATING GATE FAIL X3 (MOLEX-503398-1892): Bottom side: the reversed card: the part of it that comes out beside the housing on the -X side (drawing note 9) (x 44.55..47.15 y 17.98..18.73) overlaps 1 part(s): C142 pad 1 0.75, pad 2 0.75, body 0.75
+   | MATING GATE: 2 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.100 mm pad X3-G1 (GND); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.100 mm)
+   | BODY GATE hole D Bottom nearest 1.365 mm pad C142-2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE FAIL Bottom body_body_max C142       X3               -0.305 mm
+   | BODY GATE FAIL Bottom body_pad      X3         C142       1     -0.130 mm
+   | BODY GATE FAIL Bottom body_body     C142       X3               -0.005 mm
+   | BODY GATE FAIL mounting hole D Bottom: pad C142-2 (GND) at 1.365 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole D Bottom: body C142 at 1.685 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole D Bottom: body C142 at 1.825 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE: 6 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 6 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     mating gate FAIL: C142 in the reversed-card strip
+== the old socket: table and body model must not accept a Hirose on Rev 3
+==    Rev 2 board (DM3D-SF) under the Rev 3 tables
+   | MATING GATE X3   DM3D-SF                  ok     Bottom side, mates east, face -1.00..-1.00 mm from the east edge, an inserted card end 3.35 mm past it
+   | MATING GATE: 0 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.532 mm pad X3-G4 (GND); round hardware up to 4.7 mm
+   | BODY GATE hole D Bottom nearest 2.532 mm pad X3-G1 (GND); round hardware up to 4.7 mm
+   | BODY GATE FAIL X3: body_mech.json was derived for ('BOTTOM', 270, 'MOLEX-503398-1892'), the board has ('BOTTOM', 270, 'DM3D-SF')
+   | BODY GATE: 1 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 1 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     body gate FAIL: body_mech.json expects MOLEX-503398-1892
+== Level 1: the exception covers X3 at C and D Bottom only
+==    a foreign via land 2.06 mm from hole C on the Bottom
+   | MATING GATE X3   MOLEX-503398-1892        ok     Bottom side, mates east, face 0.20..0.20 mm from the east edge, an ejected card end 6.40 mm past it
+   | MATING GATE: 0 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.060 mm via TEST (48.260, 4.750); round hardware up to 3.8 mm (X3 exception of 2026-12-16: X3 at 2.100 mm)
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 3.7 mm (X3 exception of 2026-12-16: X3 at 2.060 mm)
+   | BODY GATE FAIL mounting hole C Bottom: via TEST (48.260, 4.750) at 2.060 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE: 1 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 1 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     body gate FAIL: foreign copper in the keepout
+==    X3 0.10 mm toward hole D
+   | MATING GATE X3   MOLEX-503398-1892        ok     Bottom side, mates east, face 0.20..0.20 mm from the east edge, an ejected card end 6.40 mm past it
+   | MATING GATE: 0 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.199 mm pad X3-G1 (GND); round hardware up to 3.9 mm (X3 exception of 2026-12-16: X3 at 2.199 mm)
+   | BODY GATE hole D Bottom nearest 1.960 mm pad X3-G2 (GND); round hardware up to 3.5 mm (X3 exception of 2026-12-16: X3 at 1.960 mm)
+   | BODY GATE FAIL mounting hole D Bottom: pad X3-G2 (GND) at 1.960 mm, closer than the 2.00 mm the 2026-12-16 exception for X3 allows
+   | BODY GATE: 1 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 1 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     body gate FAIL: X3 under the 2.00 mm floor
+==    another footprint at X3
+   | MATING GATE FAIL X3: footprint SOMETHING-ELSE has no mating model (add it to tools/mating.json from its datasheet)
+   | MATING GATE: 1 fail, 0 warn, 3 exempt on synthetic.PcbDoc
+   | BODY GATE hole C Bottom nearest 2.100 mm pad X3-G1 (GND); round hardware up to 4.7 mm
+   | BODY GATE hole D Bottom nearest 2.060 mm pad X3-G2 (GND); round hardware up to 4.7 mm
+   | BODY GATE FAIL X3: body_mech.json was derived for ('BOTTOM', 270, 'MOLEX-503398-1892'), the board has ('BOTTOM', 270, 'SOMETHING-ELSE')
+   | BODY GATE FAIL mounting hole C Bottom: pad X3-G1 (GND) at 2.100 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole C Bottom: body X3 at 2.140 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole C Bottom: body X3 at 2.340 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole D Bottom: pad X3-G2 (GND) at 2.060 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole D Bottom: body X3 at 2.140 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE FAIL mounting hole D Bottom: body X3 at 2.340 mm, inside the 2.50 mm fastener keepout
+   | BODY GATE: 7 fail, 5 warn (gap 0.10 mm) on synthetic.PcbDoc
+   | component-body gate failed: 7 overlap(s), unmodelled footprint(s) or mounting-hole keepout violation(s); see the BODY GATE FAIL lines
+   met     no exception for another footprint
+
+ALL GATE TESTS PASS

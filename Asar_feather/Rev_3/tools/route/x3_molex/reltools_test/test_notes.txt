@@ -1,0 +1,35 @@
+X3 in the schematic now: Hirose DM3D-SF
+   met     the board with the Hirose footprint: refused (X3's footprint is DM3D-SF, Rev 3 needs MOLEX-503398-1892)
+   met     the Molex footprint with the old part number: refused (PROCESS_SPEC: 503398-1892 is not on the BOM as X3 only (refs None), or it has verified REFLOW_LIMITS too: the schematic's MANF# must read exactly that)
+WARNING: X3 (503398-1892): reflow limits not verified by us; the notes refer to Molex PS-503398-002-001
+   met     the pending list of moved parts: refused (REV3_MOVED is PENDING; measured against Rev 2's CPL: C3 36.9500mm 11.4300mm Bottom 90 -> 36.4500mm 11.4300mm Bottom 90; C12 35.9800mm 7.2300mm Bottom 0 -> 35.98)
+against Rev_2/assembly/Asar_Feather_Rev2_PCBWay_Assembly_2026-12-16_PROVISIONAL.zip: 194 CPL rows, only C3, C12, C146, R80, X3 changed; BOM changed only in X3's line (DM3D-SF -> 503398-1892)
+against Rev_2/assembly/Asar_Feather_Rev2_PCBWay_Assembly_2026-12-16_PROVISIONAL.zip: 194 CPL rows, only C3, C12, C146, R80, X3 changed; BOM changed only in X3's line (DM3D-SF -> 503398-1892)
+   met     validate() without a fabrication package: refused (the notes name Asar_Feather_Rev3_PCBWay_Fabrication_2026-12-16_PROVISIONAL.zip / Asar_Feather_Rev3_PCBWay_FAB_NOTES.txt, which do not exist; run the packager fi)
+against Rev_2/assembly/Asar_Feather_Rev2_PCBWay_Assembly_2026-12-16_PROVISIONAL.zip: 194 CPL rows, only C3, C12, C146, R80, X3 changed; BOM changed only in X3's line (DM3D-SF -> 503398-1892)
+   met     a BOM that still describes a push-pull socket: refused (the BOM still describes Rev 2's Hirose socket on ['X3']: update Comment and SPEC too)
+BOM X3: {"Item #": "68", "Designator": "X3", "Qty": "1", "Manufacturer": "Molex", "Mfg Part #": "503398-1892", "Description / Value": "microSD push-push, top mount, 0.5 A", "Package/Footprint": "Molex 503398 microSD push-push socket, SMT, 13.1 x 14.05 x 1.28 mm", "Type": "SMD", "Your Instructions / Notes": "microSD push-push socket, bottom side: the card opening faces the right (east) short board edge and the housing front stands 0.20 mm past it; align the part to its pads, flat on the board. GCT MEM2080-00-128-00-A has the same pads: quote it as the second source if you need it, but do not fit it without our written approval. It sees the second (top-side) reflow upside down: support or glue if your process needs it, no glue in or under the card slot. Reflow: per Molex product specification PS-503398-002-001. On the bottom side it goes through both reflows: check that the specification allows your two passes; no third pass and no hot-air rework at or near X3. No washing: no immersion, spray or ultrasonic cleaning with X3 fitted. Keep flux and cleaning solution out of its card slot and eject mechanism; if flux must be removed near X3, clean its joints locally only."}
+CPL X3: {"Designator": "X3", "Mid X": "43.5850mm", "Mid Y": "11.4300mm", "Layer": "Bottom", "Rotation": "270"}
+   met     notes: Molex specification named
+   met     notes: second source named
+   met     notes: no Hirose rating left
+   met     BOM line: Molex specification named
+   met     BOM line: second source named
+   met     BOM line: no Hirose rating left
+   met     notes say: card opening faces the right board edge
+   met     notes say: The housing front stands 0.20 mm PAST that edge
+   met     notes say: front shell pads are 0.30 mm and its contact pads 0.65 mm inside it
+   met     notes say: 6.40 mm past the edge when ejected, 3.00 mm when locked and 2.10 mm when fully pushed in
+   met     notes say: Contact 1 (SD-DAT2) is at the south end
+   met     notes say: 5.0 mm at B, 4.7 mm at A, 3.7 mm at C and D
+   met     notes say: NOT approved yet
+   met     notes say: Route that edge free before assembly
+   met     notes say: X3 (503398-1892) must not be washed
+   met     notes say: ASAR FEATHER REV 3 - PCBWAY ASSEMBLY NOTES
+   met     notes say: Asar_Feather_Rev3_PCBWay_Fabrication_
+   met     no Rev 2 file name left in the notes
+   met     CPL row of X3: 43.5850, 11.4300, Bottom, 270
+   met     another part moved without being listed (C98): refused (REV3_MOVED is ['C12', 'C146', 'C3', 'R80', 'X3']; measured against Rev 2's CPL: C3 36.9500mm 11.4300mm Bottom 90 -> 36.4500mm 11.4300mm Bottom 90; C12 35.9800mm)
+   met     a listed part that did not move (C9): refused (REV3_MOVED is ['C12', 'C146', 'C3', 'C9', 'R80', 'X3']; measured against Rev 2's CPL: C3 36.9500mm 11.4300mm Bottom 90 -> 36.4500mm 11.4300mm Bottom 90; C12 35.)
+
+ALL NOTE TESTS PASS

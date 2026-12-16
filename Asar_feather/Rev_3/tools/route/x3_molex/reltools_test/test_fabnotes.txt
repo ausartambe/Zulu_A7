@@ -1,0 +1,38 @@
+   met     main() on the present board stops before writing: ["Rev_3's PcbDoc is still Rev 2's board (MD5 9f45232b): nothing to release"]
+EXPECTED_PCB_SHA256 = "18615981925A35A16E6516B0CF73A31ECE624C17DF43FC245D3E705BD983DF65"
+EXPECTED_PCB_MD5 = "9f45232b1807c608c17f15b4a2eac0c8"
+EXPECTED_DRILLS = {
+    "RoundHoles-Plated.TXT": {"03": (0.20, 107), "05": (1.00, 28)},
+    "RoundHoles-NonPlated.TXT": {"06": (2.50, 4)},
+    "SlotHoles-Plated.TXT": {"04": (0.50, 2)},
+    "RoundHoles-Plated.TX3": {"02": (0.15, 315)},
+    "RoundHoles-Plated.TX6": {"01": (0.10, 180), "02": (0.15, 227)},
+    "RoundHoles-Plated.TX7": {"01": (0.10, 128), "02": (0.15, 199)},
+    "RoundHoles-Plated.TX9": {"01": (0.10, 63), "02": (0.15, 244)},
+    "RoundHoles-Plated.TX10": {"01": (0.10, 44), "02": (0.15, 292)},
+}
+EXPECTED_MICROVIA_TOTAL = 1377
+
+   met     pending pins: the measured values are printed (here Rev 2's): ['pins PENDING: EXPECTED_PCB_SHA256, EXPECTED_PCB_MD5, EXPECTED_DRILLS, EXPECTED_MICROVIA_TOTAL; the measured values are printed above']
+   met     Rev 2's CAM files against Rev 2's package: no image changed
+   met     Rev 2's CAM files in a Rev 3 package: refused (CAM files against Rev 2's package: changed []; ['GM', 'RoundHoles-NonPlated.TXT', 'SlotHoles-Plated.TXT'] must not change, ['GBL', 'GBP', 'GBS', 'GTO'] must)
+   met     a changed outline: refused (CAM files against Rev 2's package: changed ['GBL', 'GBS', 'GBP', 'GTO', 'GM']; ['GM', 'RoundHoles-NonPlated.TXT', 'SlotHoles-Plated.TXT'] must not change, ['GBL', 'GBP', 'GBS', 'GTO'] must)
+   met     a board whose silkscreen still says REV2: refused (the silkscreen revision mark is not REV3 once (0 found, REV2 1 times): change it on the board)
+   met     a new via beside the U1 field (Q6): refused (vias in or beside the U1 field changed since Rev 2 (L2-GND-L3-SIG 0.30 at (29.330, 6.850)): measure the L2 strips on this board's G1 and set Q6_STRIPS)
+   met     Q6 re-measured on this board: accepted
+   met     notes say: ASAR A7 FEATHER REV 3 - PCBWAY FABRICATION NOTES
+   met     notes say: silkscreen "ASAR A7" and "REV3"
+   met     notes say: now stands 0.20 mm PAST that edge
+   met     notes say: front shell pads are 0.30 mm and its contact pads 0.65 mm inside it
+   met     notes say: Moved for it: C3, C12, C146, R80 (assembly CPL)
+   met     notes say: 5.0 mm at B, 4.7 mm at A, 3.7 mm at C and D
+   met     notes say: at least 0.810 mm from a non-plated hole wall
+   met     notes say: X3 has L5-Bottom lasers in pads 1, 4 (VIA-IN-PAD)
+   met     notes say: overhangs it by 0.20 mm (up to 0.50 mm
+   met     notes say: Same image: Top copper (GTL)
+   met     notes say: Asar_Feather_Rev3_VIA_IN_PAD.csv
+   met     no Rev 2 file name, mark or 5 mm fastener text left
+   met     longest line 96
+   met     nothing written to Rev_3/fabrication
+
+ALL FABRICATION NOTE TESTS PASS

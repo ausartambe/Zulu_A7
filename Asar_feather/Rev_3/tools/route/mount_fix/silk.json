@@ -1,0 +1,307 @@
+[
+ {
+  "hole": "A",
+  "op": "move",
+  "kind": "arc",
+  "layer": "Top Overlay",
+  "owner": "LD3",
+  "applied_by": "AsarMountPlace (component-owned: moves with LD3; AsarMountSilk checks it)",
+  "old": {
+   "x": 7.305,
+   "y": 2.655,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "new": {
+   "x": 8.165,
+   "y": 2.655,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "why": "cathode dot owned by LD3: moves with the part (+0.86 x), K + (0.975, -0.375) as before; no separate edit"
+ },
+ {
+  "hole": "A",
+  "op": "move",
+  "kind": "arc",
+  "layer": "Top Overlay",
+  "owner": "LD4",
+  "applied_by": "AsarMountPlace (component-owned: moves with LD4; AsarMountSilk checks it)",
+  "old": {
+   "x": 7.305,
+   "y": 3.955,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "new": {
+   "x": 8.165,
+   "y": 3.955,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "why": "cathode dot owned by LD4: moves with the part (+0.86 x), K + (0.975, -0.375) as before; no separate edit"
+ },
+ {
+  "hole": "A",
+  "op": "move",
+  "kind": "arc",
+  "layer": "Top Overlay",
+  "owner": "LD5",
+  "applied_by": "AsarMountPlace (component-owned: moves with LD5; AsarMountSilk checks it)",
+  "old": {
+   "x": 7.305,
+   "y": 6.385,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "new": {
+   "x": 8.165,
+   "y": 6.385,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "why": "cathode dot owned by LD5: moves with the part (+0.86 x), K + (0.975, -0.375) as before; no separate edit"
+ },
+ {
+  "hole": "A",
+  "op": "none",
+  "kind": "text",
+  "layer": "Top Overlay",
+  "owner": null,
+  "old": {
+   "text": "DONE",
+   "x": 4.955,
+   "y": 7.56,
+   "h": 0.8,
+   "w": 0.15,
+   "rot": 0
+  },
+  "new": {
+   "text": "DONE",
+   "x": 4.955,
+   "y": 7.56,
+   "h": 0.8,
+   "w": 0.15,
+   "rot": 0
+  },
+  "why": "free text kept: its ink (4.88-7.96) now centres on LD5 (6.39); y gap to LD5 unchanged"
+ },
+ {
+  "hole": "A",
+  "op": "none",
+  "kind": "text",
+  "layer": "Top Overlay",
+  "owner": null,
+  "old": {
+   "text": "RXTX",
+   "x": 1.18,
+   "y": 4.335,
+   "h": 0.8,
+   "w": 0.15,
+   "rot": 90
+  },
+  "new": {
+   "text": "RXTX",
+   "x": 1.18,
+   "y": 4.335,
+   "h": 0.8,
+   "w": 0.15,
+   "rot": 90
+  },
+  "why": "free text kept beside LD6 (LD6 does not move); R136 pads now 0.50 east of its box"
+ },
+ {
+  "hole": "A",
+  "op": "none",
+  "kind": "nameon/commenton",
+  "layer": null,
+  "owner": null,
+  "old": null,
+  "new": null,
+  "why": "LD3, LD4, LD5, R136 keep NameOn/CommentOn as they are (all hidden); their hidden texts move with the parts"
+ },
+ {
+  "hole": "B",
+  "op": "move",
+  "kind": "text",
+  "layer": "Top Overlay",
+  "owner": null,
+  "applied_by": "AsarMountSilk",
+  "old": {
+   "text": "X1",
+   "x": 2.25,
+   "y": 17.35,
+   "h": 0.8,
+   "stroke": 0.15,
+   "rot": 0.0
+  },
+  "new": {
+   "text": "X1",
+   "x": 5.0,
+   "y": 14.0,
+   "h": 0.8,
+   "stroke": 0.15,
+   "rot": 0.0
+  },
+  "why": "free 'X1' legend: the moved U10 body covers its old spot; new spot is beside X1's MP1 shell tab"
+ },
+ {
+  "hole": "B",
+  "op": "move",
+  "kind": "track",
+  "layer": "Top Overlay",
+  "owner": "U10",
+  "applied_by": "AsarMountPlace (component-owned: moves with U10; AsarMountSilk checks it)",
+  "old": {
+   "x1": 4.15,
+   "y1": 17.35,
+   "x2": 4.15,
+   "y2": 17.55,
+   "w": 0.15
+  },
+  "new": {
+   "x1": 5.25,
+   "y1": 15.4,
+   "x2": 5.05,
+   "y2": 15.4,
+   "w": 0.15
+  },
+  "why": "U10's footprint pin-1 tick (its polarity mark) moves with the part; no edit, listed for the silk checks"
+ },
+ {
+  "hole": "B",
+  "op": "none",
+  "kind": "text",
+  "layer": "Top/Bottom Overlay",
+  "owner": "U10, C168, C161",
+  "old": null,
+  "new": null,
+  "why": "designators and comments of U10, C168 and C161 are hidden (NAMEON/COMMENTON FALSE); leave them hidden"
+ },
+ {
+  "hole": "D",
+  "op": "move",
+  "kind": "track",
+  "layer": "Top Overlay",
+  "owner": "U4",
+  "applied_by": "AsarMountPlace (component-owned: moves with U4; AsarMountSilk checks it)",
+  "old": {
+   "x1": 40.5,
+   "y1": 17.55,
+   "x2": 40.5,
+   "y2": 18.05,
+   "w": 0.15
+  },
+  "new": {
+   "x1": 39.95,
+   "y1": 17.55,
+   "x2": 39.95,
+   "y2": 18.05,
+   "w": 0.15
+  },
+  "why": "U4 outline segment, moves with U4 (0.55 W)"
+ },
+ {
+  "hole": "D",
+  "op": "move",
+  "kind": "track",
+  "layer": "Top Overlay",
+  "owner": "U4",
+  "applied_by": "AsarMountPlace (component-owned: moves with U4; AsarMountSilk checks it)",
+  "old": {
+   "x1": 44.43,
+   "y1": 12.95,
+   "x2": 46.5,
+   "y2": 12.95,
+   "w": 0.15
+  },
+  "new": {
+   "x1": 43.88,
+   "y1": 12.95,
+   "x2": 45.95,
+   "y2": 12.95,
+   "w": 0.15
+  },
+  "why": "U4 outline segment, moves with U4 (0.55 W)"
+ },
+ {
+  "hole": "D",
+  "op": "move",
+  "kind": "track",
+  "layer": "Top Overlay",
+  "owner": "U4",
+  "applied_by": "AsarMountPlace (component-owned: moves with U4; AsarMountSilk checks it)",
+  "old": {
+   "x1": 42.1,
+   "y1": 18.25,
+   "x2": 46.5,
+   "y2": 18.25,
+   "w": 0.15
+  },
+  "new": {
+   "x1": 41.55,
+   "y1": 18.25,
+   "x2": 45.95,
+   "y2": 18.25,
+   "w": 0.15
+  },
+  "why": "U4 outline segment, moves with U4 (0.55 W)"
+ },
+ {
+  "hole": "D",
+  "op": "move",
+  "kind": "arc",
+  "layer": "Top Overlay",
+  "owner": "U4",
+  "applied_by": "AsarMountPlace (component-owned: moves with U4; AsarMountSilk checks it)",
+  "old": {
+   "x": 40.975,
+   "y": 18.275,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "new": {
+   "x": 40.425,
+   "y": 18.275,
+   "r": 0.1,
+   "w": 0.2,
+   "sa": 0.0,
+   "ea": 360.0
+  },
+  "why": "U4 pin-1 dot (marks.json U4), moves with U4; same offset to pad 1"
+ },
+ {
+  "hole": "D",
+  "op": "none",
+  "kind": "designator",
+  "layer": null,
+  "owner": "U4 and C11",
+  "old": null,
+  "new": null,
+  "why": "NAMEON=FALSE and COMMENTON=FALSE on both parts (Components6), unchanged: hidden texts move with the parts and print nothing"
+ },
+ {
+  "hole": "-",
+  "op": "none",
+  "kind": "nameon/commenton",
+  "layer": null,
+  "owner": "C11,C161,C168,LD3,LD4,LD5,R136,R80,R82,U10,U4",
+  "old": null,
+  "new": null,
+  "why": "every moved part has NameOn FALSE and CommentOn FALSE on the board (Components6) and keeps it; AsarMountPlace re-asserts False on each moved part"
+ }
+]

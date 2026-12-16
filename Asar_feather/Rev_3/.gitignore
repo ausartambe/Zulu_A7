@@ -1,0 +1,31 @@
+# Altium session output, not design sources
+History/
+Project Logs for */
+__Previews/
+*.PrjPcbStructure
+# script caches
+__pycache__/
+Project Outputs for */
+# pre-edit copies (mark_microvias.py backups, hand backups); git history replaces them
+*.pre-microvia*
+backups/
+# regenerable bulk (2026-11-30): SI waveform dumps, review pickles and board copies, router run folders
+si/**/wave*/
+*.npz
+*.pkl
+tools/route/**/*.PcbDoc
+tools/route/**/runs/
+# trial placements, judging and review data of the X3 change (2026-12-16); final/, altium/ and after/ are the record
+*.npy
+tools/route/x3_molex/A/
+tools/route/x3_molex/B/
+tools/route/x3_molex/C/
+tools/route/x3_molex/T0/
+tools/route/x3_molex/judge/
+tools/route/x3_molex/review/
+tools/route/x3_molex/work/
+tools/route/x3_molex/reltools_before/
+tools/route/x3_molex/reltools_test/out/
+tools/route/x3_molex/sch/out/
+# local secrets (2026-12-02): the token digests of tools/route/mount_fix/release_review/leak_scan.py; never commit
+leak_scan_secrets.sha256
