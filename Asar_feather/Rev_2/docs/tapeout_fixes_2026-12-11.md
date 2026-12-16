@@ -192,7 +192,8 @@ order-keeping parser, 598 Gerbers from 46 Altium zips parsed without error). Fou
 - **U1 grade.** If PCBWay buys a -1 part, every Vivado project for these boards (now `xc7a35tcpg236-2`) must be
   retargeted to `xc7a35tcpg236-1` and timing re-closed, SDRAM I/O included; a -2 bitstream loads on a -1 part without
   any error (the speed grade is not in the IDCODE). A C part limits the board to 0-85 C junction.
-- **Stale views:** the schematic PDF and the board pictures predate REV2 and U2-EP; re-export when convenient.
+- ~~**Stale views:** the schematic PDF and the board pictures predate REV2 and U2-EP; re-export when convenient.~~ Both
+  redone 2026-12-16 (`docs/ld5_blue.md`).
 - **Pre-existing, found by the review, not fixed:** R115's SPEC (sheet 1, the PcbDoc parameter copy and
   `tools/apply_ltc3556.py`) still says 324k/104k = 3.29 V; R116 is 102k, so VCC3V3 = 3.34 V (`docs/ltc3556.md:19` says
   105k / 3.269 V). `tools/feather_map.py` still describes X1 as the old USB-C part, and X1's schematic Comment (also

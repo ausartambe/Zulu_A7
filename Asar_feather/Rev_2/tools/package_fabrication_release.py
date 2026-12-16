@@ -30,8 +30,14 @@ Q2 dielectric cap and the PANEL rewrite). Entry (5) now prints its 2026-12-06
 figures from WAS_2026_12_06 (it printed the live counts while it was the newest
 entry); check_was_2026_12_06() re-reads them from the superseded board and
 fab_facts.json in backups/. The packaged file names carry "Rev2".
+2026-12-16 blue DONE LED (docs/ld5_blue.md): change entry (7). Only text parameters
+of the PcbDoc changed (LD5, R135, R4), so the CAM files are those of the
+2026-12-11 board: parameters_only_base() proves, stream by stream, that the
+PcbDoc is that board apart from those strings and the CAM freshness check then
+uses that board's save time; the DRC report is of the edited file (2026-12-16); cam_identical_to_2026_12_11() proves that every
+packaged CAM file is byte-identical to the 2026-12-11 package.
 The script never regenerates CAM outputs and never touches Altium; it fails if
-any input is missing, empty, older than the PcbDoc, or does not match.
+any input is missing, empty, older than the PcbDoc (see above), or does not match.
 
 MATING GATE (2026-12-06, ported from Zulu_A7_Fab_B 2026-12-03): main() runs
 tools/mating_gate.py right after the body gate; a connector whose mating face is
@@ -72,6 +78,9 @@ DRC = os.path.join(OUTPUTS, "Design Rule Check - asar_feather.drc")
 # Asar_Feather_PCBWay_Fabrication_<date>_PROVISIONAL.zip, the names Rev 1's package also uses)
 DEFAULT_NOTE = os.path.join(FABRICATION, "Asar_Feather_Rev2_PCBWay_FAB_NOTES.txt")
 DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_Rev2_VIA_IN_PAD.csv")
+# Rev 2 (2026-12-16): LD5 (DONE) orange -> blue, R135 1K -> 140R: text parameters and two hidden Comment strings of
+# the 2026-12-11 board below (1eee72ef -> 9f45232b), written by tools/route/ld5_blue/ld5_blue.py (docs/ld5_blue.md);
+# opened in Altium and batch DRC 0/0 at 06:51:02 (36 rules), not saved (docs/drc_ld5_blue.drc).
 # Rev 2 (2026-12-11): the tape-out fixes (docs/tapeout_fixes_2026-12-11.md, tools/route/tapeout_fix/): C165's and
 # U2's PcbDoc parameters patched (pcb_params.py, e9c20db0 -> ee7ee9ae, copper identical), then in Altium
 # AsarTapeoutFix.pas (U2-EP on GND, nine 0.30/0.15 Top-L2 GND lasers in it at x 12.60/13.90/15.15, y 5.70/6.85/9.00,
@@ -116,10 +125,17 @@ DEFAULT_CSV = os.path.join(FABRICATION, "Asar_Feather_Rev2_VIA_IN_PAD.csv")
 #  X4 side-entry conversion 2026-11-16 15:31:03: SHA-256 2029B59E...6BA, MD5 5a39625c;
 #  NPTH clearance fix 2026-11-16 09:32:36: SHA-256 0B547312...98D3, MD5 f8dba4ec;
 #  2026-11-11 release: SHA-256 4A9A9714...BBA1D, MD5 d22906e1; 2026-11-11 15:16 save: MD5 e214e57b)
-EXPECTED_PCB_SHA256 = "DC8D43EEFE8CA54327D28CB0CAE1F470C9971755804B28C375B88902DD14FEAD"   # 2026-12-06: 3823B0D3...CE56A2A7
-EXPECTED_PCB_MD5 = "1eee72ef34d6ee3b6072f69336c3bd52"   # 2026-12-06: e9c20db0f5a9b5d4a6c516d41db688b7
+EXPECTED_PCB_SHA256 = "18615981925A35A16E6516B0CF73A31ECE624C17DF43FC245D3E705BD983DF65"   # 2026-12-11: DC8D43EE...DD14FEAD
+EXPECTED_PCB_MD5 = "9f45232b1807c608c17f15b4a2eac0c8"   # 2026-12-11: 1eee72ef34d6ee3b6072f69336c3bd52
+# 2026-12-16: the 2026-12-11 release board the CAM files were made from (the copy ld5_blue.py took
+# before its edit, save time kept), and the only streams in which this board may differ from it.
+PARAMS_BASE = os.path.join(ROOT, "backups", "asar_feather.PcbDoc.pre-ld5-blue")
+PARAMS_BASE_MD5 = "1eee72ef34d6ee3b6072f69336c3bd52"
+PARAMS_STREAMS = {"PrimitiveParameters/Data", "Texts6/Data", "WideStrings6/Data"}
+PARAMS_COMMENTS = {"LD5": ("orange", "blue"), "R135": ("1K", "140")}   # the two hidden Comment strings
+PARAMS_VALUES = {("LD5", "MANF#"), ("LD5", "NOTE"), ("LD5", "SPEC"), ("R135", "MANF#"), ("R135", "NOTE"), ("R4", "NOTE")}
 REVISION = "Asar A7 Feather Rev 2"
-RELEASE_DATE = "2026-12-11"   # 2026-12-06 before the tape-out fixes, 2026-12-02 before the X3 turn
+RELEASE_DATE = "2026-12-16"   # 2026-12-11 before the blue DONE LED, 2026-12-06 before the tape-out fixes, 2026-12-02 before the X3 turn
 # 2026-12-11: the release DRC ran on the board reopened after mark_microvias (440932fa) and before the final save, 58 s
 # older than the PcbDoc (DRC report 14:50:43, PcbDoc 14:51:41); the reopened board is the mark_microvias output, which
 # Altium only re-saved.
@@ -802,6 +818,112 @@ def changed_since_2026_12_06(packaged, ep_xy, rev2_box):
     return changed
 
 
+def parameters_only_base():
+    """2026-12-16: the save time of the 2026-12-11 release board (PARAMS_BASE), after proving that the PcbDoc is that
+    board except for text: every OLE stream byte-identical but PARAMS_STREAMS; in Texts6 every record's geometry the
+    same and only the two Comments of PARAMS_COMMENTS re-worded, both hidden; in WideStrings6 the same two strings; in
+    PrimitiveParameters the same records with only PARAMS_VALUES re-valued. Copper, masks, paste, silkscreen, drills,
+    placement, nets and rules all live in the other streams, so that board's CAM files still apply."""
+    import olefile
+    if not os.path.isfile(PARAMS_BASE) or md5(PARAMS_BASE) != PARAMS_BASE_MD5:
+        raise ValueError("backups/%s (the board the CAM files were made from) is missing or changed"
+                         % os.path.basename(PARAMS_BASE))
+    S = []
+    for p in (PARAMS_BASE, PCB):
+        f = olefile.OleFileIO(p)
+        try:
+            S.append({"/".join(n): f.openstream(n).read() for n in f.listdir()})
+        finally:
+            f.close()
+    a, b = S
+    if set(a) != set(b) or {k for k in a if a[k] != b[k]} != PARAMS_STREAMS:
+        raise ValueError("the PcbDoc differs from the 2026-12-11 board in %s, not only in %s"
+                         % (sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k)), sorted(PARAMS_STREAMS)))
+    comps = [dict(x.split("=", 1) for x in r.strip("|").split("|") if "=" in x)
+             for r in a["Components6/Data"].decode("latin-1").split("\0") if "PATTERN=" in r]
+
+    def texts(d):
+        out, i = [], 0
+        while i < len(d):
+            n = int.from_bytes(d[i + 1:i + 5], "little")
+            j = i + 5 + n
+            m = int.from_bytes(d[j:j + 4], "little")
+            out.append((d[i:i + 1] + d[i + 5:j], d[j + 5:j + 4 + m].decode("latin-1")))
+            i = j + 4 + m
+        return out
+
+    def wides(d):
+        out, i = {}, 0
+        while i < len(d):
+            n = int.from_bytes(d[i + 4:i + 8], "little")
+            out[int.from_bytes(d[i:i + 4], "little")] = d[i + 8:i + 8 + n].decode("utf-16-le").rstrip("\0")
+            i += 8 + n
+        return out
+
+    def params(d):
+        out, i, who = [], 0, None
+        while i < len(d):
+            n = int.from_bytes(d[i:i + 4], "little")
+            r = d[i + 4:i + 4 + n].decode("latin-1")
+            i += 4 + n
+            if r.startswith("|PRIMITIVEID="):
+                who = r
+                out.append((r, None, None))
+            else:
+                name, value = re.match(r"\|NAME=([^|]*)\|VALUE=([^|]*)\|", r).groups()
+                out.append((who, name, r.replace("|VALUE=%s|" % value, "|VALUE=|", 1), value))
+        return out
+
+    ta, tb, wa, wb = texts(a["Texts6/Data"]), texts(b["Texts6/Data"]), wides(a["WideStrings6/Data"]), wides(b["WideStrings6/Data"])
+    if [g for g, _ in ta] != [g for g, _ in tb] or set(wa) != set(wb):
+        raise ValueError("a text record moved or changed its style since 2026-12-11")
+    got, idx = {}, set()
+    for (g, x), (_, y) in zip(ta, tb):
+        if x != y:
+            c = comps[int.from_bytes(g[8:10], "little")]
+            if g[41] != 1 or c.get("COMMENTON") != "FALSE":     # g[0] is the record type byte: the Comment flag is at 40 + 1
+                raise ValueError("a visible text changed since 2026-12-11: %r -> %r" % (x, y))
+            got[c["SOURCEDESIGNATOR"]] = (x, y)
+            idx.add(int.from_bytes(g[116:120], "little"))
+    if got != PARAMS_COMMENTS or {k: (wa[k], wb[k]) for k in wa if wa[k] != wb[k]} != \
+            {k: v for k in idx for v in PARAMS_COMMENTS.values() if v[0] == wa[k]} or len(idx) != len(got):
+        raise ValueError("Comment strings changed since 2026-12-11: %s" % got)
+    pa, pb = params(a["PrimitiveParameters/Data"]), params(b["PrimitiveParameters/Data"])
+    if [r[:3] for r in pa] != [r[:3] for r in pb]:
+        raise ValueError("a parameter was added, removed or re-ordered since 2026-12-11")
+    revalued = set()
+    for x, y in zip(pa, pb):
+        if x != y:
+            revalued.add((comps[int(re.search(r"ID=Component#(\d+)\|", x[0]).group(1))]["SOURCEDESIGNATOR"], x[1]))
+    if revalued != PARAMS_VALUES:
+        raise ValueError("parameters re-valued since 2026-12-11: %s" % sorted(revalued))
+    print("PcbDoc = the 2026-12-11 board %s except parameters %s and the hidden Comments %s (%d of %d streams identical)"
+          % (PARAMS_BASE_MD5[:8], ", ".join("%s %s" % r for r in sorted(revalued)),
+             ", ".join("%s %s -> %s" % (r, x, y) for r, (x, y) in sorted(got.items())), len(a) - len(PARAMS_STREAMS), len(a)))
+    return os.path.getmtime(PARAMS_BASE)
+
+
+# 2026-12-16: the superseded 2026-12-11 package (released SHA-256 as docs/tapeout_fixes_2026-12-11.md)
+ZIP_2026_12_11 = os.path.join(ROOT, "backups",
+                              "Asar_Feather_Rev2_PCBWay_Fabrication_2026-12-11_PROVISIONAL_ld5-blue_superseded.zip")
+ZIP_2026_12_11_SHA256 = "10727E255473C098FD8A5A6A8EB5636F94D390ED19A7A15CFB924432F4535994"
+
+
+def cam_identical_to_2026_12_11(packaged, sources, csv_path):
+    """Every file of this package except the notes against the 2026-12-11 package, byte for byte."""
+    if not os.path.isfile(ZIP_2026_12_11) or sha256(ZIP_2026_12_11) != ZIP_2026_12_11_SHA256:
+        raise ValueError("backups/%s (the released 2026-12-11 package) is missing or changed" % os.path.basename(ZIP_2026_12_11))
+    with zipfile.ZipFile(ZIP_2026_12_11) as old:
+        names = {n for n in old.namelist() if not n.endswith("_FAB_NOTES.txt")}
+        mine = {os.path.basename(p): p for p in sources + [csv_path]}
+        if names != set(mine):
+            raise ValueError("packaged files added or removed since 2026-12-11: %s" % sorted(names ^ set(mine)))
+        diff = [n for n in sorted(names) if old.read(n) != packaged(mine[n])]
+    if diff:
+        raise ValueError("files differ from the 2026-12-11 package: %s" % diff)
+    print("all %d CAM files and the via-in-pad table are byte-identical to the 2026-12-11 package" % (len(names) - 1))
+
+
 def natural(s):
     return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(s))]
 
@@ -1035,12 +1157,12 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating):
          "released.")
     P("")
     para("This data set is Rev 2 of the board, re-issued on %s. It replaces the "
-         "2026-12-06, 2026-12-02 and 2026-12-01 Rev 2 packages and the 2026-11-28 "
+         "2026-12-11, 2026-12-06, 2026-12-02 and 2026-12-01 Rev 2 packages and the 2026-11-28 "
          "(Rev 1) Asar packages; do not mix files of different packages. The zip, "
          "these notes and the via-in-pad table of this package are named "
          "Asar_Feather_Rev2_...; Rev 1's files are not. Changes from 2026-11-28 "
          "((1) to (3) were in the 2026-12-01 issue, (4) in the 2026-12-02 issue, (5) "
-         "in the 2026-12-06 issue, (6) is new):" % RELEASE_DATE)
+         "in the 2026-12-06 issue, (6) in the 2026-12-11 issue, (7) is new):" % RELEASE_DATE)
     para("(1) Sixteen 22 ohm 0201 series resistors, R119-R134, on the SDRAM data "
          "lines beside U3 (top side), with new laser via-in-pad contacts on their "
          "lands, on U3 balls and on R35 and C143 (VIA-IN-PAD, Q9); U1 ball V2 lost its "
@@ -1123,6 +1245,14 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating):
          % (len(ep), ep[0]["hole"], ep[0]["land"], ep_gap, WAS_2026_12_06["laser_total"], F["laser_total"],
             WAS_2026_12_06["lasers_015"], F["lasers_015"], WAS_2026_12_06["via_in_pad"],
             F["via_in_pad_summary"]["entries"]), "  ")
+    # 2026-12-16 (docs/ld5_blue.md): checked by parameters_only_base() and cam_identical_to_2026_12_11() in main()
+    para("(7) Assembly only: the DONE LED LD5 is now blue and its series resistor R135 "
+         "140 ohm, on the same footprints (assembly BOM). In the PcbDoc only text "
+         "belonging to LD5, R135 and R4 changed (part parameters and two hidden "
+         "comments), which is why its SHA-256 and MD5 above are "
+         "new. If you already have the 2026-12-11 package: no board data has changed "
+         "since. Every Gerber, every drill file, the LDP, the DRR and the via-in-pad "
+         "table are byte-identical to it; only these notes are new.", "  ")
     # 2026-12-06: checked file by file against the three earlier zips (docs/release_2026-12-06.md, "Checks run");
     # "do not change" is about the image: GTS, GTO, GBO, GTP and GM differ from 2026-12-02 only in Altium's per-export
     # G04 TF.SameCoordinates GUID line. 2026-12-02 text: "Against both earlier packages, copper on all six layers, both
@@ -1225,7 +1355,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating):
          "with the core between them) are not held to the 0.24 mm hole-to-hole rule "
          "of Q5 and never meet in the board. In plan view %d such pairs come closer "
          "than 0.24 mm edge to edge, %d of them overlapping (by up to %.3f mm: %s over "
-         "%s). Added in the 2026-12-06 issue: %s; this issue adds none (change (6)). "
+         "%s). Added in the 2026-12-06 issue: %s; the 2026-12-11 issue and this one add none (changes (6), (7)). "
          "Please confirm that your CAM accepts these as "
          "drawn, as for the stacks above, or say what plan-view spacing you need."
          % (len(offs), sum(1 for g, _, _ in offs if g < 0), -off_min[0],
@@ -1656,6 +1786,10 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating):
     if drc.get("before_save"):
         P("The DRC ran on the final copper; the board was then saved, with the same pads,")
         P("tracks and vias, at %s." % drc["before_save"])
+    # 2026-12-16: parameters_only_base()
+    P("The Gerbers and drill files were exported on 2026-12-11. Since then only text of LD5, R135")
+    P("and R4 was changed in that file (part parameters and two hidden comments; everything else")
+    P("is byte-identical), so they still describe the board.")
     P("Component Clearance was checked against 3D bodies on every part, and the component-body")
     P("gate passed (no body over another body, or over another part's pad at nominal size).")
     P("Gerbers: metric RS-274X, 0.0001 mm coordinate resolution")
@@ -1761,7 +1895,7 @@ def main():
         raise FileNotFoundError("missing: " + ", ".join(missing))
     if any(os.path.getsize(p) == 0 for p in sources):
         raise ValueError("empty CAM file")
-    pcb_mtime = os.path.getmtime(PCB)
+    pcb_mtime = parameters_only_base()   # 2026-12-16: the 2026-12-11 save (2026-12-11: os.path.getmtime(PCB))
     stale = [p for p in sources if os.path.getmtime(p) < pcb_mtime]
     if stale:
         raise ValueError("outputs predate the PcbDoc: " + ", ".join(stale))
@@ -1773,6 +1907,7 @@ def main():
     drc = read_drc()
     if drc["violations"] or drc["warnings"]:
         raise ValueError("DRC is not clean: %s" % drc)
+    pcb_mtime = os.path.getmtime(PCB)   # 2026-12-16: the DRC must have run on the edited file itself (06:51:02)
     if os.path.getmtime(DRC) < pcb_mtime:
         # only the pinned run made just before the final save (see DRC_BEFORE_SAVE) may predate the PcbDoc
         if (drc["date"], drc["time"]) != DRC_BEFORE_SAVE or pcb_mtime - os.path.getmtime(DRC) > DRC_BEFORE_SAVE_S:
@@ -1811,6 +1946,7 @@ def main():
     n_csv = write_csv(F, csv_path)
     if n_csv != len(F["via_in_pad"]):
         raise ValueError("CSV rows %d != %d" % (n_csv, len(F["via_in_pad"])))
+    cam_identical_to_2026_12_11(packaged_bytes, sources, csv_path)
     lines = build_notes(F, drc, sha, md5(PCB), os.path.basename(csv_path), mating)
     with open(note, "wb") as handle:
         handle.write(("\r\n".join(lines) + "\r\n").encode("ascii"))

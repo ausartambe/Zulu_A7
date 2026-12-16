@@ -4,6 +4,9 @@ The owner asked for the Zulu A7 no-PMOD Rev 4 changes "done led, uart traffic le
 LED colour swap as well (not the silk labels, not the routing clean-up). The circuits are the no-PMOD ones in their
 final state (`Zulu_A7_no_pmod/Rev_4/docs/done_led.md`, `rxtx_led.md`, `led_colour_swap.md`).
 
+**Rev 2, 2026-12-16: the DONE LED LD5 is now blue (Lite-On LTST-C191TBKT-5A) and R135 is 140R; see `ld5_blue.md`.
+The orange / 1K figures below are the 2026-11-27 design, which Rev 1 keeps.**
+
 Board: `asar_feather.PcbDoc` MD5 `5692230e` (SHA-256 `D72DB5AD...0742FAFF`), saved 2026-11-27 19:45:18 after the R4
 note fix below (parameters only). DRC 19:45:36: 0 violations, 0 warnings on all 36 rules, Component Clearance
 included (`docs/drc_r4_note.drc`). Copper as saved 15:50:28 (MD5 `d1127c45`, SHA-256 `B897B49A...0790A5E3`, DRC

@@ -59,6 +59,10 @@ X3 / R80 rows, and X3 and R80 must be the only rows that changed.
 2026-12-07 verify (both Revs): REFLOW_LIMITS' printed limit is built from REFLOW_PROFILES, and check_reflow_limits()
 captures each of its numbers (preheat 150-200 C, 90-120 s, about 50 s soldering, 230 C min., peak 250 C, 2 cycles)
 from the datasheet page in a named regex group and asserts it equals the profile. The outputs are unchanged.
+2026-12-16: Rev 2 re-issued for the blue DONE LED (docs/ld5_blue.md; board MD5 9f45232b, parameters only): LD5
+LTST-C191KFKT (orange) -> LTST-C191TBKT-5A (blue), R135 1K -> 140R (joins R12/R16's BOM line). CPL and drawings'
+placement unchanged. check_against_2026_12_11() compares with the superseded 2026-12-11 zip in backups/;
+check_against_2026_12_06() now checks that zip, not this release, against the 2026-12-06 one.
 
 ORIGIN: copied 2026-11-11 from Zulu_A7_Fab_B/tools/generate_jlcpcb_assembly.py (PCBWay mode only) and
 retargeted to the Asar Feather. Changes from Fab B: the board constants; the Asar parts (micro-USB B X1 with
@@ -100,7 +104,8 @@ from pcbway_inputs import LAYER, U, kvs
 # release also uses)
 RELEASE_PREFIX = "Asar_Feather_Rev2"
 RELEASE_NAME = "Asar Feather Rev 2"
-RELEASE_DATE = "2026-12-11"    # Rev 2 re-issue: tape-out fixes (U2-EP on GND, C165 MPN, U1 alternates, REV2, panel)
+RELEASE_DATE = "2026-12-16"    # Rev 2 re-issue: LD5 (DONE) blue, R135 140R (docs/ld5_blue.md); board data unchanged
+# 2026-12-11: Rev 2 re-issue: tape-out fixes (U2-EP on GND, C165 MPN, U1 alternates, REV2, panel)
 # 2026-12-06: Rev 2 re-issue, X3 turned to face the right edge, R80 0.10 mm south
 # 2026-12-02: Rev 2 re-issue for the Level 1 mounting-hole keepout (11 parts moved, R80/R82 to the Bottom)
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
@@ -716,7 +721,7 @@ DESCRIPTION_OVERRIDES = {
     "SC189ASKTRT": "1.5 A synchronous buck regulator, fixed 1.0 V output, SOT-23-5",
     "LTST-C191KGKT": "green 0603 SMD indicator LED",
     "LTST-C191KRKT": "red 0603 SMD indicator LED",
-    "LTST-C191KFKT": "orange 0603 SMD indicator LED",
+    "LTST-C191TBKT-5A": "blue 0603 SMD indicator LED, 470-475 nm, VF 2.65-3.05 V at 5 mA",   # LD5 since 2026-12-16
     "LTST-C191KSKT": "yellow 0603 SMD indicator LED",
     "742C163101JP": "8 x 100 ohm +-5% isolated concave resistor array, 6.4 x 1.6 mm, 0.8 mm pitch",
     "MSASJ105BB5475MFNA01": "4.7uF X5R 6.3V +-20% 0402 MLCC, 0.65 mm max",
@@ -727,6 +732,15 @@ DESCRIPTION_OVERRIDES = {
     "93LC46BT-I/MNY": "1 Kbit Microwire serial EEPROM, industrial, TDFN-8 2 x 3 mm",
     "SM04B-SRSS-TB(LF)(SN)": "JST SH 1.0 mm 4-pin side-entry SMT header (STEMMA QT / Qwiic)",
     "XC7A35T-2CPG236I": "AMD Artix-7 FPGA XC7A35T, speed grade -2, industrial, CPG236 BGA 0.5 mm pitch",
+}
+
+
+# 2026-12-16: appended to the LED's polarity note. The suffix is part of the part number (the plain LTST-C191TBKT is
+# graded at 20 mA); ESD, floor life and bake from Lite-On BNS-OD-C131/A4 (HBM 300 V; 168 h at 30 C / 70 % RH; 60 C, 24 h)
+LED_LINE_NOTES = {
+    "LTST-C191TBKT-5A": (" Order the -5A version (graded at 5 mA), not the plain LTST-C191TBKT. ESD-sensitive (300 V "
+                         "HBM): ground operators and tools. Solder within 168 h of opening the bag, else bake at 60 C "
+                         "for 24 h."),
 }
 
 
@@ -784,6 +798,7 @@ def pcbway_rows(rows, parts, geometry):
             note = "Polarity: cathode = pad K; " + "; ".join(
                 f"{ref} K on the {leds[ref][0]} side (X {leds[ref][1]:.2f} mm)" for ref in led_refs) + \
                 ". Follow the drawings' red bar."
+            note += LED_LINE_NOTES.get(mpn, "")
         out.append({
             "Designator": row["Designator"], "Qty": row["Qty per PCB"], "Manufacturer": row["Manufacturer"],
             "Mfg Part #": mpn, "Description / Value": description, "Package/Footprint": package, "Type": kind,
@@ -966,8 +981,55 @@ BOM_CHANGES_2026_12_06 = {   # designator -> the columns that changed
 U1_ALTERNATES = ("XC7A35T-2CPG236C", "XC7A35T-1CPG236I", "XC7A35T-1CPG236C")   # in order, after XC7A35T-2CPG236I
 
 
+# 2026-12-16: the blue DONE LED. This release against the superseded 2026-12-11 assembly zip in backups/ (released
+# SHA-256 as docs/tapeout_fixes_2026-12-11.md; git-ignored: checked when the file is there, and the run says which).
+ASM_2026_12_11_ZIP = os.path.join(ROOT, "backups",
+                                  "Asar_Feather_Rev2_PCBWay_Assembly_2026-12-11_PROVISIONAL_ld5-blue_superseded.zip")
+ASM_2026_12_11_ZIP_SHA256 = "1B40DCBB713AE07606574DA4B9795B6D11622E4C7C20DF837D248FD0DDAA9C41"
+LD5_MPN_2026_12_11 = ("LTST-C191KFKT", "LTST-C191TBKT-5A")       # (orange, blue)
+R135_MPN_2026_12_11 = ("RC0201FR-071KL", "RC0201FR-07140RL")     # (1K, 140R)
+
+
+def check_against_2026_12_11(cpl_rows, bom_rows):
+    """This release's CPL and BOM (as read back by validate()) against the superseded 2026-12-11 assembly zip: the CPL
+    identical, the BOM line for line the same except LD5's part and R135's move between the two resistor lines.
+    Returns (CPL rows, BOM rows) of that zip, or None without it."""
+    name = os.path.basename(ASM_2026_12_11_ZIP)
+    if not os.path.isfile(ASM_2026_12_11_ZIP):
+        print(f"WARNING: backups/{name} not found; the CHANGES section not checked against the 2026-12-11 CPL and BOM")
+        return None
+    if sha256(ASM_2026_12_11_ZIP) != ASM_2026_12_11_ZIP_SHA256:
+        raise ValueError(f"backups/{name} is not the released 2026-12-11 assembly zip (SHA-256 changed)")
+    with zipfile.ZipFile(ASM_2026_12_11_ZIP) as archive:
+        old_cpl, old_bom = (list(csv.DictReader(archive.read(f).decode("utf-8-sig").splitlines()))
+                            for f in (CPL_FILENAME, BOM_FILENAME))
+    if old_cpl != cpl_rows:
+        raise ValueError("the CPL changed since 2026-12-11; the CHANGES section says it did not")
+    by_ref = [{ref: row for row in bom for ref in row["Designator"].split(",")} for bom in (old_bom, bom_rows)]
+    if len(old_bom) != len(bom_rows) or set(by_ref[0]) != set(by_ref[1]):
+        raise ValueError("BOM lines or designators added or removed since 2026-12-11")
+    moved = {ref for ref in by_ref[0] if by_ref[0][ref]["Mfg Part #"] != by_ref[1][ref]["Mfg Part #"]}
+    if moved != {"LD5", "R135"} or tuple(b["LD5"]["Mfg Part #"] for b in by_ref) != LD5_MPN_2026_12_11 or \
+            tuple(b["R135"]["Mfg Part #"] for b in by_ref) != R135_MPN_2026_12_11:
+        raise ValueError(f"part numbers changed since 2026-12-11 on {sorted(moved)}, the notes list LD5 and R135")
+    touched = set()
+    for was, now in zip(old_bom, bom_rows):
+        if was != now:
+            cols = {k for k in now if was[k] != now[k]}
+            touched.add((frozenset(now["Designator"].split(",")) ^ frozenset(was["Designator"].split(","))
+                         or frozenset({now["Designator"]}), frozenset(cols)))
+    want = {(frozenset({"LD5"}), frozenset({"Mfg Part #", "Description / Value", "Your Instructions / Notes"})),
+            (frozenset({"R135"}), frozenset({"Designator", "Qty"}))}
+    if touched != want:
+        raise ValueError(f"BOM cells changed since 2026-12-11: {touched}, expected {want}")
+    print(f"against backups/{name}: CPL identical ({len(cpl_rows)} rows); BOM changed only in LD5's part "
+          f"({' -> '.join(LD5_MPN_2026_12_11)}) and R135's ({' -> '.join(R135_MPN_2026_12_11)})")
+    return old_cpl, old_bom
+
+
 def check_against_2026_12_06(cpl_rows, bom_rows):
-    """This release's CPL and BOM (as read back by validate()) against the superseded 2026-12-06 assembly zip."""
+    """The 2026-12-11 release's CPL and BOM (check_against_2026_12_11()'s return; until 2026-12-16 this release's own)
+    against the superseded 2026-12-06 assembly zip."""
     name = os.path.basename(ASM_2026_12_06_ZIP)
     if not os.path.isfile(ASM_2026_12_06_ZIP):
         print(f"WARNING: backups/{name} not found; the CHANGES section not checked against the 2026-12-06 CPL and BOM")
@@ -1266,11 +1328,20 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "none under 0.0762 mm, the narrowest 0.0764 mm). No connection depends on them: you may clear any strip below your minimum.",
         "If any of A-G changes, this assembly release is re-issued.",
         "",
-        "CHANGES FROM THE 2026-12-06 RELEASE",
-        # 2026-12-11 tape-out fixes, checked by check_against_2026_12_06(); the 2026-12-06 section ("CHANGES FROM THE
+        "CHANGES FROM THE 2026-12-11 RELEASE",
+        # 2026-12-16 (docs/ld5_blue.md), checked by check_against_2026_12_11() and, for the board data, the packager
+        "Two parts change, on the same footprints. Every Gerber and drill file is byte-identical and the CPL is "
+        "unchanged, row for row; no part moved.",
+        f"- BOM: LD5 (DONE LED, top side) is now blue, {parts['LD5']['params'].get('MANF')} {mpn['LD5']}; it was the "
+        f"orange {LD5_MPN_2026_12_11[0]}. Same 0603 body and polarity: cathode = pad K.",
+        f"- BOM: R135, LD5's series resistor, is now 140 ohm ({mpn['R135']}, the line of R12 and R16); it was 1K "
+        f"({R135_MPN_2026_12_11[0]}).",
+        "Against the 2026-12-06 release, the 2026-12-11 changes also apply:",
+        # 2026-12-11 tape-out fixes (then "CHANGES FROM THE 2026-12-06 RELEASE"), checked by
+        # check_against_2026_12_06(); the 2026-12-06 section ("CHANGES FROM THE
         # 2026-12-02 RELEASE") follows, re-titled
         f"This release's BOM, CPL, notes, drawings and zip, and the fabrication zip and notes, are named "
-        f"{RELEASE_PREFIX}_... (in the 2026-12-06 release: Asar_Feather_...). The CPL and the side counts are unchanged, row for row; no part moved.",
+        f"{RELEASE_PREFIX}_... (in the 2026-12-06 release: Asar_Feather_...). The CPL and the side counts are unchanged by them; no part moved.",
         f"- BOM: C165 (330 pF C0G 0201) is now {C165_MPN_2026_12_06[1]} (25 V); the 2026-12-06 BOM "
         f"named {C165_MPN_2026_12_06[0]}, which is not an orderable Murata part number.",
         f"- BOM: U1 {mpn['U1']} now lists its approved alternates, in order: {', '.join(U1_ALTERNATES)} "
@@ -1326,7 +1397,9 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"  \"{mpn['U1']}, {mpn['U2']}, {mpn['U3']}, {mpn['U4']},",
         f"  {mpn['U8']}: moisture sensitive, follow the MSL label, bake if floor life",
         f"  is exceeded. {mpn['U1']} (0.5 mm BGA) and {mpn['U3']}",
-        "  (0.8 mm FBGA): X-ray every board." + "".join(   # 2026-12-06: REFLOW_LIMITS
+        # 2026-12-16 review (REL-5): LD5's handling, as on its BOM line
+        f"  (0.8 mm FBGA): X-ray every board. {mpn['LD5']} (LD5): ESD-sensitive, 300 V HBM; solder within 168 h of "
+        "opening the bag." + "".join(   # 2026-12-06: REFLOW_LIMITS
             f" {mpn_} ({ref}, {side_of[ref]} side): {limit}, {cycles} reflow cycles maximum." for mpn_, (ref, limit,
             cycles, _, _, _) in REFLOW_LIMITS.items()) + "".join(   # 2026-12-06 review: NO_WASH
             f" {ref}: do not wash (no immersion, spray or ultrasonic cleaning)." for ref, _ in NO_WASH.values()) + "\"",
@@ -1568,8 +1641,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "",
         "QUALITY AND TEST",
         "- Lead-free (SAC) solder process.",
-        "- Moisture-sensitive parts: U1, U2, U3, U4 and U8 (and any reel with an MSL",
-        "  label). Follow their MSL labels for storage, floor life and bake.",
+        "- Moisture-sensitive parts: U1, U2, U3, U4, U8 and LD5 (and any reel with an MSL",
+        "  label). Follow their MSL labels for storage, floor life and bake (LD5: see its BOM line).",
         "- X-ray U1 and U3 on every board, and U2's exposed pad on the first article; include it in the "
         "quotation.",
         "- AOI on both sides; workmanship to IPC-A-610 Class 2.",
@@ -1911,7 +1984,11 @@ def validate(outputs, parts, geometry, bom_rows, drawing_refs):
         if int(row["Rotation"]) not in {0, 90, 180, 270}:
             raise ValueError(f"invalid CPL rotation: {row}")
     check_cpl_2026_12_02(cpl_rows)   # 2026-12-06 review: the CHANGES section's "was" rows and its changed-row set
-    check_against_2026_12_06(cpl_rows, read_csv(outputs["bom"]))   # 2026-12-11: CPL unchanged, BOM cells listed
+    asm_2026_12_11 = check_against_2026_12_11(cpl_rows, read_csv(outputs["bom"]))   # 2026-12-16: LD5, R135 only
+    if asm_2026_12_11:
+        check_against_2026_12_06(*asm_2026_12_11)   # 2026-12-11: CPL unchanged, BOM cells listed
+    else:
+        print("WARNING: the 2026-12-06 -> 2026-12-11 changes in the CHANGES section not checked either")
     cpl_set = set(cpl_seen)
     for row in buy:
         refs = row["Designator"].split(",")
