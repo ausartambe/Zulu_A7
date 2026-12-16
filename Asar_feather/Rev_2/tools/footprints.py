@@ -4,6 +4,8 @@ Millimetres, origin at the body centre, Altium axes (Y up), seen from the top. S
   QFN-64-9X9-P0.5-EP4.35   FT2232H datasheet v2.21 Figure 8.1 (9.00 body, 0.50 pitch, lead 0.25 x 0.40,
                            exposed pad 4.35). Land 0.28 x 0.75 from 4.05 to 4.80 mm off centre (0.05 heel,
                            0.30 toe); EP land 4.20, left without a net (note 3: not internally grounded).
+                           2026-12-11: the board's EP land is now on GND (symbol pin EP; FTDI DS_FT2232H, 2025,
+                           section 8.1 note 2: "must be connected to the ground"), with nine Top-L2 lasers in it.
   FBGA-54-8X8-P0.8         AS4C32M16SB datasheet Rev 1.2 Figure 44 (8.00 body, e 0.80, ball 0.45) and
                            Figure 1.1 (A1 top left, columns 4-6 empty). 0.40 round lands.
   WSON-8-6X5-P1.27         W25Q128JV Rev M section 10.3 (D 6.00 across the pins, E 5.00, L 0.60, b 0.40,

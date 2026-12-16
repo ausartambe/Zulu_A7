@@ -92,7 +92,7 @@ BOARD, COPPER, PAD, SILK, DRILL, VIA = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff
 IC, IC_EDGE, METAL, METAL_EDGE, CREAM = '#1c1c1c', '#555555', '#c3c7cb', '#6d7378', '#efe9d4'
 PART, PART_EDGE, BUTTON = '#161616', '#4a4a4a', '#b9b9b9'
 RED_LED, GREEN_LED, NOTE, RING, GREY = '#ff4040', '#37e05a', '#c02020', '#ff5050', '#a9a9a9'
-ORANGE_LED, YELLOW_LED = '#ff9a2e', '#ffe040'
+ORANGE_LED, YELLOW_LED, BLUE_LED = '#ff9a2e', '#ffe040', '#3f7dff'
 FB = FontProperties(family='DejaVu Sans', weight='bold')
 FN = FontProperties(family='DejaVu Sans')
 U = 2.54e-6                                   # Altium internal unit (1/10000 mil) in mm
@@ -734,8 +734,8 @@ def draw_side(ax, D, parts, names, side, labels, pts_per_mm):
             ax.add_patch(Circle((vx((b[0] + b[1]) / 2), (b[2] + b[3]) / 2), 0.45, fc='#c0c8ff', ec='#6070ff',
                                 lw=0.6, zorder=5))
         elif r.startswith('LD'):
-            v = c['value'].lower()   # the PCB comment: red / green / orange (LD5, DONE) / yellow (LD6, UART)
-            colour = RED_LED if 'red' in v else ORANGE_LED if 'orange' in v else YELLOW_LED if 'yellow' in v else GREEN_LED
+            v = c['value'].lower()   # the PCB comment: red / green / blue (LD5, DONE; orange until 2026-12-16) / yellow (LD6, UART)
+            colour = RED_LED if 'red' in v else ORANGE_LED if 'orange' in v else BLUE_LED if 'blue' in v else YELLOW_LED if 'yellow' in v else GREEN_LED
             xs = [q['x'] for q in c['pads']]
             cx, cy = sum(xs) / len(xs), sum(q['y'] for q in c['pads']) / len(xs)
             w, h = (1.6, 0.8) if max(xs) - min(xs) > 0.5 else (0.8, 1.6)
@@ -911,7 +911,7 @@ def main():
     top = top_labels(texts, names)
     fig_top, ax, ppm = figure((-1.6, W + 0.9), (-1.5, H + 0.9), TOP_DPI)
     miss_top, (notes, no_note, named) = draw_side(ax, D, parts, names, 'top', top, ppm)
-    ax.set_title('Asar A7 Rev 2 top, to scale (board %s, saved %s). White: silk as placed. Red rings: pins with no '
+    ax.set_title('Asar A7 Rev 2 top, to scale (board %s, Altium %s). White: silk as placed. Red rings: pins with no '
                  'label (red names are notes). Grey: part names and designators, notes, not silk.' % (md5, saved),
                  fontsize=9.5, loc='left')
 
@@ -934,7 +934,7 @@ def main():
     bot = bottom_labels(D, parts, names, top)
     fig_bot, ax, ppm = figure((-0.9, W + 1.6), (-1.5, H + 1.5))
     miss_bot, _ = draw_side(ax, D, parts, names, 'bottom', bot, ppm)
-    ax.set_title('Asar A7 Rev 2 bottom from below (mirrored), to scale (board %s, saved %s). White: pin names that fit '
+    ax.set_title('Asar A7 Rev 2 bottom from below (mirrored), to scale (board %s, Altium %s). White: pin names that fit '
                  '(proposal only); U7 dot, U8, JP4 ticks: real silk. Red rings: no room. Grey: designators.'
                  % (md5, saved), fontsize=9, loc='left')
     print('bottom: names that fit:', ' '.join('%s(%+.1f,%.1f)' % (t['text'], t['dx'], t['dy']) for t in bot))

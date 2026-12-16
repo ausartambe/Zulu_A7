@@ -58,7 +58,10 @@ PARTS = [
     ('C166', 'C', '33pF', 'GRM0335C1H330JA01D', 'C0G 50V +-5% 0201 33pF -- Type III C3', 'C0201', 'PWR_FB3_FF', 'PWR_FB3'),
     ('C164', 'C', '10pF', 'GRM0335C1H100JA01D', 'C0G 50V +-5% 0201 10pF -- Type III C1 (FB3 to VC3)', 'C0201', 'PWR_FB3', 'PWR_VC3'),
     ('R117', 'R', '15K', 'RC0201FR-0715KL', 'thick film +-1% 0201 -- Type III R2 (with C165, VC3 to FB3)', 'R0201', 'PWR_VC3', 'PWR_VC3_RC'),
-    ('C165', 'C', '330pF', 'GRM0335C1H331JA01D', 'C0G 50V +-5% 0201 330pF -- Type III C2', 'C0201', 'PWR_VC3_RC', 'PWR_FB3'),
+    # 2026-12-11 (tools/route/tapeout_fix/sch_fix.py): was GRM0335C1H331JA01D, C0G 50V, which is not in Murata's catalogue
+    # (its 330 pF C0G 0201 parts: GRM0335C1H331JE01D / GE01D at 50 V, GRM0335C1E331JA01D at 25 V; tools/body_heights.json).
+    # The 25 V part was chosen: the node is <= 6 V.
+    ('C165', 'C', '330pF', 'GRM0335C1E331JA01D', 'C0G 25V +-5% 0201 330pF -- Type III C2', 'C0201', 'PWR_VC3_RC', 'PWR_FB3'),
     ('R102', 'R', '4.12K', 'RC0402FR-074K12L', 'thick film +-1% 0402 -- LTC3556 PROG: 1022 V / 4.12k = 248 mA charge current', 'R0402', 'PWR_PROG', 'GND'),
     ('R103', 'R', '576', 'RC0402FR-07576RL', 'thick film +-1% 0402 -- LTC3556 CLPROG, 500 mA USB limit with I2C off (1x mode, hCLPROG 224): 1.188 V x 225 / 576 = 464 mA + 0.4 mA typ, ~425-489 mA over the datasheet spread; CLPROG pin 2.1 mA < 3 mA abs max', 'R0402', 'PWR_CLPROG', 'GND'),
     ('R107', 'R', '680', 'RC0402FR-07680RL', 'thick film +-1% 0402 -- PGOODALL pull-up and LD3 current: (3.3 - 2.0) / 680 = 1.9 mA', 'R0402', 'VCC3V3', 'PWR_PGOODALL'),
