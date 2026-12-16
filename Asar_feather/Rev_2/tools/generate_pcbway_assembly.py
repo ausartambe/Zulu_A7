@@ -96,16 +96,19 @@ import pcbway_inputs as bom_audit                 # natkey, load_components (Asa
 from pcbway_inputs import LAYER, U, kvs
 
 # ---- Asar Feather board-specific constants (2026-11-11) ----
-RELEASE_PREFIX = "Asar_Feather"
-RELEASE_NAME = "Asar Feather"
-RELEASE_DATE = "2026-12-06"    # Rev 2 re-issue: X3 turned to face the right edge, R80 0.10 mm south
+# 2026-12-11: "Rev2" in every packaged name and in the titles (was "Asar_Feather" / "Asar Feather", the names Rev 1's
+# release also uses)
+RELEASE_PREFIX = "Asar_Feather_Rev2"
+RELEASE_NAME = "Asar Feather Rev 2"
+RELEASE_DATE = "2026-12-11"    # Rev 2 re-issue: tape-out fixes (U2-EP on GND, C165 MPN, U1 alternates, REV2, panel)
+# 2026-12-06: Rev 2 re-issue, X3 turned to face the right edge, R80 0.10 mm south
 # 2026-12-02: Rev 2 re-issue for the Level 1 mounting-hole keepout (11 parts moved, R80/R82 to the Bottom)
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
-FAB_ARCHIVE = f"Asar_Feather_PCBWay_Fabrication_{RELEASE_DATE}_PROVISIONAL.zip"
-FAB_NOTES = "Asar_Feather_PCBWay_FAB_NOTES.txt"
-ASSEMBLY_ARCHIVE = f"Asar_Feather_PCBWay_Assembly_{RELEASE_DATE}_PROVISIONAL.zip"
+FAB_ARCHIVE = f"Asar_Feather_Rev2_PCBWay_Fabrication_{RELEASE_DATE}_PROVISIONAL.zip"
+FAB_NOTES = "Asar_Feather_Rev2_PCBWay_FAB_NOTES.txt"
+ASSEMBLY_ARCHIVE = f"Asar_Feather_Rev2_PCBWay_Assembly_{RELEASE_DATE}_PROVISIONAL.zip"
 FINISHED_THICKNESS = "about 1.55 mm (1.60 +/- 0.16 mm class)"   # 2026-12-01: 1080 outer prepregs (PCBWay 0.8:1 laser rule)
 ENQUIRY = "docs/pcbway_vip_enquiry.md"
 
@@ -536,16 +539,25 @@ PACKAGE_NAMES = {
 }
 
 PCBWAY_LINE_NOTES = {
+    # 2026-12-11 tape-out fixes: the approved alternates, in order (U1_ALTERNATES); 2026-12-06 text: "the approved
+    # substitute for XC7A35T-1CPG236C (same die, package and pinout)"
     "XC7A35T-2CPG236I": (
-        "Speed grade -2, industrial temperature: the approved substitute for XC7A35T-1CPG236C "
-        "(same die, package and pinout). Buy only from an AMD-authorized distributor (e.g. Digi-Key, Mouser, "
-        "Avnet); no local, broker or open-market stock. 0.5 mm BGA on 0.25 mm lands with filled, capped "
-        "microvias in the lands: X-ray every board. Moisture sensitive: follow the MSL label."
+        "Speed grade -2, industrial temperature. Approved alternates, only if this part cannot be bought from an "
+        "AMD-authorized distributor, in this order: XC7A35T-2CPG236C, then XC7A35T-1CPG236I, then "
+        "XC7A35T-1CPG236C (same die, package and pinout); one part number for the whole order (no mixed "
+        "grades), named in the quote. Every one from an "
+        "AMD-authorized distributor only (e.g. Digi-Key, Mouser, Avnet); no local, broker or open-market stock. "
+        "0.5 mm BGA on 0.25 mm lands with filled, capped microvias in the lands: X-ray every board. Moisture "
+        "sensitive: follow the MSL label."
     ),
+    # 2026-12-11 tape-out fixes: U2's exposed pad is on GND (FTDI DS_FT2232H 8.1 note 2); 2026-12-06 text: "Exposed
+    # pad: the land has no net (the datasheet says the pad is not internally grounded); solder it with reduced paste."
     "FT2232HQ-REEL": (
-        "QFN-64 9 x 9 mm (the HQ, not the LQFP HL). Buy only from an FTDI-authorized distributor (FTDI clones "
-        "exist); no broker stock. Exposed pad: the land has no net (the datasheet says the pad is not "
-        "internally grounded); solder it with reduced paste. Moisture sensitive: follow the MSL label."
+        "QFN-64 9 x 9 mm (the HQ, not the LQFP HL); FT2232HQ-TRAY is the same part in trays (packaging code "
+        "only). Buy only from an FTDI-authorized distributor (FTDI clones exist); no broker stock. Exposed pad "
+        "on GND, with nine filled and capped laser vias in it: reduced, windowpane paste; solder it. X-ray the "
+        "exposed-pad joint on the first article (voiding about 30 % or less). Moisture sensitive: follow the MSL "
+        "label."
     ),
     "AS4C32M16SB-7BIN": (
         "54-ball FBGA 8 x 8 mm, 0.8 mm pitch, 0.40 mm lands (the -7BIN, not the TSOP -7TCN). X-ray every "
@@ -900,7 +912,8 @@ MOVED_2026_12_06 = {
     "X3": (44.0750, 11.4299, "Bottom", 270), "R80": (40.8500, 3.8000, "Bottom", 90),
 }
 # Their rows in the 2026-12-02 CPL (Asar_Feather_PCBWay_CPL.csv of the superseded 2026-12-02 assembly zip, now in
-# backups/), for the CHANGES section's "was" values.
+# backups/), for the CHANGES section's "was" values. (2026-12-11: that member keeps its old name, CPL_2026_12_02_MEMBER;
+# this release's CPL is named with "Rev2".)
 CPL_2026_12_02 = {
     "X3": (43.8000, 11.4299, "Bottom", 90), "R80": (40.8500, 3.9000, "Bottom", 90),
 }
@@ -911,6 +924,7 @@ CPL_2026_12_02 = {
 CPL_2026_12_02_ZIP = os.path.join(ROOT, "backups",
                                   "Asar_Feather_PCBWay_Assembly_2026-12-02_PROVISIONAL_x3-rot_superseded.zip")
 CPL_2026_12_02_ZIP_SHA256 = "A8F0A0AFAF692BDB2783A9029AF82DFEA0E050614D67CF9D82BBD47AAA0180F7"
+CPL_2026_12_02_MEMBER = "Asar_Feather_PCBWay_CPL.csv"
 
 
 def check_cpl_2026_12_02(cpl_rows):
@@ -923,7 +937,7 @@ def check_cpl_2026_12_02(cpl_rows):
     if sha256(CPL_2026_12_02_ZIP) != CPL_2026_12_02_ZIP_SHA256:
         raise ValueError(f"backups/{name} is not the released 2026-12-02 assembly zip (SHA-256 changed)")
     with zipfile.ZipFile(CPL_2026_12_02_ZIP) as archive:
-        old = list(csv.DictReader(archive.read(CPL_FILENAME).decode("utf-8-sig").splitlines()))
+        old = list(csv.DictReader(archive.read(CPL_2026_12_02_MEMBER).decode("utf-8-sig").splitlines()))
     key = ("Mid X", "Mid Y", "Layer", "Rotation")
     was = {row["Designator"]: tuple(row[k] for k in key) for row in old}
     now = {row["Designator"]: tuple(row[k] for k in key) for row in cpl_rows}
@@ -934,6 +948,57 @@ def check_cpl_2026_12_02(cpl_rows):
     if changed != set(MOVED_2026_12_06):
         raise ValueError(f"CPL rows changed since 2026-12-02: {sorted(changed)}, the notes list {sorted(MOVED_2026_12_06)}")
     print(f"CPL_2026_12_02 re-read from backups/{name}: {len(was)} rows, only {', '.join(sorted(changed))} changed")
+
+
+# 2026-12-11 tape-out fixes: what changed against the 2026-12-06 assembly release, typed for the CHANGES section and
+# checked by check_against_2026_12_06() on the superseded zip in backups/ (released SHA-256 as
+# docs/release_2026-12-06.md; git-ignored: checked when the file is there, and the run says which). The CPL must be
+# unchanged row for row; in the BOM only these (Item #, column) cells may differ, and they must.
+ASM_2026_12_06_ZIP = os.path.join(ROOT, "backups",
+                                  "Asar_Feather_PCBWay_Assembly_2026-12-06_PROVISIONAL_tapeout-fix_superseded.zip")
+ASM_2026_12_06_ZIP_SHA256 = "B6EDB52BA0003CA2C9901B4E2465C2B2324483A6D7EA050CAD671BBFF33036B7"
+C165_MPN_2026_12_06 = ("GRM0335C1H331JA01D", "GRM0335C1E331JA01D")   # (was: not a Murata part, now: 330 pF C0G 25 V)
+BOM_CHANGES_2026_12_06 = {   # designator -> the columns that changed
+    "C165": {"Mfg Part #", "Description / Value"},
+    "U1": {"Your Instructions / Notes"},
+    "U2": {"Your Instructions / Notes"},
+}
+U1_ALTERNATES = ("XC7A35T-2CPG236C", "XC7A35T-1CPG236I", "XC7A35T-1CPG236C")   # in order, after XC7A35T-2CPG236I
+
+
+def check_against_2026_12_06(cpl_rows, bom_rows):
+    """This release's CPL and BOM (as read back by validate()) against the superseded 2026-12-06 assembly zip."""
+    name = os.path.basename(ASM_2026_12_06_ZIP)
+    if not os.path.isfile(ASM_2026_12_06_ZIP):
+        print(f"WARNING: backups/{name} not found; the CHANGES section not checked against the 2026-12-06 CPL and BOM")
+        return
+    if sha256(ASM_2026_12_06_ZIP) != ASM_2026_12_06_ZIP_SHA256:
+        raise ValueError(f"backups/{name} is not the released 2026-12-06 assembly zip (SHA-256 changed)")
+    with zipfile.ZipFile(ASM_2026_12_06_ZIP) as archive:
+        old_cpl = list(csv.DictReader(archive.read("Asar_Feather_PCBWay_CPL.csv").decode("utf-8-sig").splitlines()))
+        old_bom = list(csv.DictReader(archive.read("Asar_Feather_PCBWay_BOM.csv").decode("utf-8-sig").splitlines()))
+    if old_cpl != cpl_rows:
+        raise ValueError("the CPL changed since 2026-12-06; the CHANGES section says it did not")
+    if [r["Designator"] for r in old_bom] != [r["Designator"] for r in bom_rows] or \
+            [r["Item #"] for r in old_bom] != [r["Item #"] for r in bom_rows]:
+        raise ValueError("BOM lines added, removed or re-ordered since 2026-12-06")
+    changed = {}
+    for was, now in zip(old_bom, bom_rows):
+        cols = {k for k in now if was.get(k) != now[k]}
+        if cols:
+            changed[now["Designator"]] = cols
+    if changed != BOM_CHANGES_2026_12_06:
+        raise ValueError(f"BOM cells changed since 2026-12-06: {changed}, the notes list {BOM_CHANGES_2026_12_06}")
+    c165 = [(w, n) for w, n in zip(old_bom, bom_rows) if n["Designator"] == "C165"][0]
+    if (c165[0]["Mfg Part #"], c165[1]["Mfg Part #"]) != C165_MPN_2026_12_06 or "C0G 25V" not in \
+            c165[1]["Description / Value"]:
+        raise ValueError(f"C165 is not {C165_MPN_2026_12_06[0]} -> {C165_MPN_2026_12_06[1]} (C0G 25V)")
+    u1 = next(r for r in bom_rows if r["Designator"] == "U1")["Your Instructions / Notes"]
+    if [u1.find(mpn) for mpn in U1_ALTERNATES] != sorted(u1.find(mpn) for mpn in U1_ALTERNATES) or \
+            min(u1.find(mpn) for mpn in U1_ALTERNATES) < 0:
+        raise ValueError("U1's BOM note does not list the alternates in order")
+    print(f"against backups/{name}: CPL identical ({len(cpl_rows)} rows); BOM cells changed only in "
+          f"{', '.join(f'{k} ({len(v)})' for k, v in sorted(changed.items()))}")
 
 
 def mating_edge(ref):
@@ -1112,6 +1177,21 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
             or not c168_mh1 < c168_2_mh1 or not c149_mh1 < c149_2_mh1 or min(c168_2_mh1, c149_2_mh1) < 0.3):
         raise ValueError(f"the X1 slot neighbours changed: {top_near}, C168-2 {c168_2_mh1:.3f}, C149-2 {c149_2_mh1:.3f}")
 
+    # 2026-12-11 tape-out fixes: U2's exposed pad (GND, nine Top-L2 lasers) and the top-edge stretch the PANEL keeps
+    # free of tabs (C80, X4's fixing tabs, L1, R115, measured; all inside x 6.0-15.7 mm and within 1.0 mm of the edge)
+    u2_ep = [e for e in facts["via_in_pad"] if (e["ref"], e["pad"]) == ("U2", "EP")]
+    if len(u2_ep) != 9 or {(e["side"], e["span"], e["pad_net"]) for e in u2_ep} != {("Top", "Top-L2", "GND")} \
+            or pad_of(geometry, "U2", "EP")["layer"] != "Top":
+        raise ValueError("U2-EP no longer carries nine Top-L2 GND lasers: update the U2 notes")
+    top_edge = {}
+    for ref in ("C80", "X4", "L1", "R115"):
+        gap, xs = edge_distance(geometry, ref, "top")
+        if not 6.0 < min(xs) <= max(xs) < 15.7 or gap > 1.0:
+            raise ValueError(f"{ref} left the PANEL note's top-edge stretch x 6.0-15.7 mm")
+        top_edge[ref] = gap
+    if len({round(p["y"], 3) for p in geometry["C80"]["pads"]}) != 2:   # C80 is a bottom-side part
+        raise ValueError("C80 is no longer perpendicular to the top edge")
+
     vip = facts["via_in_pad_summary"]
     thr = facts["through_vias_in_smd_pads_count"]
     thr_list = facts["through_vias_in_smd_pads"]
@@ -1186,13 +1266,26 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "none under 0.0762 mm, the narrowest 0.0764 mm). No connection depends on them: you may clear any strip below your minimum.",
         "If any of A-G changes, this assembly release is re-issued.",
         "",
-        "CHANGES FROM THE 2026-12-02 RELEASE",
-        # 2026-12-06 X3 turn; the 2026-12-02 section ("CHANGES FROM THE 2026-12-01 RELEASE") follows, re-titled
+        "CHANGES FROM THE 2026-12-06 RELEASE",
+        # 2026-12-11 tape-out fixes, checked by check_against_2026_12_06(); the 2026-12-06 section ("CHANGES FROM THE
+        # 2026-12-02 RELEASE") follows, re-titled
+        f"This release's BOM, CPL, notes, drawings and zip, and the fabrication zip and notes, are named "
+        f"{RELEASE_PREFIX}_... (in the 2026-12-06 release: Asar_Feather_...). The CPL and the side counts are unchanged, row for row; no part moved.",
+        f"- BOM: C165 (330 pF C0G 0201) is now {C165_MPN_2026_12_06[1]} (25 V); the 2026-12-06 BOM "
+        f"named {C165_MPN_2026_12_06[0]}, which is not an orderable Murata part number.",
+        f"- BOM: U1 {mpn['U1']} now lists its approved alternates, in order: {', '.join(U1_ALTERNATES)} "
+        "(authorized distributors only, see SOURCING).",
+        f"- U2 ({mpn['U2']}): its exposed pad is now on GND, with {len(u2_ep)} filled and capped laser vias "
+        "in it (fabrication notes, change (6)); please print it with reduced, windowpane paste and X-ray its "
+        "joint on the first article (see below). FT2232HQ-TRAY is the same part.",
+        "- The top silkscreen carries \"REV2\" beside U2's pin-1 corner.",
+        "- PANEL: routed outline only (no V-cut), tabs in the corner windows only.",
+        "Against the 2026-12-02 release, the 2026-12-06 changes also apply:",
         f"The bottom-side microSD socket X3 is turned {(MOVED_2026_12_06['X3'][3] - CPL_2026_12_02['X3'][3]) % 360} "
         f"degrees: its card opening now faces the {x3_word} board edge (in the 2026-12-02 release it faced into "
         f"the board). R80 (bottom side) moved {abs(MOVED_2026_12_06['R80'][1] - CPL_2026_12_02['R80'][1]):.2f} mm "
         f"{'south' if MOVED_2026_12_06['R80'][1] < CPL_2026_12_02['R80'][1] else 'north'} to make room. The BOM is "
-        "unchanged (same lines, part numbers and quantities), and so are the side counts. In the CPL and the "
+        "unchanged by it (same lines, part numbers and quantities), and so are the side counts. In the CPL and the "
         "drawings (Mid X, Mid Y, Layer, Rotation):",
         *x3_moves,
         "Against the 2026-12-01 release, the 2026-12-02 changes also apply: parts were",
@@ -1239,7 +1332,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
             f" {ref}: do not wash (no immersion, spray or ultrasonic cleaning)." for ref, _ in NO_WASH.values()) + "\"",
         "- Do you accept alternatives/substitutes made in China = No.",
         "- Number of X-ray test = the number of boards ordered (U1 and U3 on every",
-        "  board); please confirm what this field counts.",
+        "  board, plus U2 on the first article); please confirm what this field counts.",
         f"- PCB: surface finish ENIG ({u1_land:.2f} mm BGA lands, 0201 pads, filled via-in-pad).",
         f"- Panel (the board is only {BOARD_WIDTH:.2f} x {BOARD_HEIGHT:.2f} mm, corners rounded "
         f"{CORNER_RADIUS:.2f} mm): PCB Board type = Panel by Supplier; panel per PCBWay proposal, "
@@ -1283,8 +1376,18 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "PANEL",
         "Panel per PCBWay proposal, to be approved: please send the panel drawing for",
         "approval before production. Constraints for your proposal:",
+        # 2026-12-11 tape-out fixes; 2026-12-06 text: "... so the board edge needs routing; tabs or V-cut where you
+        # advise."
         f"- The outline has {CORNER_RADIUS:.2f} mm corner radii and four 2.50 mm non-plated holes (X2's corner",
-        "  holes), so the board edge needs routing; tabs or V-cut where you advise.",
+        "  holes): routed outline only, no V-cut on any edge.",
+        f"- Tabs (mouse bites) only in the corner windows: bottom edge (y = 0) x 2.6-5.2 and 45.6-48.2 mm; top "
+        f"edge (y = {BOARD_HEIGHT:.2f}) x 2.6-6.0 and 45.6-48.2 mm; if more support is needed, the left edge "
+        "(x = 0) y 2.6-5.2 mm. Put the perforations entirely outside the outline, so that no bite or nub "
+        "reaches into the board (the inner ground and power planes run to 0.25 mm of the edge).",
+        f"- No tab, rail or break-off residue on the top edge from x 6.0 to 15.7 mm: C80 (0805 22 uF ceramic, "
+        f"{side_of['C80']} side) sits {top_edge['C80']:.2f} mm inside it with its long axis perpendicular to the "
+        f"edge (flex-crack risk), X4's fixing tabs {top_edge['X4']:.2f} mm, the inductor L1 "
+        f"{top_edge['L1']:.2f} mm and R115 {top_edge['R115']:.2f} mm.",
         "- X1 (micro-USB B) overhangs the left short edge by 0.70 mm (flange 1.30 mm)",
         "  between y 7.3 and 15.6 mm: keep its mouth clear of rails, tabs and break-off",
         "  residue (a routed gap of at least 2 mm along X1).",
@@ -1306,7 +1409,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"- Parts whose pad copper is within 1.0 mm of a straight edge: {edge_text}. Confirm the "
         "depanelizer and support fixture cannot touch them.",
         "- X2's 28 header holes run along both long edges: no tab residue over them.",
-        "- Depanel with a supported cutter, not by hand-snapping.",
+        "- Depanel with a supported router or punch, not by hand-snapping.",
         "- The board has no fiducials. Please put global fiducials on the rails (top",
         "  and bottom) and confirm that they suffice for U1, U3 and the 0201s, or",
         "  propose another alignment method.",
@@ -1403,9 +1506,15 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"facing the {x4_word} board edge{x4_header_text}; the two fixing tabs sit at that edge. Pin 1 (the "
         f"{x4_pin1_side} contact) is battery positive, pin 2 is GND.",
         x3_card_note(geometry, facts),   # 2026-12-06: built from the mating gate and the board
-        f"- U2 ({mpn['U2']}, QFN-64), U4 ({mpn['U4']}, WSON-8) and U10",
-        f"  ({mpn['U10']}, TDFN-8): their exposed-pad lands have no net; the paste",
-        "  layer prints them 1:1. Please apply your windowpane reduction.",
+        # 2026-12-11 tape-out fixes: U2's pad on GND; 2026-12-06 text: "U2 (...), U4 (...) and U10 (...): their
+        # exposed-pad lands have no net; the paste layer prints them 1:1. Please apply your windowpane reduction."
+        f"- U2 ({mpn['U2']}, QFN-64, top side): the exposed pad is GND and carries {len(u2_ep)} copper-filled, "
+        "capped laser vias. The paste layer prints it 1:1: please apply a windowpane reduction (about 50-60 % "
+        "coverage) so the QFN does not float. X-ray U2 on the first article and send the image: total voiding "
+        "under the exposed pad about 30 % or less, no bridge to and no open on the 0.5 mm perimeter pads. "
+        "FT2232HQ-TRAY is the same part as FT2232HQ-REEL (packaging code only).",
+        f"- U4 ({mpn['U4']}, WSON-8) and U10 ({mpn['U10']}, TDFN-8): their exposed-pad lands have no net; "
+        "the paste layer prints them 1:1. Please apply your windowpane reduction.",
         "- R119-R134 (22 ohm 0201, top side): the SDRAM data series resistors, around",
         "  U3 (rows north and south, three to the west); the closest pad edges are",
         "  0.14-0.15 mm from U3's body. Their",
@@ -1446,10 +1555,13 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "carries an exact manufacturer part number. Nothing is consigned.",
         "- Make no substitution without our written approval. Report any line with",
         "  no stock, a lifecycle problem or an ambiguous MPN as an engineering query.",
-        f"- U1 {mpn['U1']}: AMD-authorized distributors only (e.g. Digi-Key,",
-        "  Mouser, Avnet); no local, broker or open-market stock. Ask us first if",
-        "  none can supply it.",
-        f"- U2 {mpn['U2']}: FTDI-authorized distributors only (FTDI clones exist).",
+        f"- U1 {mpn['U1']}: AMD-authorized distributors only (e.g. Digi-Key, Mouser, Avnet); no local, "
+        f"broker or open-market stock. Approved alternates, only if it cannot be bought that way, in this order: "
+        f"{', then '.join(U1_ALTERNATES)} (same die, package and pinout), from authorized distributors "
+        "only; one part number for the whole order (no mixed grades), named in the quote. Ask us first if "
+        "none can be supplied.",
+        f"- U2 {mpn['U2']} (FT2232HQ-TRAY is the same part): FTDI-authorized distributors only (FTDI "
+        "clones exist).",
         f"  It and U3 {mpn['U3']} have had thin stock: please report availability",
         "  with the quote.",
         "- The BOM's last column carries per-line instructions; please follow them.",
@@ -1458,11 +1570,12 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "- Lead-free (SAC) solder process.",
         "- Moisture-sensitive parts: U1, U2, U3, U4 and U8 (and any reel with an MSL",
         "  label). Follow their MSL labels for storage, floor life and bake.",
-        "- X-ray U1 and U3 on every board and include it in the quotation.",
+        "- X-ray U1 and U3 on every board, and U2's exposed pad on the first article; include it in the "
+        "quotation.",
         "- AOI on both sides; workmanship to IPC-A-610 Class 2.",
         "- No firmware programming or functional test is included unless separately",
         "  quoted and supplied with a test procedure and programming image.",
-        "- First article: please send photos of BOTH sides and the U1 and U3 X-ray",
+        "- First article: please send photos of BOTH sides and the U1, U3 and U2 X-ray",
         "  images, and wait for our approval before building the rest.",
         "",
         "REQUIRED ORDER REVIEW",
@@ -1480,12 +1593,12 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "- your bottom-side CPL rotation convention;",
         f"- X3's card opening toward the {x3_word} board edge (CPL {geometry['X3']['layer']}, rotation "
         f"{geometry['X3']['rotation']}) in your CAM and on the first article;",   # 2026-12-06
-        "- authorized sourcing for U1 and U2, and any lines with no stock;",
+        "- authorized sourcing for U1 and U2 (which one U1 part number you buy), and any lines with no stock;",
         "- pin-in-paste of X1's two shell legs (or the hand-soldering fallback); X2",
         "  holes left empty, X2 headers bought and shipped loose with each board;",
-        "- the stencil apertures for U1, U3, the exposed pads and the X1 pin-in-paste",
-        "  slots, and X-ray of U1 and U3 (and what the Number of X-ray test field",
-        "  counts);",
+        "- the stencil apertures for U1, U3, the exposed pads (the windowpane you will cut for U2's 4.20 mm "
+        "land; the package pad is 4.35 mm) and the X1 pin-in-paste slots, and X-ray of U1 and U3 (and of U2 on the first article; what the "
+        "Number of X-ray test field counts);",
         "- polarity and pin 1 against both drawings, then first-article approval.",
     ]
     wrapped = []
@@ -1798,6 +1911,7 @@ def validate(outputs, parts, geometry, bom_rows, drawing_refs):
         if int(row["Rotation"]) not in {0, 90, 180, 270}:
             raise ValueError(f"invalid CPL rotation: {row}")
     check_cpl_2026_12_02(cpl_rows)   # 2026-12-06 review: the CHANGES section's "was" rows and its changed-row set
+    check_against_2026_12_06(cpl_rows, read_csv(outputs["bom"]))   # 2026-12-11: CPL unchanged, BOM cells listed
     cpl_set = set(cpl_seen)
     for row in buy:
         refs = row["Designator"].split(",")

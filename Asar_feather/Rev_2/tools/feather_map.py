@@ -95,7 +95,9 @@ PARAMS = {
                    'TSOP-II AS4C32M16SB-7TCN; ball map from datasheet Rev 1.2 Figure 1.1 (JEDEC x16).'},
     'U2': {'MANF#': 'FT2232HQ-REEL', 'Comment': 'FT2232HQ USB-UART/JTAG Bridge', 'DeviceName': '-QFN64',
            'SPEC': 'USB 2.0 Hi-Speed dual-channel UART/FIFO/MPSSE bridge, QFN-64 9 x 9 mm, 0.5 mm pitch, '
-                   '4.35 mm exposed pad (not internally grounded; left without a net). Same pin numbers as FT2232HL.'},
+                   '4.35 mm exposed pad = pin EP, on GND (FTDI DS_FT2232H p57 note 2). Same pin numbers as FT2232HL.'},
+    # 2026-12-11 tape-out fixes (tools/route/tapeout_fix/sch_fix.py): SPEC was "... 4.35 mm exposed pad (not internally
+    # grounded; left without a net) ..."; the sheet-4 U2 symbol now has a 65th pin EP on GND.
     'U4': {'MANF#': 'W25Q128JVPIQ', 'Comment': 'W25Q128JVPIQ'},
     'U10': {'MANF#': '93LC46BT-I/MNY', 'Comment': '93LC46BT-I/MNY', 'DeviceName': '-I/MNY'},
     'X1': {'MANF': 'HRO (Korean Hroparts)', 'MANF#': 'TYPE-C-31-M-12',
