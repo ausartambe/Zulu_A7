@@ -1,0 +1,33 @@
+gate_rev5 A: PASS  (0 FAIL, 1 WARN of 24 checks)
+PASS inputs       base d0cc6615; plan removes 216+46, adds 117+27; J1 d 2.540; new parts ['R137', 'R138', 'X5']
+PASS placement    moved {'J1': (65.13, 15.24, 90.0), 'R26': (63.15, 24.05, 0.0)}; added {'X5': (65.8, 3.8, 90.0, 'TOP'), 'R137': (62.2, 4.75, 90.0, 'TOP'), 'R138': (61.95, 8.89, 0.0, 'TOP')}
+PASS pin_map      changes [['U1-P19', 'FT-PWREN#', 'I2C-SDA'], ['U1-N19', 'BTN', 'I2C-SCL'], ['U1-M18', 'UART_FT_DTR#', 'BTN']]; dropped ['FT-PWREN#', 'UART_FT_DTR#']
+PASS i2c          {"SDA": {"net": "I2C-SDA", "ball": ["P19"], "pullup": ["R137"], "len_mm": 20.73, "vias": 4}, "SCL": {"net": "I2C-SCL", "ball": ["N19"], "pullup": ["R138"], "len_mm": 18.9, "vias": 8}}
+PASS drc          violations 33 (base 33), new 0
+PASS route_check  open connections after the plan: 0 on 0 nets | PASS
+PASS widths       width violations 0 of 117 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS conn         open 0 on 0 nets; orphan copper 0 (base 0)
+PASS dead         dead tracks 0, vias 0 (base [0, 0])
+PASS via_types    added {'laser L4-L5': 2, 'laser L5-Bot': 2, 'laser Top-L2': 7, 'laser L2-L3': 7, 'buried L3-L4': 2, 'through': 7}
+PASS through_smd  through vias over SMD pads: new 0 (base 0); microvias in pad: new 0 (base 141)
+PASS holes        min hole gap of new / moved holes 0.257; projected different-net overlaps 14 (base 14)
+PASS edge         new / moved copper min to the outline [(0.4, 'X5-MP1(GND)@67.280,1.000'), (0.4, 'X5-MP2(GND)@67.280,6.600')]
+WARN margins      new / moved copper closer than the 0.10 aim: 17
+       warning: 0.0947 I2C-SCL 55.700,13.300 L2->L3- 0.30/0.15 | CHAN-CLK L3-SIG w0.076 (55.250,12.450)-(56.000,13.200)
+       warning: 0.0974 I2C-SCL L3-SIG w0.076 (52.750,11.601)-(53.383,12.235) | I2C-SDA L3-SIG w0.076 (52.950,11.440)-(52.950,11.556)
+       warning: 0.0974 I2C-SCL L3-SIG w0.076 (52.750,11.601)-(53.383,12.235) | I2C-SDA L3-SIG w0.076 (52.950,11.556)-(53.449,12.055)
+       warning: 0.0974 I2C-SCL L3-SIG w0.076 (52.750,11.601)-(53.383,12.235) | I2C-SDA L3-SIG w0.076 (53.449,12.055)-(56.605,12.055)
+       warning: 0.0974 I2C-SCL L3-SIG w0.076 (52.750,11.601)-(53.383,12.235) | LED2 L3-SIG w0.076 (52.600,11.750)-(52.653,11.750)
+       warning: 0.0974 I2C-SCL L3-SIG w0.076 (52.750,11.601)-(53.383,12.235) | LED2 L3-SIG w0.076 (52.653,11.750)-(53.323,12.420)
+       warning: 0.0974 I2C-SCL L3-SIG w0.076 (53.383,12.235)-(54.615,12.235) | LED2 L3-SIG w0.076 (52.653,11.750)-(53.323,12.420)
+       warning: 0.0974 I2C-SDA L3-SIG w0.076 (52.950,11.440)-(52.950,11.556) | I2C-SCL L3-SIG w0.076 (52.750,11.601)-(53.383,12.235)
+PASS webs         webs listed 27 (base 27), new or smaller 0
+PASS bodies       findings 31 (base 31); nearest {'J1': [(0.3401, 'R138', 0.254), (0.82, 'X5', 0.254)], 'R26': [(1.8569, 'R93', 0.254), (1.89, 'X2[1-10]', 0.05)], 'X5': [(0.82, 'J1', 0.254), (1.38, 'R137', 0.254)], 'R137': [(1.38, 'X5', 0.254), (2.5813, 'J1', 0.254)], 'R138': [(0.3401, 'J1', 0.254), (2.4401, 'X5', 0.254)], 'X5 face inside its edge': 0.6, 'Pmod module y': [5.08, 25.4]}
+PASS hand_gap     SMD copper to J1 lands: Bottom [(1.3702, 'J1-1', 'R26-1'), (1.3702, 'J1-1', 'R26-2')] (Rev 4 1.3704), Top [(0.5204, 'J1-6', 'R138-2')]
+PASS silk         J1 dot at [(62.13, 21.59)], [1.73] from pad 1
+PASS planes       L2-GND main 1411.6 -> 1411.6 mm2, components 5 -> 5; L5-VCC3V3 main 1384.5 -> 1384.4 mm2, components 4 -> 4
+PASS relief       spokes {'J1-5': 4, 'J1-11': 4, 'J1-6': 4, 'J1-12': 4}
+PASS usb_sdram    USB hash 8e4660cf; 55 SDRAM nets
+PASS x3_keepouts  0 added items west of x 20
+PASS octilinear   added tracks 117, off-45 0, acute joints 0
+PASS counts       tracks 5725 -> 5626; vias 2055 -> 2036, by type {'laser': 1328, 'through': 321, 'buried': 406} -> {'laser': 1318, 'through': 324, 'buried': 394}; nets touched 18 ['BTN', 'CHAN-CLK', 'FT-PWREN#', 'GND', 'I2C-SCL', 'I2C-SDA', 'JA1', 'LED2', 'PMOD-1', 'PMOD-10', 'PMOD-2', 'PMOD-3', 'PMOD-4', 'PMOD-7', 'PMOD-8', 'PMOD-9', 'UART_FT_DTR#', 'VCC3V3']; length change {'BTN': -6.61, 'FT-PWREN#': -34.99, 'GND': 3.66, 'I2C-SCL': 18.9, 'I2C-SDA': 20.73, 'JA1': 1.46, 'PMOD-1': -1.08, 'PMOD-10': 2.31, 'PMOD-2': 2.54, 'PMOD-3': 2.54, 'PMOD-4': 5.01, 'PMOD-7': 2.62, 'PMOD-8': 2.36, 'PMOD-9': 2.49, 'UART_FT_DTR#': -18.31, 'VCC3V3': 4.37}

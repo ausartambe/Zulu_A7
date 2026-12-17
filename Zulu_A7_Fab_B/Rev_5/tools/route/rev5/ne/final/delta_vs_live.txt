@@ -1,0 +1,21 @@
+Delta: live Rev 5 board (a904386f = plan D + TCK fix)  ->  final north-east plan (final/plan.json).   Data: delta_vs_live.json, made by delta_vs_live.py
+
+COPPER   remove 153 tracks + 42 vias (30 laser, 4 buried, 8 through)    add 125 tracks + 24 vias (16 laser, 1 buried, 7 through)
+         tracks 5616 -> 5588, vias 2026 -> 2008
+         Back to the Rev 4 copper: BTN, CHAN-CLK, JA1.  LED2 is not touched (the live board's own copper is kept).
+PARTS    J1   (65.13, 15.24) -> (65.13, 10.16)  Top, rot 90        X5   (65.80,  3.80) -> (65.80, 21.60)  Top, rot 90
+         R137 (62.20,  4.75) -> (61.60, 21.80)  Top, rot 90        R138 (61.95,  8.89) rot 0 -> (62.25, 23.40) rot 90, Top
+         C169 (61.35,  2.30) -> (62.25, 21.25)  Top, rot 90        R26  (63.15, 24.05) -> (63.15, 22.59)  Bottom, rot 0 (its Rev 4 place)
+         R29  (61.10,  9.85) rot 180 -> (54.45, 9.55) rot 0, Bottom      R33 (59.05, 14.17) rot 0 -> (56.05, 9.80) rot 180, Bottom
+PADS     no pad changes its net.  Same nets, same parts, same footprints.
+ECO      none for the netlist, none for the library, no XDC change.
+         Text only: two notes on schematic sheet 2 say "south-east corner" (the NOTE parameter of X5 and the free note beside it).  When they are
+         corrected, the X5 NOTE needs one parameter-only ECO so that param_sync_gate still passes.
+ORDER    remove copper, move the 8 parts, add copper, mark the new lasers as microvias, repour, DRC with Component Clearance.
+
+PROOF    live - remove + add == base.json - plan.remove + plan.add for tracks and for vias (multisets, 0.1 um keys), and == the model the gate passed.
+         Every removal is a record of the live file; no track or via is removed and added again within 2 um.
+         All 914 live pads, moved only with the 8 parts above, match that model in place, size and net.
+
+OPTION   addon_*: the same plus R93 -> (40.45, 14.85) rot 90 and R94 -> (52.55, 14.90) rot 270 (UART pull-ups at their own nets).
+         remove 199 + 67, add 136 + 26, 1985 vias on the board.  addon_delta_vs_live.json, same proof.

@@ -1,0 +1,199 @@
+{
+ "result": "PASS",
+ "checks": [
+  [
+   true,
+   "expected_ne.json is current",
+   ""
+  ],
+  [
+   true,
+   "FabB5N_Remove form",
+   "parses, every name declared or a known API name, procedure RemoveRev5NE"
+  ],
+  [
+   true,
+   "FabB5N_Place form",
+   "parses, every name declared or a known API name, procedure PlaceRev5NE"
+  ],
+  [
+   true,
+   "FabBCopper_Rev5NE form",
+   "parses, every name declared or a known API name, procedure CopperRev5NE"
+  ],
+  [
+   true,
+   "FabB5N_Conn form",
+   "parses, every name declared or a known API name, procedure RebuildConnRev5NE"
+  ],
+  [
+   true,
+   "FabB5N_Check form",
+   "parses, every name declared or a known API name, procedure CheckRev5NE"
+  ],
+  [
+   true,
+   "names",
+   "no identifier that the five scripts run in Altium on 2026-12-16 did not use: {'FabB5N_Remove': ['removerev5ne'], 'FabB5N_Place': ['placerev5ne'], 'FabBCopper_Rev5NE': ['addpart3', 'copperrev5ne'], 'FabB5N_Conn': ['rebuildconnrev5ne'], 'FabB5N_Check': ['checkrev5ne']}"
+  ],
+  [
+   true,
+   "added keys = delta",
+   ""
+  ],
+  [
+   true,
+   "T() / V() calls = delta",
+   "128 + 23"
+  ],
+  [
+   true,
+   "FabB5N_Remove tables",
+   "{'RT': 153, 'RV': 42}"
+  ],
+  [
+   true,
+   "FabBCopper_Rev5NE tables",
+   "{'AT': 128, 'AV': 23, 'RT': 153, 'RV': 42}"
+  ],
+  [
+   true,
+   "FabB5N_Check tables",
+   "{'AT': 128, 'AV': 23, 'RT': 153, 'RV': 42}"
+  ],
+  [
+   true,
+   "compare_ne --stage base",
+   "tracks 5616 (expected 5616), vias 2026 (expected 2026), 30 of 30 pads of the moved parts, lasers 1312, marks 0, open connections 0"
+  ],
+  [
+   true,
+   "sim RemoveRev5NE",
+   "RemoveRev5NE OK: removed 153 tracks and 42 vias.\r\nbefore: 5616 tracks, 2026 vias\r\nafter: 5463 tracks, 1984 vias\r\nNext: FabB5N_Place > PlaceRev5NE."
+  ],
+  [
+   true,
+   "compare_ne --stage removed",
+   "tracks 5463 (expected 5463), vias 1984 (expected 1984), 30 of 30 pads of the moved parts, lasers 1282, marks 0, open connections 0"
+  ],
+  [
+   true,
+   "sim PlaceRev5NE",
+   "PlaceRev5NE OK: 8 parts placed; 30 of 30 pads within 0.001 mm with their nets; dots and 3D bodies in place; X5 rotation 90; R137 rotation 90; R138 rotation 90; C169 rotation 90; J1 rotation 90; R26 rotation 0; R29 rotation 0; R33 rotation 180; after: 5463 tracks, 1984 vias\r\nNext: FabBCopper_Rev5NE > CopperRev5NE."
+  ],
+  [
+   true,
+   "compare_ne --stage placed",
+   "tracks 5463 (expected 5463), vias 1984 (expected 1984), 30 of 30 pads of the moved parts, lasers 1282, marks 0, open connections 0"
+  ],
+  [
+   true,
+   "sim CopperRev5NE",
+   "CopperRev5NE OK: placed 23 vias and 128 tracks on 19 nets.\r\nbefore: 5463 tracks, 1984 vias\r\ncopper: 128 of 128 added tracks and 23 of 23 added vias found; 153 + 42 removal keys checked absent\r\nafter: 5591 tracks, 2007 vias\r\nNext: Tools > Polygon Pours > Repour All, FabB5N_Conn > RebuildConnRev5NE, FabB5N_Check > CheckRev5NE, save."
+  ],
+  [
+   true,
+   "compare_ne --stage final",
+   "tracks 5591 (expected 5591), vias 2007 (expected 2007), 30 of 30 pads of the moved parts, lasers 1296, marks 0, open connections 0"
+  ],
+  [
+   true,
+   "sim RebuildConnRev5NE",
+   "RebuildConn: removed 0 connection objects; 0 remain after re-analysis."
+  ],
+  [
+   true,
+   "compare_ne --stage final",
+   "tracks 5591 (expected 5591), vias 2007 (expected 2007), 30 of 30 pads of the moved parts, lasers 1296, marks 0, open connections 0"
+  ],
+  [
+   true,
+   "sim CheckRev5NE",
+   "CheckRev5NE PASS: 8 parts placed, 30 of 30 pads in place with their nets; dots and 3D bodies in place; board 68.58 x 25.40, planes to 68.33; ZULU A7 and REV 2.8; 39 via sites as planned.\r\ncheck outline: 5 vertices, x 0.000 68.580 68.580 0.000 0.000 ; box x 0.000..68.580 y 0.000..25.400\r\ncheck L2_GND_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck L5_VCC3V3_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck REV 2.8: x 42.352..49.150 y 14.975..16.275\r\ncopper: 128 of 128 added tracks and 23 of 23 added vias found; 153 + 42 removal keys checked absent\r\ncheck: 5591 tracks, 2007 vias\r\n2|3|3000|1500: 307; 3|4|2700|1500: 387; 4|5|3000|1500: 312; 5|B|3000|1500: 328; T|2|3000|1500: 349; T|B|3500|2000: 324; "
+  ],
+  [
+   true,
+   "compare_ne --stage final",
+   "tracks 5591 (expected 5591), vias 2007 (expected 2007), 30 of 30 pads of the moved parts, lasers 1296, marks 0, open connections 0"
+  ],
+  [
+   true,
+   "compare_ne --stage final finds the planted fault",
+   "[\"vias: 1 missing, 0 extra; missing ['VCC3V3|646500|211000|2000|3500|T|B']; extra []\"]"
+  ],
+  [
+   true,
+   "compare_ne --stage final finds the planted fault",
+   "[\"pad X5-3: net  at (63.4050, 22.1000), expected {'net': 'I2C-SDA', 'x': 63.405, 'y': 22.1}\"]"
+  ],
+  [
+   true,
+   "simulated copper = gate's result model",
+   "5591 tracks, 2007 vias"
+  ],
+  [
+   true,
+   "simulated pads = gate's result model",
+   "914 pads "
+  ],
+  [
+   true,
+   "refuses: wrong board",
+   "Refusing (RemoveRev5NE): the focused document is C:\\x\\Zulu_A7_Fab_B\\Rev_4\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc; its path must end in \\Zulu_A7_Fab_B\\Rev_5\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc. Nothing changed."
+  ],
+  [
+   true,
+   "refuses: Remove twice",
+   "Refusing (RemoveRev5NE): 197 precondition(s) failed; NOTHING was changed.\r\nbefore: the board has 5463 routed tracks and 1984 vias (expected 5616 and 2026), and 0 without a net (expected 0)\r\nbefore: found 0 of 153 tracks and 0 of 42 vias (0 different keys of 195)\r\nbefore: not found: BTN|3|762|514200|107200|515300|108300\r\nbefore: not found: BTN|3|762|515300|108300|520900|108300\r\nbefore: not found: BTN|3|762|520900|108300|527500|114900\r\nbefore: not found: BTN|3|762|527500|114900|527500|116015\r\nbefore: not found: BTN|3|762|527500|116015|533835|122350\r\nbefore: not found: BTN|3|762|533835|122350|540350|122350\r\nbefore: not found: BTN|3|762|540350|122350|546000|128000\r\nbefore: not found: BTN|T|762|509000|104000|512200|107200\r\nbefore: not found: BTN|T|762|512200|107200|514200|107200\r\nbefore: not found: CHAN-CLK|3|762|519500|103000|525500|103000\r\nbefore: not found: CHAN-CLK|3|762|525500|103000|531000|108500\r\nbefore: not found: GND|T|2000|613500|20000|617500|16000\r\nbefore: not found: GND|T|2000|617500|16000|624000|16000\r\nbefore: not found: GND|T|2000|624000|16000|631000|23000\r\nbefore: not found: GND|T|2000|631000|23000|634050|23000\r\nbefore: not found: GND|T|3000|660500|10000|672800|10000\r\nbefore: not found: GND|T|3000|660500|66000|672800|66000\r\nbefore: not found: I2C-SCL|3|762|520000|111500|526000|117500\r\nbefore: not found: I2C-SCL|3|762|526000|117500|526530|117500\r\nbefore: not found: I2C-SCL|3|762|526530|117500|533230|124200\r\nbefore: not found: I2C-SCL|3|762|533230|124200|538200|124200\r\nbefore: not found: I2C-SCL|3|762|538200|124200|547000|133000\r\nbefore: not found: I2C-SCL|3|762|547000|133000|557000|133000\r\nbefore: not found: I2C-SCL|3|762|601000|116250|610500|106750\r\nbefore: not found: I2C-SCL|3|762|610500|95500|610500|106750\r\nbefore: not found: I2C-SCL|T|762|509000|108999|510501|110500\r\nbefore: not found: I2C-SCL|T|762|510501|110500|519000|110500\r\nbefore: not found: I2C-SCL|T|762|519000|110500|520000|111500\r\n\r\nbefore: 5463 tracks, 1984 vias\r\n"
+  ],
+  [
+   true,
+   "refuses: Place before Remove",
+   "Refusing (PlaceRev5NE): 1 precondition(s) failed; NOTHING was changed.\r\nbefore: the board has 5616 routed tracks and 2026 vias (expected 5463 and 1984), and 0 without a net (expected 0)\r\n\r\nbefore: 5616 tracks, 2026 vias\r\n"
+  ],
+  [
+   true,
+   "refuses: Place twice",
+   "Refusing (PlaceRev5NE): 40 precondition(s) failed; NOTHING was changed.\r\nbefore: X5 origin is (65.8000, 21.6000), expected (65.8000, 3.8000)\r\nbefore: R137 origin is (61.5200, 21.8000), expected (62.2000, 4.7500)\r\nbefore: R138 origin is (61.9500, 23.4000), expected (61.9500, 8.8900)\r\nbefore: C169 origin is (62.1000, 21.2500), expected (61.3500, 2.3000)\r\nbefore: J1 origin is (65.1300, 10.1600), expected (65.1300, 15.2400)\r\nbefore: R26 origin is (63.1500, 22.5900), expected (63.1500, 24.0500)\r\nbefore: R29 origin is (54.4500, 9.5500), expected (61.1000, 9.8500)\r\nbefore: R33 origin is (56.0500, 9.8000), expected (59.0500, 14.1700)\r\nbefore: X5-1 is at (63.4050, 20.1000), expected (63.4050, 2.3000)\r\nbefore: X5-2 is at (63.4050, 21.1000), expected (63.4050, 3.3000)\r\nbefore: X5-3 is at (63.4050, 22.1000), expected (63.4050, 4.3000)\r\nbefore: X5-4 is at (63.4050, 23.1000), expected (63.4050, 5.3000)\r\nbefore: X5-MP1 is at (67.2800, 18.8000), expected (67.2800, 1.0000)\r\nbefore: X5-MP2 is at (67.2800, 24.4000), expected (67.2800, 6.6000)\r\nbefore: R137-2 is at (61.5200, 22.1000), expected (62.2000, 5.0500)\r\nbefore: R137-1 is at (61.5200, 21.5000), expected (62.2000, 4.4500)\r\nbefore: R138-2 is at (61.9500, 23.7000), expected (62.2500, 8.8900)\r\nbefore: R138-1 is at (61.9500, 23.1000), expected (61.6500, 8.8900)\r\nbefore: C169-2 is at (62.1000, 21.5500), expected (61.3500, 2.6000)\r\nbefore: C169-1 is at (62.1000, 20.9500), expected (61.3500, 2.0000)\r\nbefore: J1-1 is at (63.8600, 16.5100), expected (63.8600, 21.5900)\r\nbefore: J1-2 is at (63.8600, 13.9700), expected (63.8600, 19.0500)\r\nbefore: J1-3 is at (63.8600, 11.4300), expected (63.8600, 16.5100)\r\nbefore: J1-4 is at (63.8600, 8.8900), expected (63.8600, 13.9700)\r\nbefore: J1-5 is at (63.8600, 6.3500), expected (63.8600, 11.4300)\r\nbefore: J1-6 is at (63.8600, 3.8100), expected (63.8600, 8.8900)\r\nbefore: J1-7 is at (66.4000, 16.5100), expected (66.4000, 21.5900)\r\nbefore: J1-8 is at (66.4000, 13.9700), expected (66.4000, 19.0500)\r\nbefore: J1-9 is at (66.4000, 11.4300), expected (66.4000, 16.5100)\r\nbefore: J1-10 is at (66.4000, 8.8900), expected (66.4000, 13.9700)\r\n\r\nbefore: 5463 tracks, 1984 vias\r\n"
+  ],
+  [
+   true,
+   "refuses: Copper before Place",
+   "Refusing (CopperRev5NE): 38 precondition(s) failed; NOTHING was changed.\r\nbefore (run FabB5N_Place > PlaceRev5NE first): X5 origin is (65.8000, 3.8000), expected (65.8000, 21.6000)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): R137 origin is (62.2000, 4.7500), expected (61.5200, 21.8000)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): R138 origin is (61.9500, 8.8900), expected (61.9500, 23.4000)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): C169 origin is (61.3500, 2.3000), expected (62.1000, 21.2500)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): J1 origin is (65.1300, 15.2400), expected (65.1300, 10.1600)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): R26 origin is (63.1500, 24.0500), expected (63.1500, 22.5900)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): R29 origin is (61.1000, 9.8500), expected (54.4500, 9.5500)\r\nbefore (run FabB5N_Place > PlaceRev5NE first): R33 origin is (59.0500, 14.1700), expected (56.0500, 9.8000)\r\nbefore: X5-1 is at (63.4050, 2.3000), expected (63.4050, 20.1000)\r\nbefore: X5-2 is at (63.4050, 3.3000), expected (63.4050, 21.1000)\r\nbefore: X5-3 is at (63.4050, 4.3000), expected (63.4050, 22.1000)\r\nbefore: X5-4 is at (63.4050, 5.3000), expected (63.4050, 23.1000)\r\nbefore: X5-MP1 is at (67.2800, 1.0000), expected (67.2800, 18.8000)\r\nbefore: X5-MP2 is at (67.2800, 6.6000), expected (67.2800, 24.4000)\r\nbefore: R137-2 is at (62.2000, 5.0500), expected (61.5200, 22.1000)\r\nbefore: R137-1 is at (62.2000, 4.4500), expected (61.5200, 21.5000)\r\nbefore: R138-2 is at (62.2500, 8.8900), expected (61.9500, 23.7000)\r\nbefore: R138-1 is at (61.6500, 8.8900), expected (61.9500, 23.1000)\r\nbefore: C169-2 is at (61.3500, 2.6000), expected (62.1000, 21.5500)\r\nbefore: C169-1 is at (61.3500, 2.0000), expected (62.1000, 20.9500)\r\nbefore: J1-1 is at (63.8600, 21.5900), expected (63.8600, 16.5100)\r\nbefore: J1-2 is at (63.8600, 19.0500), expected (63.8600, 13.9700)\r\nbefore: J1-3 is at (63.8600, 16.5100), expected (63.8600, 11.4300)\r\nbefore: J1-4 is at (63.8600, 13.9700), expected (63.8600, 8.8900)\r\nbefore: J1-5 is at (63.8600, 11.4300), expected (63.8600, 6.3500)\r\nbefore: J1-6 is at (63.8600, 8.8900), expected (63.8600, 3.8100)\r\nbefore: J1-7 is at (66.4000, 21.5900), expected (66.4000, 16.5100)\r\nbefore: J1-8 is at (66.4000, 19.0500), expected (66.4000, 13.9700)\r\nbefore: J1-9 is at (66.4000, 16.5100), expected (66.4000, 11.4300)\r\nbefore: J1-10 is at (66.4000, 13.9700), expected (66.4000, 8.8900)\r\n\r\nbefore: 5463 tracks, 1984 vias\r\n"
+  ],
+  [
+   true,
+   "refuses: Copper twice",
+   "Refusing (CopperRev5NE): 152 precondition(s) failed; NOTHING was changed.\r\nbefore: the board has 5591 routed tracks and 2007 vias (expected 5463 and 1984), and 0 without a net (expected 0)\r\nbefore: already on the board: BTN|3|762|520000|107500|521500|107500\r\nbefore: already on the board: BTN|3|762|521500|107500|534500|120500\r\nbefore: already on the board: BTN|3|762|534500|120500|538500|120500\r\nbefore: already on the board: BTN|3|762|538500|120500|546000|128000\r\nbefore: already on the board: BTN|T|762|509000|104000|516500|104000\r\nbefore: already on the board: BTN|T|762|516500|104000|520000|107500\r\nbefore: already on the board: CHAN-CLK|3|762|519500|103000|525000|108500\r\nbefore: already on the board: CHAN-CLK|3|762|525000|108500|531000|108500\r\nbefore: already on the board: GND|T|2000|621000|206500|621000|209500\r\nbefore: already on the board: GND|T|2000|621000|206500|626500|201000\r\nbefore: already on the board: GND|T|2000|626500|201000|646500|201000\r\nbefore: already on the board: GND|T|3000|660500|188000|672800|188000\r\nbefore: already on the board: GND|T|3000|660500|244000|672800|244000\r\nbefore: already on the board: I2C-SCL|T|1016|608000|101800|614400|108200\r\nbefore: already on the board: I2C-SCL|T|1016|609600|196800|609600|229000\r\nbefore: already on the board: I2C-SCL|T|1016|609600|196800|614400|192000\r\nbefore: already on the board: I2C-SCL|T|1016|609600|229000|611600|231000\r\nbefore: already on the board: I2C-SCL|T|1016|611600|231000|634050|231000\r\nbefore: already on the board: I2C-SCL|T|1016|614400|108200|614400|192000\r\nbefore: already on the board: I2C-SCL|T|762|509000|109000|514000|109000\r\nbefore: already on the board: I2C-SCL|T|762|514000|109000|521500|116500\r\nbefore: already on the board: I2C-SCL|T|762|521500|116500|574800|116500\r\nbefore: already on the board: I2C-SCL|T|762|574800|116500|583300|108000\r\nbefore: already on the board: I2C-SCL|T|762|583300|108000|593800|108000\r\nbefore: already on the board: I2C-SCL|T|762|593800|108000|602700|99100\r\nbefore: already on the board: I2C-SCL|T|762|602700|99100|605300|99100\r\nbefore: already on the board: I2C-SCL|T|762|605300|99100|608000|101800\r\nbefore: already on the board: I2C-SDA|T|1016|608000|98400|616800|107200\r\nbefore: already on the board: I2C-SDA|T|1016|612000|197800|612000|219000\r\n\r\nbefore: 5591 tracks, 2007 vias\r\n"
+  ],
+  [
+   true,
+   "refuses: Check on the plan D board",
+   "CheckRev5NE FAIL: 438 check(s):\r\ncheck: X5 origin is (65.8000, 3.8000), expected (65.8000, 21.6000)\r\ncheck: R137 origin is (62.2000, 4.7500), expected (61.5200, 21.8000)\r\ncheck: R138 origin is (61.9500, 8.8900), expected (61.9500, 23.4000)\r\ncheck: C169 origin is (61.3500, 2.3000), expected (62.1000, 21.2500)\r\ncheck: J1 origin is (65.1300, 15.2400), expected (65.1300, 10.1600)\r\ncheck: R26 origin is (63.1500, 24.0500), expected (63.1500, 22.5900)\r\ncheck: R29 origin is (61.1000, 9.8500), expected (54.4500, 9.5500)\r\ncheck: R33 origin is (59.0500, 14.1700), expected (56.0500, 9.8000)\r\nafter: X5-1 is at (63.4050, 2.3000), expected (63.4050, 20.1000)\r\nafter: X5-2 is at (63.4050, 3.3000), expected (63.4050, 21.1000)\r\nafter: X5-3 is at (63.4050, 4.3000), expected (63.4050, 22.1000)\r\nafter: X5-4 is at (63.4050, 5.3000), expected (63.4050, 23.1000)\r\nafter: X5-MP1 is at (67.2800, 1.0000), expected (67.2800, 18.8000)\r\nafter: X5-MP2 is at (67.2800, 6.6000), expected (67.2800, 24.4000)\r\nafter: R137-2 is at (62.2000, 5.0500), expected (61.5200, 22.1000)\r\nafter: R137-1 is at (62.2000, 4.4500), expected (61.5200, 21.5000)\r\nafter: R138-2 is at (62.2500, 8.8900), expected (61.9500, 23.7000)\r\nafter: R138-1 is at (61.6500, 8.8900), expected (61.9500, 23.1000)\r\nafter: C169-2 is at (61.3500, 2.6000), expected (62.1000, 21.5500)\r\nafter: C169-1 is at (61.3500, 2.0000), expected (62.1000, 20.9500)\r\nafter: J1-1 is at (63.8600, 21.5900), expected (63.8600, 16.5100)\r\nafter: J1-2 is at (63.8600, 19.0500), expected (63.8600, 13.9700)\r\nafter: J1-3 is at (63.8600, 16.5100), expected (63.8600, 11.4300)\r\nafter: J1-4 is at (63.8600, 13.9700), expected (63.8600, 8.8900)\r\nafter: J1-5 is at (63.8600, 11.4300), expected (63.8600, 6.3500)\r\nafter: J1-6 is at (63.8600, 8.8900), expected (63.8600, 3.8100)\r\nafter: J1-7 is at (66.4000, 21.5900), expected (66.4000, 16.5100)\r\nafter: J1-8 is at (66.4000, 19.0500), expected (66.4000, 13.9700)\r\nafter: J1-9 is at (66.4000, 16.5100), expected (66.4000, 11.4300)\r\nafter: J1-10 is at (66.4000, 13.9700), expected (66.4000, 8.8900)\r\n\r\ncheck outline: 5 vertices, x 0.000 68.580 68.580 0.000 0.000 ; box x 0.000..68.580 y 0.000..25.400\r\ncheck L2_GND_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck L5_VCC3V3_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck REV 2.8: x 42.352..49.150 y 14.975..16.275\r\ncopper: 0 of 128 added tracks and 0 of 23 added vias found; 153 + 42 removal keys checked absent\r\ncheck: 5616 tracks, 2026 vias\r\n2|3|3000|1500: 314; 3|4|2700|1500: 390; 4|5|3000|1500: 313; 5|B|3000|1500: 329; T|2|3000|1500: 356; T|B|3500|2000: 324; "
+  ],
+  [
+   true,
+   "refuses: Check with a via lost",
+   "CheckRev5NE FAIL: 4 check(s):\r\nadded via PMOD-4|583250|104750|2000|3500|T|B found 0 times\r\ncheck: the board has 5591 routed tracks and 2006 vias (expected 5591 and 2007), and 0 without a net (expected 0)\r\nvia site 583250|104750 (0.1 um) holds 0 vias, expected 1\r\nvia class T|B|3500|2000: 323, expected 324\r\n\r\ncheck outline: 5 vertices, x 0.000 68.580 68.580 0.000 0.000 ; box x 0.000..68.580 y 0.000..25.400\r\ncheck L2_GND_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck L5_VCC3V3_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck REV 2.8: x 42.352..49.150 y 14.975..16.275\r\ncopper: 128 of 128 added tracks and 22 of 23 added vias found; 153 + 42 removal keys checked absent\r\ncheck: 5591 tracks, 2006 vias\r\n2|3|3000|1500: 307; 3|4|2700|1500: 387; 4|5|3000|1500: 312; 5|B|3000|1500: 328; T|2|3000|1500: 349; T|B|3500|2000: 323; "
+  ]
+ ],
+ "dialogs": {
+  "RemoveRev5NE": "RemoveRev5NE OK: removed 153 tracks and 42 vias.\r\nbefore: 5616 tracks, 2026 vias\r\nafter: 5463 tracks, 1984 vias\r\nNext: FabB5N_Place > PlaceRev5NE.",
+  "PlaceRev5NE": "PlaceRev5NE OK: 8 parts placed; 30 of 30 pads within 0.001 mm with their nets; dots and 3D bodies in place; X5 rotation 90; R137 rotation 90; R138 rotation 90; C169 rotation 90; J1 rotation 90; R26 rotation 0; R29 rotation 0; R33 rotation 180; after: 5463 tracks, 1984 vias\r\nNext: FabBCopper_Rev5NE > CopperRev5NE.",
+  "CopperRev5NE": "CopperRev5NE OK: placed 23 vias and 128 tracks on 19 nets.\r\nbefore: 5463 tracks, 1984 vias\r\ncopper: 128 of 128 added tracks and 23 of 23 added vias found; 153 + 42 removal keys checked absent\r\nafter: 5591 tracks, 2007 vias\r\nNext: Tools > Polygon Pours > Repour All, FabB5N_Conn > RebuildConnRev5NE, FabB5N_Check > CheckRev5NE, save.",
+  "RebuildConnRev5NE": "RebuildConn: removed 0 connection objects; 0 remain after re-analysis.",
+  "CheckRev5NE": "CheckRev5NE PASS: 8 parts placed, 30 of 30 pads in place with their nets; dots and 3D bodies in place; board 68.58 x 25.40, planes to 68.33; ZULU A7 and REV 2.8; 39 via sites as planned.\r\ncheck outline: 5 vertices, x 0.000 68.580 68.580 0.000 0.000 ; box x 0.000..68.580 y 0.000..25.400\r\ncheck L2_GND_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck L5_VCC3V3_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck REV 2.8: x 42.352..49.150 y 14.975..16.275\r\ncopper: 128 of 128 added tracks and 23 of 23 added vias found; 153 + 42 removal keys checked absent\r\ncheck: 5591 tracks, 2007 vias\r\n2|3|3000|1500: 307; 3|4|2700|1500: 387; 4|5|3000|1500: 312; 5|B|3000|1500: 328; T|2|3000|1500: 349; T|B|3500|2000: 324; "
+ },
+ "scripts": {
+  "FabB5N_Remove.pas": "b43b6de1d4764f23f5e0c7fecf8683bc",
+  "FabB5N_Remove.PrjScr": "276fbedd24e4bb60f16584a344630cfc",
+  "FabB5N_Place.pas": "9f98229d1d170d551535d6e09ae9c538",
+  "FabB5N_Place.PrjScr": "c6dde58ea9b8e2d7e232d828cf5655c5",
+  "FabBCopper_Rev5NE.pas": "1b510f875832d146308a3d07f8f4b9a2",
+  "FabBCopper_Rev5NE.PrjScr": "f1a79d616d08913f101aa436adf5a022",
+  "FabB5N_Conn.pas": "3c7cfdc05a8339cf233912b7da92550c",
+  "FabB5N_Conn.PrjScr": "13919b4488d269d4000dbcfdfa60de1d",
+  "FabB5N_Check.pas": "c6b7d046cf3e4eaf8a8972b94b9e817f",
+  "FabB5N_Check.PrjScr": "9f06f5781855db5f17266aacde4de3b1"
+ }
+}

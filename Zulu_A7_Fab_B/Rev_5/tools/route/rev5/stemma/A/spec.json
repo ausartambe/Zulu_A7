@@ -1,0 +1,46 @@
+{
+ "j1_d": 2.54,
+ "x5": "SE_E_0.40",
+ "parts": {
+  "R26": {
+   "x": 63.15,
+   "y": 24.05,
+   "rot": 0
+  }
+ },
+ "drop_nets": [
+  "FT-PWREN#",
+  "UART_FT_DTR#"
+ ],
+ "pin_map": {
+  "P19": "I2C-SDA",
+  "N19": "I2C-SCL",
+  "M18": "BTN"
+ },
+ "new_parts": [
+  {
+   "ref": "R137",
+   "pattern": "R0201",
+   "x": 62.2,
+   "y": 4.75,
+   "rot": 90,
+   "layer": "TOP",
+   "nets": {
+    "1": "VCC3V3",
+    "2": "I2C-SDA"
+   }
+  },
+  {
+   "ref": "R138",
+   "pattern": "R0201",
+   "x": 61.95,
+   "y": 8.89,
+   "rot": 0,
+   "layer": "TOP",
+   "nets": {
+    "1": "I2C-SCL",
+    "2": "VCC3V3"
+   }
+  }
+ ]
+}

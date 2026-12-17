@@ -1,0 +1,32 @@
+gate_ne final2: PASS  (0 FAIL, 1 WARN of 26 checks)
+PASS inputs       base d4db42c7; plan removes 285+76, adds 149+28; J1 d -2.540; new parts ['C169', 'R137', 'R138', 'X5']
+PASS placement    moved {'J1': (65.13, 10.16, 90.0), 'R29': (54.45, 9.55, 0.0), 'R33': (56.05, 9.8, 180.0)}; added {'X5': (65.8, 21.6, 90.0, 'TOP'), 'R137': (61.52, 21.8, 90.0, 'TOP'), 'R138': (61.95, 23.4, 90.0, 'TOP'), 'C169': (62.1, 21.25, 90.0, 'TOP')}
+PASS pin_map      changes [['U1-P19', 'FT-PWREN#', 'I2C-SDA'], ['U1-M19', 'LED2', 'I2C-SCL'], ['U1-M18', 'UART_FT_DTR#', 'LED2']]; dropped ['FT-PWREN#', 'UART_FT_DTR#']
+PASS i2c          {"SDA": {"net": "I2C-SDA", "ball": ["P19"], "pullup": ["R137"], "len_mm": 26.95, "vias": 0}, "SCL": {"net": "I2C-SCL", "ball": ["M19"], "pullup": ["R138"], "len_mm": 26.75, "vias": 0}}
+PASS drc          violations 33 (base 33), new 0
+PASS route_check  open connections after the plan: 0 on 0 nets | PASS
+PASS widths       width violations 0 of 149 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS conn         open 0 on 0 nets; orphan copper 0 (base 0)
+PASS moved_nets   GND plane; I2C-SCL [['R138-1', 'U1-M19', 'X5-4']]; I2C-SDA [['R137-2', 'U1-P19', 'X5-3']]; JA10 [['R33-2', 'U1-U17']]; JA4 [['R29-1', 'U1-C17']]; PMOD-10 [['J1-10', 'R33-1']]; PMOD-4 [['J1-4', 'R29-2']]; VCC3V3 plane
+PASS dead         dead tracks 0, vias 0 (base [0, 0])
+PASS via_types    added {'laser Top-L2': 3, 'laser L2-L3': 3, 'buried L3-L4': 2, 'laser L4-L5': 5, 'laser L5-Bot': 5, 'through': 10}
+PASS through_smd  through vias over SMD pads: new 0 (base 0); microvias in pad: new 0 (base 141)
+PASS holes        min hole gap of new / moved holes 0.2507; projected different-net overlaps 14 (base 14)
+PASS edge         new / moved copper min to the outline [(0.4, 'X5-MP1(GND)@67.280,18.800'), (0.4, 'X5-MP2(GND)@67.280,24.400')]
+WARN margins      new / moved copper closer than the 0.10 aim: 5
+       warning: 0.0947 JA10 L4-SIG w0.076 (52.075,7.775)-(54.100,9.800) | CFG-M2 52.700,8.000 L4->L5- 0.30/0.15
+       warning: 0.0947 JA10 L4-SIG w0.076 (52.075,7.775)-(54.100,9.800) | JA2 52.800,8.900 L4->L5- 0.30/0.15
+       warning: 0.0988 JA10 L4-SIG w0.076 (52.075,7.775)-(54.100,9.800) | JA9 L4-SIG w0.076 (51.400,7.600)-(53.600,7.600)
+       warning: 0.0994 LED2 Top Layer w0.076 (50.150,11.150)-(48.775,11.150) | U1-L17(CLK-12M-FPGA)@49.900,11.400
+       warning: 0.0995 LED2 Top Layer w0.076 (50.150,11.150)-(48.775,11.150) | U1-M17(VCC3V3)@49.900,10.900
+PASS webs         webs listed 27 (base 27), new or smaller 0
+PASS bodies       findings 31 (base 31); nearest {'J1': [(0.82, 'X5', 0.254), (2.49, 'R4', 0.254)], 'R29': [(1.0001, 'R33', 0.254), (1.2369, 'C119', 0.254)], 'R33': [(1.0001, 'R29', 0.254), (2.1243, 'C119', 0.254)], 'X5': [(0.82, 'J1', 0.254), (1.48, 'C169', 0.254)], 'R137': [(0.28, 'C169', 0.254), (1.0084, 'R138', 0.254)], 'R138': [(1.0084, 'R137', 0.254), (1.55, 'C169', 0.254)], 'C169': [(0.28, 'R137', 0.254), (1.48, 'X5', 0.254)], 'X5 face inside its edge': 0.6, 'Pmod module y': [0.0, 20.32]}
+PASS hand_gap     SMD copper to J1 lands: Bottom [(1.3704, 'J1-1', 'R92-2'), (1.3704, 'J1-2', 'R5-2')] (Rev 4 1.3704), Top [(0.7502, 'J1-7', 'X5-MP1')]
+PASS silk         J1 dot at [(62.13, 16.51)], [1.73] from pad 1
+PASS planes       L2-GND main 1411.6 -> 1413.1 mm2, components 5 -> 5; L5-VCC3V3 main 1384.5 -> 1385.2 mm2, components 4 -> 4
+PASS relief       spokes {'J1-5': 4, 'J1-11': 4, 'J1-6': 4, 'J1-12': 4}
+PASS voids        new signal track over reference-plane voids, total 3.45 mm
+PASS usb_sdram    USB hash 8e4660cf; 55 SDRAM nets
+PASS x3_keepouts  0 added items west of x 20
+PASS octilinear   added tracks 149, off-45 0, acute joints 0
+PASS counts       tracks 5727 -> 5591; vias 2055 -> 2007, by type {'laser': 1328, 'through': 321, 'buried': 406} -> {'laser': 1296, 'through': 324, 'buried': 387}; nets touched 19 ['FT-PWREN#', 'GND', 'I2C-SCL', 'I2C-SDA', 'JA10', 'JA4', 'JA7', 'JA9', 'LED2', 'PMOD-1', 'PMOD-10', 'PMOD-2', 'PMOD-3', 'PMOD-4', 'PMOD-7', 'PMOD-8', 'PMOD-9', 'UART_FT_DTR#', 'VCC3V3']; length change {'FT-PWREN#': -34.99, 'GND': 5.54, 'I2C-SCL': 26.75, 'I2C-SDA': 26.95, 'JA10': -6.18, 'JA4': -8.3, 'JA7': -0.09, 'JA9': 0.1, 'LED2': -10.46, 'PMOD-1': 2.54, 'PMOD-10': 5.76, 'PMOD-2': -2.54, 'PMOD-3': -2.33, 'PMOD-4': 13.48, 'PMOD-7': -2.14, 'PMOD-8': -0.08, 'UART_FT_DTR#': -18.31, 'VCC3V3': 4.1}

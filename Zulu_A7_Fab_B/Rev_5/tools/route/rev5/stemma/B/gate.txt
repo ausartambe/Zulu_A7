@@ -1,0 +1,30 @@
+gate_rev5 B: PASS  (0 FAIL, 1 WARN of 24 checks)
+PASS inputs       base d0cc6615; plan removes 233+52, adds 157+32; J1 d 3.810; new parts ['R137', 'R138', 'X5']
+PASS placement    moved {'J1': (65.13, 16.51, 90.0), 'R26': (57.4, 8.4, 0.0)}; added {'X5': (65.8, 3.8, 90.0, 'TOP'), 'R137': (62.25, 3.8, 90.0, 'TOP'), 'R138': (63.35, 7.65, 0.0, 'TOP')}
+PASS pin_map      changes [['U1-P19', 'FT-PWREN#', 'I2C-SDA'], ['U1-N19', 'BTN', 'I2C-SCL'], ['U1-M18', 'UART_FT_DTR#', 'BTN']]; dropped ['FT-PWREN#', 'UART_FT_DTR#']
+PASS i2c          {"SDA": {"net": "I2C-SDA", "ball": ["P19"], "pullup": ["R137"], "len_mm": 21.34, "vias": 8}, "SCL": {"net": "I2C-SCL", "ball": ["N19"], "pullup": ["R138"], "len_mm": 18.86, "vias": 4}}
+PASS drc          violations 33 (base 33), new 0
+PASS route_check  open connections after the plan: 0 on 0 nets | PASS
+PASS widths       width violations 0 of 157 tracks; classes {'PWR_SWITCH': 6, 'PWR_RAILS': 10}
+PASS conn         open 0 on 0 nets; orphan copper 0 (base 0)
+PASS dead         dead tracks 0, vias 0 (base [0, 0])
+PASS via_types    added {'laser L4-L5': 4, 'laser L5-Bot': 4, 'through': 6, 'laser Top-L2': 10, 'laser L2-L3': 6, 'buried L3-L4': 2}
+PASS through_smd  through vias over SMD pads: new 0 (base 0); microvias in pad: new 0 (base 141)
+PASS holes        min hole gap of new / moved holes 0.2503; projected different-net overlaps 14 (base 14)
+PASS edge         new / moved copper min to the outline [(0.4, 'X5-MP1(GND)@67.280,1.000'), (0.4, 'X5-MP2(GND)@67.280,6.600')]
+WARN margins      new / moved copper closer than the 0.10 aim: 5
+       warning: 0.0963 I2C-SCL 55.695,13.300 Top>L2- 0.30/0.15 | C85-2(GND)@54.800,14.149
+       warning: 0.0973 I2C-SCL 55.695,13.300 Top>L2- 0.30/0.15 | C85-1(VCC1V0)@54.800,12.450
+       warning: 0.0983 I2C-SCL 55.695,13.300 L2->L3- 0.30/0.15 | CHAN-CLK L3-SIG w0.076 (55.250,12.450)-(56.000,13.200)
+       warning: 0.0994 BTN Top Layer w0.076 (50.150,11.150)-(48.750,11.150) | U1-L17(CLK-12M-FPGA)@49.900,11.400
+       warning: 0.0995 BTN Top Layer w0.076 (50.150,11.150)-(48.750,11.150) | U1-M17(VCC3V3)@49.900,10.900
+PASS webs         webs listed 27 (base 27), new or smaller 0
+PASS bodies       findings 31 (base 31); nearest {'J1': [(1.09, 'R138', 0.254), (2.09, 'X5', 0.254)], 'R26': [(1.0499, 'R27', 0.254), (1.5572, 'R32', 0.254)], 'X5': [(0.7046, 'R138', 0.254), (1.33, 'R137', 0.254)], 'R137': [(1.33, 'X5', 0.254), (3.4616, 'R138', 0.254)], 'R138': [(0.7046, 'X5', 0.254), (1.09, 'J1', 0.254)], 'X5 face inside its edge': 0.6, 'Pmod module y': [6.35, 26.67]}
+PASS hand_gap     SMD copper to J1 lands: Bottom [(1.3702, 'J1-1', 'R93-1'), (1.3702, 'J1-6', 'R29-1')] (Rev 4 1.3704), Top [(1.4202, 'J1-6', 'R138-2')]
+PASS silk         J1 dot at [(62.13, 22.86)], [1.73] from pad 1
+PASS planes       L2-GND main 1411.6 -> 1411.6 mm2, components 5 -> 5; L5-VCC3V3 main 1384.5 -> 1384.9 mm2, components 4 -> 4
+PASS relief       spokes {'J1-5': 4, 'J1-11': 4, 'J1-6': 4, 'J1-12': 4}
+PASS usb_sdram    USB hash 8e4660cf; 55 SDRAM nets
+PASS x3_keepouts  0 added items west of x 20
+PASS octilinear   added tracks 157, off-45 0, acute joints 0
+PASS counts       tracks 5725 -> 5649; vias 2055 -> 2035, by type {'laser': 1328, 'through': 321, 'buried': 406} -> {'laser': 1320, 'through': 321, 'buried': 394}; nets touched 18 ['BTN', 'FT-PWREN#', 'GND', 'I2C-SCL', 'I2C-SDA', 'JA1', 'JA4', 'LED0_R', 'PMOD-1', 'PMOD-10', 'PMOD-2', 'PMOD-3', 'PMOD-4', 'PMOD-7', 'PMOD-8', 'PMOD-9', 'UART_FT_DTR#', 'VCC3V3']; length change {'BTN': -6.61, 'FT-PWREN#': -34.99, 'GND': 3.96, 'I2C-SCL': 18.86, 'I2C-SDA': 21.34, 'JA1': -21.98, 'JA4': 2.07, 'PMOD-1': 17.62, 'PMOD-10': 2.51, 'PMOD-2': 3.77, 'PMOD-3': 3.81, 'PMOD-4': 3.71, 'PMOD-7': 3.78, 'PMOD-8': 3.45, 'PMOD-9': 3.78, 'UART_FT_DTR#': -18.31, 'VCC3V3': 4.35}

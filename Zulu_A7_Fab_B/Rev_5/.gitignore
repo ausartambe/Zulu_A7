@@ -1,0 +1,40 @@
+# Altium writes these beside the project on every save/compile; git history replaces them.
+Imported zulu_a7.PrjPcb/History/
+Imported zulu_a7.PrjPcb/__Previews/
+Imported zulu_a7.PrjPcb/Project Logs for */
+# Outputs copied over from the HDI_Optimized project: they describe that board, not Fab B.
+Imported zulu_a7.PrjPcb/Project Outputs for zulu_a7_hdi_optimized/
+# Pre-edit copies written by mark_microvias.py and by hand before each scripted edit; git history replaces them.
+*.pre-microvia*
+backups/
+# Rev 2 reroute: debug renders written by the routing agents (the plans and scripts beside them are kept).
+tools/route/rev2/**/*.png
+
+# No-PMOD sync reroute (2026-11-20): debug renders written by the routing agents.
+tools/route/sync/**/*.png
+
+# Fab B Rev 4 planning (2026-12-11 review, netlist-6): scratch board copies (j1/scratch/pre_jtag = the Rev 2 release
+# board e7c1957d; jtag/B/np/np_copy = the no-PMOD Rev 4 board fe2af4f7) and the large debug renders / caches the
+# routing agents wrote; regenerable, not deliverables (the plans, scripts and records beside them are kept).
+tools/route/rev4/**/*.PcbDoc
+tools/route/rev4/**/*.npz
+tools/route/rev4/jtag/A/work/base_moved_west.png
+tools/route/rev4/jtag/A/work/jtag_mid.png
+tools/route/rev4/jtag/A/work/rip_mid.png
+tools/route/rev4/jtag/A/work/rip_west.png
+tools/route/rev4/jtag/B/pics/jtag_E.png
+tools/route/rev4/jtag/B/pics/jtag_final.png
+tools/route/rev4/jtag/B/pics/s1_jtag.png
+tools/route/rev4/jtag/C/work/full_L3.png
+tools/route/rev4/jtag/C/work/full_L4.png
+tools/route/rev4/jtag/C/work/tck_vm6.png
+
+# Fab B Rev 5 STEMMA QT study and apply (2026-12-15): debug renders, scratch boards and calibration output; the plans,
+# scripts and records beside them are kept (the study picture is docs/stemma_study.png). The proposed gate tables are
+# merged into tools/*.json.
+tools/route/rev5/**/*.png
+tools/route/rev5/**/*.PcbDoc
+tools/route/rev5/**/*.npz
+tools/route/rev5/stemma/calib/
+tools/route/rev5/ne/calib/
+tools/route/rev5/apply/*.proposed.json

@@ -1,0 +1,364 @@
+{
+ "result": "PASS",
+ "checks": [
+  [
+   true,
+   "FabB5_Remove form",
+   "ASCII, LF, no tabs; .PrjScr as FabB4_J1Check.PrjScr; longest line 215 (proven files up to 397)"
+  ],
+  [
+   true,
+   "FabB5_Remove parses",
+   "57 Begin/Try = 57 End; procedure RemoveRev5D; every name declared or an API name"
+  ],
+  [
+   true,
+   "FabB5_Place form",
+   "ASCII, LF, no tabs; .PrjScr as FabB4_J1Check.PrjScr; longest line 274 (proven files up to 397)"
+  ],
+  [
+   true,
+   "FabB5_Place parses",
+   "71 Begin/Try = 71 End; procedure PlaceRev5D; every name declared or an API name"
+  ],
+  [
+   true,
+   "FabBCopper_Rev5D form",
+   "ASCII, LF, no tabs; .PrjScr as FabB4_J1Check.PrjScr; longest line 271 (proven files up to 397)"
+  ],
+  [
+   true,
+   "FabBCopper_Rev5D parses",
+   "89 Begin/Try = 89 End; procedure CopperRev5D; every name declared or an API name"
+  ],
+  [
+   true,
+   "FabB5_Title form",
+   "ASCII, LF, no tabs; .PrjScr as FabB4_J1Check.PrjScr; longest line 196 (proven files up to 397)"
+  ],
+  [
+   true,
+   "FabB5_Title parses",
+   "37 Begin/Try = 37 End; procedure TitleRev5; every name declared or an API name"
+  ],
+  [
+   true,
+   "FabB5_Conn form",
+   "ASCII, LF, no tabs; .PrjScr as FabB4_J1Check.PrjScr; longest line 175 (proven files up to 397)"
+  ],
+  [
+   true,
+   "FabB5_Conn parses",
+   "12 Begin/Try = 12 End; procedure RebuildConnRev5; every name declared or an API name"
+  ],
+  [
+   true,
+   "FabB5_Check form",
+   "ASCII, LF, no tabs; .PrjScr as FabB4_J1Check.PrjScr; longest line 271 (proven files up to 397)"
+  ],
+  [
+   true,
+   "FabB5_Check parses",
+   "109 Begin/Try = 109 End; procedure CheckRev5D; every name declared or an API name"
+  ],
+  [
+   true,
+   "names",
+   "no API name that is not in 404 earlier .pas files; not used by the Rev 4 scripts themselves: {'FabB5_Place': ['.component', 'ecomponentbodyobject', 'ipcb_componentbody'], 'FabB5_Check': ['.component', 'ecomponentbodyobject', 'ipcb_componentbody']}"
+  ],
+  [
+   true,
+   "document guard",
+   "all six refuse any board but ...\\Zulu_A7_Fab_B\\Rev_5\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc"
+  ],
+  [
+   true,
+   "FabB5_Remove tables",
+   "RT 243, RV 58 = plan.json, as multisets"
+  ],
+  [
+   true,
+   "FabBCopper_Rev5D tables",
+   "AT 132, AV 29, RT 243, RV 58 = plan.json, as multisets"
+  ],
+  [
+   true,
+   "FabB5_Check tables",
+   "AT 132, AV 29, RT 243, RV 58 = plan.json, as multisets"
+  ],
+  [
+   true,
+   "FabBCopper_Rev5D T() / V() calls",
+   "132 + 29 = plan.json"
+  ],
+  [
+   true,
+   "added via classes",
+   "{'T-2 3000/1500': 8, '2-3 3000/1500': 8, 'T-B 3500/2000': 7, '3-4 2700/1500': 2, '4-5 3000/1500': 2, '5-B 3000/1500': 2}"
+  ],
+  [
+   true,
+   "keys on the PcbDoc",
+   "md5 4ab7ce28; 243 + 58 removal keys select exactly one object each; none of the 132 + 29 added keys exists"
+  ],
+  [
+   true,
+   "PcbDoc - removed + added",
+   "5614 tracks, 2026 vias"
+  ],
+  [
+   true,
+   "old nets after FabB5_Remove",
+   "objects left: {'FT-PWREN#': 0, 'UART_FT_DTR#': 0, 'LED2': 0}"
+  ],
+  [
+   true,
+   "gate's result model",
+   "copper identical, as multisets of keys"
+  ],
+  [
+   true,
+   "expected pads = gate placement",
+   "31 pads of the six parts and the five re-netted pads; the other pads as base"
+  ],
+  [
+   true,
+   "library R0201",
+   "2 SMD Top pads as planned; one 3D body [-0.3, -0.15, 0.3, 0.15], height 0.26 mm"
+  ],
+  [
+   true,
+   "library C0201",
+   "2 SMD Top pads as planned; one 3D body [-0.3, -0.15, 0.3, 0.15], height 0.33 mm"
+  ],
+  [
+   true,
+   "library JST-SM04B-SRSS-TB",
+   "6 SMD Top pads as planned; one 3D body [-3.0, -2.18, 3.0, 2.07], height 2.95 mm"
+  ],
+  [
+   true,
+   "library X5 dot",
+   "one Top Overlay arc at [-1.35, 3.695, 0.1, 0.2]"
+  ],
+  [
+   true,
+   "simulator calibration",
+   "FabB4_J1Check on the mock of this PcbDoc: PASS, as in Altium on 2026-12-11"
+  ],
+  [
+   true,
+   "compare_rev5 --stage base: base board",
+   "MATCH | tracks 5725 (expected 5725), vias 2055 (expected 2055), pads 902 matched of 902, nets 200, components 207, 3D bodies 205"
+  ],
+  [
+   true,
+   "compare_rev5 --stage base: a rat on the complete board",
+   "MISMATCH (1) | FAIL: 1 connection objects (rats) in the file, the board must be complete at this stage: BTN 1"
+  ],
+  [
+   true,
+   "sim RemoveRev5D",
+   "RemoveRev5D OK: removed 243 tracks and 58 vias. / before: 5725 tracks, 2055 vias / after: 5482 tracks, 1997 vias / Next: the ECO (tools/route/rev5/apply/APPLY.md)."
+  ],
+  [
+   true,
+   "compare_rev5 --stage removed: with the saved ratsnest",
+   "MATCH | note: 14 connection objects (rats) saved, normal at this stage (copper is out on purpose): BTN 1, CHAN-CLK 1, FT-PWREN# 1, JA1 1, LED2 1, PMOD-1 1, PMOD-10 1, PMOD-2 1, PMOD-3 1, PMOD-4 1, PMOD-7 1, PMOD-8 1, PMOD-9 1, UART_FT_DTR"
+  ],
+  [
+   true,
+   "compare_rev5 --stage eco: no ratsnest",
+   "MATCH | tracks 5482 (expected 5482), vias 1997 (expected 1997), pads 914 matched of 914, nets 200, components 211, 3D bodies 209"
+  ],
+  [
+   true,
+   "compare_rev5 --stage eco: with the saved ratsnest, class rows ticked",
+   "MATCH | note: 16 connection objects (rats) saved, normal at this stage (copper is out on purpose): BTN 1, CHAN-CLK 1, GND 1, I2C-SCL 1, I2C-SDA 1, JA1 1, LED2 1, PMOD-1 1, PMOD-10 1, PMOD-2 1, PMOD-3 1, PMOD-4 1, PMOD-7 1, PMOD-8 1, PMOD-"
+  ],
+  [
+   true,
+   "compare_rev5 --stage eco: an old part added to its sheet class",
+   "MISMATCH (1) | FAIL: class ('zulu_a7_4', '1'): removed [] -> added ['U7']"
+  ],
+  [
+   true,
+   "sim PlaceRev5D after the mock ECO",
+   "PlaceRev5D OK: 6 parts placed; 31 of 31 pads within 0.001 mm with their nets; dots J1 (62.1300, 21.5900), X5 (62.1050, 2.4500); designators and comments hidden; one 3D body each; X5 rotation 90; R137 rotation 90; R138 rotation 0; C169 rotation 90; J1 rotation 90; R26 rotation 0; after: 5482 tracks, 1997 vias / Next: FabBCopper_Rev5D > CopperRev5D."
+  ],
+  [
+   true,
+   "sim CopperRev5D",
+   "CopperRev5D OK: placed 29 vias and 132 tracks on 16 nets. / before: 5482 tracks, 1997 vias / copper: 132 of 132 added tracks and 29 of 29 added vias found; 243 + 58 removal keys checked absent / after: 5614 tracks, 2026 vias / Next: FabB5_Title > TitleRev5, then Tools > Polygon Pours > Repour All, FabB5_Conn > RebuildConnRev5, FabB5_Check > CheckRev5D, save."
+  ],
+  [
+   true,
+   "sim TitleRev5",
+   "TitleRev5 OK. / before REV 2.7: x 42.352..49.150 y 14.975..16.275 / after REV 2.8: x 42.352..49.150 y 14.975..16.275 / Next: Tools > Polygon Pours > Repour All, FabB5_Conn > RebuildConnRev5, FabB5_Check > CheckRev5D, save."
+  ],
+  [
+   true,
+   "sim RebuildConnRev5",
+   "RebuildConn: removed 0 connection objects; 0 remain after re-analysis."
+  ],
+  [
+   true,
+   "sim CheckRev5D",
+   "CheckRev5D PASS: 6 parts placed, 32 of 32 pads in place with their nets; dots J1 (62.1300, 21.5900), X5 (62.1050, 2.4500); board 68.58 x 25.40, planes to 68.33; ZULU A7 and REV 2.8; 132 added tracks + 29 added vias present once, 243 + 58 removed absent, 52 via sites as planned; 5614 tracks, 2026 vias. / check outline: 5 vertices, x 0.000 68.580 68.580 0.000 0.000 ; box x 0.000..68.580 y 0.000..25.400 / check L2_GND_PLANE x 0.250 68.330 68.330 0.250 0.250  / check L5_VCC3V3_PLANE x 0.250 68.330 68.330 0.250 0.250  / check REV 2.8: x 42.352..49.150 y 14.975..16.275 / copper: 132 of 132 added tracks and 29 of 29 added vias found; 243 + 58 removal keys checked absent / check: 5614 tracks, 2026 v"
+  ],
+  [
+   true,
+   "CheckRev5D is read-only",
+   ""
+  ],
+  [
+   true,
+   "compare_rev5 --stage final: complete board",
+   "MATCH | tracks 5614 (expected 5614), vias 2026 (expected 2026), pads 914 matched of 914, nets 200, components 211, 3D bodies 209"
+  ],
+  [
+   true,
+   "compare_rev5 --stage final: one rat left",
+   "MISMATCH (1) | FAIL: 1 connection objects (rats) in the file, the board must be complete at this stage: I2C-SDA 1"
+  ],
+  [
+   true,
+   "simulated board = PcbDoc - removed + added",
+   "5614 tracks, 2026 vias"
+  ],
+  [
+   true,
+   "simulated pads = gate's result model",
+   "914 pads, name, net, place"
+  ],
+  [
+   true,
+   "simulated dots",
+   "[('J1', 62.13, 21.59), ('X5', 62.105, 2.45)]"
+  ],
+  [
+   true,
+   "refuses: wrong board in front",
+   "Refusing (RemoveRev5D): the focused document is C:\\x\\Zulu_A7_Fab_B\\Rev_4\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b | Refusing (RemoveRev5D): the focused document is C:\\x\\Zulu_A7_Fab_B\\Rev_4\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc; its path must end in \\Zulu_A7_F"
+  ],
+  [
+   true,
+   "refuses: Remove twice",
+   "Refusing (RemoveRev5D): 303 precondition(s) failed; NOTHING was changed. | before: found 0 of 243 tracks and 0 of 58 vias (0 different keys of 301)"
+  ],
+  [
+   true,
+   "refuses: Remove after the ECO",
+   "Refusing (RemoveRev5D): 9 precondition(s) failed; NOTHING was changed. | before: X5 is already on the board (this script runs BEFORE the ECO)"
+  ],
+  [
+   true,
+   "refuses: one removal key twice, another missing (totals right)",
+   "Refusing (RemoveRev5D): 3 precondition(s) failed; NOTHING was changed. | before: found more than once: PMOD-9|B|762|651300|127000|664000|139700"
+  ],
+  [
+   true,
+   "refuses: Place without the ECO",
+   "Refusing (PlaceRev5D): 25 precondition(s) failed; NOTHING was changed. | before (ECO not executed?): X5 is not on the board"
+  ],
+  [
+   true,
+   "refuses: Place without Remove",
+   "Refusing (PlaceRev5D): 1 precondition(s) failed; NOTHING was changed. | before: the board has 5725 routed tracks and 2055 vias (expected 5482 and 1997), and 0 without a net (expected 0)"
+  ],
+  [
+   true,
+   "refuses: ECO without Remove Nets",
+   "Refusing (PlaceRev5D): 2 precondition(s) failed; NOTHING was changed. | before: net FT-PWREN# is still on the board (its ECO Remove Nets row was not executed)"
+  ],
+  [
+   true,
+   "refuses: ECO without the pin changes",
+   "Refusing (PlaceRev5D): 7 precondition(s) failed; NOTHING was changed. | before: U1-P19 net is \"FT-PWREN#\", expected \"I2C-SDA\""
+  ],
+  [
+   true,
+   "refuses: ECO without C169",
+   "Refusing (PlaceRev5D): 3 precondition(s) failed; NOTHING was changed. | before (ECO not executed?): C169 is not on the board"
+  ],
+  [
+   true,
+   "refuses: X5 tab without a net",
+   "Refusing (PlaceRev5D): 1 precondition(s) failed; NOTHING was changed. | before: X5-MP2 net is \"\", expected \"GND\""
+  ],
+  [
+   true,
+   "refuses: Place twice",
+   "PlaceRev5D: X5 is already at (65.8000, 3.8000) rot 90; nothing changed (was this script run before?). | PlaceRev5D: X5 is already at (65.8000, 3.8000) rot 90; nothing changed (was this script run before?)."
+  ],
+  [
+   true,
+   "refuses: Copper before Place",
+   "Refusing (CopperRev5D): 32 precondition(s) failed; NOTHING was changed. | before (run FabB5_Place > PlaceRev5D first): X5 origin is (75.0000, 30.0000), expected (65.8000, 3.8000)"
+  ],
+  [
+   true,
+   "refuses: Copper twice",
+   "Refusing (CopperRev5D): 162 precondition(s) failed; NOTHING was changed. | before: already on the board: BTN|T|762|509000|104000|512200|107200"
+  ],
+  [
+   true,
+   "refuses: Title twice",
+   "Refusing (TitleRev5): 2 precondition(s) failed; NOTHING was changed. | before: free text \"REV 2.7\": 0 on the layer, 0 at (49.0000, 15.1250) rot 0 (each must be 1)"
+  ],
+  [
+   true,
+   "refuses: one added via lost before the check",
+   "CheckRev5D FAIL: 4 check(s): | added via I2C-SCL|520000|111500|1500|3000|T|2 found 0 times"
+  ],
+  [
+   true,
+   "refuses: a new part came without its 3D body",
+   "DO NOT SAVE (PlaceRev5D): 1 check(s) failed. Close the PcbDoc WITHOUT saving and reopen it. | after: R137 has 0 3D bodies, expected 1 (from the library footprint)"
+  ],
+  [
+   true,
+   "sim PlaceRev5D with X5 delivered at rotation 90",
+   "PlaceRev5D OK: 6 parts placed; 31 of 31 pads within 0.001 mm with their nets; do"
+  ],
+  [
+   true,
+   "no halt in any simulated run",
+   ""
+  ]
+ ],
+ "scripts": {
+  "FabB5_Remove.pas": "c8a509ae541b45b288f0aa4cc83c6fbf",
+  "FabB5_Remove.PrjScr": "2dd49b3a97ac34e5f090dcc848c13ded",
+  "FabB5_Place.pas": "e7d873a56cb9de347adf33ba759b5645",
+  "FabB5_Place.PrjScr": "23958497e7d2036fb320fa5aec563207",
+  "FabBCopper_Rev5D.pas": "7f599119fd9c14aa67878c985a0ebbee",
+  "FabBCopper_Rev5D.PrjScr": "70ffe3c1c6330f49503f37f68c44877c",
+  "FabB5_Title.pas": "a1c2332f02730de628bebe53b6620450",
+  "FabB5_Title.PrjScr": "c6da6e52589108a70957900cd9525a8a",
+  "FabB5_Conn.pas": "d0fb1fbd2276f1c373b2b1d782eeb96e",
+  "FabB5_Conn.PrjScr": "fcc70bde678173a5463c212e0a29a0fd",
+  "FabB5_Check.pas": "17689f70b989451728054300ce1686a3",
+  "FabB5_Check.PrjScr": "6a2d544a86d827ced76b9c58b01b1710"
+ },
+ "dialogs": {
+  "RemoveRev5D": [
+   "RemoveRev5D OK: removed 243 tracks and 58 vias.\r\nbefore: 5725 tracks, 2055 vias\r\nafter: 5482 tracks, 1997 vias\r\nNext: the ECO (tools/route/rev5/apply/APPLY.md)."
+  ],
+  "PlaceRev5D": [
+   "PlaceRev5D OK: 6 parts placed; 31 of 31 pads within 0.001 mm with their nets; dots J1 (62.1300, 21.5900), X5 (62.1050, 2.4500); designators and comments hidden; one 3D body each; X5 rotation 90; R137 rotation 90; R138 rotation 0; C169 rotation 90; J1 rotation 90; R26 rotation 0; after: 5482 tracks, 1997 vias\r\nNext: FabBCopper_Rev5D > CopperRev5D."
+  ],
+  "CopperRev5D": [
+   "CopperRev5D OK: placed 29 vias and 132 tracks on 16 nets.\r\nbefore: 5482 tracks, 1997 vias\r\ncopper: 132 of 132 added tracks and 29 of 29 added vias found; 243 + 58 removal keys checked absent\r\nafter: 5614 tracks, 2026 vias\r\nNext: FabB5_Title > TitleRev5, then Tools > Polygon Pours > Repour All, FabB5_Conn > RebuildConnRev5, FabB5_Check > CheckRev5D, save."
+  ],
+  "TitleRev5": [
+   "TitleRev5 OK.\r\nbefore REV 2.7: x 42.352..49.150 y 14.975..16.275\r\nafter REV 2.8: x 42.352..49.150 y 14.975..16.275\r\nNext: Tools > Polygon Pours > Repour All, FabB5_Conn > RebuildConnRev5, FabB5_Check > CheckRev5D, save."
+  ],
+  "RebuildConnRev5": [
+   "RebuildConn: removed 0 connection objects; 0 remain after re-analysis."
+  ],
+  "CheckRev5D": [
+   "CheckRev5D PASS: 6 parts placed, 32 of 32 pads in place with their nets; dots J1 (62.1300, 21.5900), X5 (62.1050, 2.4500); board 68.58 x 25.40, planes to 68.33; ZULU A7 and REV 2.8; 132 added tracks + 29 added vias present once, 243 + 58 removed absent, 52 via sites as planned; 5614 tracks, 2026 vias.\r\ncheck outline: 5 vertices, x 0.000 68.580 68.580 0.000 0.000 ; box x 0.000..68.580 y 0.000..25.400\r\ncheck L2_GND_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck L5_VCC3V3_PLANE x 0.250 68.330 68.330 0.250 0.250 \r\ncheck REV 2.8: x 42.352..49.150 y 14.975..16.275\r\ncopper: 132 of 132 added tracks and 29 of 29 added vias found; 243 + 58 removal keys checked absent\r\ncheck: 5614 tracks, 2026 vias\r\n2|3|3000|1500: 314; 3|4|2700|1500: 390; 4|5|3000|1500: 313; 5|B|3000|1500: 329; T|2|3000|1500: 356; T|B|3500|2000: 324; "
+  ]
+ }
+}

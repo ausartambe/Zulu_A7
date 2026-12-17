@@ -1,0 +1,97 @@
+{
+ "_note": "Connector body outlines for body_check.py, kept as offsets from the part's pad extent on its own side (x0, y0, x1, y1 added to the pad extent), board frame, as placed: X1 rot 0, X3 rot 270 (rot 90 until Rev 5), X4 rot 0 (S2B-PH-SM4-TB), J1 rot 90. 'pattern' is the footprint the outline belongs to: body_check uses an entry only when the part on the board has that footprint, so a footprint swap cannot inherit a stale outline (Fab B Rev 2, 2026-11-20; the no-PMOD file had no pattern field). X1 and X4 are the no-PMOD Rev 2 entries (427960e) unchanged: X1 sits at the same place on both boards and the sync puts X4 at the no-PMOD place (X3 was one of them until the two swaps below). J1 (Pmod 2x6 female header, Sullins PPTC062LFBN-RC, Fab B only) is its footprint's own Mechanical 7 outline on zulu_a7_fab_b.PcbDoc (md5 33023787): 63.86..68.94 x 5.08..20.32 mm = 5.08 x 15.24 mm, the 0.200 x 0.600 in body of a 2x6 0.100 in header. Re-derive if any of these parts rotates or flips. FAB B REV 2 X3 SWAP (2026-12-03, tools/route/x3_3m; Rev 2 to Rev 5 only): X3 became the 3M 2908-05WB-MG push-push microSD socket at (8.90, 12.70) rotation 90, card mouth WEST, as on no-PMOD Rev 4; its X3 entry was no-PMOD Rev 4's tools/body_mech.json X3 entry verbatim (off + extra + _note) plus 'pattern'. 'extra' is the 1.00 x 4.40 lock-pin housing box (x0, y0, x1, y1 from the pad extent's min corner): board x 0.80..1.80, y 5.70..10.10. body_check.py reads 'extra' only with the 3-line no-PMOD Rev 4 addition (tools/route/x3_3m/body_check_extra.patch); without it the housing is not checked. The former DM3D-SF entry (pad_ext/body/off, Hirose at (8.80, 12.475)) is kept in tools/route/x3_3m/body_mech.pre-x3-3m.json. FAB B REV 6 X3 SWAP (2026-12-16, tools/route/x3_molex): X3 is now the Molex 503398-1892 push-push microSD socket, Top side, rotation 270, card mouth WEST, at (7.825, 11.580); its entry below replaces the 3M one, which is kept in tools/body_mech.json of Rev 5. It has no 'extra' box. Until the board carries the Molex footprint, release_body_gate.py fails X3 (footprint 3M-2908-05WB-MG has no body model) by design.",
+ "X1": {
+  "side": "Top",
+  "pad_ext": [
+   26.380086939999998,
+   20.533456519999998,
+   34.57996894,
+   24.90847952
+  ],
+  "body": [
+   26.704900000000002,
+   21.0745,
+   34.2551,
+   26.1245
+  ],
+  "off": [
+   0.3248130600000039,
+   0.5410434800000026,
+   -0.32486894000000177,
+   1.216020480000001
+  ],
+  "pattern": "MOLEX-105017-0001"
+ },
+ "X3": {
+  "side": "Top",
+  "off": [
+   -0.5,
+   0.28,
+   -0.28,
+   -0.28
+  ],
+  "offs_max": [
+   -0.65,
+   0.08,
+   -0.13,
+   -0.08
+  ],
+  "_note": "Molex 503398-1892 at rotation 270, card mouth west (Rev 6, 2026-12-16): housing 14.05 (x) x 13.10 (y) nominal from SD-503398-003; pad extent x -6.525..+7.305 / y -6.83..+6.83 about the origin. The housing front is 0.50 west of the front shell pads; the rear and both sides are 0.28 inside the pad extent. off does not depend on where X3 stands. offs_max = the maximum housing 14.35 x 13.50, tolerance shared equally between the ends (body_check.py of this board does not read it yet; the job's gates_mx.py checks the same boxes)",
+  "pattern": "MOLEX-503398-1892"
+ },
+ "X4": {
+  "side": "Top",
+  "pad_ext": [
+   27.29,
+   0.3000000000000007,
+   35.49,
+   9.5
+  ],
+  "body": [
+   27.44,
+   0.5,
+   35.34,
+   8.100000000000001
+  ],
+  "off": [
+   0.15000000000000213,
+   0.1999999999999993,
+   -0.14999999999999858,
+   -1.3999999999999986
+  ],
+  "pattern": "JST-S2B-PH-SM4-TB"
+ },
+ "J1": {
+  "side": "Top",
+  "pattern": "2X06",
+  "pad_ext": [
+   64.19019927999999,
+   5.4102,
+   68.60979928,
+   19.9898
+  ],
+  "body": [
+   63.86,
+   5.08,
+   68.94,
+   20.32
+  ],
+  "off": [
+   -0.330199279999988,
+   -0.3301999999999996,
+   0.33020071999999345,
+   0.3302000000000014
+  ]
+ },
+ "X5": {
+  "side": "Top",
+  "off": [
+   1.1,
+   0.4,
+   -0.2,
+   -0.4
+  ],
+  "_note": "STEMMA QT SM04B-SRSS-TB at rotation 90, mouth east (Fab B Rev 5, north-east corner since 2026-12-16, X5 at (65.80, 21.60)): housing x -2.07..+2.18 and y +-3.0 about the origin = board x 63.73..67.98, y 18.60..24.60; offsets as no-PMOD Rev 4, same rotation; heights from body_heights.json",
+  "pattern": "JST-SM04B-SRSS-TB"
+ }
+}
