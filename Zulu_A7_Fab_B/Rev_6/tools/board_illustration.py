@@ -76,13 +76,14 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '838bc35d77a5d24f177718f391fa8e20'    # Fab B Rev 6 2026-12-16, not released (Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
+RELEASED_MD5 = '5109fff43ad393e84435890bf394cd22'    # Fab B Rev 6 2026-12-18 LD5 blue (parameters only; 2026-12-16: 838bc35d), not released (Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'
 IC, IC_EDGE, METAL, METAL_EDGE, CREAM = '#1c1c1c', '#555555', '#c3c7cb', '#6d7378', '#efe9d4'
 RED_LED, GREEN_LED, NOTE = '#ff4040', '#37e05a', '#c02020'
-ORANGE_LED, YELLOW_LED = '#ff9a2e', '#ffe040'   # LD5 DONE, LD6 UART (2026-11-28 LED port)
+ORANGE_LED, YELLOW_LED = '#ff9a2e', '#ffe040'   # LD5 DONE (orange until 2026-12-18), LD6 UART (2026-11-28 LED port)
+BLUE_LED = '#3a7bff'                            # LD5 DONE since 2026-12-18 (docs/ld5_blue.md)
 FP = FontProperties(family='DejaVu Sans', weight='bold')
 U = 2.54e-6                       # Altium internal unit (1/10000 mil) in mm
 CORNER = 1.5                      # cosmetic corner radius (the real outline is square)
@@ -296,9 +297,9 @@ def draw(ax, M, D, silk, pts_per_mm):
                 rect(box(ref), fc=CERAMIC, ec='#6d5636', lw=0.3)
             else:
                 rect(box(ref), fc=INDUCTOR, ec='#111111', lw=0.4)
-    # LEDs (colours from the part comments since the 2026-11-28 LED port: LD1/LD2 green, LD3/LD4 red, LD5 orange,
+    # LEDs (colours from the part comments since the 2026-11-28 LED port: LD1/LD2 green, LD3/LD4 red, LD5 blue,
     # LD6 yellow, LD0 RGB)
-    for ref, c in (('LD1', GREEN_LED), ('LD2', GREEN_LED), ('LD3', RED_LED), ('LD4', RED_LED), ('LD5', ORANGE_LED),
+    for ref, c in (('LD1', GREEN_LED), ('LD2', GREEN_LED), ('LD3', RED_LED), ('LD4', RED_LED), ('LD5', BLUE_LED),
                    ('LD6', YELLOW_LED)):
         if box(ref):
             rect(box(ref), fc=c, ec='k', lw=0.4)

@@ -262,7 +262,7 @@ LCSC_CODES = {
     "BLM18KG601SN1D": "C85833",
     "LTST-C191KRKT": "C125099",
     "LTST-C191KGKT": "C125098",
-    "LTST-C191KFKT": "C160478",   # LD5 DONE LED, orange 605 nm (as no-PMOD Rev 4)
+    "LTST-C191KFKT": "C160478",   # LD5 DONE LED until 2026-12-18 (orange 605 nm); blue LTST-C191TBKT-5A since, no code verified
     "LTST-C191KSKT": "C125100",   # LD6 UART activity LED, yellow 591 nm (as no-PMOD Rev 4)
     "ECS-3225SMV-120-FP-TR": "C17218076",
     "RC0201FR-075K1L": "C274341",
@@ -326,6 +326,7 @@ STALE_MPNS = {
     "DM3D-SF",
 }
 # The designator LD5 was reused on 2026-11-28 for the DONE LED (LTST-C191KFKT, docs/led_port.md), so it left STALE_REFS.
+# 2026-12-18 (Rev 6, docs/ld5_blue.md): LD5 is the blue LTST-C191TBKT-5A and R135 the 140R RC0201FR-07140RL (R12/R16's line).
 STALE_REFS = {"U5", "U6", "R78", "R104", "R105", "R106", "R109", "R110", "R111", "R112", "C162"}
 
 # LD0 parts whose datasheet numbers the pins differently from the footprint
@@ -771,6 +772,7 @@ DESCRIPTION_OVERRIDES = {
     "SC189ASKTRT": "1.5 A synchronous buck regulator, fixed 1.0 V output, SOT-23-5",
     "LTST-C191KGKT": "green 0603 SMD indicator LED",
     "LTST-C191KFKT": "orange 0603 SMD indicator LED",
+    "LTST-C191TBKT-5A": "blue 0603 SMD indicator LED, 470-475 nm, VF 2.65-3.05 V at 5 mA; order the -5A grade, ESD 300 V HBM",
     "LTST-C191KSKT": "yellow 0603 SMD indicator LED",
     "LTST-C191KRKT": "red 0603 SMD indicator LED",
     "742C163101JP": "8 x 100 ohm +-5% isolated concave resistor array, 6.4 x 1.6 mm, 0.8 mm pitch",
