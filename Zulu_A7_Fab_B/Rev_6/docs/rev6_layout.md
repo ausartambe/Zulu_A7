@@ -8,6 +8,9 @@ nothing has been tried on hardware.
 edit: the board is now md5 5109fff4, copper unchanged, DRC 0/0 again (`docs/drc_ld5_blue.drc`). The md5 and SHA-256 below
 are those of the 2026-12-16 save.
 
+**2026-12-18: schematic sheets 1 and 4 redrawn where texts overlapped** (`docs/sheet_tidy.md`). Drawing only: netlist and
+board are unchanged.
+
 Rev 6 is the Rev 5 board (PcbDoc md5 5884f3b7) with one change: the microSD socket X3 goes from the 3M 2908-05WB-MG to the
 Molex 503398-1892, the socket of Asar Feather Rev 3. Both are push-push. The Molex is lower (1.28 mm against 1.85 mm), and a
 card pushed fully in still stands 1.10 mm past the board edge, where the 3M's ended 0.10 mm inside it.
