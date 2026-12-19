@@ -125,7 +125,7 @@ missing 3D body in the library; all are corrected.
 Two more checkers then compared this record and the PCBWay texts with the saved files. They corrected the SD lengths
 above and added the U1 / X3 reflow conflict and the rework rule.
 
-`Asar_feather.PrjPcb/asar_feather_schematic.pdf` was exported again (MD5 `4192f2c2`, 7 pages); only page 4 differs from
+`Asar_feather.PrjPcb/asar_feather_schematic.pdf` was exported again (MD5 `4192f2c2`, 7 pages; newer export 2026-12-19, see `sheet_tidy.md`); only page 4 differs from
 Rev 2. The board pictures `docs/pin_labels_*.png` are of this board.
 
 Plan, scripts and run order: `tools/route/x3_molex/final/` and `tools/Asar*_MX1.pas`, `tools/FeatherCopper_X3Molex_MX1.pas`.
