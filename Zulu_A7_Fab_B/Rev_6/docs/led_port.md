@@ -104,5 +104,5 @@ Refuted: LD5-K's in-pad GND microvia (same as LD1-LD3's). Noted, not changed: R4
 
 ## Not done / open
 
-- The schematic PDF `zulu_a7_fab_b_schematic.pdf` predates this change.
+- Schematic PDF: Rev 6's, exported 2026-12-19, shows this circuit.
 - Same pre-existing caution as Asar: with a blank EEPROM, channel A's DTR# (ADBUS4) drives PROGRAM_B through R4-A.

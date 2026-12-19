@@ -89,7 +89,7 @@ of 2026-12-16. Backups are in `backups/*.pre-ld5-blue`, which git ignores.
   words. Fab B's `pcbway_rows()` overwrites every LED line's note with the polarity note, so an entry in PCBWAY_LINE_NOTES
   would be lost. Port Asar's LED_LINE_NOTES, which are appended to the polarity note, and add LD5 to the moisture/ESD list
   of the assembly notes (it now names U1, U2, U3, U4 and U8).
-- The schematic PDF has to be exported again: the FT2232H sheet (`zulu_a7_4.SchDoc`) shows LD5 and R135.
+- The schematic PDF shows the blue LD5 and R135 140R since the export of 2026-12-18 (now 2026-12-19, md5 904f10b7).
 - CPL, Gerbers and drills are unaffected by this change.
 
 ## Independent review (workflow wf_bd48ed77-2f7, 2 reviewers + verifiers)

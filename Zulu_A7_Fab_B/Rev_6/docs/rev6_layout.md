@@ -1,15 +1,15 @@
 # Zulu A7 Fab B Rev 6: X3 is the push-push Molex 503398-1892 (applied 2026-12-16)
 
 **Status: applied in Altium and saved, DRC 0 violations / 0 warnings with all 32 rules, Component Clearance included
-(`docs/drc_rev6.drc`). Not released:** Gerbers, drills, BOM, CPL, notes and the schematic PDF are still to be made, and
+(`docs/drc_rev6.drc`). Not released:** Gerbers, drills, BOM, CPL and notes are still to be made, and
 nothing has been tried on hardware.
 
 **2026-12-18: the DONE LED LD5 is blue** (LTST-C191TBKT-5A, R135 140R; `docs/ld5_blue.md`). That was a parameters-only
 edit: the board is now md5 5109fff4, copper unchanged, DRC 0/0 again (`docs/drc_ld5_blue.drc`). The md5 and SHA-256 below
 are those of the 2026-12-16 save.
 
-**2026-12-18: schematic sheets 1 and 4 redrawn where texts overlapped** (`docs/sheet_tidy.md`). Drawing only: netlist and
-board are unchanged.
+**2026-12-18: schematic sheets redrawn where texts overlapped** (`docs/sheet_tidy.md`). Drawing only: netlist and
+board are unchanged. The schematic PDF was exported from these sheets on 2026-12-19 (7 pages, md5 904f10b7).
 
 Rev 6 is the Rev 5 board (PcbDoc md5 5884f3b7) with one change: the microSD socket X3 goes from the 3M 2908-05WB-MG to the
 Molex 503398-1892, the socket of Asar Feather Rev 3. Both are push-push. The Molex is lower (1.28 mm against 1.85 mm), and a
@@ -124,6 +124,8 @@ tried to refute what they reported. **No fault on the board, in the schematic or
    TVS diode or an RC damper in the next revision.
 2. Try the card: insert, lock, push, eject. Check that a fingertip pushes it fully in at the 1.6 mm board edge.
 3. Inspect the eight contact joints of X3. Its leads may be 0.10 mm out of plane.
+4. Scope VCC1V0 at power-on. Its regulator U7 (SC189A) feeds about 165 uF of capacitors; the data sheet (p. 19) advises 30 uF at
+   most to avoid start-up problems. Never add bulk to this rail.
 
 ## Open points for the release
 
@@ -138,14 +140,14 @@ tried to refute what they reported. **No fault on the board, in the schematic or
    above 220 C. PCBWay has to measure both on the first article.
 3. 55 sites now have lasers on both sides of a buried via (Rev 5: 51). Give PCBWay the new number, and keep "fill and cap all
    microvias and buried vias" as a requirement.
-4. The open points of `docs/rev5_layout.md` still hold: the east edge at X5, the release tools, a new schematic PDF.
+4. The open points of `docs/rev5_layout.md` still hold: the east edge at X5 and the release tools.
 5. West edge: the housing stays 0.80 mm inside the V-scored edge as on Rev 5, but X3's contact pads now start 1.65 mm from it
    (Rev 5: 4.35). Give PCBWay both numbers with the depanel notes.
 6. `docs/component_validation.md` was not generated again: only its X3 rows were edited, and X5, R137, R138 and C169 (Rev 5)
    are missing from it.
 7. `docs/drc_rev6.drc` holds the absolute path of the board, as the DRC logs of Rev 4 do.
 8. LD5 is blue since 2026-12-18: the BOM needs the -5A part, R135 on the 140R line, the handling note (port Asar's
-   LED_LINE_NOTES append, LD5 in the moisture/ESD list) and a new schematic PDF (`docs/ld5_blue.md`, "For the Rev 6 release").
+   LED_LINE_NOTES append, LD5 in the moisture/ESD list) (`docs/ld5_blue.md`, "For the Rev 6 release").
 
 ## Files
 

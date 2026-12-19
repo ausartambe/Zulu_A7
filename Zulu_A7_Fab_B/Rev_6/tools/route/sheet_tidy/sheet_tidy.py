@@ -29,6 +29,7 @@ before the first live sheet is written; if a write fails, the sheets are put bac
 Run with the sheets CLOSED in Altium, from Rev_6:
     python -B tools/route/sheet_tidy/sheet_tidy.py            (dry run: checks, writes nothing)
     python -B tools/route/sheet_tidy/sheet_tidy.py --apply    (backups/<sheet>.SchDoc.pre-tidy)
+sheet_tidy2.py runs the same checks on the other five sheets.
 """
 import glob
 import hashlib
@@ -51,6 +52,7 @@ from sch_netlist import build, num, sheet_objects  # noqa: E402
 
 SRC_MD5 = {'zulu_a7_1': '4c79e9fd44d3dff49bf7a93d811e264d',      # 2026-11-28
            'zulu_a7_4': '0c14b405015425b70fc587ce0dbf22b1'}      # 2026-12-18, LD5 blue
+OPS = os.path.join(HERE, 'sheet_tidy_ops.json')
 SUFFIX = '.pre-tidy'
 PLACE = {'Location.X', 'Location.X_Frac', 'Location.Y', 'Location.Y_Frac', 'Orientation'}
 TEXT = PLACE | {'Justification', 'FontID'}
@@ -109,7 +111,7 @@ def apply(R, ops, sheet):
             for k, v in op['set'].items():
                 R[op['rec']][1] = put(R[op['rec']][1], k, v)
     rng, used = random.Random('tidy' + sheet), {field(b, 'UniqueID') for h, b in R}
-    proto = next(h for h, b in R if field(b, 'RECORD') == '27')
+    proto = next((h for h, b in R if field(b, 'RECORD') == '27'), None)
     for op in ops:
         if op['op'] == 'add_wire':
             uid = next(u for u in iter(lambda: ''.join(rng.choice(string.ascii_uppercase) for _ in range(8)), None)
@@ -161,7 +163,7 @@ def junction_faults(path):
 
 def main():
     write = '--apply' in sys.argv
-    with open(os.path.join(HERE, 'sheet_tidy_ops.json'), encoding='utf-8') as fh:
+    with open(OPS, encoding='utf-8') as fh:
         allops = json.load(fh)
     data = {}
     with tempfile.TemporaryDirectory() as tmp:
@@ -181,13 +183,14 @@ def main():
                 return sorted(re.sub(rb'\|(?:OwnerIndex|Weight)=\d+', b'', b) for h, b in R if field(b, 'UniqueID') not in touched)
             new = rest(R1)
             old = rest(R0)
-            added = [b for b in new if b not in set(old)]
+            known = set(old)
+            added = [b for b in new if b not in known]
             assert len(added) == sum(o['op'] == 'add_wire' for o in ops) and len(new) == len(old) + len(added)
-            for h, b in R1[1:]:                      # each child still hangs on the same parent
-                if owner(b) is not None and field(b, 'UniqueID'):
-                    u = field(R1[owner(b)][1], 'UniqueID')
-                    old_b = next(c for k, c in R0 if field(c, 'UniqueID') == field(b, 'UniqueID') and field(c, 'RECORD') == field(b, 'RECORD'))
-                    assert u == field(R0[owner(old_b)][1], 'UniqueID')
+
+            def parents(R):                          # (child's type and UniqueID, parent's UniqueID), in file order
+                ids = [field(b, 'UniqueID') for h, b in R]
+                return [(field(b, 'RECORD'), ids[k], ids[owner(b)]) for k, (h, b) in enumerate(R) if k and owner(b) is not None and ids[k]]
+            assert parents(R1) == parents(R0)        # each child still hangs on the same parent
             data[sheet] = join(R1)
             write_stream(work, data[sheet])
             assert read_stream(work) == data[sheet]
@@ -226,7 +229,7 @@ def main():
     except BaseException:
         for path, bak in files.values():
             shutil.copy2(bak, path)
-        print('write failed, both sheets put back')
+        print('write failed, all sheets put back')
         raise
     for sheet, (path, bak) in files.items():
         print('%s written, MD5 %s' % (sheet, md5(path)))
