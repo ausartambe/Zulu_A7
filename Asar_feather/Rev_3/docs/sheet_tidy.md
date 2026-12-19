@@ -72,7 +72,13 @@ their wording points are taken. Backup `backups/asar_a7_6.SchDoc.pre-notes`.
 - `tools/param_sync_gate.py`: PASS, 201 designators and 2602 parameters against the board.
 - Altium opens all seven sheets. A scan of its own PDF finds no text on a wire, part or other text, apart from title-block
   fields stacked on purpose and 18 ball numbers on `asar_a7_5` that Altium prints against their no-connect crosses.
-- Board `asar_feather.PcbDoc` still MD5 cb7d230a. ERC was not run.
+- Board `asar_feather.PcbDoc` still MD5 cb7d230a.
+- ERC (Altium, Project > Validate, 2026-12-19 09:13, on these sheets): **0 errors, 28 warnings, all harmless.** 25 are "no driving
+  source": the U1 symbol types user I/O balls as inputs, and the straps, pull-ups, dividers and ferrites that feed the others are
+  passive parts. Two are an output on an I/O pin (FLASH-D01, UART_FT_CTS#), as drawn. One says X2 has unused sub-parts: the symbol
+  has 40 gates, the Feather header 28 pins.
+- The ERC settings do not report an open supply pin, so that was checked from the files: every supply and ground pin is connected
+  except X2-3 (AREF), which is open on purpose. All other open pins are spare I/O, no-connect or unused pins.
 
 ## Schematic PDF and undo
 

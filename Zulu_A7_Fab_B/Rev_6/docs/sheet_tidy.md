@@ -100,7 +100,12 @@ PASS. Backup `backups/zulu_a7_2.SchDoc.pre-x2note`. Rev 1, 2, 4 and 5 still have
 - The second pass was reviewed the same way before it was written, with no finding on nets or records; its one drawing point
   (the 845 of R13) is fixed. The final form of the two BANK ground ports and the U1B designator came after that review and
   was checked with the reviewer's netlist code: same 237 nets and 914 pins.
-- Altium opens all sheets, and its own PDF print shows every moved text where it was meant to be. ERC was not run.
+- Altium opens all sheets, and its own PDF print shows every moved text where it was meant to be.
+- ERC (Altium, Project > Validate, 2026-12-19 09:12, on these sheets): **0 errors, 36 warnings, all harmless.** 34 are "no driving
+  source": the U1 symbol types user I/O balls as inputs, and the straps, pull-ups, dividers and ferrites that feed the others are
+  passive parts. Two are an output on an I/O pin (FLASH-D01, UART_FT_CTS#), as drawn.
+- The ERC settings do not report an open supply pin, so that was checked from the files: every supply and ground pin is connected.
+  All open pins are spare, no-connect or unused pins.
 - `tools/param_sync_gate.py`: PASS, 211 designators and 2494 parameters against the board.
 - Board `zulu_a7_fab_b.PcbDoc`: still md5 5109fff4.
 - Text-overlap scan on a renderer checked against Asar's Altium PDF (within about 2 sheet units): 10 texts on sheet 1 and
