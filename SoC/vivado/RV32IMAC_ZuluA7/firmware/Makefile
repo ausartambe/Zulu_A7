@@ -23,5 +23,11 @@ linux_bootloader.elf: boot_start.S bootloader.c boot_linker.ld
 linux_firmware.hex: linux_bootloader.elf
 	$(OBJCOPY) -O verilog --verilog-data-width=4 $< $@
 
+linux_fast_bootloader.elf: boot_start.S bootloader.c boot_linker.ld
+	$(CC) $(CFLAGS) -DLINUX_BOOT -DFAST_SD_SPI -T boot_linker.ld -Wl,--build-id=none -o $@ boot_start.S bootloader.c
+
+linux_fast_firmware.hex: linux_fast_bootloader.elf
+	$(OBJCOPY) -O verilog --verilog-data-width=4 $< $@
+
 clean:
-	$(RM) blink_sd.elf blink_sd.bin bootloader.elf firmware.hex linux_bootloader.elf linux_firmware.hex
+	$(RM) blink_sd.elf blink_sd.bin bootloader.elf firmware.hex linux_bootloader.elf linux_firmware.hex linux_fast_bootloader.elf linux_fast_firmware.hex

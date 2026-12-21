@@ -16,7 +16,9 @@ module zulu_a7_linux_rev4_top #(
     output wire [12:0] sdram_addr,
     inout wire [15:0] sdram_dq
 );
-    zulu_a7_linux_top #(.FIRMWARE_HEX(FIRMWARE_HEX), .ENABLE_JA(0)) shared_top (
+    zulu_a7_linux_top #(
+        .FIRMWARE_HEX(FIRMWARE_HEX), .ENABLE_JA(0), .ENABLE_BUTTON_RESET(1)
+    ) shared_top (
         .clk_12m(clk_12m), .btn(btn), .led0_r(led0_r), .led0_g(led0_g), .led0_b(led0_b),
         .sd_clk(sd_clk), .sd_cmd(sd_cmd), .sd_dat0(sd_dat0), .sd_dat3(sd_dat3),
         .uart_ft_rxd(uart_ft_rxd), .uart_ft_txd(uart_ft_txd), .channel(channel), .ja(),

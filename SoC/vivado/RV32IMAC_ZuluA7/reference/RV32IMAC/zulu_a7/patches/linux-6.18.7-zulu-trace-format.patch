@@ -1,0 +1,81 @@
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -3173,6 +3173,46 @@
+ 	return ptr + elen;
+ }
+ 
++#define TRACE_FORMAT_FILTER_WORDS 128
++
++static unsigned int trace_format_hash(const unsigned char *p)
++{
++	return (p[0] * 33U ^ p[1] * 17U ^ p[2] * 7U ^ p[3] * 257U) & 4095U;
++}
++
++static void trace_format_filter_init(u32 *filter, const char *format)
++{
++	const unsigned char *p = (const unsigned char *)format;
++
++	memset(filter, 0, TRACE_FORMAT_FILTER_WORDS * sizeof(*filter));
++	for (; p[0] && p[1] && p[2] && p[3]; p++) {
++		unsigned int hash = trace_format_hash(p);
++
++		filter[hash >> 5] |= 1U << (hash & 31);
++	}
++}
++
++static bool trace_format_filter_may_match(const u32 *filter, const char *name)
++{
++	const unsigned char *p = (const unsigned char *)name;
++
++	/*
++	 * Replacements insert decimal digits and possibly a minus sign. A
++	 * four-byte run without those characters cannot be newly created.
++	 */
++	for (; p[0] && p[1] && p[2] && p[3]; p++) {
++		if (!isdigit(p[0]) && p[0] != '-' &&
++		    !isdigit(p[1]) && p[1] != '-' &&
++		    !isdigit(p[2]) && p[2] != '-' &&
++		    !isdigit(p[3]) && p[3] != '-') {
++			unsigned int hash = trace_format_hash(p);
++
++			return filter[hash >> 5] & (1U << (hash & 31));
++		}
++	}
++	return true;
++}
++
+ static void update_event_printk(struct trace_event_call *call,
+ 				struct trace_eval_map *map)
+ {
+@@ -3414,6 +3454,7 @@
+ void trace_event_update_all(struct trace_eval_map **map, int len, bool profile)
+ {
+ 	struct trace_event_call *call, *p;
++	u32 format_filter[TRACE_FORMAT_FILTER_WORDS];
+ 	const char *last_system = NULL;
+ 	u64 events = 0, comparisons = 0, matches = 0, unmatched = 0;
+ 	u64 format_ticks = 0, field_ticks = 0, sanitize_ticks = 0;
+@@ -3433,6 +3474,8 @@
+ 	}
+ 	down_write(&trace_event_sem);
+ 	list_for_each_entry_safe(call, p, &ftrace_events, list) {
++		bool filter_ready = false;
++
+ 		if (profile)
+ 			events++;
+ 		/* events are usually grouped together with systems */
+@@ -3464,7 +3507,13 @@
+ 				}
+ 				if (profile)
+ 					start = get_cycles64();
+-				update_event_printk(call, map[i]);
++				if (profile && !filter_ready) {
++					trace_format_filter_init(format_filter, call->print_fmt);
++					filter_ready = true;
++				}
++				if (!profile ||
++				    trace_format_filter_may_match(format_filter, map[i]->eval_string))
++					update_event_printk(call, map[i]);
+ 				if (profile) {
+ 					format_ticks += get_cycles64() - start;
+ 					start = get_cycles64();

@@ -15,6 +15,8 @@ module zulu_sdram_timing_tb;
     wire [31:0] refreshes;
     logic [31:0] value;
     time reset_released_at;
+    integer read_min = 99999, read_max = 0, read_count = 0;
+    integer write_min = 99999, write_max = 0, write_count = 0;
 
     always #10 clk = ~clk;
     initial begin
@@ -48,11 +50,25 @@ module zulu_sdram_timing_tb;
 
     task automatic request(input bit write, input [31:0] address,
                            input [31:0] data, input [3:0] select);
+        time started;
+        integer latency;
         @(negedge clk);
         wb_cyc = 1; wb_stb = 1; wb_we = write;
         wb_adr = address; wb_dat_w = data; wb_sel = select;
+        started = $time;
         while (!wb_ack) @(negedge clk);
         if (wb_err) $fatal(1, "Unexpected SDRAM bus error");
+        latency = ($time - started) / 20;
+        if (latency < 1) $fatal(1, "Invalid SDRAM request timing");
+        if (write) begin
+            write_count = write_count + 1;
+            if (latency < write_min) write_min = latency;
+            if (latency > write_max) write_max = latency;
+        end else begin
+            read_count = read_count + 1;
+            if (latency < read_min) read_min = latency;
+            if (latency > read_max) read_max = latency;
+        end
         value = wb_dat_r;
         @(negedge clk); wb_cyc = 0; wb_stb = 0;
     endtask
@@ -72,6 +88,13 @@ module zulu_sdram_timing_tb;
         request(0, 32'h81000000, 0, 0);
         if (value !== 32'h55667788) $fatal(1, "SDRAM bank read: %h", value);
 
+        for (integer i = 0; i < 64; i = i + 1) begin
+            request(1, 32'h80000400 + (i * 4), i ^ 32'h5a5a1234, 4'hf);
+            request(0, 32'h80000400 + (i * 4), 0, 0);
+            if (value !== (i ^ 32'h5a5a1234))
+                $fatal(1, "SDRAM latency sample read: %h", value);
+        end
+
         @(negedge clk);
         wb_cyc = 1; wb_stb = 1; wb_we = 1; wb_sel = 4'hf;
         for (integer i = 0; i < 120; i = i + 1) begin
@@ -85,6 +108,8 @@ module zulu_sdram_timing_tb;
         if (refreshes < 3) $fatal(1, "Periodic SDRAM refresh did not run");
         request(0, 32'h800003dc, 0, 0);
         if (value !== 119) $fatal(1, "Back-to-back SDRAM request lost: %h", value);
+        $display("SDRAM model request-to-ack cycles: reads=%0d min=%0d max=%0d writes=%0d min=%0d max=%0d",
+                 read_count, read_min, read_max, write_count, write_min, write_max);
         $display("PASS: SDRAM power-up, forwarded-clock timing, masked access, continuous requests and refresh");
         $finish;
     end

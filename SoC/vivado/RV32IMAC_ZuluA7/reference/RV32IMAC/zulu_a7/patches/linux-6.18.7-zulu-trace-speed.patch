@@ -1,0 +1,21 @@
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -3178,6 +3178,18 @@ static void update_event_printk(struct trace_event_call *call,
+ 	int quote = 0;
+ 	int len = strlen(map->eval_string);
+ 
++	/* Avoid parsing the format when it cannot contain this evaluation. */
++	if (len) {
++		ptr = call->print_fmt;
++		while ((ptr = strchr(ptr, map->eval_string[0]))) {
++			if (!strncmp(map->eval_string, ptr, len))
++				break;
++			ptr++;
++		}
++		if (!ptr)
++			return;
++	}
++
+ 	for (ptr = call->print_fmt; *ptr; ptr++) {
+ 		if (*ptr == '\\') {
+ 			ptr++;

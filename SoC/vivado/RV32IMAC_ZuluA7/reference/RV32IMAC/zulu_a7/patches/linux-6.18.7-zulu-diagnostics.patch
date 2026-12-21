@@ -1,0 +1,154 @@
+--- a/arch/riscv/kernel/head.S
++++ b/arch/riscv/kernel/head.S
+@@ -17,6 +17,67 @@
+ #include <asm/xip_fixup.h>
+ #include "efi-header.S"
+ 
++/* Diagnostic image only: the early physical UART is not mapped after SATP. */
++.macro zulu_uart_trace text
++	.option push
++	.option norelax
++	la t2, .Lzulu_uart_text\@
++	li t0, 0x10000000
++.Lzulu_uart_next\@:
++	lbu t1, 0(t2)
++	beqz t1, .Lzulu_uart_done\@
++	li t3, 1000000
++.Lzulu_uart_wait\@:
++	lw t4, 20(t0)
++	andi t4, t4, 0x20
++	bnez t4, .Lzulu_uart_write\@
++	addi t3, t3, -1
++	bnez t3, .Lzulu_uart_wait\@
++	j .Lzulu_uart_done\@
++.Lzulu_uart_write\@:
++	sw t1, 0(t0)
++	addi t2, t2, 1
++	j .Lzulu_uart_next\@
++.Lzulu_uart_done\@:
++	j .Lzulu_uart_continue\@
++.Lzulu_uart_text\@:
++	.asciz "\text\r\n"
++	.balign 2
++.Lzulu_uart_continue\@:
++	.option pop
++.endm
++
++/* OpenSBI 1.9 has the DBCN write-byte extension enabled in this image. */
++.macro zulu_sbi_trace text
++	.option push
++	.option norelax
++	mv t3, a0
++	mv t4, a1
++	mv t5, a6
++	mv t6, a7
++	la t2, .Lzulu_sbi_text\@
++	li a6, 2
++	li a7, 0x4442434e
++.Lzulu_sbi_next\@:
++	lbu a0, 0(t2)
++	beqz a0, .Lzulu_sbi_done\@
++	ecall
++	bnez a0, .Lzulu_sbi_done\@
++	addi t2, t2, 1
++	j .Lzulu_sbi_next\@
++.Lzulu_sbi_done\@:
++	mv a0, t3
++	mv a1, t4
++	mv a6, t5
++	mv a7, t6
++	j .Lzulu_sbi_continue\@
++.Lzulu_sbi_text\@:
++	.asciz "\text\r\n"
++	.balign 2
++.Lzulu_sbi_continue\@:
++	.option pop
++.endm
++
+ __HEAD
+ SYM_CODE_START(_start)
+ 	/*
+@@ -201,6 +262,7 @@ secondary_start_sbi:
+ SYM_CODE_END(_start)
+ 
+ SYM_CODE_START(_start_kernel)
++	zulu_uart_trace "[diag] Linux: supervisor entry"
+ 	/* Mask all interrupts */
+ 	csrw CSR_IE, zero
+ 	csrw CSR_IP, zero
+@@ -298,6 +360,7 @@ SYM_CODE_START(_start_kernel)
+ 	add a3, a3, RISCV_SZPTR
+ 	blt a3, a4, .Lclear_bss
+ .Lclear_bss_done:
++	zulu_uart_trace "[diag] Linux: BSS cleared"
+ #endif
+ 	la a2, boot_cpu_hartid
+ 	XIP_FIXUP_OFFSET a2
+@@ -319,10 +382,12 @@ SYM_CODE_START(_start_kernel)
+ 	la a3, .Lsecondary_park
+ 	csrw CSR_TVEC, a3
+ 	call setup_vm
++	zulu_uart_trace "[diag] Linux: page tables built"
+ #ifdef CONFIG_MMU
+ 	la a0, early_pg_dir
+ 	XIP_FIXUP_OFFSET a0
+ 	call relocate_enable_mmu
++	zulu_sbi_trace "[diag] Linux: MMU enabled"
+ #endif /* CONFIG_MMU */
+ 
+ 	call .Lsetup_trap_vector
+@@ -337,6 +402,7 @@ SYM_CODE_START(_start_kernel)
+ #endif
+ 	/* Start the kernel */
+ 	call soc_early_init
++	zulu_sbi_trace "[diag] Linux: entering start_kernel"
+ 	tail start_kernel
+ 
+ #ifdef CONFIG_RISCV_BOOT_SPINWAIT
+--- a/arch/riscv/kernel/setup.c
++++ b/arch/riscv/kernel/setup.c
+@@ -60,6 +60,20 @@ EXPORT_SYMBOL_GPL(boot_cpu_hartid);
+  * also add "System RAM" regions for compatibility with other
+  * archs, and the rest of the known regions for completeness.
+  */
++static void __init zulu_boot_trace(const char *text)
++{
++	while (*text) {
++		struct sbiret ret = sbi_ecall(SBI_EXT_DBCN,
++					       SBI_EXT_DBCN_CONSOLE_WRITE_BYTE,
++					       *text++, 0, 0, 0, 0, 0);
++
++		if (ret.error) {
++			pr_warn("Zulu diagnostic console failed: %ld\n", ret.error);
++			return;
++		}
++	}
++}
++
+ static struct resource kimage_res = { .name = "Kernel image", };
+ static struct resource code_res = { .name = "Kernel code", };
+ static struct resource data_res = { .name = "Kernel data", };
+@@ -315,18 +329,23 @@ extern void __init init_rt_signal_env(void);
+ 
+ void __init setup_arch(char **cmdline_p)
+ {
++	zulu_boot_trace("[diag] Linux: setup_arch entered\r\n");
+ 	parse_dtb();
++	zulu_boot_trace("[diag] Linux: device tree parsed\r\n");
+ 	setup_initial_init_mm(_stext, _etext, _edata, _end);
+ 
+ 	*cmdline_p = boot_command_line;
+ 
+ 	early_ioremap_setup();
+ 	sbi_init();
++	zulu_boot_trace("[diag] Linux: SBI initialized\r\n");
+ 	jump_label_init();
+ 	parse_early_param();
++	zulu_boot_trace("[diag] Linux: early options parsed\r\n");
+ 
+ 	efi_init();
+ 	paging_init();
++	zulu_boot_trace("[diag] Linux: paging initialized\r\n");
+ 
+ 	/* Parse the ACPI tables for possible boot-time configuration */
+ 	acpi_boot_table_init();

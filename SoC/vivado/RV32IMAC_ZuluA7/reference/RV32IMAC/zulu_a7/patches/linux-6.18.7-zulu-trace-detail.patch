@@ -1,0 +1,132 @@
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -5891,7 +5891,7 @@
+ 
+ 	map = start;
+ 
+-	trace_event_update_all(map, len);
++	trace_event_update_all(map, len, mod == NULL);
+ 
+ 	if (len <= 0)
+ 		return;
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -2131,13 +2131,14 @@
+ 
+ #ifdef CONFIG_EVENT_TRACING
+ void trace_event_init(void);
+-void trace_event_update_all(struct trace_eval_map **map, int len);
++void trace_event_update_all(struct trace_eval_map **map, int len, bool profile);
+ /* Used from boot time tracer */
+ extern int ftrace_set_clr_event(struct trace_array *tr, char *buf, int set);
+ extern int trigger_process_regex(struct trace_event_file *file, char *buff);
+ #else
+ static inline void __init trace_event_init(void) { }
+-static inline void trace_event_update_all(struct trace_eval_map **map, int len) { }
++static inline void trace_event_update_all(struct trace_eval_map **map, int len,
++					  bool profile) { }
+ #endif
+ 
+ #ifdef CONFIG_TRACER_SNAPSHOT
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -26,7 +26,9 @@
+ #include <trace/events/sched.h>
+ #include <trace/syscall.h>
+ 
++#include <asm/delay.h>
+ #include <asm/setup.h>
++#include <asm/timex.h>
+ 
+ #include "trace_output.h"
+ 
+@@ -3409,17 +3411,30 @@
+ }
+ 
+ /* Update all events for replacing eval and sanitizing */
+-void trace_event_update_all(struct trace_eval_map **map, int len)
++void trace_event_update_all(struct trace_eval_map **map, int len, bool profile)
+ {
+ 	struct trace_event_call *call, *p;
+ 	const char *last_system = NULL;
++	u64 events = 0, comparisons = 0, matches = 0, unmatched = 0;
++	u64 format_ticks = 0, field_ticks = 0, sanitize_ticks = 0;
++	u64 calibration_ticks = 0, total_start = 0, start = 0, end;
+ 	bool first = false;
+ 	bool updated;
+ 	int last_i;
+ 	int i;
+ 
++	if (profile) {
++		for (i = 0; i < 1024; i++) {
++			start = get_cycles64();
++			end = get_cycles64();
++			calibration_ticks += end - start;
++		}
++		total_start = get_cycles64();
++	}
+ 	down_write(&trace_event_sem);
+ 	list_for_each_entry_safe(call, p, &ftrace_events, list) {
++		if (profile)
++			events++;
+ 		/* events are usually grouped together with systems */
+ 		if (!last_system || call->class->system != last_system) {
+ 			first = true;
+@@ -3438,6 +3453,8 @@
+ 		 * will be the index of the first map[] that has a matching
+ 		 * system.
+ 		 */
++		if (profile && last_i < len)
++			comparisons += len - last_i;
+ 		for (i = last_i; i < len; i++) {
+ 			if (call->class->system == map[i]->system) {
+ 				/* Save the first system if need be */
+@@ -3445,17 +3462,47 @@
+ 					last_i = i;
+ 					first = false;
+ 				}
++				if (profile)
++					start = get_cycles64();
+ 				update_event_printk(call, map[i]);
++				if (profile) {
++					format_ticks += get_cycles64() - start;
++					start = get_cycles64();
++				}
+ 				update_event_fields(call, map[i]);
++				if (profile) {
++					field_ticks += get_cycles64() - start;
++					matches++;
++				}
+ 				updated = true;
+ 			}
+ 		}
+ 		/* If not updated yet, update field for sanitizing. */
+-		if (!updated)
++		if (!updated) {
++			if (profile)
++				start = get_cycles64();
+ 			update_event_fields(call, NULL);
++			if (profile) {
++				sanitize_ticks += get_cycles64() - start;
++				unmatched++;
++			}
++		}
+ 		cond_resched();
+ 	}
+ 	up_write(&trace_event_sem);
++	if (profile) {
++		end = get_cycles64();
++		pr_info("[trace-detail] timer_hz=%lu events=%llu comparisons=%llu matches=%llu unmatched=%llu\n",
++			riscv_timebase, (unsigned long long)events,
++			(unsigned long long)comparisons, (unsigned long long)matches,
++			(unsigned long long)unmatched);
++		pr_info("[trace-detail] elapsed_ticks=%llu format_ticks=%llu field_ticks=%llu sanitize_ticks=%llu\n",
++			(unsigned long long)(end - total_start),
++			(unsigned long long)format_ticks, (unsigned long long)field_ticks,
++			(unsigned long long)sanitize_ticks);
++		pr_info("[trace-detail] calibration_pairs=1024 ticks=%llu\n",
++			(unsigned long long)calibration_ticks);
++	}
+ }
+ 
+ static bool event_in_systems(struct trace_event_call *call,

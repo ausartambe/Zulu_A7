@@ -26,8 +26,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'BOOT.BIN fallback test failed.' }
     & vvp $simulation +linux_file +invalid_linux "+linux_image=$stubBin"
     if ($LASTEXITCODE -ne 0) { throw 'Invalid LINUX.BIN test failed.' }
+    & vvp $simulation +linux_file +empty_linux "+linux_image=$stubBin"
+    if ($LASTEXITCODE -ne 0) { throw 'Empty LINUX.BIN test failed.' }
     & vvp $simulation +linux_file +truncated_linux "+linux_image=$stubBin"
     if ($LASTEXITCODE -ne 0) { throw 'Truncated LINUX.BIN test failed.' }
+    & vvp $simulation +cmd0_fail
+    if ($LASTEXITCODE -ne 0) { throw 'SD initialization error reporting test failed.' }
 }
 finally {
     Pop-Location

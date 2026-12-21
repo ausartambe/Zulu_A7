@@ -9,7 +9,8 @@ module zulu_soc #(
     parameter integer CLOCKS_PER_TIME_TICK = 100,
     parameter integer SDRAM_CLOCK_FREQUENCY_HZ = 100_000_000,
     parameter integer SDRAM_POWERUP_DELAY_CYCLES = SDRAM_CLOCK_FREQUENCY_HZ / 5_000,
-    parameter logic [15:0] UART_DEFAULT_DIVISOR = 16'd54
+    parameter logic [15:0] UART_DEFAULT_DIVISOR = 16'd54,
+    parameter integer ENABLE_ICACHE = 0
 ) (
     input  wire clk,
     input  wire capture_clk,
@@ -32,9 +33,11 @@ module zulu_soc #(
     output wire [12:0] sdram_addr,
     inout wire [15:0] sdram_dq
 );
-    logic wb_cyc, wb_stb, wb_we, wb_ack, wb_err;
-    logic [31:0] wb_adr, wb_dat_w, wb_dat_r;
-    logic [3:0] wb_sel;
+    wire wb_cyc, wb_stb, wb_we, wb_execute, instruction_cache_invalidate;
+    logic wb_ack, wb_err;
+    wire [31:0] wb_adr, wb_dat_w;
+    logic [31:0] wb_dat_r;
+    wire [3:0] wb_sel;
     logic [31:0] rom [0:4095];
     (* ram_style = "block" *) logic [31:0] ram [0:16383];
     logic mem_pending, pending_rom;
@@ -44,8 +47,8 @@ module zulu_soc #(
     logic [3:0] pmod_data, pmod_dir;
     logic [31:0] milliseconds;
     integer ms_counter;
-    logic spi_busy, uart_busy;
-    logic [7:0] spi_data;
+    wire spi_busy, spi_fast_mode, uart_busy;
+    wire [7:0] spi_data;
     wire bus_active = wb_cyc && wb_stb;
     wire rom_selected = wb_adr < 32'h00004000;
     wire ram_selected = wb_adr >= 32'h00004000 && wb_adr < 32'h00014000;
@@ -59,6 +62,8 @@ module zulu_soc #(
     wire clint_ack, clint_err, plic_ack, plic_err, uart_linux_ack, uart_linux_err;
     wire sdram_ack, sdram_err, software_irq, timer_irq, machine_irq, supervisor_irq;
     wire [31:0] clint_data, plic_data, uart_linux_data, sdram_data;
+    wire sdram_memory_valid, sdram_memory_ack, sdram_memory_err;
+    wire [31:0] sdram_memory_data;
     wire [63:0] time_value;
     wire [13:0] ram_index = (wb_adr - 32'h00004000) >> 2;
     wire memory_request = bus_active && !mem_pending &&
@@ -68,7 +73,9 @@ module zulu_soc #(
 
     rv32imac_wb cpu (
         .clk(clk), .reset(reset), .wb_cyc(wb_cyc), .wb_stb(wb_stb),
-        .wb_we(wb_we), .wb_adr(wb_adr), .wb_dat_w(wb_dat_w),
+        .wb_we(wb_we), .wb_execute(wb_execute),
+        .instruction_cache_invalidate(instruction_cache_invalidate),
+        .wb_adr(wb_adr), .wb_dat_w(wb_dat_w),
         .wb_sel(wb_sel), .wb_ack(wb_ack), .wb_err(wb_err),
         .wb_dat_r(wb_dat_r),
         .irq_software_m(software_irq), .irq_timer_m(timer_irq), .irq_external_m(machine_irq),
@@ -144,9 +151,36 @@ module zulu_soc #(
         .clk(clk), .reset(reset),
         .write_cs(bus_active && wb_we && spi_selected && wb_adr[3:2] == 0 && wb_sel[0]),
         .write_data(bus_active && wb_we && spi_selected && wb_adr[3:2] == 1 && wb_sel[0]),
+        .write_fast_mode(ENABLE_LINUX && bus_active && wb_we && spi_selected &&
+                         wb_adr[3:2] == 3 && wb_sel == 4'hf && wb_dat_w[31:1] == 0),
         .data_in(wb_dat_w[7:0]), .data_out(spi_data), .busy(spi_busy),
-        .sck(spi_sck), .mosi(spi_mosi), .miso(spi_miso), .cs_n(spi_cs_n)
+        .sck(spi_sck), .mosi(spi_mosi), .miso(spi_miso), .cs_n(spi_cs_n),
+        .fast_mode(spi_fast_mode)
     );
+
+    generate if (ENABLE_LINUX != 0 && ENABLE_ICACHE != 0) begin : with_icache
+        wire cache_ready, cache_error;
+        zulu_icache icache (
+            .clk(clk), .reset(reset), .enable(1'b1),
+            .invalidate(instruction_cache_invalidate),
+            .cpu_valid(bus_active && sdram_selected), .cpu_write(wb_we),
+            .cpu_execute(wb_execute), .cpu_address(wb_adr),
+            .cpu_write_data(wb_dat_w), .cpu_write_strobe(wb_sel),
+            .cpu_ready(cache_ready), .cpu_error(cache_error), .cpu_read_data(sdram_data),
+            .memory_valid(sdram_memory_valid), .memory_write(), .memory_address(),
+            .memory_write_data(), .memory_write_strobe(),
+            .memory_ready(sdram_memory_ack || sdram_memory_err),
+            .memory_error(sdram_memory_err), .memory_read_data(sdram_memory_data),
+            .cache_hit()
+        );
+        assign sdram_ack = cache_ready && !cache_error;
+        assign sdram_err = cache_ready && cache_error;
+    end else begin : without_icache
+        assign sdram_memory_valid = bus_active && sdram_selected;
+        assign sdram_ack = sdram_memory_ack;
+        assign sdram_err = sdram_memory_err;
+        assign sdram_data = sdram_memory_data;
+    end endgenerate
 
     generate if (ENABLE_LINUX) begin : linux_platform
         wire uart_irq;
@@ -176,9 +210,10 @@ module zulu_soc #(
             .POWERUP_DELAY_CYCLES(SDRAM_POWERUP_DELAY_CYCLES)
         ) sdram (
             .clk(clk), .capture_clk(capture_clk), .reset(reset),
-            .wb_cyc(wb_cyc && sdram_selected), .wb_stb(wb_stb),
+            .wb_cyc(sdram_memory_valid), .wb_stb(sdram_memory_valid),
             .wb_we(wb_we), .wb_adr(wb_adr), .wb_dat_w(wb_dat_w), .wb_sel(wb_sel),
-            .wb_ack(sdram_ack), .wb_err(sdram_err), .wb_dat_r(sdram_data), .init_done(),
+            .wb_ack(sdram_memory_ack), .wb_err(sdram_memory_err),
+            .wb_dat_r(sdram_memory_data), .init_done(),
             .sdram_cke(sdram_cke), .sdram_cs_n(sdram_cs_n), .sdram_ras_n(sdram_ras_n),
             .sdram_cas_n(sdram_cas_n), .sdram_we_n(sdram_we_n), .sdram_ba(sdram_ba),
             .sdram_addr(sdram_addr), .sdram_dq(sdram_dq), .sdram_dqm(sdram_dqm)
@@ -197,7 +232,7 @@ module zulu_soc #(
         assign clint_ack = 0; assign clint_err = 0; assign clint_data = 0;
         assign plic_ack = 0; assign plic_err = 0; assign plic_data = 0;
         assign uart_linux_ack = 0; assign uart_linux_err = 0; assign uart_linux_data = 0;
-        assign sdram_ack = 0; assign sdram_err = 0; assign sdram_data = 0;
+        assign sdram_memory_ack = 0; assign sdram_memory_err = 0; assign sdram_memory_data = 0;
         assign sdram_cke = 0; assign sdram_cs_n = 1; assign sdram_ras_n = 1;
         assign sdram_cas_n = 1; assign sdram_we_n = 1;
         assign sdram_ba = 0; assign sdram_dqm = 2'b11; assign sdram_addr = 0;
@@ -268,6 +303,12 @@ module zulu_soc #(
                     2'd2: begin
                         wb_dat_r = {31'd0, spi_busy};
                         if (wb_we) wb_err = 1;
+                        else wb_ack = 1;
+                    end
+                    2'd3: begin
+                        wb_dat_r = {31'd0, spi_fast_mode};
+                        if (!ENABLE_LINUX || (wb_we && (spi_busy || !spi_cs_n ||
+                            wb_sel != 4'hf || wb_dat_w[31:1] != 0))) wb_err = 1;
                         else wb_ack = 1;
                     end
                     default: wb_err = 1'b1;

@@ -2,7 +2,9 @@
 
 module zulu_a7_linux_top #(
     parameter FIRMWARE_HEX = "firmware/linux_firmware.hex",
-    parameter ENABLE_JA = 1
+    parameter ENABLE_JA = 1,
+    parameter ENABLE_BUTTON_RESET = 1,
+    parameter ENABLE_ICACHE = 0
 ) (
     input wire clk_12m, btn,
     output wire led0_r, led0_g, led0_b,
@@ -20,6 +22,7 @@ module zulu_a7_linux_top #(
 );
     wire clock_feedback, clock_feedback_buf, clock_50_raw, capture_raw;
     wire clk, capture_clk, locked;
+    wire button_reset = ENABLE_BUTTON_RESET ? btn : 1'b0;
     logic btn_meta = 0, btn_sync = 0;
     logic [7:0] reset_shift = 8'hff;
     wire reset = !locked || |reset_shift;
@@ -32,7 +35,7 @@ module zulu_a7_linux_top #(
         .CLKIN1_PERIOD(83.333), .DIVCLK_DIVIDE(1), .CLKFBOUT_MULT_F(50.0),
         .CLKOUT0_DIVIDE_F(12.0), .CLKOUT1_DIVIDE(12), .CLKOUT1_PHASE(90.0)
     ) clock_manager (
-        .CLKIN1(clk_12m), .CLKFBIN(clock_feedback_buf), .RST(btn), .PWRDWN(1'b0),
+        .CLKIN1(clk_12m), .CLKFBIN(clock_feedback_buf), .RST(button_reset), .PWRDWN(1'b0),
         .CLKFBOUT(clock_feedback), .CLKOUT0(clock_50_raw), .CLKOUT1(capture_raw),
         .LOCKED(locked), .CLKFBOUTB(), .CLKOUT0B(), .CLKOUT1B(),
         .CLKOUT2(), .CLKOUT2B(), .CLKOUT3(), .CLKOUT3B(), .CLKOUT4(),
@@ -51,7 +54,7 @@ module zulu_a7_linux_top #(
             btn_sync <= 0;
             reset_shift <= 8'hff;
         end else begin
-            btn_meta <= btn;
+            btn_meta <= button_reset;
             btn_sync <= btn_meta;
             if (btn_sync) reset_shift <= 8'hff;
             else reset_shift <= {reset_shift[6:0], 1'b0};
@@ -74,7 +77,8 @@ module zulu_a7_linux_top #(
     zulu_soc #(
         .ENABLE_LINUX(1), .FIRMWARE_HEX(FIRMWARE_HEX), .CYCLES_PER_MS(50000),
         .SPI_HALF_PERIOD(63), .CLOCKS_PER_TIME_TICK(50),
-        .SDRAM_CLOCK_FREQUENCY_HZ(50_000_000), .UART_DEFAULT_DIVISOR(16'd27)
+        .SDRAM_CLOCK_FREQUENCY_HZ(50_000_000), .UART_DEFAULT_DIVISOR(16'd27),
+        .ENABLE_ICACHE(ENABLE_ICACHE)
     ) soc (
         .clk(clk), .capture_clk(capture_clk), .reset(reset), .led_rgb(rgb),
         .spi_sck(sd_clk), .spi_mosi(sd_cmd), .spi_miso(sd_dat0), .spi_cs_n(sd_dat3),

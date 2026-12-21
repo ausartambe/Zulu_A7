@@ -1,0 +1,30 @@
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -718,9 +718,13 @@
+ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
+ {
+ 	/* Load the built in initramfs */
+-	char *err = unpack_to_rootfs(__initramfs_start, __initramfs_size);
++	char *err;
++
++	pr_info("[boot-profile] initramfs unpack begin\n");
++	err = unpack_to_rootfs(__initramfs_start, __initramfs_size);
+ 	if (err)
+ 		panic_show_mem("%s", err); /* Failed to decompress INTERNAL initramfs */
++	pr_info("[boot-profile] initramfs unpack complete\n");
+ 
+ 	if (!initrd_start || IS_ENABLED(CONFIG_INITRAMFS_FORCE))
+ 		goto done;
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -10462,8 +10462,10 @@
+ {
+ 	int len;
+ 
++	pr_info("[boot-profile] trace eval begin\n");
+ 	len = __stop_ftrace_eval_maps - __start_ftrace_eval_maps;
+ 	trace_event_update_with_eval_map(NULL, __start_ftrace_eval_maps, len);
++	pr_info("[boot-profile] trace eval complete\n");
+ }
+ 
+ static int __init trace_eval_init(void)

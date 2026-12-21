@@ -16,7 +16,8 @@ Select the project for the actual board:
 - `zulu_a7.xpr`: original HDI board, 12 MHz bare-metal SD-boot demonstration.
   It parks SDRAM and faults on accesses to `0x80000000`.
 - `zulu_linux.xpr`: original HDI board, **experimental** 50 MHz Linux design,
-  with JA7-JA10 GPIO.
+  with JA7-JA10 GPIO. It ignores BTN and starts its loader automatically after
+  FPGA configuration and clock lock.
 - `zulu_linux_rev4.xpr`: no-Pmod Rev 4 board, **experimental** 50 MHz Linux
   design. It does not expose JA or implement the Rev 4 I2C connector.
 
@@ -25,10 +26,12 @@ common constraints. The original projects additionally include
 `constraints\zulu_original_ja.xdc`; the Rev 4 project must not include it.
 Both connect SDRAM, CLINT, PLIC, an 8-N-1 16550-style
 UART and a Linux-first bootloader. Basic components and boot selection have
-been simulated; a complete OpenSBI/Linux boot and the physical boards have
-not been verified.
+been simulated. On the original HDI board, the rootfs-limit diagnostic image
+has booted to a root shell once; the reported boot time was about 52 minutes.
+A complete boot on the Rev 4 board has not been verified. This observation is
+not SDRAM electrical or timing sign-off for either board.
 
-Both Linux projects synthesize in Vivado 2026.1 and pass the I/O-standard and
+Earlier versions of both Linux projects synthesized in Vivado 2026.1 and passed the I/O-standard and
 unconstrained-pin DRC checks. Their 80 shared FPGA pin assignments were
 checked against the released Rev 4 PCB; the original JA assignments are
 preserved. These are synthesis and pin checks, not routed timing sign-off.
@@ -88,8 +91,9 @@ practical rework, the write path, or timing with actual resistor placement.
 Do not use the Linux SDRAM design on hardware until the electrical and
 timing behavior is validated.
 
-Neither board has been hardware-tested with this design. LD0's green and
-blue channels may be dim or dark because of their forward-voltage headroom;
+The original board has reached OpenSBI with the existing slow loader, but a
+complete Linux boot and the faster SPI mode have not been verified on hardware.
+LD0's green and blue channels may be dim or dark because of their forward-voltage headroom;
 that is a board electrical limitation, not a software timing problem. The
 boards' power/startup caveats also apply. Check the rails on a first board.
 
@@ -106,8 +110,11 @@ and the saved project run are older Pmod builds. Rebuild before use.
 | SD-DAT0 | MISO | C15 |
 | SD-DAT3 | active-low select | A16 |
 
-SD-DAT1 and SD-DAT2 are unused; card detection is not used. BTN is an
-active-high SoC reset. LD0 is active-low at the FPGA pins. The UART output goes
+SD-DAT1 and SD-DAT2 are unused; card detection is not used. For the original
+Linux project BTN is disabled, including when its pad is floating; restart by
+reprogramming the FPGA or power cycling. If the MMCM loses lock, it may require
+reprogramming or power cycling to recover. Rev 4 Linux and the original
+bare-metal project retain their active-high BTN reset. LD0 is active-low at the FPGA pins. The UART output goes
 to the FT2232H receive net `UART_FT_RXD` (G19), nominally 115200 baud, 8-N-1,
 no flow control. The Linux project also receives on `UART_FT_TXD` (K17).
 
@@ -213,6 +220,12 @@ provide:
 | `0x10000000`–`0x10000fff` | 16550-style UART, registers spaced four bytes apart |
 | `0x80000000`–`0x83ffffff` | 64 MiB external SDRAM |
 
+Linux builds additionally provide `0xf000010c`, a 32-bit SPI clock mode
+register: 0 is the reset/default clock and 1 is the experimental faster
+clock. Writes require a full word containing 0 or 1, an idle SPI engine and
+deasserted chip select; invalid writes fault. The bare-metal build continues
+to reject this address.
+
 The UART implements the 8-N-1 format used by the console, not all 16550 line
 formats or modem-control features. CPU JTAG debug is not connected.
 
@@ -232,6 +245,18 @@ The image is the Buildroot OpenSBI `fw_payload.bin` with embedded kernel,
 initramfs and device tree. SPI runs at about 397 kHz, so large files take
 several minutes to load. Do not treat this boot path as verified Linux boot.
 
+Open the FTDI serial console at **115200 baud, 8-N-1, no flow control**
+before configuring the FPGA. The Linux boot ROM reports SD initialization,
+then displays a loading bar for `LINUX.BIN` or the `BOOT.BIN` fallback. Each
+`#` represents 5% of the file copied; 100% confirms copying, not a successful
+Linux boot. Boot errors are reported on the console as well as on LD0. The
+bar updates as complete sectors are copied, so a large image may take time
+before the first update.
+
+The bootloader is embedded in the FPGA ROM. After changing or rebuilding
+`firmware\linux_firmware.hex`, rerun synthesis and implementation and generate
+a fresh bitstream; copying `LINUX.BIN` alone does not update the loader.
+
 The Rev 4 project can be recreated if it does not already exist:
 
 ```powershell
@@ -242,6 +267,13 @@ The script refuses to overwrite an existing project or its generated
 directories. The projects reference shared files rather than copied sources;
 rerun synthesis after changing RTL, constraints or the ROM. If moving the
 workspace, update the absolute `FIRMWARE_HEX` project generic.
+
+The original Linux project does not need a BTN press: after configuration the
+MMCM locks, the internal reset is released, and the loader starts. Insert the
+card before configuring the FPGA. The project sets the `ENABLE_BUTTON_RESET`
+top-level parameter to 0; set it to 1 only if an operational
+button reset is wanted. The Rev 4 wrapper explicitly enables its button. Any
+existing bitstream predates this change and must be rebuilt.
 
 For a fresh Linux image build using this computer's WSL distribution:
 
@@ -264,6 +296,567 @@ device tree and has been checked for the expected kernel, embedded device tree
 and loader size limit. It has not been validated by a complete Linux boot or
 on hardware. To make a fresh Buildroot build, use a new `BUILDROOT_OUTPUT`:
 the existing output deliberately retains its original staged platform.
+
+Older payloads, including `build\linux_50mhz\fw_payload.bin` and the
+original `build\linux_diagnostics\fw_payload.bin`, do not specify the UART
+clock in the `earlycon` boot argument. Linux consequently assumes a 1.8432 MHz
+clock instead of the FPGA's 50 MHz and can change the serial baud rate during
+early boot. Updating the device-tree source does not update existing payloads;
+build a new image with the corrected device tree.
+
+### Early boot diagnostics
+
+The separate diagnostic payload adds UART milestones immediately before
+OpenSBI's supervisor-mode handoff, at Linux supervisor entry, after BSS
+clearing and page-table setup, after enabling the MMU, and during
+`setup_arch`. These are diagnostic markers, not a Linux boot percentage.
+The early kernel markers before the MMU use the physical UART; later ones use
+OpenSBI's DBCN console. A missing marker can also mean its output path failed.
+
+On this computer, build it from the previously completed Buildroot output:
+
+```powershell
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_diagnostics_wsl.sh'").Trim()
+wsl.exe -d Ubuntu-24.04 -- bash $script
+```
+
+The script copies the Linux 6.18.7 and OpenSBI 1.9 build trees to a separate
+WSL work directory, applies the diagnostic patches, rebuilds both and writes
+`build\linux_diagnostics\fw_payload.bin` and its SHA-256 checksum. It compiles
+the current 50 MHz device tree. It does not change the original Buildroot
+output, FPGA bitstream or existing `build\linux_50mhz` payload. It refuses to
+overwrite either diagnostic directory; set `DIAGNOSTIC_WORK` and
+`DIAGNOSTIC_OUTPUT` to new paths for another build.
+
+The diagnostic image in `build\linux_diagnostics_rootfsfix` reuses the
+UART-corrected diagnostic kernel with an updated device tree. It sets
+`initramfs_options=size=20M`: the earlier image's default rootfs tmpfs limit
+was about 12.4 MiB during boot, while this Buildroot filesystem expands to
+about 16 MiB. A hardware log showed 12,664 KiB of shared memory at the
+`write error` panic, consistent with hitting that limit; the exact write
+error was not reported. The new limit does not reserve 20 MiB in advance,
+and a root shell has been reached on the original board. Available memory under
+other workloads and SDRAM electrical and timing margins remain unverified.
+The earlier `build\linux_diagnostics_uartfix` image does not have this change.
+
+Back up the card's existing `LINUX.BIN`, identify its drive letter carefully,
+then run the following from the project directory, replacing `E:\` with the
+card's drive. This overwrites the card's `LINUX.BIN`:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$card = 'E:\'
+$source = (Resolve-Path '.\build\linux_diagnostics_rootfsfix\fw_payload.bin').Path
+$target = Join-Path $card 'LINUX.BIN'
+Copy-Item -LiteralPath $source -Destination $target -Force
+if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne
+    (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash) {
+    throw 'Card copy SHA-256 mismatch'
+}
+'Card copy SHA-256 verified'
+```
+
+The existing progress-enabled FPGA bitstream can load this image; no Vivado
+rebuild is needed. Capture the full 115200 baud serial log and record the
+last `[diag]` line if boot stops. An accelerated functional-memory simulation
+observed every marker through paging initialization in order. It bypassed
+the SD loader and SDRAM controller and did not verify a complete Linux boot.
+That simulation also accelerated the UART and captured its transmit bytes
+internally, so it did not verify the physical serial baud rate.
+
+### Full-module Linux boot-speed experiment
+
+The original-board log reached `/init` at about 3,356 seconds after the kernel
+started. This is separate from loading the image from the card. The
+experimental `build\linux_diagnostics_full_speed\fw_payload.bin` preserves
+all 203 kernel modules but stores them individually compressed with XZ. The
+kernel decompresses a module when it is loaded. The extracted initramfs shrank
+from 16,689,152 to 6,811,648 bytes. In one hardware run, Linux reached `/init`
+at 2,825 seconds, versus 3,356 seconds for one run of the earlier image.
+The images were tested with different SD loaders, and this is not a controlled
+benchmark. Both timestamps exclude SD loading. The payload is still 39,422,232
+bytes, so this change alone does not shorten SD transfer.
+
+Module names and dependencies remain available to `modprobe`, but direct paths
+now end in `.ko.xz` instead of `.ko`, and loading a module requires extra
+decompression time and memory. The experimental image reached a login prompt
+on the original board, but module loading has not been verified there. The
+prior rootfs-limit image remains the hardware-tested fallback; use the copy
+and checksum procedure above with the experimental image as `$source` to
+test it with the existing bitstream.
+
+To reproduce the experimental build on this computer:
+
+```powershell
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_full_speed_wsl.sh'").Trim()
+wsl.exe -d Ubuntu-24.04 -- bash $script
+```
+
+The script requires the existing UART-fixed diagnostic build and Buildroot
+output, plus WSL `cpio`, `xz`, and an XZ-enabled system `depmod` and `modprobe`.
+It creates separate work and output directories and refuses to overwrite them.
+It verifies every module's compression round trip, dependency graph and kernel
+symbol table. Set `FULL_SPEED_WORK` and `FULL_SPEED_OUTPUT` to new paths for
+another build.
+
+### Boot profiling
+
+The separate `build\linux_diagnostics_boot_profile\fw_payload.bin` retains the
+full-module image's filesystem and adds `initcall_debug=1 loglevel=8` plus
+begin/end markers for asynchronous initramfs unpacking and trace-event
+initialization. It is intended to identify the long silent intervals, not to
+improve boot speed. The extra serial output can change measured timings.
+Initcall durations may also include time spent running asynchronous work.
+
+Configure PuTTY to save **all session output** to a new log file, then use the
+copy and checksum procedure above with this profiling image as `$source`. The
+existing bitstream is sufficient. Capture the complete log through the login
+prompt; it should include `[boot-profile]` markers and `initcall` timings.
+Preserve the previous image as a fallback.
+
+On the original board, one profiling run spent approximately 1,093 seconds
+waiting in `trace_eval_sync`, and reached `/init` at approximately 2,855
+seconds. Trace evaluation runs asynchronously, so the synchronization
+wait is not necessarily its full runtime. Profiling itself affects timing.
+
+To reproduce the profiling image after the full-module image has been built:
+
+```powershell
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_boot_profile_wsl.sh'").Trim()
+wsl.exe -d Ubuntu-24.04 -- bash $script
+```
+
+The build uses separate work and output directories and refuses to overwrite
+them. Set `BOOT_PROFILE_WORK` and `BOOT_PROFILE_OUTPUT` to new paths for
+another build.
+
+### Experimental trace initialization optimization
+
+The separate `build\linux_diagnostics_trace_speed\fw_payload.bin` preserves
+the profiling image's kernel configuration, filesystem, modules and boot
+markers. It avoids parsing a trace format when the evaluation name is absent;
+tracing remains enabled. A differential test compared the original and changed
+format processing on the built-in kernel tables and focused edge cases. An
+RV32 user-mode emulator showed less time on that workload, but it does not
+model the board's SDRAM or establish the total boot-time improvement. Module
+loading and tracing behavior on the board are not yet verified. An
+accelerated simulation reached the Linux version message; it bypassed the SD
+loader and SDRAM controller and did not verify a complete boot.
+
+Back up the current card image and use the copy and SHA-256 procedure above
+with this experimental payload as `$source`. The existing progress-enabled
+bitstream is sufficient; no Vivado rebuild is required. Capture the full
+PuTTY log through login and compare `trace_eval_sync`, the `[boot-profile]`
+markers and the `/init` timestamp with the earlier profiling run. Keep the
+hardware-tested profiling and full-module images as fallbacks.
+
+In one original-board run, this image reached `/init` at 2,538.594 seconds
+and subsequently reached login. The earlier profiling image reached `/init`
+at 2,855.228 seconds in one run. These kernel timestamps exclude SD loading
+and the single runs do not establish repeatability.
+
+To reproduce the experimental build on this computer:
+
+```powershell
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_speed_wsl.sh'").Trim()
+wsl.exe -d Ubuntu-24.04 -- bash $script
+```
+
+The script runs the trace-format differential tests, builds in separate work
+and output directories, and checks the kernel configuration, initramfs and
+module symbols. Set `TRACE_SPEED_WORK` and `TRACE_SPEED_OUTPUT` to new paths
+for a subsequent build; existing directories are never overwritten.
+
+### Trace-detail and memory measurements
+
+The separate `build\linux_diagnostics_trace_detail\fw_payload.bin` adds
+measurement to the initial built-in trace-event update. It retains the
+trace-speed image's configuration, initramfs, modules and device tree. It is
+a diagnostic, not a boot-speed optimization. One original-board run reached
+the login prompt and printed all three trace-detail lines; module loading and
+tracing functionality have not been verified on hardware. An accelerated
+functional-memory simulation reached the Linux version message; it bypassed
+the SD loader and SDRAM controller. The source payload and bitstream are not
+changed. Its SHA-256 is
+`E26C2289F9584F82A772215166DBA3CF5B9F2FB24F6D51292A6C0505B9F6F9A4`.
+
+Back up the card's current image first. Use the copy and SHA-256 procedure
+above, replacing `$source` with the trace-detail payload, and keep the
+trace-speed image as a fallback. The existing bitstream is sufficient.
+Capture the complete 115200 baud PuTTY log through login, including the
+three `[trace-detail]` lines. They report the timer frequency, event and
+map counts, elapsed ticks for format and field processing, and the total ticks
+for 1,024 back-to-back timer-read pairs. Divide ticks by `timer_hz` for
+seconds. Times are elapsed, not exclusive CPU time: they can include
+interrupts, scheduling and instrumentation overhead. The extra measurements
+also affect boot time. The trace worker runs asynchronously, so its elapsed
+time must not be added to other overlapping boot durations.
+
+In that board run, Linux reached `/init` at 2,500.693 seconds, excluding SD
+loading. Trace-event updating spanned 2,474.039 seconds; accumulated elapsed
+intervals were 1,757.582 seconds inside format updates, 174.065 seconds
+inside matched field updates, and 1.011 seconds sanitizing unmatched fields.
+The remaining 541.382 seconds included map scans, other loop work and
+scheduling. There were 1,263 events, 1,226,448 map comparisons and 64,047
+matches. These elapsed intervals may include other tasks or interrupts and
+are not exclusive CPU times. The 1,024 timer-read pairs totaled 3,676
+microseconds; this does not capture all profiling overhead.
+
+The same log shows `pty_init` taking 1,490.121 seconds elapsed, overlapping
+both trace initialization and initramfs unpacking. Its long duration does
+not by itself show how much CPU time pseudo-terminal setup consumed. The
+kernel configuration enables both Unix98 PTYs and 256 legacy PTYs; no PTY
+support has been removed. This is another candidate for measurement before
+changing functionality. Comparing the trace-detail and trace-speed images'
+single runs does not establish a speedup.
+
+#### Trace-format workload investigation
+
+An offline replay of the built-in kernel tables found 64,047 same-system
+event/map applications. For 51,834 applications, the evaluation name was
+absent from the current format; the existing prefilter still searched those
+formats. The ten events requiring the most prefilter search in this replay
+were NFSv4 events, each with 213 maps and an initial format of roughly
+5.7--10.1 KiB. These counts describe the built-in tables, not module
+loading or exclusive CPU time.
+
+A prototype per-format four-character hash summary conservatively rejected
+41,733 applications and avoided approximately 39.6 million of 99.0 million
+prefilter character inspections in the replay. Replayed formats and warning
+counts matched the existing algorithm on all built-in events and on 160,000
+randomized sequential map applications. The randomized expressions had
+terminating delimiters; this is not proof of correctness for all inputs.
+In four RV32 user-mode emulator runs, the prototype took 84--88% of the
+reference format workload time. The emulator does not model this board,
+kernel scheduling or SDRAM, and its host C library differs from the kernel,
+so this is not a predicted boot-time improvement. This is an offline
+measurement of the prototype; the separately built candidate is described
+below.
+
+#### Experimental trace-format image
+
+The separate `build\linux_diagnostics_trace_format\fw_payload.bin` applies
+the four-character summary to the initial built-in trace update and keeps
+the trace-detail timing instrumentation. Module updates keep their original
+path. It preserves the trace-detail kernel configuration, initramfs, module
+symbols and device tree; no FPGA bitstream was changed. The previous images
+remain available. Two original-board runs reached the login prompt; neither
+trace operation nor module loading has been verified there.
+An accelerated functional-memory simulation reached the Linux version
+message; it stopped before trace initialization and bypassed the SD loader
+and SDRAM controller.
+
+The two board runs reached `/init` at 1,877.109 and 1,878.119 seconds from
+Linux start, compared with 2,500.693 seconds for one trace-detail run. These
+timestamps exclude SD loading and the later time to login. The new image
+still uses diagnostic instrumentation, and these measurements do not
+establish the performance of uninstrumented Linux.
+
+Its SHA-256 is
+`52E768655FCBEBB6ADFC0C208685A158CDF7DE400FFD2C9E199DCC189A1613B2`.
+Differential tests using the actual patched routines compared 1,263 built-in
+events and 64,223 map applications, plus 160,000 randomized sequential map
+applications with terminated expressions. Separate tests checked field
+update order, system pointer matching and module-path behavior. These tests
+are not proof for every input. In 16 RV32 user-mode emulator runs using the
+actual patched helpers, the median reduction in format-workload time was
+14.7%, with individual reductions ranging from 8% to 23%. The earlier
+offline prototype measured 12--16% across four runs. Neither measurement
+predicts total board boot time or includes the actual SDRAM behavior.
+
+Back up the SD card's existing `LINUX.BIN` before replacing it. In PowerShell,
+first verify the card's drive letter and change `$card` below if necessary:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$card = 'E:\' # Confirm this is the SD card.
+$source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_diagnostics_trace_format\fw_payload.bin'
+$target = Join-Path $card 'LINUX.BIN'
+$backup = Join-Path $env:USERPROFILE 'Desktop\Zulu-LINUX-before-trace-format.bin'
+if (-not (Test-Path -LiteralPath $target)) { throw 'Existing card image not found' }
+if (Test-Path -LiteralPath $backup) { throw 'Backup exists; choose a different backup name' }
+if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne
+    '52E768655FCBEBB6ADFC0C208685A158CDF7DE400FFD2C9E199DCC189A1613B2') {
+    throw 'Experimental image SHA-256 mismatch'
+}
+Copy-Item -LiteralPath $target -Destination $backup
+if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne
+    (Get-FileHash -LiteralPath $backup -Algorithm SHA256).Hash) {
+    throw 'Backup SHA-256 mismatch; card image was not replaced'
+}
+Copy-Item -LiteralPath $source -Destination $target -Force
+if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne
+    (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash) {
+    throw 'Card copy SHA-256 mismatch'
+}
+'Backup and card copy SHA-256 verified'
+```
+
+Use the existing progress-enabled bitstream and capture the full 115200 baud
+serial log through login, including the `[trace-detail]` and `[boot-profile]`
+lines. Compare the `/init` timestamp and trace-detail intervals with the
+earlier trace-detail image, remembering that those elapsed intervals overlap.
+Keep the backup and the known-working trace-detail image for recovery.
+
+To reproduce the build on this computer:
+
+```powershell
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_format_wsl.sh'").Trim()
+wsl.exe -d Ubuntu-24.04 -- bash $script
+```
+
+The build requires the existing trace-detail work tree and Buildroot tools.
+It refuses to overwrite output directories, runs the differential tests,
+checks the configuration, module symbols, initramfs, embedded device tree
+and existing image hashes, and validates module dependencies. Set
+`TRACE_FORMAT_WORK` and `TRACE_FORMAT_OUTPUT` to new paths to build again.
+
+#### Remaining trace and memory investigation
+
+The second trace-format board run reported 1,851.519 seconds elapsed in the
+initial trace update, including 1,138.404 seconds in format processing and
+173.189 seconds in matched-field processing. Approximately 538.713 seconds
+were outside those and the sanitization intervals. These intervals include
+scheduling and other activity; the remainder is not a measurement of map
+scanning alone, and overlapping boot intervals must not be added.
+
+An offline replay of this image's 1,263 built-in events and 64,047 matched
+maps counted about 59.46 million `strchr` byte inspections after the current
+filter. An exploratory filter that tests every eligible four-character
+window skipped 9,010 more map applications and avoided about 27.34 million
+of those inspections. It matched format outputs and warning counts in this
+replay and in 160,000 randomized sequential map applications using
+terminated expressions. This is not a proof for every input. In 12 paired
+RV32 user-mode emulator runs, its median format-workload time was 14% lower
+than the current filter. That exploratory timing does not predict board
+boot time. A separate image using the filter is described below.
+
+A separate RTL experiment ran the extracted current trace-format helpers on
+three individual NFSv4 formats. Each deliberately selected sample contained
+only nine maps: three skipped by the current filter, three present in the
+current format, and three absent but allowed through. A passive, cold,
+direct-mapped tag counter observed:
+
+| Sample event | Hypothetical 4 KiB instruction reuse | Hypothetical 4 KiB data reuse | Hypothetical 8 KiB data reuse |
+| --- | ---: | ---: | ---: |
+| 625 | 99.995% | 96.712% | 98.688% |
+| 615 | 99.990% | 97.516% | 99.546% |
+| 707 | 99.991% | 97.437% | 99.576% |
+
+These are tag hits with 16-byte lines, not implemented caches. The test used
+bare-metal code and substitute support routines on functional memory: it
+did not boot Linux or model the SDRAM controller, page walks, Linux
+scheduling, cache fills, coherence or `FENCE.I`. The selected NFS samples
+are not representative of the whole boot, and their reuse percentages do
+not predict speedup. They support investigating an instruction-cache
+prototype with correctness and FPGA resource/timing checks before any
+hardware deployment.
+
+#### Experimental all-window trace image
+
+The separate `build\linux_diagnostics_trace_all\fw_payload.bin` applies the
+all-window filter to the initial built-in trace update. It retains tracing,
+the trace-detail instrumentation, module update path, kernel configuration,
+initramfs and device tree. No FPGA bitstream was changed. Its SHA-256 is
+`EFC1DB68727B58EABC106C38B9AD5732C339501E97C2B112333675FDB37C672C`.
+The known-working trace-format and trace-detail payloads remain unchanged.
+
+The actual patched routines passed differential replay of 1,263 events and
+64,223 map applications including synthetic cases, plus 160,000 randomized
+sequential maps. Address and undefined-behavior sanitizer tests also passed.
+These tests do not prove correctness for all inputs. A functional-memory
+simulation reached the Linux version banner, but bypassed the SD loader and
+SDRAM controller and stopped before trace initialization. This image has
+not yet been tested on the board; its boot time is unknown.
+
+Back up the SD card's current `LINUX.BIN` first. In PowerShell, confirm the
+card drive letter and change `$card` as necessary:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$card = 'E:\' # Confirm this is the SD card.
+$source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_diagnostics_trace_all\fw_payload.bin'
+$target = Join-Path $card 'LINUX.BIN'
+$backup = Join-Path $env:USERPROFILE 'Desktop\Zulu-LINUX-before-trace-all.bin'
+if (-not (Test-Path -LiteralPath $target)) { throw 'Existing card image not found' }
+if (Test-Path -LiteralPath $backup) { throw 'Backup exists; choose a different backup name' }
+if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne
+    'EFC1DB68727B58EABC106C38B9AD5732C339501E97C2B112333675FDB37C672C') {
+    throw 'Experimental image SHA-256 mismatch'
+}
+Copy-Item -LiteralPath $target -Destination $backup
+if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne
+    (Get-FileHash -LiteralPath $backup -Algorithm SHA256).Hash) {
+    throw 'Backup SHA-256 mismatch; card image was not replaced'
+}
+Copy-Item -LiteralPath $source -Destination $target -Force
+if ((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne
+    (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash) {
+    throw 'Card copy SHA-256 mismatch'
+}
+'Backup and card copy SHA-256 verified'
+```
+
+Use the existing progress-enabled bitstream and capture the complete serial
+log at 115200 baud through login, including `[trace-detail]` and
+`[boot-profile]` lines. Compare the Linux-start-to-`/init` and
+Linux-start-to-login times against the previous image. Keep the backup for
+recovery; if the card copy fails or the new image does not boot, restore
+the backup as `LINUX.BIN`.
+
+The build can be reproduced with `scripts\build_linux_trace_all_wsl.sh`;
+it requires the existing trace-format work tree and Buildroot tools, runs
+the trace tests, checks preserved inputs and refuses to overwrite its work
+or output directories. Set `TRACE_ALL_WORK` and `TRACE_ALL_OUTPUT` to new
+paths for another build.
+
+#### Experimental instruction cache
+
+`rtl\zulu_icache.sv` implements an optional direct-mapped 4 KiB instruction
+cache with 16-byte lines and a valid bit for each fetched 32-bit word. It
+does not read other words speculatively. It is connected after the MMU for
+SDRAM instruction requests only; data, page-table walks and MMIO bypass it.
+Completed stores invalidate the matching line, and `FENCE.I` invalidates
+the entire cache. The cache defaults off in the regular design.
+
+The separate `build\linux_icache_hw\zulu_linux_icache.xpr` project enables
+the cache for the original Zulu HDI board, targets `xc7a35tcpg236-2`, uses
+the existing fast-loader ROM, disables button reset and keeps the 50 MHz
+SDRAM clock. The
+`scripts\create_linux_icache_project.tcl` script refuses to overwrite an
+existing project directory. The `scripts\build_linux_icache_project.tcl`
+script builds that project and refuses to overwrite its experimental
+bitstream. Both projects use the shared RTL; the pre-existing bitstreams,
+loader and Linux images are not replaced.
+
+The experimental bitstream is
+`build\linux_icache_hw\zulu_linux_icache_experimental.bit`, SHA-256
+`B757AC4F9080170423F53D19B3D599CE157C2FF60C4C575365C6E82BDFA71411`.
+Vivado 2026.1 reported +5.341 ns worst setup slack, +0.070 ns worst hold
+slack and no DRC findings for the constrained design. Its timing report also
+identifies 52 input and 80 output ports without delay constraints. Reports
+are in `build\linux_icache_hw`.
+
+With the real CPU RTL and a fixed 25-cycle functional-memory delay, three
+selected nine-map NFS fixtures using the previous trace-format filter
+produced:
+
+| Event | Bypassed cycles | Cached cycles | Instruction hits | Instruction misses |
+| --- | ---: | ---: | ---: | ---: |
+| 625 | 40,085,589 | 10,041,389 | 1,201,768 | 235 |
+| 615 | 20,701,598 | 5,138,323 | 622,531 | 236 |
+| 707 | 24,173,754 | 6,302,379 | 714,855 | 236 |
+
+For each event, both runs retired the same number of instructions during the
+measured region and matched the host reference's format hash and warning
+count. The approximately 74--75% cycle reductions are for these selected
+bare-metal workloads and artificial delay only. They are not Linux boot or
+board-speed predictions. The fixtures use substitute support routines and
+do not model the SDRAM controller, Linux scheduling or a full Linux boot;
+they did not exercise the `FENCE.I` decode in the CPU.
+
+On this computer, run the focused cache test and all three CPU RTL fixtures
+from PowerShell with:
+
+```powershell
+& 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\test_icache_prototype.ps1'
+```
+
+The test uses OSS CAD Suite at `C:\oss-cad-suite`, Ubuntu-24.04, the
+existing trace-format kernel and Buildroot cross-toolchain. It exercises
+cache behavior, MMU permissions and page-walk bypass, plus a fast-SD boot
+through the SDRAM model with self-modifying code and CPU `FENCE.I`. It also
+generates fixtures in a temporary directory, compares cache and bypass runs,
+and removes the temporary directory. Add `-Events 707` to run only one
+fixture.
+
+A separate simulation with the actual all-window Linux payload reached the
+Linux version banner with the cache enabled. It bypassed SD loading and the
+SDRAM controller using functional memory; it did not reach trace
+initialization or login. The unmodified board-startup regression timed out
+while transmitting the UART banner; it passed when the test UART was
+accelerated. DMA and external-master coherence have not been verified.
+
+Even when the experimental bitstream meets its constrained internal timing,
+the XDC lacks board-specific SDRAM input and output delays. SDRAM electrical
+behavior and signal integrity are also not signed off. Do not treat this
+experimental build as hardware-ready or program the board until those
+requirements are validated.
+
+### Trace-detail rebuild and memory locality
+
+To reproduce the diagnostic image on this computer:
+
+```powershell
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_detail_wsl.sh'").Trim()
+wsl.exe -d Ubuntu-24.04 -- bash $script
+```
+
+The build first runs a differential operation-order test and then checks the
+configuration, initramfs and module symbols. It uses separate directories and
+refuses to overwrite them; set `TRACE_DETAIL_WORK` and `TRACE_DETAIL_OUTPUT`
+to new paths for another build.
+
+For the existing 50 MHz SDRAM controller, the simplified simulation model
+measured 25--33 cycles from request to acknowledgment for 68 reads and 25
+cycles for 67 writes, including the test's sampling. The model covers refresh
+and verifies the sampled data; it is not a measurement of the board and does
+not establish SDRAM timing or signal integrity.
+
+A separate passive locality simulation of the unchanged trace-speed payload
+sampled SDRAM requests from the Linux supervisor-entry marker to the `Linux
+version` message. For hypothetical cold, direct-mapped caches with 16-byte
+lines and write allocation:
+
+| Cache | 4 KiB tag hits | 8 KiB tag hits | Sampled requests |
+| --- | ---: | ---: | ---: |
+| Instruction | 99.850% | 99.900% | 5,367,670 |
+| Data | 95.934% | 96.768% | 1,542,368 |
+
+These are tag-reuse measurements, not an implemented cache or a boot-speed
+prediction. The simulation bypasses the SD loader and SDRAM controller;
+it does not model cache-fill latency, invalidation, coherence, `FENCE.I` or
+MMIO. The 22 page-walk transactions are counted separately and excluded
+from the cache rates. This early-boot sample does not cover trace
+initialization or the rest of the boot. The counter and its focused tests are
+in `sim\zulu_cache_reuse_counter.sv` and `sim\zulu_cache_reuse_tb.sv`;
+`scripts\measure_linux_cache_wsl.sh` runs the full locality simulation with
+a Linux Verilator installation and refuses to overwrite its work directory.
+
+### Experimental faster SD loading
+
+The existing Linux ROM keeps SPI at approximately 397 kHz. An opt-in ROM
+initializes the card at that rate, then switches to approximately 1.92 MHz
+only after successful SDHC initialization. It prints
+`microSD: fast SPI enabled.` and uses the same `LINUX.BIN` or `BOOT.BIN`
+selection. The fast mode is disabled on reset.
+
+The theoretical transfer-only minimum for a 39,422,232-byte image is about
+13 minutes 15 seconds at 397 kHz versus 2 minutes 44 seconds at 1.92 MHz.
+Actual loading is slower due to commands, FAT32 processing and software
+overhead; Linux initialization after OpenSBI is not accelerated.
+
+Build the separate ROM and create a separate original-board project:
+
+```powershell
+make -C firmware linux_fast_firmware.hex
+vivado -mode batch -nojournal -nolog -source scripts\create_linux_project.tcl -tclargs fast
+```
+
+This creates `zulu_linux_fast.xpr` without replacing `zulu_linux.xpr`, its
+ROM, the current bitstream, or the Linux image. A new bitstream from the
+separate project is required; the fast ROM must not be used with an old
+bitstream, which does not implement its clock register. The script refuses
+to overwrite an existing fast project or its generated directories; open the
+existing `zulu_linux_fast.xpr` instead of rerunning project creation.
+
+One original-board run printed the fast-mode message and reached a Linux login
+prompt. This is a functional smoke test, not a measured SPI clock or electrical
+sign-off. The loader does not verify SD data-block CRCs or a payload checksum,
+so corruption may go undetected; the progress bar is not an integrity check.
+Validate the SD link and transferred data before relying on the faster
+setting. The existing SDRAM electrical and timing warnings above remain in
+force.
 
 ## Simulation
 
@@ -296,7 +889,9 @@ $env:PATH = 'C:\oss-cad-suite\bin;C:\oss-cad-suite\lib;C:\Users\tambe\xPacks\xpa
 .\scripts\test_linux_boot.ps1
 ```
 
-These tests cover original-board JA GPIO behavior and Rev 4 JA isolation,
+These tests cover serial progress and error output for Linux and fallback
+boot, automatic startup with original-board BTN floating or high,
+Rev 4 button reset, original-board JA GPIO behavior and Rev 4 JA isolation,
 delegated supervisor timer interrupts, CLINT, PLIC, UART,
 the SDRAM power-up delay and modeled timing and refresh at 50 MHz, a fragmented Linux
 test image, fallback, and invalid-image handling. The included SDRAM model is

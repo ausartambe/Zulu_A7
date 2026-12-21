@@ -8,10 +8,65 @@ typedef unsigned int u32;
 #define SPI_STATUS (*(volatile u32 *)0xf0000108u)
 #define SECTOR     ((volatile u8 *)0x00013000u)
 
+#ifdef FAST_SD_SPI
+#ifndef LINUX_BOOT
+#error FAST_SD_SPI requires LINUX_BOOT
+#endif
+#define SPI_FAST_MODE (*(volatile u32 *)0xf000010cu)
+#endif
+
+#ifdef LINUX_BOOT
+#define UART_DATA   (*(volatile u8  *)0xf0000200u)
+#define UART_STATUS (*(volatile u32 *)0xf0000204u)
+
+static void uart_wait(void) {
+    while (UART_STATUS & 2u) { }
+}
+
+static void uart_char(char value) {
+    uart_wait();
+    UART_DATA = (u8)value;
+}
+
+static void uart_text(const char *text) {
+    while (*text) uart_char(*text++);
+}
+
+static void progress(const char *name, u32 filled) {
+    u32 percent = filled * 5u;
+    uart_text("\rLoading ");
+    uart_text(name);
+    uart_text(" [");
+    for (u32 i = 0; i < 20; ++i) uart_char(i < filled ? '#' : ' ');
+    uart_text("] ");
+    uart_char(percent >= 100 ? '1' : ' ');
+    uart_char(percent >= 10 ? (char)('0' + (percent / 10u) % 10u) : ' ');
+    uart_char((char)('0' + percent % 10u));
+    uart_char('%');
+}
+#endif
+
 static u16 le16(volatile u8 *p) { return (u16)p[0] | ((u16)p[1] << 8); }
 static u32 le32(volatile u8 *p) { return (u32)p[0] | ((u32)p[1] << 8) | ((u32)p[2] << 16) | ((u32)p[3] << 24); }
 
-static void fail(u32 color) { GPIO = color; for (;;) { } }
+static void fail(u32 color) {
+    GPIO = color;
+#ifdef LINUX_BOOT
+    uart_text("\r\nBoot error ");
+    uart_char((char)('0' + color));
+    switch (color) {
+        case 1: uart_text(": SD CMD0 failed or application returned"); break;
+        case 2: uart_text(": SD CMD8 failed or file truncated"); break;
+        case 3: uart_text(": SD sector command failed"); break;
+        case 4: uart_text(": SDHC initialization failed"); break;
+        case 5: uart_text(": SPI or SD data timeout"); break;
+        case 6: uart_text(": invalid FAT32 volume or boot file"); break;
+    }
+    uart_text("\r\n");
+    uart_wait();
+#endif
+    for (;;) { }
+}
 
 static u8 spi(u8 value) {
     SPI_DATA = value;
@@ -121,7 +176,17 @@ void boot_main(void) {
     u32 cluster, file_cluster = 0, file_size = 0;
     u32 load_address = 0x00004000u, max_size = 0x7000u;
     int found;
+#ifdef LINUX_BOOT
+    uart_text("\r\nZulu boot: initializing microSD...\r\n");
+#endif
     sd_init();
+#ifdef FAST_SD_SPI
+    SPI_FAST_MODE = 1u;
+    uart_text("microSD: fast SPI enabled.\r\n");
+#endif
+#ifdef LINUX_BOOT
+    uart_text("Reading FAT32 volume...\r\n");
+#endif
     read_sector(0);
     if (le16(SECTOR + 510) != 0xaa55u) fail(6); /* green + blue: invalid boot sector or MBR */
     if (le16(SECTOR + 11) != 512u) {
@@ -150,6 +215,11 @@ void boot_main(void) {
                       volume_lba + reserved, &file_cluster, &file_size);
     if (!found || file_cluster < 2 || !file_size || file_size > max_size) fail(6);
 
+#ifdef LINUX_BOOT
+    const char *filename = load_address == 0x80000000u ? "LINUX.BIN" : "BOOT.BIN";
+    u32 displayed = 0;
+    progress(filename, displayed);
+#endif
     u32 loaded = 0;
     volatile u8 *destination = (volatile u8 *)load_address;
     cluster = file_cluster;
@@ -159,11 +229,24 @@ void boot_main(void) {
             read_sector(cluster_lba + sector);
             for (u32 byte = 0; byte != 512 && loaded < file_size; ++byte)
                 destination[loaded++] = SECTOR[byte];
+#ifdef LINUX_BOOT
+            u32 filled = (loaded * 20u) / file_size;
+            if (filled > displayed) {
+                displayed = filled;
+                progress(filename, displayed);
+            }
+#endif
         }
         if (loaded < file_size) cluster = next_cluster(cluster, volume_lba + reserved);
     }
     if (loaded != file_size) fail(2);
     GPIO = 0;
+#ifdef LINUX_BOOT
+    uart_text(load_address == 0x80000000u ?
+              "\r\nLoading complete; starting OpenSBI...\r\n" :
+              "\r\nLoading complete; starting BOOT.BIN...\r\n");
+    uart_wait();
+#endif
     __asm__ volatile ("fence.i" ::: "memory");
 #ifdef LINUX_BOOT
     if (load_address == 0x80000000u) {

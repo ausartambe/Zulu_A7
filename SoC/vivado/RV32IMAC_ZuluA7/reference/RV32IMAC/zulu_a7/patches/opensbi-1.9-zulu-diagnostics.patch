@@ -1,0 +1,22 @@
+--- a/lib/sbi/sbi_hart.c
++++ b/lib/sbi/sbi_hart.c
+@@ -798,6 +798,9 @@ sbi_hart_switch_mode(unsigned long arg0, unsigned long arg1,
+ 	unsigned long val;
+ #endif
+ 
++	if (next_mode == PRV_S && next_addr == 0x80400000)
++		sbi_printf("[diag] OpenSBI: preparing supervisor handoff\n");
++
+ 	switch (next_mode) {
+ 	case PRV_M:
+ 		break;
+@@ -849,6 +852,9 @@ sbi_hart_switch_mode(unsigned long arg0, unsigned long arg1,
+ 		}
+ 	}
+ 
++	if (next_mode == PRV_S && next_addr == 0x80400000)
++		sbi_printf("[diag] OpenSBI: executing mret\n");
++
+ 	register unsigned long a0 asm("a0") = arg0;
+ 	register unsigned long a1 asm("a1") = arg1;
+ 	__asm__ __volatile__("mret" : : "r"(a0), "r"(a1));

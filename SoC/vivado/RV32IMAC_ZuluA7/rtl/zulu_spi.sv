@@ -1,12 +1,13 @@
 `timescale 1ns / 1ps
 
 module zulu_spi #(
-    parameter integer HALF_PERIOD = 16
+    parameter integer HALF_PERIOD = 16,
+    parameter integer FAST_HALF_PERIOD = 13
 ) (
-    input  wire clk, reset, write_cs, write_data,
+    input  wire clk, reset, write_cs, write_data, write_fast_mode,
     input  wire [7:0] data_in,
     output logic [7:0] data_out,
-    output logic busy, sck, mosi, cs_n,
+    output logic busy, sck, mosi, cs_n, fast_mode,
     input  wire miso
 );
     logic [7:0] shift;
@@ -20,11 +21,13 @@ module zulu_spi #(
             sck <= 0;
             mosi <= 1;
             cs_n <= 1;
+            fast_mode <= 0;
             shift <= 0;
             bit_count <= 0;
             divider <= 0;
         end else begin
             if (write_cs && !busy) cs_n <= data_in[0];
+            if (write_fast_mode && !busy && cs_n) fast_mode <= data_in[0];
             if (write_data && !busy) begin
                 shift <= data_in;
                 mosi <= data_in[7];
@@ -33,7 +36,8 @@ module zulu_spi #(
                 busy <= 1;
             end
             if (busy) begin
-                if (divider == HALF_PERIOD - 1) begin
+                if ((!fast_mode && divider == HALF_PERIOD - 1) ||
+                    (fast_mode && divider == FAST_HALF_PERIOD - 1)) begin
                     divider <= 0;
                     if (!sck) begin
                         sck <= 1;

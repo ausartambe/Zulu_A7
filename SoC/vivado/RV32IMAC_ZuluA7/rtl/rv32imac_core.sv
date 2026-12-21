@@ -8,6 +8,8 @@ module rv32imac_core #(
     input  logic        reset,
     output logic        memory_valid,
     output logic        memory_write,
+    output logic        memory_execute,
+    output wire         instruction_cache_invalidate,
     output logic [31:0] memory_address,
     output logic [31:0] memory_write_data,
     output logic [3:0]  memory_write_strobe,
@@ -127,11 +129,15 @@ module rv32imac_core #(
         .response_valid(mmu_response_valid), .response_read_data(mmu_response_rdata),
         .response_page_fault(mmu_page_fault), .response_access_fault(mmu_access_fault),
         .physical_valid(memory_valid), .physical_write(memory_write),
+        .physical_execute(memory_execute),
         .physical_address(memory_address), .physical_write_data(memory_write_data),
         .physical_write_strobe(memory_write_strobe), .physical_ready(memory_ready),
         .physical_read_data(memory_read_data), .physical_error(memory_error)
     );
 
+    assign instruction_cache_invalidate = !reset && !debug_halted &&
+        state == EXECUTE && !instruction_compressed &&
+        opcode == 7'b0001111 && funct3 == 3'b001;
     assign debug_program_counter = pc;
     assign debug_register_data = debug_register_index == 0 ? 32'd0 :
                                  registers[debug_register_index];

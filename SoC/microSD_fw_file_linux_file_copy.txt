@@ -1,0 +1,85 @@
+what are the steps and command to copy the firmware to the micro sd card using powershell?
+
+
+#########################
+1. Insert the microSD card into your PC. In PowerShell, identify its drive letter and confirm it is **FAT32**:
+
+   ```powershell
+   Get-Volume | Format-Table DriveLetter, FileSystemLabel, FileSystem, Size
+   ```
+
+2. Replace `E:` below with the card’s actual drive letter, then run:
+
+   ```powershell
+   $drive = 'E:'
+   $source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\microSD_RGB_LED\firmware\blink_sd.bin'
+   $destination = "$drive\BOOT.BIN"
+
+   Copy-Item -LiteralPath $source -Destination $destination -ErrorAction Stop
+   Get-FileHash -LiteralPath $source, $destination -Algorithm SHA256 | Format-Table Path, Hash
+   ```
+
+   The two hashes should match. This replaces any existing `BOOT.BIN`.
+
+3. Eject the card in Windows, then insert it into X3 with the board powered off. The FPGA also needs the separate `bitstream`; resolve the previously noted JTAG safety concern before programming.
+
+
+#################################################################
+For linux bin file:
+
+Assuming validation has genuinely passed, the intended boot sequence is below. **A complete Linux boot has not yet been verified**, so these steps are an experimental first boot—not a guarantee it will reach login. The current project still lacks validated SDRAM I/O-delay constraints.
+
+### 1. Prepare the microSD card
+
+Use your 8 GB SDHC card, formatted **FAT32**, with a first MBR partition. Back up anything important on it first.
+
+Insert it into the PC and identify its drive letter in File Explorer. In PowerShell, replace `E` with that letter:
+
+```powershell
+$letter = 'D'
+Get-Volume -DriveLetter $letter | Format-List DriveLetter,FileSystem,Size,SizeRemaining
+```
+
+Confirm it is the correct card and says `FAT32`. Then copy the existing 50 MHz image:
+
+```powershell
+$source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_50mhz\fw_payload.bin'
+$destination = "$($letter):\LINUX.BIN"
+
+Copy-Item -LiteralPath $source -Destination $destination -ErrorAction Stop
+
+(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+(Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
+```
+
+The two hashes must match. This copy **overwrites an existing `LINUX.BIN`**. Safely eject the card and insert it into **X3** with the board powered off.
+
+### 2. Open the serial console
+
+1. Connect the board to the PC by USB and power it.
+2. In Windows **Device Manager → Ports**, identify the FTDI serial COM port.
+3. Open PuTTY, select **Serial**, enter that COM port, and configure **115200 baud, 8 data bits, no parity, 1 stop bit, no flow control**.
+
+### 3. Build and configure the FPGA
+
+1. Open `zulu_linux.xpr` in Vivado 2026.1.
+2. Select **Generate Bitstream** and let Vivado run synthesis and implementation. Use the newly generated bitstream, not an older bare-metal bitstream.
+3. Open **Hardware Manager → Open Target → Auto Connect**.
+4. Select the FPGA and choose **Program Device**. Select the newly generated:
+
+   `zulu_linux.runs\impl_1\zulu_a7_linux_top.bit`
+
+5. With PuTTY already open, press the board’s **BTN** to restart the loader.
+
+### 4. Wait for Linux
+
+The loader is **silent on the serial console while loading**. The image is about 39 MB and the slow SD interface requires **at least roughly 13 minutes**, potentially longer. If successful, OpenSBI and then Linux messages should appear.
+
+If a login prompt appears, enter `root`; the existing Buildroot target was configured with an empty root password.
+
+The FPGA configuration is volatile: after power loss, it must be programmed again. More details are in the `project README`.
+
+
+
+
+

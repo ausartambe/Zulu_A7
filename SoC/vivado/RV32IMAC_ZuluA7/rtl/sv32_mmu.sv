@@ -23,6 +23,7 @@ module sv32_mmu #(
     output logic        response_access_fault,
     output logic        physical_valid,
     output logic        physical_write,
+    output logic        physical_execute,
     output logic [31:0] physical_address,
     output logic [31:0] physical_write_data,
     output logic [3:0]  physical_write_strobe,
@@ -93,6 +94,7 @@ module sv32_mmu #(
         response_valid = state == COMPLETE;
         physical_valid = 1'b0;
         physical_write = 1'b0;
+        physical_execute = 1'b0;
         physical_address = 32'd0;
         physical_write_data = saved_wdata;
         physical_write_strobe = saved_wstrb;
@@ -100,6 +102,7 @@ module sv32_mmu #(
             ACCESS: begin
                 physical_valid = 1'b1;
                 physical_write = saved_write;
+                physical_execute = saved_execute;
                 physical_address = translated_address;
             end
             WALK_L1, WALK_L0: begin

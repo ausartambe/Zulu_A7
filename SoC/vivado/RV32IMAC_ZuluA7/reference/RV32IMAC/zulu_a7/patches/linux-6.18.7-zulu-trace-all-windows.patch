@@ -1,0 +1,12 @@
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -3207,7 +3207,8 @@
+ 		    !isdigit(p[3]) && p[3] != '-') {
+ 			unsigned int hash = trace_format_hash(p);
+ 
+-			return filter[hash >> 5] & (1U << (hash & 31));
++			if (!(filter[hash >> 5] & (1U << (hash & 31))))
++				return false;
+ 		}
+ 	}
+ 	return true;

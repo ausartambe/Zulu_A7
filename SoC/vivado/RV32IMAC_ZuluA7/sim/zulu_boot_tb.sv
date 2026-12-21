@@ -130,6 +130,9 @@ module zulu_boot_tb;
             force dut.soc.wb_adr = 32'hf0000108;
             #1;
             if (!dut.soc.wb_err || dut.soc.wb_ack) $fatal(1, "SPI status write was not rejected");
+            force dut.soc.wb_adr = 32'hf000010c;
+            #1;
+            if (!dut.soc.wb_err || dut.soc.wb_ack) $fatal(1, "Bare-metal SPI clock register was not rejected");
             force dut.soc.wb_adr = 32'hf0000104;
             force dut.soc.spi_busy = 1'b1;
             #1;
@@ -231,6 +234,7 @@ module sdhc_card (
             sector[3][41] = "I"; sector[3][42] = "N"; sector[3][43] = 8'h20;
             sector[3][58] = 4;
             if ($test$plusargs("invalid_linux")) linux_size = 32'h03e00001;
+            if ($test$plusargs("empty_linux")) linux_size = 0;
             sector[3][60] = linux_size & 255;
             sector[3][61] = (linux_size >> 8) & 255;
             sector[3][62] = (linux_size >> 16) & 255;
@@ -257,7 +261,7 @@ module sdhc_card (
             transmit_count = 0; transmit_byte = 0; transmit_bit = 0;
             command_count = command_count + 1;
             case (number)
-                0: queue_byte(8'h01);
+                0: queue_byte($test$plusargs("cmd0_fail") ? 8'hff : 8'h01);
                 8: begin queue_byte(8'h01); queue_byte(0); queue_byte(0); queue_byte(1); queue_byte(8'haa); end
                 55: begin application_command = 1; queue_byte(card_ready ? 0 : 1); end
                 41: begin if (application_command) card_ready = 1; application_command = 0; queue_byte(0); end
