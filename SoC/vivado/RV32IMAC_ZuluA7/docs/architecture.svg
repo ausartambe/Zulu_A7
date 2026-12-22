@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050" role="img" aria-labelledby="title description">
+  <title id="title">RV32IMAC Processor System</title>
+  <desc id="description">Zulu A7 Linux system. A multi-cycle RV32IMAC core with an Sv32 MMU is the only master on a 32-bit Wishbone bus. The bus connects a PLIC, a CLINT, a 16550-style UART, a microSD SPI controller, GPIO, a millisecond timer, the boot ROM, 64 KiB of block RAM, and a 64 MiB SDRAM through an optional 4 KiB instruction cache. The UART interrupts the core through the PLIC; the CLINT supplies machine timer and software interrupts. An MMCM makes the 50 MHz system clock and a 90 degree capture clock from the 12 MHz board clock.</desc>
+  <style>
+    .title { font: 700 30px Arial, sans-serif; fill: #17202a; }
+    .subtitle { font: 16px Arial, sans-serif; fill: #65717e; }
+    .head { font: 700 19px Arial, sans-serif; fill: #1d4250; }
+    .unit { font: 700 16px Arial, sans-serif; fill: #1d4250; }
+    .label { font: 16px Arial, sans-serif; fill: #253443; }
+    .minor { font: 14px Arial, sans-serif; fill: #65717e; }
+    .mid { text-anchor: middle; }
+    .top-boundary { fill: #fffdf8; stroke: #d9b36a; stroke-width: 1.5; stroke-dasharray: 12 7; }
+    .boundary { fill: #f8fbff; stroke: #8aa4c8; stroke-width: 1.5; stroke-dasharray: 9 6; }
+    .implemented { fill: #e4f4ef; stroke: #4d9d88; stroke-width: 1.5; }
+    .controller { fill: #eeecff; stroke: #8276d7; stroke-width: 1.5; }
+    .inner { fill: #ffffff; stroke: #8276d7; stroke-width: 1; }
+    .peripheral { fill: #fff0ea; stroke: #cf7960; stroke-width: 1.5; }
+    .external { fill: #f4f2ed; stroke: #9a9386; stroke-width: 1.5; }
+    .optional { fill: #e4f4ef; stroke: #4d9d88; stroke-width: 1.5; stroke-dasharray: 7 5; }
+    .flow { stroke: #7d8385; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .both { stroke: #7d8385; stroke-width: 1.5; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+    .irq { stroke: #8276d7; stroke-width: 1.5; fill: none; marker-end: url(#irqarrow); }
+    .bus { stroke: #b9bfbe; stroke-width: 4; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8385"/></marker>
+    <marker id="irqarrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8276d7"/></marker>
+  </defs>
+  <rect width="1200" height="1050" fill="#ffffff"/>
+  <text x="40" y="56" class="title">RV32IMAC Processor System</text>
+  <text x="40" y="84" class="subtitle">Zulu A7 (XC7A35T) soft processor, Linux build</text>
+
+  <!-- FPGA and SoC boundaries -->
+  <rect x="25" y="110" width="1150" height="710" rx="16" class="top-boundary"/>
+  <text x="45" y="140" class="head">zulu_a7_linux_top</text>
+  <rect x="40" y="220" width="1105" height="580" rx="14" class="boundary"/>
+  <text x="60" y="250" class="head">zulu_soc</text>
+
+  <!-- Clock and reset -->
+  <rect x="510" y="30" width="180" height="48" rx="8" class="external"/>
+  <text x="600" y="60" class="head mid">12 MHz clock</text>
+  <path d="M600 78 L600 130" class="flow"/>
+  <rect x="410" y="130" width="380" height="64" rx="8" class="controller"/>
+  <text x="600" y="156" class="head mid">Clock and reset (MMCM)</text>
+  <text x="600" y="180" class="label mid">50 MHz system + 90&#176; read-capture clock</text>
+  <path d="M600 194 L600 220" class="flow"/>
+  <path d="M790 162 L1160 162 L1160 900 L1135 900" class="flow"/>
+  <text x="975" y="153" class="minor mid">SDRAM clock, 50 MHz (ODDR)</text>
+
+  <!-- Core -->
+  <rect x="330" y="260" width="540" height="185" rx="8" class="controller"/>
+  <text x="600" y="291" class="head mid">RV32IMAC Core</text>
+  <text x="600" y="316" class="label mid">Multi-cycle, single hart, atomics (LR/SC, AMO)</text>
+  <rect x="345" y="345" width="120" height="75" rx="6" class="inner"/><text x="405" y="378" class="unit mid">RV32C</text><text x="405" y="401" class="minor mid">decoder</text>
+  <rect x="475" y="345" width="120" height="75" rx="6" class="inner"/><text x="535" y="378" class="unit mid">MUL / DIV</text><text x="535" y="401" class="minor mid">unit</text>
+  <rect x="605" y="345" width="120" height="75" rx="6" class="inner"/><text x="665" y="378" class="unit mid">CSRs, traps</text><text x="665" y="401" class="minor mid">M / S / U modes</text>
+  <rect x="735" y="345" width="120" height="75" rx="6" class="inner"/><text x="795" y="378" class="unit mid">Sv32 MMU</text><text x="795" y="401" class="minor mid">8-entry TLB</text>
+
+  <!-- Interrupt controllers -->
+  <rect x="80" y="300" width="160" height="90" rx="8" class="controller"/>
+  <text x="160" y="328" class="head mid">PLIC</text><text x="160" y="352" class="label mid">1 source (UART)</text><text x="160" y="375" class="minor mid">0x0C000000</text>
+  <rect x="960" y="300" width="160" height="90" rx="8" class="controller"/>
+  <text x="1040" y="328" class="head mid">CLINT</text><text x="1040" y="352" class="label mid">1 MHz mtime</text><text x="1040" y="375" class="minor mid">0x02000000</text>
+  <path d="M240 345 L330 345" class="irq"/><text x="285" y="336" class="minor mid">M/S ext.</text>
+  <path d="M960 345 L870 345" class="irq"/><text x="915" y="336" class="minor mid">M timer</text><text x="915" y="364" class="minor mid">M software</text>
+
+  <!-- Bus -->
+  <path d="M100 510 L1100 510" class="bus"/>
+  <text x="620" y="494" class="label">Wishbone bus (32-bit, one master)</text>
+  <path d="M600 445 L600 508" class="flow"/>
+  <path d="M160 510 L160 390" class="flow"/><path d="M1040 510 L1040 390" class="flow"/>
+
+  <!-- Bus slaves -->
+  <path d="M140 510 L140 560" class="flow"/><path d="M295 510 L295 560" class="flow"/><path d="M450 510 L450 560" class="flow"/><path d="M605 510 L605 560" class="flow"/><path d="M760 510 L760 560" class="flow"/><path d="M915 510 L915 560" class="flow"/><path d="M1070 510 L1070 560" class="flow"/>
+  <rect x="80" y="560" width="120" height="90" rx="8" class="peripheral"/><text x="140" y="588" class="head mid">UART</text><text x="140" y="612" class="label mid">16550-style</text><text x="140" y="635" class="minor mid">0x10000000</text>
+  <rect x="235" y="560" width="120" height="90" rx="8" class="peripheral"/><text x="295" y="588" class="head mid">SD Card</text><text x="295" y="612" class="label mid">SPI ctrl</text><text x="295" y="635" class="minor mid">0xF0000100</text>
+  <rect x="390" y="560" width="120" height="90" rx="8" class="peripheral"/><text x="450" y="588" class="head mid">GPIO</text><text x="450" y="612" class="label mid">RGB + 34 I/O</text><text x="450" y="635" class="minor mid">0xF0000000</text>
+  <rect x="545" y="560" width="120" height="90" rx="8" class="peripheral"/><text x="605" y="588" class="head mid">Timer</text><text x="605" y="612" class="label mid">ms counter</text><text x="605" y="635" class="minor mid">0xF0000020</text>
+  <rect x="700" y="560" width="120" height="90" rx="8" class="implemented"/><text x="760" y="588" class="head mid">Boot ROM</text><text x="760" y="612" class="label mid">16 KiB</text><text x="760" y="635" class="minor mid">0x00000000</text>
+  <rect x="855" y="560" width="120" height="90" rx="8" class="implemented"/><text x="915" y="588" class="head mid">Block RAM</text><text x="915" y="612" class="label mid">64 KiB</text><text x="915" y="635" class="minor mid">0x00004000</text>
+  <rect x="1010" y="560" width="120" height="90" rx="8" class="optional"/><text x="1070" y="588" class="head mid">I-cache</text><text x="1070" y="612" class="label mid">4 KiB</text><text x="1070" y="635" class="minor mid">optional</text>
+  <path d="M1070 650 L1070 695" class="flow"/>
+  <rect x="1010" y="695" width="120" height="90" rx="8" class="peripheral"/><text x="1070" y="723" class="head mid">SDRAM</text><text x="1070" y="747" class="label mid">controller</text><text x="1070" y="770" class="minor mid">0x80000000</text>
+
+  <!-- UART interrupt to PLIC -->
+  <path d="M80 605 L60 605 L60 345 L80 345" class="irq"/>
+  <text x="67" y="450" class="minor">UART IRQ</text>
+
+  <!-- Board devices, outside the FPGA -->
+  <path d="M140 650 L140 850" class="both"/><path d="M295 650 L295 850" class="both"/><path d="M450 650 L450 850" class="both"/><path d="M1070 785 L1070 850" class="both"/>
+  <rect x="75" y="850" width="130" height="100" rx="8" class="external"/><text x="140" y="880" class="head mid">FT2232H</text><text x="140" y="906" class="label mid">USB serial</text><text x="140" y="930" class="minor mid">115200 baud</text>
+  <rect x="230" y="850" width="130" height="100" rx="8" class="external"/><text x="295" y="880" class="head mid">microSD X3</text><text x="295" y="906" class="label mid">LINUX.BIN</text><text x="295" y="930" class="minor mid">or BOOT.BIN</text>
+  <rect x="385" y="850" width="130" height="100" rx="8" class="external"/><text x="450" y="880" class="head mid">Board I/O</text><text x="450" y="906" class="label mid">LD0, CHAN</text><text x="450" y="930" class="minor mid">JA7-JA10 *</text>
+  <rect x="1005" y="850" width="130" height="100" rx="8" class="external"/><text x="1070" y="880" class="head mid">SDRAM</text><text x="1070" y="906" class="label mid">64 MiB, x16</text><text x="1070" y="930" class="minor mid">AS4C32M16SB</text>
+
+  <!-- Legend and notes -->
+  <path d="M560 868 L600 868" class="flow"/><text x="612" y="873" class="minor">Bus request / signal</text>
+  <path d="M560 896 L600 896" class="irq"/><text x="612" y="901" class="minor">Interrupt</text>
+  <rect x="780" y="858" width="20" height="20" class="implemented"/><text x="812" y="873" class="minor">Memory</text>
+  <rect x="780" y="886" width="20" height="20" class="optional"/><text x="812" y="901" class="minor">Optional block</text>
+  <text x="40" y="985" class="minor">I-cache: SDRAM instruction fetches only; data and page-table walks bypass it. Enabled only in the experimental I-cache builds.</text>
+  <text x="40" y="1007" class="minor">* JA7-JA10 on the original board only; the Rev 4 build has no JA header. The core's debug port is not connected.</text>
+</svg>

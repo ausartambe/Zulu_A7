@@ -9,6 +9,8 @@ generated build outputs are not copied. Some reference platform files have
 local corrections and device-tree updates; the active SDRAM controller is
 `rtl\zulu_sdram_controller.sv`.
 
+![RV32IMAC processor system block diagram](docs/architecture.svg)
+
 ## Status and important limits
 
 Select the project for the actual board:
