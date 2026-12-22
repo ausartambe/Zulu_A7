@@ -28,7 +28,8 @@ Both connect SDRAM, CLINT, PLIC, an 8-N-1 16550-style
 UART and a Linux-first bootloader. Basic components and boot selection have
 been simulated. On the original HDI board, the rootfs-limit diagnostic image
 has booted to a root shell once; the reported boot time was about 52 minutes.
-A complete boot on the Rev 4 board has not been verified. This observation is
+Later diagnostic images have also reached the login prompt on that board.
+A complete boot on the Rev 4 board has not been verified. These runs are
 not SDRAM electrical or timing sign-off for either board.
 
 Earlier versions of both Linux projects synthesized in Vivado 2026.1 and passed the I/O-standard and
@@ -36,8 +37,10 @@ unconstrained-pin DRC checks. Their 80 shared FPGA pin assignments were
 checked against the released Rev 4 PCB; the original JA assignments are
 preserved. These are synthesis and pin checks, not routed timing sign-off.
 
-**Neither Linux project is hardware-ready. Do not program either design yet.**
-Before programming, validate each board's SDRAM signal integrity and establish complete
+**Neither Linux project is signed off for general hardware use.** The original
+board has been run for bench bring-up only, with the SDRAM undershoot risk
+described below still open. The Rev 4 build has not been verified on hardware.
+Before any use beyond bench bring-up, validate each board's SDRAM signal integrity and establish complete
 input/output timing constraints for the forwarded SDRAM clock, command, write,
 and read paths. The XDCs have pin locations and drive settings but no
 board-specific SDRAM I/O delay constraints for either board. Simulation and internal FPGA
@@ -88,11 +91,13 @@ Adding hypothetical ideal 22-ohm resistors at the SDRAM pins in the
 and all modeled ball-side budgets passed. The target board is unmodified, and
 physical rework is not planned. This read-only model does not verify a
 practical rework, the write path, or timing with actual resistor placement.
-Do not use the Linux SDRAM design on hardware until the electrical and
-timing behavior is validated.
+Treat the Linux SDRAM design as bench-only until the electrical and timing
+behavior is validated by measurement.
 
-The original board has reached OpenSBI with the existing slow loader, but a
-complete Linux boot and the faster SPI mode have not been verified on hardware.
+The original board has booted Linux to a login prompt in several runs,
+including one with the faster SPI mode. These are functional smoke tests: they
+do not establish SDRAM signal-integrity or timing margin, SPI signal quality,
+or long-term reliability. No complete boot has been verified on the Rev 4 board.
 LD0's green and blue channels may be dim or dark because of their forward-voltage headroom;
 that is a board electrical limitation, not a software timing problem. The
 boards' power/startup caveats also apply. Check the rails on a first board.
