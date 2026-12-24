@@ -1,0 +1,392 @@
+{
+ "verdict": "PASS",
+ "failed": [],
+ "quick": false,
+ "design": {
+  "xf": 0.8,
+  "yc": 11.6,
+  "moves": {},
+  "note": "plan B: socket south, VU trunk on L3, USB5V0 kept north"
+ },
+ "counts": {
+  "lasers": 1314,
+  "lasers_base": 1296,
+  "vias": {
+   "through": 309,
+   "laser L5-Bot": 342,
+   "laser L4-L5": 327,
+   "buried L3-L4": 402,
+   "laser Top-L2": 340,
+   "laser L2-L3": 305
+  },
+  "vias_base": {
+   "through": 324,
+   "laser L5-Bot": 328,
+   "laser L4-L5": 312,
+   "buried L3-L4": 387,
+   "laser Top-L2": 349,
+   "laser L2-L3": 307
+  },
+  "tracks": 5522,
+  "vias_total": 2025,
+  "added_mm": 197.54,
+  "off45": 0,
+  "length_change_mm": {
+   "GND": 1.48,
+   "LD4_A": 0.32,
+   "PWR_CHRG": 2.75,
+   "SD-CLK": 2.84,
+   "SD-CMD": 2.47,
+   "SD-DAT0": 1.02,
+   "SD-DAT1": 3.15,
+   "SD-DAT2": 4.77,
+   "SD-DAT3": 1.7,
+   "TDI": 4.03,
+   "USB5V0": -16.52,
+   "VU": -4.01
+  }
+ },
+ "power": {
+  "VU": {
+   "U8-24 > U8-5": [
+    10.0259,
+    8.8783
+   ],
+   "U8-24 > U8-18": [
+    14.2409,
+    10.399
+   ],
+   "U8-24 > U8-11": [
+    17.9554,
+    11.0003
+   ],
+   "U8-24 > U7-1": [
+    19.2561,
+    17.6644
+   ],
+   "U8-24 > X2-22": [
+    131.5201,
+    131.2505
+   ],
+   "U8-24 > L8-2": [
+    1.1989,
+    1.2286
+   ],
+   "U8-24 > C147-2": [
+    2.7199,
+    2.7498
+   ],
+   "U8-24 > C78-2": [
+    3.4485,
+    3.4784
+   ],
+   "U8-5 > C167-2": [
+    0.9492,
+    0.9319
+   ],
+   "U8-18 > C160-2": [
+    22.4942,
+    7.8971
+   ],
+   "U8-11 > C148-2": [
+    6.5095,
+    6.4539
+   ],
+   "U7-1 > C149-2": [
+    0.9272,
+    0.9272
+   ],
+   "U8-5 > C149-2": [
+    11.7195,
+    11.4706
+   ]
+  },
+  "USB5V0": {
+   "X1-1 > U8-25": [
+    106.9626,
+    98.1747
+   ],
+   "U8-25 > C150-2": [
+    9.1069,
+    7.2085
+   ]
+  },
+  "VBATT": {
+   "X4-1 > U8-23": [
+    61.9085,
+    61.9085
+   ],
+   "U8-23 > C151-2": [
+    1.8561,
+    1.8561
+   ]
+  }
+ },
+ "checks": {
+  "inputs": {
+   "status": "PASS",
+   "summary": "base e4079fd8 (board 5884f3b7); plan -161 tracks -84 vias +91 tracks +102 vias; X3 Molex XF 0.800 YC 11.600",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "5 removed tracks exist more than once on the board: tools/emit_copper.py counts every match, so its remove list needs one line per object and Kill.Count = objects"
+   ]
+  },
+  "drc": {
+   "status": "PASS",
+   "summary": "violations 33, base 33, new 0",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "route_check": {
+   "status": "PASS",
+   "summary": "violations: 0 | open connections after the plan: 0 on 0 nets | PASS",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "widths": {
+   "status": "PASS",
+   "summary": "new tracks off the board's Width rules: 0 of 91",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "edge": {
+   "status": "PASS",
+   "summary": "new copper to the outline: nearest 0.512 TDI Top Layer w0.076 (0.550,20.400)-(0.550,6.950)",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "conn": {
+   "status": "PASS",
+   "summary": "open connections 0 on 0 nets; islands without a pad: 0 objects",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "dead": {
+   "status": "PASS",
+   "summary": "dangling copper on the 13 nets of the job: 0 objects (whole base, duplicates collapsed: 6)",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "via_types": {
+   "status": "PASS",
+   "summary": "new vias {'laser Top-L2': 18, 'laser L2-L3': 17, 'buried L3-L4': 28, 'laser L4-L5': 20, 'laser L5-Bot': 19}",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "through_smd": {
+   "status": "PASS",
+   "summary": "through-via lands over SMD pads: 0 (base 0); lasers in pads: 24 new of 151",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "holes": {
+   "status": "PASS",
+   "summary": "nearest hole to a new hole 0.2405 SD-DAT2 via 16.700,16.350 L3->L4- 0.27/0.15 | FPGA-TCK via 16.400,16.100 L4->L5- 0.30/0.15",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "webs": {
+   "status": "PASS",
+   "summary": "mask webs under 0.11: 26 (base 26); limit 0.10",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "silk": {
+   "status": "PASS",
+   "summary": "ink under 0.254: to copper 0 (base 0), to openings 20 (base 20)",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "planes": {
+   "status": "PASS",
+   "summary": "L2-GND main 1413.1 -> 1417.7 mm2, islands 4 -> 4; L5-VCC3V3 main 1385.2 -> 1388.3 mm2, islands 3 -> 3",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "relief": {
+   "status": "PASS",
+   "summary": "thermal spokes of 14 through-hole plane pads; fewest 3",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "voids": {
+   "status": "PASS",
+   "summary": "new signal track over voids of its reference plane: 0.06 mm in all",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "usb": {
+   "status": "PASS",
+   "summary": "new L2 voids beside the USB pair: 0 (base 2)",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "nets": {
+   "status": "PASS",
+   "summary": "touched: GND, LD4_A, PWR_CHRG, SD-CLK, SD-CMD, SD-DAT0, SD-DAT1, SD-DAT2, SD-DAT3, TDI, USB5V0, VCC3V3, VU",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "margins": {
+   "status": "PASS",
+   "summary": "new copper under 0.10 from foreign copper: 0",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "octilinear": {
+   "status": "PASS",
+   "summary": "new tracks 91, off-45 0, joints sharper than 90 degrees 0",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "counts": {
+   "status": "PASS",
+   "summary": "lasers 1314 (base 1296) -> mark_microvias --expect 1314; tracks 5592 -> 5522; vias 2007 -> 2025; new track 197.5 mm, off-45 0",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "vias by type: buried L3-L4 387 -> 402, laser L2-L3 307 -> 305, laser L4-L5 312 -> 327, laser L5-Bot 328 -> 342, laser Top-L2 349 -> 340, through 324 -> 309",
+    "length change (mm): GND +1.48, LD4_A +0.32, PWR_CHRG +2.75, SD-CLK +2.84, SD-CMD +2.47, SD-DAT0 +1.02, SD-DAT1 +3.15, SD-DAT2 +4.77, SD-DAT3 +1.70, TDI +4.03, USB5V0 -16.52, VU -4.01"
+   ]
+  },
+  "placement": {
+   "status": "PASS",
+   "summary": "XF 0.800 YC 11.600, moved nothing; ejected card 5.40, locked 2.00, pushed 1.10 mm past the edge",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "molex_ko": {
+   "status": "PASS",
+   "summary": "Top objects inside or under 0.09 from a prohibition area: 0; nearest allowed copper 0.097 VU Top Layer w0.400 (9.200,5.750)-(10.900,5.750)",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "mating": {
+   "status": "PASS",
+   "summary": "X3 MOLEX-503398-1892 (mating.proposed.json): Top side, mouth west, face -0.8 mm from the west edge, ejected card end 5.4 mm past it",
+   "problems": [],
+   "warnings": [],
+   "info": []
+  },
+  "bodies": {
+   "status": "PASS",
+   "summary": "X3 nominal body [0.8, 5.05, 14.85, 18.15] nearest [(2.025, 'BTN'), (3.1, 'C158'), (5.53, 'R135')]",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "X3 maximum body [0.65, 4.85, 15.0, 18.35] nearest [(1.875, 'BTN'), (2.95, 'C158'), (5.38, 'R135')]",
+    "JP3 / JP4 lands to X3 pads: nearest (1.808, 'X3-G2 / JP4-1')",
+    "a 2.54 mm header housing on the Top at JP3 / JP4 (DNS) would stand 1.380 from the maximum body (3M on the base: 0.030)",
+    "card path WEST y 6.93..17.93 free"
+   ]
+  },
+  "gnd_ties": {
+   "status": "PASS",
+   "summary": "X3 ground pads, X3-4 and moved capacitors",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "X3-G1 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (1.650,5.350) laser Top-L2",
+    "X3-G2 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (1.900,18.000) laser Top-L2",
+    "X3-G3 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (12.500,5.120) laser Top-L2",
+    "X3-G4 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (12.500,18.080) laser Top-L2",
+    "X3-6  1 own ties to L2, 1 in the pad; nearest 0.000 mm at (2.200,14.720) laser Top-L2",
+    "X3-B  1 own ties to L2, 1 in the pad; nearest 0.000 mm at (14.665,7.430) laser Top-L2",
+    "X3-4  1 ties to L5, nearest 0.000 mm"
+   ]
+  },
+  "power": {
+   "status": "PASS",
+   "summary": "worst change +2.5 % (U8-24 > L8-2), limit +20 %",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "VU     U8-24 > U8-5       10.026 ->    8.878 mOhm (-11.4 %) | main path 9.07 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (9.275,11.500)-(9.275,11.700)); base 7.19 mm, narrowest 0.400",
+    "VU     U8-24 > U8-18      14.241 ->   10.399 mOhm (-27.0 %) | main path 8.56 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (5.650,9.025)-(6.050,8.625)); base 9.89 mm, narrowest 0.400",
+    "VU     U8-24 > U8-11      17.955 ->   11.000 mOhm (-38.7 %) | main path 9.41 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (11.775,9.300)-(11.925,9.300)); base 13.34 mm, narrowest 0.400",
+    "VU     U8-24 > U7-1       19.256 ->   17.664 mOhm (-8.3 %) | main path 17.00 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (7.950,18.297)-(7.950,19.100)); base 15.09 mm, narrowest 0.400",
+    "VU     U8-24 > X2-22     131.520 ->  131.251 mOhm (-0.2 %) | main path 63.88 mm, 4 via sites, narrowest 0.200 (VU Top Layer w0.200 (55.525,2.950)-(56.750,1.725)); base 63.25 mm, narrowest 0.200",
+    "VU     U8-24 > L8-2        1.199 ->    1.229 mOhm (+2.5 %) | main path 2.34 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (5.350,8.300)-(6.425,8.300)); base 2.34 mm, narrowest 0.400",
+    "VU     U8-24 > C147-2      2.720 ->    2.750 mOhm (+1.1 %) | main path 4.41 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (3.000,8.425)-(3.550,8.425)); base 4.41 mm, narrowest 0.400",
+    "VU     U8-24 > C78-2       3.448 ->    3.478 mOhm (+0.9 %) | main path 6.14 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (1.750,8.425)-(2.200,8.425)); base 6.14 mm, narrowest 0.400",
+    "USB5V0 X1-1 > U8-25      106.963 ->   98.175 mOhm (-8.2 %) | main path 50.52 mm, 2 via sites, narrowest 0.200 (USB5V0 Top Layer w0.200 (4.500,19.100)-(13.175,19.075)); base 45.01 mm, narrowest 0.200",
+    "VBATT  X4-1 > U8-23       61.909 ->   61.909 mOhm (+0.0 %) | main path 32.09 mm, 3 via sites, narrowest 0.200 (VBATT Bottom Layer w0.200 (16.675,2.975)-(16.675,4.975)); base 32.09 mm, narrowest 0.200"
+   ]
+  },
+  "pin_caps": {
+   "status": "PASS",
+   "summary": "worst change +1.1 % (U8-24 > C147-2), limit +20 %",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "VU     VIN1 U8-5 > C167-2       0.949 ->    0.932 mOhm (-1.8 %) | main path 1.08 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (9.275,11.500)-(9.300,11.475)); base 1.08 mm, narrowest 0.400",
+    "VU     VIN2 U8-18 > C160-2     22.494 ->    7.897 mOhm (-64.9 %) | main path 2.71 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (9.150,5.650)-(9.200,5.750)); base 11.59 mm, narrowest 0.400",
+    "VU     VIN3 U8-11 > C148-2      6.510 ->    6.454 mOhm (-0.9 %) | main path 3.40 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (11.775,9.300)-(11.925,9.300)); base 3.40 mm, narrowest 0.400",
+    "VU     VOUT U8-24 > C147-2      2.720 ->    2.750 mOhm (+1.1 %) | main path 4.41 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (3.000,8.425)-(3.550,8.425)); base 4.41 mm, narrowest 0.400",
+    "VU     U7 VIN U7-1 > C149-2       0.927 ->    0.927 mOhm (-0.0 %) | main path 1.55 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (7.300,18.950)-(7.725,18.950)); base 1.55 mm, narrowest 0.400",
+    "USB5V0 VBUS U8-25 > C150-2      9.107 ->    7.209 mOhm (-20.8 %) | main path 2.65 mm, 2 via sites, narrowest 1.100 (USB5V0 L3-SIG w1.100 (5.900,7.650)-(6.930,8.680)); base 3.76 mm, narrowest 0.400",
+    "VBATT  BAT U8-23 > C151-2      1.856 ->    1.856 mOhm (+0.0 %) | main path 2.00 mm, 0 via sites, narrowest 0.400 (VBATT Bottom Layer w0.400 (6.400,6.850)-(6.400,6.875)); base 2.00 mm, narrowest 0.400",
+    "VU     VIN1 to C149 U8-5 > C149-2 11.719 -> 11.471 mOhm (not judged: C149 is the capacitor of U7)"
+   ]
+  },
+  "power_geom": {
+   "status": "PASS",
+   "summary": "new VU tracks under 0.40: 0; new VU layer changes: 6",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "VU layer change at (5.325,9.425) Bo/L3/L4: 2 more within 2 mm",
+    "VU layer change at (5.600,9.100) Bo/L3/L4: 2 more within 2 mm",
+    "VU layer change at (6.850,10.400) Bo/L3/L4: 2 more within 2 mm",
+    "VU layer change at (8.550,11.610) Bo/L3/L4: 2 more within 2 mm",
+    "VU layer change at (8.550,12.100) Bo/L3/L4: 2 more within 2 mm",
+    "VU layer change at (9.000,11.830) Bo/L3/L4: 2 more within 2 mm"
+   ]
+  },
+  "broadside": {
+   "status": "PASS",
+   "summary": "overlap length 0.66 mm (WARN above 1.00)",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "VU 0.48 mm broadside PWR_FB3 on L4-SIG: VU L3-SIG w1.100 (9.400,9.350)-(12.000,9.350)",
+    "VU 0.18 mm broadside PWR_FB2 on L4-SIG: VU L3-SIG w1.100 (9.400,9.885)-(9.400,7.450)"
+   ]
+  },
+  "sd_lengths": {
+   "status": "PASS",
+   "summary": "longest 68.1 mm (457 ps at 6.7 ps/mm), spread 17.8 mm = 119 ps",
+   "problems": [],
+   "warnings": [],
+   "info": [
+    "SD-CLK  U1-U8  -> X3-5   47.72 ->  50.34 mm (+2.62), 10 -> 10 via sites, net copper 47.07 -> 49.91; branches none (base none)",
+    "SD-CMD  U1-U7  -> X3-3   66.74 ->  68.14 mm (+1.40), 12 -> 10 via sites, net copper 70.57 -> 73.04; branches 5.81 to R35-1 (base 4.96 to R35-1)",
+    "SD-DAT0 U1-C15 -> X3-7   61.36 ->  64.55 mm (+3.20), 12 -> 14 via sites, net copper 66.83 -> 67.85; branches 4.16 to R34-1 (base 4.16 to R34-1, 2.37 to (23.85,18.40))",
+    "SD-DAT1 U1-B15 -> X3-8   49.95 ->  52.89 mm (+2.94), 7 -> 8 via sites, net copper 51.63 -> 54.79; branches 2.53 to R34-2 (base 2.53 to R34-2)",
+    "SD-DAT2 U1-L3  -> X3-1   45.98 ->  53.03 mm (+7.05), 12 -> 10 via sites, net copper 47.83 -> 52.59; branches none (base 2.94 to R34-3)",
+    "SD-DAT3 U1-A16 -> X3-2   50.89 ->  55.47 mm (+4.58), 3 -> 4 via sites, net copper 54.09 -> 55.79; branches 1.14 to R34-4 (base 4.17 to R34-4)"
+   ]
+  }
+ }
+}

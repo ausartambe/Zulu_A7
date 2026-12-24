@@ -1,0 +1,81 @@
+HARNESS A: PASS  (0 FAIL, 2 WARN, 28 PASS)
+PASS inputs      base e4079fd8 (board 5884f3b7); plan -209 tracks -67 vias +100 tracks +75 vias; X3 Molex XF 0.800 YC 12.900
+            5 removed tracks exist more than once on the board: tools/emit_copper.py counts every match, so its remove list needs one line per object and Kill.Count = objects
+PASS drc         violations 33, base 33, new 0
+PASS route_check violations: 0 | open connections after the plan: 0 on 0 nets | PASS
+PASS widths      new tracks off the board's Width rules: 0 of 100
+PASS edge        new copper to the outline: nearest 1.062 TDI Top Layer w0.076 (1.100,20.300)-(1.100,9.600)
+PASS conn        open connections 0 on 0 nets; islands without a pad: 0 objects
+PASS dead        dangling copper on the 14 nets of the job: 0 objects (whole base, duplicates collapsed: 6)
+PASS via_types   new vias {'laser Top-L2': 16, 'laser L2-L3': 14, 'buried L3-L4': 18, 'laser L4-L5': 12, 'laser L5-Bot': 12, 'through': 3}
+PASS through_smd through-via lands over SMD pads: 0 (base 0); lasers in pads: 26 new of 154
+PASS holes       nearest hole to a new hole 0.2772 LD4_A via 11.900,14.600 L3->L4- 0.27/0.15 | SD-DAT2 via 11.500,14.750 L3->L4- 0.27/0.15
+PASS webs        mask webs under 0.11: 26 (base 26); limit 0.10
+PASS silk        ink under 0.254: to copper 0 (base 0), to openings 20 (base 20)
+PASS planes      L2-GND main 1413.1 -> 1416.8 mm2, islands 4 -> 4; L5-VCC3V3 main 1385.2 -> 1386.8 mm2, islands 3 -> 3
+PASS relief      thermal spokes of 14 through-hole plane pads; fewest 3
+PASS voids       new signal track over voids of its reference plane: 0.63 mm in all
+PASS usb         new L2 voids beside the USB pair: 0 (base 2)
+PASS nets        touched: GND, LD4_A, PWR_CHRG, SD-CLK, SD-CMD, SD-DAT0, SD-DAT1, SD-DAT2, SD-DAT3, TCK, TDI, USB5V0, VCC3V3, VU
+PASS margins     new copper under 0.10 from foreign copper: 0
+PASS octilinear  new tracks 100, off-45 0, joints sharper than 90 degrees 0
+PASS counts      lasers 1304 (base 1296) -> mark_microvias --expect 1304; tracks 5592 -> 5483; vias 2007 -> 2015; new track 209.9 mm, off-45 0
+            vias by type: buried L3-L4 387 -> 396, laser L2-L3 307 -> 303, laser L4-L5 312 -> 321, laser L5-Bot 328 -> 337, laser Top-L2 349 -> 343, through 324 -> 315
+            length change (mm): GND +0.43, LD4_A +1.10, PWR_CHRG +6.55, SD-CLK +6.21, SD-CMD -5.61, SD-DAT0 +1.48, SD-DAT1 +3.09, SD-DAT2 +6.63, SD-DAT3 +5.93, TCK +0.11, TDI +1.25, USB5V0 -26.11, VCC3V3 -0.96, VU +0.25
+PASS placement   XF 0.800 YC 12.900, moved ['R35']; ejected card 5.40, locked 2.00, pushed 1.10 mm past the edge
+PASS molex_ko    Top objects inside or under 0.09 from a prohibition area: 0; nearest allowed copper 0.095 USB5V0 Top Layer w0.400 (15.100,7.370)-(12.100,7.370)
+PASS mating      X3 MOLEX-503398-1892 (mating.proposed.json): Top side, mouth west, face -0.8 mm from the west edge, ejected card end 5.4 mm past it
+PASS bodies      X3 nominal body [0.8, 6.35, 14.85, 19.45] nearest [(2.025, 'BTN'), (3.1, 'C158'), (5.53, 'R135')]
+            X3 maximum body [0.65, 6.15, 15.0, 19.65] nearest [(1.875, 'BTN'), (2.95, 'C158'), (5.38, 'R135')]
+            JP3 / JP4 lands to X3 pads: nearest (0.508, 'X3-G2 / JP4-1')
+            a 2.54 mm header housing on the Top at JP3 / JP4 (DNS) would stand 0.080 from the maximum body (3M on the base: 0.030)
+            card path WEST y 8.23..19.23 free
+            R35 nearest [(0.3899, 'U3'), (1.075, 'L1'), (2.4832, 'R107')]
+PASS gnd_ties    X3 ground pads, X3-4 and moved capacitors
+            X3-G1 3 own ties to L2, 3 in the pad; nearest 0.000 mm at (1.900,6.100) laser Top-L2
+            X3-G2 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (2.900,19.250) laser Top-L2
+            X3-G3 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (12.500,6.420) laser Top-L2
+            X3-G4 2 own ties to L2, 2 in the pad; nearest 0.000 mm at (12.500,19.380) laser Top-L2
+            X3-6  1 own ties to L2, 1 in the pad; nearest 0.000 mm at (2.200,16.020) laser Top-L2
+            X3-B  1 own ties to L2, 1 in the pad; nearest 0.000 mm at (14.665,8.730) laser Top-L2
+            X3-4  1 ties to L5, nearest 0.000 mm
+            R35-2 VCC3V3: 1 ties (base 1), nearest 0.000
+PASS power       worst change +0.0 % (none), limit +20 %
+            VU     U8-24 > U8-5       10.026 ->    8.139 mOhm (-18.8 %) | main path 7.66 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (9.275,11.500)-(9.300,11.475)); base 7.19 mm, narrowest 0.400
+            VU     U8-24 > U8-18      14.241 ->   11.839 mOhm (-16.9 %) | main path 10.91 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (6.075,8.550)-(6.175,8.450)); base 9.89 mm, narrowest 0.400
+            VU     U8-24 > U8-11      17.955 ->   12.240 mOhm (-31.8 %) | main path 11.76 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (11.775,9.300)-(11.925,9.300)); base 13.34 mm, narrowest 0.400
+            VU     U8-24 > U7-1       19.256 ->   17.514 mOhm (-9.0 %) | main path 16.01 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (7.950,18.297)-(7.950,19.100)); base 15.09 mm, narrowest 0.400
+            VU     U8-24 > X2-22     131.520 ->  123.846 mOhm (-5.8 %) | main path 61.65 mm, 3 via sites, narrowest 0.200 (VU Top Layer w0.200 (55.525,2.950)-(56.750,1.725)); base 63.25 mm, narrowest 0.200
+            VU     U8-24 > L8-2        1.199 ->    1.197 mOhm (-0.1 %) | main path 2.34 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (5.350,8.300)-(6.425,8.300)); base 2.34 mm, narrowest 0.400
+            VU     U8-24 > C147-2      2.720 ->    2.718 mOhm (-0.1 %) | main path 4.41 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (3.000,8.425)-(3.550,8.425)); base 4.41 mm, narrowest 0.400
+            VU     U8-24 > C78-2       3.448 ->    3.447 mOhm (-0.0 %) | main path 6.14 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (1.750,8.425)-(2.200,8.425)); base 6.14 mm, narrowest 0.400
+            USB5V0 X1-1 > U8-25      106.963 ->   70.840 mOhm (-33.8 %) | main path 38.88 mm, 1 via sites, narrowest 0.200 (USB5V0 Top Layer w0.200 (21.225,19.100)-(23.175,21.050)); base 45.01 mm, narrowest 0.200
+            VBATT  X4-1 > U8-23       61.909 ->   61.909 mOhm (+0.0 %) | main path 32.09 mm, 3 via sites, narrowest 0.200 (VBATT Bottom Layer w0.200 (16.675,2.975)-(16.675,4.975)); base 32.09 mm, narrowest 0.200
+PASS pin_caps    worst change +0.0 % (none), limit +20 %
+            VU     VIN1 U8-5 > C167-2       0.949 ->    0.905 mOhm (-4.7 %) | main path 1.08 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (9.275,11.500)-(9.300,11.475)); base 1.08 mm, narrowest 0.400
+            VU     VIN2 U8-18 > C160-2     22.494 ->    7.658 mOhm (-66.0 %) | main path 2.71 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (9.150,5.650)-(9.200,5.750)); base 11.59 mm, narrowest 0.400
+            VU     VIN3 U8-11 > C148-2      6.510 ->    6.419 mOhm (-1.4 %) | main path 3.40 mm, 2 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (11.775,9.300)-(11.925,9.300)); base 3.40 mm, narrowest 0.400
+            VU     VOUT U8-24 > C147-2      2.720 ->    2.718 mOhm (-0.1 %) | main path 4.41 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (3.000,8.425)-(3.550,8.425)); base 4.41 mm, narrowest 0.400
+            VU     U7 VIN U7-1 > C149-2       0.927 ->    0.927 mOhm (-0.0 %) | main path 1.55 mm, 0 via sites, narrowest 0.400 (VU Bottom Layer w0.400 (7.300,18.950)-(7.725,18.950)); base 1.55 mm, narrowest 0.400
+            USB5V0 VBUS U8-25 > C150-2      9.107 ->    8.019 mOhm (-11.9 %) | main path 2.66 mm, 2 via sites, narrowest 0.400 (USB5V0 Top Layer w0.400 (6.950,8.300)-(5.900,7.250)); base 3.76 mm, narrowest 0.400
+            VBATT  BAT U8-23 > C151-2      1.856 ->    1.856 mOhm (+0.0 %) | main path 2.00 mm, 0 via sites, narrowest 0.400 (VBATT Bottom Layer w0.400 (6.400,6.850)-(6.400,6.875)); base 2.00 mm, narrowest 0.400
+            VU     VIN1 to C149 U8-5 > C149-2 11.719 -> 11.654 mOhm (not judged: C149 is the capacitor of U7)
+PASS power_geom  new VU tracks under 0.40: 0; new VU layer changes: 3
+            VU layer change at (7.025,11.175) Bo/L3/L4: 1 more within 2 mm
+            VU layer change at (8.860,11.850) Bo/L3/L4: 2 more within 2 mm
+            VU layer change at (9.280,11.750) Bo/L3/L4: 1 more within 2 mm
+WARN broadside   overlap length 2.80 mm (WARN above 1.00)
+       warn 2.80 mm of new supply copper runs broadside to FB / VC3 / PROG / CLPROG copper (aim <= 1 mm)
+            VU 1.31 mm broadside PWR_CLPROG on L4-SIG: VU L3-SIG w1.100 (5.400,9.950)-(6.950,11.500)
+            VU 0.18 mm broadside PWR_FB2 on L4-SIG: VU L3-SIG w1.100 (9.400,10.890)-(9.400,7.450)
+            VU 0.48 mm broadside PWR_FB3 on L4-SIG: VU L3-SIG w1.100 (9.400,9.350)-(12.000,9.350)
+            VU 0.40 mm broadside PWR_FB3 on L4-SIG: VU L3-SIG w1.100 (12.000,9.350)-(12.400,9.350)
+            VU 0.42 mm broadside PWR_FB3 on L4-SIG: VU L3-SIG w1.100 (12.400,9.350)-(12.700,9.050)
+WARN sd_lengths  longest 64.6 mm (433 ps at 6.7 ps/mm), spread 12.6 mm = 85 ps
+       warn SD-DAT3: longest branch 6.41 mm to R34-4, base 4.17
+            SD-CLK  U1-U8  -> X3-5   47.72 ->  53.28 mm (+5.56), 10 -> 8 via sites, net copper 47.07 -> 53.28; branches none (base none)
+            SD-CMD  U1-U7  -> X3-3   66.74 ->  64.35 mm (-2.39), 12 -> 10 via sites, net copper 70.57 -> 64.95; branches 0.90 to R35-1 (base 4.96 to R35-1)
+            SD-DAT0 U1-C15 -> X3-7   61.36 ->  64.57 mm (+3.22), 12 -> 12 via sites, net copper 66.83 -> 68.31; branches 4.16 to R34-1 (base 4.16 to R34-1, 2.37 to (23.85,18.40))
+            SD-DAT1 U1-B15 -> X3-8   49.95 ->  52.38 mm (+2.44), 7 -> 8 via sites, net copper 51.63 -> 54.72; branches 2.53 to R34-2 (base 2.53 to R34-2)
+            SD-DAT2 U1-L3  -> X3-1   45.98 ->  51.95 mm (+5.97), 12 -> 11 via sites, net copper 47.83 -> 54.45; branches 2.94 to R34-3 (base 2.94 to R34-3)
+            SD-DAT3 U1-A16 -> X3-2   50.89 ->  53.92 mm (+3.03), 3 -> 3 via sites, net copper 54.09 -> 60.02; branches 6.41 to R34-4 (base 4.17 to R34-4)
