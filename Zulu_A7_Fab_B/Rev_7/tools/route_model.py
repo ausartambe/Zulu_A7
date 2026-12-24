@@ -75,7 +75,7 @@ def main():
             (x1, y1), (x2, y2) = rel(t.GetStart().x, t.GetStart().y), rel(t.GetEnd().x, t.GetEnd().y)
             tracks.append({'net': t.GetNetname(), 'layer': b.GetLayerName(t.GetLayer()), 'w': round(mm(t.GetWidth()), 4),
                            'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2})
-    planes = {b.GetLayerName(z.GetLayer()): z.GetNetname() for z in b.Zones() if z.IsOnCopperLayer()}
+    planes = {b.GetLayerName(z.GetLayer()): z.GetNetname() for z in b.Zones() if z.IsOnCopperLayer() and b.GetLayerName(z.GetLayer()) in ('L2-GND', 'L5-VCC3V3')}   # Rev 7: not the areas and teardrops of the other layers
     out = {'board': {'w': board_w, 'h': board_h}, 'planes': planes, 'pads': pads, 'tracks': tracks, 'vias': vias}
     os.makedirs(os.path.join(HERE, 'route'), exist_ok=True)
     json.dump(out, open(os.environ.get('FABB_MODEL', os.path.join(HERE, 'route', 'model.json')), 'w'))

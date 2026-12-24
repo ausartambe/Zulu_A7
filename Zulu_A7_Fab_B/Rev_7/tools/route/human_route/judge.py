@@ -16,7 +16,7 @@ GATES (all measured against the base; nothing the base already has is held again
   width      track widths of a net and layer are widths the base used there (wider allowed up to the Altium Width rule), and
              the widest-path width between any two terminals (pads / via stacks) of a net on a layer is not reduced
   length     per net total track length <= 1.10 x base + 0.5 mm
-  pairs      USB_D_P/N: 0.15 wide, coupled share, skew no worse than base;  AIN15, AIN16: leg length difference <= base + 0.3 mm
+  pairs      USB_D_P/N: 0.15 wide, coupled share, skew at most 0.5 mm (3 ps; USB high speed allows about 3.8 mm);  AIN15, AIN16: leg length difference <= base + 0.3 mm
   vias       (only with --vias) power, ground and pair nets keep their vias; a new via keeps 0.10 mm from every SMD pad of its outer
              layer, 0.40 mm from the edge, out of the X3 areas, and no laser is newly stacked over an L3-L4 buried via
   through    no through-via land over an SMD pad (new ones), no via moved unless --vias is given
@@ -426,7 +426,7 @@ def judge(B, N, layers=ROUTE, vias_ok=False, dead=True):
     for nm, (a, b) in PAIRS.items():
         sb, sn = pair_stats(B, a, b), pair_stats(N, a, b)
         P[nm] = {'base': sb, 'new': sn}
-        if nm == 'USB' and (sn['coupled'] < sb['coupled'] - 0.02 or sn['skew'] > sb['skew'] + 0.10 or abs(sn['gap'] - sb['gap']) > 0.01):
+        if nm == 'USB' and (sn['coupled'] < sb['coupled'] - 0.02 or sn['skew'] > 0.5 or abs(sn['gap'] - sb['gap']) > 0.01):
             f.append('USB %s -> %s' % (sb, sn))
         if nm != 'USB' and sn['skew'] > sb['skew'] + 0.3:
             f.append('%s %s -> %s' % (nm, sb, sn))

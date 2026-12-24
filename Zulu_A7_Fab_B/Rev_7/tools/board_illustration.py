@@ -33,6 +33,8 @@ Inputs
                                  with comps_from_board.py; the Rev 2 inputs and pictures are in
                                  backups/illustration_rev2/.
                                  Fab B Rev 6 (2026-12-16): base.json (route_model.py) and comps.json (comps_from_board.py) re-read from the board.
+                                 Fab B Rev 7 (2026-12-24): both read again; the poured areas, teardrops and printed lines and dots are drawn too
+                                 (route/expert/regions.py and silk/sk.py read them from the PcbDoc).
 Output
   docs/board_illustration_top.png     (about 2300 px wide, white background)
   docs/board_illustration_bottom.png  the back, seen from below (mirrored left-right, so X2 pin 1 is on the left):
@@ -63,6 +65,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
 from matplotlib.patches import Circle, FancyBboxPatch, PathPatch, Rectangle
+from matplotlib.path import Path
 from matplotlib.textpath import TextPath
 from matplotlib.transforms import Affine2D
 
@@ -70,13 +73,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import body_check  # noqa: E402  (same folder: BODY table and build())
+sys.path[:0] = [os.path.join(HERE, 'route', 'expert'), os.path.join(HERE, 'route', 'expert', 'silk')]
 
 BASE = os.path.join(HERE, 'route', 'illustration', 'base.json')
 COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '5109fff43ad393e84435890bf394cd22'    # Fab B Rev 6 2026-12-18 LD5 blue (parameters only; 2026-12-16: 838bc35d), not released (Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
+RELEASED_MD5 = 'e47da770a72e1117f3c52b92061e0276'    # Fab B Rev 7 2026-12-24, not released (Rev 6: 5109fff4 2026-12-18 LD5 blue; Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'
@@ -238,6 +242,27 @@ def on_top(p):
     return p['layers'] is None or 'Top Layer' in p['layers']
 
 
+def areas_and_marks(ax, pcb, side, X=lambda x: x):
+    """Rev 7: poured areas and teardrops of one outer layer, and the printed lines and dots of its overlay"""
+    import regions
+    import sk
+    pts_per_mm = 20.0 * 72.0 / 70.58
+    R = regions.load(pcb)[0]
+    for r in R:
+        if r['layer'] == side + ' Layer' and r['net'] and not r['keepout'] and (r['poly'] is None or r['stream'] == 'ShapeBasedRegions6'):
+            v, c = [], []
+            for q in [r['pts']] + r['holes']:
+                v += [(X(x), y) for x, y in q] + [(X(q[0][0]), q[0][1])]
+                c += [Path.MOVETO] + [Path.LINETO] * (len(q) - 1) + [Path.CLOSEPOLY]
+            ax.add_patch(PathPatch(Path(v, c), fc=COPPER, ec='none', zorder=0.5))
+    for q in sk.overlay(pcb)[1]:
+        if q['layer'].startswith(side):
+            if q['kind'] == 'line':
+                ax.plot([X(q['x1']), X(q['x2'])], [q['y1'], q['y2']], color=SILK, lw=q['w'] * pts_per_mm, solid_capstyle='round', zorder=2.5)
+            else:
+                ax.add_patch(Circle((X(q['x']), q['y']), q['r'], fc=SILK, ec='none', zorder=2.5))
+
+
 def draw(ax, M, D, silk, pts_per_mm):
     W, H = M['board']['w'], M['board']['h']
     ax.add_patch(FancyBboxPatch((0, 0), W, H, boxstyle='round,pad=0,rounding_size=%g' % CORNER, fc=BOARD, ec='k',
@@ -246,7 +271,7 @@ def draw(ax, M, D, silk, pts_per_mm):
     # faint trace pattern: Top Layer tracks
     for t in M['tracks']:
         if t['layer'] == 'Top Layer':
-            ax.plot([t['x1'], t['x2']], [t['y1'], t['y2']], color=COPPER, lw=max(0.5, t['w'] * pts_per_mm * 0.6),
+            ax.plot([t['x1'], t['x2']], [t['y1'], t['y2']], color=COPPER, lw=t['w'] * pts_per_mm,
                     solid_capstyle='round', zorder=1)
 
     bodies = body_check.build(M, D)['Top']
@@ -465,7 +490,7 @@ def draw_bottom(ax, M, D, silk, pts_per_mm):
     for t in M['tracks']:
         if t['layer'] == 'Bottom Layer':
             ax.plot([X(t['x1']), X(t['x2'])], [t['y1'], t['y2']], color=COPPER,
-                    lw=max(0.5, t['w'] * pts_per_mm * 0.6), solid_capstyle='round', zorder=1)
+                    lw=t['w'] * pts_per_mm, solid_capstyle='round', zorder=1)
     side = {c['ref']: c['layer'] for c in D['comps']}
     pat = {c['ref']: c['pattern'] for c in D['comps']}
     bodies = body_check.build(M, D)['Bottom']
@@ -569,6 +594,7 @@ def main():
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=100, facecolor='white')
     ax = fig.add_axes([0, 0, 1, 1])
     pts_per_mm = fig_w * 72.0 / (xr[1] - xr[0])
+    areas_and_marks(ax, a.pcb, 'Top')
     notes = draw(ax, M, D, silk, pts_per_mm)
     ax.text(xr[0] + 0.3, yr[0] + 0.45, ('Red rings: X2 pins with no silk label (red names are notes, not silk). '
             if notes else '') + 'Grey names on and beside the parts are reference designators (notes, not silk).',
@@ -591,6 +617,7 @@ def main():
         print('no Bottom Overlay silk (%s)' % e)
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=100, facecolor='white')
     ax = fig.add_axes([0, 0, 1, 1])
+    areas_and_marks(ax, a.pcb, 'Bottom', lambda x: W - x)
     draw_bottom(ax, M, D, bsilk, pts_per_mm)
     ax.text(xr[0] + 0.3, yr[0] + 0.45, 'Bottom side seen from below (mirrored left-right). Grey names and X2 pin '
             'numbers are notes, not silk.', ha='left', va='center', fontsize=10, color='#555555')

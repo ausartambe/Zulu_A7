@@ -1,35 +1,73 @@
-# Zulu A7 Fab B Rev 7: the routing redrawn on a clean 45-degree grid (applied 2026-12-23)
+# Zulu A7 Fab B Rev 7: the routing redrawn on a clean 45-degree grid (2026-12-23) and the finishing pass (2026-12-24)
 
-**Status: applied in Altium and saved, DRC 0 violations / 0 warnings with all 32 rules (`docs/drc_rev7.drc`). Not released:** Gerbers,
+**Status: applied in Altium and saved, DRC 0 violations / 0 warnings with all rules (`docs/drc_rev7.drc`). Not released:** Gerbers,
 drills, BOM, CPL and notes are still to be made, and nothing has been tried on hardware.
 
-Rev 7 is the Rev 6 board (PcbDoc md5 5109fff4) with new tracks and vias. Parts, pads, outline, planes, nets, FPGA pins and schematics
-are the same, so the pin file `vivado/zulu_a7_fab_b_rev5_pins.xdc` is still valid. The comparison is in `docs/rev7_vs_rev6_routing.pdf`
-(pictures in `docs/rev7_compare/`).
+Rev 7 is the Rev 6 board (PcbDoc md5 5109fff4) with new tracks and vias, and since 2026-12-24 with ground fill, supply areas, 15 moved
+small parts and more printed names. Outline, connectors, nets, FPGA pins and schematics are the same, so the pin file
+`vivado/zulu_a7_fab_b_rev5_pins.xdc` is still valid. The routing comparison is in `docs/rev7_vs_rev6_routing.pdf` (made on 2026-12-23,
+before the finishing pass; pictures in `docs/rev7_compare/`).
 
 Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
-- md5 ba1105bc9312955b9760c121be307e7a, 4389888 bytes, saved 2026-12-23 20:39
-- SHA-256 0E58BA48F6EE55D93441DE9556118D55BEA6B536892D7E1023E63AED0E8CE5A0
-- The re-route was saved at 20:16 as md5 8ed499feb1dc2ebed1c0177dd267163a; after that only the dimensions below were added.
+- md5 e47da770a72e1117f3c52b92061e0276, 5985280 bytes, saved 2026-12-24 09:02
+- SHA-256 FB498C09CFA514B758B34F59ADE3775C1E72CD88D06968D2991577526D909B80
+- Earlier saves: 8ed499fe (re-route), ba1105bc (dimensions), 7d0f58e7 (Bottom label REV 3.0), all 2026-12-23;
+  286c6e34 (finishing pass before the corrections of the review), 2026-12-24 08:16.
+- Library `zulu_a7.PcbLib`: made from this board, md5 bb4101724def0175d7c58ab669c2a9f6.
 
 ## What changed against Rev 6
 
-| | Rev 6 | Rev 7 |
-|---|---|---|
-| Track pieces off the 0 / 45 / 90 degree grid | 1292 | 0 |
-| Tiny track pieces | 1025 | 0 |
-| Side steps under 0.25 mm | 864 | 22 |
-| Bends | 3536 | 1389 |
-| Tracks | 5523 | 2679 |
-| Track length | 5378 mm | 4553 mm |
-| Vias: laser / buried / through | 1334 / 408 / 309 | 584 / 98 / 331 |
-| Places where signal nets change layer | 849 | 313 |
+| | Rev 6 | Rev 7 re-route | Rev 7 now |
+|---|---|---|---|
+| Track pieces off the 0 / 45 / 90 degree grid | 1292 | 0 | 0 |
+| Tiny track pieces | 1025 | 0 | 9 |
+| Side steps under 0.25 mm | 864 | 22 | 24 |
+| Bends | 3536 | 1389 | 1327 |
+| Tracks | 5523 | 2679 | 2550 |
+| Track length | 5378 mm | 4553 mm | 4308 mm |
+| Vias: laser / buried / through | 1334 / 408 / 309 | 584 / 98 / 331 | 611 / 97 / 376 |
+| Places where signal nets change layer | 849 | 313 | not counted again |
+| Bottom label | REV 2.9 | **REV 3.0** (`tools/FabB7_Rev30.pas`) | REV 3.0 |
 
-- **Supplies:** of 448 checked copper paths 153 have more than 10 % less resistance and none has more than 10 % more. The FPGA core
-  path went from 111 to 59 mOhm. This is computed from the layout, not measured.
-- **USB:** both lines are 12.135 mm.
+- **Supplies:** of 448 checked copper paths the re-route left 153 with more than 10 % less resistance than Rev 6 and none with more than 10 %
+  more. With the areas and fill of the finishing pass it is 217 better and 5 worse, all short paths of a few milliohms more: VCC1V8 at R113-1 2.5 -> 4.7 mOhm, VU at U7-3
+  15.8 -> 18.9, R108-1 12.5 -> 14.0 and U8-5 8.0 -> 8.8, GND at C139-1 2.7 -> 3.1. The FPGA core path went from 106 to 59 mOhm in the
+  re-route and to about 25 mOhm in the finishing pass. Computed from the layout, not measured.
+- **USB:** 12.329 and 12.094 mm. The 0.235 mm difference is about 1.5 ps, far below what USB 2.0 cares about; the pair enters the
+  connector straight now, without the length bumps.
 - **Seven dead vias of Rev 6 are gone:** VCC3V3 (33.65, 19.525), USB5V0 (25.875, 21.725), GND (25.375, 21.5) and (52.475, 21.125),
   FT-VPHY (25.175, 15.4), VBATT (12.7, 1.86) and (12.7, 2.3).
+
+## The finishing pass (2026-12-24)
+
+![Top side before and after](rev7_compare/finish_top.png)
+
+![Bottom side before and after](rev7_compare/finish_bottom.png)
+
+| What | Why |
+|---|---|
+| Lands of the 0603 capacitors in the two-row bank 1.00 -> 0.85 mm high, board and library | Rev 2 to Rev 6 have no solder mask between a 3.3 V and a 1.0 V row. The web is 0.15 mm now |
+| C41, C152, C153, C154 of U2 to the Top beside their pins, C40 to 3.1 mm from pin 4, C139 on Bottom to 1.5 mm from pin 49; C4, C38, C133, C137 and C138 re-seated to make room | The core, PLL and PHY pins of the USB chip had their capacitors 9 to 15 mm away. Core pin 64 is still 6.6 mm from its nearest one. At the 3.3 V pins nothing changed (1.8 to 6.2 mm); C137 stands 2.2 mm farther from U2 |
+| C119, C121, C122 of the SDRAM moved; core supply VCC1V0 as areas on Bottom and Top | L3-2 to the FPGA core balls 58.5 -> about 25 mOhm: at 1.04 A about 0.974 V at the balls instead of 0.939 V, for a regulator at exactly 1.00 V and without the ground side |
+| Power corner: VBATT, VU and three switch nodes as short shapes on Bottom, the layer hops of three nodes gone; second vias at U8-12, U7-2 and VBATT | X4 to the charger 50.5 -> 31 mOhm; smaller radiating loops; no supply hangs on one via there |
+| R24 beside the oscillator Q1 | A series resistor works at the source. CLK-12M-FT 52 -> 18 mm behind it. R25 has no free place there and stays |
+| USB pair entry straight, USB5V0 widened at the connector | |
+| Teardrops on pads and vias (770 pieces) | Less risk of a break-out where a small drill meets a thin track |
+| Ground fill on Top and Bottom, 0.20 mm gap, no piece under 0.80 mm2, 78 stitching vias | Return path beside the outer signals, even copper for plating and soldering. No fill inside the FPGA ball field, within 0.30 mm of the USB pair or in the microSD keep-outs |
+| Print: JTAG, BAT with + and -, I2C, PMOD, GND and 3V3 at J1, a GND name at X2-1, corner marks at U1; CLK, C20 and GND turned to read like the others; ZULU A7 moved to (17.93, 4.50); label R1 hidden | The board can be wired without the schematic |
+| Layer stack in the file = the stack agreed with PCBWay | The file still held the JLCPCB values. Copper 0.035 / 0.018 / 0.015 / 0.015 / 0.018 / 0.035, L1-L2 and L5-L6 0.1015, L2-L3 0.0713, L4-L5 0.0711, core 1.065 mm. These thicknesses are PCBWay's. Dk: 4.32 for the 3313 prepreg (L1-L2, L5-L6) from its stack-up sheet, 4.21 for the 1080 prepreg (L2-L3, L4-L5) from its impedance calculator, 4.6 for the core is the library value, not theirs |
+| Rule of the SDRAM clock (0.20 mm on L3 and L4) first in the clearance list | The new area rules had gone in above it. No copper was closer than it allows |
+| Drawing layers named, 13 dead links out of the project file | |
+
+Left alone on purpose: fill on L3 and L4 or in the ball field, rounded tracks, the SDRAM length bumps, wider signal tracks, on-board fiducials
+(they belong on the panel frame), names for X2 pins 4 to 9 (no room beside X1).
+
+The review of the saved board (four automated review passes, every finding checked again) found no blocker. Six points were corrected on the board the same
+morning: an 11 mm long, thin ground finger on Bottom went to the core supply area, four ground vias were added where the fill hung on one end, two
+stitching vias went 0.055 mm further from X2-18, the six JTAG names went 0.23 mm up, and the rule order and the Dk values above were set.
+
+**The library has changed with the board.** Land 1X03-NOSILK is 1.30 mm on Bottom in both now, so the Rev 4 warning about "Update From PCB
+Libraries" does not hold for its size here. Two footprints without a part on the board are gone from the library.
 
 ## Dimensions on the layout
 
@@ -49,6 +87,18 @@ pitch 0.10, groups, gap and rows, and the places of X1, X3, X4, X5 and J1. X1, X
 
 ## Checks on the saved file
 
+After the finishing pass (2026-12-24, board e47da770):
+- Altium DRC 09:01: 0 violations, 0 warnings, 39 rules (`docs/drc_rev7.drc`). Unrouted nets 0. All 611 laser vias are marked as microvias.
+- `tools/route/expert/check_saved.py`: 2550 tracks, 1084 vias and 916 pads equal the plan; every area keeps its gap to foreign copper; both
+  planes are one piece; no open net and no loose ground piece.
+- `tools/route/expert/silk/saved.py`: every printed name and mark is clear of pads, parts and board edge; no mask openings of two parts touch.
+- Body gate 0 fail (17 warnings), mating gate PASS, parameter sync PASS (211 parts, 2494 parameters), dimensions PASS.
+- The part files start from `tools/route/human_route/saved_model.json`, the board before the finishing pass (ba1105bc). `silk/check.py`, `silk/boxes.py`
+  and `silk/draw.py` were for the planning: they need the board from before the names were printed. `tools/route/model.json` is still the Rev 6 routing.
+- `tools/route/human_route/judge.py` belongs to the re-route. It knows the old part places and no areas, so on this board only its style
+  table counts.
+
+After the re-route (2026-12-23):
 - The saved board, read back, equals the plan `tools/route/human_route/FINAL.json` object for object (`compare_saved.py`: 2679 tracks,
   1013 vias, 916 pads, largest shift 0.0004 mm).
 - Altium DRC 0 / 0, unrouted nets 0. All 584 laser vias are marked as microvias.
@@ -61,19 +111,39 @@ pitch 0.10, groups, gap and rows, and the places of X1, X3, X4, X5 and J1. X1, X
 
 ## Open points
 
+- Accepted as they are after the review: the ground fill is 0.344 mm wide at the FT-REF via; the fill piece at MH2 and a few narrow fill ends hang on one
+  side; C84 and C147 sit in solid copper on one land (even heating is worse, tombstoning is possible: ask the assembler to look at them); the minus
+  sign of BAT lies over a tented via.
+- For the release notes: gaps below 0.09 mm inside ONE net (six pinholes in the ground fill, two hairlines in VCC3V3 at C100-1 and C104-1) may be
+  filled by the fab. L2 and L5 have about 70 copper webs under 0.09 mm between via openings (smallest 0.003 mm; Rev 6 has about 110) and the
+  fab may open them: with every web under 0.10 mm gone both planes stay in one piece and no GND or VCC3V3 contact is cut off.
 - ANALOG-IO0 on L4 keeps a small bump under X2-27 / X2-28 (x 41.43 to 44.87). Straight, it would run 1.8 mm more over CHAN21.
 - About 0.1 to 0.25 mm side steps remain in the FPGA escape rows, because fixed vias leave no straight lane.
-- Six solder-mask webs under 0.03 mm remain (Rev 6 had 13).
-- Inherited limits: at the 1.04 A worst case the FPGA core sees about 0.939 V at the balls, and U8-12, U7-2 and VBATT each hang on one via.
-- The Bottom label still reads REV 2.9, the Rev 6 label.
-- Every drill count changed, so all release documents must be made again before an order. 41 sites now have lasers on both sides of a
+- At four places less than 0.03 mm of solder mask is left between a pad opening and copper of another net (Rev 6 had 13): X4-MP2, U3-18, U3-54,
+  R84-1. Smallest 0.022 mm, nothing exposed.
+- Wider core copper takes some damping away from the U7 loop, which already sees more bulk capacitance than its data sheet advises. Look at start-up
+  and at a load step on the first board.
+- R25 stays far from the oscillator.
+- Every drill count changed, so all release documents must be made again before an order. 40 sites have lasers on both sides of a
   buried via (Rev 6: 55).
 - The release points of `docs/rev6_layout.md` still apply: the assembly texts still describe the 3M socket at X3 and the release names
   still say Rev 4.
 
 ## How it was applied
 
+**Re-route, 2026-12-23**
+
 Backup of the Rev 6 state: `backups/pre-reroute_2026-12-23/` (not in git). In Altium, on this board only:
 `tools/FabB7_Copper` (CopperRev7: 5267 tracks and 1283 vias out, 2423 and 245 in), Repour All, `tools/FabB7_Conn` (ConnRev7: 0 open),
 `tools/FabB7_D9` (D9Rev7), DRC, save and close, `tools/mark_microvias.py --laser 0.30/0.15 --expect 584` (158 marked), open, DRC 0 / 0, save.
 `FabB7_Copper.pas` was written again afterwards with D9 at 0.125 mm, so a repeat does not need `FabB7_D9`.
+
+**Finishing pass, 2026-12-24**
+
+Backup of the state before: `backups/pre-expert_2026-12-23/` (not in git; the scripts exactly as they ran are in `scripts_as_run/` there).
+The plan is in `tools/route/expert/parts/*.json`; `xp.py` and `fill.py` check it, `emit_expert.py` writes the Altium scripts. Files closed:
+`prep_offline.py` (lands, library) and `prj_clean.py`. In Altium: `FabB7X_Place`, `_Copper`, `_Areas` (AreaRules, SupplyAreas), `_Silk`, `_Layers`,
+Tools > Teardrops, GroundFill of `_Areas`, Repour All, ConnRev7, stack values in the Layer Stack Manager, save and close;
+`mark_microvias.py`; open, DRC, save. Corrections of the review: one script (vias, core area, JTAG names), Repour All, ConnRev7, the Dk values, save and
+close; `rule_order.py --apply` and `mark_microvias.py --expect 611`; open, Repour All, DRC, save. The scripts in `tools/` were written again afterwards with every correction made on the way, and have not
+been run in that form. Three teardrops less than 0.40 mm from the board edge (y 0.38) were deleted after the teardrop run.
