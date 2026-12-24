@@ -12,7 +12,7 @@ as they were released.
 | `Rev_4` | ZULU A7 / REV 2.7 | Based on Rev 2. JTAG row above the microSD, 2.70 in outline | 2026-12-11 |
 | `Rev_5` | ZULU A7 / REV 2.8 | STEMMA QT connector X5 | none |
 | `Rev_6` | ZULU A7 / REV 2.9 | lower microSD socket (Molex 503398-1892), blue DONE LED | none |
-| `Rev_7` | ZULU A7 / REV 3.0 | routing redrawn on a 45-degree grid, ground fill, wider supply copper, connector names, dimensions on the layout | none yet |
+| `Rev_7` | ZULU A7 / REV 3.0 | routing redrawn on a 45-degree grid, ground fill, wider supply copper, connector names, dimensions on the layout, six fiducials, schematic sheets redrawn | none yet |
 
 The files here hold no test result from a built board of any revision. `docs/revN_layout.md` in Rev 2 and
 later says what changed and what was checked; for Rev 1 see `Rev_1/docs/ltc3556.md`.

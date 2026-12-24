@@ -4,16 +4,17 @@
 drills, BOM, CPL and notes are still to be made, and nothing has been tried on hardware.
 
 Rev 7 is the Rev 6 board (PcbDoc md5 5109fff4) with new tracks and vias, and since 2026-12-24 with ground fill, supply areas, 15 moved
-small parts and more printed names. Outline, connectors, nets, FPGA pins and schematics are the same, so the pin file
+small parts, more printed names and six fiducials. Outline, connectors, nets and FPGA pins are the same (the schematic sheets were redrawn on 2026-12-24 with the
+same netlist, `docs/sheet_redraw.md`), so the pin file
 `vivado/zulu_a7_fab_b_rev5_pins.xdc` is still valid. The routing comparison is in `docs/rev7_vs_rev6_routing.pdf` (made on 2026-12-23,
 before the finishing pass; pictures in `docs/rev7_compare/`).
 
 Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
-- md5 e47da770a72e1117f3c52b92061e0276, 5985280 bytes, saved 2026-12-24 09:02
-- SHA-256 FB498C09CFA514B758B34F59ADE3775C1E72CD88D06968D2991577526D909B80
+- md5 15fb8c95e6c7bf5d7244968d5c76f2e7, 5997056 bytes, saved 2026-12-24 13:42
+- SHA-256 1CBD1F8983FAD684163AC785D1E30187265C0BBAF244093E397A5B3B3DD4AC66
 - Earlier saves: 8ed499fe (re-route), ba1105bc (dimensions), 7d0f58e7 (Bottom label REV 3.0), all 2026-12-23;
-  286c6e34 (finishing pass before the corrections of the review), 2026-12-24 08:16.
-- Library `zulu_a7.PcbLib`: made from this board, md5 bb4101724def0175d7c58ab669c2a9f6.
+  286c6e34 (finishing pass before the corrections of the review), 2026-12-24 08:16; e47da770 (finishing pass), 2026-12-24 09:02.
+- Library `zulu_a7.PcbLib`: made from the board of the finishing pass; the fiducials are free pads and not in it, md5 bb4101724def0175d7c58ab669c2a9f6.
 
 ## What changed against Rev 6
 
@@ -59,8 +60,7 @@ Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
 | Rule of the SDRAM clock (0.20 mm on L3 and L4) first in the clearance list | The new area rules had gone in above it. No copper was closer than it allows |
 | Drawing layers named, 13 dead links out of the project file | |
 
-Left alone on purpose: fill on L3 and L4 or in the ball field, rounded tracks, the SDRAM length bumps, wider signal tracks, on-board fiducials
-(they belong on the panel frame), names for X2 pins 4 to 9 (no room beside X1).
+Left alone on purpose: fill on L3 and L4 or in the ball field, rounded tracks, the SDRAM length bumps, wider signal tracks, names for X2 pins 4 to 9 (no room beside X1).
 
 The review of the saved board (four automated review passes, every finding checked again) found no blocker. Six points were corrected on the board the same
 morning: an 11 mm long, thin ground finger on Bottom went to the core supply area, four ground vias were added where the fill hung on one end, two
@@ -68,6 +68,32 @@ stitching vias went 0.055 mm further from X2-18, the six JTAG names went 0.23 mm
 
 **The library has changed with the board.** Land 1X03-NOSILK is 1.30 mm on Bottom in both now, so the Rev 4 warning about "Update From PCB
 Libraries" does not hold for its size here. Two footprints without a part on the board are gone from the library.
+
+## Fiducials (2026-12-24)
+
+![Top and Bottom with the fiducials](rev7_compare/fiducials.png)
+
+Three per side, so that the placement machine measures this board and not only the panel frame. U1 and U2 on Top and U8 on Bottom have
+0.5 mm pitch, and Bottom carries 155 parts.
+
+| | Side | X | Y | Copper pulled back to |
+|---|---|---|---|---|
+| FD1 | Top | 17.20 | 7.65 | 0.55 mm from the dot |
+| FD2 | Top | 62.10 | 1.50 | 0.55 |
+| FD3 | Top | 37.55 | 22.30 | 0.55 |
+| FD4 | Bottom | 2.05 | 3.20 | 0.55 |
+| FD5 | Bottom | 62.15 | 1.50 | 0.55 |
+| FD6 | Bottom | 66.40 | 23.00 | 0.55 |
+
+Millimetres from the lower-left corner, Bottom seen through the board.
+
+- Round 1.0 mm copper dot, 2.0 mm mask opening, no paste, no hole, no net. They are free pads, not parts: nothing in the schematic, parts list or
+  placement file, and an ECO does not see them.
+- New rule Clearance_FIDUCIAL, 0.55 mm to all copper, first in the clearance list. It keeps the ground fill out of the openings.
+- The name C7 on Top went 1.31 mm west to make room for FD3. No track, via or part moved.
+- FD2 and FD5 are 1.5 mm from the south edge, so a machine that clamps the bare board covers them. In a panel with rails they are free. The
+  assembly notes ask for global fiducials on the rails as well.
+- On Bottom, FD4 and FD6 alone almost match a board turned by 180 degrees (0.81 mm off); FD5 is 21 mm off then. The assembly notes ask for all three.
 
 ## Dimensions on the layout
 
@@ -87,8 +113,18 @@ pitch 0.10, groups, gap and rows, and the places of X1, X3, X4, X5 and J1. X1, X
 
 ## Checks on the saved file
 
+After the fiducials (2026-12-24, board 15fb8c95):
+- Altium DRC 13:41: 0 violations, 0 warnings, 40 rules (`docs/drc_rev7.drc`). Unrouted nets 0. No via changed, so all 611 laser vias are still
+  marked.
+- `tools/fiducial_check.py --before` (the board e47da770): six dots at their places; nearest copper 0.55 mm, nearest other mask opening 0.11 mm
+  (FD3 to a ground via, counted as open though it is tented; to a pad 0.15 mm), nearest print 0.16 mm from the opening. Everything else is the same but the ground fill and the name C7.
+- `check_saved.py`, `silk/saved.py`, body gate (0 fail, 17 warnings), mating gate, parameter sync: PASS. KiCad reads a free pad as a part without a
+  name; `comps_from_board.py`, `mating_gate.py` and `check_saved.py` skip these six now and still stop at any other nameless part.
+- Independent review of the saved file (two reviewers, findings checked again): no fault on the board. No ground pad lost a spoke, no return path was cut.
+  Three small text and picture points were corrected.
+
 After the finishing pass (2026-12-24, board e47da770):
-- Altium DRC 09:01: 0 violations, 0 warnings, 39 rules (`docs/drc_rev7.drc`). Unrouted nets 0. All 611 laser vias are marked as microvias.
+- Altium DRC 09:01: 0 violations, 0 warnings, 39 rules (report in commit 6c484b1). Unrouted nets 0. All 611 laser vias are marked as microvias.
 - `tools/route/expert/check_saved.py`: 2550 tracks, 1084 vias and 916 pads equal the plan; every area keeps its gap to foreign copper; both
   planes are one piece; no open net and no loose ground piece.
 - `tools/route/expert/silk/saved.py`: every printed name and mark is clear of pads, parts and board edge; no mask openings of two parts touch.
@@ -127,7 +163,8 @@ After the re-route (2026-12-23):
 - Every drill count changed, so all release documents must be made again before an order. 40 sites have lasers on both sides of a
   buried via (Rev 6: 55).
 - The release points of `docs/rev6_layout.md` still apply: the assembly texts still describe the 3M socket at X3 and the release names
-  still say Rev 4.
+  still say Rev 4. When `tools/fab_notes.py` is ported: it reads the six free pads as part None in one reader and '' in the other (lines 736 to 740
+  and 805 to 811) and would stop there.
 
 ## How it was applied
 
@@ -147,3 +184,9 @@ Tools > Teardrops, GroundFill of `_Areas`, Repour All, ConnRev7, stack values in
 `mark_microvias.py`; open, DRC, save. Corrections of the review: one script (vias, core area, JTAG names), Repour All, ConnRev7, the Dk values, save and
 close; `rule_order.py --apply` and `mark_microvias.py --expect 611`; open, Repour All, DRC, save. The scripts in `tools/` were written again afterwards with every correction made on the way, and have not
 been run in that form. Three teardrops less than 0.40 mm from the board edge (y 0.38) were deleted after the teardrop run.
+
+**Fiducials, 2026-12-24**
+
+Backup of the state before: `backups/pre-fiducials_2026-12-24/` (not in git). In Altium: `FabB7_Fid` (Fiducials), `FabB7_FidRule` (FidRule), Repour All,
+`FabB7_Conn` (ConnRev7: 0 open), DRC 0 / 0, save. `FabB7_Fid` held the rule too when it ran and stopped there, because a rule must be on the board
+before its scope can be tested; the rule part is `FabB7_FidRule` since then.

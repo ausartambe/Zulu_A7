@@ -86,6 +86,9 @@ def read_board(pcb, out):
         return [round(mm(x) - X0, 4), round(-mm(y) - Y0, 4)]
     fps = []
     for fp in b.GetFootprints():
+        # KiCad wraps each free pad in a nameless footprint. The fiducials FD1 to FD6 are such pads: flat copper, not parts.
+        if not fp.GetReference() and not str(fp.GetFPID().GetLibItemName()) and all(p.GetNumber()[:2] == 'FD' for p in fp.Pads()):
+            continue
         pads = []
         for p in fp.Pads():
             top, bot = p.IsOnLayer(pcbnew.F_Cu), p.IsOnLayer(pcbnew.B_Cu)

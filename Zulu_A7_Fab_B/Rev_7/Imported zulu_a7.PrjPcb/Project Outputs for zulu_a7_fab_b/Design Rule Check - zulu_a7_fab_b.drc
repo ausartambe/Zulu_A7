@@ -1,15 +1,18 @@
 Protel Design System Design Rule Check
 PCB File : C:\Users\tambe\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\Rev_7\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc
 Date     : 12/24/2026
-Time     : 9:01:56 AM
+Time     : 1:41:37 PM
+
+Processing Rule : Clearance Constraint (Gap=0.175mm) ((InNamedPolygon('L2_GND_PLANE') Or InNamedPolygon('L5_VCC3V3_PLANE'))),(IsThruVia)
+Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=0.1mm) (InComponent('X1')),(InNamedPolygon('L5_VCC3V3_PLANE'))
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=0.09mm) (All),(All)
+Processing Rule : Clearance Constraint (Gap=0.2mm) (InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=0.2mm) (InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')),(All)
+Processing Rule : Clearance Constraint (Gap=0.09mm) (All),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=0.1mm) ((InNetClass('SDRAM_DATA') Or InNetClass('SDRAM_ADDR') Or InNetClass('SDRAM_CTRL')) And (OnLayer('L3-SIG') Or OnLayer('L4-SIG'))),(All)
@@ -18,7 +21,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=0.2mm) (InNet('SDRAM-CLK') And (OnLayer('L3-SIG') Or OnLayer('L4-SIG'))),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=0.175mm) ((InNamedPolygon('L2_GND_PLANE') Or InNamedPolygon('L5_VCC3V3_PLANE'))),(IsThruVia)
+Processing Rule : Clearance Constraint (Gap=0.25mm) (InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')),(IsThruPin)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=0.12mm) (InNamedPolygon('PWR_VU_IN') Or InNamedPolygon('PWR_VU_P1') Or InNamedPolygon('PWR_VU_U7') Or InNamedPolygon('PWR_VBATT') Or InNamedPolygon('PWR_SW_L8') Or InNamedPolygon('PWR_VU_NECK') Or InNamedPolygon('PWR_VCC1V0_A') Or InNamedPolygon('PWR_VCC1V0_TN') Or InNamedPolygon('PWR_USB5V0') Or InNamedPolygon('PWR_VCC1V8')),(All)
@@ -33,10 +36,10 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=0.1mm) (InNamedPolygon('PWR_VCC1V0_B')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=0.25mm) (InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')),(IsThruPin)
+Processing Rule : Clearance Constraint (Gap=0.3mm) (InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')),(InNet('USB_D_P') Or InNet('USB_D_N'))
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=0.3mm) (InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')),(InNet('USB_D_P') Or InNet('USB_D_N'))
+Processing Rule : Clearance Constraint (Gap=0.55mm) ((Name = 'Free-FD1') Or (Name = 'Free-FD2') Or (Name = 'Free-FD3') Or (Name = 'Free-FD4') Or (Name = 'Free-FD5') Or (Name = 'Free-FD6')),(All)
 Rule Violations :0
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)

@@ -23,6 +23,9 @@ wx.Log.SetActiveTarget(wx.LogStderr())
 b = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.ALTIUM_DESIGNER).LoadBoard(BOARD, None)
 comps = []
 for fp in b.GetFootprints():
+    # KiCad wraps each free pad in a nameless footprint. The fiducials FD1 to FD6 are such pads, not parts; anything else nameless stays in the list.
+    if not fp.GetReference() and not str(fp.GetFPID().GetLibItemName()) and all(p.GetNumber()[:2] == 'FD' for p in fp.Pads()):
+        continue
     comps.append({'ref': fp.GetReference(), 'layer': 'BOTTOM' if fp.GetLayer() == pcbnew.B_Cu else 'TOP',
                   'rot': round(fp.GetOrientationDegrees() % 360, 3), 'pattern': str(fp.GetFPID().GetLibItemName()),
                   'height': 0.0})

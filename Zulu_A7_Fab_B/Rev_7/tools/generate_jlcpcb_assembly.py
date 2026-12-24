@@ -1650,9 +1650,14 @@ def write_notes_pcbway(parts, geometry, bom_rows):
         "  opening faces it, so the battery cable leaves the board there). X2's holes run along both long "
         "edges and we seat its housings there later: no separation residue where a housing seats.",
         "- Depanel with a supported cutter, not by hand-snapping.",
-        "- The board has no fiducials. Please put global fiducials on the rails",
-        "  (top and bottom) and confirm that they suffice for U1 and the 0201s,",
-        "  or propose another alignment method.",
+        "- The board has three fiducials per side: a round 1.0 mm copper dot in a 2.0 mm mask",
+        "  opening, no paste. Millimetres from the board's lower-left corner, as in the CPL:",
+        "  Top: X 17.20 Y 7.65, X 62.10 Y 1.50, X 37.55 Y 22.30.",
+        "  Bottom (X not mirrored): X 2.05 Y 3.20, X 62.15 Y 1.50, X 66.40 Y 23.00.",
+        "  Bottom: please use all three. The first and the last alone almost match a board",
+        "  turned by 180 degrees (0.8 mm off).",
+        "  Please put global fiducials on the rails as well (top and bottom), placed so that",
+        "  a turned panel does not match.",
         "",
         "CPL AND ORIENTATION",
         f"{CPL_FILENAME}: Designator, Mid X, Mid Y, Layer (Top/Bottom), Rotation.",
@@ -1800,7 +1805,7 @@ def write_notes_pcbway(parts, geometry, bom_rows):
             f"short ends), the break-away tab positions (no tab within 1 mm of X1, which overhangs the "
             f"{x1_mating['edge_compass']} edge at X {min(x1_face_lo, x1[0]):.1f}-{max(x1_face_hi, x1[2]):.1f} mm, "
             "and no tab residue where "
-            "X2's housings seat along the long edges) and rail fiducials (and that rail fiducials alone suffice);",
+            "X2's housings seat along the long edges) and rail fiducials;",
             78, subsequent_indent="  "),
         "- your bottom-side CPL rotation convention;",
         "- authorized sourcing for U1 and U2, and any lines with no stock;",

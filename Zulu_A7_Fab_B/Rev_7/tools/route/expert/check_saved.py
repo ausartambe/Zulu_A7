@@ -141,6 +141,7 @@ def main():
         for q in B['tp']:
             z = next(iter(q['layers'].values())); W2, H2 = (z['w'], z['h']) if round(z['rot']) % 180 == 0 else (z['h'], z['w']); T[(q['ref'], q['pad'])].append((q['x'], q['y'], W2, H2, q['net'], [] if q['drill'] else sorted(q['layers'])))
         for q in M['pads']:
+            if not q['ref'] and q['pad'][:2] == 'FD': continue     # fiducials (2026-12-24): tools/fiducial_check.py
             c = [t for t in T[(q['ref'], q['pad'])] if max(abs(t[0] - q['x']), abs(t[1] - q['y'])) < .0021 and t[4] == q['net'] and (not t[5] or t[5] == sorted(q['layers'])) and (t[5] == [] or max(abs(t[2] - q['w']), abs(t[3] - q['h'])) < .003)]
             if c: T[(q['ref'], q['pad'])].remove(c[0])
             else: w.append((q['ref'], q['pad'], q['x'], q['y'], q['w'], q['h'], q['net'], q['layers'], 'plan', T[(q['ref'], q['pad'])][:1]))

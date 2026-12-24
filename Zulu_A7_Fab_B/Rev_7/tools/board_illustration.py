@@ -34,7 +34,7 @@ Inputs
                                  backups/illustration_rev2/.
                                  Fab B Rev 6 (2026-12-16): base.json (route_model.py) and comps.json (comps_from_board.py) re-read from the board.
                                  Fab B Rev 7 (2026-12-24): both read again; the poured areas, teardrops and printed lines and dots are drawn too
-                                 (route/expert/regions.py and silk/sk.py read them from the PcbDoc).
+                                 (route/expert/regions.py and silk/sk.py read them from the PcbDoc). Same day: base.json read again with the fiducials.
 Output
   docs/board_illustration_top.png     (about 2300 px wide, white background)
   docs/board_illustration_bottom.png  the back, seen from below (mirrored left-right, so X2 pin 1 is on the left):
@@ -80,7 +80,7 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = 'e47da770a72e1117f3c52b92061e0276'    # Fab B Rev 7 2026-12-24, not released (Rev 6: 5109fff4 2026-12-18 LD5 blue; Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
+RELEASED_MD5 = '15fb8c95e6c7bf5d7244968d5c76f2e7'    # Fab B Rev 7 2026-12-24 with fiducials, not released (Rev 6: 5109fff4 2026-12-18 LD5 blue; Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'
@@ -286,6 +286,10 @@ def draw(ax, M, D, silk, pts_per_mm):
             continue
         z = 5 if p['ref'] in ('BTN',) else 2
         ax.add_patch(Rectangle((p['x'] - p['w'] / 2, p['y'] - p['h'] / 2), p['w'], p['h'], fc=PAD, lw=0, zorder=z))
+    # fiducials: free pads FD1 to FD3 (no part)
+    for p in M['pads']:
+        if not p['ref'] and p['pad'][:2] == 'FD' and 'Top Layer' in p['layers']:
+            ax.add_patch(Circle((p['x'], p['y']), p['w'] / 2, fc=PAD, lw=0, zorder=2))
 
     def box(ref):
         b = bodies.get(ref, {}).get('body') or []
@@ -503,6 +507,10 @@ def draw_bottom(ax, M, D, silk, pts_per_mm):
         if p['drill'] or side.get(p['ref']) != 'BOTTOM' or (p['layers'] and 'Bottom Layer' not in p['layers']):
             continue
         rect(padbox(p), z=2, fc=PAD, lw=0)
+    # fiducials: free pads FD4 to FD6 (no part)
+    for p in M['pads']:
+        if not p['ref'] and p['pad'][:2] == 'FD' and 'Bottom Layer' in p['layers']:
+            ax.add_patch(Circle((X(p['x']), p['y']), p['w'] / 2, fc=PAD, lw=0, zorder=2))
     # bodies
     for ref, v in bodies.items():
         if ref.startswith('X2[') or not v['body'] or side.get(ref) != 'BOTTOM':
