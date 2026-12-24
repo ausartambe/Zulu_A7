@@ -8,8 +8,9 @@ are the same, so the pin file `vivado/zulu_a7_fab_b_rev5_pins.xdc` is still vali
 (pictures in `docs/rev7_compare/`).
 
 Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
-- md5 8ed499feb1dc2ebed1c0177dd267163a, 4371968 bytes, saved 2026-12-23 20:16
-- SHA-256 088CB0538B4D88104F93776E0A18ED2EDF061831A035E268591BF74F8D28DE61
+- md5 ba1105bc9312955b9760c121be307e7a, 4389888 bytes, saved 2026-12-23 20:39
+- SHA-256 0E58BA48F6EE55D93441DE9556118D55BEA6B536892D7E1023E63AED0E8CE5A0
+- The re-route was saved at 20:16 as md5 8ed499feb1dc2ebed1c0177dd267163a; after that only the dimensions below were added.
 
 ## What changed against Rev 6
 
@@ -29,6 +30,22 @@ Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
 - **USB:** both lines are 12.135 mm.
 - **Seven dead vias of Rev 6 are gone:** VCC3V3 (33.65, 19.525), USB5V0 (25.875, 21.725), GND (25.375, 21.5) and (52.475, 21.125),
   FT-VPHY (25.175, 15.4), VBATT (12.7, 1.86) and (12.7, 2.3).
+
+## Dimensions on the layout
+
+![Rev 7 in Altium with the dimensions](rev7_dimensions.jpg)
+
+The mechanical layer 5, now named **Dimensions**, shows the board size and the connector places in inches: outline 2.70 x 1.00, X2 pin
+pitch 0.10, groups, gap and rows, and the places of X1, X3, X4, X5 and J1. X1, X3, X4 and X5 are measured to their centres, J1 to its pin
+12. They are plain lines and texts, not live Altium dimensions: they do not follow a part that moves.
+
+- `tools/route/dimensions/dims.json` says what is measured, by pad name or board edge; no value is typed in.
+- After a part moves: extract the board to `tools/route/human_route/model_base.json`, run `emit_dims.py` in `tools/route/dimensions`,
+  then DimsDraw of `tools/FabB7_Dims` in Altium. It clears the layer and draws it again. `check_dims.py` compares the saved board with
+  the table.
+- Drawing only. Against the board before it, vias, pads, fills, regions, polygons, rules, nets and parts are byte for byte the same, and
+  no track or text of another layer changed (`check_dims.py --before`). DRC 0 / 0 again at 20:38.
+- The release script packs a fixed list of layers, and Dimensions is not on it. Do not plot this layer for the fab.
 
 ## Checks on the saved file
 
