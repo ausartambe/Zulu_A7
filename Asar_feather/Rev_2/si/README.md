@@ -2,6 +2,8 @@
 
 Analysis only. Nothing here touches the PcbDoc, the schematics or the library. The write-up is `../docs/sdram_si.md`.
 
+The two vendor models in `ibis/` are not in the repository. The root `README.md` says where to get them.
+
 | Path | What it is |
 |---|---|
 | `board/asar_feather_6169774b.PcbDoc` | Snapshot of the PcbDoc that was analysed (md5 `6169774b4ead5c026696c608dab7d9af`). |

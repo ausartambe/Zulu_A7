@@ -34,6 +34,12 @@ Datasheet/
 *_sd.pdf
 board/*.pdf
 
+# Vendor simulation models and data sheet texts: same reason. They stay on disk
+# for the signal-integrity scripts. The *.ibs of the FPGA is written again by
+# Zulu_A7_no_pmod/Rev_2/si/vivado/ibis.tcl; the SDRAM model comes from Alliance Memory.
+*.ibs
+Zulu_A7_no_pmod/Rev_2/si/series_r/txt/
+
 # Fusion/Eagle revision archives. Saved by the CAD tool, not by anything here,
 # and superseded the moment the board is regenerated.
 archives/

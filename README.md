@@ -131,6 +131,14 @@ Notes:
   `tools/change_record.py`, and the Altium copy's `tools/bom_audit.py`,
   `tools/connectivity_check.py` and `tools/stage13/xdc_check.py`, lose their
   ball checks or fail.
+- The vendors' simulation models (`*.ibs`) are not tracked either. The
+  signal-integrity scripts in `Zulu_A7_no_pmod/Rev_2/si/` and
+  `Asar_feather/Rev_2/si/` need two of them:
+  - FPGA: run `Zulu_A7_no_pmod/Rev_2/si/vivado/ibis.tcl` in Vivado and copy
+    `zulu_a7_no_pmod_u1.ibs` to `Asar_feather/Rev_2/si/ibis/` as well.
+  - SDRAM: get `Alliance-Memory_AS4C32M16SB-7TCN_Ibis.ibs` from Alliance
+    Memory and put it in `Asar_feather/Rev_2/si/ibis/` and
+    `Zulu_A7_no_pmod/Rev_2/si/ibis/as4c32m16sb/`.
 ## Licence
 
 See [LICENSE](LICENSE). Except for the third-party material listed there,
@@ -145,5 +153,5 @@ Digilent uses on the Cmod A7, and the SDRAM, microSD and GPIO ball
 assignments were first checked against the Cmod A7-35T. No Digilent file is
 in this repository, and this licence grants nothing on Digilent's behalf.
 
-Vendor datasheets and the AMD/Xilinx pinout file are not in this repository
-(`Datasheet/` is ignored).
+Vendor datasheets, vendor simulation models and the AMD/Xilinx pinout file
+are not in this repository (`Datasheet/` and `*.ibs` are ignored).

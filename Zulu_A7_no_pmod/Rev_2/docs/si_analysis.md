@@ -15,7 +15,8 @@ below): the result to use for the SDRAM bus.
 | U4 W25Q128JVSIQ | Winbond publishes one, but behind a login | generic **LVC** until the user downloads it (needs their Winbond sign-in) |
 | Q1 ECS-3225SMV | none published | not modelled |
 
-Vendor files live in `si/ibis/` (git-ignored: vendor licences, public repo).
+Vendor files live in `si/ibis/` (git-ignored: vendor licences, public repo). The U1 model `si/vivado/zulu_a7_no_pmod_u1.ibs`
+is ignored for the same reason; `si/vivado/ibis.tcl` writes it again.
 
 ## Board changes made for SI
 - Production board: the six 'Schematic Supply Nets' rules had 0 V; set GND/GNDADC 0, VCC3V3 3.3, VCC1V8 1.8,
@@ -49,7 +50,7 @@ Vendor files live in `si/ibis/` (git-ignored: vendor licences, public repo).
 5. FT2232H and flash use generic models; Q1 none.
 
 ## Files
-`si/vivado/` (U1 IBIS + Tcl), `si/ibis/` (vendor models, ignored), `si/altium_si/` (SI-only project + scripts),
+`si/vivado/` (Tcl for the U1 IBIS; the model itself is ignored), `si/ibis/` (vendor models, ignored), `si/altium_si/` (SI-only project + scripts),
 `si/results/` (screening tables, failure report from the no-plane run).
 
 ## Independent SDRAM-bus cross-check (ngspice + IBIS, 2026-11-12) -- `si/spice/`

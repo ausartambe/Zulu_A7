@@ -72,7 +72,7 @@ at the max corner); with them they read 0 % on both stacks (decision 4).
 
 ## 3. Premise check: what does not fix it
 
-Source: `si/series_r/premise_check.md`, with text extracts in `si/series_r/txt/`.
+Source: `si/series_r/premise_check.md`, with text extracts in `si/series_r/txt/` (vendor documents, kept out of the repository).
 
 | Option without a board change | Result | Source |
 |---|---|---|
