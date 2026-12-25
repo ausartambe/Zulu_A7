@@ -1,20 +1,26 @@
 # -*- coding: utf-8 -*-
 """Write the notes and via-in-pad CSV, then build and validate the PROVISIONAL
-Asar A7 Feather Rev 3 PCBWay fabrication ZIP.
+Asar A7 Feather Rev 4 PCBWay fabrication ZIP.
 
     python tools/package_fabrication_release.py
 
-REV 3 (2026-12-16): X3 is the push-push Molex 503398-1892 instead of the Hirose
-DM3D-SF (tools/route/x3_molex/SPEC.md). Copied from Rev 2's script, which keeps
-the history of the earlier issues and their checks. Here the notes describe one
-step only, Rev 2's released 2026-12-16 package -> this board, and every figure
-of it is measured at run time against files of ../Rev_2 pinned by their hashes:
-the board and its fab_facts.json (both in git) and the fabrication zip (not in
-git). Nothing about the change is typed except the two part names.
+REV 4 (2026-12-25): Rev 3 with the routing redrawn on a 0/45/90 degree grid
+(docs/rev4_layout.md) and the finishing pass (docs/finishing_pass.md): ground
+fill on Top and Bottom, the VCC1V0 area, more GND columns under U8, teardrops,
+C38 beside Q1 and six fiducials FD1-FD6. Copied from Rev 3's script; Rev 2's and
+Rev 3's scripts keep the history of the earlier issues and their checks. Here the
+notes describe one step only, Rev 3's released 2026-12-16 package -> this board,
+and every figure of it is measured at run time against files of ../Rev_3 pinned
+by their hashes: the board and its fab_facts.json (both in git) and the
+fabrication zip (not in git).
 
 PINS: the PcbDoc's hashes, the drill table and the microvia total were entered on
-2026-12-16 from the saved board cb7d230a and its drill export, after they matched
-the applied routing plan (102 through, 321 buried, 1386 laser). Set them to None
+2026-12-25 from the saved board 3e44a511 and its drill export, after they matched
+fab_facts.json and docs/finishing_pass.md (112 through, 307 buried, 1334 laser;
+mark_microvias.py --verify 1334). The same day the release review's DFM-1/DFM-5 neck-down
+(tools/route/neck/, AsarR4X_Neck3.pas: of 54 tracks, 47 narrowed in place and 7 shortened
+with a 0.20-0.40 mm neck track added at the pad; no pad, via or part touched) gave board
+97dc5fc4; its hashes replaced 3e44a511's, and its drill export matched the table unchanged. Set them to None
 for a new board: the script then stops before it writes anything and prints the
 measured values. DRC_BEFORE_SAVE stays None unless the release DRC ran just before
 the final save.
@@ -29,7 +35,7 @@ gap, offset-drill census, edge distances of the PANEL note), or comes from the
 two release gates: tools/release_body_gate.py (component bodies, and the
 fastener keepout at the mounting holes with X3's dated exception at holes C and
 D) and tools/mating_gate.py (X3's housing front and card end against the board
-edge). The script never regenerates CAM outputs and never touches Altium; it
+edge). The fiducials are checked by generate_pcbway_assembly.py. The script never regenerates CAM outputs and never touches Altium; it
 fails if any input is missing, empty, older than the PcbDoc, or does not match.
 
 The release is PROVISIONAL until PCBWay confirms the numbered items on this
@@ -55,6 +61,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fab_facts  # noqa: E402
 import plane_gaps  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "route", "neck"))
+import neck_plan  # noqa: E402  (release review 2026-12-25 DFM-1/DFM-5: the neck-down rule and its gate)
 
 ROOT = os.path.dirname(HERE)
 PROJECT = os.path.join(ROOT, "Asar_feather.PrjPcb")
@@ -62,31 +70,31 @@ OUTPUTS = os.path.join(PROJECT, "Project Outputs for asar_feather")
 FABRICATION = os.path.join(ROOT, "fabrication")
 PCB = os.path.join(PROJECT, "asar_feather.PcbDoc")
 DRC = os.path.join(OUTPUTS, "Design Rule Check - asar_feather.drc")
-RELEASE_PREFIX = "Asar_Feather_Rev3"     # as in generate_pcbway_assembly.py
+RELEASE_PREFIX = "Asar_Feather_Rev4"     # as in generate_pcbway_assembly.py
 DEFAULT_NOTE = os.path.join(FABRICATION, RELEASE_PREFIX + "_PCBWay_FAB_NOTES.txt")
 DEFAULT_CSV = os.path.join(FABRICATION, RELEASE_PREFIX + "_VIA_IN_PAD.csv")
-# Saved 2026-12-16 09:29:39 (docs/x3_molex.md). None makes check_pins() print the measured values. Rev 2's history of pins
+# Saved 2026-12-24 21:16:09 (docs/finishing_pass.md). None makes check_pins() print the measured values. Rev 2's history of pins
 # is in its own script. The SHA-256 is printed in the notes.
-EXPECTED_PCB_SHA256 = "0A5AD0CD5A7757915C23591887F21D3E6DED767690EE8E409F4CE5A4D8124A22"
-EXPECTED_PCB_MD5 = "cb7d230ac1dd933e5c51a880638880d2"
-REVISION = "Asar A7 Feather Rev 3"
-SILK_REVISION, OLD_SILK_REVISION = "REV3", "REV2"   # Top Overlay mark beside U2's pin-1 corner
-RELEASE_DATE = "2026-12-16"   # the day the packages are built; the same date in generate_pcbway_assembly.py
+EXPECTED_PCB_SHA256 = "3C757A56B30924FD6C8AAAB8E02127D9826244FFA351B6C0A1F653972DE83AB9"
+EXPECTED_PCB_MD5 = "97dc5fc4ebc8fcb6ad15c4e5535a7ef7"
+REVISION = "Asar A7 Feather Rev 4"
+SILK_REVISION, OLD_SILK_REVISION = "REV4", "REV3"   # Top Overlay mark beside U2's pin-1 corner
+RELEASE_DATE = "2026-12-25"   # the day the packages are built; the same date in generate_pcbway_assembly.py
 # None: the DRC report must be newer than the PcbDoc. Only if the release DRC ran on the reopened board just before
 # Altium's final save (as on Rev 2): that run's ("M/D/YYYY", "h:mm:ss AM") from the report, at most DRC_BEFORE_SAVE_S
 # older than the PcbDoc.
 DRC_BEFORE_SAVE = None
 DRC_BEFORE_SAVE_S = 180
 DEFAULT_ARCHIVE = os.path.join(FABRICATION, "%s_PCBWay_Fabrication_%s_PROVISIONAL.zip" % (RELEASE_PREFIX, RELEASE_DATE))
-# Rev 2 as released on 2026-12-16, the reference of every "was" figure and of the files-changed paragraph (read only)
-REV2 = os.path.normpath(os.path.join(ROOT, "..", "Rev_2"))
-REV2_RELEASE_DATE = "2026-12-16"
-REV2_PCB = os.path.join(REV2, "Asar_feather.PrjPcb", "asar_feather.PcbDoc")
-REV2_PCB_MD5 = "9f45232b1807c608c17f15b4a2eac0c8"
-REV2_FACTS = os.path.join(REV2, "tools", "fab_facts.json")
-REV2_FACTS_SHA256 = "E50AC8C3163B93C07C5BF376B2C8C0B9BF2A4003F6651891A5F7B73E5CF883D0"
-REV2_ZIP = os.path.join(REV2, "fabrication", "Asar_Feather_Rev2_PCBWay_Fabrication_2026-12-16_PROVISIONAL.zip")
-REV2_ZIP_SHA256 = "D4AFD4E2F82745DC067F19DDF5571CC4F10BB2AE6F762A549523148F14ACC785"
+# Rev 3 as released on 2026-12-16, the reference of every "was" figure and of the files-changed paragraph (read only)
+REV3 = os.path.normpath(os.path.join(ROOT, "..", "Rev_3"))
+REV3_RELEASE_DATE = "2026-12-16"
+REV3_PCB = os.path.join(REV3, "Asar_feather.PrjPcb", "asar_feather.PcbDoc")
+REV3_PCB_MD5 = "cb7d230ac1dd933e5c51a880638880d2"
+REV3_FACTS = os.path.join(REV3, "tools", "fab_facts.json")
+REV3_FACTS_SHA256 = "08AC3056913638DA8255226ECC69B332D29F23C7CC5B16B4B93D46E89DD24C78"   # with LF line ends (= git blob)
+REV3_ZIP = os.path.join(REV3, "fabrication", "Asar_Feather_Rev3_PCBWay_Fabrication_2026-12-16_PROVISIONAL.zip")
+REV3_ZIP_SHA256 = "95F1CF3033C3F816EECED4A4029D44F0E0EEDF2623F16860A4A51963C2A91999"
 X3_PATTERN = "MOLEX-503398-1892"
 # Q6 (and point G of the assembly notes, which takes it from here): the narrowest copper strip between clearance holes in
 # mm, of the L2 pour in the U1 field and of the L5 pour anywhere. plane_gaps.py measures both on this data's G1 and G4 on
@@ -117,24 +125,24 @@ BASE = "asar_feather"
 OUTLINE = (0.0, 0.0, 50.80, 22.86)  # GM profile, mm
 CORNER_R = 2.54
 GERBER_EXTENSIONS = ["GTL", "G1", "G2", "G3", "G4", "GBL", "GTS", "GBS", "GTO", "GBO", "GTP", "GBP", "GM"]
-# file suffix -> {tool: (diameter mm, hits)} from asar_feather.DRR, exported 2026-12-16 10:59:15.
-# Rev 2's last table (asar_feather.DRR 2026-12-11 14:53:01), for comparison: plated TXT {"03": (0.20, 107), "05":
-# (1.00, 28)}, non-plated TXT {"06": (2.50, 4)}, slots {"04": (0.50, 2)}, TX3 {"02": (0.15, 315)}, TX6 {"01": (0.10,
-# 180), "02": (0.15, 227)}, TX7 {"01": (0.10, 128), "02": (0.15, 199)}, TX9 {"01": (0.10, 63), "02": (0.15, 244)},
-# TX10 {"01": (0.10, 44), "02": (0.15, 292)}; 1377 microvias.
+# file suffix -> {tool: (diameter mm, hits)} from asar_feather.DRR, exported 2026-12-25 06:27:55.
+# Rev 3's released table (asar_feather.DRR 2026-12-16 10:59:15), for comparison: plated TXT {"03": (0.20, 102), "05":
+# (1.00, 28)}, non-plated TXT {"06": (2.50, 4)}, slots {"04": (0.50, 2)}, TX3 {"02": (0.15, 321)}, TX6 {"01": (0.10,
+# 180), "02": (0.15, 230)}, TX7 {"01": (0.10, 128), "02": (0.15, 205)}, TX9 {"01": (0.10, 62), "02": (0.15, 246)},
+# TX10 {"01": (0.10, 41), "02": (0.15, 294)}; 1386 microvias.
 EXPECTED_DRILLS = {
-    "RoundHoles-Plated.TXT": {"03": (0.20, 102), "05": (1.00, 28)},
+    "RoundHoles-Plated.TXT": {"03": (0.20, 112), "05": (1.00, 28)},
     "RoundHoles-NonPlated.TXT": {"06": (2.50, 4)},
     "SlotHoles-Plated.TXT": {"04": (0.50, 2)},
-    "RoundHoles-Plated.TX3": {"02": (0.15, 321)},
-    "RoundHoles-Plated.TX6": {"01": (0.10, 180), "02": (0.15, 230)},
-    "RoundHoles-Plated.TX7": {"01": (0.10, 128), "02": (0.15, 205)},
-    "RoundHoles-Plated.TX9": {"01": (0.10, 62), "02": (0.15, 246)},
-    "RoundHoles-Plated.TX10": {"01": (0.10, 41), "02": (0.15, 294)},
+    "RoundHoles-Plated.TX3": {"02": (0.15, 307)},
+    "RoundHoles-Plated.TX6": {"01": (0.10, 173), "02": (0.15, 223)},
+    "RoundHoles-Plated.TX7": {"01": (0.10, 121), "02": (0.15, 199)},
+    "RoundHoles-Plated.TX9": {"01": (0.10, 59), "02": (0.15, 237)},
+    "RoundHoles-Plated.TX10": {"01": (0.10, 38), "02": (0.15, 284)},
 }
 FILE_TYPE = {"RoundHoles-NonPlated.TXT": "NON_PLATED"}
 MICROVIA_FILES = ("RoundHoles-Plated.TX6", "RoundHoles-Plated.TX7", "RoundHoles-Plated.TX9", "RoundHoles-Plated.TX10")
-EXPECTED_MICROVIA_TOTAL = 1386
+EXPECTED_MICROVIA_TOTAL = 1334
 EXPECTED_LAYER_MAP = {
     "RoundHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
     "SlotHoles-Plated.TXT": "gtl,g1,g2,g3,g4,gbl",
@@ -172,8 +180,8 @@ def check_pins():
     """Stop, before anything is written, while a pin is PENDING or the PcbDoc is not the pinned one; print what to
     compare with the applied routing plan and then enter."""
     sha, pcb_md5 = sha256(PCB), md5(PCB)
-    if pcb_md5 == REV2_PCB_MD5:
-        raise ValueError("Rev_3's PcbDoc is still Rev 2's board (MD5 %s): nothing to release" % pcb_md5[:8])
+    if pcb_md5 == REV3_PCB_MD5:
+        raise ValueError("Rev_4's PcbDoc is still Rev 3's board (MD5 %s): nothing to release" % pcb_md5[:8])
     pending = [n for n in ("EXPECTED_PCB_SHA256", "EXPECTED_PCB_MD5", "EXPECTED_DRILLS", "EXPECTED_MICROVIA_TOTAL")
                if globals()[n] is None]
     if pending:
@@ -362,6 +370,185 @@ def read_outline():
     return box, arcs, lines
 
 
+# Rev 4 finishing pass: the GND pads that join the Top / Bottom GND fill directly (no thermal relief), as rule
+# PolygonConnect_GND_SOLID scopes them; solid_gnd_text() checks the rule on the PcbDoc and both notes print its text
+# (release review 2026-12-25: the assembly notes had named only U2 and U8).
+SOLID_GND_SCOPE = ("(Name = 'U2-EP') Or (Name = 'U8-29') Or (Name = 'X1-MP1') Or (Name = 'X1-MP2') Or (Name = 'X1-MP3') "
+                   "Or (Name = 'X1-MP4') Or (Name = 'X5-MP1') Or (Name = 'X5-MP2') Or (Name = 'X3-G1') Or (Name = 'X3-G2') "
+                   "Or (Name = 'X3-G3') Or (Name = 'X3-G4') Or (IsPad And InNet('GND') And (InComponent('C149') Or "
+                   "InComponent('C78') Or InComponent('C85') Or InComponent('C86')))")
+SOLID_GND_TEXT = ("the exposed pads of U2 (top) and U8 (bottom), the shell tabs of X1 (MP1-MP4, top) and X5 (MP1/MP2, top), "
+                  "and the shell pads G1-G4 of X3 (bottom), and the GND pads of the 0805 capacitors C78, C85, C86 and C149 "
+                  "(bottom)")
+
+
+def solid_gnd_text():
+    """SOLID_GND_TEXT, after checking that rule PolygonConnect_GND_SOLID of the PcbDoc is enabled, Direct and scoped
+    exactly as SOLID_GND_SCOPE."""
+    import pad_gate
+    rules = [r for r in pad_gate.read_rules(PCB) if r.get("NAME") == "PolygonConnect_GND_SOLID"]
+    if len(rules) != 1 or rules[0].get("ENABLED") != "TRUE" or rules[0].get("CONNECTSTYLE") != "Direct" or \
+            rules[0].get("SCOPE1EXPRESSION") != SOLID_GND_SCOPE or rules[0].get("SCOPE2EXPRESSION") != "All":
+        raise ValueError("rule PolygonConnect_GND_SOLID changed: %s; update SOLID_GND_SCOPE / SOLID_GND_TEXT" % rules)
+    return SOLID_GND_TEXT
+
+
+TAB_WINDOWS = {"bottom": ((2.6, 5.2), (45.6, 48.2)), "top": ((2.6, 5.2), (45.6, 48.2)), "left": ((2.6, 5.2),)}
+
+
+def outer_copper_edge(ext, npth=(), step=0.02):
+    """Rev 4 (ground fill on Top and Bottom): {"fill": (gap, x, y), "all": (gap, x, y), "window": (gap, x, y)} of the
+    dark copper of the outer layer `ext` (GTL / GBL) to the board outline (straight edges and corner arcs), in mm.
+    "fill" counts the G36 regions (the pours), "all" also the flashes and draws, "window" any dark copper in the panel
+    tab windows (TAB_WINDOWS: copper whose position along the edge is inside a window's span, measured square to the
+    edge; past a window's end the general edge gap applies), "npth" the pours to the nearest of the `npth` hole centres
+    (ValueError if a centre lies inside a dark region). Draws, region edges and rectangle flashes are sampled every `step` mm; clear (LPC)
+    objects are ignored, which can only make the gaps smaller. Altium writes no arcs on these layers (checked)."""
+    text = open(out("%s.%s" % (BASE, ext)), encoding="ascii").read()
+    if "%MOMM*%" not in text or "%FSLAX44Y44*%" not in text:
+        raise ValueError("%s is not metric 4.4" % ext)
+    W, H, R = OUTLINE[2], OUTLINE[3], CORNER_R
+    ap, cur, dark, region, mode, edges = {}, None, True, None, "G01", []
+    for m in re.finditer(r"%ADD(\d+)([RCO]),([\d.]+)(?:X([\d.]+))?\*%", text):
+        a, b = float(m.group(3)), float(m.group(4) or m.group(3))
+        ap[int(m.group(1))] = (m.group(2), a / 2, b / 2)
+    for m in re.finditer(r"AMPARAMS\|DCode=(\d+)\|XSize=([\d.]+)mm\|YSize=([\d.]+)mm\|.*?\|Rotation=([\d.]+)\|", text):
+        hx, hy, rot = float(m.group(2)) / 2, float(m.group(3)) / 2, float(m.group(4)) % 180
+        if rot not in (0.0, 90.0):
+            raise ValueError("%s: macro D%s turned %s degrees; outer_copper_edge() takes 0 / 90 / 180 / 270 only"
+                             % (ext, m.group(1), m.group(4)))
+        ap[int(m.group(1))] = ("R",) + ((hx, hy) if rot == 0 else (hy, hx))   # rounded rectangle: its (turned) box
+    if text.count("%AM") != len(re.findall(r"AMPARAMS\|", text)):
+        raise ValueError("%s has aperture macros without an AMPARAMS comment" % ext)
+    best = {k: (9.0, None, None) for k in ("fill", "all", "window", "npth")}
+
+    def edge_gap(x, y, r):
+        if x < R and y < R:
+            d = R - math.hypot(x - R, y - R)
+        elif x > W - R and y < R:
+            d = R - math.hypot(x - (W - R), y - R)
+        elif x < R and y > H - R:
+            d = R - math.hypot(x - R, y - (H - R))
+        elif x > W - R and y > H - R:
+            d = R - math.hypot(x - (W - R), y - (H - R))
+        else:
+            d = min(x, y, W - x, H - y)
+        return d - r
+
+    def window_gap(x, y, r):
+        d = 9.0
+        for edge, spans in TAB_WINDOWS.items():
+            along, off = (x, y) if edge == "bottom" else (x, H - y) if edge == "top" else (y, x)
+            if any(lo - r < along < hi + r for lo, hi in spans):
+                d = min(d, off - r)
+        return d
+
+    def note(x, y, r, kind):
+        g = edge_gap(x, y, r)
+        if kind == "fill" and npth:
+            h = min(math.hypot(x - hx, y - hy) for hx, hy in npth)
+            if h < best["npth"][0]:
+                best["npth"] = (h, x, y)
+        for k in ((kind, "all") if kind == "fill" else ("all",)):
+            if g < best[k][0]:
+                best[k] = (g, x, y)
+        w = window_gap(x, y, r)
+        if w < best["window"][0]:
+            best["window"] = (w, x, y)
+
+    def segment(x0, y0, x1, y1, r, kind):
+        n = max(1, int(math.ceil(math.hypot(x1 - x0, y1 - y0) / step)))
+        for i in range(n + 1):
+            note(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, r, kind)
+
+    def inside(poly, px, py):
+        hit = False
+        for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+            if (ay > py) != (by > py) and px < ax + (py - ay) * (bx - ax) / (by - ay):
+                hit = not hit
+        return hit
+
+    def shoelace(poly):
+        return abs(sum(ax * by - bx * ay for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]))) / 2
+
+    x = y = 0.0
+    regions, big, max_area, in_macro = 0, 0, 0.0, False
+    for raw in text.splitlines():
+        s = raw.strip()
+        if in_macro:                                   # aperture macro body, up to the closing %
+            in_macro = not s.endswith("%")
+            continue
+        if s.startswith("%AM"):
+            in_macro = not s.endswith("%")
+            continue
+        if s == "%LPD*%":
+            dark = True
+            continue
+        if s == "%LPC*%":
+            dark = False
+            continue
+        if s == "G36*":
+            region, edges = [], []
+            continue
+        if s == "G37*":
+            if dark and region and len(region) > 2:
+                regions += 1
+                for hx, hy in npth:
+                    if inside(region, hx, hy):
+                        raise ValueError("%s: a dark region covers the non-plated hole at (%.3f, %.3f)" % (ext, hx, hy))
+                # fix check 2026-12-25: Altium writes every teardrop as a region too (0.6 mm2 at most here), so only
+                # regions of 1 mm2 or more are pour ("fill", "npth"); the small ones count as copper ("all") only
+                area = shoelace(region)
+                kind = "fill" if area >= 1.0 else "small"
+                if kind == "fill":
+                    big += 1
+                    max_area = max(max_area, area)
+                for e in edges:
+                    segment(*e, 0.0, kind)
+            region = None
+            continue
+        m = re.fullmatch(r"(?:G54)?D(\d+)\*", s)
+        if m and int(m.group(1)) >= 10:
+            cur = int(m.group(1))
+            continue
+        m = re.fullmatch(r"(?:X(-?\d+))?(?:Y(-?\d+))?D0([123])\*", s)
+        if not m:
+            # everything else must be a comment, a header or an aperture definition; anything that could move the
+            # position or draw (arcs, step-repeat, mirroring, unknown words) stops the measurement
+            if not (s == "" or s.startswith("G04") or s in ("G01*", "G71*", "G75*", "M02*") or
+                    re.fullmatch(r"%(MOMM|FSLAX44Y44|ADD\d+[A-Z][A-Z0-9]*(?:,[\d.X]+)?)\*%", s) or
+                    re.fullmatch(r"%TF[^%]*\*%", s)):
+                raise ValueError("%s: outer_copper_edge() does not handle %r" % (ext, s[:60]))
+            continue
+        nx = int(m.group(1)) / 1e4 if m.group(1) else x
+        ny = int(m.group(2)) / 1e4 if m.group(2) else y
+        op = m.group(3)
+        if region is not None and op in ("1", "2"):
+            region.append((nx, ny))
+        if dark and op == "1":
+            if region is not None:
+                edges.append((x, y, nx, ny))
+            else:
+                kind, hx, hy = ap[cur]
+                if kind != "C":
+                    raise ValueError("%s draws with a non-round aperture D%d" % (ext, cur))
+                segment(x, y, nx, ny, hx, "draw")
+        elif dark and op == "3":
+            kind, hx, hy = ap[cur]
+            if kind == "C":
+                note(nx, ny, hx, "flash")
+            else:
+                c = [(nx - hx, ny - hy), (nx + hx, ny - hy), (nx + hx, ny + hy), (nx - hx, ny + hy)]
+                for (ax, ay), (bx, by) in zip(c, c[1:] + c[:1]):
+                    segment(ax, ay, bx, by, 0.0, "flash")
+        x, y = nx, ny
+    if big < 10 or max_area < 20.0 or \
+            any(best[k][1] is None for k in ("fill", "all", "window") + (("npth",) if npth else ())):
+        raise ValueError("%s: %d dark regions, %d of 1 mm2 or more, the largest %.1f mm2; outer_copper_edge() measured %s, "
+                         "so the fill was not seen" % (ext, regions, big, max_area, best))
+    return best
+
+
 def validate_outline():
     box, arcs, lines = read_outline()
     if box != OUTLINE:
@@ -476,18 +663,18 @@ def site_key(pairs):
                               (round(b["x"], 3), round(b["y"], 3), b["span"]))) for _, a, b in pairs)
 
 
-def rev2_figures():
-    """Rev 2's released board (read_board) and its fab_facts.json, both pinned, and checked against each other."""
-    for path, ok in ((REV2_PCB, lambda p: md5(p) == REV2_PCB_MD5), (REV2_FACTS, lambda p: sha256(p) == REV2_FACTS_SHA256)):
+def rev3_figures():
+    """Rev 3's released board (read_board) and its fab_facts.json, both pinned, and checked against each other."""
+    for path, ok in ((REV3_PCB, lambda p: md5(p) == REV3_PCB_MD5), (REV3_FACTS, lambda p: hashlib.sha256(open(p, "rb").read().replace(b"\r\n", b"\n")).hexdigest().upper() == REV3_FACTS_SHA256)):
         if not os.path.isfile(path) or not ok(path):
-            raise ValueError("Rev_2/%s is missing or not the released 2026-12-16 one: the notes' figures of Rev 2 come "
-                             "from it" % os.path.relpath(path, REV2).replace(os.sep, "/"))
-    W = json.load(open(REV2_FACTS, encoding="utf-8"))
-    B = fab_facts.read_board(REV2_PCB)
+            raise ValueError("Rev_3/%s is missing or not the released 2026-12-16 one: the notes' figures of Rev 3 come "
+                             "from it" % os.path.relpath(path, REV3).replace(os.sep, "/"))
+    W = json.load(open(REV3_FACTS, encoding="utf-8"))
+    B = fab_facts.read_board(REV3_PCB)
     spans = Counter(v["span"] for v in B["vias"])
     lasers = sum(spans[s] for s in (fab_facts.T12, fab_facts.T23, fab_facts.T45, fab_facts.T56))
     if (lasers, spans[fab_facts.THRU], spans[fab_facts.T34]) != (W["laser_total"], W["through_total"], W["buried_total"]):
-        raise ValueError("Rev_2/tools/fab_facts.json does not describe Rev 2's board %s" % REV2_PCB_MD5[:8])
+        raise ValueError("Rev_3/tools/fab_facts.json does not describe Rev 3's board %s" % REV3_PCB_MD5[:8])
     return B, W
 
 
@@ -535,6 +722,32 @@ def tight_mask_openings(B):
     return found
 
 
+CHIP_REF = re.compile(r"(C|R|L|LD|FB)\d+$")
+ARRAY_REFS = {"R1", "R4", "R34"}            # 4-resistor arrays (0402 x 4)
+
+
+def tight_words(tight):
+    """The parts of tight_mask_openings(): the chip classes, then every other part by its pads (fix of the release
+    review 2026-12-25: a fixed list missed U4, U8 and X1)."""
+    by_ref = {}
+    for side in ("Top", "Bottom"):
+        for _, rp in tight[side]:
+            ref, pad = rp.split("-", 1)
+            by_ref.setdefault(ref, []).append(pad)
+    chips = sorted({r for r in by_ref if CHIP_REF.match(r) and r not in ARRAY_REFS})
+    arrays = sorted((r for r in by_ref if r in ARRAY_REFS), key=lambda r: int(r[1:]))
+    other = sorted(r for r in by_ref if r not in chips and r not in arrays)
+    words = []
+    if chips:
+        words.append("chip capacitor, resistor, inductor and LED pads")
+    if arrays:
+        words.append("the resistor arrays " + ", ".join(arrays))
+    for r in other:
+        pads = sorted(set(by_ref[r]), key=lambda s: (len(s), s))
+        words.append("%s %s %s" % (r, "pad" if len(pads) == 1 else "pads", ", ".join(pads)))
+    return "; ".join(words)
+
+
 def l5_pour_gap(B):
     """Smallest gap between an L5 track and the VCC3V3 pour it runs through (Q7)."""
     free = [t for t in B["tracks"] if t["layer"] == "L5-VCC3V3" and t["poly"] == -1]
@@ -542,15 +755,28 @@ def l5_pour_gap(B):
 
 
 def moved_refs(a, b):
-    """Parts with a pad at another place, side or name on board b than on board a; the two must hold the same parts."""
+    """Parts with a pad at another place, side or name on board b than on board a; the two must hold the same parts.
+    Free pads (no part, ref None: Rev 4's fiducials FD1-FD6) are left out here; free_pads() lists them."""
     P = []
     for B in (a, b):
         P.append(defaultdict(Counter))
         for p in B["pads"]:
-            P[-1][p["ref"]][(p["pad"], round(p["x"], 3), round(p["y"], 3), p["layer"])] += 1
+            if p["ref"] is not None:
+                P[-1][p["ref"]][(p["pad"], round(p["x"], 3), round(p["y"], 3), p["layer"])] += 1
     if set(P[0]) != set(P[1]):
-        raise ValueError("parts added or removed since Rev 2: %s" % sorted(set(P[0]) ^ set(P[1])))
+        raise ValueError("parts added or removed since Rev 3: %s" % sorted(set(P[0]) ^ set(P[1])))
     return sorted((r for r in P[0] if P[0][r] != P[1][r]), key=natural)
+
+
+def free_pads(B):
+    """{name: (side, x, y, diameter)} of the pads that belong to no part (Rev 4: the six fiducials), copper only."""
+    found = {}
+    for p in B["pads"]:
+        if p["ref"] is None:
+            q = fab_facts.pad_view(p, p["layer"] if p["layer"] in ("Top", "Bottom") else "Top")
+            found[p["pad"]] = (p["layer"], round(p["x"], 3), round(p["y"], 3), round(q["sx"], 3), round(q["sy"], 3),
+                               round(p["hole"], 3))
+    return found
 
 
 def edge_gap(B, ref, edge, only=None):
@@ -570,6 +796,70 @@ def edge_gap(B, ref, edge, only=None):
     if not along:
         raise ValueError("%s has no pads" % ref)
     return best, along
+
+
+def mask_diff(ext):
+    """(added, removed): the flashed openings of this data's mask Gerber `ext` that are not in / are only in Rev 3's
+    released one, as (x, y, half x, half y, corner radius) rounded to 0.1 um."""
+    key = lambda o: (round(o["x"], 4), round(o["y"], 4), round(o["hx"], 4), round(o["hy"], 4), round(o["r"], 4))  # noqa
+    with zipfile.ZipFile(REV3_ZIP) as old:
+        data = old.read("%s.%s" % (BASE, ext))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "%s.%s" % (BASE, ext))
+        open(path, "wb").write(data)
+        was = Counter(key(o) for o in fab_facts.mask_openings(path))
+    now = Counter(key(o) for o in fab_facts.mask_openings(out("%s.%s" % (BASE, ext))))
+    return sorted((now - was).elements()), sorted((was - now).elements())
+
+
+def check_mask_changes(B, B2, fids):
+    """Rev 4's solder masks differ from Rev 3's only by the fiducial openings and C38's move (Top in, Bottom out); so
+    every web the SOLDER MASK paragraph quotes (R130 / R133) is Rev 3's. Returns {side: [fiducial openings, mm]}."""
+    c38 = {side: [(round(p["x"], 4), round(p["y"], 4)) for p in Bx["pads"] if p["ref"] == "C38" and p["layer"] == side]
+           for side, Bx in (("Top", B), ("Bottom", B2))}
+    if len(c38["Top"]) != 2 or len(c38["Bottom"]) != 2:
+        raise ValueError("C38 is not a two-pad part on Top (Rev 4) and Bottom (Rev 3): %s" % c38)
+    openings = {}
+    for side, ext in (("Top", "GTS"), ("Bottom", "GBS")):
+        added, removed = mask_diff(ext)
+        fid_xy = {(round(v[1], 4), round(v[2], 4)): k for k, v in fids.items() if v[0] == side}
+        new_xy = [(a[0], a[1]) for a in added]
+        gone_xy = [(r[0], r[1]) for r in removed]
+        want_new = set(fid_xy) | (set(c38["Top"]) if side == "Top" else set())
+        want_gone = set(c38["Bottom"]) if side == "Bottom" else set()
+        if sorted(new_xy) != sorted(want_new) or sorted(gone_xy) != sorted(want_gone):
+            raise ValueError("%s mask against Rev 3: added %s, removed %s; expected only the fiducials %s and C38"
+                             % (ext, new_xy, gone_xy, sorted(fid_xy.values())))
+        for a in added:
+            if (a[0], a[1]) in fid_xy:
+                if a[2] or a[3]:
+                    raise ValueError("fiducial %s's mask opening is not round" % fid_xy[(a[0], a[1])])
+                openings[fid_xy[(a[0], a[1])]] = round(2 * a[4], 3)
+    return openings
+
+
+def free_texts(path):
+    """Counter of (layer byte, text, x mm, y mm) of the free silkscreen texts (Top / Bottom Overlay, no owning part)
+    of a PcbDoc's Texts6, as
+    board_pictures.read_texts() reads the records; x / y in the file's own frame (both boards share the origin)."""
+    import olefile
+    import struct
+    with olefile.OleFileIO(path) as ole:
+        d = ole.openstream("Texts6/Data").read()
+    found, i = Counter(), 0
+    while i + 5 <= len(d):
+        i += 1
+        subs = []
+        for _ in range(2):
+            n = struct.unpack("<I", d[i:i + 4])[0]
+            subs.append(d[i + 4:i + 4 + n])
+            i += 4 + n
+        b, s = subs
+        txt = s[1:1 + s[0]].decode("latin-1", "replace") if s else ""
+        if b[0] in (33, 34) and struct.unpack("<H", b[7:9])[0] == 0xFFFF and txt.strip():   # Top / Bottom Overlay
+            found[(b[0], txt, round(struct.unpack("<i", b[13:17])[0] * 2.54e-6, 3),
+                   round(struct.unpack("<i", b[17:21])[0] * 2.54e-6, 3))] += 1
+    return found
 
 
 def stack_sites(msd):
@@ -675,7 +965,7 @@ def excellon_bytes(data, kind):
         os.remove(handle.name)
 
 
-# package file -> what the notes call it; FIXED ones must show Rev 2's image, MUST ones cannot
+# package file -> what the notes call it; FIXED ones must show Rev 3's image, MUST ones cannot
 FILE_WORDS = {"GTL": "Top copper (GTL)", "G1": "L2 copper (G1)", "G2": "L3 copper (G2)", "G3": "L4 copper (G3)",
               "G4": "L5 copper (G4)", "GBL": "Bottom copper (GBL)", "GTS": "Top solder mask (GTS)",
               "GBS": "Bottom solder mask (GBS)", "GTO": "Top silkscreen (GTO)", "GBO": "Bottom silkscreen (GBO)",
@@ -684,18 +974,20 @@ FILE_WORDS = {"GTL": "Top copper (GTL)", "G1": "L2 copper (G1)", "G2": "L3 coppe
               "SlotHoles-Plated.TXT": "plated slots", "RoundHoles-Plated.TX3": "buried L3-L4 drills (TX3)",
               "RoundHoles-Plated.TX6": "Top-L2 lasers (TX6)", "RoundHoles-Plated.TX7": "L2-L3 lasers (TX7)",
               "RoundHoles-Plated.TX9": "L4-L5 lasers (TX9)", "RoundHoles-Plated.TX10": "L5-Bottom lasers (TX10)"}
-FILES_FIXED = {"GM", "RoundHoles-NonPlated.TXT", "SlotHoles-Plated.TXT"}    # outline, mounting holes, X1's slots
-FILES_MUST = {"GBL", "GBS", "GBP", "GTO"}     # X3's new pads (copper, mask, paste) and the REV3 silkscreen mark
+# Rev 4: outline, mounting holes, X1's slots and the bottom silkscreen are Rev 3's; every other image must differ (the
+# re-route touches all copper and every via drill file, the fiducials both masks, C38 both pastes, REV4 the top silk)
+FILES_FIXED = {"GM", "RoundHoles-NonPlated.TXT", "SlotHoles-Plated.TXT", "GBO"}
+FILES_MUST = set(FILE_WORDS) - FILES_FIXED
 
 
-def changed_since_rev2(packaged):
-    """(changed, same): the FILE_WORDS keys whose image differs from / equals Rev 2's released package. Gerbers compare as
+def changed_since_rev3(packaged):
+    """(changed, same): the FILE_WORDS keys whose image differs from / equals Rev 3's released package. Gerbers compare as
     gerber_image(), drill files by tool sizes and hits; the LDP must be the same, the DRR changes with the counts."""
-    if not os.path.isfile(REV2_ZIP) or sha256(REV2_ZIP) != REV2_ZIP_SHA256:
-        raise ValueError("Rev_2/fabrication/%s is missing or not the released one: the notes' list of changed files comes "
-                         "from it" % os.path.basename(REV2_ZIP))
+    if not os.path.isfile(REV3_ZIP) or sha256(REV3_ZIP) != REV3_ZIP_SHA256:
+        raise ValueError("Rev_3/fabrication/%s is missing or not the released one: the notes' list of changed files comes "
+                         "from it" % os.path.basename(REV3_ZIP))
     changed, same = [], []
-    with zipfile.ZipFile(REV2_ZIP) as old:
+    with zipfile.ZipFile(REV3_ZIP) as old:
         for key in FILE_WORDS:
             name = "%s.%s" % (BASE, key) if key in GERBER_EXTENSIONS else drill_name(key)
             a, b = old.read(name), packaged(out(name))
@@ -708,14 +1000,14 @@ def changed_since_rev2(packaged):
                 equal = by_size[0] == by_size[1]
             (same if equal else changed).append(key)
         if old.read(BASE + ".LDP") != packaged(out(BASE + ".LDP")):
-            raise ValueError("the drill-pair layer map (LDP) changed since Rev 2")
+            raise ValueError("the drill-pair layer map (LDP) changed since Rev 3")
     return changed, same
 
 
 def check_changed(changed):
-    """The images that cannot and that must differ from Rev 2's (stale or wrong CAM files stop here)."""
+    """The images that cannot and that must differ from Rev 3's (stale or wrong CAM files stop here)."""
     if FILES_FIXED & set(changed) or not FILES_MUST <= set(changed):
-        raise ValueError("CAM files against Rev 2's package: changed %s; %s must not change, %s must" % (
+        raise ValueError("CAM files against Rev 3's package: changed %s; %s must not change, %s must" % (
             changed, sorted(FILES_FIXED), sorted(FILES_MUST)))
 
 
@@ -781,8 +1073,8 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     if np_min < 0.25:
         raise ValueError("copper %.3f mm from a non-plated hole wall" % np_min)
     offs = offset_drill_pairs(B)
-    # Rev 3: what is new is measured against Rev 2's released board (REV2_PCB), not typed
-    B2, F2 = rev2_figures()
+    # Rev 4: what is new is measured against Rev 3's released board (REV3_PCB), not typed
+    B2, F2 = rev3_figures()
     offs2 = offset_drill_pairs(B2)
     was_keys = {frozenset((x, y) for x, y, _ in key) for key in site_key(offs2)}
     now_keys = {frozenset((x, y) for x, y, _ in key) for key in site_key(offs)}
@@ -803,10 +1095,49 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     x3_vip = sorted({(e["pad"], e["side"], e["span"]) for e in F["via_in_pad"] if e["ref"] == "X3"},
                     key=lambda t: natural(t[0]))
     if any((s, span) != ("Bottom", "L5-Bot") for _, s, span in x3_vip):
-        raise ValueError("X3's in-pad vias are not all L5-Bottom lasers on the Bottom: %s; rewrite change entry (3)" % x3_vip)
+        raise ValueError("X3's in-pad vias are not all L5-Bottom lasers on the Bottom: %s; rewrite VIA-IN-PAD" % x3_vip)
+    # Rev 4: C38 is the only part that moved (finishing pass, beside Q1); the fiducials are free pads, new
     moved = moved_refs(B2, B)
-    if "X3" not in moved:
-        raise ValueError("X3's pads are still where Rev 2 had them")
+    if moved != ["C38"]:
+        raise ValueError("parts moved since Rev 3: %s; the notes say C38 only" % moved)
+    c38 = sorted({p["layer"] for p in B["pads"] if p["ref"] == "C38"}), sorted({p["layer"] for p in B2["pads"]
+                                                                                if p["ref"] == "C38"})
+    if c38 != (["Top"], ["Bottom"]):
+        raise ValueError("C38 is on %s (Rev 3: %s); change entry (3) says Bottom -> Top" % c38)
+    fids, fids2 = free_pads(B), free_pads(B2)
+    if fids2 or sorted(fids) != ["FD%d" % i for i in range(1, 7)] or \
+            any(v[3:] != (1.0, 1.0, 0.0) for v in fids.values()) or \
+            sorted(v[0] for v in fids.values()) != ["Bottom"] * 3 + ["Top"] * 3:
+        raise ValueError("free pads: %s (Rev 3: %s); change entry (3) describes FD1-FD6, three 1.0 mm dots per side"
+                         % (fids, fids2))
+    fid_mask = check_mask_changes(B, B2, fids)
+    # release review 2026-12-25 (DFM-1/DFM-5): no track wider than the rule within 0.05 mm of a covered pad's opening
+    wide = neck_plan.remaining(B)
+    if wide:
+        raise ValueError("tracks still too wide at small pads (tools/route/neck/neck_plan.py): %s" % wide)
+    # Rev 4: the outer GND fill against the edge, the tab windows and the non-plated holes, from GTL / GBL
+    npth_xy = [(p["x"], p["y"]) for p in B["pads"] if p["hole"] > 2.0]
+    npth_r = {p["hole"] / 2 for p in B["pads"] if p["hole"] > 2.0}
+    if len(npth_xy) != 4 or len(npth_r) != 1:
+        raise ValueError("expected four 2.50 mm non-plated holes, found %d (radii %s)" % (len(npth_xy), npth_r))
+    npth_r = npth_r.pop()
+    fill = {ext: outer_copper_edge(ext, npth_xy) for ext in ("GTL", "GBL")}
+    fill_edge = min(fill[e]["fill"][0] for e in fill)
+    fill_window = min(fill[e]["window"][0] for e in fill)
+    fill_npth = min(fill[e]["npth"][0] for e in fill)
+    if fill_edge < 0.39 or fill_window < 0.99 or fill_npth < 2.49:
+        raise ValueError("outer GND fill: %.3f mm from the edge, %.3f mm in a tab window, %.3f mm from a non-plated "
+                         "hole centre; the notes promise 0.40 / 1.00 / 2.50 (%s)" % (fill_edge, fill_window, fill_npth, fill))
+    # Rev 4: the free silkscreen texts are Rev 3's except the revision mark and "A7", which moved east for FD1
+    t3, t4 = free_texts(REV3_PCB), free_texts(PCB)
+    gone, new = sorted((t3 - t4).elements()), sorted((t4 - t3).elements())
+    if [g[1] for g in gone] != sorted([OLD_SILK_REVISION, "A7"]) or [n[1] for n in new] != sorted([SILK_REVISION, "A7"]):
+        raise ValueError("free silk texts against Rev 3: gone %s, new %s; entry (5) says REV3 -> REV4 and A7 moved"
+                         % (gone, new))
+    a7_was, a7_now = [g for g in gone if g[1] == "A7"][0], [n for n in new if n[1] == "A7"][0]
+    a7_shift = a7_now[2] - a7_was[2]
+    if a7_now[0] != a7_was[0] or abs(a7_now[3] - a7_was[3]) > 0.001 or not 0.1 < a7_shift < 2.0:
+        raise ValueError("A7 moved from %s to %s; entry (5) says east on the same layer" % (a7_was, a7_now))
     # PANEL: the parts beside the left and right edges. 2026-12-06: the whole right short edge stays free of tabs
     # (owner decision 2026-12-04): X3's card opening and the side it faces come from the mating gate, the X3 contact
     # tails, X5 and C11 from their pads.
@@ -816,7 +1147,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
     if x3_gate["edge"] != "E" or x3_gate["edge_span"] != "short" or x3_gate["side"] != "Bottom":
-        raise ValueError("X3 no longer opens toward the right short edge from the Bottom: rewrite entry (1) and PANEL")
+        raise ValueError("X3 no longer opens toward the right short edge from the Bottom: rewrite the PANEL and X3 texts")
     if x3_gate["pattern"] != X3_PATTERN:
         raise ValueError("X3 is %s; the Rev 3 notes describe %s" % (x3_gate["pattern"], X3_PATTERN))
     # Rev 3: the housing front stands on or past the edge (positive = past it); the card end from mating.json card_out
@@ -837,7 +1168,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     for ys in (c11_y, c168_y, c161_y):
         if max(ys) - min(ys) > 0.001:
             raise ValueError("C11 / C168 / C161 no longer perpendicular to the edge")
-    # 2026-12-11 tape-out fixes: U2's exposed pad and its nine lasers must still be as released on Rev 2
+    # 2026-12-11 tape-out fixes: U2's exposed pad and its nine lasers must still be as released on Rev 2 and Rev 3
     ep = [e for e in F["via_in_pad"] if (e["ref"], e["pad"]) == ("U2", "EP")]
     if (len(ep) != 9 or {(e["side"], e["span"], e["hole"], e["land"], e["pad_net"], e["via_net"], e["position"])
                          for e in ep} != {("Top", "Top-L2", 0.15, 0.3, "GND", "GND", "hole in pad")}):
@@ -854,7 +1185,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
         raise ValueError("a U2-EP laser is %.3f mm from another hole in plan view: re-check Q3 / Q5" % ep_gap)
     if sorted((e["via_x"], e["via_y"]) for e in F2["via_in_pad"] if (e["ref"], e["pad"]) == ("U2", "EP")) != \
             sorted((e["via_x"], e["via_y"]) for e in ep):
-        raise ValueError("U2-EP's lasers moved since Rev 2: the notes say only X3 and its surroundings changed")
+        raise ValueError("U2-EP's lasers moved since Rev 3: the U2 check and Q3 / Q5 describe them as released")
     import olefile
     with olefile.OleFileIO(PCB) as ole:
         texts = ole.openstream("Texts6/Data").read()
@@ -865,8 +1196,8 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     q6_strips(F)
     tight = tight_mask_openings(B)
     l5_pour = l5_pour_gap(B) if l5_tracks else None
-    if "GTS" in changed:
-        raise ValueError("the top solder mask changed since Rev 2: re-measure the webs beside R130 / R133 (SOLDER MASK)")
+    # Rev 4: GTS changed, but check_mask_changes() proved that only the fiducial and C38 openings differ, so the webs
+    # beside R130 / R133 quoted in SOLDER MASK are Rev 3's (R130-R133 did not move: moved_refs)
     # PANEL (2026-12-11): the top-edge stretch kept free of tabs, measured, and the corner tab windows kept clear
     top_parts = {}
     for ref in ("C80", "X4", "L1", "R115"):
@@ -877,8 +1208,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     c80_y = [p["y"] for p in B["pads"] if p["ref"] == "C80"]
     if len(c80_y) != 2 or abs(c80_y[0] - c80_y[1]) < 0.5:
         raise ValueError("C80 is no longer perpendicular to the top edge")
-    windows = {"bottom": ((2.6, 5.2), (45.6, 48.2)), "top": ((2.6, 5.2), (45.6, 48.2)), "left": ((2.6, 5.2),)}
-    for edge, spans_ in windows.items():
+    for edge, spans_ in TAB_WINDOWS.items():
         for lo, hi in spans_:
             for p in B["pads"]:
                 if p["ref"] == "X2" and not p["pad"]:
@@ -907,7 +1237,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
                     raise ValueError("%s is %.2f mm from the %s edge inside the tab window %.1f-%.1f mm"
                                      % (what, d, edge, lo, hi))
 
-    P("ASAR A7 FEATHER REV 3 - PCBWAY FABRICATION NOTES - *** PROVISIONAL ***")
+    P("ASAR A7 FEATHER REV 4 - PCBWAY FABRICATION NOTES - *** PROVISIONAL ***")
     P("Revision: %s  (silkscreen \"ASAR A7\" and \"%s\")" % (REVISION, SILK_REVISION))
     P("Release date: %s" % RELEASE_DATE)
     P("PCB SHA-256: %s" % sha)
@@ -931,44 +1261,58 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "released.")
     P("")
     import release_body_gate
-    para("This data set is Rev 3 of the board, issued on %s. It replaces every Rev 1 and "
-         "Rev 2 package (the last one is the Rev 2 package of %s); do not mix files of "
-         "different packages. The names of the zip, these notes and the via-in-pad table "
-         "start with %s_. Outline, stack (1080 outer prepregs, Q2), via "
-         "classes, minimum track and gap, and the hole-clearance rules are Rev 2's. Changes "
-         "from the Rev 2 package of %s:"
-         % (RELEASE_DATE, REV2_RELEASE_DATE, RELEASE_PREFIX, REV2_RELEASE_DATE))
-    para("(1) The microSD socket X3 (bottom side) is now the push-push Molex "
-         "503398-1892; it was the Hirose DM3D-SF. New land pattern, still opening "
-         "toward the %s board edge. Its housing (13.1 x 14.05 mm) now stands %.2f mm PAST "
-         "that edge, X3's front shell pads are %.2f mm and its contact pads %.2f mm inside "
-         "it: route the whole edge free before assembly, with no tab, rail or V-cut on "
-         "it (PANEL)." % (x3_word, x3_front, x3_shell, x3_contacts), "  ")
-    para("(2) Moved for it: %s (assembly CPL). Every other part is where Rev 2 had it."
-         % ", ".join(r for r in moved if r != "X3"), "  ")
+    para("This data set is Rev 4 of the board, issued on %s. It replaces every Rev 1, "
+         "Rev 2 and Rev 3 package (the last one is the Rev 3 package of %s); do not mix files "
+         "of different packages. The names of the zip, these notes and the via-in-pad table "
+         "start with %s_. Outline, stack (1080 outer prepregs, Q2), via classes, minimum "
+         "track and gap, the hole-clearance rules (plus the new rule for the GND fill, change "
+         "2) and the microSD socket X3 are Rev 3's. "
+         "Changes from the Rev 3 package of %s:"
+         % (RELEASE_DATE, REV3_RELEASE_DATE, RELEASE_PREFIX, REV3_RELEASE_DATE))
     arrow = lambda a, b: "%d, unchanged" % a if a == b else "%d -> %d" % (a, b)  # noqa: E731
     four2 = stack_sites(F2["stacked"]["max_stack_depth_sites"]).get("4", 0)
-    para("(3) The SD lines and the copper around X3 are re-routed. Laser microvias %s "
-         "(0.15 mm: %s), through vias %s, buried L3-L4 vias %s; sites with four stacked "
-         "drills %s (Q3); via-in-pad contacts %s: X3 has %s "
-         "(VIA-IN-PAD). Offset drill sites in different laminations: %d new, %d gone (Q3)."
+    para("(1) The routing is redrawn: every track on Top, L3, L4 and Bottom now runs at 0, "
+         "45 or 90 degrees, with fewer layer changes. L2 and L5 stay solid GND and VCC3V3 "
+         "pours; only their clearance holes follow the vias. Laser microvias %s (0.15 mm: "
+         "%s), through vias %s, buried L3-L4 vias %s; sites with four stacked drills %s "
+         "(Q3); via-in-pad contacts %s (VIA-IN-PAD). Offset drill site pairs in different "
+         "laminations: %d new, %d gone (Q3). Across the solder-mask opening of each pad, the "
+         "tracks into the bottom-side 0201 parts %s are at most %.2f mm wide, and a track "
+         "wider than the mask opening of a fine-pitch pin of %s is narrowed to the pin "
+         "width; the wider copper starts outside the opening."
          % (arrow(F2["laser_total"], F["laser_total"]), arrow(F2["lasers_015"], F["lasers_015"]),
             arrow(F2["through_total"], F["through_total"]), arrow(F2["buried_total"], F["buried_total"]),
             arrow(four2, four_drill_sites), arrow(F2["via_in_pad_summary"]["entries"], vs["entries"]),
-            "L5-Bottom lasers in pads " + ", ".join(p for p, _, _ in x3_vip) if x3_vip else "no via in its pads",
-            len(new_offs), gone_offs), "  ")
+            len(new_offs), gone_offs, ", ".join(sorted(neck_plan.PARTS_0201, key=natural)), neck_plan.NECK_0201,
+            ", ".join(neck_plan.FINE_PITCH)), "  ")
+    para("(2) Top and Bottom now carry a GND copper fill, every piece tied to L2 (by its own "
+         "vias, except one 5.4 mm2 Bottom piece beside X3 that joins pad X3-B, which has its own "
+         "via column), and Bottom a VCC1V0 copper area between the core regulator and the FPGA. "
+         "The fill stops %.2f mm from the board edge and %.2f mm from the centres of the "
+         "non-plated holes; along each panel tab window (PANEL) it is pulled back to %.2f mm "
+         "from the edge, and past the window ends it returns to %.2f mm. It joins GND pads "
+         "through thermal-relief spokes, except %s, which connect directly. Teardrops are "
+         "added where tracks meet vias and drilled pads, on all layers."
+         % (fill_edge, fill_npth, fill_window, fill_edge, solid_gnd_text()), "  ")
+    para("(3) The 0201 capacitor C38 moved from the Bottom to the Top, beside the oscillator "
+         "Q1 (assembly CPL); every other part is where Rev 3 had it. Six fiducials are new: "
+         "%s on Top and %s on Bottom, each a round %.2f mm bare copper dot with no hole, no "
+         "net and no paste, in a round mask opening of %s mm. They are not parts, so they are "
+         "in neither the CPL nor the BOM; the assembly notes list their positions."
+         % ("/".join(k for k in sorted(fids) if fids[k][0] == "Top"),
+            "/".join(k for k in sorted(fids) if fids[k][0] == "Bottom"), fids["FD1"][3],
+            " or ".join("%.1f" % d for d in sorted(set(fid_mask.values()), reverse=True))), "  ")
     # Rev 3: the fastener keepout (Level 1, docs/mounting_holes.md) and X3's dated exception, from release_body_gate
-    para("(4) The 2.5 mm radius around the four mounting-hole centres stays free of "
-         "outer copper and parts, except at two holes on the bottom side, where X3's pads "
-         "and housing now reach into it; every track, via and pad is still at least %.3f "
-         "mm from a non-plated hole wall (Q5). %s This applies to your support pins and "
-         "fixtures too." % (np_min, release_body_gate.hardware_text(mount_holes)), "  ")
+    para("(4) As in Rev 3, the 2.5 mm radius around the four mounting-hole centres stays "
+         "free of outer copper and parts, except at two holes on the bottom side, where X3's "
+         "pads and housing reach into it; every track, via and pad is at least %.3f mm from a "
+         "non-plated hole wall (Q5). %s This applies to your support pins and fixtures too."
+         % (np_min, release_body_gate.hardware_text(mount_holes)), "  ")
     words = lambda keys: ", ".join(FILE_WORDS[k] for k in keys)  # noqa: E731
-    if "GBO" not in changed:
-        raise ValueError("the bottom silkscreen is as in Rev 2: rewrite change entry (5)")
-    para("(5) The top silkscreen revision mark is now \"%s\"; the bottom silkscreen has X3's new outline "
-         "and contact-1 dot." % SILK_REVISION, "  ")
-    para("Files whose image differs from the Rev 2 package: %s, and the drill report (DRR). "
+    para("(5) The top silkscreen revision mark is now \"%s\", and the free top text "
+         "\"A7\" moved %.2f mm east to make room for FD1; the bottom silkscreen is "
+         "unchanged." % (SILK_REVISION, a7_shift), "  ")
+    para("Files whose image differs from the Rev 3 package: %s, and the drill report (DRR). "
          "Same image: %s; the layer map (LDP) is identical."
          % (words(changed), words(same)))
     P("")
@@ -1052,12 +1396,13 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     para("Offset drills in different laminations: drills whose spans share no copper "
          "layer (for example a Top-L2 / L2-L3 stack beside an L4-L5 / L5-Bottom stack, "
          "with the core between them) are not held to the 0.24 mm hole-to-hole rule "
-         "of Q5 and never meet in the board. In plan view %d such pairs come closer "
-         "than 0.24 mm edge to edge, %d of them overlapping (by up to %.3f mm: %s over "
-         "%s). New in Rev 3: %s; %d of Rev 2's sites %s gone. "
+         "of Q5 and never meet in the board. In plan view %d such drill pairs, at %d site "
+         "pairs (Rev 3: %d drill pairs at %d site pairs), come closer than 0.24 mm edge to "
+         "edge, %d of the drill pairs overlapping (by up to %.3f mm: %s over %s). Site pairs "
+         "new in Rev 4: %s; %d of Rev 3's site pairs %s gone. "
          "Please confirm that your CAM accepts these as "
          "drawn, as for the stacks above, or say what plan-view spacing you need."
-         % (len(offs), sum(1 for g, _, _ in offs if g < 0), -off_min[0],
+         % (len(offs), len(now_keys), len(offs2), len(was_keys), sum(1 for g, _, _ in offs if g < 0), -off_min[0],
             site_text(B, off_min[1]["x"], off_min[1]["y"]), site_text(B, off_min[2]["x"], off_min[2]["y"]),
             "; ".join(new_offs) or "none", gone_offs, "is" if gone_offs == 1 else "are"), "    ")
     P("")
@@ -1092,10 +1437,11 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "/ 0.151 mm, laser / buried / through, from the earlier layout]. Non-plated holes (your 2026-11-30 limits: 0.25 mm to "
          "traces, 0.4 mm to copper pours): %.3f mm to the nearest track, %.3f mm to "
          "the nearest via land and %.3f mm to the nearest pad (rule Clearance_NPTH_Track "
-         "0.25 mm, tracks, vias and pads), 0.40 mm to the plane pours (rule "
-         "Clearance_Plane_NPTH); all pass DRC [enquiry: 0.086 / 0.25]."
+         "0.25 mm, tracks, vias and pads), 0.40 mm to the L2/L5 plane pours (rule "
+         "Clearance_Plane_NPTH) and %.2f mm to the Top/Bottom GND fill (its rule: "
+         "0.40 mm, TRACK AND SPACE); all pass DRC [enquiry: 0.086 / 0.25]."
          % (hw["laser"]["gap"], hw["buried"]["gap"], hw["through_via"]["gap"], F["npth_to_track"]["gap"],
-            F["npth_to_via_land"], np_pad), "    ")
+            F["npth_to_via_land"], np_pad, fill_npth - npth_r), "    ")
     P("")
     P("Q6  Plane copper between clearance holes.")
     para("Between adjacent via-in-pad balls of U1 the L2 GND plane keeps strips of "
@@ -1119,8 +1465,8 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "%.4f mm, L4 %.4f mm. (c) Over most of the board the L2 and L5 pours run at 0.0762 "
          "mm from the lands of other nets%s. Please state the finished copper thickness "
          "of L2 to L5 after the fill plating, and say if any layer needs thinner copper for "
-         "3/3 mil. Same-net gaps under 0.0762 mm may be filled or left as drawn (for "
-         "example GND beside C101-2 on Bottom, VU near (8.59, 15.18) on Top and Bottom)."
+         "3/3 mil. Same-net gaps under 0.0762 mm, if your CAM finds any, may be filled or "
+         "left as drawn."
          % (", ".join("%s %.4f mm%s" % (k, v, " (to lands and tracks)" if k == "L5-VCC3V3" else "")
                       for k, v in sp["by_layer"].items() if v < 9),
             F["track_to_u1_land_min"], sum(tent["Top"]["u1_openings"].values()),
@@ -1143,7 +1489,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
                              "the 'tent, do not plug' text would be wrong" % thru_land_exposed)
         P("Q8  Through vias in SMD pads: NONE - please tent, do not plug.")
         para("No through via (0.20/0.35) touches an SMD pad any more [enquiry: 114; "
-             "earlier releases: 102]: every one was moved out of its pad or replaced by "
+             "releases before 2026-11-23: 102; Rev 3: 0]: every one was moved out of its pad or replaced by "
              "a laser via in the pad. No through-via land reaches a solder-mask opening "
              "on either side (hole edge at least 0.075 mm from every opening), so all %d through vias can be "
              "tented with solder mask (IPC-4761 type I/II). Please do NOT resin-plug or "
@@ -1189,7 +1535,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "mechanical L2-L5 buried via in place of each L2-L3 / L3-L4 / L4-L5 via; "
          "please give the minimum L2-L5 drill and land.", "      ")
     P("")
-    P("Q11 Bow and twist: 0.5 % maximum (new in Rev 3).")
+    P("Q11 Bow and twist: 0.5 % maximum (since Rev 3).")
     para("The housing of the microSD socket X3 is 13 mm long and needs a flat seat on the "
          "bottom side. Please confirm 0.5 % maximum, measured on the finished board, or state "
          "your limit.", "    ")
@@ -1298,11 +1644,11 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     for n in F["npth"]:
         what = "Feather mounting hole" if n["hole"] > 2 else "non-plated hole"
         P("    %.2f mm  (%7.3f, %7.3f)  %s" % (n["hole"], n["x"], n["y"], what))
-    para("The plane pours are pulled back 0.40 mm, and tracks, vias and pads at least "
-         "0.25 mm, from all %d non-plated holes (Q5). In "
+    para("The L2/L5 plane pours are pulled back 0.40 mm, the Top/Bottom GND fill %.2f mm, "
+         "and tracks, vias and pads at least 0.25 mm, from all %d non-plated holes (Q5). In "
          "the Gerbers each non-plated hole is also a copper flash of exactly the hole "
          "size on all six copper layers (no annular ring); drilling the hole non-plated "
-         "removes it." % len(F["npth"]), "    ")
+         "removes it." % (fill_npth - npth_r, len(F["npth"])), "    ")
     P("")
     P("TRACK AND SPACE")
     P("  Minimum designed track: %.4f mm (3 mil), used on Top, L3, L4 and Bottom." % F["track_min_width_routed"])
@@ -1312,16 +1658,32 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
             "Clearance_SDRAM_CLK": "0.20 mm    SDRAM-CLK on L3/L4",
             "Clearance_Plane_ThruVia": "0.175 mm   L2/L5 plane pours to through vias",
             "Clearance_Plane_NPTH": "0.40 mm    L2/L5 plane pours to the non-plated holes",
-            "Clearance_NPTH_Track": "0.25 mm    tracks, vias and pads to the non-plated holes"}
+            "Clearance_NPTH_Track": "0.25 mm    tracks, vias and pads to the non-plated holes",
+            # Rev 4 finishing pass (docs/finishing_pass.md)
+            "Clearance_GND_FILL": "0.20 mm    Top/Bottom GND fill to all other copper",
+            "Clearance_GND_FILL_TH": "0.25 mm    Top/Bottom GND fill to through-hole pins",
+            "Clearance_GND_FILL_SENS": "0.30 mm    Top/Bottom GND fill to the USB pair, XADC/reference nets, switch nodes",
+            "Clearance_GND_FILL_X2": "0.30 mm    Top/Bottom GND fill to the X2 header pins",
+            "Clearance_GND_FILL_NPTH": "0.40 mm    Top/Bottom GND fill to the non-plated holes (%.2f mm as drawn)"
+                                       % (fill_npth - npth_r),
+            "Clearance_VCC1V0_AREA": "0.20 mm    Bottom VCC1V0 area to all other copper",
+            "Clearance_VCC1V0_AREA_SENS": "0.30 mm    Bottom VCC1V0 area to the USB pair, XADC/reference nets, switch nodes",
+            "Clearance_FIDUCIAL_COPPER_1": "0.55 mm    all copper to the fiducial dot FD1",
+            "Clearance_FIDUCIAL_COPPER_2": "0.35 mm    all copper to the fiducial dots FD2 and FD3",
+            "Clearance_FIDUCIAL_COPPER_3": "0.55 mm    all copper to the fiducial dots FD4, FD5 and FD6",
+            "Clearance_FIDUCIAL_FILL_TOP": "0.55 mm    Top GND fill to FD1-FD3",
+            "Clearance_FIDUCIAL_FILL_BOTTOM": "0.75 mm    Bottom GND fill to FD4-FD6"}
     for r in F["clearance_rules"]:
         text = gaps.get(r["name"])
+        if text is None:
+            raise ValueError("clearance rule %s (%s) has no notes text: add it to gaps" % (r["name"], r["gap"]))
         if text is not None:
             # the text must state the rule's own value (Rules6 stores mm or mil)
             g = r["gap"]
             g_mm = float(g[:-2]) if g.endswith("mm") else float(g[:-3] if g.endswith("mil") else g) * 0.0254
             if abs(g_mm - float(text.split()[0])) > 0.0006:
                 raise ValueError("rule %s is %s, the notes say %s" % (r["name"], g, text))
-        P("    " + (text or "%s %s" % (r["name"], r["gap"])))
+        P("    " + text)
     P("  Measured minimum track to other-net copper: %.4f mm (%s, %s to %s %s-%s)."
       % (sp["gap"], sp["where"]["layer"], sp["where"]["a"], sp["where"]["kind"], sp["where"]["ref"], sp["where"]["pad"]))
     P("  Do not globally resize copper without approval.")
@@ -1379,20 +1741,23 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
             or abs(sliver - 0.1) > 0.0006 or x3_mask not in (None, 0.04):
         raise ValueError("solder-mask rules changed, update the notes: %s, sliver %.4f" % (exp_mm, sliver))
     para("Mask openings are the pad plus 0.05 mm per side, except U1 1:1 (BGA U1), "
-         "C3 0.02 mm, U2 0.035 mm, " + ("X3 0.04 mm, " if x3_mask else "") + "and R130 and R133 0.035 mm; minimum "
+         "C3 0.02 mm, U2 0.035 mm, " + ("X3 0.04 mm, " if x3_mask else "") + "R130 and R133 0.035 mm, and the "
+         "fiducials FD1-FD6 (round openings around 1.00 mm dots, see below); minimum "
          "mask web 0.10 mm (DRC rule, passes). R130 and R133 are 0201 series "
          "resistors beside U3 whose openings are reduced so that the webs R130-2 / "
          "R133-1 (0.105 mm) and R132-2 / R133-1 (0.108 mm) stay: keep these webs, do not "
          "gang or remove them. With your +/-0.035 mm mask registration the mask may "
          "cover up to 0.035 mm of a land edge on one side where the opening is 1:1 or "
          "reduced (U1, C3, U2, " + ("X3, " if x3_mask else "") + "R130, R133); that is acceptable. Do not enlarge the "
-         "U1 openings. %d openings (%d Top, %d Bottom: 0201 to 0805 pads, the resistor arrays, "
-         "inductors, LEDs, X4, RESET and balls of U3) come closer than 0.035 mm to a track or "
+         "U1 openings. %d openings (%d Top, %d Bottom: %s) come closer than 0.035 mm to a track or "
          "via land of another net, %.3f mm at the least. Wherever your registration could bare "
          "that copper, reduce the opening, to not less than 0.02 mm per side, or round its "
-         "corners. Do not bare copper of another net beside a pad."
-         % (len(tight["Top"]) + len(tight["Bottom"]), len(tight["Top"]), len(tight["Bottom"]),
-            min(tight["Top"][0][0], tight["Bottom"][0][0])))
+         "corners. Do not bare copper of another net beside a pad. The fiducials have round "
+         "openings of %s around their 1.00 mm copper dots: keep them as drawn."
+         % (len(tight["Top"]) + len(tight["Bottom"]), len(tight["Top"]), len(tight["Bottom"]), tight_words(tight),
+            min(tight["Top"][0][0], tight["Bottom"][0][0]),
+            "; ".join("%.1f mm (%s)" % (d, ", ".join(k for k in sorted(fid_mask) if fid_mask[k] == d))
+                      for d in sorted(set(fid_mask.values()), reverse=True))))
     t_open, b_open = tent["Top"], tent["Bottom"]
     para("Every mask opening sits on a pad (%d Top, %d Bottom; none on a bare via). "
          "Vias whose land reaches into a mask opening: Top %d (%s), Bottom %d (%s); "
@@ -1436,7 +1801,10 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "set for the 1080 outer prepreg (0.10 mm lines at 0.20 mm gap over about "
          "0.071 mm are about 90 ohm differential; the earlier 0.15 / 0.15 mm geometry "
          "would be about 70 ohm there). With 106 on L1-L2 (Q2) it is about 81-88 ohm, "
-         "still inside USB's 90 ohm +/- 15 %%. It is electrically short; do not adjust it."
+         "still inside USB's 90 ohm +/- 15 %%. The Top GND fill keeps 0.30 mm from the pair "
+         "(the 0.30 mm fill rule in TRACK AND SPACE), more than 3.7 times the dielectric "
+         "height even at its 0.080 mm maximum, so the pair stays a microstrip. It is electrically "
+         "short; do not adjust it."
          % ("/".join("%.2f" % w for w in usb["usb_widths"].get("Top", [])), len(usb["usb_vias"]),
             usb["usb_track_length"]["USB_D_P"], usb["usb_track_length"]["USB_D_N"],
             usb["usb_coupled_length_by_gap"].get("Top 0.2000", 0.0)))
@@ -1454,7 +1822,9 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "45.6-48.2 mm; if more support is needed, the left edge (x = 0) y 2.6-5.2 mm. "
          "Put the perforations entirely outside the outline, so that no bite or "
          "break-off nub reaches into the board: the L2 GND and L5 VCC3V3 planes run to "
-         "0.25 mm of the edge. No tab, rail or break-off residue on the top edge from "
+         "0.25 mm of the edge (0.24 mm on the corner radii), and the Top and Bottom GND fill to %.2f mm "
+         "(%.2f mm along the tab windows above, %.2f mm again past their ends). No tab, rail or "
+         "break-off residue on the top edge from "
          "x 5.2 to 15.7 mm: the 0805 22 uF ceramic capacitor C80 sits %.2f mm inside it "
          "with its long axis perpendicular to the edge, the fixing tabs of the "
          "side-entry battery connector X4 %.2f mm, the power inductor L1 %.2f mm and "
@@ -1479,7 +1849,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          "from y 7.3 mm to the corner at y 20.3 mm. The 0603 ceramic capacitor C168 "
          "sits %.2f mm and the 0402 ceramic capacitor C161 %.2f mm inside it, both "
          "perpendicular to the edge (moved there out of the top-left mounting-hole "
-         "washer area)." % (CORNER_R, OUTLINE[3], top_parts["C80"], top_parts["X4"], top_parts["L1"],
+         "washer area)." % (CORNER_R, OUTLINE[3], fill_edge, fill_window, fill_edge, top_parts["C80"], top_parts["X4"], top_parts["L1"],
                             top_parts["R115"], x3_word, OUTLINE[2], CORNER_R, OUTLINE[3] - CORNER_R, x3_front,
                             x3_front + 0.30, x3_shell, x3_contacts, x5, c11, c168, c161))
     P("")
@@ -1568,7 +1938,7 @@ def validate_note(path, sha):
 def packaged_bytes(p):
     # Altium writes the PcbDoc's full local path on the LDP's first line (2026-12-01 review): package the file
     # name only, as the DRR already does. Every other member is packaged byte for byte. (Module level, so that
-    # changed_since_rev2() compares what is packaged.)
+    # changed_since_rev3() compares what is packaged.)
     data = open(p, "rb").read()
     if os.path.basename(p) == BASE + ".LDP":
         data = re.sub(rb"^(Layer Pairs Export File for PCB: )[^\r\n]*[\\/]", rb"\1", data, count=1)
@@ -1660,9 +2030,9 @@ def main():
         raise ValueError("a via sits in a pad of another net")
     if F["tenting"]["Top"]["unmatched_openings"] or F["tenting"]["Bottom"]["unmatched_openings"]:
         raise ValueError("mask opening without a pad")
-    changed, same = changed_since_rev2(packaged_bytes)
+    changed, same = changed_since_rev3(packaged_bytes)
     check_changed(changed)
-    print("image changed since Rev 2's package: %s; same: %s" % (", ".join(changed), ", ".join(same)))
+    print("image changed since Rev 3's package: %s; same: %s" % (", ".join(changed), ", ".join(same)))
 
     os.makedirs(FABRICATION, exist_ok=True)
     n_csv = write_csv(F, csv_path)
