@@ -36,7 +36,7 @@ from win32com import storagecon as sc
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))          # .../Zulu_A7_Fab_B/Rev_2
 DST = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7.PcbLib')
-REV4_LIB = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_4/Imported zulu_a7.PrjPcb/zulu_a7.PcbLib'
+REV4_LIB = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_4/Imported zulu_a7.PrjPcb/zulu_a7.PcbLib'
 REV4_LIB_MD5 = '9cf6d3d53cbf9a997331aba2357d283a'
 NAME = '3M-2908-05WB-MG'
 MODE_R = sc.STGM_READ | sc.STGM_SHARE_EXCLUSIVE

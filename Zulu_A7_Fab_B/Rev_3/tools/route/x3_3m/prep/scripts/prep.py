@@ -36,7 +36,7 @@ import router as R  # noqa: E402
 import prune_stubs as PS  # noqa: E402
 
 R.SDRAM |= {'SDRAM-D%d' % i for i in range(16)}          # as the sync prep / router_a.py (DQ series-R nets)
-REV4_MODEL = ('C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_4/tools/route/release_gate/model.json')
+REV4_MODEL = ('D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_4/tools/route/release_gate/model.json')
 STACK = R.STACK
 W, H = 69.85, 25.4
 

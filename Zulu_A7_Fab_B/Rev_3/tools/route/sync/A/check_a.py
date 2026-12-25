@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.join(PREP, 'scripts'))
 import geo  # noqa: E402  (patches router.SDRAM with SDRAM-D0..15 for every in-process check)
 
 J, C, PS, R = geo.J, geo.C, geo.PS, geo.R
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 PCB = TOOLS + '/../Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc'
 STACK = J.STACK
 

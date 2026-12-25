@@ -28,7 +28,7 @@ import os
 import shutil
 import sys
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import delete, field, join, owner, read_stream, set_field, split, subtree, write_stream  # noqa: E402
 
 REV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

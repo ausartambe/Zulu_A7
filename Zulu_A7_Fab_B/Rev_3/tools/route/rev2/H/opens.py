@@ -1,6 +1,6 @@
 """opens.py <model.json> <plan.json> [...]: open connections per net of model + plan (plan copper added, plan removes applied)"""
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
 import route_conn as C
 import compose_plan as CP
 M = json.load(open(sys.argv[1]))

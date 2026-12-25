@@ -17,7 +17,7 @@ import sys
 
 import numpy as np
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
 sys.path.insert(0, TOOLS)
 import router as R  # noqa: E402
 import route_conn as C  # noqa: E402

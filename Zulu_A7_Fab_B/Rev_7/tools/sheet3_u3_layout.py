@@ -38,7 +38,7 @@ import os
 import shutil
 import sys
 
-ASAR_TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools'
+ASAR_TOOLS = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools'
 sys.path.insert(0, ASAR_TOOLS)
 from schdoc import delete, field, join, owner, read_stream, set_field, split, write_stream  # noqa: E402
 

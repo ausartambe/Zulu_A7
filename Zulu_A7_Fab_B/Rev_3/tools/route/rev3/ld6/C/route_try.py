@@ -4,7 +4,7 @@ Read-only on the project.  python -B route_try.py x y rot [kinds]   (LD6 origin 
 import json, math, sys, os
 sys.dont_write_bytecode = True
 os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 sys.path.insert(0, T); sys.path.insert(0, T + '/route/rev3/ld6/harness')
 import ld6lib as L
 import router as R

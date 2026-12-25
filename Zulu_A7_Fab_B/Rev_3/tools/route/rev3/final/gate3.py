@@ -14,7 +14,7 @@ import subprocess
 import sys
 from collections import Counter
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 PREP = TOOLS + '/route/rev3/prep'
 PCB = TOOLS + '/../Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc'
 sys.path.insert(0, TOOLS)

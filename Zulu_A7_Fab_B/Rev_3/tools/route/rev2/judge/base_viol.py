@@ -2,7 +2,7 @@ import json, sys
 from collections import Counter
 sys.path.insert(0, '.')
 import judge as J
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev2/'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev2/'
 B0 = json.load(open(T + 'model_base.json'))
 for v in B0['vias']:
     v['span'] = J.span(v)

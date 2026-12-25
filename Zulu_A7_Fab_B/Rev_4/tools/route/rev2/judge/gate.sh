@@ -1,7 +1,7 @@
 #!/bin/sh
 # gate.sh KEY PLAN  -- official gates + judge, all output in $S/KEY/
-S="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/judge"
-T="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
+S="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/judge"
+T="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
 K=$1; P=$2
 mkdir -p "$S/$K"
 cd "$T"

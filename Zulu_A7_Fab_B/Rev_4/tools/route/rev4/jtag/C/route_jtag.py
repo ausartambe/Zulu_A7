@@ -5,7 +5,7 @@ here instead of the whole main-island bbox, and via_ok's hole-to-hole scan bucke
 import json, math, sys, time
 from collections import defaultdict
 sys.dont_write_bytecode = True
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools'
 sys.path.insert(0, TOOLS)
 import router as R
 import route_conn as C

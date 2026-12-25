@@ -1,7 +1,7 @@
 """free-space map for a 0.0762 signal of net NET on the 4 routing layers (router.py's raster + distance field)."""
 import json, sys, os
 sys.dont_write_bytecode = True
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools')
 import numpy as np
 import router as R
 import matplotlib; matplotlib.use('Agg')

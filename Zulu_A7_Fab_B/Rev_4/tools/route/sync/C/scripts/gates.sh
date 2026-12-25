@@ -4,9 +4,9 @@
 # route_check_sdram.txt (C/tools copy: SDRAM-D0..15 in the SDRAM set), widthcheck.txt, prune.txt, route_conn.txt,
 # planeweb (C/out/planeweb.json, all tags given to planes.py).
 set -e
-C="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/C"
-P="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/prep"
-T="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
+C="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/C"
+P="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/prep"
+T="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
 PLAN=$1; TAG=$2; O="$C/out/$TAG"
 mkdir -p "$O"
 md5sum "$PLAN" > "$O/md5.txt"

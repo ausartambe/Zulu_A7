@@ -51,7 +51,7 @@ from collections import defaultdict
 import numpy as np
 
 sys.dont_write_bytecode = True
-JT = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/jtag'
+JT = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/jtag'
 sys.path.insert(0, JT + '/harness')
 import jtaglib as L  # noqa: E402
 sys.path.insert(1, L.TOOLS)

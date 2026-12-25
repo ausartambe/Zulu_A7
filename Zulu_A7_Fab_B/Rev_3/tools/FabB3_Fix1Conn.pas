@@ -121,7 +121,7 @@ Begin
     End;
     Brd.BoardIterator_Destroy(It);
     Log.Insert(0, 'removed ' + IntToStr(Kill.Count) + ' after first re-analysis; ' + IntToStr(Log.Count) + ' after second');
-    Log.SaveToFile('C:\Users\tambe\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\Rev_3\tools\route\rev3\fix1\connections_after_fix1.txt');
+    Log.SaveToFile('D:\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\Rev_3\tools\route\rev3\fix1\connections_after_fix1.txt');
     ShowMessage('RebuildConn: removed ' + IntToStr(Kill.Count) + ' connection objects; ' + IntToStr(Log.Count - 1) +
         ' remain after re-analysis.');
     Log.Free;

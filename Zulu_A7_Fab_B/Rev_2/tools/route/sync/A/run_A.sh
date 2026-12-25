@@ -8,8 +8,8 @@
 #   4. compose_a.py (prune_stubs SOURCE version + crumbs + dead branches) -> smooth.py (exact string pulling of the
 #      routing tracks) -> compose_a.py again -> plan_A.json; check_a.py -> check_A.json; judge.py -> judge_A/
 set -e
-A="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/A"
-T="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
+A="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/A"
+T="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
 cd "$A"
 NETS="CHAN2,CHAN5,CHAN9,CLK-12M-FPGA,FLASH-D02,FPGA-INIT#,FPGA-TMS,GND,PROG#,UART_FT_TXD"
 timeout 5400 python router_a.py --model ../prep/after_transplant_stubs.json --nets "$NETS" --out r2_stubs.json \
@@ -29,7 +29,7 @@ timeout 3600 python router_a.py --model m3.json --nets UART_FT_TXD --slack 0 --r
 python compose_a.py ../prep/transplant_stubs.json plan_v4.json r2_stubs.json manual1.json r3_uart_s0.json
 python - <<'PY'
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
 import compose_plan as CP
 P = json.load(open('plan_v4.json')); TS = json.load(open('../prep/transplant_stubs.json'))
 tk = {CP.tkey(t) for t in TS['tracks']}; vk = {CP.vkey(v) for v in TS['vias']}

@@ -3,7 +3,7 @@ Router T-junctions land within half a width of the target track's centreline; pr
 track back only to junctions ON its centreline (1e-4), so off-centre T's get trimmed away and whole live chains
 cascade dead. Move every such plan track end (and every plan end coincident with it) onto the exact projection."""
 import json, math, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
 import compose_plan as C
 B = json.load(open(sys.argv[1])); R = json.load(open(sys.argv[2])); P = json.load(open(sys.argv[3]))
 X = [json.load(open(a)) for a in sys.argv[5:]]

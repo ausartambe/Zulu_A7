@@ -62,7 +62,7 @@ CUR_MODEL = os.path.join(TOOLS, 'route', 'illustration', 'base.json')
 CUR_MODEL_MD5 = 'bb513e6c222d8b51413f0078f785af78'
 COPPER_PAS = os.path.join(TOOLS, 'FabBCopper_Rev4Jtag.pas')
 CONN_SRC = os.path.join(R3T, 'FabB3_LD6Conn.pas')
-CONN_SRC_MD5 = '85e7260beb23c77afa62207ff46300c1'
+CONN_SRC_MD5 = 'a60294e5a1d927b85321472ddac82687'
 BS = chr(92)
 LOG3 = 'C:' + BS.join(['', 'Users', 'tambe', 'Documents', 'Electronics', 'Zulu_A7', 'Zulu_A7_Fab_B', 'Rev_3', 'tools',
                        'route', 'rev3', 'ld6', 'final', 'connections_after_ld6.txt'])

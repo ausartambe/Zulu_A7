@@ -2,7 +2,7 @@
 python -B region_graph.py x y rot [margin]"""
 import json, math, sys, os
 sys.dont_write_bytecode = True
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 sys.path.insert(0, T); sys.path.insert(0, T + '/route/rev3/ld6/harness'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import router as R
 from scipy import ndimage

@@ -11,7 +11,7 @@ import json
 import sys
 
 sys.dont_write_bytecode = True
-HERE = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/j1/C'
+HERE = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/j1/C'
 B = json.load(open(sys.argv[2] if len(sys.argv) > 2 else HERE + '/place/base_moved.json'))
 TOP, L3, L4, BOT = 'Top Layer', 'L3-SIG', 'L4-SIG', 'Bottom Layer'
 P = {'moves': [], 'remove': [], 'remove_vias': [], 'tracks': [], 'vias': []}

@@ -4,7 +4,7 @@ CURRENT board with LD6/R136 at a candidate placement and the old LD6 copper remo
 kinds: comma list of router via kinds allowed (default stack_top,buried,stack_bot)"""
 import json, sys, os, math
 sys.dont_write_bytecode = True
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, TOOLS + '/route/rev3/ld6/harness')
 import ld6lib as L

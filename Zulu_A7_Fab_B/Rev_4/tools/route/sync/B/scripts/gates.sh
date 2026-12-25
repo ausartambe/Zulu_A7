@@ -4,9 +4,9 @@
 #   route_conn on the result), the rev2 judge (emit-match, full-board exact DRC vs the unmoved base_cur, via-in-SMD-pad,
 #   USB), check_b.py (the same with SDRAM-D0..15 in the SDRAM rules), planeweb, native keys, report_b.py.
 set -e
-B="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/B"
-P0="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/prep"
-T="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
+B="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/B"
+P0="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/prep"
+T="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
 J="$T/route/rev2/judge"
 PLAN=$1; TAG=$2; ROUTERS=$3
 O="$B/gates_$TAG"

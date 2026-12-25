@@ -3,7 +3,7 @@ pour components, plane-net vias / drilled pads off the main pour, raw and after 
 import json
 import sys
 
-JUDGE = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev2/judge'
+JUDGE = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev2/judge'
 sys.path.insert(0, JUDGE)
 import judge as J  # noqa: E402
 import planeweb as PW  # noqa: E402

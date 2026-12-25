@@ -7,8 +7,8 @@ import json
 import subprocess
 import sys
 
-H = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/H/'
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/'
+H = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/H/'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/'
 sys.path.insert(0, T)
 sys.path.insert(0, H)
 import compose_plan as CP  # noqa: E402

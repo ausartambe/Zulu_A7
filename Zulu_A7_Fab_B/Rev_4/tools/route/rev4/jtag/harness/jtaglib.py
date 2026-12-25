@@ -26,7 +26,7 @@ from collections import defaultdict
 
 sys.dont_write_bytecode = True
 
-ROOT = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4'
+ROOT = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4'
 TOOLS = ROOT + '/tools'
 JTAG = TOOLS + '/route/rev4/jtag'
 HARNESS = JTAG + '/harness'
@@ -39,7 +39,7 @@ COMPS = TOOLS + '/route/illustration/comps.json'
 GEOM_PY = TOOLS + '/route/x2_label_swap/geom.py'
 EXTRA_CLASSES = TOOLS + '/route/sync/prep/extra_classes.json'
 X3_KEEPOUTS = TOOLS + '/route/x3_3m/prep/keepouts.json'
-NOPMOD = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_4'
+NOPMOD = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_4'
 NOPMOD_PCB = NOPMOD + '/Imported zulu_a7.PrjPcb/Zulu_a7_no_pmod.PcbDoc'
 NOPMOD_PCB_MD5 = 'fe2af4f7d7e0307c632c470115b44772'
 NOPMOD_MODEL = NOPMOD + '/tools/route/illustration/base.json'   # route_model of the saved no-PMOD board (2026-11-26)

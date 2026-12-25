@@ -18,7 +18,7 @@ import subprocess
 import sys
 from collections import Counter
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 PREP = TOOLS + '/route/rev3/prep'
 SAVED = TOOLS + '/route/rev3/final/model_saved.json'
 BN = TOOLS + '/route/rev3/fix1/base_moved.json'

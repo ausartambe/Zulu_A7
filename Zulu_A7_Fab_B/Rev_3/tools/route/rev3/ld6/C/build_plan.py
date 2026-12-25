@@ -4,7 +4,7 @@ Read-only on the project; writes only into this folder.   python -B build_plan.p
 import json, math, os, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 sys.path.insert(0, T); sys.path.insert(0, T + '/route/rev2/judge'); sys.path.insert(0, T + '/route/rev3/ld6/harness')
 import ld6lib as L
 import judge as J

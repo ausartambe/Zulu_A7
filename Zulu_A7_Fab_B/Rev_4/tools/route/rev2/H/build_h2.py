@@ -7,7 +7,7 @@ import json
 import math
 import sys
 
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
 sys.path.insert(0, T)
 import route_conn as C  # noqa: E402
 import router as R  # noqa: E402
@@ -22,7 +22,7 @@ def span(v):
 
 hand = json.load(open(sys.argv[1]))
 seed = json.load(open(sys.argv[2]))
-M = json.load(open(sys.argv[5] if len(sys.argv) > 5 else 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/H/model_H.json'))
+M = json.load(open(sys.argv[5] if len(sys.argv) > 5 else 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/H/model_H.json'))
 rt = {CP.tkey(t) for t in hand['remove']}
 rv = {CP.vkey(v) for v in hand['remove_vias']}
 n0 = (len(M['tracks']), len(M['vias']))

@@ -1,6 +1,6 @@
 import json, math, sys
 from collections import defaultdict
-TOOLS='C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'; SYNC=TOOLS+'/route/sync'
+TOOLS='D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'; SYNC=TOOLS+'/route/sync'
 sys.path.insert(0,TOOLS); sys.path.insert(0,TOOLS+'/route/rev2/judge')
 import router as R, judge as J
 R.SDRAM |= {'SDRAM-D%d'%i for i in range(16)}

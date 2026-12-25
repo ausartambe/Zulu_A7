@@ -16,7 +16,7 @@ from collections import defaultdict
 A = os.path.dirname(os.path.abspath(__file__))
 PREP = os.path.join(os.path.dirname(A), 'prep')
 sys.path.insert(0, os.path.join(PREP, 'scripts'))
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
 import geo  # noqa: E402
 import compose_plan as CP  # noqa: E402
 

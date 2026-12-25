@@ -1,6 +1,6 @@
 """dump every model object in a box (read-only): python -B dump_area.py x0 y0 x1 y1 [layer-substring]"""
 import json, sys
-M = json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev3/fix2/model_saved_eco.json'))
+M = json.load(open('D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev3/fix2/model_saved_eco.json'))
 x0, y0, x1, y1 = map(float, sys.argv[1:5])
 lf = sys.argv[5] if len(sys.argv) > 5 else None
 def inb(x, y, m=0):

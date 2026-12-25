@@ -8,7 +8,7 @@ Bottom-side pads:
                  R86-1 under X1-MP2). Tried before 'through' for a Bottom-layer GND tie. Cost 1.5 (as stack_tie).
 """
 import sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/sync/A')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/sync/A')
 sys.argv[0] = 'router_a.py'
 import router_a  # noqa: E402,F401  (patches router in place)
 import router as R  # noqa: E402
