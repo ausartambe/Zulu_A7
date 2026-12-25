@@ -1,5 +1,5 @@
 import re, glob, os, sys
-base = 'C:/Users/tambe/Documents/Electronics/Zulu_A7'
+base = 'D:/Documents/Electronics/Zulu_A7'
 proven = [p for p in glob.glob(base+'/Asar_feather/Rev_2/tools/*.pas') if 'AsarSeriesR' not in os.path.basename(p)]
 proven += glob.glob(base+'/Zulu_A7_Fab_B/Rev_2/tools/*.pas') + glob.glob(base+'/Zulu_A7_no_pmod/Rev_4/tools/*.pas')
 def strip(t):

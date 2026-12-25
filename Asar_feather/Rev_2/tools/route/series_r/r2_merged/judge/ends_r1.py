@@ -1,9 +1,9 @@
 import json,sys,math,collections
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
 import route_conn as C
 STACK=['Top Layer','L2-GND','L3-SIG','L4-SIG','L5-VCC3V3','Bottom Layer']
 c=sys.argv[1]; M=json.load(open(c+'/placed.json'))
-P=json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'+c+'/plan.json'))
+P=json.load(open('D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'+c+'/plan.json'))
 newk={(t['net'],t['layer'],round(t['x1'],3),round(t['y1'],3),round(t['x2'],3),round(t['y2'],3)) for t in P['tracks']}
 cat=collections.Counter(); ex=[]
 for i,t in enumerate(M['tracks']):

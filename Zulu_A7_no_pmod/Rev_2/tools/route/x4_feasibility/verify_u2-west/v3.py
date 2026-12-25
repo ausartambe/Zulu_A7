@@ -1,6 +1,6 @@
 """Full copper clearance audit (all items, not only new ones) in a window, for a model (+ optional plan)."""
 import json, math, sys, collections
-T0 = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T0 = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, T0)
 import route_conn as RC
 STACK = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']

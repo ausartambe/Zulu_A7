@@ -20,8 +20,8 @@ sys.path.insert(0, HERE)
 import feather_map as M  # noqa: E402
 from sch_netlist import build  # noqa: E402
 
-SRC = os.path.join(ROOT, '..', 'vivado', 'zulu_a7_pins.xdc')
-PKG = os.path.join(ROOT, '..', 'Datasheet', 'xc7a35tcpg236pkg_pinout.txt')
+SRC = os.path.join(ROOT, '..', '..', 'vivado', 'zulu_a7_pins.xdc')
+PKG = os.path.join(ROOT, '..', '..', 'Datasheet', 'xc7a35tcpg236pkg_pinout.txt')
 OUT = os.path.join(ROOT, 'vivado', 'asar_feather_pins.xdc')
 LINE = re.compile(r'set_property -dict \{PACKAGE_PIN (\S+)\s+IOSTANDARD (\S+)\} \[get_ports \{(\S+)\}\]')
 

@@ -24,7 +24,7 @@ import re
 import string
 import sys
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import field, join, owner, read_stream, set_field, split, subtree, write_stream  # noqa: E402
 
 TEMPLATE = 'R24'

@@ -25,7 +25,7 @@ import json
 import math
 from collections import defaultdict
 
-EXTRACT = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/si/series_r/board_extract.json'
+EXTRACT = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/si/series_r/board_extract.json'
 COPPER = ['Top', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom']
 SIG = ['Top', 'L3-SIG', 'L4-SIG', 'Bottom']
 CL = 0.09

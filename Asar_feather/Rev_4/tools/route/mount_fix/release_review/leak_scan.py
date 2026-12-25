@@ -67,6 +67,14 @@ user name, and in the "cannot scan" branch it also showed the original exception
 zip's member names) unmasked. main() now sets stdout and stderr to print such characters as backslash escapes, and
 the command-line entry turns any exception that escapes main() into one line with its type name only, and exit 2.
 
+Compressed zip payloads (2026-12-25, Asar Rev 4 neck check, finding Z1; Rev 4's copy only): the raw-byte pass over a
+zip also ran over each member's deflate data, where any 2-3 byte pattern turns up by chance ('C:' + backslash, 3 bytes,
+did inside asar_feather.GBL's compressed data: a hit with no text behind it). Every member is scanned decompressed
+anyway, so the raw pass now blanks the compressed payload of each member that is not stored (method 0); local and
+central headers, names, extra fields, comments and stored members are still scanned raw. The same holds for a PDF's
+Flate streams (fix check T7): the raw pass blanks each stream body that pdf_streams() decompresses (it is scanned
+decompressed); a stream that does not decompress stays in the raw pass.
+
     python -B tools/route/mount_fix/release_review/leak_scan.py [extra files...]   (extra files are scanned too)
 Exit 0 if nothing is found, 1 if anything is found, 2 if the secrets file is missing, empty or malformed, pymupdf or
 its message calls are missing, a file cannot be scanned, or the scan stops on any other error (finding ENC1)."""
@@ -209,7 +217,8 @@ def scan_bytes(label, data, hits):
         hits.append((label, 'secret on line %d of the secrets file (%s)' % (number, enc), n))
 
 
-def pdf_streams(data):
+def pdf_streams(data, spans=None):
+    """Decompressed stream bodies; with a list in spans, also the (start, end) byte range of each one that decoded."""
     out = []
     for m in re.finditer(rb'stream\r?\n', data):
         s = m.end()
@@ -220,14 +229,31 @@ def pdf_streams(data):
         for cand in (raw, raw.rstrip(b'\r\n')):
             try:
                 out.append(zlib.decompress(cand))
-                break
             except Exception:
                 try:
                     out.append(zlib.decompressobj().decompress(cand))
-                    break
+                except Exception:
+                    continue
+            if spans is not None:            # only the bytes the inflater consumed; trailing bytes stay in the raw pass
+                d = zlib.decompressobj()
+                try:
+                    d.decompress(cand)
+                    spans.append((s, s + len(cand) - len(d.unused_data)))
                 except Exception:
                     pass
+            break
     return out
+
+
+def blank_pdf_streams(data):
+    """The PDF's bytes with every stream body that decompresses zeroed (fix check T7); those bodies are scanned
+    decompressed by scan_member()."""
+    spans = []
+    pdf_streams(data, spans)
+    out = bytearray(data)
+    for s, e in spans:
+        out[s:e] = bytes(e - s)
+    return bytes(out)
 
 
 PDF_SPECIAL = re.compile(rb'[(<\[\]%]')
@@ -384,8 +410,25 @@ def png_text(data):
     return out
 
 
+def blank_compressed(data):
+    """The zip's bytes with the compressed payload of every non-stored member zeroed (finding Z1); members are read
+    decompressed by scan_zip(). A local header that does not parse raises, so the zip is reported as not scannable."""
+    out = bytearray(data)
+    for i in zipfile.ZipFile(io.BytesIO(data)).infolist():
+        if i.compress_type == zipfile.ZIP_STORED:
+            continue
+        o = i.header_offset
+        sig, n, x = data[o:o + 4], struct.unpack('<H', data[o + 26:o + 28])[0], struct.unpack('<H', data[o + 28:o + 30])[0]
+        if sig != b'PK\x03\x04':
+            raise ValueError('local header not found')
+        start = o + 30 + n + x
+        out[start:start + i.compress_size] = bytes(i.compress_size)
+    return bytes(out)
+
+
 def scan_member(label, data, hits, stats):
-    scan_bytes(label, data, hits)
+    scan_bytes(label, blank_compressed(data) if data[:2] == b'PK' else
+               blank_pdf_streams(data) if data[:4] == b'%PDF' else data, hits)
     if data[:4] == b'%PDF':
         ss = pdf_streams(data)
         stats.setdefault('streams', {})[label] = len(ss)

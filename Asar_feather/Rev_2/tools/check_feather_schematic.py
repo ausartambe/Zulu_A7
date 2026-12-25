@@ -17,7 +17,7 @@ import sexpr  # noqa: E402
 from sch_netlist import build  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
-REF = os.path.join(ROOT, '..', 'Zulu_kicad', 'reports', 'kicad.net')
+REF = os.path.join(ROOT, '..', '..', 'Zulu_kicad', 'reports', 'kicad.net')
 CLEARED = '--before-clear' not in sys.argv     # default: the single-pin net labels have been cleared
 _SWAP = os.path.join(HERE, 'pin_swap.json')
 

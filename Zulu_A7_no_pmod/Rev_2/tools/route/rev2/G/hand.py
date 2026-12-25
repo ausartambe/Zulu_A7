@@ -18,7 +18,7 @@ Strategy G hand copper (hard nets first), on top of rip_g.py's minimal rip:
 import json
 import sys
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import compose_plan as CP  # noqa: E402
 
 STACK = CP.STACK

@@ -4,7 +4,7 @@ import math
 import os
 import sys
 
-REV = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1'
+REV = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1'
 sys.path.insert(0, REV + '/tools')
 import route_conn as C  # noqa: E402
 

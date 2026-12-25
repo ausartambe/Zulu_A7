@@ -500,7 +500,7 @@ Begin
     Log.Add(NudgeOne(eTopOverlay, 8.45, 10.65, 8.45, 11.15, 'X1 mark at x 8.45'));
     Log.Add(NudgeOne(eBottomOverlay, 17.35, 4.12, 18.15, 4.12, 'L5 centre line'));
     Brd.ViewManager_FullUpdate;
-    Log.SaveToFile('C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\docs\silk_fix4.log');
+    Log.SaveToFile('D:\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\docs\silk_fix4.log');
     ShowMessage(Log.Text + 'Save, then re-run the DRC.');
     Log.Free;
 End;

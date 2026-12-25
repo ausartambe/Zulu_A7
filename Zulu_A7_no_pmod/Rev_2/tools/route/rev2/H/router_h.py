@@ -39,7 +39,7 @@ from collections import defaultdict
 import numpy as np
 from scipy import ndimage
 
-HERE = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'   # router_h.py (strategy H copy)
+HERE = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'   # router_h.py (strategy H copy)
 sys.path.insert(0, HERE)
 import route_conn as C  # noqa: E402
 

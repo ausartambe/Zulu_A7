@@ -1,5 +1,5 @@
 import json, math
-F='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/r3_final/'
+F='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/r3_final/'
 S=json.load(open(F+'apply/silk_final.json'))
 M=json.load(open(F+'model_placed.json'))
 def pseg(px,py,a,b,c,d):

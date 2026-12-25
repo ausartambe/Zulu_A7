@@ -69,8 +69,8 @@ REV 3 (2026-12-16): X3 is the push-push Molex 503398-1892 instead of the push-pu
   * names Asar_Feather_Rev3_..., STALE_MPNS refuses DM3D-SF, X3_MPN must be on the BOM as X3;
   * the CHANGES section says only what changed from Rev 2's released 2026-12-16 package, read from its zip in
     ../Rev_2/assembly: moved_parts() lists every CPL row that differs, with both values, and stops unless those are the
-    parts pinned in REV3_MOVED;
-    check_against_rev2() stops if any BOM line but X3's changed. The earlier Rev 2 tables (MOVED_2026_12_02,
+    parts pinned in REV3_MOVED (names of the Rev 3 script);
+    check_against_rev2() stopped if any BOM line but X3's changed. The earlier Rev 2 tables (MOVED_2026_12_02,
     MOVED_2026_12_06, CPL_2026_12_02) and their three zip checks stay in Rev 2's script;
   * the X3 sentences are for a housing that stands PAST the edge (x3_card_note(), the PANEL bullet): front, pads and
     the ejected / locked / pushed card end come from the mating gate's result and tools/mating.json card_out; the
@@ -81,6 +81,23 @@ REV 3 (2026-12-16): X3 is the push-push Molex 503398-1892 instead of the push-pu
     worked against Molex's 0.12 mm of paste). No tool re-reads them, because the PDF is not in the repository;
   * the fastener and support-pin diameters at the four mounting holes are printed from release_body_gate's Level 1
     check (3.7 mm on the bottom side at holes C and D, owner-accepted exception of 2026-12-16).
+
+REV 4 (2026-12-25): routing redrawn (docs/rev4_layout.md) and the finishing pass (docs/finishing_pass.md: GND fill on
+Top and Bottom, C38 to the top side beside Q1, fiducials FD1-FD6). What differs from the Rev 3 script:
+  * names Asar_Feather_Rev4_..., RELEASE_DATE 2026-12-25;
+  * the CHANGES section compares with Rev 3's released 2026-12-16 package, read from its zip in ../Rev_3/assembly
+    (rev3_release(); the Rev 3 script's comparison with Rev 2 stays there): check_moved() stops unless only the parts
+    of REV4_MOVED ({"C38"}) moved, check_against_rev3() unless the BOM lines that changed are REV4_BOM_CHANGES's (none);
+  * FIDUCIALS / check_fiducials() / fiducial_lines(): the six fiducials, checked against the saved board, listed under
+    PANEL and drawn on both drawings (draw_fiducials());
+  * the GND pads joined to the fill directly come from package_fabrication_release.solid_gnd_text(), which checks rule
+    PolygonConnect_GND_SOLID on the PcbDoc (release review 2026-12-25: the notes had named only U2 and U8); X3's shell
+    tabs G1-G4 are among them, so the first-article profiles ask for a thermocouple on one and the iron touch-up allowance
+    is for X3's contact joints only;
+  * UNEQUAL_0201: the 0201 parts whose two ends still wet 0.20 pad areas or more differently after the neck-down of
+    the release review's DFM-1 (board 97dc5fc4), listed with the tombstone-exposed parts. check_unequal_0201() measures
+    the exported Gerbers with tools/route/neck/neck_wet.py on every run and stops if the list differs. R113 stays under
+    QUALITY AND TEST for its consequence (an open R113 drives VCC1V8 toward the input), not for its wetting.
 
 ORIGIN: copied 2026-11-11 from Zulu_A7_Fab_B/tools/generate_jlcpcb_assembly.py (PCBWay mode only) and
 retargeted to the Asar Feather. Changes from Fab B: the board constants; the Asar parts (micro-USB B X1 with
@@ -119,11 +136,11 @@ from pcbway_inputs import LAYER, U, kvs
 
 # ---- Asar Feather board-specific constants (2026-11-11) ----
 # Every packaged name and title carries the revision (since 2026-12-11; Rev 1's release has no revision in its names)
-RELEASE_PREFIX = "Asar_Feather_Rev3"
-RELEASE_NAME = "Asar Feather Rev 3"
-# Rev 3: X3 = Molex 503398-1892. Set this and package_fabrication_release.py's RELEASE_DATE to the day of the release
+RELEASE_PREFIX = "Asar_Feather_Rev4"
+RELEASE_NAME = "Asar Feather Rev 4"
+# Rev 4: re-route + finishing pass. Set this and package_fabrication_release.py's RELEASE_DATE to the day of the release
 # run (both must be the same: the notes name the fabrication zip, and validate() looks for it).
-RELEASE_DATE = "2026-12-16"
+RELEASE_DATE = "2026-12-25"
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
@@ -384,8 +401,13 @@ def check_fiducials():
     return found
 
 
-def fiducial_lines():
-    """The assembly-note lines that list the board fiducials (FIDUCIALS, checked against the board by check_fiducials())."""
+def fiducial_lines(geometry):
+    """The assembly-note lines that list the board fiducials (FIDUCIALS, checked against the board by check_fiducials()),
+    and where the look-alike JP3/JP4 test pads are (measured on the board)."""
+    tp = [p for ref in ("JP3", "JP4") for p in geometry[ref]["pads"]]
+    if len(tp) != 6 or {p["layer"] for p in tp} != {"Bottom"} or any(abs(p["sx"] - 1.0) > 0.01 or not p["round"] for p in tp):
+        raise ValueError("JP3/JP4 are no longer six 1.0 mm round bottom pads: rewrite the fiducial look-alike line")
+    jp = (min(p["x"] for p in tp), max(p["x"] for p in tp), min(p["y"] for p in tp), max(p["y"] for p in tp))
     where = {side: ", ".join(f"{n} X {x:.2f} Y {y:.2f}" for n, (s, x, y, _) in FIDUCIALS.items() if s == side)
              for side in ("Top", "Bottom")}
     small = [n for n, v in FIDUCIALS.items() if v[3] < 2.0]
@@ -395,6 +417,11 @@ def fiducial_lines():
         "  are in neither the CPL nor the BOM. Millimetres from the board's lower-left corner, as in the CPL:",
         f"  Top: {where['Top']}.",
         f"  Bottom (X not mirrored): {where['Bottom']}.",
+        "  Both drawings show them (purple). FD2 has 0201 pads 1.03 mm from its centre",
+        "  (outside its 1.6 mm opening): if your camera needs a wider clear zone, use FD1",
+        "  and FD3 on the top side.",
+        f"  The 2 x 3 group of 1.0 mm round pads on the bottom side at X {jp[0]:.1f}-{jp[1]:.1f},",
+        f"  Y {jp[2]:.1f}-{jp[3]:.1f} is the DNS test pads JP3/JP4, not fiducials.",
         "  Please put global fiducials on the rails as well (top and bottom), placed so",
         "  that a turned panel does not match.",
     ]
@@ -759,7 +786,8 @@ X3_TOP_PASS = ("Top pass: U1 decides: its balls need at least 60 s above 217 C a
 X3_REWORK = ("The top-side parts right of X = 36 mm (U3, U4, X5, BTN, LD0, C11 and the small parts between them) sit on the "
              "other side of the board behind X3: ask us before any hot-air rework of them, of X3 or of a part beside it, and "
              "before any rework of U1, whose preheating would heat X3 once more.")
-PROFILE_PROOF = ("the measured profiles of both passes, with thermocouples at U1's outer balls and at X3's joints")
+PROFILE_PROOF = ("the measured profiles of both passes, with thermocouples at U1's outer balls, at one of X3's contact "
+                 "joints and on X3's rear shell pad G3 (or G4), its joints most tied into the bottom GND fill")
 NO_CLEAN = ("Lead-free SAC305, no-clean process only: solder paste, cored wire and any flux ROL0 or ROL1 (J-STD-004), on both "
             "sides, for X1's legs and for touch-up. No water-soluble flux anywhere: the boards cannot be washed.")
 # What else the notes must say about X3 (fact check of 2026-12-16: validate() did not notice when one of these was lost).
@@ -1019,51 +1047,51 @@ def pad_of(geometry, ref, name):
     return next(p for p in geometry[ref]["pads"] if p["pad"] == name)
 
 
-# ---- Rev 3 against Rev 2 (2026-12-16) -------------------------------------------------------------------------------
-# What the CHANGES section compares with: the Rev 2 assembly package released 2026-12-16 (board MD5 9f45232b; SHA-256 as
-# Rev_2/docs/ld5_blue.md). It is read where Rev 2 keeps it, never written. It is not in git, and the script stops without it: the
-# "was" values of the CHANGES section come from it.
-REV2_RELEASE_DATE = "2026-12-16"
-REV2_ASM_ZIP = os.path.normpath(os.path.join(ROOT, "..", "Rev_2", "assembly",
-                                             "Asar_Feather_Rev2_PCBWay_Assembly_2026-12-16_PROVISIONAL.zip"))
-REV2_ASM_ZIP_SHA256 = "98A455950019F8517E3E4217C168D5EE185D7522FBA8062D9D273DAEDEA18DA1"
-REV2_CPL_MEMBER = "Asar_Feather_Rev2_PCBWay_CPL.csv"
-REV2_BOM_MEMBER = "Asar_Feather_Rev2_PCBWay_BOM.csv"
-REV2_X3 = ("Hirose", "DM3D-SF")
-# The designators whose CPL row differs from Rev 2's, X3 included; measured on the saved board cb7d230a (2026-12-16) and
-# equal to the applied plan's parts. moved_parts() stops if the measured set differs, and prints it.
-REV3_MOVED = {"X3", "C3", "C9", "C12", "C146", "R80"}
+# ---- Rev 4 against Rev 3 (2026-12-25) -------------------------------------------------------------------------------
+# What the CHANGES section compares with: the Rev 3 assembly package released 2026-12-16 (board MD5 cb7d230a; SHA-256 as
+# Rev_3/docs/release_2026-12-16.md). It is read where Rev 3 keeps it, never written. It is not in git, and the script stops
+# without it: the "was" values of the CHANGES section come from it. (Rev 3's own comparison with Rev 2 stays in its script.)
+REV3_RELEASE_DATE = "2026-12-16"
+REV3_ASM_ZIP = os.path.normpath(os.path.join(ROOT, "..", "Rev_3", "assembly",
+                                             "Asar_Feather_Rev3_PCBWay_Assembly_2026-12-16_PROVISIONAL.zip"))
+REV3_ASM_ZIP_SHA256 = "A626471811E3CB8150E3DB98D7191CC79478D868BE24A90F3A5AF06CD00829AD"
+REV3_CPL_MEMBER = "Asar_Feather_Rev3_PCBWay_CPL.csv"
+REV3_BOM_MEMBER = "Asar_Feather_Rev3_PCBWay_BOM.csv"
+# The designators whose CPL row differs from Rev 3's; measured on the saved board 3e44a511 (2026-12-25) and equal to the
+# finishing pass's one moved part (docs/finishing_pass.md: C38 to the Top, beside Q1). moved_parts() stops if the
+# measured set differs, and prints it.
+REV4_MOVED = {"C38"}
 U1_ALTERNATES = ("XC7A35T-2CPG236C", "XC7A35T-1CPG236I", "XC7A35T-1CPG236C")   # in order, after XC7A35T-2CPG236I
 
 
 CPL_KEY = ("Mid X", "Mid Y", "Layer", "Rotation")
 
 
-def rev2_release():
-    """({designator: (Mid X, Mid Y, Layer, Rotation)}, BOM rows) of Rev 2's released 2026-12-16 package, as printed."""
-    where = f"Rev_2/assembly/{os.path.basename(REV2_ASM_ZIP)}"
-    if not os.path.isfile(REV2_ASM_ZIP):
-        raise ValueError(f"{where} not found: the notes' changes from Rev 2 are read from it")
-    if sha256(REV2_ASM_ZIP) != REV2_ASM_ZIP_SHA256:
+def rev3_release():
+    """({designator: (Mid X, Mid Y, Layer, Rotation)}, BOM rows) of Rev 3's released 2026-12-16 package, as printed."""
+    where = f"Rev_3/assembly/{os.path.basename(REV3_ASM_ZIP)}"
+    if not os.path.isfile(REV3_ASM_ZIP):
+        raise ValueError(f"{where} not found: the notes' changes from Rev 3 are read from it")
+    if sha256(REV3_ASM_ZIP) != REV3_ASM_ZIP_SHA256:
         raise ValueError(f"{where} is not the released 2026-12-16 assembly zip (SHA-256 changed)")
-    with zipfile.ZipFile(REV2_ASM_ZIP) as archive:
+    with zipfile.ZipFile(REV3_ASM_ZIP) as archive:
         cpl, bom = (list(csv.DictReader(archive.read(f).decode("utf-8-sig").splitlines()))
-                    for f in (REV2_CPL_MEMBER, REV2_BOM_MEMBER))
+                    for f in (REV3_CPL_MEMBER, REV3_BOM_MEMBER))
     return {row["Designator"]: tuple(row[k] for k in CPL_KEY) for row in cpl}, bom
 
 
 def check_moved(now):
-    """{designator: (Rev 2 row, this row)} of the CPL rows that differ from Rev 2's. ValueError unless the two CPLs
-    list the same parts, X3 is among the moved ones and the set is the one pinned in REV3_MOVED."""
-    was, _ = rev2_release()
+    """{designator: (Rev 3 row, this row)} of the CPL rows that differ from Rev 3's. ValueError unless the two CPLs
+    list the same parts and the set is the one pinned in REV4_MOVED."""
+    was, _ = rev3_release()
     if set(was) != set(now):
-        raise ValueError(f"CPL parts added or removed since Rev 2: {sorted(set(was) ^ set(now))}; the notes say none")
+        raise ValueError(f"CPL parts added or removed since Rev 3: {sorted(set(was) ^ set(now))}; the notes say none")
     moved = {ref: (was[ref], now[ref]) for ref in sorted(was, key=bom_audit.natkey) if was[ref] != now[ref]}
-    if REV3_MOVED is None or set(moved) != set(REV3_MOVED) or "X3" not in moved:
-        raise ValueError(("REV3_MOVED is PENDING" if REV3_MOVED is None else f"REV3_MOVED is {sorted(REV3_MOVED)}")
-                         + "; measured against Rev 2's CPL: "
+    if REV4_MOVED is None or set(moved) != set(REV4_MOVED):
+        raise ValueError(("REV4_MOVED is PENDING" if REV4_MOVED is None else f"REV4_MOVED is {sorted(REV4_MOVED)}")
+                         + "; measured against Rev 3's CPL: "
                          + "; ".join(f"{ref} {' '.join(a)} -> {' '.join(b)}" for ref, (a, b) in moved.items())
-                         + ". Compare with the applied plan's design.json, then pin the set in REV3_MOVED")
+                         + ". Compare with docs/finishing_pass.md, then pin the set in REV4_MOVED")
     return moved
 
 
@@ -1073,26 +1101,74 @@ def moved_parts(parts, geometry):
                         for ref, i in ((r, geometry[r]) for r in cpl_refs(parts, geometry))})
 
 
-def check_against_rev2(cpl_rows, bom_rows):
-    """This release's CPL and BOM (as read back by validate()) against Rev 2's released 2026-12-16 package: the rows
-    that differ are REV3_MOVED's, and X3's line is the only BOM line that does, apart from the instruction column of U8
-    (its exposed pad's paste and X-ray, release review of 2026-12-16)."""
-    moved = check_moved({row["Designator"]: tuple(row[k] for k in CPL_KEY) for row in cpl_rows})
-    old_bom = rev2_release()[1]
+def bom_changes(bom_rows):
+    """[(designator, {column: (Rev 3, this)})] of the BOM lines that differ from Rev 3's released ones. ValueError if a
+    line was added, removed or re-grouped (the designator lists must be Rev 3's)."""
+    old_bom = rev3_release()[1]
     if [r["Designator"] for r in old_bom] != [r["Designator"] for r in bom_rows]:
-        raise ValueError("BOM lines added, removed or re-grouped since Rev 2; the notes say only X3's line changed")
-    lines = [(w, n) for w, n in zip(old_bom, bom_rows) if w != n]
-    notes_only = [n["Designator"] for w, n in lines if {k for k in n if w.get(k) != n[k]} == {"Your Instructions / Notes"}]
-    if notes_only != ["U8"]:
-        raise ValueError(f"BOM instruction column changed since Rev 2 on {notes_only}; the notes say U8 only")
-    lines = [(w, n) for w, n in lines if n["Designator"] != "U8"]
-    if len(lines) != 1 or lines[0][1]["Designator"] != "X3" or \
-            (lines[0][0]["Manufacturer"], lines[0][0]["Mfg Part #"]) != REV2_X3 or \
-            lines[0][1]["Mfg Part #"] != X3_MPN:
-        raise ValueError(f"BOM lines changed since Rev 2: {[n['Designator'] for _, n in lines]}; the notes say only X3 "
-                         f"({' '.join(REV2_X3)} -> {X3_MPN})")
-    print(f"against Rev_2/assembly/{os.path.basename(REV2_ASM_ZIP)}: {len(cpl_rows)} CPL rows, only {', '.join(moved)} "
-          f"changed; BOM changed only in X3's line ({REV2_X3[1]} -> {X3_MPN}) and U8's instructions")
+        raise ValueError("BOM lines added, removed or re-grouped since Rev 3; the notes say the parts are Rev 3's")
+    return [(n["Designator"], {k: (w.get(k), n[k]) for k in n if w.get(k) != n[k]})
+            for w, n in zip(old_bom, bom_rows) if w != n]
+
+
+# Rev 4: the BOM lines whose text may differ from Rev 3's, {designator list: [columns]} (pinned after the first run printed
+# them; check_against_rev3() stops on any other difference). The first run on 2026-12-25 found none: C38 keeps its line.
+REV4_BOM_CHANGES = {}
+# Release review 2026-12-25 (DFM-1): on board 3e44a511 twelve bottom 0201 parts wet 0.22-0.59 pad areas more at one
+# end (R19 0.59, R113 0.55, C89 0.39, C155 0.35, C41 0.34, C156 0.34, C159 0.30, C123 0.29, C152 0.28, C117 0.25,
+# C158 0.23, C91 0.22), where the re-route ran a 0.25-0.60 mm track into the pad. The neck-down (tools/route/neck/,
+# board 97dc5fc4) narrowed the entries of all of them but C152 to 0.20 mm across the mask opening. Measured on the Gerbers
+# of 97dc5fc4 (neck_wet.py, with the parser fixed by the neck check the same day), two parts still differ by 0.20 pad
+# areas or more:
+#   C152 0.28 [1.17, 1.45]: two via lands on pad 2 (a laser via 0.12 mm off-centre in x and y, hole on the pad edge,
+#        and a corner via); necking would make it worse (pad 1 loses more than pad 2), and Rev 3 had the same.
+#   C123 0.22 [1.30, 1.08]: its 0.20 mm VCCADC neck runs along the west side of pad 1, inside the opening, then hooks in
+#        past a via land at the pad corner. An end-on entry would need that via moved (inner layers too); not worth a
+#        copper pass for a 100 nF XADC decoupler with C124 (470 nF) beside it.
+# R113 is 0.12 after the neck (0.55 before). The rest of the board's two-pad 0201 / 0402 parts are at 0.19 or less.
+# {part: cause}, in the notes' order; check_unequal_0201 pins the parts and the 0.20-0.30 range the notes state.
+UNEQUAL_0201 = {"C152": "via lands on pad 2", "C123": "a track along the side of pad 1"}
+UNEQUAL_RANGE = (0.20, 0.30)   # pad areas, printed as "0.2-0.3" in the notes
+
+
+def check_unequal_0201(bom_rows):
+    """2026-12-25 neck check: the 0201 parts the exported Gerbers measure at 0.20 pad areas or more (neck_wet.measure,
+    the release review's method) must be exactly UNEQUAL_0201; a copper change that adds or removes one stops here."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "route", "neck"))
+    import neck_wet
+    # fix check T2: the Gerbers beside the PcbDoc being released, exported after its last save
+    gerbers = os.path.join(os.path.dirname(PCB), "Project Outputs for asar_feather")
+    for ext in ("GTL", "GBL", "GTS", "GBS"):
+        g = os.path.join(gerbers, "asar_feather." + ext)
+        if not os.path.exists(g) or os.path.getmtime(g) < os.path.getmtime(PCB):
+            raise ValueError("%s is missing or older than the PcbDoc: export the Gerbers first" % g)
+    pk = neck_wet.packages([{"Designator": r["Designator"],
+                             "Package/Footprint": PACKAGE_NAMES.get(r["Footprint"], r["Footprint"])} for r in bom_rows])
+    n0201 = sum(v == "0201" for v in pk.values())
+    if n0201 < 90:   # 97 0201 + 30 0402 parts on board 97dc5fc4: the gate must never pass on an empty list
+        raise ValueError("only %d 0201 parts found in the BOM: did the package names change?" % n0201)
+    res = neck_wet.measure(gerbers, neck_wet.NP.ff.read_board(PCB), pk)   # raises unless every part is measured
+    found = neck_wet.unequal(res)
+    out = [r[0] for r in res if r[1] in found and not UNEQUAL_RANGE[0] <= r[0] < UNEQUAL_RANGE[1]]
+    if out:
+        raise ValueError("unequal 0201 parts outside %s pad areas: %s; the notes say 0.2-0.3" % (UNEQUAL_RANGE, out))
+    if found != sorted(UNEQUAL_0201):
+        raise ValueError("0201 parts at %.2f pad areas or more on the Gerbers: %s; UNEQUAL_0201 says %s (update the list "
+                         "and its causes)" % (neck_wet.CUT, [(r[1], round(r[0], 3)) for r in res if r[1] in found],
+                                              sorted(UNEQUAL_0201)))
+    return res
+
+
+def check_against_rev3(cpl_rows, bom_rows):
+    """This release's CPL and BOM (as read back by validate()) against Rev 3's released 2026-12-16 package: the CPL rows
+    that differ are REV4_MOVED's, and the BOM lines that differ are REV4_BOM_CHANGES's, in those columns only."""
+    moved = check_moved({row["Designator"]: tuple(row[k] for k in CPL_KEY) for row in cpl_rows})
+    changes = bom_changes(bom_rows)
+    got = {ref: sorted(cols) for ref, cols in changes}
+    if REV4_BOM_CHANGES is None or got != REV4_BOM_CHANGES:
+        raise ValueError(f"BOM against Rev 3: {changes}; REV4_BOM_CHANGES is {REV4_BOM_CHANGES}")
+    print(f"against Rev_3/assembly/{os.path.basename(REV3_ASM_ZIP)}: {len(cpl_rows)} CPL rows, only {', '.join(moved)} "
+          f"changed; BOM lines changed: {got or 'none'}")
 
 
 def mating_edge(ref):
@@ -1256,9 +1332,17 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
                    key=lambda e: edge_distance({"X2": {"pads": [p]}}, "X2", e)[0]) for p in x2_rows}
     x4_header_text = " (the edge with the BAT / EN / USB header pins)" if x2_edge == {x4_word} else ""
     side_of = {ref: geometry[ref]["layer"].lower() for ref in parts}
-    # Rev 3: the moved parts of the CHANGES section, measured against Rev 2's released CPL (pinned in REV3_MOVED)
-    rev2_moves = [f"- {ref}: {', '.join(new)} (was {', '.join(old)})."
+    # Rev 4: the moved parts of the CHANGES section, measured against Rev 3's released CPL (pinned in REV4_MOVED)
+    rev3_moves = [f"- {ref}: {', '.join(new)} (was {', '.join(old)})."
                   for ref, (old, new) in moved_parts(parts, geometry).items()]
+    rev3_sides = {s: sum(1 for row in rev3_release()[0].values() if row[2] == s) for s in ("Top", "Bottom")}
+    from package_fabrication_release import solid_gnd_text, REV3_ZIP
+    u8_ep = []                                          # lasers in U8's exposed pad, Rev 3 then this release
+    with zipfile.ZipFile(REV3_ZIP) as archive:
+        vip3 = archive.read(next(n for n in archive.namelist() if n.endswith("_VIA_IN_PAD.csv"))).decode("utf-8")
+    vip4 = open(os.path.join(ROOT, "fabrication", f"{RELEASE_PREFIX}_VIA_IN_PAD.csv"), encoding="utf-8").read()
+    for text in (vip3, vip4):
+        u8_ep.append(sum(1 for r in csv.DictReader(text.splitlines()) if r["ref"] == "U8" and r["pad"] == "29"))
     from package_fabrication_release import Q6_STRIPS   # point G: checked by the packager, which must run first
     import release_body_gate
     holes = release_body_gate.mounting_holes()          # Rev 3: from the body gate that main() just ran on this PcbDoc
@@ -1400,20 +1484,28 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "clear any strip on L2 or L5 below your minimum.",
         "If any of A-G changes, this assembly release is re-issued.",
         "",
-        f"CHANGES FROM REV 2 (RELEASE OF {REV2_RELEASE_DATE})",
-        # Rev 3: checked by check_against_rev2() (CPL rows, BOM lines), x3_facts() and the body gate's Level 1 table
-        f"Rev 3 is a new board revision with new Gerbers and drill files. This package replaces every Rev 2 package; do "
-        f"not combine files of the two. The only new part is the microSD socket X3:",
-        f"- BOM: X3 ({side_of['X3']} side) is now the push-push {parts['X3']['params'].get('MANF')} {mpn['X3']}; it "
-        f"was the push-pull {' '.join(REV2_X3)}. Different land pattern (same 14 pad names) and a larger housing, "
-        "13.1 x 14.05 mm, 1.28 mm high. Every other BOM line is as in Rev 2, except that U8's "
-        "instruction column now gives its paste coverage and X-ray.",
-        f"- X3's card opening still faces the {x3_word} board edge, but its housing front now stands "
-        f"{x3['front']:.2f} mm PAST the edge (Rev 2's stood 1.00 mm inside it): see PANEL.",
-        "- Moved for it (Mid X, Mid Y, Layer, Rotation in the CPL; X3's values are the centre of its pads):",
-        *rev2_moves,
-        f"- Every other CPL row and the side counts ({counts['Top']} top, {counts['Bottom']} bottom) are as in Rev 2.",
-        f"- {release_body_gate.hardware_text(holes)} In Rev 2 the bottom-side limit at C and D was 4.7 mm.",
+        f"CHANGES FROM REV 3 (RELEASE OF {REV3_RELEASE_DATE})",
+        # Rev 4: checked by check_against_rev3() (CPL rows, BOM lines), check_fiducials() and the body gate's Level 1 table
+        f"Rev 4 is a new board revision with new Gerbers and drill files: the routing is redrawn and Top and Bottom "
+        f"now carry a GND copper fill (fabrication notes, changes 1 and 2). This package replaces every Rev 3 package; "
+        f"do not combine files of the two. The parts are Rev 3's:",
+        "- BOM: " + ("every line is as in Rev 3." if not REV4_BOM_CHANGES else
+                     "as in Rev 3 except the " + "; ".join(f"{', '.join(c)} column of {r}" for r, c in
+                                                          sorted(REV4_BOM_CHANGES.items())) + "."),
+        "- Moved (Mid X, Mid Y, Layer, Rotation in the CPL): the 10 nF bypass capacitor of the 12 MHz oscillator Q1, "
+        "now beside Q1 on the top side:",
+        *rev3_moves,
+        f"- Every other CPL row is as in Rev 3; side counts {counts['Top']} top, {counts['Bottom']} bottom (Rev 3: "
+        f"{rev3_sides['Top']} top, {rev3_sides['Bottom']} bottom).",
+        f"- New: {len(FIDUCIALS)} board fiducials, {', '.join(k for k in FIDUCIALS if FIDUCIALS[k][0] == 'Top')} on the "
+        f"top side and {', '.join(k for k in FIDUCIALS if FIDUCIALS[k][0] == 'Bottom')} on the bottom side; "
+        "not parts, so in neither the BOM nor the CPL; listed under PANEL and shown on both drawings.",
+        f"- The GND fill joins GND pads through thermal-relief spokes, except {solid_gnd_text()}, which connect "
+        f"directly. U8's exposed pad now has {u8_ep[1]} filled laser vias (Rev 3: {u8_ep[0]}). These joints sink more "
+        "heat than in Rev 3; this matters most at X3's shell pads G1-G4, because X3 has the narrowest profile "
+        "window (240-255 C peak): see the first-article profiles (QUALITY AND TEST) and X3's touch-up limit "
+        "(SPECIAL COMPONENT INSTRUCTIONS).",
+        f"- {release_body_gate.hardware_text(holes)} As in Rev 3.",
         "Please use only this release's CPL and drawings.",
         "",
         "UPLOAD SET",
@@ -1426,8 +1518,9 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"- Drawings: {DRAWING_FILENAME.format(side='Top')},",
         f"  {DRAWING_FILENAME.format(side='Bottom')}. These notes.",
         "- Preferred: tick Assembly Service on the HDI quote, so it is one order.",
-        "Copy every critical item below into \"Detailed information of assembly\" and",
-        "email this file to Service@pcbway.com with the quote number.",
+        "Put a short pointer to this file into \"Detailed information of assembly\" (the",
+        "box takes 600 characters) and email this file to Service@pcbway.com with the",
+        "quote number.",
         "",
         "RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)",
         "- Assembly: Service = Turnkey; Assembly side(s) = Both sides.",
@@ -1441,7 +1534,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"- Loose parts (bought, NOT soldered, packed with each board): {len(loose_rows)} BOM lines, "
         f"X2 = {loose_text}. Put \"X2 headers {loose_text}: buy, do not solder, pack one set with each "
         "board\" in \"Detailed information of assembly\"; they are counted in Number of Unique Parts above.",
-        "- Contains sensitive components/parts = Yes. Paste into its box:",
+        "- Contains sensitive components/parts = Yes. Its box takes 500 characters: enter",
+        "  the part numbers and \"see the assembly notes\"; the full text is:",
         f"  \"{mpn['U1']}, {mpn['U2']}, {mpn['U3']}, {mpn['U4']},",
         f"  {mpn['U8']}: moisture sensitive, follow the MSL label, bake if floor life",
         f"  is exceeded. {mpn['U1']} (0.5 mm BGA) and {mpn['U3']}",
@@ -1541,7 +1635,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"{holes['C']['Bottom']['dia']:.1f} mm in diameter at C and D, beside X3 (all four holes: see CHANGES).",
         "- X2's 28 header holes run along both long edges: no tab residue over them.",
         "- Depanel with a supported router or punch, not by hand-snapping.",
-        *fiducial_lines(),   # Rev 4 finishing pass, 2026-12-24 (before: "The board has no fiducials. ...")
+        *fiducial_lines(geometry),   # Rev 4 finishing pass, 2026-12-24 (before: "The board has no fiducials. ...")
         "",
         "CPL AND ORIENTATION",
         f"{CPL_FILENAME}: Designator, Mid X, Mid Y, Layer (Top/Bottom), Rotation.",
@@ -1577,8 +1671,9 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         *[f"- {ref} ({mpn_}, {side_of[ref]} side): keep both profiles within {maker} product specification {spec}: "
           f"{limits}. " + (
               f"On the bottom side it goes through both reflows, which uses up its rating: no third reflow pass and "
-              f"no hot-air rework at or near {ref}. A joint of {ref} may be touched up with an iron (350 C, 3 s, at "
-              f"most twice)." if side_of[ref] == "bottom" else
+              f"no hot-air rework at or near {ref}. A contact joint of {ref} may be touched up with an iron (350 C, "
+              f"3 s, at most twice). Its shell pads G1-G4 join the bottom GND fill directly, so an iron within that "
+              f"limit may not melt their joints fully: do not touch them up; if one is open, ask us." if side_of[ref] == "bottom" else
               "It is on the top side: one reflow (top side, last).")
           + f" Never reflow with a card in {ref} or its slider locked; check the card lock and eject only after the "
             f"last reflow, and never pull a locked card. {X3_TOP_PASS} {X3_REWORK}"
@@ -1609,8 +1704,13 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
             "  a thin track, so the two ends heat at different rates; the soak evens them",
             "  out against tombstoning. Most exposed: 0201: C111, C117, C119, C120,",
             "  C121, C122, C133-C138, C155, C157, C158, C159; 0402: C3-C9, C12,",
-            "  C161, R80, R82; 0603: C13, C168. Top side: C38 (0201, beside Q1) has",
-            "  its GND pad strapped to a plane via and its supply pad on a short track."]),
+            "  C161, R80, R82; 0603: C13, C168. Also exposed, because one end wets",
+            *["  " + w for w in textwrap.wrap(
+                "0.2-0.3 pad areas more than the other (" + "; ".join(f"{k}: {v}" for k, v in UNEQUAL_0201.items())
+                + "): 0201 " + ", ".join(UNEQUAL_0201) + ".", 74)]]),
+        "- Top side, new in Rev 4: C38 (0201, 10 nF beside the oscillator Q1) has its",
+        "  GND pad strapped to a plane via and its supply pad on a short track: use the",
+        "  same soak in the top pass, and check it at AOI like the bottom-side 0201 parts.",
         f"- X1 ({parts['X1']['params'].get('MANF')} {mpn['X1']}, micro-USB B receptacle, top side): the",
         "  mouth overhangs the left (USB) board edge by 0.70 mm and the",
         "  flange by 1.30 mm; the maker's PCB-end line is on the board edge. Please",
@@ -1728,6 +1828,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "stacked on each other, nothing pressing on X3 (it stands past the board edge), no card fitted.",
         "- No firmware programming or functional test is included unless separately",
         "  quoted and supplied with a test procedure and programming image.",
+        "- AOI on every board: R113 (150k, VCC1V8 feedback, bottom side) must sit on both pads. If it lifts, "
+        "VCC1V8 rises toward the input at the first power-up.",
         "- First article: inspect X3's eight contact joints by eye or angled AOI (they are visible in front of its shell; "
         "no card fitted) and the gap between X3's housing and C98 / C142.",
         f"- First article: with no power applied, measure the resistance to {rail_points(geometry)} (positions in mm, X / Y, "
@@ -1752,8 +1854,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
           f"stay within {maker} product specification {spec} ({limits}), with no third pass, no hot-air rework at or "
           f"near {ref} and no washing, and the stencil you will use for {ref} ({paste});"
           for mpn_, (ref, maker, spec, limits, paste) in PROCESS_SPEC.items()],   # Rev 3
-        "- your planned profiles for both passes, and that you will measure them at U1 and X3 on the first article (limits: "
-        "see X3);",
+        "- your planned profiles for both passes, and that you will measure them at U1's outer balls, an X3 contact "
+        "joint and X3's shell pad G3 on the first article (limits: see X3);",
         "- the no-clean paste and flux you will use on both sides;",
         "- that the board is flat enough under X3 (fabrication notes Q11);",
         f"- that the {x3_word} short edge is routed free before assembly and nothing in the panel stands closer than "
@@ -1830,6 +1932,19 @@ def draw_x3_housing(page, side, region, plot, font_size):
     page.draw_polyline([(tip[0] + back, tip[1] - 3.5), tip[:2], (tip[0] + back, tip[1] + 3.5)], color=colour, width=1.4)
     label(page, board_to_page(front - out * 5.2, y - 1.5, region, plot, side)[:2], "card opening (housing dashed)",
           font_size, colour)
+
+
+def draw_fiducials(page, side, region, plot, font_size):
+    """Rev 4: the fiducials of this side (FIDUCIALS, checked against the board by check_fiducials()): the 1.0 mm dot in
+    its mask opening (dashed ring), named."""
+    colour = (0.45, 0.15, 0.62)
+    for name, (s, x, y, opening) in FIDUCIALS.items():
+        if s != side or not (region[0] <= x <= region[2] and region[1] <= y <= region[3]):
+            continue
+        cx, cy, scale = board_to_page(x, y, region, plot, side)
+        page.draw_circle((cx, cy), opening * scale / 2, color=colour, width=0.6, dashes="[2 1.5]")
+        page.draw_circle((cx, cy), 0.5 * scale, color=colour, fill=colour, width=0.3)
+        label(page, (cx, cy - opening * scale / 2 - font_size * 0.9), name, font_size, colour)
 
 
 def draw_assembly_page(doc, side, region, title, parts, geometry):
@@ -1940,8 +2055,10 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
 
     if "X3" in side_refs:
         draw_x3_housing(page, side, region, plot, font_size)
+    draw_fiducials(page, side, region, plot, font_size)
     page.insert_text((52, page.rect.height - 28),
                      "Red dot = pin 1/A1. Red bar = LED cathode (pad K; LD0's cathode column). Dashed red label = DNP. "
+                     "Purple = fiducial (dot in its mask opening). "
                      "Verify every rotation and polarity in PCBWay's engineering review.",
                      fontsize=8, color=(0.24, 0.27, 0.31))
     return set(side_refs)
@@ -2110,7 +2227,7 @@ def validate(outputs, parts, geometry, bom_rows, drawing_refs):
             raise ValueError(f"CPL row differs from the PcbDoc: {row}")
         if int(row["Rotation"]) not in {0, 90, 180, 270}:
             raise ValueError(f"invalid CPL rotation: {row}")
-    check_against_rev2(cpl_rows, bom_all)   # Rev 3: the CHANGES section against Rev 2's released CPL and BOM
+    check_against_rev3(cpl_rows, bom_all)   # Rev 4: the CHANGES section against Rev 3's released CPL and BOM
     cpl_set = set(cpl_seen)
     for row in buy:
         refs = row["Designator"].split(",")
@@ -2245,12 +2362,13 @@ def main():
                          f"extra PCB={sorted(board_refs - set(parts))}")
     geometry = component_geometry(board_components, pads)
     check_exempt_words(geometry)   # 2026-12-06: X1 / X5 typed edge words against the exempted placement
-    moved_parts(parts, geometry)   # Rev 3: REV3_MOVED pinned and right, before anything is written
+    moved_parts(parts, geometry)   # Rev 4: REV4_MOVED pinned and right, before anything is written
     facts, totals = load_fab_facts()
     check_mpns(parts)
     check_loose(parts)
     bom_rows = make_bom(parts, geometry)
     check_reflow_limits(bom_rows, geometry)   # Rev 3: X3 is the Molex, its limits in PROCESS_SPEC
+    check_unequal_0201(bom_rows)              # 2026-12-25 neck check: the notes' unequal-wetting list is measured
 
     # 2026-12-06 review: every output is written, validated and zipped in a staging folder beside assembly/ (same
     # volume), and moved into assembly/ only after all of that passed, so a failed run leaves assembly/ as it was

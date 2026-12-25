@@ -1,6 +1,6 @@
 import olefile, hashlib, sys
-B='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/backups/asar_feather.PcbDoc.pre-npth-fix'
-A='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/Asar_feather.PrjPcb/asar_feather.PcbDoc'
+B='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/backups/asar_feather.PcbDoc.pre-npth-fix'
+A='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/Asar_feather.PrjPcb/asar_feather.PcbDoc'
 def load(p):
     o=olefile.OleFileIO(p); d={}
     for e in o.listdir(streams=True, storages=False):

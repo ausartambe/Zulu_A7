@@ -2,7 +2,7 @@
 and via usage: vias whose layers have no same-net copper (dangling via layers). Compare base vs placed on all nets."""
 import json,sys,math
 from collections import Counter,defaultdict
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
 import route_conn as C
 def endinfo(M):
     T=M['tracks'];V=M['vias'];P=M['pads']

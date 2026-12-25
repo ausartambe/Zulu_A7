@@ -1,8 +1,8 @@
 {
  "counts": {
-  "pads": 880,
-  "vias": 1809,
-  "tracks": 4744,
+  "pads": 886,
+  "vias": 1753,
+  "tracks": 2569,
   "arcs": 0
  },
  "layer_order": [
@@ -18,37 +18,37 @@
    "span": "Top-Bot",
    "land": 0.35,
    "hole": 0.2,
-   "count": 102
+   "count": 112
   },
   {
    "span": "Top-L2",
    "land": 0.25,
    "hole": 0.1,
-   "count": 180
+   "count": 173
   },
   {
    "span": "Top-L2",
    "land": 0.3,
    "hole": 0.15,
-   "count": 230
+   "count": 223
   },
   {
    "span": "L2-L3",
    "land": 0.25,
    "hole": 0.1,
-   "count": 128
+   "count": 121
   },
   {
    "span": "L2-L3",
    "land": 0.3,
    "hole": 0.15,
-   "count": 205
+   "count": 199
   },
   {
    "span": "L3-L4",
    "land": 0.27,
    "hole": 0.15,
-   "count": 317
+   "count": 303
   },
   {
    "span": "L3-L4",
@@ -60,68 +60,68 @@
    "span": "L4-L5",
    "land": 0.25,
    "hole": 0.1,
-   "count": 62
+   "count": 59
   },
   {
    "span": "L4-L5",
    "land": 0.3,
    "hole": 0.15,
-   "count": 246
+   "count": 237
   },
   {
    "span": "L5-Bot",
    "land": 0.25,
    "hole": 0.1,
-   "count": 41
+   "count": 38
   },
   {
    "span": "L5-Bot",
    "land": 0.3,
    "hole": 0.15,
-   "count": 294
+   "count": 284
   }
  ],
- "via_total": 1809,
- "laser_total": 1386,
+ "via_total": 1753,
+ "laser_total": 1334,
  "laser_by_hole": {
-  "0.1": 411,
-  "0.15": 975
+  "0.1": 391,
+  "0.15": 943
  },
- "buried_total": 321,
- "through_total": 102,
+ "buried_total": 307,
+ "through_total": 112,
  "stacked": {
-  "L2_L5_sites": 66,
+  "L2_L5_sites": 73,
   "L2_L5_full_top_bottom": 5,
   "L2_L5_plus_top": 54,
-  "L2_L5_plus_bottom": 7,
-  "top_l2_on_l2_l3": 286,
-  "l2_l3_on_buried": 149,
-  "l4_l5_on_buried": 111,
-  "l5_bot_on_l4_l5": 254,
-  "top_l3_on_buried": 115,
-  "hdi_sites": 907,
+  "L2_L5_plus_bottom": 14,
+  "top_l2_on_l2_l3": 266,
+  "l2_l3_on_buried": 153,
+  "l4_l5_on_buried": 116,
+  "l5_bot_on_l4_l5": 242,
+  "top_l3_on_buried": 112,
+  "hdi_sites": 864,
   "hdi_sites_on_through": 0,
   "l2_l3_on_buried_by_laser_hole": {
    "0.1": 67,
-   "0.15": 82
+   "0.15": 86
   },
   "l4_l5_on_buried_by_laser_hole": {
-   "0.15": 76,
+   "0.15": 81,
    "0.1": 35
   },
   "top_l2_on_l2_l3_by_holes": {
-   "0.1/0.1": 108,
-   "0.15/0.15": 178
+   "0.15/0.15": 165,
+   "0.1/0.1": 101
   },
   "l4_l5_on_l5_bot_by_holes": {
-   "0.15/0.15": 220,
-   "0.1/0.1": 34
+   "0.15/0.15": 211,
+   "0.1/0.1": 31
   },
   "max_stack_depth_sites": {
-   "1": 345,
-   "4": 61,
-   "2": 395,
-   "3": 101,
+   "1": 334,
+   "4": 68,
+   "2": 361,
+   "3": 96,
    "5": 5
   },
   "full_columns_mixed_laser_sizes": 3
@@ -160,8 +160,8 @@
   "RoundHoles-Plated.TX3": {
    "T02": {
     "size": 0.15,
-    "file": 321,
-    "board": 321,
+    "file": 307,
+    "board": 307,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    }
@@ -169,15 +169,15 @@
   "RoundHoles-Plated.TX6": {
    "T01": {
     "size": 0.1,
-    "file": 180,
-    "board": 180,
+    "file": 173,
+    "board": 173,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    },
    "T02": {
     "size": 0.15,
-    "file": 230,
-    "board": 230,
+    "file": 223,
+    "board": 223,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    }
@@ -185,15 +185,15 @@
   "RoundHoles-Plated.TX7": {
    "T01": {
     "size": 0.1,
-    "file": 128,
-    "board": 128,
+    "file": 121,
+    "board": 121,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    },
    "T02": {
     "size": 0.15,
-    "file": 205,
-    "board": 205,
+    "file": 199,
+    "board": 199,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    }
@@ -201,15 +201,15 @@
   "RoundHoles-Plated.TX9": {
    "T01": {
     "size": 0.1,
-    "file": 62,
-    "board": 62,
+    "file": 59,
+    "board": 59,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    },
    "T02": {
     "size": 0.15,
-    "file": 246,
-    "board": 246,
+    "file": 237,
+    "board": 237,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    }
@@ -217,15 +217,15 @@
   "RoundHoles-Plated.TX10": {
    "T01": {
     "size": 0.1,
-    "file": 41,
-    "board": 41,
+    "file": 38,
+    "board": 38,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    },
    "T02": {
     "size": 0.15,
-    "file": 294,
-    "board": 294,
+    "file": 284,
+    "board": 284,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    }
@@ -233,8 +233,8 @@
   "RoundHoles-Plated.TXT": {
    "T03": {
     "size": 0.2,
-    "file": 102,
-    "board": 102,
+    "file": 112,
+    "board": 112,
     "board_not_in_file": 0,
     "file_not_on_board": 0
    },
@@ -269,53 +269,53 @@
   "RoundHoles-Plated.TX3": {
    "02": {
     "size": 0.15,
-    "hits": 321
+    "hits": 307
    }
   },
   "RoundHoles-Plated.TX6": {
    "01": {
     "size": 0.1,
-    "hits": 180
+    "hits": 173
    },
    "02": {
     "size": 0.15,
-    "hits": 230
+    "hits": 223
    }
   },
   "RoundHoles-Plated.TX7": {
    "01": {
     "size": 0.1,
-    "hits": 128
+    "hits": 121
    },
    "02": {
     "size": 0.15,
-    "hits": 205
+    "hits": 199
    }
   },
   "RoundHoles-Plated.TX9": {
    "01": {
     "size": 0.1,
-    "hits": 62
+    "hits": 59
    },
    "02": {
     "size": 0.15,
-    "hits": 246
+    "hits": 237
    }
   },
   "RoundHoles-Plated.TX10": {
    "01": {
     "size": 0.1,
-    "hits": 41
+    "hits": 38
    },
    "02": {
     "size": 0.15,
-    "hits": 294
+    "hits": 284
    }
   },
   "RoundHoles-Plated.TXT": {
    "03": {
     "size": 0.2,
-    "hits": 102
+    "hits": 112
    },
    "05": {
     "size": 1.0,
@@ -407,14 +407,14 @@
  ],
  "track_min_width_routed": 0.0762,
  "track_width_hist": {
-  "0.0762": 3435,
-  "0.1": 519,
-  "0.15": 312,
-  "0.2": 77,
-  "0.25": 86,
-  "0.3": 81,
-  "0.35": 11,
-  "0.4": 163
+  "0.0762": 1739,
+  "0.1": 214,
+  "0.14": 3,
+  "0.15": 59,
+  "0.2": 69,
+  "0.22": 3,
+  "0.225": 2,
+  "0.25": 161
  },
  "track_min_width_by_layer": {
   "Top": 0.0762,
@@ -425,12 +425,12 @@
   "Bottom": 0.0762
  },
  "track_count_by_layer": {
-  "Top": 1422,
+  "Top": 808,
   "L2-GND": 0,
-  "L3-SIG": 1275,
-  "L4-SIG": 1183,
+  "L3-SIG": 603,
+  "L4-SIG": 590,
   "L5-VCC3V3": 5,
-  "Bottom": 859
+  "Bottom": 563
  },
  "polygon_tracks": 0,
  "arcs_on_copper": 0,
@@ -447,19 +447,103 @@
   "by_layer": {
    "Top": 0.0769,
    "L2-GND": 9.0,
-   "L3-SIG": 0.0816,
-   "L4-SIG": 0.0819,
+   "L3-SIG": 0.0818,
+   "L4-SIG": 0.0857,
    "L5-VCC3V3": 0.1366,
-   "Bottom": 0.0784
+   "Bottom": 0.0786
   }
  },
  "track_to_u1_land_min": 0.0818,
- "track_to_u1_land_under_0p1": 373,
+ "track_to_u1_land_under_0p1": 217,
  "track_to_laser_land_min": {
-  "L3-SIG": 0.0816,
+  "L3-SIG": 0.0818,
   "L4-SIG": 0.0869
  },
  "clearance_rules": [
+  {
+   "name": "Clearance_FIDUCIAL_FILL_BOTTOM",
+   "gap": "29.5276mil",
+   "scope1": "(Name = 'Free-FD4') Or (Name = 'Free-FD5') Or (Name = 'Free-FD6')",
+   "scope2": "InNamedPolygon('GND_BOTTOM')",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_FIDUCIAL_FILL_TOP",
+   "gap": "21.6535mil",
+   "scope1": "(Name = 'Free-FD1') Or (Name = 'Free-FD2') Or (Name = 'Free-FD3')",
+   "scope2": "InNamedPolygon('GND_TOP')",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_FIDUCIAL_COPPER_3",
+   "gap": "21.6535mil",
+   "scope1": "(Name = 'Free-FD4') Or (Name = 'Free-FD5') Or (Name = 'Free-FD6')",
+   "scope2": "All",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_FIDUCIAL_COPPER_2",
+   "gap": "13.7795mil",
+   "scope1": "(Name = 'Free-FD2') Or (Name = 'Free-FD3')",
+   "scope2": "All",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_FIDUCIAL_COPPER_1",
+   "gap": "21.6535mil",
+   "scope1": "(Name = 'Free-FD1')",
+   "scope2": "All",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_VCC1V0_AREA_SENS",
+   "gap": "11.811mil",
+   "scope1": "InNamedPolygon('V1_MID')",
+   "scope2": "InNet('AIN15_N') Or InNet('AIN15_P') Or InNet('AIN16_N') Or InNet('AIN16_P') Or InNet('ANALOG-IO0') Or InNet('ANALOG-IO1') Or InNet('AREF') Or InNet('FT-REF') Or InNet('GNDADC') Or InNet('NODE_P0') Or InNet('NODE_P1') Or InNet('NetL3_1') Or InNet('PWR_SW') Or InNet('PWR_SW1') Or InNet('PWR_SW2') Or InNet('PWR_SWAB3') Or InNet('PWR_SWCD3') Or InNet('USB_D_N') Or InNet('USB_D_P') Or InNet('VCCADC')",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_VCC1V0_AREA",
+   "gap": "7.874mil",
+   "scope1": "InNamedPolygon('V1_MID')",
+   "scope2": "All",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_GND_FILL_NPTH",
+   "gap": "15.748mil",
+   "scope1": "InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')",
+   "scope2": "IsPad And (Name = 'X2-')",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_GND_FILL_X2",
+   "gap": "11.811mil",
+   "scope1": "InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')",
+   "scope2": "InComponent('X2')",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_GND_FILL_SENS",
+   "gap": "11.811mil",
+   "scope1": "InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')",
+   "scope2": "InNet('AIN15_N') Or InNet('AIN15_P') Or InNet('AIN16_N') Or InNet('AIN16_P') Or InNet('ANALOG-IO0') Or InNet('ANALOG-IO1') Or InNet('AREF') Or InNet('FT-REF') Or InNet('GNDADC') Or InNet('NODE_P0') Or InNet('NODE_P1') Or InNet('NetL3_1') Or InNet('PWR_SW') Or InNet('PWR_SW1') Or InNet('PWR_SW2') Or InNet('PWR_SWAB3') Or InNet('PWR_SWCD3') Or InNet('USB_D_N') Or InNet('USB_D_P') Or InNet('VCCADC')",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_GND_FILL_TH",
+   "gap": "9.8425mil",
+   "scope1": "InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')",
+   "scope2": "IsThruPin",
+   "enabled": "TRUE"
+  },
+  {
+   "name": "Clearance_GND_FILL",
+   "gap": "7.874mil",
+   "scope1": "InNamedPolygon('GND_TOP') Or InNamedPolygon('GND_BOTTOM')",
+   "scope2": "All",
+   "enabled": "TRUE"
+  },
   {
    "name": "Clearance_NPTH_Track",
    "gap": "9.8425mil",
@@ -538,13 +622,13 @@
  },
  "hole_wall_to_other_net_track": {
   "laser": {
-   "gap": 0.1566,
+   "gap": 0.1568,
    "where": {
-    "layer": "L3-SIG",
-    "hole": "L2-L3",
-    "net": "SD-CMD",
-    "x": 35.596,
-    "y": 15.173
+    "layer": "Top",
+    "hole": "Top-L2",
+    "net": "AIN16_N",
+    "x": 27.9,
+    "y": 10.43
    }
   },
   "buried": {
@@ -552,54 +636,53 @@
    "where": {
     "layer": "L3-SIG",
     "hole": "L3-L4",
-    "net": "CHAN4",
-    "x": 22.9,
+    "net": "UART_FT_CTS#",
+    "x": 20.4,
     "y": 7.93
    }
   },
   "through_via": {
-   "gap": 0.1609,
+   "gap": 0.1619,
    "where": {
-    "layer": "L4-SIG",
+    "layer": "Top",
     "hole": "Top-Bot",
-    "net": "FT-VCORE",
-    "x": 16.175,
-    "y": 2.35
+    "net": "AIN16_P",
+    "x": 26.25,
+    "y": 12.7
    }
   }
  },
  "npth_to_track": {
-  "gap": 1.3236,
+  "gap": 1.3219,
   "where": {
-   "layer": "L4-SIG",
+   "layer": "Top",
    "hole": "NPTH 2.50",
-   "net": "PWR_FB3",
-   "x": 2.54,
+   "net": "CHAN22",
+   "x": 48.26,
    "y": 20.32
   }
  },
- "npth_to_via_land": 1.5204,
+ "npth_to_via_land": 1.315,
  "usb_widths": {
   "Top": [
    0.1
   ]
  },
  "usb_coupled_length_by_gap": {
-  "Top 0.1998": 0.424,
-  "Top 0.2000": 5.23,
-  "Top 0.3596": 0.46,
-  "Top 0.4000": 0.725
+  "Top 0.2000": 6.348,
+  "Top 0.4000": 0.375,
+  "Top 0.5500": 0.675
  },
  "usb_track_length": {
-  "USB_D_P": 7.713,
-  "USB_D_N": 7.99
+  "USB_D_P": 8.403,
+  "USB_D_N": 8.465
  },
  "usb_track_length_by_layer": {
   "USB_D_P": {
-   "Top": 7.713
+   "Top": 8.403
   },
   "USB_D_N": {
-   "Top": 7.99
+   "Top": 8.465
   }
  },
  "usb_vias": [],
@@ -2522,13 +2605,13 @@
    "side": "Top",
    "span": "Top-L2",
    "via_x": 20.9,
-   "via_y": 12.93,
+   "via_y": 12.9232,
    "land": 0.25,
    "hole": 0.1,
    "pad_shape": "round",
    "pad_size": "0.250 x 0.250",
-   "centred": true,
-   "position": "centred",
+   "centred": false,
+   "position": "hole in pad",
    "overlap": 0.125
   },
   {
@@ -3339,23 +3422,6 @@
    "span": "Top-L2",
    "via_x": 45.275,
    "via_y": 6.025,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "1.050 x 0.650",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
-   "ref": "BTN",
-   "pad": "3",
-   "pad_net": "N$BTN",
-   "via_net": "N$BTN",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 41.125,
-   "via_y": 3.975,
    "land": 0.3,
    "hole": 0.15,
    "pad_shape": "rect",
@@ -4912,40 +4978,6 @@
    "overlap": 0.15
   },
   {
-   "ref": "C38",
-   "pad": "1",
-   "pad_net": "GND",
-   "via_net": "GND",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 25.42,
-   "via_y": 2.845,
-   "land": 0.25,
-   "hole": 0.1,
-   "pad_shape": "rect",
-   "pad_size": "0.300 x 0.300",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.125
-  },
-  {
-   "ref": "C38",
-   "pad": "2",
-   "pad_net": "VCC3V3",
-   "via_net": "VCC3V3",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 25.95,
-   "via_y": 2.55,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.300 x 0.300",
-   "centred": false,
-   "position": "land only",
-   "overlap": 0.055
-  },
-  {
    "ref": "C4",
    "pad": "1",
    "pad_net": "GND",
@@ -5779,23 +5811,6 @@
    "overlap": 0.15
   },
   {
-   "ref": "LD6",
-   "pad": "K",
-   "pad_net": "FT-RXTX-LED",
-   "via_net": "FT-RXTX-LED",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 3.925,
-   "via_y": 7.1,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.900 x 0.900",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
    "ref": "Q1",
    "pad": "1",
    "pad_net": "VCC3V3",
@@ -6034,23 +6049,6 @@
    "overlap": 0.15
   },
   {
-   "ref": "R107",
-   "pad": "2",
-   "pad_net": "PWR_PGOODALL",
-   "via_net": "PWR_PGOODALL",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 7.675,
-   "via_y": 9.3,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 0.900",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
    "ref": "R108",
    "pad": "1",
    "pad_net": "VU",
@@ -6065,23 +6063,6 @@
    "pad_size": "0.700 x 0.900",
    "centred": true,
    "position": "centred",
-   "overlap": 0.15
-  },
-  {
-   "ref": "R108",
-   "pad": "2",
-   "pad_net": "LD4_A",
-   "via_net": "LD4_A",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 10.275,
-   "via_y": 9.025,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 0.900",
-   "centred": false,
-   "position": "hole in pad",
    "overlap": 0.15
   },
   {
@@ -6630,23 +6611,6 @@
   },
   {
    "ref": "R34",
-   "pad": "1",
-   "pad_net": "SD-DAT0",
-   "via_net": "SD-DAT0",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 21.6,
-   "via_y": 18.9999,
-   "land": 0.25,
-   "hole": 0.1,
-   "pad_shape": "rect",
-   "pad_size": "0.500 x 0.900",
-   "centred": false,
-   "position": "land only",
-   "overlap": 0.0749
-  },
-  {
-   "ref": "R34",
    "pad": "2",
    "pad_net": "SD-DAT1",
    "via_net": "SD-DAT1",
@@ -7139,23 +7103,6 @@
    "overlap": 0.125
   },
   {
-   "ref": "R86",
-   "pad": "2",
-   "pad_net": "N$BTN",
-   "via_net": "N$BTN",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 20.825,
-   "via_y": 3.375,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 0.900",
-   "centred": false,
-   "position": "hole on pad edge",
-   "overlap": 0.15
-  },
-  {
    "ref": "R90",
    "pad": "1",
    "pad_net": "TDI",
@@ -7497,40 +7444,6 @@
   },
   {
    "ref": "U10",
-   "pad": "1",
-   "pad_net": "EE-CS",
-   "via_net": "EE-CS",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 4.85,
-   "via_y": 15.95,
-   "land": 0.25,
-   "hole": 0.1,
-   "pad_shape": "rect",
-   "pad_size": "0.250 x 0.850",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.125
-  },
-  {
-   "ref": "U10",
-   "pad": "2",
-   "pad_net": "EE-CLK",
-   "via_net": "EE-CLK",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 5.25,
-   "via_y": 16.45,
-   "land": 0.25,
-   "hole": 0.1,
-   "pad_shape": "rect",
-   "pad_size": "0.250 x 0.850",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.125
-  },
-  {
-   "ref": "U10",
    "pad": "3",
    "pad_net": "EE-DATA",
    "via_net": "EE-DATA",
@@ -7538,23 +7451,6 @@
    "span": "Top-L2",
    "via_x": 4.85,
    "via_y": 16.95,
-   "land": 0.25,
-   "hole": 0.1,
-   "pad_shape": "rect",
-   "pad_size": "0.250 x 0.850",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.125
-  },
-  {
-   "ref": "U10",
-   "pad": "4",
-   "pad_net": "EE-DATA-DO",
-   "via_net": "EE-DATA-DO",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 5.25,
-   "via_y": 17.45,
    "land": 0.25,
    "hole": 0.1,
    "pad_shape": "rect",
@@ -7990,23 +7886,6 @@
   },
   {
    "ref": "U2",
-   "pad": "55",
-   "pad_net": "FT-RXTX-LED",
-   "via_net": "FT-RXTX-LED",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 14.35,
-   "via_y": 11.525,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.280 x 0.750",
-   "centred": false,
-   "position": "hole on pad edge",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U2",
    "pad": "56",
    "pad_net": "VCC3V3",
    "via_net": "VCC3V3",
@@ -8020,40 +7899,6 @@
    "pad_size": "0.280 x 0.750",
    "centred": false,
    "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U2",
-   "pad": "61",
-   "pad_net": "EE-DATA",
-   "via_net": "EE-DATA",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 11.55,
-   "via_y": 12.025,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.280 x 0.750",
-   "centred": false,
-   "position": "hole on pad edge",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U2",
-   "pad": "63",
-   "pad_net": "EE-CS",
-   "via_net": "EE-CS",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 10.35,
-   "via_y": 11.65,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.280 x 0.750",
-   "centred": false,
-   "position": "hole on pad edge",
    "overlap": 0.15
   },
   {
@@ -8687,23 +8532,6 @@
   },
   {
    "ref": "U4",
-   "pad": "2",
-   "pad_net": "FLASH-D01",
-   "via_net": "FLASH-D01",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 41.025,
-   "via_y": 16.05,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "1.000 x 0.500",
-   "centred": false,
-   "position": "hole on pad edge",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U4",
    "pad": "4",
    "pad_net": "GND",
    "via_net": "GND",
@@ -8778,23 +8606,6 @@
    "side": "Bottom",
    "span": "L5-Bot",
    "via_x": 5.275,
-   "via_y": 14.4,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.600 x 1.100",
-   "centred": false,
-   "position": "hole on pad edge",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U7",
-   "pad": "3",
-   "pad_net": "EN",
-   "via_net": "EN",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 5.275,
    "via_y": 14.8,
    "land": 0.3,
    "hole": 0.15,
@@ -8853,23 +8664,6 @@
    "pad_size": "0.250 x 0.700",
    "centred": false,
    "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U8",
-   "pad": "15",
-   "pad_net": "PWR_PGOODALL",
-   "via_net": "PWR_PGOODALL",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 12.125,
-   "via_y": 18.975,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 0.250",
-   "centred": false,
-   "position": "hole on pad edge",
    "overlap": 0.15
   },
   {
@@ -8964,23 +8758,6 @@
    "via_net": "EN",
    "side": "Bottom",
    "span": "L5-Bot",
-   "via_x": 9.275,
-   "via_y": 14.775,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.250 x 0.700",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
-   "ref": "U8",
-   "pad": "28",
-   "pad_net": "EN",
-   "via_net": "EN",
-   "side": "Bottom",
-   "span": "L5-Bot",
    "via_x": 9.35,
    "via_y": 15.175,
    "land": 0.3,
@@ -8989,6 +8766,40 @@
    "pad_size": "0.250 x 0.700",
    "centred": false,
    "position": "hole on pad edge",
+   "overlap": 0.15
+  },
+  {
+   "ref": "U8",
+   "pad": "29",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "side": "Bottom",
+   "span": "L5-Bot",
+   "via_x": 9.425,
+   "via_y": 15.825,
+   "land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "2.650 x 3.650",
+   "centred": false,
+   "position": "hole in pad",
+   "overlap": 0.15
+  },
+  {
+   "ref": "U8",
+   "pad": "29",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "side": "Bottom",
+   "span": "L5-Bot",
+   "via_x": 9.425,
+   "via_y": 17.625,
+   "land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "2.650 x 3.650",
+   "centred": false,
+   "position": "hole in pad",
    "overlap": 0.15
   },
   {
@@ -9015,8 +8826,76 @@
    "via_net": "GND",
    "side": "Bottom",
    "span": "L5-Bot",
+   "via_x": 10.375,
+   "via_y": 18.525,
+   "land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "2.650 x 3.650",
+   "centred": false,
+   "position": "hole in pad",
+   "overlap": 0.15
+  },
+  {
+   "ref": "U8",
+   "pad": "29",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "side": "Bottom",
+   "span": "L5-Bot",
    "via_x": 10.575,
    "via_y": 16.5,
+   "land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "2.650 x 3.650",
+   "centred": false,
+   "position": "hole in pad",
+   "overlap": 0.15
+  },
+  {
+   "ref": "U8",
+   "pad": "29",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "side": "Bottom",
+   "span": "L5-Bot",
+   "via_x": 10.95,
+   "via_y": 17.35,
+   "land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "2.650 x 3.650",
+   "centred": false,
+   "position": "hole in pad",
+   "overlap": 0.15
+  },
+  {
+   "ref": "U8",
+   "pad": "29",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "side": "Bottom",
+   "span": "L5-Bot",
+   "via_x": 11.575,
+   "via_y": 16.075,
+   "land": 0.3,
+   "hole": 0.15,
+   "pad_shape": "rect",
+   "pad_size": "2.650 x 3.650",
+   "centred": false,
+   "position": "hole in pad",
+   "overlap": 0.15
+  },
+  {
+   "ref": "U8",
+   "pad": "29",
+   "pad_net": "GND",
+   "via_net": "GND",
+   "side": "Bottom",
+   "span": "L5-Bot",
+   "via_x": 11.625,
+   "via_y": 18.475,
    "land": 0.3,
    "hole": 0.15,
    "pad_shape": "rect",
@@ -9214,23 +9093,6 @@
   },
   {
    "ref": "X3",
-   "pad": "8",
-   "pad_net": "SD-DAT1",
-   "via_net": "SD-DAT1",
-   "side": "Bottom",
-   "span": "L5-Bot",
-   "via_x": 49.2,
-   "via_y": 16.75,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.700 x 1.100",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
-   "ref": "X3",
    "pad": "B",
    "pad_net": "GND",
    "via_net": "GND",
@@ -9384,23 +9246,6 @@
   },
   {
    "ref": "X5",
-   "pad": "3",
-   "pad_net": "CHAN22",
-   "via_net": "CHAN22",
-   "side": "Top",
-   "span": "Top-L2",
-   "via_x": 45.125,
-   "via_y": 10.425,
-   "land": 0.3,
-   "hole": 0.15,
-   "pad_shape": "rect",
-   "pad_size": "0.600 x 1.550",
-   "centred": false,
-   "position": "hole in pad",
-   "overlap": 0.15
-  },
-  {
-   "ref": "X5",
    "pad": "MP1",
    "pad_net": "GND",
    "via_net": "GND",
@@ -9435,33 +9280,33 @@
   }
  ],
  "via_in_pad_summary": {
-  "entries": 519,
-  "vias": 519,
+  "entries": 505,
+  "vias": 505,
   "vias_touching_two_pads": 0,
   "by_type": {
-   "L5-Bot 0.10/0.25": 27,
-   "L5-Bot 0.15/0.30": 190,
-   "Top-L2 0.10/0.25": 164,
-   "Top-L2 0.15/0.30": 138
+   "L5-Bot 0.10/0.25": 25,
+   "L5-Bot 0.15/0.30": 189,
+   "Top-L2 0.10/0.25": 161,
+   "Top-L2 0.15/0.30": 130
   },
   "by_position": {
-   "centred": 159,
-   "hole in pad": 150,
-   "hole on pad edge": 190,
-   "land only": 20
+   "centred": 158,
+   "hole in pad": 146,
+   "hole on pad edge": 183,
+   "land only": 18
   },
   "u1": {
    "Top-L2 0.10/0.25": 152,
    "Top-L2 0.15/0.30": 7
   },
   "non_u1": {
-   "L5-Bot 0.10/0.25": 27,
-   "L5-Bot 0.15/0.30": 190,
-   "Top-L2 0.10/0.25": 12,
-   "Top-L2 0.15/0.30": 131
+   "L5-Bot 0.10/0.25": 25,
+   "L5-Bot 0.15/0.30": 189,
+   "Top-L2 0.10/0.25": 9,
+   "Top-L2 0.15/0.30": 123
   },
   "by_ref": {
-   "BTN": 3,
+   "BTN": 2,
    "C100": 1,
    "C101": 1,
    "C102": 1,
@@ -9517,7 +9362,6 @@
    "C3": 2,
    "C36": 2,
    "C37": 2,
-   "C38": 2,
    "C4": 2,
    "C40": 2,
    "C5": 2,
@@ -9550,14 +9394,13 @@
    "LD3": 2,
    "LD4": 1,
    "LD5": 1,
-   "LD6": 1,
    "Q1": 3,
    "R1": 3,
    "R101": 2,
    "R102": 2,
    "R103": 3,
-   "R107": 2,
-   "R108": 2,
+   "R107": 1,
+   "R108": 1,
    "R11": 1,
    "R113": 1,
    "R114": 1,
@@ -9584,7 +9427,7 @@
    "R24": 1,
    "R25": 1,
    "R26": 2,
-   "R34": 6,
+   "R34": 5,
    "R35": 2,
    "R4": 13,
    "R5": 1,
@@ -9594,7 +9437,7 @@
    "R81": 1,
    "R82": 1,
    "R84": 1,
-   "R86": 2,
+   "R86": 1,
    "R90": 2,
    "R91": 2,
    "R92": 2,
@@ -9606,16 +9449,16 @@
    "R99": 2,
    "RESET": 4,
    "U1": 159,
-   "U10": 6,
-   "U2": 38,
+   "U10": 3,
+   "U2": 35,
    "U3": 26,
-   "U4": 4,
-   "U7": 3,
-   "U8": 17,
+   "U4": 3,
+   "U7": 2,
+   "U8": 21,
    "X1": 1,
-   "X3": 8,
+   "X3": 7,
    "X4": 6,
-   "X5": 5
+   "X5": 4
   }
  },
  "through_vias_in_smd_pads": [],
@@ -9626,10 +9469,10 @@
   "by_side": {}
  },
  "lasers_in_non_u1_smd_pads": {
-  "total": 360,
+  "total": 346,
   "by_hole": {
-   "0.15": 321,
-   "0.1": 39
+   "0.15": 312,
+   "0.1": 34
   }
  },
  "u1_lands": {
@@ -9639,15 +9482,15 @@
   }
  },
  "u1_centred_combos": {
-  "none": 90,
+  "none": 91,
   "Top-L2": 68,
   "Top-L2 + L2-L3 + L3-L4 + L4-L5": 28,
-  "Top-L2 + L2-L3": 26,
+  "Top-L2 + L2-L3": 25,
   "Top-L2 + L2-L3 + L3-L4": 26
  },
  "u1_centred_combo_nets": {
   "none": {
-   "signal": 87,
+   "signal": 88,
    "VCC1V0": 3
   },
   "Top-L2": {
@@ -9657,7 +9500,7 @@
    "VCC3V3": 28
   },
   "Top-L2 + L2-L3": {
-   "signal": 24,
+   "signal": 23,
    "VCC1V0": 2
   },
   "Top-L2 + L2-L3 + L3-L4": {
@@ -9667,18 +9510,18 @@
   }
  },
  "u1_centred_lasers": {
-  "Top-L2 0.10/0.25": 148,
+  "Top-L2 0.10/0.25": 147,
   "L4-L5 0.10/0.25": 28,
-  "L2-L3 0.10/0.25": 80
+  "L2-L3 0.10/0.25": 79
  },
- "u1_centred_lasers_total": 256,
+ "u1_centred_lasers_total": 254,
  "u1_centred_buried": 54,
  "u1_centred_through": 0,
  "u1_off_centre_overlaps": {
-  "balls": 11,
-  "vias": 11,
+  "balls": 12,
+  "vias": 12,
   "by_type": {
-   "Top-L2 0.10/0.25": 4,
+   "Top-L2 0.10/0.25": 5,
    "Top-L2 0.15/0.30": 7
   },
   "list": [
@@ -9687,6 +9530,7 @@
    "H19 Top-L2 SD-DAT1 (19.950, 10.475) hole on pad edge",
    "J19 Top-L2 CHAN14 (19.950, 10.875) hole on pad edge",
    "M19 Top-L2 LED2 (20.000, 12.550) hole on pad edge",
+   "N17 Top-L2 LED0_B (20.900, 12.923) hole in pad",
    "N19 Top-L2 BTN (19.950, 12.950) hole on pad edge",
    "R19 Top-L2 CHAN15 (19.925, 14.025) hole on pad edge",
    "W10 Top-L2 FPGA-TDI (24.275, 16.025) hole on pad edge",
@@ -9695,8 +9539,8 @@
    "W9 Top-L2 FPGA-TMS (24.850, 16.000) hole on pad edge"
   ]
  },
- "u1_balls_without_centred_via": 90,
- "u1_balls_without_centred_via_but_overlapped": 11,
+ "u1_balls_without_centred_via": 91,
+ "u1_balls_without_centred_via_but_overlapped": 12,
  "u1_box": [
   19.65,
   6.68,
@@ -9704,26 +9548,26 @@
   16.18
  ],
  "lasers_010": {
-  "total": 411,
-  "centred_on_u1_ball": 256,
-  "not_on_ball": 155,
-  "not_on_ball_under_u1": 52,
+  "total": 391,
+  "centred_on_u1_ball": 254,
+  "not_on_ball": 137,
+  "not_on_ball_under_u1": 54,
   "not_on_ball_by_span": {
-   "L5-Bot": 41,
-   "L4-L5": 34,
-   "L2-L3": 48,
-   "Top-L2": 32
+   "L2-L3": 42,
+   "Top-L2": 26,
+   "L4-L5": 31,
+   "L5-Bot": 38
   }
  },
- "lasers_015": 975,
+ "lasers_015": 943,
  "lasers_015_on_u1_ball": 0,
  "vias_under_u1_box": {
-  "L3-L4": 102,
   "L2-L3": 117,
-  "Top-L2": 180,
-  "L5-Bot": 62,
-  "L4-L5": 84,
-  "Top-Bot": 14
+  "L3-L4": 100,
+  "L4-L5": 82,
+  "L5-Bot": 60,
+  "Top-Bot": 15,
+  "Top-L2": 179
  },
  "full_columns": [
   {
@@ -9794,14 +9638,14 @@
  ],
  "tenting": {
   "Top": {
-   "openings": 550,
-   "openings_on_pads": 550,
+   "openings": 555,
+   "openings_on_pads": 555,
    "unmatched_openings": [],
    "u1_openings": {
     "0.250 x 0.250 r0.125": 238
    },
-   "vias_with_land_in_opening": 303,
-   "of_which_in_vip_list": 302,
+   "vias_with_land_in_opening": 292,
+   "of_which_in_vip_list": 291,
    "not_in_vip_list": [
     {
      "span": "Top-L2",
@@ -9818,19 +9662,19 @@
    ],
    "exposed_by_span": {
     "Top-L2": {
-     "vias": 303,
-     "hole_reached": 301
+     "vias": 292,
+     "hole_reached": 290
     }
    },
    "vip_vias_not_exposed": 0
   },
   "Bottom": {
-   "openings": 364,
-   "openings_on_pads": 364,
+   "openings": 365,
+   "openings_on_pads": 365,
    "unmatched_openings": [],
    "u1_openings": {},
-   "vias_with_land_in_opening": 222,
-   "of_which_in_vip_list": 217,
+   "vias_with_land_in_opening": 219,
+   "of_which_in_vip_list": 214,
    "not_in_vip_list": [
     {
      "span": "L5-Bot",
@@ -9895,8 +9739,8 @@
    ],
    "exposed_by_span": {
     "L5-Bot": {
-     "vias": 222,
-     "hole_reached": 214
+     "vias": 219,
+     "hole_reached": 211
     }
    },
    "vip_vias_not_exposed": 0

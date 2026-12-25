@@ -1,6 +1,6 @@
 import json, sys, numpy as np
 from scipy import ndimage
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, T)
 import router as R
 M = json.load(open(sys.argv[1]))

@@ -4,7 +4,7 @@ about the pad-extent centre), then score: body/pad conflicts (body_check rules: 
 gap >= 0.10, pad-pad gap >= 0.15 for different parts), edge 0.30, and the copper to rip: other-net tracks/vias on the
 part's outer layer within 0.09 of a pad, and ANY via whose land touches a pad (through/microvia in pad)."""
 import json, sys, math, copy
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import body_check as BC
 
 mp, REF, RAD, STEP = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])

@@ -1,7 +1,7 @@
 """judge ends.py (round-1 scratchpad judge) adapted to take paths:  python ends2.py model_placed.json plan.json
 classifies every END of every plan track: on a centreline / via / pad (exact), inside other copper, edge-overlap only, or TRUE DANGLING"""
 import json,sys,math,collections
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
 import route_conn as C
 STACK=['Top Layer','L2-GND','L3-SIG','L4-SIG','L5-VCC3V3','Bottom Layer']
 c=sys.argv[1]; M=json.load(open(sys.argv[1]))

@@ -14,7 +14,7 @@ M = json.load(open(os.path.join(F, 'model.led.json')))
 L = json.load(open(os.path.join(F, 'labels.led.json')))
 pad = {(p['ref'], p['pad']): p for p in M['pads']}
 DOC = r"\Asar_feather\Asar_feather.PrjPcb\asar_feather.PcbDoc"
-LOG = r"C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\docs\labels.log"
+LOG = os.path.join(os.path.dirname(HERE), 'docs', 'labels.log')
 PLACE = [('LD5', 0, 'A'), ('LD1', 180, 'A'), ('LD2', 180, 'A'), ('LD0', 0, '1'), ('R78', 180, '1'), ('R83', 180, '1'), ('R84', 180, '1')]
 FOCUS = ["    Doc := GetWorkspace.DM_FocusedDocument;",
          "    If (Doc = Nil) Or (Pos('%s', Doc.DM_FullPath) = 0) Then" % DOC,

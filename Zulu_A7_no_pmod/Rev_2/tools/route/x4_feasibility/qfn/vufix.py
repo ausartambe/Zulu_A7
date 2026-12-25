@@ -1,5 +1,5 @@
 import json,sys
-M0=json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
+M0=json.load(open('D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
 M=json.load(open('modelA_d6.json'))
 S=json.load(open(sys.argv[1]))
 key=lambda t:(t['layer'],round(t['x1'],3),round(t['y1'],3),round(t['x2'],3),round(t['y2'],3))

@@ -1,5 +1,5 @@
 import json,sys,math,collections
-T='C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T='D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 B=json.load(open(T+'/route/bodies/base.json')); D=json.load(open(T+'/route/bodies/comps.json'))
 C={c['ref']:c for c in D['comps']}
 by=collections.defaultdict(list)

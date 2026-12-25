@@ -1,7 +1,7 @@
 import sys
 sys.path.insert(0, '..')
 import post_apply as pa
-O = pa.ole('C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/Asar_feather.PrjPcb/asar_feather.PcbDoc')
+O = pa.ole('D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/Asar_feather.PrjPcb/asar_feather.PcbDoc')
 idx = {}
 for i, c in enumerate(O['comps']):
     idx[i] = c.get('SOURCEDESIGNATOR')

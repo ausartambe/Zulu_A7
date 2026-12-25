@@ -13,10 +13,10 @@ import sys
 
 import olefile
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import field, owner, read_stream, split  # noqa: E402
 
-REV2 = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/'
+REV2 = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/'
 PRJ = REV2 + 'Imported zulu_a7.PrjPcb/'
 PCB = PRJ + 'Zulu_a7_no_pmod.PcbDoc'
 XDC = REV2 + 'si/vivado/zulu_a7_no_pmod.xdc'

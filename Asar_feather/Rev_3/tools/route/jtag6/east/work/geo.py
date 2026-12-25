@@ -1,6 +1,6 @@
 """exact clearance helpers in route_check's rules (read-only)"""
 import math, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 import route_conn as C
 import router as R
 STACK = R.STACK

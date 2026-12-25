@@ -1,5 +1,5 @@
 exec(open('v1.py').read().split("def key")[0])
-txt = open(r'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Project Outputs for Zulu_a7_no_pmod/Zulu_a7_no_pmod.NET').read()
+txt = open(r'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Project Outputs for Zulu_a7_no_pmod/Zulu_a7_no_pmod.NET').read()
 nets = {}
 for m in re.finditer(r'\(\s*\n([^\n]+)\n(.*?)\)', txt, re.S):
     nets[m.group(1).strip()] = [l.strip() for l in m.group(2).split('\n') if l.strip()]

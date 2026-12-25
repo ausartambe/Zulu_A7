@@ -10,7 +10,7 @@ import os
 import sys
 from collections import defaultdict
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, TOOLS)
 import body_check as BC  # noqa: E402
 import prune_stubs as PS  # noqa: E402

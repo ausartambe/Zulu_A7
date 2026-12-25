@@ -1,7 +1,7 @@
 """Pad-less copper components (planes do NOT join objects): leftover stubs that DRC's antenna check misses when
 both ends land on plane-tied vias. python padless.py model.json [model.json ...]"""
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 sys.path.insert(0, '.')
 import route_conn_all as C
 for f in sys.argv[1:]:

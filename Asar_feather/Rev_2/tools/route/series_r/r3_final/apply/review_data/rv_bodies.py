@@ -1,5 +1,5 @@
 import json,re
-F='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/'
+F='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/'
 parts={p['ref']:p for p in json.load(open(F+'route/series_r/r3_final/parts.json'))}
 aa=json.load(open(F+'route/series_r/r3_final/altium_apply.json'))
 pas=open(F+'AsarSeriesRBodies.pas').read()

@@ -1,8 +1,8 @@
 """Survey of the copper around the new X1 and the moved Q1 (model0 = board after placement, before copper edits)."""
 import json, math, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 import route_conn as C
-M = json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools/route/x1microb/model0.json'))
+M = json.load(open('D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools/route/x1microb/model0.json'))
 def pr(o): return {k: o[k] for k in o if k not in ('layers',)}
 for ref in ('X1', 'Q1'):
     for p in M['pads']:

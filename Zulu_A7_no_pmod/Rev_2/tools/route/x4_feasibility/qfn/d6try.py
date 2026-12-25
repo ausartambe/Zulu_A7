@@ -1,5 +1,5 @@
 import json,sys
-M0=json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
+M0=json.load(open('D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
 S=json.load(open(sys.argv[3]))
 NX,NY=float(sys.argv[1]),float(sys.argv[2])
 ts=[];vs=[]

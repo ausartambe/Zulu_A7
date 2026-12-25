@@ -1,5 +1,5 @@
 import json, collections
-R3='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/r3_final/'
+R3='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/r3_final/'
 S=json.load(open(R3+'apply/out/model_saved_ea45bf14.json'))
 P=json.load(open(R3+'model_placed.json'))
 def kt(t):

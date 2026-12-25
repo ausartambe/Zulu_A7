@@ -1,6 +1,6 @@
 """islands.py <model.json> <plan.json> [nets]: islands of each open net (pads, track count, layers, bbox) for model + plan"""
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import route_conn as C
 import compose_plan as CP
 M = json.load(open(sys.argv[1]))

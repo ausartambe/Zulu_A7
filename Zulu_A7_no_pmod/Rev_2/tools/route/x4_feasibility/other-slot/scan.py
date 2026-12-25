@@ -1,6 +1,6 @@
 """Scan every edge position/side for a JST S2B-PH-SM4-TB (side entry) on the Zulu A7 no-PMOD Rev_2 board."""
 import json, math, sys, collections
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, T)
 import body_check as bc
 M = json.load(open(T + '/route/bodies/base.json'))

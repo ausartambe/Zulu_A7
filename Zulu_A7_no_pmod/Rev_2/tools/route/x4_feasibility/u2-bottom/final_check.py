@@ -1,5 +1,5 @@
 import json,sys,copy
-T='C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T='D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0,T)
 import body_check as bc
 M=json.load(open('model_u2bot.json')); D=copy.deepcopy(json.load(open(T+'/route/bodies/comps.json')))

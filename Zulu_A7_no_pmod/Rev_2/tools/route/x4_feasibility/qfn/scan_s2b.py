@@ -1,7 +1,7 @@
 import json,sys
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import route_conn as C
-M0=json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
+M0=json.load(open('D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
 u2nets={p['net'] for p in M0['pads'] if p['ref']=='U2' and p['net']}
 inb=lambda x,y:20<x<40 and 0<y<11
 tops=[t for t in M0['tracks'] if t['layer']=='Top Layer' and t['net'] not in u2nets and (inb(t['x1'],t['y1']) or inb(t['x2'],t['y2']))]

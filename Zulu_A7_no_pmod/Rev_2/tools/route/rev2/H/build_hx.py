@@ -8,7 +8,7 @@ import json
 import math
 import sys
 
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, T)
 import route_conn as C  # noqa: E402
 import router as R  # noqa: E402

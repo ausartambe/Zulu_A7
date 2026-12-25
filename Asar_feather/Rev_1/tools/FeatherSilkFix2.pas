@@ -423,6 +423,6 @@ Begin
     Brd.ViewManager_FullUpdate;
     ShowMessage('Tracks clipped ' + IntToStr(NClip) + ', designators moved ' + IntToStr(NMoved) + ', hidden ' +
                 IntToStr(NHid) + #13#10 + Log.Text + 'Save, then re-run the DRC.');
-    Log.SaveToFile('C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\docs\silk_fix.log');
+    Log.SaveToFile('D:\Documents\Electronics\Zulu_A7\Asar_feather\Rev_1\docs\silk_fix.log');
     Log.Free;
 End;
