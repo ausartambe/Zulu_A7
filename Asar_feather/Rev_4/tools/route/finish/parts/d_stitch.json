@@ -1,0 +1,108 @@
+{
+ "name": "d_stitch",
+ "vias": [
+  {
+   "net": "GND",
+   "x": 45.5,
+   "y": 1.875,
+   "size": 0.35,
+   "hole": 0.2,
+   "why": "Bottom Layer piece 51.30 mm2, ties 7 -> 8, farthest 5.90 -> 4.29; worst margin 0.087 (X2-16(CHAN-CLK)@44.450,1.270)",
+   "from": "Top Layer",
+   "to": "Bottom Layer"
+  },
+  {
+   "net": "GND",
+   "x": 29.6,
+   "y": 5.575,
+   "size": 0.35,
+   "hole": 0.2,
+   "why": "Bottom Layer piece 29.39 mm2, ties 9 -> 10, farthest 5.65 -> 3.32; worst margin 0.035 (CHAN7 L3-SIG w0.076 (27.062,7.620)-(29.762,4.920)); moved by hand 0.05 mm north-west along CHAN7 (check V3): 0.20 from R83-2 instead of 0.15, same worst margin",
+   "from": "Top Layer",
+   "to": "Bottom Layer"
+  },
+  {
+   "net": "GND",
+   "x": 4.125,
+   "y": 4.775,
+   "size": 0.35,
+   "hole": 0.2,
+   "why": "Bottom Layer piece 12.30 mm2, ties 3 -> 4, farthest 5.49 -> 2.86; worst margin 0.262 (R135-1(DONE)@4.730,5.210)",
+   "from": "Top Layer",
+   "to": "Bottom Layer"
+  },
+  {
+   "net": "GND",
+   "x": 28.6,
+   "y": 20.175,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 12.05 mm2, ties 3 -> 4, farthest 11.77 -> 5.68; worst margin 0.097 (SD-DAT0 Top Layer w0.076 (22.637,20.560)-(32.423,20.560))",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 37.4,
+   "y": 2.55,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 11.04 mm2, ties 1 -> 2, farthest 8.57 -> 4.29; worst margin 0.081 (N$BTN Top Layer w0.076 (23.926,2.919)-(39.244,2.919))",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 22.925,
+   "y": 19.95,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 12.05 mm2, ties 4 -> 5, farthest 5.68 -> 2.85; worst margin 0.190 (GNDADC Top Layer w0.150 (22.675,19.435)-(27.415,19.435))",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 45.3,
+   "y": 20.25,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 19.27 mm2, ties 2 -> 3, farthest 5.49 -> 3.91; worst margin 0.058 (CHAN22 Top Layer w0.076 (44.450,21.590)-(45.650,20.390))",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 3.975,
+   "y": 17.85,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 13.01 mm2, ties 2 -> 3, farthest 4.90 -> 2.82; worst margin 0.200 (U10-EP()@3.600,16.700)",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 42.15,
+   "y": 4.65,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 59.02 mm2, ties 7 -> 8, farthest 4.82 -> 3.61; worst margin 0.033 (N$BTN Top Layer w0.076 (41.829,4.323)-(41.829,11.537))",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  },
+  {
+   "net": "GND",
+   "x": 11.175,
+   "y": 12.925,
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "Top Layer piece 8.24 mm2, ties 1 -> 2, farthest 4.08 -> 3.27; worst margin 0.027 (EE-DATA Top Layer w0.076 (10.860,12.691)-(10.860,16.609))",
+   "from": "Top Layer",
+   "to": "L2-GND"
+  }
+ ],
+ "amin": 1.5,
+ "dmax": 4.5,
+ "note": "stitch.py --dmax 4.5 --amin 1.5 (2026-12-24, parts after the plan check), then one through via nudged (check V3)"
+}

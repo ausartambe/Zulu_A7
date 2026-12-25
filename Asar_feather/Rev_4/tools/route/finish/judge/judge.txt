@@ -1,0 +1,61 @@
+VERDICT FAIL
+  objects   PASS
+  drc       PASS
+  edge      PASS
+  keepout   PASS
+  conn      PASS
+  dead      FAIL 11
+             dead via GND via 25.400,2.388 Top>Bot 0.35/0.20
+             dead via GND via 45.500,1.875 Top>Bot 0.35/0.20
+             dead via GND via 29.600,5.575 Top>Bot 0.35/0.20
+             dead via GND via 4.125,4.775 Top>Bot 0.35/0.20
+             dead via GND via 28.600,20.175 Top>L2- 0.30/0.15
+             dead via GND via 37.400,2.550 Top>L2- 0.30/0.15
+             dead via GND via 22.925,19.950 Top>L2- 0.30/0.15
+             dead via GND via 45.300,20.250 Top>L2- 0.30/0.15
+             dead via GND via 3.975,17.850 Top>L2- 0.30/0.15
+             dead via GND via 42.150,4.650 Top>L2- 0.30/0.15
+             dead via GND via 11.175,12.925 Top>L2- 0.30/0.15
+  width     FAIL 1
+             width VCC3V3 Top Layer w0.300 (16.110,16.800)-(16.110,15.950) (base [0.4, 0.6, 0.8])
+  length    PASS
+  pairs     PASS
+  sensitive PASS
+  power     PASS
+  planes    PASS
+  vias      FAIL 30
+             frozen net GND: vias changed
+             frozen net VCC3V3: vias changed
+             new stack over a buried via: GND via 9.425,15.825 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 9.425,15.825 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 9.425,15.825 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 9.425,15.825 L2->L3- 0.30/0.15
+             new stack over a buried via: GND via 11.575,16.075 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 11.575,16.075 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 11.575,16.075 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 11.575,16.075 L2->L3- 0.30/0.15
+             new stack over a buried via: GND via 10.950,17.350 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 10.950,17.350 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 10.950,17.350 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 10.950,17.350 L2->L3- 0.30/0.15
+             new stack over a buried via: GND via 9.425,17.625 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 9.425,17.625 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 9.425,17.625 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 9.425,17.625 L2->L3- 0.30/0.15
+             new stack over a buried via: GND via 10.375,18.525 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 10.375,18.525 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 10.375,18.525 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 10.375,18.525 L2->L3- 0.30/0.15
+             new stack over a buried via: GND via 11.625,18.475 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 11.625,18.475 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 11.625,18.475 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 11.625,18.475 L2->L3- 0.30/0.15
+             new stack over a buried via: GND via 27.600,15.080 L5->Bot 0.30/0.15
+             new stack over a buried via: GND via 27.600,15.080 L4->L5- 0.30/0.15
+             new stack over a buried via: GND via 27.600,15.080 L3->L4- 0.27/0.15
+             new stack over a buried via: GND via 27.600,15.080 L2->L3- 0.30/0.15
+  through   PASS
+pairs {"USB": {"base": {"len": [8.403, 8.465], "skew": 0.062, "gap": 0.2, "coupled": 0.827}, "new": {"len": [8.403, 8.465], "skew": 0.062, "gap": 0.2, "coupled": 0.827}}, "AIN15": {"base": {"len": [22.94, 32.487], "skew": 9.547, "gap": 0.5316, "coupled": 0.056}, "new": {"len": [22.94, 32.487], "skew": 9.547, "gap": 0.5316, "coupled": 0.056}, "info": {"base": {"coupled": 0.056, "gap_mean": 0.5435, "within_0.6": 0.096}, "new": {"coupled": 0.056, "gap_mean": 0.5435, "within_0.6": 0.096}}}, "AIN16": {"base": {"len": [20.035, 19.771], "skew": 0.265, "gap": 0.4867, "coupled": 0.011}, "new": {"len": [20.035, 19.771], "skew": 0.265, "gap": 0.4867, "coupled": 0.011}, "info": {"base": {"coupled": 0.011, "gap_mean": 0.4537, "within_0.6": 0.063}, "new": {"coupled": 0.011, "gap_mean": 0.4537, "within_0.6": 0.063}}}}
+ain AIN15 (not gated): coupled 0.056 -> 0.056, mean gap 0.5435 -> 0.5435 mm over 10 % -> 10 % of the P leg (N leg within 0.6 mm on its layer); skew 9.547 -> 9.547 (limit 10.047)
+ain AIN16 (not gated): coupled 0.011 -> 0.011, mean gap 0.4537 -> 0.4537 mm over 6 % -> 6 % of the P leg (N leg within 0.6 mm on its layer); skew 0.265 -> 0.265 (limit 0.765)
+lasers 0.25/0.10: base 393, result 391 (new vias: 0.30/0.15 unless 0.30 does not fit; gated with --vias)

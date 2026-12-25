@@ -21,6 +21,10 @@ wx.Log.SetLogLevel(0)
 b = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.ALTIUM_DESIGNER).LoadBoard(BOARD, None)
 comps = []
 for fp in b.GetFootprints():
+    # KiCad wraps each free pad in a nameless footprint. The fiducials FD1 to FD6 (finishing pass, 2026-12-24) are such pads,
+    # not parts; anything else nameless stays in the list. Same test as Fab B Rev 7.
+    if not fp.GetReference() and not str(fp.GetFPID().GetLibItemName()) and all(p.GetNumber()[:2] == 'FD' for p in fp.Pads()):
+        continue
     comps.append({'ref': fp.GetReference(), 'layer': 'BOTTOM' if fp.GetLayer() == pcbnew.B_Cu else 'TOP',
                   'rot': round(fp.GetOrientationDegrees() % 360, 3), 'pattern': str(fp.GetFPID().GetLibItemName())})
 src = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'body_mech.json')
