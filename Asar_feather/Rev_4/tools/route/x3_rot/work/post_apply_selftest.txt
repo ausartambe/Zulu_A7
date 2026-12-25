@@ -1,0 +1,30 @@
+== 1 compare_saved vs model_placed.json
+  pads   saved 880 plan 880  missing 0 extra 0
+  tracks saved 4803 plan 4803  missing 0 extra 0
+  vias   saved 1790 plan 1790  missing 0 extra 0
+  MATCH
+== 2 body_mech X3 re-derivation
+  saved X3 pad extent [37.8501, 5.0549, 50.3, 17.805] vs body_mech_x3 [37.8501, 5.0549, 50.3, 17.805]: max diff 0.0001; comps X3 [{'ref': 'X3', 'layer': 'BOTTOM', 'rot': 270.0, 'pattern': 'DM3D-SF'}]; comps mech X3 rot 270
+== 3 gates_x3.py on the saved board
+    C12   pad 2 Bottom Layer (36.630, 7.230): 13.51 mm from X3-4 (49.425, 11.555)
+    C4    pad 2 Bottom Layer (35.800, 12.080): 13.64 mm from X3-4 (49.425, 11.555)
+    X3-4 path: in-pad ['L5--Bot laser at (49.425, 11.555)'] -> L5-VCC3V3 plane (L5 sits one 0.1-class dielectric from the Bottom, GND L2 return); nearest cap reaches the same plane through its own via
+    C3 today: ['2 VCC3V3 (36.95, 12.08)', '1 GND (36.95, 10.78)'], 12.49 mm from X3-4
+    within r 2.5 of X3-4 on the Bottom: X3 body [38.35, 5.48, 49.8, 17.43] covers x <= 49.80; east of it only the 0.50 mm strip to the edge, which holds X3's own contact tails (copper to x 50.30)
+    Top side: the X5 STEMMA QT body [46.05, 6.7, 50.3, 12.7] covers X3-4's own footprint on Top
+    C0402 land measured from C11 (= C3 turned 90): pads 0.70 along x 0.90 across at pitch 1.30 (extent 2.00 x 0.90), body 1.00 x 0.50; site clearance 0.10 to Top bodies, pads, tracks and via lands
+    Top-side C0402 sites (0.025 grid, 2 orientations) inside r 2.5 of X3-4: 657 clear of Top bodies and pads, 0 also clear of Top tracks and Top-land vias
+      no free site: the 657 body/pad-clear sites (x 48.225..49.500, y 13.655..14.055) are all blocked by {'via GND (48.275, 14.125)': 657}; the closest to fitting is (49.500, 13.655) horizontal, 2.10 mm from X3-4: 0.051 to via GND (48.275, 14.125) (needs 0.10), 0.105 to X5 pad
+      R2 report site (49.425, 13.505) horizontal, re-measured with the real land: 0.000 to X5 pad; 0.052 to via GND (48.275, 14.125) -> REJECTED
+  
+  GATES_X3: PASS (0 failures)
+== 4 release_body_gate verdict
+  BODY GATE warn Bottom body_pad_max  U7         L3         1     -0.075 mm
+  BODY GATE warn Bottom body_pad      U7         L3         1     -0.000 mm
+  BODY GATE warn Bottom body_pad      X2[1-16]   C101       2      0.040 mm
+  BODY GATE warn Bottom body_pad      X2[1-16]   C102       2      0.040 mm
+  BODY GATE warn Bottom body_pad      X2[1-16]   C139       1      0.040 mm
+  BODY GATE: 0 fail, 5 warn (gap 0.10 mm) on model_placed.json + comps_after.json
+  BODY_GATE PASS
+
+POST_APPLY: PASS []

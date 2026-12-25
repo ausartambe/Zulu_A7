@@ -1,0 +1,63 @@
+# Altium session output, not design sources
+History/
+Project Logs for */
+__Previews/
+*.PrjPcbStructure
+# script caches
+__pycache__/
+Project Outputs for */
+# pre-edit copies (mark_microvias.py backups, hand backups); git history replaces them
+*.pre-microvia*
+backups/
+# regenerable bulk (2026-11-30): SI waveform dumps, review pickles and board copies, router run folders
+si/**/wave*/
+*.npz
+*.pkl
+tools/route/**/*.PcbDoc
+tools/route/**/runs/
+# trial placements, judging and review data of the X3 change (2026-12-16); final/, altium/ and after/ are the record
+*.npy
+tools/route/x3_molex/A/
+tools/route/x3_molex/B/
+tools/route/x3_molex/C/
+tools/route/x3_molex/T0/
+tools/route/x3_molex/judge/
+tools/route/x3_molex/review/
+tools/route/x3_molex/work/
+tools/route/x3_molex/reltools_before/
+tools/route/x3_molex/reltools_test/out/
+tools/route/x3_molex/sch/out/
+# local secrets (2026-12-02): the token digests of tools/route/mount_fix/release_review/leak_scan.py; never commit
+leak_scan_secrets.sha256
+# Rev 4 routing redraw (2026-12-24): rounds R1-R4 and their checks are regenerable work (about 700 MB); the scripts, lib/,
+# altium/, model_base / plan / power_base / FINAL / saved_model JSON, rules.txt, PORT.md (why the referee exempts what it does) with
+# the three proofs it cites, R5/keepout_fix.py, the round 3/4 finals with R4/guard.py and its two R3/review helpers, and
+# docs/rev4_layout.md are the record.  The human_route SPEC holds the owner's own request words: never commit it
+tools/route/human_route/SPEC*.md
+tools/route/human_route/R1/
+tools/route/human_route/R2/
+tools/route/human_route/R3/*
+!tools/route/human_route/R3/FINAL_r3.json
+!tools/route/human_route/R3/rule/
+tools/route/human_route/R3/rule/*
+!tools/route/human_route/R3/rule/dead_branch_proof.txt
+!tools/route/human_route/R3/review/
+tools/route/human_route/R3/review/*
+!tools/route/human_route/R3/review/scan_kxt.py
+!tools/route/human_route/R3/review/rlib.py
+tools/route/human_route/R4/*
+!tools/route/human_route/R4/FINAL_r4.json
+!tools/route/human_route/R4/guard.py
+!tools/route/human_route/R4/rule/
+tools/route/human_route/R4/rule/*
+!tools/route/human_route/R4/rule/c88_proof.txt
+!tools/route/human_route/R4/rule/vbatt_measure.txt
+tools/route/human_route/R5/*
+!tools/route/human_route/R5/keepout_fix.py
+tools/route/human_route/preview/
+tools/route/human_route/review/
+tools/route/human_route/fix_check/
+tools/route/human_route/port_check/
+tools/route/human_route/*.png
+tools/route/dimensions/*.png
+!tools/route/dimensions/dims.png

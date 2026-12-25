@@ -1,0 +1,44 @@
+vbatt_measure.py on R3/FINAL_r3.json (md5 c81445ab...), as judge.prepare gives it
+  VBATT: VBATT via 13.050,18.900 L2->L3- 0.30/0.15 span L2--L3-; VBATT via 13.050,18.900 Top>L2- 0.30/0.15 span Top-L2-
+  GND: GND via 13.002,18.440 Top>Bot 0.35/0.20 span Top-L2--L3--L4--L5--Bot
+  GND via land to the SMD pads beside it (no-plug rule for a new through via: >= 0.10): U8-16 0.0775, L2-1 0.0925, U8-17 0.1910
+  GND via Bottom copper: GND Bottom Layer w0.250 (12.616,18.550)-(12.726,18.440); GND Bottom Layer w0.250 (12.726,18.440)-(13.002,18.440)
+
+1. legal places within 0.15 mm (0.005 mm lattice; design clearance 0.09 + ZT, hole-hole 0.24, edge 0.40, no-plug for the through via)
+  VBATT  at its own place: clearance margin +0.0474, hole +0.0474, edge +3.4100, no-plug +nan
+  VBATT  2821 positions tried, 2059 legal; failing positions by rule: {'clr': 762, 'hole': 762}
+         smallest legal moves: (+0.000, +0.000) 0.000 mm, clearance margin +0.0474
+         smallest legal moves: (-0.005, +0.000) 0.005 mm, clearance margin +0.0470
+         smallest legal moves: (+0.000, -0.005) 0.005 mm, clearance margin +0.0425
+  GND    at its own place: clearance margin +0.0030, hole +0.0475, edge +3.8450, no-plug -0.0230
+  GND    2821 positions tried, 0 legal; failing positions by rule: {'clr': 2460, 'noplug': 2821, 'hole': 762}
+
+2. octilinear Top exit at w 0.40 from a legal VBATT place to the run at x 13.55 (y >= 18.175), clearing 0.09 + ZT
+   today (the off-45 piece): margin +0.0077 to GND via 13.002,18.440 Top>Bot 0.35/0.20
+   legal VBATT places with a clean octilinear exit: 0 of 2059
+   with a move of at most 0.10 mm: 0
+
+3. plane web (plane copper between voids; lib/planes.py gaps) at the base place and after the move
+  VBATT on L2-GND, void (land + 0.0762):
+     base 0.4568 (to PWR_PGOODALL via 12.186,19.466 Top>Bot 0.35/0.20)
+     after a 0.10 move, worst direction 0.3591, best 0.5548; after 0.15, worst 0.3104, best 0.6040
+  GND on L2-GND, solid (its GND ring to the nearest void):
+     base 0.0612 (to VBATT via 13.050,18.900 L2->L3- 0.30/0.15)
+     after a 0.10 move, worst direction -0.0381, best 0.1608; after 0.15, worst -0.0876, best 0.2106
+  GND on L5-VCC3V3, void (land + 0.1750):
+     base 0.0212 (to PWR_FB2 via 12.550,18.050 L4->L5- 0.30/0.15)
+     after a 0.10 move, worst direction -0.0785, best 0.1209; after 0.15, worst -0.1283, best 0.1709
+
+   raster (lib/planes.py analyse / cut_off) against FINAL_r3:
+     VBATT smallest legal move                (+0.000, +0.000): cut off L2 0.0000 mm2, L5 0.0000 mm2; opened components L2 7 -> 7, L5 3 -> 3
+     GND via 0.10 east (illegal: no-plug)     (+0.100, +0.000): cut off L2 0.0000 mm2, L5 0.0000 mm2; opened components L2 7 -> 7, L5 3 -> 3
+     GND via 0.10 north (illegal: no-plug)    (+0.000, +0.100): cut off L2 0.0000 mm2, L5 0.0000 mm2; opened components L2 7 -> 7, L5 3 -> 3
+
+4. current path (lib/copper.supply, the power gate solve)
+   VBATT stack moved  (+0.000, +0.100): VBATT worst 17.636 -> 17.878 mOhm; paths changing > 0.01 mOhm: X2-17 +0.242 (17.636 -> 17.878)
+   VBATT stack moved  (+0.100, +0.000): VBATT worst 17.636 -> 17.922 mOhm; paths changing > 0.01 mOhm: X2-17 +0.286 (17.636 -> 17.922)
+   VBATT stack moved  (-0.100, +0.000): VBATT worst 17.636 -> 17.320 mOhm; paths changing > 0.01 mOhm: X2-17 -0.316 (17.636 -> 17.320)
+   VBATT stack moved  (+0.000, -0.100): VBATT worst 17.636 -> 17.487 mOhm; paths changing > 0.01 mOhm: X2-17 -0.149 (17.636 -> 17.487)
+   GND via moved      (+0.100, +0.000): GND worst 28.352 -> 28.352 mOhm; paths changing > 0.01 mOhm: U8-16 +0.041 (1.107 -> 1.148)
+   GND via moved      (+0.000, +0.100): GND worst 28.352 -> 28.352 mOhm; paths changing > 0.01 mOhm: none
+   GND via moved      (+0.000, -0.100): GND worst 28.352 -> 28.352 mOhm; paths changing > 0.01 mOhm: U8-16 +0.015 (1.107 -> 1.122)

@@ -1,0 +1,114 @@
+====================================================================================================
+model_base.json
+branch objects found:
+   track VCC1V0 L3-SIG w0.500 (23.600,3.800)-(23.938,3.800)  len 0.3375
+   track VCC1V0 L3-SIG w0.500 (23.600,3.800)-(25.200,3.800)  len 1.6000
+   track VCC1V0 L4-SIG w0.500 (25.750,3.575)-(25.775,3.550)  len 0.0354
+   track VCC1V0 L4-SIG w0.500 (25.700,3.575)-(25.750,3.575)  len 0.0500
+   track VCC1V0 L4-SIG w0.500 (25.675,3.600)-(25.700,3.575)  len 0.0354
+   track VCC1V0 L4-SIG w0.500 (25.650,3.600)-(25.675,3.600)  len 0.0250
+   track VCC1V0 L4-SIG w0.500 (25.450,3.800)-(25.650,3.600)  len 0.2828
+   track VCC1V0 L4-SIG w0.500 (25.200,3.800)-(25.450,3.800)  len 0.2500
+   via   VCC1V0 via 25.200,3.800 L3->L4- 0.27/0.15  span ['L3-SIG', 'L4-SIG']
+   (attachment) through via VCC1V0 via 23.938,3.800 Top>Bot 0.35/0.20 span ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+expected 2 L3 tracks, 6 L4 tracks, 1 buried L3-L4 via, 1 through via: yes
+pours of the board: {'L2-GND': 'GND', 'L5-VCC3V3': 'VCC3V3', 'Bottom Layer': ''}  (VCC1V0 has no pour: yes)
+A  copper graph (lib/copper.Net, 369 nodes): walk from the buried via with the through-via node deleted
+   nodes reached 18; pads reached: NONE
+   tracks reached 8 (branch tracks 8, all of them branch tracks: yes); vias reached ['VCC1V0 via 25.200,3.800 L3->L4- 0.27/0.15']
+   edges leaving the component end on: ["('v', 5) = the through via"]
+   control, the same walk WITH the through via: 23 of 23 pads reached (C140-1, C141-1, C142-1, C143-1 ...)
+   the through via VCC1V0 via 23.938,3.800 Top>Bot 0.35/0.20 touches, per layer:
+      Top Layer     -
+      L2-GND        -
+      L3-SIG        VCC1V0 L3-SIG w0.500 (23.600,3.800)-(23.938,3.800); VCC1V0 L3-SIG w0.500 (23.600,3.800)-(25.200,3.800)
+      L4-SIG        -
+      L5-VCC3V3     -
+      Bottom Layer  VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800)
+      Bottom track VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800) reaches pads ['C88-1(VCC1V0)@23.130,3.680']
+   A: PROVED (no pad, only the branch, attached at the through via alone)
+B  plain geometry: smallest gap from each branch object to any other VCC1V0 object on a shared layer (through via left out)
+   VCC1V0 L3-SIG w0.500 (23.600,3.800)-(23.938,3.800)           4.6478 mm  to VCC1V0 L3-SIG w0.500 (24.400,9.925)-(24.600,8.905)
+   VCC1V0 L3-SIG w0.500 (23.600,3.800)-(25.200,3.800)           4.6050 mm  to VCC1V0 L3-SIG w0.500 (24.400,9.925)-(24.600,8.905)
+   VCC1V0 L4-SIG w0.500 (25.750,3.575)-(25.775,3.550)           2.5583 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   VCC1V0 L4-SIG w0.500 (25.700,3.575)-(25.750,3.575)           2.5084 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   VCC1V0 L4-SIG w0.500 (25.675,3.600)-(25.700,3.575)           2.4817 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   VCC1V0 L4-SIG w0.500 (25.650,3.600)-(25.675,3.600)           2.4568 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   VCC1V0 L4-SIG w0.500 (25.450,3.800)-(25.650,3.600)           2.2500 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   VCC1V0 L4-SIG w0.500 (25.200,3.800)-(25.450,3.800)           2.0000 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   VCC1V0 via 25.200,3.800 L3->L4- 0.27/0.15                    2.1150 mm  to VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800)
+   B: PROVED (every gap > 0)
+   lib/copper.idle: branch tracks on no pad-to-pad path 8 of 8; buried via idle: True; through via idle: True; Bottom track from C88-1 to the through via idle: [True]
+   prune_stubs (judge dead gate): branch tracks dead 7 of 8; buried via dead True; through via dead False; Bottom track to C88-1 dead [False]
+C  DC current (lib/copper.Field at 0.025 mm, the solve of power.py and the power gate), source L3-2, 22 other pads
+   C1 one field, branch in place: 2517 branch cells on L3 / L4; over all 22 solves the branch potential spread is at most 4.82e-21 of the source-to-pad drop, and the net current leaving the branch cells at most 1.62e-20 A per 1 A
+   anchor VCC1V0 L3-SIG w0.010 (23.769,3.555)-(23.769,3.555), 0.1175 mm from any VCC1V0 copper on its layer
+   anchor VCC1V0 L4-SIG w0.010 (25.762,3.305)-(25.762,3.305), 1.7109 mm from any VCC1V0 copper on its layer
+   C2 grids of every layer identical with the anchors: True
+      C140-1   with branch 59.414968018 mOhm, branch removed 59.414968006 mOhm
+      C142-1   with branch 55.656263208 mOhm, branch removed 55.656263200 mOhm
+      C143-1   with branch 54.176006242 mOhm, branch removed 54.176006234 mOhm
+      C141-1   with branch 47.102116656 mOhm, branch removed 47.102116648 mOhm
+   C2 largest change over all 22 pads, branch removed, grid held: 1.188e-08 mOhm
+   C3 plain removal as the power gate solves it (grid re-sized): largest change 0.0274 mOhm at C140-1 (59.4150 -> 59.4423, +0.046 %); gate limit 10 % and 0.3 mOhm
+      (the change is the 0.025 mm grid moving with the L3 / L4 bounding box, not current: C1 and C2 hold the grid and see none)
+   C: PROVED (the branch carries no DC current; removing it changes no supply path)
+VERDICT DEAD: model_base.json
+====================================================================================================
+R2/result.json
+branch objects found:
+   track VCC1V0 L3-SIG w0.500 (23.600,3.800)-(23.938,3.800)  len 0.3375
+   track VCC1V0 L3-SIG w0.500 (23.600,3.800)-(25.200,3.800)  len 1.6000
+   track VCC1V0 L4-SIG w0.500 (25.750,3.575)-(25.775,3.550)  len 0.0354
+   track VCC1V0 L4-SIG w0.500 (25.700,3.575)-(25.750,3.575)  len 0.0500
+   track VCC1V0 L4-SIG w0.500 (25.675,3.600)-(25.700,3.575)  len 0.0354
+   track VCC1V0 L4-SIG w0.500 (25.650,3.600)-(25.675,3.600)  len 0.0250
+   track VCC1V0 L4-SIG w0.500 (25.450,3.800)-(25.650,3.600)  len 0.2828
+   track VCC1V0 L4-SIG w0.500 (25.200,3.800)-(25.450,3.800)  len 0.2500
+   via   VCC1V0 via 25.200,3.800 L3->L4- 0.27/0.15  span ['L3-SIG', 'L4-SIG']
+   (attachment) through via VCC1V0 via 23.938,3.800 Top>Bot 0.35/0.20 span ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
+expected 2 L3 tracks, 6 L4 tracks, 1 buried L3-L4 via, 1 through via: yes
+pours of the board: {'L2-GND': 'GND', 'L5-VCC3V3': 'VCC3V3', 'Bottom Layer': ''}  (VCC1V0 has no pour: yes)
+A  copper graph (lib/copper.Net, 236 nodes): walk from the buried via with the through-via node deleted
+   nodes reached 18; pads reached: NONE
+   tracks reached 8 (branch tracks 8, all of them branch tracks: yes); vias reached ['VCC1V0 via 25.200,3.800 L3->L4- 0.27/0.15']
+   edges leaving the component end on: ["('v', 5) = the through via"]
+   control, the same walk WITH the through via: 23 of 23 pads reached (C140-1, C141-1, C142-1, C143-1 ...)
+   the through via VCC1V0 via 23.938,3.800 Top>Bot 0.35/0.20 touches, per layer:
+      Top Layer     -
+      L2-GND        -
+      L3-SIG        VCC1V0 L3-SIG w0.500 (23.600,3.800)-(23.938,3.800); VCC1V0 L3-SIG w0.500 (23.600,3.800)-(25.200,3.800)
+      L4-SIG        -
+      L5-VCC3V3     -
+      Bottom Layer  VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800)
+      Bottom track VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800) reaches pads ['C88-1(VCC1V0)@23.130,3.680']
+   A: PROVED (no pad, only the branch, attached at the through via alone)
+B  plain geometry: smallest gap from each branch object to any other VCC1V0 object on a shared layer (through via left out)
+   VCC1V0 L3-SIG w0.500 (23.600,3.800)-(23.938,3.800)           4.6478 mm  to VCC1V0 L3-SIG w0.500 (24.600,8.905)-(24.400,9.105)
+   VCC1V0 L3-SIG w0.500 (23.600,3.800)-(25.200,3.800)           4.6050 mm  to VCC1V0 L3-SIG w0.500 (24.600,8.905)-(24.400,9.105)
+   VCC1V0 L4-SIG w0.500 (25.750,3.575)-(25.775,3.550)           2.5583 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   VCC1V0 L4-SIG w0.500 (25.700,3.575)-(25.750,3.575)           2.5084 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   VCC1V0 L4-SIG w0.500 (25.675,3.600)-(25.700,3.575)           2.4817 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   VCC1V0 L4-SIG w0.500 (25.650,3.600)-(25.675,3.600)           2.4568 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   VCC1V0 L4-SIG w0.500 (25.450,3.800)-(25.650,3.600)           2.2500 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   VCC1V0 L4-SIG w0.500 (25.200,3.800)-(25.450,3.800)           2.0000 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   VCC1V0 via 25.200,3.800 L3->L4- 0.27/0.15                    2.1150 mm  to VCC1V0 L4-SIG w0.500 (22.700,3.800)-(20.375,3.800)
+   B: PROVED (every gap > 0)
+   lib/copper.idle: branch tracks on no pad-to-pad path 8 of 8; buried via idle: True; through via idle: True; Bottom track from C88-1 to the through via idle: [True]
+   prune_stubs (judge dead gate): branch tracks dead 7 of 8; buried via dead True; through via dead False; Bottom track to C88-1 dead [False]
+C  DC current (lib/copper.Field at 0.025 mm, the solve of power.py and the power gate), source L3-2, 22 other pads
+   C1 one field, branch in place: 2517 branch cells on L3 / L4; over all 22 solves the branch potential spread is at most 1.23e-20 of the source-to-pad drop, and the net current leaving the branch cells at most 1.45e-20 A per 1 A
+   anchor VCC1V0 L3-SIG w0.010 (23.769,3.555)-(23.769,3.555), 0.1175 mm from any VCC1V0 copper on its layer
+   anchor VCC1V0 L4-SIG w0.010 (25.762,3.305)-(25.762,3.305), 1.7109 mm from any VCC1V0 copper on its layer
+   C2 grids of every layer identical with the anchors: True
+      C140-1   with branch 60.321183721 mOhm, branch removed 60.321183717 mOhm
+      C142-1   with branch 52.286261672 mOhm, branch removed 52.286261669 mOhm
+      C143-1   with branch 44.537506707 mOhm, branch removed 44.537506703 mOhm
+      C141-1   with branch 42.788903814 mOhm, branch removed 42.788903811 mOhm
+   C2 largest change over all 22 pads, branch removed, grid held: 7.852e-09 mOhm
+   C3 plain removal as the power gate solves it (grid re-sized): largest change 0.0227 mOhm at C140-1 (60.3212 -> 60.3439, +0.038 %); gate limit 10 % and 0.3 mOhm
+      (the change is the 0.025 mm grid moving with the L3 / L4 bounding box, not current: C1 and C2 hold the grid and see none)
+   C: PROVED (the branch carries no DC current; removing it changes no supply path)
+VERDICT DEAD: R2/result.json
+
+ALL DEAD

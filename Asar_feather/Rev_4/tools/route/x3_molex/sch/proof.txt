@@ -1,0 +1,50 @@
+PASS  the seven sheets have the pinned MD5s
+PASS  the other OLE streams are identical (Additional, Storage)
+PASS  every record has its own name in both files
+PASS  the 17867 surviving records keep their order
+PASS  every surviving record keeps its owner (0 wrong) and its type bytes (0 wrong)
+PASS  16 records changed, exactly the intended fields and values: X3 model [ModelDatafileEntity0, ModelName]; X3 param Comment [Text]; X3 param DeviceName [Text]; X3 param MANF [Text]; X3 param MANF# [Text]; X3 param MOUSER# [Text]; X3 param SPEC [Text]; X3 pin A [Name]; X3 pin B [Name]; component X3 [ComponentDescription]; frame (546,372) [Text]; note (555,530) [Text]; note (70,560) [Text]; note (70,570) [Text]; note (70,580) [Text]; note (70,590) [Text]
+PASS  deleted: No-ERC (355,787), X3 param HRS#
+PASS  inserted: port GND (355,777), wire (355,777)-(355,787)
+PASS  new UniqueIDs YMZQLSZB, HUCSSORX: 8 letters, on none of the seven sheets before
+PASS  Weight 17868, 17868 records after the header (before: 17868 and 17868)
+PASS  every record ends in NUL
+PASS  every owner comes before its children
+PASS  3158 PinUniqueId records name the pin that owns them
+PASS  17553 UniqueIDs, no duplicate
+PASS  netlist of the 7 sheets, 230 -> 229 nets, 872 -> 872 pins; changed pins: X3-B N$X3-B -> GND
+PASS  netlist: only the single-pin net N$X3-B is gone, no new net, no two named nets joined
+PASS  netlist, X3: 1:SD-DAT2 2:SD-DAT3 3:SD-CMD 4:VCC3V3 5:SD-CLK 6:GND 7:SD-DAT0 8:SD-DAT1 A:N$X3-A B:GND G1:GND G2:GND G3:GND G4:GND
+PASS  no text on sheets 0-6 still describes the Hirose socket, its switch or push-pull, or names a revision of this board
+        left on sheet 2, datasheet revision: BTN param NOTE, LD0 param NOTE, LD0 param SPEC
+        left on sheet 2, dated history naming another board: LD1 param NOTE, LD2 param NOTE
+        left on sheet 3, datasheet revision: U3 param NOTE
+        left on sheet 3, name of the X3 symbol in the library: component X3
+        left on sheet 3, the new note, "was Hirose DM3D-SF": note (70,590)
+PASS  drawing model against Altium's PDF of the old sheet: 99 texts, largest difference 2.2 / 0.7 units (not modelled: the gate letters of R34)
+PASS  14 new or changed drawn objects, none overlaps another text, wire, pin or symbol line 
+        name X3-A                      nearest   0.3 units: name X3-7
+        name X3-B                      nearest   3.9 units: name X3-A
+        note (70,560)                  nearest   3.9 units: note (70,570)
+        note (70,590)                  nearest   3.9 units: note (70,580)
+        note (70,570)                  nearest   3.9 units: note (70,580)
+        note (70,580)                  nearest   3.9 units: note (70,590)
+        wire YMZQLSZB                  nearest   6.0 units: No-ERC (345,787)
+        X3 Comment                     nearest   8.0 units: symbol X3
+        port GND (355,777)             nearest   8.5 units: No-ERC (345,787)
+        port GND (355,777) text        nearest  15.3 units: X3 Designator
+PASS  negative control: the unedited sheet -> 8 checks fail
+PASS  negative control: wire ends 5 units short of pin B -> 4 checks fail
+PASS  negative control: port text VCC3V3 instead of GND -> 4 checks fail
+PASS  negative control: wire goes to pin A, not B -> 5 checks fail
+PASS  negative control: Weight one too small -> 2 checks fail
+PASS  negative control: a record without its NUL -> 1 checks fail
+PASS  negative control: a pin child under the wrong owner -> 2 checks fail
+PASS  negative control: the new wire with a used UniqueID -> 6 checks fail
+PASS  negative control: a value changed elsewhere -> 2 checks fail
+PASS  negative control: a record lost -> 7 checks fail
+PASS  negative control: old text left in the note -> 2 checks fail
+PASS  negative control: note line 1 moved onto line 2 -> 2 checks fail
+PASS  negative control: port pointing down, its text on the SD-bus note -> 1 checks fail
+edited copy out/asar_a7_3.SchDoc: md5 49c20885d9f6e85c3287908276b9bbc8, FileHeader sha256 058ed6496413d549
+PROOF PASSED. Dry run: project not touched

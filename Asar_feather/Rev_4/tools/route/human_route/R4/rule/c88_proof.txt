@@ -1,0 +1,24 @@
+====================================================================================================
+R3/FINAL_r3.json (as Altium will hold it, judge.prepare; problems: none)
+round 3 branch buried via at (25.2, 3.8) present: False (must be gone)
+stub via: ['VCC1V0 via 23.938,3.800 Top>Bot 0.35/0.20']
+stub Bottom track: ['VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800)']
+C88-1: C88-1(VCC1V0)@23.130,3.680 rect 1.1001 x 1.0000 on ['Bottom Layer']
+copper touching C88-1: VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800); VCC1V0 via 22.700,3.800 L5->Bot 0.30/0.15 span L5--Bot
+A  copper graph (lib/copper.Net) without the stub: from C88-1 the walk reaches 23 of 23 VCC1V0 pads
+   path C88-1 -> L3-2 (source), first 6 objects: C88-1(VCC1V0)@23.130,3.680 | VCC1V0 via 22.700,3.800 L5->Bot 0.30/0.15 | VCC1V0 via 22.700,3.800 L4->L5- 0.30/0.15 | VCC1V0 L4-SIG w0.500 (20.375,3.800)-(22.700,3.800) | VCC1V0 via 20.375,3.800 L4->L5- 0.30/0.15 | VCC1V0 via 20.375,3.800 L5->Bot 0.30/0.15
+   A: PROVED (C88-1 reaches every pad of the net, the source among them, without the stub)
+B  route_conn.islands without the stub: VCC1V0 1 island(s); C88-1 in it: True; floating tracks / vias left: 0 / 0
+   B: PROVED
+C  what the stub via VCC1V0 via 23.938,3.800 Top>Bot 0.35/0.20 touches per layer:
+      Top Layer     -
+      L2-GND        -
+      L3-SIG        -
+      L4-SIG        -
+      L5-VCC3V3     -
+      Bottom Layer  VCC1V0 Bottom Layer w0.500 (23.430,3.800)-(23.938,3.800)
+   lib/copper.idle: stub via idle True, stub track idle True;  prune_stubs: stub via dead True, stub track dead True
+   stub via land to the C88-1 pad edge: 0.0824 mm (the no-plug rule asks new through vias for 0.10)
+D  DC from L3-2 (lib/copper.supply): worst path 59.5895 -> 59.5883 mOhm; largest change 0.05212 mOhm at C92-1 (38.7571 -> 38.8092); C88-1 32.8152 -> 32.8147
+   D: PROVED (every pad joined, none worse than the power gate allows)
+VERDICT C88-1 STAYS CONNECTED WITHOUT THE STUB

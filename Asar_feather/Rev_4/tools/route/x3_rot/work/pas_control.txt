@@ -1,0 +1,47 @@
+== corpus: 16 proven scripts, 358 bare / 93 member identifiers
+== CONTROL run: 10 seeded defects, expect FAIL
+== corpus signatures: Var parameter types ['boolean', 'double', 'string']; function result types ['boolean', 'double', 'integer', 'ipcb_arc', 'ipcb_board', 'ipcb_component', 'ipcb_net', 'ipcb_pad', 'ipcb_track', 'string']
+
+== 1/2. identifiers and scopes
+  FAIL AsarX3Place_R3.pas PadOk: parameter/local shadows a global or routine ['nbad']
+  FAIL AsarX3Place_R3.pas: identifiers neither declared nor in the proven corpus: ['nbadd']
+  FAIL AsarX3Place_R3.pas ViaOne: Var parameter Found : ipcb_via is not a Var type the proven corpus uses ['boolean', 'double', 'string']
+  AsarX3Place_R3.pas           15 routines, 6 globals, 106 params+locals; 138 bare + 42 member identifiers, unknown 1/0; Begin/Try 38 = End 38
+  FeatherCopper_X3Rot_R3.pas   6 routines, 1 globals, 41 params+locals; 96 bare + 39 member identifiers, unknown 0/0; Begin/Try 32 = End 32
+  FAIL AsarX3Keepout_R3.pas: member names not used in the proven corpus: ['inpolygone']
+  AsarX3Keepout_R3.pas         13 routines, 3 globals, 80 params+locals; 115 bare + 48 member identifiers, unknown 0/1; Begin/Try 37 = End 37
+
+== 3. guards and hygiene
+  AsarX3Place_R3.pas           TargetPath 1 (Chr(92) 1, path 1); guards DM_FullPath 1, FileName 1
+  FeatherCopper_X3Rot_R3.pas   TargetPath 1 (Chr(92) 1, path 1); guards DM_FullPath 0, FileName 1
+  FAIL FeatherCopper_X3Rot_R3.pas: board guard is not exactly one Chr(92) TargetPath used once on DM_FullPath and once on FileName
+  FAIL FeatherCopper_X3Rot_R3.pas contains a backslash (a literal path)
+  FAIL FeatherCopper_X3Rot_R3.pas mentions Rev_1
+  AsarX3Keepout_R3.pas         TargetPath 1 (Chr(92) 1, path 1); guards DM_FullPath 1, FileName 1
+  x3_rot scripts in tools/: ['AsarX3Keepout_R3.PrjScr', 'AsarX3Keepout_R3.pas', 'AsarX3Place_R3.PrjScr', 'AsarX3Place_R3.pas', 'FeatherCopper_X3Rot_R3.PrjScr', 'FeatherCopper_X3Rot_R3.pas']
+
+== 4a. place script vs parts.json and bodies_measured.json
+  FAIL place TO X3-5: script ('SD-CLK', 49.425, 12.6578, 0.001), parts.json (SD-CLK, 49.4250, 12.6548, tol 0.001)
+  FAIL place: the R2 ViaCount / Var-interface pattern is back
+  FAIL place: the R80 laser is not Nil-guarded (precondition before PreProcess, move, re-measure)
+  FAIL place: body check X3 TO missing or wrong (BodyOk('X3', 38.3499, 5.4799, 49.7999, 17.4299, 'TO');)
+  32 PadOk lines (16 FROM @0.002, 16 TO @0.001) all = parts.json; PreComp 2; Place 2; laser move; bodies FROM/TO 4
+
+== 4b. copper script vs plan.json
+  28 V lines, 92 T lines, 22 Kill.Add(K), 14 hit := True (plan add 28/92, remove 22/14)
+  FAIL copper script vias differ from plan.json vias
+  vias DIFFER, tracks equal, track removals equal, via removals equal; X3Placed targets = parts.json; re-run guard via [('42.2500', '9.3250')]
+
+== 4c. keep-out script vs keepouts.json
+  FAIL keep-out boxes {'long': [42.4, 7.805, 44.6, 16.405], 'small': [38.3, 10.855, 40.4, 13.455]} differ from keepouts.json {'long': [42.5, 7.805, 44.6, 16.405], 'small': [38.3, 10.855, 40.4, 13.455]}
+  FAIL keep-out script: '(Not O.InPolygon)' found 0 times (want 1)
+  2 boxes = keepouts.json; Bottom fills, IsKeepout; X3 own pads exempt; via test HighLayer = eBottomLayer; pre-check 0.0800 mm
+
+== 5. board facts (models)
+  model_base: 22 rip tracks each found exactly once, 14 rip-via lines hit 14 vias -> OK
+  model_parts: 22 rip tracks each found exactly once, 14 rip-via lines hit 14 vias -> OK
+  re-run guard via (42.2500, 9.3250) = first plan via off a ripped site ('FLASH-D00', 42.25, 9.325); vias there after PlaceX3Turn: 0
+  long [42.5, 7.805, 44.6, 16.405]: nearest Bottom copper 0.804 (via GND (41.575, 16.725)); 0 object(s) under the pre-check; X3 own pads nearest [(0.602, 'X3-G2'), (1.8, 'X3-B')]
+  small [38.3, 10.855, 40.4, 13.455]: nearest Bottom copper 0.505 (via SD-CMD (37.645, 12.620)); 0 object(s) under the pre-check; X3 own pads nearest [(2.9, 'X3-B'), (3.592, 'X3-G2')]
+
+PAS CHECK X3: FAIL (14 failures)

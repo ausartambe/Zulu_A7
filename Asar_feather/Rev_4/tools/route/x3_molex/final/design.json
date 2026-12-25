@@ -1,0 +1,77 @@
+{
+ "xf": 51.0,
+ "yc": 11.43,
+ "note": "final: judge graft G3 (A + C capacitor row + B C4-1, CHAN-CLK, X3-B, N$LD0B; R80 turned), G2 via clear of C11",
+ "moves": {
+  "C3": {
+   "pads": {
+    "1": [
+     33.94,
+     7.23
+    ],
+    "2": [
+     32.64,
+     7.23
+    ]
+   },
+   "turn": true,
+   "why": "lay under U3's south edge between C9 and C12, 2.6 mm from its VDD balls at y 9.84"
+  },
+  "C12": {
+   "pads": {
+    "2": [
+     36.12,
+     7.23
+    ],
+    "1": [
+     34.82,
+     7.23
+    ]
+   },
+   "turn": false,
+   "why": "clear of shell pad B (0.20 copper, 0.11 mask web); both in-pad laser sites stay"
+  },
+  "C146": {
+   "pads": {
+    "1": [
+     34.1101,
+     17.9
+    ],
+    "2": [
+     35.8099,
+     17.9
+    ]
+   },
+   "turn": false,
+   "why": "0.29 mm west: C146-2 overlapped pad G4; leaves 0.21 mm to G4 and 0.21 mm to C145-2"
+  },
+  "R80": {
+   "pads": {
+    "2": [
+     40.75,
+     3.5
+    ],
+    "1": [
+     42.05,
+     3.5
+    ]
+   },
+   "turn": true,
+   "why": "quarter turn: land top edge y 3.95, 0.53 from the worst-case housing edge y 4.48"
+  },
+  "C9": {
+   "pads": {
+    "2": [
+     31.76,
+     7.23
+    ],
+    "1": [
+     30.46,
+     7.23
+    ]
+   },
+   "turn": false,
+   "why": "opens the 2.36 mm slot that C3 needs between C9 and C12; no copper changes"
+  }
+ }
+}

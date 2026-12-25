@@ -1,0 +1,4191 @@
+{
+ "board_md5": "cb7d230ac1dd933e5c51a880638880d2",
+ "stack": {
+  "copper": [
+   "Top Layer",
+   "L2-GND",
+   "L3-SIG",
+   "L4-SIG",
+   "L5-VCC3V3",
+   "Bottom Layer"
+  ],
+  "thick": {
+   "Top Layer": 0.0350012,
+   "L2-GND": 0.018001,
+   "L3-SIG": 0.0150012,
+   "L4-SIG": 0.0150012,
+   "L5-VCC3V3": 0.018001,
+   "Bottom Layer": 0.0350012
+  },
+  "diel": [
+   0.071,
+   0.0714,
+   1.065,
+   0.0711,
+   0.071
+  ],
+  "rule_key": {
+   "Top Layer": "TOPLAYER",
+   "L2-GND": "MIDLAYER3",
+   "L3-SIG": "MIDLAYER1",
+   "L4-SIG": "MIDLAYER2",
+   "L5-VCC3V3": "MIDLAYER4",
+   "Bottom Layer": "BOTTOMLAYER"
+  }
+ },
+ "outline": {
+  "w": 50.8,
+  "h": 22.86,
+  "arcs": [
+   {
+    "cx": 2.54,
+    "cy": 20.32,
+    "r": 2.54,
+    "a0": 90.0,
+    "a1": 180.0
+   },
+   {
+    "cx": 48.26,
+    "cy": 20.32,
+    "r": 2.54,
+    "a0": 0.0,
+    "a1": 90.0
+   },
+   {
+    "cx": 48.26,
+    "cy": 2.54,
+    "r": 2.54,
+    "a0": 270.0,
+    "a1": 360.0
+   },
+   {
+    "cx": 2.54,
+    "cy": 2.54,
+    "r": 2.54,
+    "a0": 180.0,
+    "a1": 270.0
+   }
+  ]
+ },
+ "classes": {
+  "PWR_SWITCH": [
+   "NetL3_1",
+   "PWR_SW",
+   "PWR_SW1",
+   "PWR_SW2",
+   "PWR_SWAB3",
+   "PWR_SWCD3"
+  ],
+  "SDCARD": [
+   "SD-CLK",
+   "SD-CMD",
+   "SD-DAT0",
+   "SD-DAT1",
+   "SD-DAT2",
+   "SD-DAT3"
+  ],
+  "JTAG": [
+   "FPGA-TCK",
+   "FPGA-TDI",
+   "FPGA-TDO",
+   "FPGA-TMS",
+   "TCK",
+   "TDI",
+   "TDO",
+   "TMS"
+  ],
+  "CFG_FLASH": [
+   "CFG-M0",
+   "CFG-M1",
+   "CFG-M2",
+   "DONE",
+   "DONE-PU",
+   "FLASH-CS#",
+   "FLASH-D00",
+   "FLASH-D01",
+   "FLASH-D02",
+   "FLASH-D03",
+   "FPGA-CCLK",
+   "FPGA-DONE",
+   "FPGA-INIT#",
+   "PROG#",
+   "PUDC_B"
+  ],
+  "CLOCKS": [
+   "CHAN-CLK",
+   "CLK-12M-FPGA",
+   "CLK-12M-FT",
+   "CLK-12M-SHARED",
+   "SDRAM-CLK"
+  ],
+  "USB_DATA": [
+   "USB_D_N",
+   "USB_D_P"
+  ],
+  "SDRAM_CTRL": [
+   "CAS#",
+   "CKE",
+   "LDQM",
+   "RAS#",
+   "SDRAM-CLK",
+   "SDRAM-CS#",
+   "UDQM",
+   "WE#"
+  ],
+  "SDRAM_DATA": [
+   "D0",
+   "D1",
+   "D10",
+   "D11",
+   "D12",
+   "D13",
+   "D14",
+   "D15",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9",
+   "SDRAM-D0",
+   "SDRAM-D1",
+   "SDRAM-D10",
+   "SDRAM-D11",
+   "SDRAM-D12",
+   "SDRAM-D13",
+   "SDRAM-D14",
+   "SDRAM-D15",
+   "SDRAM-D2",
+   "SDRAM-D3",
+   "SDRAM-D4",
+   "SDRAM-D5",
+   "SDRAM-D6",
+   "SDRAM-D7",
+   "SDRAM-D8",
+   "SDRAM-D9"
+  ],
+  "SDRAM_ADDR": [
+   "A0",
+   "A1",
+   "A10",
+   "A11",
+   "A12",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "BS0",
+   "BS1"
+  ],
+  "PWR_RAILS": [
+   "FT-VCORE",
+   "FT-VPHY",
+   "FT-VPLL",
+   "USB5V0",
+   "VBATT",
+   "VCC1V0",
+   "VCC1V8",
+   "VCC3V3",
+   "VCCADC",
+   "VU"
+  ]
+ },
+ "diff_pairs": [
+  {
+   "name": "USB",
+   "p": "USB_D_P",
+   "n": "USB_D_N",
+   "layer": "TOP"
+  }
+ ],
+ "keepout_fills": [
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    37.0655,
+    8.21,
+    37.6,
+    8.76
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    37.25,
+    6.195,
+    39.4,
+    6.71
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    42.7,
+    4.6,
+    45.1,
+    5.3
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    36.67,
+    9.7,
+    37.45,
+    10.9
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    37.45,
+    9.7,
+    38.85,
+    10.9
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    37.45,
+    12.15,
+    38.85,
+    17.46
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    37.55,
+    9.7,
+    38.85,
+    17.46
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    38.85,
+    12.0,
+    40.1,
+    17.46
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    40.1,
+    7.61,
+    42.7,
+    17.56
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    40.0,
+    7.61,
+    42.7,
+    17.46
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    40.1,
+    17.4,
+    47.6,
+    18.26
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    42.7,
+    8.26,
+    47.6,
+    17.4
+   ],
+   "rot": 0.0
+  },
+  {
+   "layer": "Bottom Layer",
+   "box": [
+    42.7,
+    8.26,
+    47.7,
+    17.3
+   ],
+   "rot": 0.0
+  }
+ ],
+ "slots": [
+  {
+   "ref": "X1",
+   "pad": "MH2",
+   "x": 1.45,
+   "y": 8.13,
+   "width": 0.5,
+   "length": 1.2,
+   "axis": "x"
+  },
+  {
+   "ref": "X1",
+   "pad": "MH1",
+   "x": 1.45,
+   "y": 14.73,
+   "width": 0.5,
+   "length": 1.2,
+   "axis": "x"
+  }
+ ],
+ "square_th_pads": [
+  {
+   "ref": "X2",
+   "pad": "1",
+   "top": [
+    1.7,
+    "rect"
+   ],
+   "mid": [
+    1.7,
+    "rect"
+   ],
+   "bot": [
+    1.7,
+    "rect"
+   ],
+   "per_layer_table": false
+  }
+ ],
+ "obround_pads": [
+  {
+   "ref": "X1",
+   "pad": "MH2",
+   "x": 1.45,
+   "y": 8.13,
+   "w": 1.71,
+   "h": 1.01,
+   "rot": 0.0,
+   "mid": [
+    1.71,
+    1.01,
+    "round"
+   ],
+   "bot": [
+    1.71,
+    1.01,
+    "round"
+   ]
+  },
+  {
+   "ref": "X1",
+   "pad": "MH1",
+   "x": 1.45,
+   "y": 14.73,
+   "w": 1.71,
+   "h": 1.01,
+   "rot": 0.0,
+   "mid": [
+    1.71,
+    1.01,
+    "round"
+   ],
+   "bot": [
+    1.71,
+    1.01,
+    "round"
+   ]
+  }
+ ],
+ "width_rules": [
+  {
+   "name": "Width_SDRAM",
+   "priority": 1,
+   "scope": "InNetClass('SDRAM_DATA') Or InNetClass('SDRAM_ADDR') Or InNetClass('SDRAM_CTRL')",
+   "nets": [
+    "A0",
+    "A1",
+    "A10",
+    "A11",
+    "A12",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "BS0",
+    "BS1",
+    "CAS#",
+    "CKE",
+    "D0",
+    "D1",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "LDQM",
+    "RAS#",
+    "SDRAM-CLK",
+    "SDRAM-CS#",
+    "SDRAM-D0",
+    "SDRAM-D1",
+    "SDRAM-D10",
+    "SDRAM-D11",
+    "SDRAM-D12",
+    "SDRAM-D13",
+    "SDRAM-D14",
+    "SDRAM-D15",
+    "SDRAM-D2",
+    "SDRAM-D3",
+    "SDRAM-D4",
+    "SDRAM-D5",
+    "SDRAM-D6",
+    "SDRAM-D7",
+    "SDRAM-D8",
+    "SDRAM-D9",
+    "UDQM",
+    "WE#"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.0762,
+     0.1499997
+    ],
+    "L2-GND": [
+     0.0762,
+     0.1499997
+    ],
+    "L3-SIG": [
+     0.0999998,
+     0.1499997
+    ],
+    "L4-SIG": [
+     0.0999998,
+     0.1499997
+    ],
+    "L5-VCC3V3": [
+     0.0762,
+     0.1499997
+    ],
+    "Bottom Layer": [
+     0.0999998,
+     0.1499997
+    ]
+   }
+  },
+  {
+   "name": "Width_PWR_VCC3V3",
+   "priority": 2,
+   "scope": "InNet('VCC3V3')",
+   "nets": [
+    "VCC3V3"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.0762,
+     1.4999995
+    ],
+    "L2-GND": [
+     0.0762,
+     1.4999995
+    ],
+    "L3-SIG": [
+     1.0500004,
+     1.4999995
+    ],
+    "L4-SIG": [
+     1.0500004,
+     1.4999995
+    ],
+    "L5-VCC3V3": [
+     0.0762,
+     1.4999995
+    ],
+    "Bottom Layer": [
+     0.1999996,
+     1.4999995
+    ]
+   }
+  },
+  {
+   "name": "Width_PWR_U8",
+   "priority": 3,
+   "scope": "InNet('VU') Or InNet('USB5V0') Or InNet('VBATT')",
+   "nets": [
+    "USB5V0",
+    "VBATT",
+    "VU"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.1999996,
+     1.4999995
+    ],
+    "L2-GND": [
+     0.1999996,
+     1.4999995
+    ],
+    "L3-SIG": [
+     0.1999996,
+     1.4999995
+    ],
+    "L4-SIG": [
+     0.1999996,
+     1.4999995
+    ],
+    "L5-VCC3V3": [
+     0.1999996,
+     1.4999995
+    ],
+    "Bottom Layer": [
+     0.1999996,
+     1.4999995
+    ]
+   }
+  },
+  {
+   "name": "Width_PWR_VCC1V0",
+   "priority": 4,
+   "scope": "InNet('VCC1V0')",
+   "nets": [
+    "VCC1V0"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.1499997,
+     1.4999995
+    ],
+    "L2-GND": [
+     0.1499997,
+     1.4999995
+    ],
+    "L3-SIG": [
+     0.2999994,
+     1.4999995
+    ],
+    "L4-SIG": [
+     0.2999994,
+     1.4999995
+    ],
+    "L5-VCC3V3": [
+     0.1499997,
+     1.4999995
+    ],
+    "Bottom Layer": [
+     0.1499997,
+     1.4999995
+    ]
+   }
+  },
+  {
+   "name": "Width_PWR_SWITCH",
+   "priority": 5,
+   "scope": "InNetClass('PWR_SWITCH')",
+   "nets": [
+    "NetL3_1",
+    "PWR_SW",
+    "PWR_SW1",
+    "PWR_SW2",
+    "PWR_SWAB3",
+    "PWR_SWCD3"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.1999996,
+     1.4999995
+    ],
+    "L2-GND": [
+     0.1999996,
+     1.4999995
+    ],
+    "L3-SIG": [
+     0.1999996,
+     1.4999995
+    ],
+    "L4-SIG": [
+     0.1999996,
+     1.4999995
+    ],
+    "L5-VCC3V3": [
+     0.1999996,
+     1.4999995
+    ],
+    "Bottom Layer": [
+     0.1999996,
+     1.4999995
+    ]
+   }
+  },
+  {
+   "name": "Width_PWR_RAILS",
+   "priority": 6,
+   "scope": "InNetClass('PWR_RAILS')",
+   "nets": [
+    "FT-VCORE",
+    "FT-VPHY",
+    "FT-VPLL",
+    "USB5V0",
+    "VBATT",
+    "VCC1V0",
+    "VCC1V8",
+    "VCC3V3",
+    "VCCADC",
+    "VU"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.1499997,
+     1.0000005
+    ],
+    "L2-GND": [
+     0.1499997,
+     1.0000005
+    ],
+    "L3-SIG": [
+     0.1499997,
+     1.0000005
+    ],
+    "L4-SIG": [
+     0.1499997,
+     1.0000005
+    ],
+    "L5-VCC3V3": [
+     0.1499997,
+     1.0000005
+    ],
+    "Bottom Layer": [
+     0.1499997,
+     1.0000005
+    ]
+   }
+  },
+  {
+   "name": "Width",
+   "priority": 7,
+   "scope": "All",
+   "nets": [
+    "A0",
+    "A1",
+    "A10",
+    "A11",
+    "A12",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "AIN15_N",
+    "AIN15_P",
+    "AIN16_N",
+    "AIN16_P",
+    "ANALOG-IO0",
+    "ANALOG-IO1",
+    "AREF",
+    "BS0",
+    "BS1",
+    "BTN",
+    "CAS#",
+    "CFG-M0",
+    "CFG-M1",
+    "CFG-M2",
+    "CHAN-CLK",
+    "CHAN0",
+    "CHAN1",
+    "CHAN14",
+    "CHAN15",
+    "CHAN16",
+    "CHAN17",
+    "CHAN18",
+    "CHAN19",
+    "CHAN2",
+    "CHAN20",
+    "CHAN21",
+    "CHAN22",
+    "CHAN3",
+    "CHAN4",
+    "CHAN5",
+    "CHAN6",
+    "CHAN7",
+    "CHAN8",
+    "CKE",
+    "CLK-12M-FPGA",
+    "CLK-12M-FT",
+    "CLK-12M-SHARED",
+    "D0",
+    "D1",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "DONE",
+    "DONE-PU",
+    "EE-CLK",
+    "EE-CS",
+    "EE-DATA",
+    "EE-DATA-DO",
+    "EN",
+    "FLASH-CS#",
+    "FLASH-D00",
+    "FLASH-D01",
+    "FLASH-D02",
+    "FLASH-D03",
+    "FPGA-CCLK",
+    "FPGA-DONE",
+    "FPGA-INIT#",
+    "FPGA-TCK",
+    "FPGA-TDI",
+    "FPGA-TDO",
+    "FPGA-TMS",
+    "FT-PWREN#",
+    "FT-REF",
+    "FT-RESETN",
+    "FT-RXTX-LED",
+    "FT-VCORE",
+    "FT-VPHY",
+    "FT-VPLL",
+    "GND",
+    "GNDADC",
+    "LD4_A",
+    "LDQM",
+    "LED0_B",
+    "LED0_G",
+    "LED0_R",
+    "LED1",
+    "LED2",
+    "N$BTN",
+    "N$LD0B",
+    "N$LD0G",
+    "N$LD0R",
+    "N$LD1A",
+    "N$LD2A",
+    "NODE_P0",
+    "NODE_P1",
+    "NetL3_1",
+    "NetLD5_A",
+    "NetLD6_A",
+    "PROG#",
+    "PUDC_B",
+    "PWR_CHRG",
+    "PWR_CLPROG",
+    "PWR_FB1",
+    "PWR_FB2",
+    "PWR_FB3",
+    "PWR_FB3_FF",
+    "PWR_PGOODALL",
+    "PWR_PROG",
+    "PWR_SW",
+    "PWR_SW1",
+    "PWR_SW2",
+    "PWR_SWAB3",
+    "PWR_SWCD3",
+    "PWR_VC3",
+    "PWR_VC3_RC",
+    "RAS#",
+    "RST#",
+    "SD-CLK",
+    "SD-CMD",
+    "SD-DAT0",
+    "SD-DAT1",
+    "SD-DAT2",
+    "SD-DAT3",
+    "SDRAM-CLK",
+    "SDRAM-CS#",
+    "SDRAM-D0",
+    "SDRAM-D1",
+    "SDRAM-D10",
+    "SDRAM-D11",
+    "SDRAM-D12",
+    "SDRAM-D13",
+    "SDRAM-D14",
+    "SDRAM-D15",
+    "SDRAM-D2",
+    "SDRAM-D3",
+    "SDRAM-D4",
+    "SDRAM-D5",
+    "SDRAM-D6",
+    "SDRAM-D7",
+    "SDRAM-D8",
+    "SDRAM-D9",
+    "TCK",
+    "TDI",
+    "TDO",
+    "TMS",
+    "UART_FT_CTS#",
+    "UART_FT_DTR#",
+    "UART_FT_RTS#",
+    "UART_FT_RXD",
+    "UART_FT_TXD",
+    "UDQM",
+    "USB5V0",
+    "USB_D_N",
+    "USB_D_P",
+    "VBATT",
+    "VCC1V0",
+    "VCC1V8",
+    "VCC3V3",
+    "VCCADC",
+    "VU",
+    "WE#"
+   ],
+   "lim": {
+    "Top Layer": [
+     0.0762,
+     0.499999
+    ],
+    "L2-GND": [
+     0.0762,
+     0.499999
+    ],
+    "L3-SIG": [
+     0.0762,
+     0.499999
+    ],
+    "L4-SIG": [
+     0.0762,
+     0.499999
+    ],
+    "L5-VCC3V3": [
+     0.0762,
+     0.499999
+    ],
+    "Bottom Layer": [
+     0.0762,
+     0.499999
+    ]
+   }
+  }
+ ],
+ "width_rule_of": {
+  "A0": "Width_SDRAM",
+  "A1": "Width_SDRAM",
+  "A10": "Width_SDRAM",
+  "A11": "Width_SDRAM",
+  "A12": "Width_SDRAM",
+  "A2": "Width_SDRAM",
+  "A3": "Width_SDRAM",
+  "A4": "Width_SDRAM",
+  "A5": "Width_SDRAM",
+  "A6": "Width_SDRAM",
+  "A7": "Width_SDRAM",
+  "A8": "Width_SDRAM",
+  "A9": "Width_SDRAM",
+  "AIN15_N": "Width",
+  "AIN15_P": "Width",
+  "AIN16_N": "Width",
+  "AIN16_P": "Width",
+  "ANALOG-IO0": "Width",
+  "ANALOG-IO1": "Width",
+  "AREF": "Width",
+  "BS0": "Width_SDRAM",
+  "BS1": "Width_SDRAM",
+  "BTN": "Width",
+  "CAS#": "Width_SDRAM",
+  "CFG-M0": "Width",
+  "CFG-M1": "Width",
+  "CFG-M2": "Width",
+  "CHAN-CLK": "Width",
+  "CHAN0": "Width",
+  "CHAN1": "Width",
+  "CHAN14": "Width",
+  "CHAN15": "Width",
+  "CHAN16": "Width",
+  "CHAN17": "Width",
+  "CHAN18": "Width",
+  "CHAN19": "Width",
+  "CHAN2": "Width",
+  "CHAN20": "Width",
+  "CHAN21": "Width",
+  "CHAN22": "Width",
+  "CHAN3": "Width",
+  "CHAN4": "Width",
+  "CHAN5": "Width",
+  "CHAN6": "Width",
+  "CHAN7": "Width",
+  "CHAN8": "Width",
+  "CKE": "Width_SDRAM",
+  "CLK-12M-FPGA": "Width",
+  "CLK-12M-FT": "Width",
+  "CLK-12M-SHARED": "Width",
+  "D0": "Width_SDRAM",
+  "D1": "Width_SDRAM",
+  "D10": "Width_SDRAM",
+  "D11": "Width_SDRAM",
+  "D12": "Width_SDRAM",
+  "D13": "Width_SDRAM",
+  "D14": "Width_SDRAM",
+  "D15": "Width_SDRAM",
+  "D2": "Width_SDRAM",
+  "D3": "Width_SDRAM",
+  "D4": "Width_SDRAM",
+  "D5": "Width_SDRAM",
+  "D6": "Width_SDRAM",
+  "D7": "Width_SDRAM",
+  "D8": "Width_SDRAM",
+  "D9": "Width_SDRAM",
+  "DONE": "Width",
+  "DONE-PU": "Width",
+  "EE-CLK": "Width",
+  "EE-CS": "Width",
+  "EE-DATA": "Width",
+  "EE-DATA-DO": "Width",
+  "EN": "Width",
+  "FLASH-CS#": "Width",
+  "FLASH-D00": "Width",
+  "FLASH-D01": "Width",
+  "FLASH-D02": "Width",
+  "FLASH-D03": "Width",
+  "FPGA-CCLK": "Width",
+  "FPGA-DONE": "Width",
+  "FPGA-INIT#": "Width",
+  "FPGA-TCK": "Width",
+  "FPGA-TDI": "Width",
+  "FPGA-TDO": "Width",
+  "FPGA-TMS": "Width",
+  "FT-PWREN#": "Width",
+  "FT-REF": "Width",
+  "FT-RESETN": "Width",
+  "FT-RXTX-LED": "Width",
+  "FT-VCORE": "Width_PWR_RAILS",
+  "FT-VPHY": "Width_PWR_RAILS",
+  "FT-VPLL": "Width_PWR_RAILS",
+  "GND": "Width",
+  "GNDADC": "Width",
+  "LD4_A": "Width",
+  "LDQM": "Width_SDRAM",
+  "LED0_B": "Width",
+  "LED0_G": "Width",
+  "LED0_R": "Width",
+  "LED1": "Width",
+  "LED2": "Width",
+  "N$BTN": "Width",
+  "N$LD0B": "Width",
+  "N$LD0G": "Width",
+  "N$LD0R": "Width",
+  "N$LD1A": "Width",
+  "N$LD2A": "Width",
+  "NODE_P0": "Width",
+  "NODE_P1": "Width",
+  "NetL3_1": "Width_PWR_SWITCH",
+  "NetLD5_A": "Width",
+  "NetLD6_A": "Width",
+  "PROG#": "Width",
+  "PUDC_B": "Width",
+  "PWR_CHRG": "Width",
+  "PWR_CLPROG": "Width",
+  "PWR_FB1": "Width",
+  "PWR_FB2": "Width",
+  "PWR_FB3": "Width",
+  "PWR_FB3_FF": "Width",
+  "PWR_PGOODALL": "Width",
+  "PWR_PROG": "Width",
+  "PWR_SW": "Width_PWR_SWITCH",
+  "PWR_SW1": "Width_PWR_SWITCH",
+  "PWR_SW2": "Width_PWR_SWITCH",
+  "PWR_SWAB3": "Width_PWR_SWITCH",
+  "PWR_SWCD3": "Width_PWR_SWITCH",
+  "PWR_VC3": "Width",
+  "PWR_VC3_RC": "Width",
+  "RAS#": "Width_SDRAM",
+  "RST#": "Width",
+  "SD-CLK": "Width",
+  "SD-CMD": "Width",
+  "SD-DAT0": "Width",
+  "SD-DAT1": "Width",
+  "SD-DAT2": "Width",
+  "SD-DAT3": "Width",
+  "SDRAM-CLK": "Width_SDRAM",
+  "SDRAM-CS#": "Width_SDRAM",
+  "SDRAM-D0": "Width_SDRAM",
+  "SDRAM-D1": "Width_SDRAM",
+  "SDRAM-D10": "Width_SDRAM",
+  "SDRAM-D11": "Width_SDRAM",
+  "SDRAM-D12": "Width_SDRAM",
+  "SDRAM-D13": "Width_SDRAM",
+  "SDRAM-D14": "Width_SDRAM",
+  "SDRAM-D15": "Width_SDRAM",
+  "SDRAM-D2": "Width_SDRAM",
+  "SDRAM-D3": "Width_SDRAM",
+  "SDRAM-D4": "Width_SDRAM",
+  "SDRAM-D5": "Width_SDRAM",
+  "SDRAM-D6": "Width_SDRAM",
+  "SDRAM-D7": "Width_SDRAM",
+  "SDRAM-D8": "Width_SDRAM",
+  "SDRAM-D9": "Width_SDRAM",
+  "TCK": "Width",
+  "TDI": "Width",
+  "TDO": "Width",
+  "TMS": "Width",
+  "UART_FT_CTS#": "Width",
+  "UART_FT_DTR#": "Width",
+  "UART_FT_RTS#": "Width",
+  "UART_FT_RXD": "Width",
+  "UART_FT_TXD": "Width",
+  "UDQM": "Width_SDRAM",
+  "USB5V0": "Width_PWR_U8",
+  "USB_D_N": "Width",
+  "USB_D_P": "Width",
+  "VBATT": "Width_PWR_U8",
+  "VCC1V0": "Width_PWR_VCC1V0",
+  "VCC1V8": "Width_PWR_RAILS",
+  "VCC3V3": "Width_PWR_VCC3V3",
+  "VCCADC": "Width_PWR_RAILS",
+  "VU": "Width_PWR_U8",
+  "WE#": "Width_SDRAM"
+ },
+ "wmin": {
+  "A0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A10": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A11": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A12": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A4": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A5": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A6": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A7": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A8": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "A9": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "AIN15_N": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "AIN15_P": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "AIN16_N": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "AIN16_P": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "ANALOG-IO0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "ANALOG-IO1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "AREF": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "BS0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "BS1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "BTN": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CAS#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "CFG-M0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CFG-M1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CFG-M2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN-CLK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN14": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN15": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN16": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN17": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN18": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN19": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN20": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN21": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN22": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN4": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN5": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN6": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN7": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CHAN8": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CKE": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "CLK-12M-FPGA": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CLK-12M-FT": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "CLK-12M-SHARED": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "D0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D10": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D11": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D12": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D13": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D14": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D15": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D4": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D5": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D6": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D7": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D8": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "D9": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "DONE": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "DONE-PU": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "EE-CLK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "EE-CS": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "EE-DATA": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "EE-DATA-DO": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "EN": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FLASH-CS#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FLASH-D00": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FLASH-D01": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FLASH-D02": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FLASH-D03": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-CCLK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-DONE": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-INIT#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-TCK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-TDI": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-TDO": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FPGA-TMS": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FT-PWREN#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FT-REF": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FT-RESETN": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FT-RXTX-LED": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "FT-VCORE": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "FT-VPHY": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "FT-VPLL": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "GND": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "GNDADC": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "LD4_A": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "LDQM": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "LED0_B": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "LED0_G": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "LED0_R": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "LED1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "LED2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "N$BTN": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "N$LD0B": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "N$LD0G": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "N$LD0R": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "N$LD1A": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "N$LD2A": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "NODE_P0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "NODE_P1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "NetL3_1": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "NetLD5_A": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "NetLD6_A": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PROG#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PUDC_B": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_CHRG": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_CLPROG": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_FB1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_FB2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_FB3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_FB3_FF": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_PGOODALL": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_PROG": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_SW": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "PWR_SW1": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "PWR_SW2": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "PWR_SWAB3": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "PWR_SWCD3": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "PWR_VC3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "PWR_VC3_RC": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "RAS#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "RST#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SD-CLK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SD-CMD": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SD-DAT0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SD-DAT1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SD-DAT2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SD-DAT3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "SDRAM-CLK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-CS#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D0": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D1": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D10": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D11": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D12": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D13": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D14": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D15": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D2": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D4": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D5": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D6": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D7": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D8": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "SDRAM-D9": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "TCK": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "TDI": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "TDO": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "TMS": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "UART_FT_CTS#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "UART_FT_DTR#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "UART_FT_RTS#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "UART_FT_RXD": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "UART_FT_TXD": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "UDQM": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  },
+  "USB5V0": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "USB_D_N": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "USB_D_P": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0762,
+   "L4-SIG": 0.0762,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0762
+  },
+  "VBATT": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "VCC1V0": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.2999994,
+   "L4-SIG": 0.2999994,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "VCC1V8": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "VCC3V3": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 1.0500004,
+   "L4-SIG": 1.0500004,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.1999996
+  },
+  "VCCADC": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "VU": {
+   "Top Layer": 0.1999996,
+   "L2-GND": 0.1999996,
+   "L3-SIG": 0.1999996,
+   "L4-SIG": 0.1999996,
+   "L5-VCC3V3": 0.1999996,
+   "Bottom Layer": 0.1999996
+  },
+  "WE#": {
+   "Top Layer": 0.0762,
+   "L2-GND": 0.0762,
+   "L3-SIG": 0.0999998,
+   "L4-SIG": 0.0999998,
+   "L5-VCC3V3": 0.0762,
+   "Bottom Layer": 0.0999998
+  }
+ },
+ "wmax": {
+  "A0": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A1": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A10": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A11": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A12": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A2": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A3": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A4": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A5": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A6": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A7": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A8": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "A9": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "AIN15_N": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "AIN15_P": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "AIN16_N": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "AIN16_P": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "ANALOG-IO0": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "ANALOG-IO1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "AREF": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "BS0": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "BS1": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "BTN": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CAS#": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "CFG-M0": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CFG-M1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CFG-M2": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN-CLK": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN0": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN14": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN15": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN16": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN17": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN18": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN19": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN2": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN20": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN21": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN22": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN3": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN4": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN5": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN6": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN7": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CHAN8": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CKE": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "CLK-12M-FPGA": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CLK-12M-FT": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "CLK-12M-SHARED": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "D0": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D1": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D10": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D11": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D12": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D13": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D14": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D15": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D2": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D3": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D4": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D5": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D6": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D7": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D8": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "D9": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "DONE": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "DONE-PU": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "EE-CLK": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "EE-CS": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "EE-DATA": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "EE-DATA-DO": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "EN": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FLASH-CS#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FLASH-D00": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FLASH-D01": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FLASH-D02": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FLASH-D03": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-CCLK": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-DONE": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-INIT#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-TCK": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-TDI": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-TDO": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FPGA-TMS": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FT-PWREN#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FT-REF": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FT-RESETN": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FT-RXTX-LED": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "FT-VCORE": {
+   "Top Layer": 1.0000005,
+   "L2-GND": 1.0000005,
+   "L3-SIG": 1.0000005,
+   "L4-SIG": 1.0000005,
+   "L5-VCC3V3": 1.0000005,
+   "Bottom Layer": 1.0000005
+  },
+  "FT-VPHY": {
+   "Top Layer": 1.0000005,
+   "L2-GND": 1.0000005,
+   "L3-SIG": 1.0000005,
+   "L4-SIG": 1.0000005,
+   "L5-VCC3V3": 1.0000005,
+   "Bottom Layer": 1.0000005
+  },
+  "FT-VPLL": {
+   "Top Layer": 1.0000005,
+   "L2-GND": 1.0000005,
+   "L3-SIG": 1.0000005,
+   "L4-SIG": 1.0000005,
+   "L5-VCC3V3": 1.0000005,
+   "Bottom Layer": 1.0000005
+  },
+  "GND": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "GNDADC": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "LD4_A": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "LDQM": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "LED0_B": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "LED0_G": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "LED0_R": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "LED1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "LED2": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "N$BTN": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "N$LD0B": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "N$LD0G": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "N$LD0R": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "N$LD1A": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "N$LD2A": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "NODE_P0": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "NODE_P1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "NetL3_1": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "NetLD5_A": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "NetLD6_A": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PROG#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PUDC_B": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_CHRG": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_CLPROG": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_FB1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_FB2": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_FB3": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_FB3_FF": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_PGOODALL": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_PROG": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_SW": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "PWR_SW1": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "PWR_SW2": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "PWR_SWAB3": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "PWR_SWCD3": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "PWR_VC3": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "PWR_VC3_RC": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "RAS#": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "RST#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SD-CLK": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SD-CMD": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SD-DAT0": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SD-DAT1": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SD-DAT2": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SD-DAT3": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "SDRAM-CLK": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-CS#": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D0": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D1": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D10": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D11": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D12": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D13": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D14": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D15": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D2": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D3": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D4": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D5": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D6": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D7": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D8": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "SDRAM-D9": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "TCK": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "TDI": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "TDO": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "TMS": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "UART_FT_CTS#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "UART_FT_DTR#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "UART_FT_RTS#": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "UART_FT_RXD": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "UART_FT_TXD": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "UDQM": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  },
+  "USB5V0": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "USB_D_N": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "USB_D_P": {
+   "Top Layer": 0.499999,
+   "L2-GND": 0.499999,
+   "L3-SIG": 0.499999,
+   "L4-SIG": 0.499999,
+   "L5-VCC3V3": 0.499999,
+   "Bottom Layer": 0.499999
+  },
+  "VBATT": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "VCC1V0": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "VCC1V8": {
+   "Top Layer": 1.0000005,
+   "L2-GND": 1.0000005,
+   "L3-SIG": 1.0000005,
+   "L4-SIG": 1.0000005,
+   "L5-VCC3V3": 1.0000005,
+   "Bottom Layer": 1.0000005
+  },
+  "VCC3V3": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "VCCADC": {
+   "Top Layer": 1.0000005,
+   "L2-GND": 1.0000005,
+   "L3-SIG": 1.0000005,
+   "L4-SIG": 1.0000005,
+   "L5-VCC3V3": 1.0000005,
+   "Bottom Layer": 1.0000005
+  },
+  "VU": {
+   "Top Layer": 1.4999995,
+   "L2-GND": 1.4999995,
+   "L3-SIG": 1.4999995,
+   "L4-SIG": 1.4999995,
+   "L5-VCC3V3": 1.4999995,
+   "Bottom Layer": 1.4999995
+  },
+  "WE#": {
+   "Top Layer": 0.1499997,
+   "L2-GND": 0.1499997,
+   "L3-SIG": 0.1499997,
+   "L4-SIG": 0.1499997,
+   "L5-VCC3V3": 0.1499997,
+   "Bottom Layer": 0.1499997
+  }
+ },
+ "clearance": {
+  "rule_generic": 0.0762,
+  "design": 0.09,
+  "sdram_inner": 0.0999998,
+  "sdram_clk_inner": 0.1999996,
+  "sdram_classes": [
+   "SDRAM_DATA",
+   "SDRAM_ADDR",
+   "SDRAM_CTRL"
+  ],
+  "sdram_nets": [
+   "A0",
+   "A1",
+   "A10",
+   "A11",
+   "A12",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "BS0",
+   "BS1",
+   "CAS#",
+   "CKE",
+   "D0",
+   "D1",
+   "D10",
+   "D11",
+   "D12",
+   "D13",
+   "D14",
+   "D15",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9",
+   "LDQM",
+   "RAS#",
+   "SDRAM-CLK",
+   "SDRAM-CS#",
+   "SDRAM-D0",
+   "SDRAM-D1",
+   "SDRAM-D10",
+   "SDRAM-D11",
+   "SDRAM-D12",
+   "SDRAM-D13",
+   "SDRAM-D14",
+   "SDRAM-D15",
+   "SDRAM-D2",
+   "SDRAM-D3",
+   "SDRAM-D4",
+   "SDRAM-D5",
+   "SDRAM-D6",
+   "SDRAM-D7",
+   "SDRAM-D8",
+   "SDRAM-D9",
+   "UDQM",
+   "WE#"
+  ],
+  "inner_layers": [
+   "L3-SIG",
+   "L4-SIG"
+  ],
+  "npth": 0.2499995,
+  "npth_names": [
+   "X2-",
+   "X1-"
+  ],
+  "npth_pads": [
+   {
+    "ref": "X2",
+    "pad": "",
+    "x": 2.54,
+    "y": 2.54,
+    "drill": 2.5
+   },
+   {
+    "ref": "X2",
+    "pad": "",
+    "x": 2.54,
+    "y": 20.32,
+    "drill": 2.5
+   },
+   {
+    "ref": "X2",
+    "pad": "",
+    "x": 48.26,
+    "y": 2.54,
+    "drill": 2.5
+   },
+   {
+    "ref": "X2",
+    "pad": "",
+    "x": 48.26,
+    "y": 20.32,
+    "drill": 2.5
+   }
+  ],
+  "plane_thru_via": 0.1750009,
+  "plane_npth": 0.3999992,
+  "hole_hole": 0.2399995,
+  "edge_router": 0.3
+ },
+ "polygon_connect": {
+  "vias": "Direct",
+  "other": "Relief",
+  "spoke_w": 0.1499997,
+  "air": 0.1999996,
+  "entries": 4
+ },
+ "routing_vias": {
+  "RoutingVias_uVia": {
+   "size": 0.2999994,
+   "hole": 0.1499997,
+   "min_size": 0.2499995,
+   "min_hole": 0.0999998
+  },
+  "RoutingVias_Buried": {
+   "size": 0.2699995,
+   "hole": 0.1499997,
+   "min_size": 0.2699995,
+   "min_hole": 0.1499997
+  },
+  "RoutingVias": {
+   "size": 0.3499993,
+   "hole": 0.1999996,
+   "min_size": 0.3499993,
+   "min_hole": 0.1999996
+  }
+ },
+ "via_types": {
+  "Top Layer|L2-GND|0.30|0.15": "laser Top-L2 0.30/0.15",
+  "Top Layer|L2-GND|0.25|0.10": "laser Top-L2 0.25/0.10",
+  "L2-GND|L3-SIG|0.30|0.15": "laser L2-L3 0.30/0.15",
+  "L2-GND|L3-SIG|0.25|0.10": "laser L2-L3 0.25/0.10",
+  "L4-SIG|L5-VCC3V3|0.30|0.15": "laser L4-L5 0.30/0.15",
+  "L4-SIG|L5-VCC3V3|0.25|0.10": "laser L4-L5 0.25/0.10",
+  "L5-VCC3V3|Bottom Layer|0.30|0.15": "laser L5-Bot 0.30/0.15",
+  "L5-VCC3V3|Bottom Layer|0.25|0.10": "laser L5-Bot 0.25/0.10",
+  "L3-SIG|L4-SIG|0.27|0.15": "buried L3-L4",
+  "Top Layer|Bottom Layer|0.35|0.20": "through"
+ },
+ "via_types_used": {
+  "L5-VCC3V3|Bottom Layer|0.30|0.15": 294,
+  "L4-SIG|L5-VCC3V3|0.30|0.15": 246,
+  "L3-SIG|L4-SIG|0.27|0.15": 317,
+  "Top Layer|Bottom Layer|0.35|0.20": 102,
+  "L2-GND|L3-SIG|0.30|0.15": 205,
+  "Top Layer|L2-GND|0.30|0.15": 230,
+  "L5-VCC3V3|Bottom Layer|0.25|0.10": 41,
+  "L4-SIG|L5-VCC3V3|0.25|0.10": 62,
+  "L2-GND|L3-SIG|0.25|0.10": 128,
+  "Top Layer|L2-GND|0.25|0.10": 180,
+  "L3-SIG|L4-SIG|0.30|0.15": 4
+ },
+ "base_only_vias": [
+  {
+   "net": "VBATT",
+   "x": 11.6,
+   "y": 14.725,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "VBATT",
+   "x": 11.15,
+   "y": 14.725,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 15.15,
+   "y": 11.25,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  },
+  {
+   "net": "GND",
+   "x": 14.75,
+   "y": 14.6,
+   "size": 0.3,
+   "hole": 0.15,
+   "span": [
+    "L3-SIG",
+    "L4-SIG"
+   ]
+  }
+ ],
+ "keepout_areas": {
+  "layer": "Bottom Layer",
+  "areas": [
+   [
+    42.7,
+    8.26,
+    47.7,
+    17.4
+   ],
+   [
+    40.0,
+    17.4,
+    47.7,
+    18.26
+   ],
+   [
+    40.0,
+    7.61,
+    42.7,
+    17.56
+   ],
+   [
+    38.85,
+    12.0,
+    40.1,
+    17.56
+   ],
+   [
+    37.45,
+    9.7,
+    38.85,
+    17.56
+   ],
+   [
+    36.67,
+    9.7,
+    37.45,
+    11.0
+   ],
+   [
+    42.7,
+    4.6,
+    45.1,
+    5.3
+   ],
+   [
+    37.25,
+    6.195,
+    39.4,
+    6.745
+   ],
+   [
+    37.05,
+    8.21,
+    37.6,
+    8.76
+   ]
+  ],
+  "source": "tools/route/x3_molex/final/keepouts.json"
+ },
+ "prune_stubs_base": {
+  "dead_tracks": 431,
+  "dead_vias": 57,
+  "open_after_prune": {
+   "CHAN21": 1,
+   "CHAN20": 1,
+   "UDQM": 1,
+   "SDRAM-CLK": 1,
+   "CKE": 1,
+   "A5": 1,
+   "A4": 1,
+   "SD-DAT3": 1,
+   "FLASH-D00": 1,
+   "FPGA-TDI": 1,
+   "AIN16_N": 1
+  }
+ },
+ "dead_vias": [
+  {
+   "net": "GND",
+   "x": 9.025,
+   "y": 19.425,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "stack element outside the layers its copper spans (L2-GND, L4-SIG)"
+  },
+  {
+   "net": "GND",
+   "x": 10.575,
+   "y": 16.5,
+   "from": "Top Layer",
+   "to": "L2-GND",
+   "size": 0.3,
+   "hole": 0.15,
+   "why": "stack element outside the layers its copper spans (L2-GND, Bottom Layer)"
+  }
+ ]
+}
