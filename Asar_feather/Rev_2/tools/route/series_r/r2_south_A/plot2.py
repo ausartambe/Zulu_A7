@@ -3,7 +3,7 @@ import json, sys, os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
 import body_check
 a = sys.argv[1:]
 hl = set(); lay = 'Top,L3-SIG,L4-SIG,Bottom'

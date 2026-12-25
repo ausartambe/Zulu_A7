@@ -2,7 +2,7 @@
 replaying every later edit (writer, reviewer) and checking the result against the current doc minus my own edits."""
 import json, re, hashlib, sys
 W = r'C:/Users/tambe/.claude/projects/C--Users-tambe-Documents-Electronics-Zulu-A7-Zulu-A7-no-pmod/52f614a9-b2f5-42ff-ae9c-6f659acff616/subagents/workflows/wf_1462b8d7-ebc/'
-DOC = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/docs/dq_series_resistors.md'
+DOC = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/docs/dq_series_resistors.md'
 def events(f):
     uses = {}; out = []
     for line in open(W + f, encoding='utf-8'):

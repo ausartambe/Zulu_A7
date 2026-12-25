@@ -1,7 +1,7 @@
 #!/bin/bash
 # seq.sh tag net1 net2 ... : one net at a time, each seeded with the previous plan, no rip-up
 tag=$1; shift
-cd "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
+cd "D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
 D=route/jtag; log=$D/$tag.log; : > $log
 prev=""; i=0
 for n in "$@"; do

@@ -1,7 +1,7 @@
 import json, math, collections, sys, re
-sys.path.insert(0, r'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0, r'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import body_check as bc
-T = r'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/'
+T = r'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/'
 U = r'C:/Users/tambe/AppData/Local/Temp/claude/604b57bd2ceda17d/52f614a9-b2f5-42ff-ae9c-6f659acff616/scratchpad/feas/u1-shift/'
 M = json.load(open(T+'base.json')); D = json.load(open(T+'comps.json'))
 M2 = json.load(open(U+'candidate_model.json')); D2 = json.load(open(U+'candidate_comps.json'))

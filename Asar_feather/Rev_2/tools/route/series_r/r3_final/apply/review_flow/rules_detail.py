@@ -1,5 +1,5 @@
 import olefile
-p='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/Asar_feather.PrjPcb/asar_feather.PcbDoc'
+p='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/Asar_feather.PrjPcb/asar_feather.PcbDoc'
 f=olefile.OleFileIO(p)
 d=f.openstream('Rules6/Data').read()
 i=0

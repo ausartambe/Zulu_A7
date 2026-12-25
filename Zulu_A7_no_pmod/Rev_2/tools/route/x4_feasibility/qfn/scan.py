@@ -1,7 +1,7 @@
 import json,sys,math
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import route_conn as C
-M0=json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
+M0=json.load(open('D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/route/bodies/base.json'))
 u2=[p for p in M0['pads'] if p['ref']=='U2']
 u2nets={p['net'] for p in u2 if p['net']}
 SD=set(['D%d' % i for i in range(16)]+['SDRAM-D%d'%i for i in range(16)]+['A%d' % i for i in range(13)]+['BS0','BS1','CAS#','RAS#','WE#','CKE','LDQM','UDQM','SDRAM-CS#','SDRAM-CLK'])

@@ -423,7 +423,7 @@ Begin
     End;
     L.Free;
     Brd.ViewManager_FullUpdate;
-    Log.SaveToFile('C:\Users\tambe\Documents\Electronics\Zulu_A7\Asar_feather\docs\silk_fix3.log');
+    Log.SaveToFile('D:\Documents\Electronics\Zulu_A7\Asar_feather\Rev_2\docs\silk_fix3.log');
     ShowMessage('Shown ' + IntToStr(NOk) + ', still hidden ' + IntToStr(NHid) + #13#10 + Log.Text + 'Save, then re-run the DRC.');
     Log.Free;
 End;

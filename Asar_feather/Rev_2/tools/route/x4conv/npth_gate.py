@@ -1,5 +1,5 @@
 import json, math, sys
-sys.path.insert(0, "C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools")
+sys.path.insert(0, "D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools")
 import route_conn as C
 M = json.load(open('model1.json')); P = json.load(open(sys.argv[1]))
 holes = [p for p in M['pads'] if p['drill'] > 0 and not p['plated']]

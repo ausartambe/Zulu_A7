@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import router as R  # noqa: E402
 
-PINOUT = os.path.join(HERE, '..', '..', 'Datasheet', 'xc7a35tcpg236pkg_pinout.txt')
+PINOUT = os.path.join(HERE, '..', '..', '..', 'Datasheet', 'xc7a35tcpg236pkg_pinout.txt')
 HR_BANKS = {'14', '16', '34', '35'}
 SDRAM_BANKS = {'34', '35', '16'}
 CONFIG_FN = re.compile(r'_(D0[0-3]|DIN|MOSI|FCS_B|PUDC_B)(_|$)')

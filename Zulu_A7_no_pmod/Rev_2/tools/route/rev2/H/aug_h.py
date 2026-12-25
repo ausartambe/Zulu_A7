@@ -16,7 +16,7 @@ Repeated to a fixpoint. Returns the edits as {remove: board tracks, tracks: new 
 import math
 import sys
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import route_conn as C  # noqa: E402
 import prune_stubs as PS  # noqa: E402
 

@@ -1,8 +1,9 @@
 """scan valid Bottom placements of a C0603 (C151) and report whether pad2 can take a full Bottom->Top stack"""
-import json, math, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/tools/route/ltc')
+import json, math, os, sys
+LTC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, LTC)
 import place_check as PC
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/tools')
+sys.path.insert(0, os.path.dirname(os.path.dirname(LTC)))
 import route_conn as C
 
 M = json.load(open(sys.argv[1]))

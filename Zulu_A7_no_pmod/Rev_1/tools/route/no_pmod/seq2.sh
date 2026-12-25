@@ -1,6 +1,6 @@
 #!/bin/bash
 tag=$1; shift
-cd "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_1/tools"
+cd "D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_1/tools"
 prev=route/no_pmod/tdi.json
 log=route/no_pmod/s2_$tag.log; : > $log
 i=0

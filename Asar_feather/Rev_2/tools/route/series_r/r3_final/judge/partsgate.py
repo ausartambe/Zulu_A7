@@ -1,9 +1,9 @@
 """python partsgate.py A|B [placed.json] [dir]: pad-pad other parts, body boxes, under U1/U3, pad-to-silk,
 silk edit legality, body_check"""
 import json, sys, math, copy, subprocess
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
 import route_conn as C, body_check as BC
-S = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'
+S = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'
 c = sys.argv[1]
 placed = sys.argv[2] if len(sys.argv) > 2 else 'placed_%s.json' % c
 d = sys.argv[3] if len(sys.argv) > 3 else S + 'r2_south_' + c + '/'
@@ -45,7 +45,7 @@ for p in top:
 rows = sorted(set(rows))
 for r in rows[:6]: print('  ', r)
 bad = [r for r in rows if r[0] < 0.15]; fail += len(bad); print('  min %.4f, under 0.15: %d' % (rows[0][0], len(bad)))
-D = json.load(open('C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/body_gate/comps.json'))
+D = json.load(open('D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/body_gate/comps.json'))
 D = copy.deepcopy(D); have = {x['ref'] for x in D['comps']}
 for q in parts:
     if q['ref'] not in have:
@@ -98,7 +98,7 @@ for r in REFS:
     for p in top:
         if p['ref'] != r and bgap(b, pbox(p)) < 0.0: bo.append((r, p['ref'], p['pad']))
 print('  new body box over other pads:', bo); fail += len(bo)
-out = subprocess.run(['python', 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/body_check.py', placed,
+out = subprocess.run(['python', 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/body_check.py', placed,
                       '--comps', 'comps_%s.json' % c, '--refs', ','.join(REFS)], capture_output=True, text=True)
 print('## body_check:', out.stdout.strip().splitlines()[-3:], 'rc', out.returncode)
 fail += out.returncode != 0

@@ -1,5 +1,5 @@
 import sys,json,math
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import route_conn as RC
 STACK=['Top Layer','L2-GND','L3-SIG','L4-SIG','L5-VCC3V3','Bottom Layer']
 M=json.load(open('model_ripped.json')); P=json.load(open(sys.argv[1]))

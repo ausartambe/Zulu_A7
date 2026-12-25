@@ -1,6 +1,6 @@
 """hand_plan + router plan -> pruned final plan (dead stubs of the touched nets removed).  python combine.py r1.json out.json"""
 import json, sys, math
-sys.path.insert(0, "C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools")
+sys.path.insert(0, "D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools")
 import route_conn as C
 import plan_prune as PP
 S = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']

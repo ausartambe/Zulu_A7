@@ -22,7 +22,7 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REV = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1'
+REV = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1'
 M0 = json.load(open(REV + '/tools/route/body_gate/model.json'))
 S = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
 AB = {'Top Layer': 'T', 'L2-GND': '2', 'L3-SIG': '3', 'L4-SIG': '4', 'L5-VCC3V3': '5', 'Bottom Layer': 'B'}

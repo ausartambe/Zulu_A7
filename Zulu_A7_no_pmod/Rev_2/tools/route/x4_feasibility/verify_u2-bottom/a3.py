@@ -1,5 +1,5 @@
 import json,sys,math,collections
-T='C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T='D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 SRC='C:/Users/tambe/AppData/Local/Temp/claude/604b57bd2ceda17d/52f614a9-b2f5-42ff-ae9c-6f659acff616/scratchpad/feas/u2-bottom/'
 STACK=['Top Layer','L2-GND','L3-SIG','L4-SIG','L5-VCC3V3','Bottom Layer']
 def segpt(x,y,t):

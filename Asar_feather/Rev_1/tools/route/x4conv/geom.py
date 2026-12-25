@@ -1,6 +1,6 @@
 """New X4 (S2B-PH-SM4-TB) and U10 geometry for the router model, plus a conflict report. Read-only on the board."""
 import json, math, sys
-sys.path.insert(0, "C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools")
+sys.path.insert(0, "D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools")
 import route_conn as C
 
 X4_ORIGIN = (10.8, 19.3)          # body centre; mouth +y, face at y 22.3

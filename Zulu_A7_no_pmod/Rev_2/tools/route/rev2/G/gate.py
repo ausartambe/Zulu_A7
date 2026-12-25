@@ -10,11 +10,11 @@ import runpy
 import sys
 
 G = os.path.dirname(os.path.abspath(__file__))
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 R2 = T + '/route/rev2'
 BASE = R2 + '/prep/base_moved.json'
-PCB = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Zulu_a7_no_pmod.PcbDoc'
-WC = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/widthcheck.py'
+PCB = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Zulu_a7_no_pmod.PcbDoc'
+WC = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/widthcheck.py'
 sys.path.insert(0, T)
 import compose_plan as CP  # noqa: E402
 

@@ -3,7 +3,7 @@ All six JTAG holes now form one 2.54 mm column centred on that edge: GND, TMS, T
 import os
 import sys
 
-sys.path.insert(0, r'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_Altrium/tools')
+sys.path.insert(0, r'D:/Documents/Electronics/Zulu_A7/Zulu_Altrium/tools')
 from fix_text_orientation import field, join, read_stream, set_field, split, write_stream  # noqa: E402
 
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Imported zulu_a7.PrjPcb', 'zulu_a7_4.SchDoc')

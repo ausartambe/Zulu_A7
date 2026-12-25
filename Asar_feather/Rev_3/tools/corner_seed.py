@@ -9,7 +9,7 @@ import json
 import os
 import sys
 
-PROJ = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/tools'
+PROJ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJ)
 from swap_eval import fanout  # noqa: E402
 from swap_apply import tkey, vkey  # noqa: E402

@@ -1,5 +1,5 @@
 import json, collections, sys
-B='C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/si/series_r/'
+B='D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/si/series_r/'
 def stats(fn):
     p=json.load(open(B+fn))
     t=p['tracks']; v=p['vias']

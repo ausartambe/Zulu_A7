@@ -1,6 +1,6 @@
 """Independent re-measurement of the u2-west candidate (own move code; only body_check.build/check reused)."""
 import copy, json, math, sys, collections
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, T)
 import body_check as BC
 import route_conn as RC

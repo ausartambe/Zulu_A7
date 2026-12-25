@@ -1,10 +1,10 @@
 #!/bin/sh
 # final_gate.sh <plan>: every gate on prep/base_moved.json, sequential (one python process at a time)
-cd "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
+cd "D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
 G=route/rev2/G; BASE=route/rev2/prep/base_moved.json; F=$1
 echo "== route_check"; python route_check.py $F $BASE | tail -3
 echo "== exact-removal route_check"; python $G/check_exact.py $BASE $F | grep -v "^plan"
-echo "== widthcheck"; python "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/widthcheck.py" "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Zulu_a7_no_pmod.PcbDoc" $F | tail -1
+echo "== widthcheck"; python "D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/widthcheck.py" "D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Zulu_a7_no_pmod.PcbDoc" $F | tail -1
 python -c "
 import json,sys
 sys.path.insert(0,'.')

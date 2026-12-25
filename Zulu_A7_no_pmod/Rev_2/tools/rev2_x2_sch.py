@@ -6,9 +6,9 @@
 Only the Text of three parameter records per X2 gate changes; the netlist is untouched.
 """
 import sys, shutil, os
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import read_stream, split, field, set_field, join, write_stream, owner
-P = r'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/zulu_a7_2.SchDoc'
+P = r'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/zulu_a7_2.SchDoc'
 BK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'backups', 'zulu_a7_2.SchDoc.pre-rev2')  # Rev_2/backups is gitignored
 NEW = {
  'MANF#': '4x PRPC010SAAN-RC',

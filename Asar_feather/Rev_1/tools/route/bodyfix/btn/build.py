@@ -21,7 +21,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1'
+ROOT = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1'
 M0 = json.load(open(os.path.join(ROOT, 'tools/route/body_gate/model.json')))
 S = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
 DX = float(sys.argv[1]) if len(sys.argv) > 1 else -0.50

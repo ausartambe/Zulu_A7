@@ -1,6 +1,6 @@
 """render.py model.json out.png side x0 y0 x1 y1 [plan.json]"""
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools')
 import body_check as BC
 import matplotlib
 matplotlib.use('Agg')

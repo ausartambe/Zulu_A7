@@ -1,5 +1,5 @@
 import json, re, os
-R='C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/'
+R='D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/'
 F=R+'route/series_r/r3_final/'
 parts=json.load(open(F+'parts.json'))
 aa=json.load(open(F+'altium_apply.json'))

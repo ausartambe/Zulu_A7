@@ -1,6 +1,6 @@
 """Dangling track ends and orphan vias in the touched nets of the final model (model0 + plan_raw)."""
 import json, math, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 import route_conn as C
 S = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
 M = json.load(open('model_final.json')); P = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'plan2.json'))

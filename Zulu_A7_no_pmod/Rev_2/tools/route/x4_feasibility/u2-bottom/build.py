@@ -6,7 +6,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     import sites as S
 from copper import seg_rect, pt_rect
 import s2b as SB
-T='C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T='D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0,T)
 import route_conn as RC
 M=json.load(open(T+'/route/bodies/base.json'))

@@ -19,7 +19,7 @@ for i in range(119, 135):
                 row += [net, tgt, round(do,2), round(dn,2)]
     print(*row)
 # SDRAM nets U1<->U3 manhattan length
-txt = open(r'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Project Outputs for Zulu_a7_no_pmod/Zulu_a7_no_pmod.NET').read()
+txt = open(r'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/Imported zulu_a7.PrjPcb/Project Outputs for Zulu_a7_no_pmod/Zulu_a7_no_pmod.NET').read()
 d_old, d_new = [], []
 for net in sorted({p['net'] for p in M['pads'] if p['ref']=='U3' and p['net'] and p['net'].startswith('SDRAM')}):
     a = near(M, net, 'U1'); u = near(M, net, 'U3'); b = near(M2, net, 'U1')

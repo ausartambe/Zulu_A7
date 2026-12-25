@@ -1,7 +1,7 @@
 """Build a router model: X4 -> S2B-PH-SM4-TB at the EAST edge (Top), six 0805 caps moved, foreign copper under the new
 pads cut, stubs of removed pads pruned.   python build_model.py caps.json out_model.json"""
 import json, math, sys, copy
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools'
 sys.path.insert(0, T)
 import route_conn as RC
 from scan import fp, tobox, CU, seg_box_gap

@@ -1,9 +1,9 @@
 """python extra.py A|B : via end-layer connectivity, collateral net stats, sensitive-net proximity, U3 body gap exact"""
 import json, sys, math
 from collections import defaultdict
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools')
 import route_conn as C
-S = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'
+S = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/route/series_r/'
 c = sys.argv[1]
 placed = sys.argv[2] if len(sys.argv) > 2 else 'placed_%s.json' % c
 plan = sys.argv[3] if len(sys.argv) > 3 else S + 'r2_south_%s/plan.json' % c

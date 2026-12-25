@@ -25,7 +25,7 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools/route/body_gate/model.json'
+SRC = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools/route/body_gate/model.json'
 M0 = json.load(open(SRC))
 S = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
 DX, DY = 0.50, 0.0

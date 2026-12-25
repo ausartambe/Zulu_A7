@@ -28,7 +28,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import delete, field, join, owner, read_stream, set_field, split, write_stream  # noqa: E402
 from sheet3_u3_layout import fval, net_map, report, set_f, uid  # noqa: E402
 

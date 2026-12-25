@@ -1,6 +1,6 @@
 #!/bin/bash
 tag=$1; shift
-cd "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
+cd "D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
 D=route/jtag2; log=$D/$tag.log; : > $log
 prev=""; i=0
 for n in "$@"; do

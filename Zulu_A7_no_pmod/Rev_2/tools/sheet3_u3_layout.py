@@ -29,7 +29,7 @@ import random
 import string
 import sys
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import delete, field, join, owner, read_stream, set_field, split, write_stream  # noqa: E402
 
 SRC_MD5 = '79d87a7a7f9434b3a4909a7ae96bc86e'

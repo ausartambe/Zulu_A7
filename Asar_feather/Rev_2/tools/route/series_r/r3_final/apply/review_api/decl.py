@@ -1,5 +1,5 @@
 import re, glob, os
-base = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/'
+base = 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_2/tools/'
 def strip(t):
     t = re.sub(r'\{[^}]*\}', ' ', t, flags=re.S)
     t = re.sub(r"'[^']*'", "''", t)

@@ -1,5 +1,5 @@
 import json,math,sys
-sys.path.insert(0,'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0,'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 import route_conn as C, body_check as B
 J = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))).replace(chr(92), '/') + '/'   # tools/route/jtag6/ (was the session scratchpad)
 M=json.load(open(J+'model.json')); D=json.load(open(J+'comps.json'))
