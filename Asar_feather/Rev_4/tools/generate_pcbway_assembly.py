@@ -127,6 +127,12 @@ RELEASE_DATE = "2026-12-16"
 BOARD_WIDTH = 50.80            # Feather outline 2000 x 900 mil, 2.54 mm corner radius
 BOARD_HEIGHT = 22.86
 CORNER_RADIUS = 2.54
+# Rev 4 finishing pass (2026-12-24, docs/finishing_pass.md): six board fiducials, free pads FD1-FD6 (no designator, so in
+# neither the CPL nor the BOM): name -> (side, x mm, y mm from the board's lower-left corner, as in the CPL, mask opening mm).
+# Each is a 1.0 mm round copper dot with no paste. check_fiducials() compares this table with the saved PcbDoc: side, centre,
+# the 1.0 mm round dot without hole, the manual mask expansion (opening - 1.0) / 2 and the paste expansion -0.5 or less (none).
+FIDUCIALS = {"FD1": ("Top", 40.60, 8.30, 2.0), "FD2": ("Top", 16.56, 18.00, 1.6), "FD3": ("Top", 6.82, 9.54, 1.6),
+             "FD4": ("Bottom", 3.15, 6.35, 2.0), "FD5": ("Bottom", 27.94, 3.88, 2.0), "FD6": ("Bottom", 43.18, 19.78, 2.0)}
 FAB_ARCHIVE = f"{RELEASE_PREFIX}_PCBWay_Fabrication_{RELEASE_DATE}_PROVISIONAL.zip"
 FAB_NOTES = f"{RELEASE_PREFIX}_PCBWay_FAB_NOTES.txt"
 ASSEMBLY_ARCHIVE = f"{RELEASE_PREFIX}_PCBWay_Assembly_{RELEASE_DATE}_PROVISIONAL.zip"
@@ -337,6 +343,61 @@ def read_board():
         })
     board_file.close()
     return components, pads
+
+
+def check_fiducials():
+    """The free pads FD1-FD6 of the saved PcbDoc against FIDUCIALS: side, centre (within 0.005 mm), 1.0 mm round copper without
+    hole, manual mask expansion = (opening - 1.0) / 2 (within 0.005 mm) and manual paste expansion of -0.5 mm or less (no paste on
+    a 1.0 mm dot). read_board() skips pads without a part, so this reads Pads6 again. Raises on any difference."""
+    board_file = olefile.OleFileIO(PCB)
+    data = board_file.openstream("Pads6/Data").read()
+    board_file.close()
+    found = {}
+    offset = 0
+    while offset + 5 <= len(data):
+        record_length = struct.unpack("<I", data[offset + 1: offset + 5])[0]
+        if data[offset] != 2:
+            break
+        name = data[offset + 6: offset + 6 + data[offset + 5]].decode("latin-1")
+        offset += 5 + record_length
+        for _ in range(3):
+            offset += 4 + struct.unpack("<I", data[offset: offset + 4])[0]
+        block_length = struct.unpack("<I", data[offset: offset + 4])[0]
+        body = data[offset + 4: offset + 4 + block_length]
+        offset += 4 + block_length
+        offset += 4 + struct.unpack("<I", data[offset: offset + 4])[0]
+        if len(body) < 103 or struct.unpack("<H", body[7:9])[0] != 0xFFFF or not name.startswith("FD"):
+            continue
+        found[name] = (LAYER.get(body[0], str(body[0])), struct.unpack("<i", body[13:17])[0] * U,
+                       struct.unpack("<i", body[17:21])[0] * U, struct.unpack("<i", body[21:25])[0] * U,
+                       struct.unpack("<i", body[25:29])[0] * U, struct.unpack("<i", body[45:49])[0] * U, body[49],
+                       struct.unpack("<i", body[86:90])[0] * U, struct.unpack("<i", body[90:94])[0] * U, (body[101], body[102]))
+    if sorted(found) != sorted(FIDUCIALS):
+        raise ValueError(f"fiducials on the board {sorted(found)} differ from FIDUCIALS {sorted(FIDUCIALS)}")
+    for name, (side, x, y, opening) in FIDUCIALS.items():
+        layer, bx, by, sx, sy, hole, shape, paste, mask, modes = found[name]
+        if layer != side or abs(bx - x) > 0.005 or abs(by - y) > 0.005 or abs(sx - 1.0) > 0.001 or abs(sy - 1.0) > 0.001 \
+                or hole > 1e-6 or shape != 1 or modes != (2, 2) or abs(mask - (opening - 1.0) / 2) > 0.005 or paste > -0.5:
+            raise ValueError(f"{name} on the board ({layer}, {bx:.3f}, {by:.3f}, {sx:.3f} x {sy:.3f}, hole {hole:.3f}, "
+                             f"shape {shape}, mask {mask:.3f}, paste {paste:.3f}, modes {modes}) is not "
+                             f"FIDUCIALS[{name!r}] = {FIDUCIALS[name]}")
+    return found
+
+
+def fiducial_lines():
+    """The assembly-note lines that list the board fiducials (FIDUCIALS, checked against the board by check_fiducials())."""
+    where = {side: ", ".join(f"{n} X {x:.2f} Y {y:.2f}" for n, (s, x, y, _) in FIDUCIALS.items() if s == side)
+             for side in ("Top", "Bottom")}
+    small = [n for n, v in FIDUCIALS.items() if v[3] < 2.0]
+    return [
+        "- The board has three fiducials per side: a round 1.0 mm copper dot, no paste,",
+        f"  in a 2.0 mm mask opening ({' and '.join(small)}: 1.6 mm). They are free pads, so they",
+        "  are in neither the CPL nor the BOM. Millimetres from the board's lower-left corner, as in the CPL:",
+        f"  Top: {where['Top']}.",
+        f"  Bottom (X not mirrored): {where['Bottom']}.",
+        "  Please put global fiducials on the rails as well (top and bottom), placed so",
+        "  that a turned panel does not match.",
+    ]
 
 
 def component_geometry(components, pads):
@@ -1480,9 +1541,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         f"{holes['C']['Bottom']['dia']:.1f} mm in diameter at C and D, beside X3 (all four holes: see CHANGES).",
         "- X2's 28 header holes run along both long edges: no tab residue over them.",
         "- Depanel with a supported router or punch, not by hand-snapping.",
-        "- The board has no fiducials. Please put global fiducials on the rails (top",
-        "  and bottom) and confirm that they suffice for U1, U3 and the 0201s, or",
-        "  propose another alignment method.",
+        *fiducial_lines(),   # Rev 4 finishing pass, 2026-12-24 (before: "The board has no fiducials. ...")
         "",
         "CPL AND ORIENTATION",
         f"{CPL_FILENAME}: Designator, Mid X, Mid Y, Layer (Top/Bottom), Rotation.",
@@ -1548,9 +1607,10 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
             "  tied to a plane (a direct laser via, a filled laser-via chain or a short",
             "  dog-bone to a plane via) while the other has a different plane path or only",
             "  a thin track, so the two ends heat at different rates; the soak evens them",
-            "  out against tombstoning. Most exposed: 0201: C38, C111, C117, C119, C120,",
+            "  out against tombstoning. Most exposed: 0201: C111, C117, C119, C120,",
             "  C121, C122, C133-C138, C155, C157, C158, C159; 0402: C3-C9, C12,",
-            "  C161, R80, R82; 0603: C13, C168."]),
+            "  C161, R80, R82; 0603: C13, C168. Top side: C38 (0201, beside Q1) has",
+            "  its GND pad strapped to a plane via and its supply pad on a short track."]),
         f"- X1 ({parts['X1']['params'].get('MANF')} {mpn['X1']}, micro-USB B receptacle, top side): the",
         "  mouth overhangs the left (USB) board edge by 0.70 mm and the",
         "  flange by 1.30 mm; the maker's PCB-end line is on the board edge. Please",
@@ -2177,6 +2237,7 @@ def main():
         raise ValueError(stale)
     os.makedirs(ASSEMBLY, exist_ok=True)
     board_components, pads = read_board()
+    check_fiducials()   # Rev 4: the fiducial lines of the notes come from FIDUCIALS
     board_refs = set(board_components) - ARTWORK_REFS
     parts = schematic_parts()
     if board_refs != set(parts):

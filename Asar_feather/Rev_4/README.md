@@ -6,6 +6,16 @@ factor: 50.80 x 22.86 mm, 16-pin and 12-pin 0.1 in strips. Altium project:
 `Zulu_Altium_VS_Code` (commit 8df3577) by `tools/make_project.py`. The board keeps the production 6-layer HDI
 stack, via types, rules and net classes.
 
+**Rev 4, 2026-12-24.** Rev 3 with every track redrawn on a 0/45/90-degree grid (`docs/rev4_layout.md`), then a finishing
+pass (`docs/finishing_pass.md`): ground fill and stitching on Top and Bottom, a VCC1V0 core supply area, six more GND
+via columns under U8, teardrops, C38 beside the oscillator Q1 and six fiducials. Board `3e44a511`, DRC 0 violations,
+0 warnings. No PCBWay release yet. Two limits to tell a user, standalone in still air: the FPGA core (VCCINT) keeps
+the worst-case spec up to about 0.8 A (0.7 A warm copper), and at the 1.78 W typical budget the board runs about +50 to
++64 K above ambient (the charger U8 about +68 to +81 K, so charging slows above about 30-40 C ambient). Designs above the
+typical budget need airflow, a host board or a heatsink on U1. The seven schematic sheets were redrawn on 2026-12-25 in one
+house style, 11 x 17 in, drawing only: same netlist, Altium Validate 0 errors (`docs/sheet_redraw.md`,
+`Asar_feather.PrjPcb/asar_feather_schematic.pdf`).
+
 **Rev 3, 2026-12-16.** Rev 2 (board `9f45232b`) with the push-push microSD socket Molex 503398-1892 in place of the Hirose
 DM3D-SF. Board `cb7d230a`, DRC 0 violations, 0 warnings (`docs/x3_molex.md`). The PCBWay packages are built and provisional,
 nothing is ordered (`docs/release_2026-12-16.md`). Everything below with an earlier date was copied from Rev 2: files it names

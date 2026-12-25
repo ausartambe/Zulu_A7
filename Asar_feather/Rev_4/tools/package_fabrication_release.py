@@ -1447,7 +1447,7 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     # for approval. The outline has %.2f mm corner radii, so the boards must be routed out (tabs/mouse bites), not V-cut
     # through the corners. The micro-USB ..."
     para("Please propose a panel for approval, with global fiducials on the rails, top and "
-         "bottom: routed outline only, no V-cut on any "
+         "bottom (each board also carries three fiducials per side, listed in the assembly notes): routed outline only, no V-cut on any "
          "edge (the outline has %.2f mm corner radii, and copper and parts sit close "
          "to every edge). Tabs (mouse bites) only in the corner windows: bottom edge "
          "(y = 0) x 2.6-5.2 and 45.6-48.2 mm; top edge (y = %.2f) x 2.6-5.2 and "
