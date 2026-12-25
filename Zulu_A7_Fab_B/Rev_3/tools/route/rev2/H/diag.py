@@ -1,7 +1,7 @@
 """diag.py <tag> NET[,NET]: copper of NET present in the router view (base - rip + plus) but gone from board_<tag>"""
 import json, sys
-H = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev2/H/'
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
+H = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev2/H/'
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
 import compose_plan as CP
 tag = sys.argv[1]; nets = set(sys.argv[2].split(','))
 base = json.load(open(H + '../prep/base_moved.json'))

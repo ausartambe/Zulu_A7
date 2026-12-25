@@ -7,7 +7,7 @@ import math
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools')
 import route_conn as C  # noqa: E402
 import prune_stubs as PS  # noqa: E402
 

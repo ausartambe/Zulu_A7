@@ -5,7 +5,7 @@ track tying it to its anchor (or the pad it sits in) are replaced by a through v
 straight track from the anchor on the same layer. Legal = clearance to all other-net copper on all six layers,
 hole-to-hole 0.24, no overlap with any SMD pad on Top/Bottom, board edge. route_check is the final judge."""
 import json, math, sys
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
 sys.path.insert(0, T)
 import route_conn as C, router as R
 STACK = R.STACK

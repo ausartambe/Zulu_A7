@@ -1,6 +1,6 @@
 """xgeo.py: exact checks for hand-placed X3 copper (geo.problems with EDGE 0.40 + X3 KO pads + through-via-in-SMD-pad)"""
 import json, math, sys
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 PREP = TOOLS + '/route/x3_3m/prep'
 sys.path.insert(0, TOOLS + '/route/sync/prep/scripts')
 import geo  # noqa: E402  (SDRAM-D0..15 patched)

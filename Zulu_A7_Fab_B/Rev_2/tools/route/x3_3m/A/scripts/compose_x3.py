@@ -8,7 +8,7 @@ import json
 import os
 import sys
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
 SYNCA = TOOLS + '/route/sync/A'
 PREP = TOOLS + '/route/x3_3m/prep'
 sys.path.insert(0, TOOLS)
@@ -17,7 +17,7 @@ import compose_plan as CP  # noqa: E402
 import route_conn as C  # noqa: E402
 import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location(
-    'prune_stubs_src', 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/prune_stubs.py')
+    'prune_stubs_src', 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools/prune_stubs.py')
 PS = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PS)
 import leafprune as LP  # noqa: E402

@@ -11,7 +11,7 @@ import json
 import os
 import sys
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
 sys.path.insert(0, TOOLS)
 import compose_plan as CP  # noqa: E402
 import prune_stubs as PS  # noqa: E402

@@ -39,7 +39,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.dont_write_bytecode = True
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 CURRENT = TOOLS + '/route/rev3/fix2/model_saved_eco.json'
 CURRENT_MD5 = '4fbc32e511e9fcb16f60b62488991d9f'
 PCB = TOOLS + '/../Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc'

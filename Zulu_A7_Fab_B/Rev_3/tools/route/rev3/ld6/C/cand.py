@@ -5,7 +5,7 @@ CURRENT model with the old LD6 / R136 copper removed; mask openings: LD6 1:1, ot
 """
 import json, math, os, sys
 sys.dont_write_bytecode = True
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 sys.path.insert(0, T); sys.path.insert(0, T + '/route/rev2/judge'); sys.path.insert(0, T + '/route/rev3/ld6/harness')
 sys.path.insert(0, T + '/route/rev3/silk')
 import ld6lib as L

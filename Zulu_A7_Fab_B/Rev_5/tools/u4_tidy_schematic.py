@@ -17,7 +17,7 @@ import hashlib
 import os
 import sys
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')   # schdoc.py, sheet3_u3_layout.py
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')   # schdoc.py, sheet3_u3_layout.py
 from schdoc import field, join, owner, read_stream, set_field, split, subtree, write_stream  # noqa: E402
 from sheet3_u3_layout import drop_key, fval, move_part, net_map, num, report, set_f  # noqa: E402
 

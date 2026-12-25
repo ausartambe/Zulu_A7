@@ -21,7 +21,7 @@ python $S/rx.py --model m2.json --nets "$NETS" --widths widths.json --out r2.jso
 python $S/compose_x3.py plan_v2.json manual_x3.json r2.json --rip xrip_x3.json
 python - <<'PY'
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
 import compose_plan as CP
 P = json.load(open('plan_v2.json')); R2 = json.load(open('r2.json'))
 rk = {CP.tkey({k: t[k] for k in ('net', 'layer', 'w', 'x1', 'y1', 'x2', 'y2')}) for t in R2['tracks']}

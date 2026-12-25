@@ -1,8 +1,8 @@
 import json, sys, math
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/judge')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/judge')
 import route_conn as C, judge as J
-PREP = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/x3_3m/prep'
+PREP = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/x3_3m/prep'
 R = json.load(open(sys.argv[1] + '/result.json'))
 B = json.load(open(PREP + '/base_cur.json'))
 KO = json.load(open(PREP + '/keepouts.json'))

@@ -3,9 +3,9 @@
 #   sh scripts/run_all.sh            (models are reused when present; delete models/ to re-import the PcbDocs)
 # Never more than 2 python processes at once (~2 GB each).
 set -e
-P="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/prep"
-TT="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
-ST="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
+P="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/sync/prep"
+TT="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
+ST="D:/Documents/Electronics/Zulu_A7/Zulu_A7_no_pmod/Rev_2/tools"
 SB="C:/Users/tambe/AppData/Local/Temp/claude/4f46ee6af972add9/cb02897e-21a5-48d4-9f87-57145adc4da2/scratchpad/sync/board/pcb"
 KP="C:/Program Files/KiCad/10.0/bin/python.exe"
 cd "$P"

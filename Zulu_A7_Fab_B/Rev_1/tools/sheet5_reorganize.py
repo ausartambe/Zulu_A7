@@ -39,13 +39,13 @@ import shutil
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Asar_feather/Rev_1/tools')
 from schdoc import delete, field, join, owner, read_stream, set_field, split, write_stream  # noqa: E402
 from sheet3_u3_layout import fval, net_map, report, set_f, uid  # noqa: E402
 
 SRC_STREAM_MD5 = 'e5cdcb91fb8627f5cbde01ed9580d7f2'   # FileHeader stream of Fab B Rev_1 = Rev_2 zulu_a7_5.SchDoc
 PKG = 'C:/AMDDesignTools/2026.1/data/parts/xilinx/artix7/public/ibis/pkg/xc7a35t_cpg236.pkg'
-XDC = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/vivado/zulu_a7_pins.xdc'   # the Zulu A7 pin file, Pmod JA included
+XDC = 'D:/Documents/Electronics/Zulu_A7/vivado/zulu_a7_pins.xdc'   # the Zulu A7 pin file, Pmod JA included
 XDC_PORTS = 101
 H = {'A': 290, 'B': 780}                 # pin hot-end x of each column
 TOP = 1270

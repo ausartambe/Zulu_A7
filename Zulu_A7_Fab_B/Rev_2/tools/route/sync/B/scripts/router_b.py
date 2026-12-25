@@ -35,7 +35,7 @@ from scipy import ndimage
 
 # Fab B Rev 2 sync, strategy B (2026-11-20): SOURCE (Zulu_A7_no_pmod Rev_2) router.py run from TARGET's tools: its
 # SDRAM set holds SDRAM-D0..15, routed through vias never land in an SMD pad, router vias block by hole-to-hole.
-HERE = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
+HERE = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools'
 sys.path.insert(0, HERE)
 import route_conn as C  # noqa: E402
 

@@ -23,7 +23,7 @@ import sys
 
 sys.dont_write_bytecode = True
 
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 REV3 = TOOLS + '/route/rev3'
 LD6DIR = REV3 + '/ld6'
 CURRENT = REV3 + '/fix2/model_saved_eco.json'

@@ -25,7 +25,7 @@ import sys
 sys.dont_write_bytecode = True
 os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 HERE = os.path.dirname(os.path.abspath(__file__))
-REV3 = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3'
+REV3 = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3'
 TOOLS = REV3 + '/tools'
 sys.path.insert(0, TOOLS + '/route/rev3/ld6/harness')
 sys.path.insert(0, TOOLS)

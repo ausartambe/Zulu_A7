@@ -3,7 +3,7 @@ Removes the old LD6/R136 copper (ld6lib OLD_*), paints a USB-pair keep-out on L2
 the pair), and A*-routes <net> from its existing island(s) to the destination pad with the board's via types."""
 import json, sys, os, math, argparse
 sys.dont_write_bytecode = True
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools'
 sys.path.insert(0, TOOLS)
 sys.path.insert(0, TOOLS + '/route/rev3/ld6/harness')
 import numpy as np

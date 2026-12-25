@@ -33,7 +33,7 @@ Begin
         C := It.NextPCBObject;
     End;
     Brd.BoardIterator_Destroy(It);
-    L.SaveToFile('C:\Users\tambe\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\tools\connections.txt');
+    L.SaveToFile('D:\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\Rev_6\tools\connections.txt');
     L.Free;
     ShowMessage(IntToStr(n) + ' connection lines written to tools\connections.txt');
 End;

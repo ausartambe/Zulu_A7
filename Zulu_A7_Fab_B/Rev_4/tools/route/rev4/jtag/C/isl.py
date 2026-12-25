@@ -1,5 +1,5 @@
 import sys, json, math
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools')
 import route_conn as RC
 M = json.load(open(sys.argv[1]))
 nets = sys.argv[2].split(',')

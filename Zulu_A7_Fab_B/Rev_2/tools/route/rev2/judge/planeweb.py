@@ -7,7 +7,7 @@ from scipy import ndimage
 sys.path.insert(0, '.')
 import judge as J
 G = 0.02
-T = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/'
+T = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/route/rev2/'
 
 
 def run(M, tag):

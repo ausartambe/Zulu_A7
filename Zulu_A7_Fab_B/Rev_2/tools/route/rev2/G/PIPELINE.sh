@@ -1,7 +1,7 @@
 #!/bin/sh
 # Strategy G (hard nets first) -- how final_G2.json was built, run from tools/ (one python process at a time except
 # where noted). Inputs: prep/base_moved.json, prep/rip.json (regenerated 2026-11-11 with the four Bottom moves).
-cd "C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
+cd "D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools"
 G=route/rev2/G; P=route/rev2/prep
 # 1. minimal rip (only copper that clashes with a moved land, all USB copper; moved nets' old copper kept)
 python $G/rip_g.py $P/base_moved.json $P/rip.json $G/rip_min.json

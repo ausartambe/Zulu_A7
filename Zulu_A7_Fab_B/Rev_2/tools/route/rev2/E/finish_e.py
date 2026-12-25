@@ -19,8 +19,8 @@ import elib as E  # noqa: E402
 import compose_plan as CP  # noqa: E402
 import prune_stubs as PS  # noqa: E402
 
-PCBDOC = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc'
-WIDTHCHECK = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/widthcheck.py'
+PCBDOC = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc'
+WIDTHCHECK = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools/widthcheck.py'
 BASE = os.path.join(E.PREP, 'base_moved.json')
 
 

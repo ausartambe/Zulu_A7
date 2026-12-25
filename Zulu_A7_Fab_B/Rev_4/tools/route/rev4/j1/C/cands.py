@@ -19,7 +19,7 @@ import math
 import sys
 
 sys.dont_write_bytecode = True
-ROOT = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4'
+ROOT = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4'
 sys.path.insert(0, ROOT + '/tools/route/rev4/jtag/harness')
 sys.path.insert(0, ROOT + '/tools')
 sys.path.insert(0, ROOT + '/tools/route/rev4/j1/harness')

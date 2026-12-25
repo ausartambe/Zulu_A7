@@ -11,7 +11,7 @@
 #   5. compose_b.py            ONE plan vs TARGET's copper, dead stubs pruned (TARGET prune_stubs)
 #   6. gates.sh                every gate -> gates_B/
 set -e
-B="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/sync/B"
+B="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/sync/B"
 cd "$B"
 python scripts/build_b.py --rip nets --mode stubs > log_build_nets_stubs.txt 2>&1
 python scripts/make_seeds.py transplant_b_nets_stubs.json after_b_nets_stubs.json \

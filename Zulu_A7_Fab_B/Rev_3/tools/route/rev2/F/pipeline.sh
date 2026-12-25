@@ -5,8 +5,8 @@ set -e
 TAG=$1; shift
 BASE=../prep/base_moved.json
 TOOLS=../../..
-PCB="C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc"
-WC=C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/widthcheck.py
+PCB="D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc"
+WC=D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/widthcheck.py
 python flatten.py $BASE s/${TAG}_rip.json s/${TAG}_route.json "$@"
 python ../B/augment.py $BASE s/${TAG}_rip.json s/${TAG}_route.json s/${TAG}_route_aug.json | head -3
 python $TOOLS/compose_plan.py $BASE s/${TAG}_rip.json s/${TAG}_route_aug.json s/${TAG}_plan.json

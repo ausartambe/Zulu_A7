@@ -9,7 +9,7 @@ import sys
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOOLS = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools'
+TOOLS = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools'
 JTAG_HARNESS = TOOLS + '/route/rev4/jtag/harness'
 for p in (TOOLS, JTAG_HARNESS):
     if p not in sys.path:

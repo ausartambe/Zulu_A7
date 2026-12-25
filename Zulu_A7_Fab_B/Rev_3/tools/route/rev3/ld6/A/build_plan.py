@@ -10,7 +10,7 @@ import json
 import sys
 
 sys.dont_write_bytecode = True
-CUR = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev3/fix2/model_saved_eco.json'
+CUR = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev3/fix2/model_saved_eco.json'
 STACK = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
 
 

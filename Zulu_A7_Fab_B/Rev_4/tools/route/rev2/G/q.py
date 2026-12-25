@@ -1,6 +1,6 @@
 """q.py <board.json> <plan.json|-> <layer> x0 x1 y0 y1 : copper on a layer inside a box (board with plan applied)"""
 import json, sys
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_2/tools')
 import compose_plan as CP
 B = json.load(open(sys.argv[1]))
 P = json.load(open(sys.argv[2])) if sys.argv[2] != '-' else {'tracks': [], 'vias': []}

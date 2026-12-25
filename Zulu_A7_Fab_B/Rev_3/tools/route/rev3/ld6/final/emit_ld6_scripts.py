@@ -39,7 +39,7 @@ STAMP = '2026-12-10'
 MD5 = {'final_plan.json': '39a5951b6a7e2bc8abbeceff0bbd8428', 'spots.json': '4177eec3feecb312782312523cd390d7',
        'base_moved.json': 'f86cc90edd899aaf90c8a292ab406a17', 'placement.json': 'd931932e22cc7fa5420231a9a9b8c7b7',
        'spec.json': '581030624c52d5368d5eb3b6571fe005'}
-CONN_SRC_MD5 = 'ba13452d32ab83827549bc72020f1062'      # tools/FabB3_Fix1Conn.pas, ran on this board 2026-12-10 04:46
+CONN_SRC_MD5 = '9650f88ad77b9b5aecab215dca079f42'      # tools/FabB3_Fix1Conn.pas, ran on this board 2026-12-10 04:46
 BS = chr(92)
 LOG = 'C:' + BS.join(['', 'Users', 'tambe', 'Documents', 'Electronics', 'Zulu_A7', 'Zulu_A7_Fab_B', 'Rev_3', 'tools',
                       'route', 'rev3', 'ld6', 'final', 'connections_after_ld6.txt'])

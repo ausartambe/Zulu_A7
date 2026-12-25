@@ -32,7 +32,7 @@ import sys
 import olefile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4'
+ROOT = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4'
 TOOLS = ROOT + '/tools'
 PCB = ROOT + '/Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc'                 # e7c1957d, the Rev 2 release copied
 PCB_RELEASED = PCB

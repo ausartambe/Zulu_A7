@@ -3,7 +3,7 @@ removals are copied verbatim from C/place/base_moved.json (board orientation); e
 (router outputs / hand edits: keys tracks, vias, remove, remove_vias)."""
 import json, sys, math
 sys.dont_write_bytecode = True
-BM = 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/jtag/C/place/base_moved.json'
+BM = 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_4/tools/route/rev4/jtag/C/place/base_moved.json'
 B = json.load(open(BM))
 STACK = ['Top Layer', 'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3', 'Bottom Layer']
 BOT, L4 = 'Bottom Layer', 'L4-SIG'

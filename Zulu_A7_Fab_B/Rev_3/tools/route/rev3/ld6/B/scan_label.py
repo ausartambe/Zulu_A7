@@ -12,7 +12,7 @@ import json
 import sys
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, 'C:/Users/tambe/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev3/ld6/harness')
+sys.path.insert(0, 'D:/Documents/Electronics/Zulu_A7/Zulu_A7_Fab_B/Rev_3/tools/route/rev3/ld6/harness')
 import ld6lib as L  # noqa: E402
 import silk_ld6 as SK  # noqa: E402
 
