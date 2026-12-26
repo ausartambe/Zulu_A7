@@ -20,7 +20,9 @@ fab_facts.json and docs/finishing_pass.md (112 through, 307 buried, 1334 laser;
 mark_microvias.py --verify 1334). The same day the release review's DFM-1/DFM-5 neck-down
 (tools/route/neck/, AsarR4X_Neck3.pas: of 54 tracks, 47 narrowed in place and 7 shortened
 with a 0.20-0.40 mm neck track added at the pad; no pad, via or part touched) gave board
-97dc5fc4; its hashes replaced 3e44a511's, and its drill export matched the table unchanged. Set them to None
+97dc5fc4; its hashes replaced 3e44a511's, and its drill export matched the table unchanged. The same evening the
+layout review's silkscreen fixes (tools/route/silk_fix/, AsarR4X_Silk2.pas; check_silk.py proves that only the top
+silkscreen changed) gave board 4a2e0821, whose hashes replaced 97dc5fc4's; its drill files are byte-identical. Set them to None
 for a new board: the script then stops before it writes anything and prints the
 measured values. DRC_BEFORE_SAVE stays None unless the release DRC ran just before
 the final save.
@@ -73,12 +75,21 @@ DRC = os.path.join(OUTPUTS, "Design Rule Check - asar_feather.drc")
 RELEASE_PREFIX = "Asar_Feather_Rev4"     # as in generate_pcbway_assembly.py
 DEFAULT_NOTE = os.path.join(FABRICATION, RELEASE_PREFIX + "_PCBWay_FAB_NOTES.txt")
 DEFAULT_CSV = os.path.join(FABRICATION, RELEASE_PREFIX + "_VIA_IN_PAD.csv")
-# Saved 2026-12-24 21:16:09 (docs/finishing_pass.md). None makes check_pins() print the measured values. Rev 2's history of pins
+# Saved 2026-12-25 19:58:40 after the silkscreen fixes (tools/route/silk_fix/, check_silk.py proves only the planned
+# silk changed against the 97dc5fc4 board). None makes check_pins() print the measured values. Rev 2's history of pins
 # is in its own script. The SHA-256 is printed in the notes.
-EXPECTED_PCB_SHA256 = "3C757A56B30924FD6C8AAAB8E02127D9826244FFA351B6C0A1F653972DE83AB9"
-EXPECTED_PCB_MD5 = "97dc5fc4ebc8fcb6ad15c4e5535a7ef7"
+EXPECTED_PCB_SHA256 = "D41224DDE7EA03120B79E529799B47A687DC59A7F23FD9BF8D90E15C81B10585"
+EXPECTED_PCB_MD5 = "4a2e0821eefa297eb6b26e59b00cb664"
 REVISION = "Asar A7 Feather Rev 4"
 SILK_REVISION, OLD_SILK_REVISION = "REV4", "REV3"   # Top Overlay mark beside U2's pin-1 corner
+# 2026-12-25 silkscreen fixes (layout review S7): the header labels lose their "D", each re-centred on its pin, and SCL
+# moves west into the room freed beside "5"
+SILK_RELABEL = {"D13": "13", "D12": "12", "D11": "11", "D10": "10", "D9": "9", "D6": "6", "D5": "5", "D4": "4"}
+# header pin X (mm) under each relabelled text and SCL, and SCL's ink-centre offset west of its pin (fix check F4: the
+# gate measures the printed ink centre of each label against its pin, to 0.01 mm)
+SILK_PIN_X = {"13": 24.13, "12": 26.67, "11": 29.21, "10": 31.75, "9": 34.29, "6": 36.83, "5": 39.37, "4": 44.45,
+              "SCL": 41.91}
+SCL_INK_WEST = 0.25
 RELEASE_DATE = "2026-12-25"   # the day the packages are built; the same date in generate_pcbway_assembly.py
 # None: the DRC report must be newer than the PcbDoc. Only if the release DRC ran on the reopened board just before
 # Altium's final save (as on Rev 2): that run's ("M/D/YYYY", "h:mm:ss AM") from the report, at most DRC_BEFORE_SAVE_S
@@ -862,6 +873,25 @@ def free_texts(path):
     return found
 
 
+def legend_minimum(path):
+    """(text height, text stroke, line width) minimums in mm of the printed silkscreen (shown texts, overlay tracks
+    and arcs on both overlays), read with the picture tools' overlay() (2026-12-25 layout review S16)."""
+    sys.path.insert(0, os.path.join(HERE, "route", "finish", "picture"))
+    import sk
+    texts, lines = sk.overlay(path)
+    shown = [t for t in texts if t["shown"]]
+    strokes = [q["w"] for q in lines if q["kind"] == "line"]
+    if not shown or not strokes:
+        raise ValueError("no printed silkscreen texts or lines found")
+    # the arcs (pin-1 dots) carry no width in overlay(): every round aperture of both silkscreen Gerbers counts too
+    for ext in ("GTO", "GBO"):
+        strokes += [float(a) for a in re.findall(r"%ADD\d+C,([\d.]+)\*%", open(out(BASE + "." + ext)).read())]
+    lg = (min(t["h"] for t in shown), min(t["w"] for t in shown), min(strokes))
+    if lg[0] < 0.799 or lg[1] < 0.149 or lg[2] < 0.149:
+        raise ValueError("legend below PCBWay's 0.8 / 0.15 mm minimum: %s" % (lg,))
+    return lg
+
+
 def stack_sites(msd):
     """Sites by number of stacked drills, two or more (fab_facts max_stack_depth_sites; str or int keys)."""
     return {str(k): v for k, v in sorted(msd.items(), key=lambda kv: int(kv[0])) if int(k) >= 2}
@@ -1128,16 +1158,43 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     if fill_edge < 0.39 or fill_window < 0.99 or fill_npth < 2.49:
         raise ValueError("outer GND fill: %.3f mm from the edge, %.3f mm in a tab window, %.3f mm from a non-plated "
                          "hole centre; the notes promise 0.40 / 1.00 / 2.50 (%s)" % (fill_edge, fill_window, fill_npth, fill))
-    # Rev 4: the free silkscreen texts are Rev 3's except the revision mark and "A7", which moved east for FD1
+    # Rev 4: the free silkscreen texts are Rev 3's except the revision mark, "A7" (moved east for FD1), the header
+    # labels that lost their "D" (each re-centred on its pin: east, same row) and SCL (west, same row)
     t3, t4 = free_texts(REV3_PCB), free_texts(PCB)
     gone, new = sorted((t3 - t4).elements()), sorted((t4 - t3).elements())
-    if [g[1] for g in gone] != sorted([OLD_SILK_REVISION, "A7"]) or [n[1] for n in new] != sorted([SILK_REVISION, "A7"]):
-        raise ValueError("free silk texts against Rev 3: gone %s, new %s; entry (5) says REV3 -> REV4 and A7 moved"
-                         % (gone, new))
-    a7_was, a7_now = [g for g in gone if g[1] == "A7"][0], [n for n in new if n[1] == "A7"][0]
-    a7_shift = a7_now[2] - a7_was[2]
-    if a7_now[0] != a7_was[0] or abs(a7_now[3] - a7_was[3]) > 0.001 or not 0.1 < a7_shift < 2.0:
-        raise ValueError("A7 moved from %s to %s; entry (5) says east on the same layer" % (a7_was, a7_now))
+    if sorted(g[1] for g in gone) != sorted([OLD_SILK_REVISION, "A7", "SCL"] + list(SILK_RELABEL)) or \
+            sorted(n[1] for n in new) != sorted([SILK_REVISION, "A7", "SCL"] + list(SILK_RELABEL.values())):
+        raise ValueError("free silk texts against Rev 3: gone %s, new %s; entry (5) says REV3 -> REV4, A7 and SCL moved "
+                         "and %s renamed" % (gone, new, ", ".join("%s -> %s" % kv for kv in SILK_RELABEL.items())))
+    moved = {}
+    for old_txt, new_txt in [("A7", "A7"), ("SCL", "SCL")] + list(SILK_RELABEL.items()):
+        was, now = [g for g in gone if g[1] == old_txt][0], [n for n in new if n[1] == new_txt][0]
+        moved[old_txt] = now[2] - was[2]
+        if now[0] != was[0] or abs(now[3] - was[3]) > 0.001:
+            raise ValueError("%s -> %s left its layer or row (%s -> %s); entry (5) says same row" % (old_txt, new_txt, was, now))
+    a7_shift, scl_shift = moved["A7"], -moved["SCL"]
+    # the rest of entry (5): U1's designator hidden, X5's stub gone (the 0.15 mm dot line: legend_minimum())
+    sys.path.insert(0, os.path.join(HERE, "route", "finish", "picture"))
+    sys.path.insert(0, os.path.join(HERE, "route", "silk_fix"))
+    import sk
+    import plan_silk   # the stroke-font model that matched the released GTO ink to 0.0006 mm
+    s_texts, s_lines = sk.overlay(PCB)
+    for label, pin_x in SILK_PIN_X.items():
+        t = [q for q in s_texts if q["text"] == label and q["ref"] is None and q["layer"] == "Top Overlay" and q["shown"]]
+        if len(t) != 1 or t[0]["rot"] != 0 or t[0]["mirror"]:
+            raise ValueError("expected one upright free Top Overlay text %r, found %d" % (label, len(t)))
+        ink = plan_silk.box(plan_silk.strokes(label, t[0]["x"], t[0]["y"], t[0]["h"], t[0]["w"]))
+        want = pin_x - (SCL_INK_WEST if label == "SCL" else 0.0)
+        if abs((ink[0] + ink[2]) / 2 - want) > 0.01:
+            raise ValueError("the ink of %r is centred at %.3f mm, entry (5) says %.3f (its pin%s)"
+                             % (label, (ink[0] + ink[2]) / 2, want, " - 0.25" if label == "SCL" else ""))
+    if [t for t in s_texts if t["ref"] == "U1" and t["shown"]] or \
+            [q for q in s_lines if q["ref"] == "X5" and q["kind"] == "line" and abs(q["x1"] - 45.37) < 0.01
+             and abs(q["x2"] - 45.37) < 0.01 and min(q["y1"], q["y2"]) > 7.0 and max(q["y1"], q["y2"]) < 7.6]:
+        raise ValueError("U1's designator is printed or X5's outline stub at x 45.37 is back; entry (5) says both are gone")
+    if not 0.1 < a7_shift < 2.0 or not 0.1 < scl_shift < 0.5 or not all(0.2 < moved[k] < 0.6 for k in SILK_RELABEL):
+        raise ValueError("A7 / SCL / relabel shifts %s do not match entry (5): A7 east, SCL west, labels east "
+                         "by half a D" % moved)
     # PANEL: the parts beside the left and right edges. 2026-12-06: the whole right short edge stays free of tabs
     # (owner decision 2026-12-04): X3's card opening and the side it faces come from the mating gate, the X3 contact
     # tails, X5 and C11 from their pads.
@@ -1310,8 +1367,14 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
          % (np_min, release_body_gate.hardware_text(mount_holes)), "  ")
     words = lambda keys: ", ".join(FILE_WORDS[k] for k in keys)  # noqa: E731
     para("(5) The top silkscreen revision mark is now \"%s\", and the free top text "
-         "\"A7\" moved %.2f mm east to make room for FD1; the bottom silkscreen is "
-         "unchanged." % (SILK_REVISION, a7_shift), "  ")
+         "\"A7\" moved %.2f mm east to make room for FD1. The header pin labels lost "
+         "their \"D\" (%s on the 12-pin row, %s on the 16-pin row), each centred on its pin, and "
+         "\"SCL\" moved %.2f mm west to open the gap to \"SDA\". U1's designator is no "
+         "longer printed, the LD1 and LD2 polarity dots are redrawn with a 0.15 mm line (same "
+         "0.25 mm outside diameter), and a 0.4 mm stub of X5's outline is gone. The bottom "
+         "silkscreen is unchanged."
+         % (SILK_REVISION, a7_shift, ", ".join(v for k, v in SILK_RELABEL.items() if k != "D4"),
+            SILK_RELABEL["D4"], scl_shift), "  ")
     para("Files whose image differs from the Rev 3 package: %s, and the drill report (DRR). "
          "Same image: %s; the layer map (LDP) is identical."
          % (words(changed), words(same)))
@@ -1573,6 +1636,10 @@ def build_notes(F, drc, sha, pcb_md5, csv_name, mating, mount_holes, changed, sa
     P("Material: Shengyi S1000-2M, Tg 180")
     P("Surface finish: ENIG")
     P("Solder mask: green;  Silkscreen: white")
+    lg = legend_minimum(PCB)
+    P("Legend: smallest text %.2f mm high with a %.2f mm stroke, smallest line %.2f mm; please"
+      % lg)
+    P("  print it as drawn (no rescaling) and clip it only where it would land on exposed copper")
     P("Layer order (PcbDoc layer names):")
     use = ["signal/components", "GND plane polygon", "signal", "signal",
            "VCC3V3 plane polygon" + (" + %d short tracks" % l5_tracks if l5_tracks else ""), "signal/components"]

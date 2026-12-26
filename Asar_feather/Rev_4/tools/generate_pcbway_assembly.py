@@ -1281,6 +1281,87 @@ def x3_card_note(geometry):
 LED_CATHODE_PADS = {"EVERLIGHT-19-337": ("2", "4", "6")}
 
 
+# 2026-12-25 layout review (stencil): L1's switch-node pads face U8's pins 9-14 across about 0.20 mm. Every U8 pad
+# within 0.30 mm of an L1 pad, as (L1 pad, U8 pad, U8 pad net or "same" for L1's own net); l1_u8_paste() refuses any
+# other set. Pins 10 and 13 (GND) and 11 (VU) are the ones a bridge would short to a switch node.
+L1_U8_NEIGHBOURS = {("1", "9", "same"), ("1", "10", "GND"), ("1", "11", "VU"), ("2", "13", "GND"), ("2", "14", "same")}
+
+
+def l1_u8_paste(geometry):
+    """Measured facts of the L1 paste bullet (fix check F4 of 2026-12-25: the paste and mask figures were literals):
+    {"gap": smallest L1-to-U8 copper gap, "web": smallest bottom-mask web between them, "paste_1to1": True if L1's and
+    the facing U8 pins' GBP apertures equal their copper, "edge_y": the Y of L1's pad edge facing U8, "u8_y": the Y of
+    the facing U8 pin ends}. Read from the board (nets via fab_facts) and from the GBS / GBP beside the PcbDoc (refused
+    if older than it). Refused unless the neighbours are exactly L1_U8_NEIGHBOURS."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "route", "neck"))
+    import neck_wet
+    import wet_gerber
+    nets = {(q["ref"], str(q["pad"])): q["net"] for q in neck_wet.NP.ff.read_board(PCB)["pads"] if q["ref"] in ("U8", "L1")}
+    box = lambda q: (q["x"] - q["sx"] / 2, q["y"] - q["sy"] / 2, q["x"] + q["sx"] / 2, q["y"] + q["sy"] / 2)  # noqa: E731
+    gap = lambda a, b: math.hypot(max(b[0] - a[2], a[0] - b[2], 0), max(b[1] - a[3], a[1] - b[3], 0))  # noqa: E731
+    l1 = {q["pad"]: q for q in geometry["L1"]["pads"]}
+    u8 = {q["pad"]: q for q in geometry["U8"]["pads"]}
+    found, gaps = set(), []
+    for lp, lq in l1.items():
+        for up, uq in u8.items():
+            g = gap(box(lq), box(uq))
+            if g < 0.30:
+                net = nets[("U8", up)]
+                found.add((lp, up, "same" if net == nets[("L1", lp)] else net))
+                gaps.append(g)
+    if found != L1_U8_NEIGHBOURS or not all(nets[("L1", k)].startswith("PWR_SW") for k in ("1", "2")):
+        raise ValueError(f"L1-U8 neighbours {sorted(found)} differ from L1_U8_NEIGHBOURS: rewrite the L1 paste note")
+    gerbers = os.path.join(os.path.dirname(PCB), "Project Outputs for asar_feather")
+    opened = {}
+    for ext in ("GBS", "GBP"):
+        g = os.path.join(gerbers, "asar_feather." + ext)
+        if not os.path.isfile(g) or os.path.getmtime(g) < os.path.getmtime(PCB):
+            raise ValueError(f"{g} is missing or older than the PcbDoc: export the Gerbers after the last save")
+        prims = wet_gerber.parse(g)
+        # fix check A4: the web and the 1:1 test see only the pad flashes, so nothing else may touch the L1 / U8 area
+        win = (min(box(q)[0] for q in list(l1.values()) + list(u8.values())) - 0.3,
+               min(box(q)[1] for q in list(l1.values()) + list(u8.values())) - 0.3,
+               max(box(q)[2] for q in list(l1.values()) + list(u8.values())) + 0.3,
+               max(box(q)[3] for q in list(l1.values()) + list(u8.values())) + 0.3)
+        for f in prims:
+            b = wet_gerber.bbox(f)
+            if b[2] < win[0] or b[0] > win[2] or b[3] < win[1] or b[1] > win[3]:
+                continue
+            if f[0] != "flash" or not f[1]:
+                raise ValueError(f"{ext}: a {'clear ' if not f[1] else ''}{f[0]} near L1 / U8; the L1 paste note "
+                                 "measures pad flashes only: rewrite it")
+        opened[ext] = [f for f in prims if f[0] == "flash"]
+    def flash_box(ext, q):
+        hit = [f for f in opened[ext] if abs(f[3] - q["x"]) < 0.005 and abs(f[4] - q["y"]) < 0.005]
+        if len(hit) != 1 or hit[0][2][0] not in ("R", "C", "O"):
+            raise ValueError(f"{ext}: no single plain flash at {q['x']:.3f} / {q['y']:.3f}")
+        par = hit[0][2][1]
+        w, h = (par[0], par[1]) if len(par) > 1 else (par[0], par[0])
+        return (q["x"] - w / 2, q["y"] - h / 2, q["x"] + w / 2, q["y"] + h / 2)
+    facing = sorted({up for _, up, _ in found}, key=int)
+    webs = [gap(flash_box("GBS", l1[lp]), flash_box("GBS", u8[up])) for lp, up, _ in found]
+    one_to_one = all(max(abs(a - b) for a, b in zip(flash_box("GBP", q), box(q))) < 0.002
+                     for q in [l1["1"], l1["2"]] + [u8[k] for k in facing])
+    if not one_to_one:
+        raise ValueError("L1's or U8's paste apertures are no longer 1:1 with copper: rewrite the L1 paste note "
+                         "(a pull-back would come on top of the board's own reduction)")
+    edge_y = {round(box(l1[k])[1], 3) for k in ("1", "2")}
+    u8_y = {round(box(u8[k])[3], 3) for k in facing}
+    if len(edge_y) != 1 or len(u8_y) != 1 or not edge_y.pop() > u8_y.pop():
+        raise ValueError("L1 no longer sits north of U8's pins 9-14 with one facing edge: rewrite the L1 paste note")
+    pin11 = min(gap(box(lq), box(u8["11"])) for lq in l1.values())
+    runs, run = [], [facing[0]]
+    for k in facing[1:]:
+        if int(k) == int(run[-1]) + 1:
+            run.append(k)
+        else:
+            runs.append(run); run = [k]
+    runs.append(run)
+    pins = " and ".join(r[0] if len(r) == 1 else f"{r[0]}-{r[-1]}" for r in runs)
+    return {"gap": min(gaps), "web": min(webs), "paste_1to1": one_to_one, "facing": facing, "pins": pins,
+            "pin11": pin11, "edge_y": box(l1["1"])[1], "u8_y": box(u8[facing[0]])[3]}
+
+
 def pin_one_parts(fitted):
     return [ref for ref in sorted(fitted, key=bom_audit.natkey)
             if re.match(r"(U|Q)[0-9]", ref) or ref in ("X4", "X5")]
@@ -1319,6 +1400,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
     edges = edge_parts(geometry, fitted)
     edge_text = "; ".join(f"{ref} {dist:.2f} mm from the {edge} edge" for ref, edge, dist in edges) or "none"
     pin1 = pin_one_parts(fitted)
+    l1u8 = l1_u8_paste(geometry)
     pin1_text = ", ".join(pin1[:-1]) + " and " + pin1[-1]
     x4 = {p["pad"]: p for p in geometry["X4"]["pads"]}
     # 2026-12-06: X4's edge from the mating gate; pin 1's side along that edge (2026-12-02: west/east, typed axis)
@@ -1652,7 +1734,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "  (0/90/180/270), not converted for bottom-side parts. Please confirm your",
         "  bottom-side convention against the bottom drawing before programming.",
         "- The top drawing is viewed from the top; the bottom drawing is mirrored,",
-        "  viewed from the bottom. Red dot = pin 1/A1; red bar = LED cathode (K);",
+        "  viewed from the bottom. Red dot = pin 1/A1 (none on two-pad R, C and L);",
+        "  red bar = LED cathode (K);",
         "  dashed red label = DNP. Most designators are hidden on the silkscreen.",
         "  The silkscreen marks polarity with a dot beside pin 1 (A1 on U1 and U3)",
         "  of U1, U2, U3, U4, Q1, BTN, RESET, X4 and X5 and beside each LED cathode;",
@@ -1770,6 +1853,13 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "coverage (the paste layer prints it 1:1), and an X-ray on the first article with the same limits as U2.",
         f"- U7 (Semtech {mpn['U7']}, SOT-23-5, bottom side): 1.0 V FPGA core buck. Pin 1 per the drawing's "
         "red dot and the silkscreen dot under the body, between the pad rows at the pin-1 end.",
+        f"- L1 next to U8 (bottom side): L1's switch-node pads 1 and 2 face U8's pins {l1u8['pins']} across a "
+        f"{l1u8['gap']:.2f} mm copper gap ({l1u8['pin11']:.2f} mm corner to corner at pin 11; pins 10 and 13 are GND, "
+        f"11 is VU), with a {l1u8['web']:.2f} mm mask web and the paste layer at 1:1 on both parts. "
+        f"Please pull back the south edge of both L1 paste apertures (the edge at Y {l1u8['edge_y']:.2f} mm, facing "
+        f"U8's pin ends at Y {l1u8['u8_y']:.2f} mm) by 0.10-0.15 mm, so the paste cannot bridge to U8; a bridge there "
+        "would short a buck-boost switch node to GND or VU. Do not shrink U8's pin apertures for this; U8's exposed pad keeps "
+        "its windowpane reduction (see U8 above).",
         "- Inductors L1, L2, L3, L8, L9 (bottom side) share one 2.5 x 2.0 mm body and",
         "  are usually unmarked: L1, L2, L9 = DFE252012F-2R2M=P2 (2.2 uH), L3 =",
         "  DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each",
@@ -1792,7 +1882,7 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "  Please apply your house reductions (not on X3, see the next item), in",
         "  particular: U1 0.25 mm round apertures (suggested: top stencil 0.10 mm, stepped down to 0.08 mm around U1, "
         "the 0201s beside it inside the step, and paste that releases them reliably); U3 0.40 mm lands; the exposed pads "
-        "of U2, U4, U8 and U10.",
+        "of U2, U4, U8 and U10; and L1's pull-back toward U8 (see L1 next to U8 above).",
         *[f"- {ref} ({mpn_}, {side_of[ref]} side) is the exception: {paste} ({maker} {spec}; its leads may be up to "
           f"0.10 mm out of plane). Please step the {side_of[ref]} stencil up from 0.10 to 0.12 mm around {ref}, or "
           f"use 0.12 mm for the whole {side_of[ref]} side if your process releases the 0.30 mm 0201 apertures."
@@ -1867,7 +1957,8 @@ def write_notes(parts, geometry, bom_rows, facts, totals):
         "- pin-in-paste of X1's two shell legs (or the hand-soldering fallback); X2",
         "  holes left empty, X2 headers bought and shipped loose with each board;",
         "- the stencil apertures for U1, U3, the exposed pads (the windowpane you will cut for U2's 4.20 mm "
-        "land; the package pad is 4.35 mm) and the X1 pin-in-paste slots, and X-ray of U1 and U3 (and of U2 and U8 on the first article; what the "
+        "land; the package pad is 4.35 mm), the X1 pin-in-paste slots and L1's pull-back toward U8 (see L1 next to U8), "
+        "and X-ray of U1 and U3 (and of U2 and U8 on the first article; what the "
         "Number of X-ray test field counts);",
         "- polarity and pin 1 against both drawings, then first-article approval.",
     ]
@@ -1896,13 +1987,47 @@ def board_to_page(x, y, region, plot, side):
     return left + (source_x - x0) * scale, top + (y1 - y) * scale, scale
 
 
-def label(page, centre, text, font_size, colour, opacity=0.82):
+def label_rect(centre, text, font_size):
     width = fitz.get_text_length(text, fontname="helv", fontsize=font_size)
-    page.draw_rect(fitz.Rect(centre[0] - width / 2 - 1.2, centre[1] - font_size * 0.75,
-                             centre[0] + width / 2 + 1.2, centre[1] + font_size * 0.55),
-                   color=None, fill=(1, 1, 1), fill_opacity=opacity)
-    page.insert_text((centre[0] - width / 2, centre[1] + font_size * 0.30), text, fontsize=font_size,
+    return fitz.Rect(centre[0] - width / 2 - 1.2, centre[1] - font_size * 0.75,
+                     centre[0] + width / 2 + 1.2, centre[1] + font_size * 0.55)
+
+
+PAGE_LABELS = []    # (text, rect) of every label drawn on the current page; draw_assembly_page() checks them (fix check A5)
+
+
+def label(page, centre, text, font_size, colour, opacity=0.82):
+    rect = label_rect(centre, text, font_size)
+    PAGE_LABELS.append((text, rect))
+    page.draw_rect(rect, color=None, fill=(1, 1, 1), fill_opacity=opacity)
+    page.insert_text((rect.x0 + 1.2, centre[1] + font_size * 0.30), text, fontsize=font_size,
                      fontname="helv", color=colour)
+    return rect
+
+
+def part_label_centre(box, text, font_size, placed, others):
+    """2026-12-25 layout review S8: the part's centre, or, if that label would touch one already placed (R118 / C166
+    on the Bottom overview), a spot just above, below, right or left of the part's box. A moved label must touch no
+    label placed so far (part and X2 labels); among those spots the one that overlaps the other parts' boxes least wins,
+    so that a moved label is not read as the neighbour's (fix check F3: R123 / R125 sat on R35). Labels drawn later
+    (fiducials, X3) are checked against all others when the page is finished."""
+    h = font_size * 1.3
+    w = label_rect((0, 0), text, font_size).width
+    mid = ((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
+    if not any(label_rect(mid, text, font_size).intersects(q) for q in placed):
+        return mid, False
+    best = None
+    for k, c in enumerate(((mid[0], box.y0 - h / 2 - 0.4), (mid[0], box.y1 + h / 2 + 0.4),
+                           (box.x1 + w / 2 + 0.4, mid[1]), (box.x0 - w / 2 - 0.4, mid[1]))):
+        r = label_rect(c, text, font_size)
+        if any(r.intersects(q) for q in placed):
+            continue
+        cover = sum((r & q).get_area() for q in others if r.intersects(q))
+        if best is None or (cover, k) < best[:2]:
+            best = (cover, k, c)
+    if best is None:
+        raise ValueError(f"no free spot for the drawing label {text}")
+    return best[2], True
 
 
 def x3_housing(side):
@@ -1945,6 +2070,15 @@ def draw_fiducials(page, side, region, plot, font_size):
         page.draw_circle((cx, cy), opening * scale / 2, color=colour, width=0.6, dashes="[2 1.5]")
         page.draw_circle((cx, cy), 0.5 * scale, color=colour, fill=colour, width=0.3)
         label(page, (cx, cy - opening * scale / 2 - font_size * 0.9), name, font_size, colour)
+
+
+LABELS_MOVED = []   # (side, region, ref) of the part labels part_label_centre() moved off their part's centre
+
+
+def non_polar(ref, item):
+    """2026-12-25 layout review S8: a two-pad resistor, capacitor or inductor has no pin 1, so the drawings give it no red
+    dot (the dot hid the last digit of 0201 labels)."""
+    return bool(re.fullmatch(r"(R|C|L)\d+", ref)) and len([p for p in item["pads"] if p["pad"]]) == 2
 
 
 def draw_assembly_page(doc, side, region, title, parts, geometry):
@@ -2006,6 +2140,15 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
 
     detail = (x1 - x0) < BOARD_WIDTH - 1
     font_size = 7.0 if detail else 5.2
+    placed = []
+    PAGE_LABELS.clear()
+    part_boxes = {}
+    for ref in side_refs:
+        if ref == "X2":
+            continue
+        q0 = board_to_page(geometry[ref]["bbox"][0], geometry[ref]["bbox"][1], region, plot, side)
+        q1 = board_to_page(geometry[ref]["bbox"][2], geometry[ref]["bbox"][3], region, plot, side)
+        part_boxes[ref] = fitz.Rect(min(q0[0], q1[0]), min(q0[1], q1[1]), max(q0[0], q1[0]), max(q0[1], q1[1]))
     for ref in sorted(side_refs, key=bom_audit.natkey):
         item = geometry[ref]
         dnp = not is_fitted(ref, parts)
@@ -2018,8 +2161,8 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
                 # on the detail pages the 16-pin row's text goes into the gap above the pins: 1.6 mm up it covered R86
                 ly = row_y + ((1.08 if x1 - x0 < 30 else 1.6) if row_y < BOARD_HEIGHT / 2 else -1.6)
                 pos = board_to_page(cx, ly, region, plot, side)
-                label(page, pos, f"X2 holes left empty - headers shipped loose ({n}-pin row)", font_size,
-                      (0.55, 0.12, 0.10), 0.86)
+                placed.append(label(page, pos, f"X2 holes left empty - headers shipped loose ({n}-pin row)", font_size,
+                                    (0.55, 0.12, 0.10), 0.86))
             continue
         bx0, by0, bx1, by1 = item["bbox"]
         c0 = board_to_page(bx0, by0, region, plot, side)
@@ -2027,8 +2170,12 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
         box = fitz.Rect(min(c0[0], c1[0]), min(c0[1], c1[1]), max(c0[0], c1[0]), max(c0[1], c1[1]))
         page.draw_rect(box, color=(0.60, 0.60, 0.60) if dnp else (0.10, 0.40, 0.24), width=0.55,
                        dashes="[2 2]" if dnp else None)
-        label(page, ((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2), f"DNP {ref}" if dnp else ref,
-              font_size, (0.55, 0.12, 0.10) if dnp else (0.05, 0.07, 0.09))
+        text = f"DNP {ref}" if dnp else ref
+        others = [b for r, b in part_boxes.items() if r != ref]
+        centre, shifted = part_label_centre(box, text, font_size, placed, others)
+        placed.append(label(page, centre, text, font_size, (0.55, 0.12, 0.10) if dnp else (0.05, 0.07, 0.09)))
+        if shifted:
+            LABELS_MOVED.append((side, region, ref))
         cathode_column = [p for p in item["pads"] if p["pad"] in LED_CATHODE_PADS.get(item["footprint"], ())]
         if cathode_column and not dnp:
             # multi-die LED (LD0): a red bar over the cathode column, where the silkscreen dot is (2026-11-20)
@@ -2041,7 +2188,7 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
             continue
         pin_one = next((p for p in item["pads"] if p["pad"] == "1"),
                        next((p for p in item["pads"] if p["pad"] == "A1"), None))
-        if pin_one is not None and not dnp:
+        if pin_one is not None and not dnp and not non_polar(ref, item):
             mx, my, _ = board_to_page(pin_one["x"], pin_one["y"], region, plot, side)
             page.draw_circle((mx, my), 2.1 if detail else 1.35, color=(0.78, 0.08, 0.08),
                              fill=(0.92, 0.15, 0.12), width=0.4)
@@ -2056,8 +2203,13 @@ def draw_assembly_page(doc, side, region, title, parts, geometry):
     if "X3" in side_refs:
         draw_x3_housing(page, side, region, plot, font_size)
     draw_fiducials(page, side, region, plot, font_size)
+    for i, (ta, ra) in enumerate(PAGE_LABELS):
+        for tb, rb in PAGE_LABELS[i + 1:]:
+            if (ra & rb).get_area() > 0.01:
+                raise ValueError(f"{side} drawing: labels {ta!r} and {tb!r} overlap")
     page.insert_text((52, page.rect.height - 28),
-                     "Red dot = pin 1/A1. Red bar = LED cathode (pad K; LD0's cathode column). Dashed red label = DNP. "
+                     "Red dot = pin 1/A1 (none on two-pad R, C and L). "
+                     "Red bar = LED cathode (pad K; LD0's cathode column). Dashed red label = DNP. "
                      "Purple = fiducial (dot in its mask opening). "
                      "Verify every rotation and polarity in PCBWay's engineering review.",
                      fontsize=8, color=(0.24, 0.27, 0.31))

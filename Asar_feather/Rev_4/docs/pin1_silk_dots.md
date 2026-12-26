@@ -8,8 +8,13 @@ only: copper, solder mask, paste and drills are unchanged.
 
 ## The dots
 
-Each dot is a full-circle arc (radius = diameter / 4, line width = diameter / 2) owned by its part, on that part's
-overlay layer.
+Each dot is a full-circle arc (radius = diameter / 4, line width = diameter / 2; LD1 and LD2 since 2026-12-25: radius
+0.05 mm, line 0.15 mm, see LEDs below) owned by its part, on that part's overlay layer.
+
+The table is the 2026-11-20 placement record (`tools/route/pin1_dots/marks.json`). Later revisions moved LD3 / LD4
+with their parts to x 8.165 and U4's dot to x 40.425, and added dots for LD5 (8.165, 6.385), LD6 (3.580, 5.750) and the
+Molex X3 (bottom, 50.300, 4.100). On the Rev 4 board (4a2e0821) every dot edge is at least 0.256 mm from the nearest
+mask opening (Silk To Solder Mask 0.254 mm, DRC 0).
 
 | Part | Side | Marks | Dot centre (mm) | Diameter (mm) | Gap to the marked pad (mm) | Dot edge to exposed copper (mm) | Dot edge to the mask opening (mm) |
 |---|---|---|---|---|---|---|---|
@@ -47,6 +52,9 @@ overlay layer.
   footprint-relative spot, so the library keeps a single PTS810.
 - **LEDs:** LD1/LD2 and LD3/LD4 face opposite ways (rotation groups), so they have different footprint-relative
   spots. LD1 and LD2 sit between the "SCK"/"MO" labels and their K pads, where only a 0.25 mm dot fits.
+  2026-12-25 (layout review S11): those two dots were drawn as a 0.0625 mm radius arc with a 0.125 mm line, below
+  PCBWay's 0.15 mm legend line; they are now radius 0.05 mm with a 0.15 mm line, the same 0.25 mm outside diameter,
+  so every clearance in the table is unchanged (`tools/route/silk_fix/`).
 
 ## How the spots were chosen
 
