@@ -77,6 +77,27 @@ including all byte masks, refresh, continuous writes and reset during a write.
 Measured request-to-ack latency in this simulation was 25 to 33 cycles for
 both reads and writes at 50 MHz; this does not establish full Linux boot time.
 
+The same read with the previous and the corrected controller, in RTL
+simulation with the SDRAM data sheet timing. FPGA and board delays are not
+included:
+
+![Waveforms of one SDRAM read before and after the fix](docs/sdram_read_before_after.png)
+
+A post-route timing simulation adds the FPGA delays. The previous controller,
+in `build\linux_sparse_sd`, captured undefined data on all 128 reads, with
+the released bus treated as undefined. The corrected one, in
+`build\linux_sdram_io_fast`, captured defined data on all 232 reads and
+returned all 104 checked results correctly. The slow and fast corners gave the
+same counts:
+
+![Sampling point against the data window in the routed designs](docs/sdram_read_margin_routed.png)
+
+The bars assume no board delay. The read slacks in the table below are
+smaller because the constraints are more cautious: setup also subtracts 1 ns
+of assumed board delay and a 1 ns reserve, hold takes no credit for the 2.5 ns
+output hold time of the SDRAM, and both subtract clock uncertainty. Both
+pictures are simulations, not measurements.
+
 The separate original-HDI experimental projects include the assumption-based
 SDRAM constraints below and retain the instruction cache:
 
