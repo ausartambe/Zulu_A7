@@ -1,0 +1,270 @@
+ZULU A7 FAB B REV 7 - PCBWAY ASSEMBLY NOTES
+Release 2026-12-27. Board marks: ZULU A7 on Top, REV 3.0 on Bottom. 68.58 x 25.40 mm,
+1.60 mm thick, six-layer HDI.
+Board file SHA-256: FEFC05A208F343093AAFF857A12CD7F5F10A368EB3198D927483234BEF0C1FE8
+
+Please do not start production before we have approved your stack-up, your panel drawing
+and your answers to the questions below.
+
+KEY POINTS
+- Turnkey, both sides: 203 SMD parts, 48 on Top, 155 on Bottom. Bottom first, Top last.
+- Two reflows at most, no third pass. SAC305, no-clean. Do not wash the boards.
+- X3 is new: Molex 503398-1892, rotation 270, card opening to the left (west) edge.
+- Top profile: X3 at most 255 C and 50 s above 220 C, U1 balls at least 235 C for 10 s.
+- Top stencil 0.10 mm: 0.12 mm at X3 only, 0.08 mm at U1 only.
+- X1: shell legs pin-in-paste in the Top pass. Touch up from the Top only.
+- U1 is XC7A35T-2CPG236I, AMD-authorized source. X-ray U1 and U8 on every board.
+- J1 and X2: buy, pack loose, do not solder. JP3 and JP4: do not populate.
+- One board per panel. All edges routed, no V-cut. Depanel with a router.
+- Every board, before any power: check R113, R115 and U7-4. Do not power the boards.
+- First board: photos, X-rays, profiles, resistances. Then wait for our approval.
+- Ask us before any hot-air rework of U1, U2 or X3.
+
+QUESTIONS (please answer before production)
+1. X3: please confirm in your CAM: Top side, rotation 270, card opening to the left
+   (west) board edge, contact 1 at the south end.
+2. Top profile: can one pass keep X3 inside its limits (max 255 C, max 50 s above 220 C)
+   while the balls of U1 reach at least 235 C for 10 s? Please also tell us the time
+   above 217 C you can reach at U1 (wanted: 60 s).
+3. Top stencil: can you make both steps? If not, what do you propose at X3 and at U1?
+4. X1: which paste apertures do you propose at MP1 and MP4 for the slots MS1 and MS2?
+   Please send us your paste plan of X1, X3, U1 and U8 before you order the stencils.
+5. Bottom side: please confirm your rotation convention against the Bottom drawing.
+6. U1 and U2: which part number and which distributor will you use?
+
+FILES
+- Bare board: Zulu_A7_Fab_B_Rev_7_PCBWay_Fabrication_2026-12-27.zip. It holds
+  Zulu_A7_Fab_B_Rev_7_PCBWay_FAB_NOTES.txt and the paste layers GTP and GBP.
+- Zulu_A7_Fab_B_Rev_7_PCBWay_BOM.csv: 74 lines (70 placed, 2 shipped loose, 2 not
+  fitted). The last column holds instructions and approved alternates.
+- Zulu_A7_Fab_B_Rev_7_PCBWay_CPL.csv: 203 rows, both sides in one file.
+- Zulu_A7_Fab_B_Rev_7_PCBWay_Assembly_Drawing_Top.pdf and
+  Zulu_A7_Fab_B_Rev_7_PCBWay_Assembly_Drawing_Bottom.pdf: red dots mark pin 1, red bars
+  mark LED cathodes.
+- If two files disagree, please ask.
+
+SOLDERING
+- Order: Bottom side first, Top side last. Two reflows at most for any part, no third
+  pass. No Bottom part needs glue.
+- Solder: SAC305. Paste, wire and flux no-clean (ROL0 or ROL1) on both sides. No
+  water-soluble flux.
+- Do not wash the boards: no immersion, spray or ultrasonic cleaning. X3 is open, and
+  residue stays in its contacts and its eject mechanism. If a joint must be cleaned,
+  clean only that joint.
+- No card in X3 and no plug in any connector during soldering and depanelling.
+- Support for the Top print and placement: 155 parts are on the Bottom by then, up to
+  1.45 mm tall. Use a gel support or a machined block, no pins on parts. Under U1 lie 19
+  parts of size 0201 (C89, C90, C91, C92, C95, C96, C107, C108, C109, C110, C111, C112,
+  C113, C114, C115, C121, C123, R128, R134): full support there.
+- Limits of the Top pass, which U1 and X3 see together:
+                      limit                            wanted
+  X3, contact joints  max 255 C, max 50 s above 220 C  240-255 C, 20-50 s above 220 C
+  U1, coldest ball    min 235 C for 10 s               60 s above 217 C
+  U1, body            max 260 C
+  X1                  one reflow, max 260 C for 10 s
+  Soak, both passes                                    150-190 C for 60-120 s
+- Thermocouples: an outer ball of U1, a contact joint of X3, a rear shell pad of X3 (G3
+  X 13.46 Y 5.10 or G4 X 13.46 Y 18.06). Measure the profile before the build.
+- Profile board: use one of the bare boards of this order, in the same panel as the
+  assembled boards, with a dummy BGA (10 x 10 mm, 0.5 mm pitch) at U1 and one extra X3.
+  Please quote these parts. Do not fix a thermocouple under U1 of a board that you
+  assemble for us. Mark the profile board PROFILE and send it with the others.
+- If you cannot meet both limits, please send us the measured profile and wait. Do not
+  decide it on the line.
+
+STENCILS
+- Paste layers: every aperture is 1:1 with its land, except the exposed pad of U2.
+  Bottom: your thickness for 0201.
+- Top: 0.10 mm foil. Step UP to 0.12 mm at X3 only, all 14 pads, apertures 100 %: its
+  leads may stand 0.10 mm out of plane. No overprint at X3: paste must not reach the
+  contacts.
+- Step DOWN to 0.08 mm at U1 only, or use your proven aperture for its 0.225 mm round
+  lands. Never 0.12 mm over the whole Top: the area ratio at U1 would be 0.47 (0.70 at
+  0.08 mm).
+- Room for the steps: next pad beside X3 1.95 mm away (BTN-1), beside U1 1.10 mm (U4-4).
+- U2, exposed pad: the paste layer already has 9 windows, 51 % of the pad. Do not reduce
+  it further.
+- U8, exposed pad (pad 29, Bottom): the paste layer prints it 1:1. Please make a
+  windowpane of 50-60 %.
+
+X3, MICROSD SOCKET (Molex 503398-1892, Top)
+- New part and new rotation. Do not use a Rev 4 placement program or library rotation,
+  or one of any earlier Zulu A7 board.
+- The card opening faces the left (west) board edge, seen from the Top. The housing
+  starts 0.80 mm inside that edge.
+- CPL point (centre of the pads): X 8.215, Y 11.580, rotation 270. Centre of the
+  housing: X 7.825, Y 11.580.
+- Contact 1 is at the south end (X 2.20, Y 9.20), contact 8 at X 2.20, Y 16.90. The
+  white dot at X 1.50, Y 4.25 marks the south end.
+- X3 needs a flat seat (Molex: 0.02 mm across the socket). Use the flattest boards for
+  assembly. Before the Top print, lay a straightedge across the pads of X3 (X 1 to 15, Y
+  5 to 18). If you see a gap, send us a photo before you go on. After reflow, look at
+  all 14 joints of X3 under the microscope.
+- After depanelling, first board: insert, lock and eject a microSD card once. The
+  ejected card stands 5.4 mm past the edge.
+
+X1, MICRO-USB (Molex 105017-0001, Top)
+- The opening faces the north edge and stands 0.72 mm past it. Rated for one reflow: Top
+  pass only.
+- Its shell legs and pegs are 0.60 mm long and end inside the 1.60 mm board. An iron on
+  the Bottom cannot reach them.
+- Slots MS1 and MS2: pin-in-paste in the Top pass. The paste on MP1 and MP4 covers them
+  fully, but brings only about 0.16 mm3 of solder for a slot of 1.1 mm3. So please plan
+  a touch-up with iron and wire from the Top.
+- No iron and no solder at MH1 and MH2 from the Bottom: C139-2 (net FT-VCORE) is 0.45 mm
+  from the land of MH2. A bridge there disables USB and JTAG.
+- Pads of X1: MP1 X 27.28 Y 23.96, MP4 X 33.68 Y 23.96, slots MS1 X 26.98 Y 23.96 and
+  MS2 X 33.98 Y 23.96, holes MH1 X 27.98 Y 21.26 and MH2 X 32.98 Y 21.26. C139-2
+  (Bottom): X 34.45 Y 20.45.
+
+ORIENTATION OF THE OTHER PARTS
+- X4 (JST, Top): the plug opening faces the south edge. Pin 1 is the west contact:
+  battery +, the other contact GND. All its pads are soldered in the reflow.
+- X5 (JST, Top): the plug opening faces the east edge. Pin 1 is the south contact: GND.
+  All its pads are soldered in the reflow.
+- 0603 LEDs, pad K = cathode: LD1, LD2, LD3, LD4, LD5 on the EAST side (X 23.00); LD6 on
+  the WEST side (X 34.40). The two groups face opposite ways.
+- LD0 (RGB): the cathode column is on the WEST side (pads 2, 4, 6). A part turned by 180
+  degrees fits but stays dark.
+- Please check pin 1 against the drawings: BTN, Q1, U1, U2, U3, U4, U7, U8, U10, X1, X3,
+  X4, X5. The board has a white dot at pin 1 of BTN, Q1, U1, U2, U3, U4, U7, U8, X4, X5,
+  a white line beside pin 1 of U10 and a white dot at each LED cathode.
+- L1, L2, L9 (2.2 uH), L3 (1.5 uH) and L8 (3.3 uH) look the same: load each from its own
+  reel and check them on the first board.
+
+PLACEMENT FILE (CPL)
+- Millimetres, origin at the lower left board corner. Both sides as seen from the Top:
+  Bottom X values are not mirrored.
+- Mid X and Mid Y are the centre of the pads, not of the body. For X1, X3, X4 and X5
+  align the part to its pads.
+- Rotations are Altium's values, not converted for the Bottom side.
+
+FIDUCIALS
+- Three per side on the board: 1.0 mm copper dot, 2.0 mm mask opening, no paste.
+  Top:    FD1 X 17.20 Y 7.65   FD2 X 62.10 Y 1.50   FD3 X 37.55 Y 22.30
+  Bottom: FD4 X 2.05 Y 3.20   FD5 X 62.15 Y 1.50   FD6 X 66.40 Y 23.00
+- Bottom: use all three. FD4 and FD6 alone almost fit a board turned by 180 degrees (0.8
+  mm off).
+
+PANEL (the same text as in the fabrication notes)
+- Every edge of the board is ROUTED. No V-cut and no V-score anywhere.
+- One board per panel, for the bare boards too: one of them is the profile board.
+- Rails along the two long edges (north and south), each behind a routed slot of at
+  least 2 mm.
+- Connector X1 stands 0.72 mm past the north edge: keep rail, tabs and tooling clear of
+  it.
+- Global fiducials on the rails, top and bottom. Your marks go on the rails only, never
+  on the board.
+- Mouse-bite tabs with all perforations fully OUTSIDE the board outline. Tabs only in
+  these windows (mm from the lower left board corner, seen from the Top):
+- South edge x 2.0 to 14.0 and 61.0 to 67.0: at least one tab in each window.
+- North edge x 2.0 to 24.0 and 37.0 to 61.0: at least one tab in each window.
+- East edge y 2.0 to 16.0: free for one more tab if you want it.
+- West edge: no tab (X3, C78 and C13 are too close).
+- Measured from these windows: nearest part 1.74 mm, nearest capacitor across the edge
+  3.03 mm, nearest outer copper of a net other than GND 0.51 mm.
+- Depanel with a router and a support fixture, never by hand. Sand or mill the tab rests
+  flush with the outline (+/-0.10 mm): pin header housings will sit flush with the long
+  edges.
+- Before routing and sanding, cover the openings of X3 and X1 with tape. Remove dust
+  with vacuum or dry air, no washing. Remove the tape afterwards.
+- Send the panel drawing for our approval before production.
+
+LOOSE PARTS AND EMPTY HOLES
+- J1: buy 1 x Sullins PPTC062LFBN-RC for each assembled board and pack it loose with
+  that board. Do not solder. Leave its 12 plated holes empty: we solder the header
+  ourselves.
+- X2: buy 4 x Sullins PRPC010SAAN-RC for each assembled board and pack them loose with
+  that board. Do not solder. Leave its 40 plated holes empty: we solder the strips
+  ourselves.
+- JP3 and JP4: nothing to buy, bare plated holes, no paste, no solder.
+
+MOISTURE AND ESD
+- U1, U2, U3, U4 and U8: follow the MSL label, bake if the floor life is exceeded.
+- LD5 (LTST-C191TBKT-5A): ESD 300 V HBM. Solder within 168 h after the bag is opened,
+  else bake 24 h at 60 C.
+- LD0: ESD 150 V HBM. Ground operators and tools for both LEDs.
+
+SOURCING
+- Buy by Manufacturer and Mfg Part #. The last BOM column names the alternates we have
+  approved. For anything else ask first. Never a lower voltage, never Y5V.
+- U1: XC7A35T-2CPG236I. If it cannot be had, in this order: XC7A35T-2CPG236C,
+  XC7A35T-1CPG236I, XC7A35T-1CPG236C. One part number for the whole order, named in the
+  quote. AMD-authorized distributors only.
+- U2: FT2232HQ-REEL or FT2232HQ-TRAY, the same part. FTDI-authorized distributors only.
+  Report any other source before you buy.
+- Passive parts and LD0 may come from LCSC.
+- R119 to R134 (RC0201FR-0722RL): no substitute in value or package.
+
+INSPECTION
+- IPC-A-610 Class 2. AOI of all parts on both sides.
+- X-ray: U1 and U8 on every board, U1 straight and oblique (19 small parts lie under
+  it). U2 on the first board. Voids in the exposed pads of U2 and U8 about 30 % or less.
+- U8, pins 7 and 17: check both joints under the microscope on every board. An open
+  joint there can also drive a supply too high, and the ohmmeter does not show it.
+- Tombstoning, lands with unequal copper (difference in pad areas): C164 (0.24), C147
+  (0.20), R136 (0.19), R94 (0.19), R22 (0.17), R17 (0.17), C84 (0.15).
+- Tombstoning, 21 parts of size 0201 with a filled laser via in one pad only: C111,
+  C155, C158, C159, C163, C164, C166, R19, R90, R93, R96, R97, R98, R113, R114, R116,
+  R118, R128, R132, R133, R134.
+- Solder bridges, lands of two nets with only 0.10 mm of solder mask between them:
+  C148-1 / C167-2, C163-1 / R114-1, L2-1 / R113-1, L2-1 / R113-2, L8-1 / L9-1, R131-1 /
+  R132-1.
+- 127 laser vias lie in or at 104 pads of 54 parts. They must arrive filled with copper
+  and flat (dimple 15 um or less). If not, tell us before you print paste. No through
+  via lies in an SMD pad.
+
+CHECK BEFORE ANY POWER, EVERY BOARD
+- PCBWay does not power the boards. An open joint at one of these three points drives a
+  supply too high on the first power-up: at R115 VCC3V3 goes to about 5.6 V and destroys
+  the 3.3 V parts.
+- AOI, then an ohmmeter without power.
+- R113 and R115: join point 1 to GND (X2-17, X 8.89 Y 24.13) with a clip lead. Without
+  it the chips and capacitors on the supply falsify the reading. Black lead on point 1,
+  red lead on point 2. Do not touch the resistor itself. Take the clip lead off
+  afterwards.
+  joints of    point 1               point 2                         good
+  R113 (150k)  X2-19 Top 3.81/24.13  R114-1 Bottom 7.50/6.27         67 kohm
+  R115 (324k)  X2-18 Top 6.35/24.13  R116-1 Bottom 12.40/9.23        78 kohm
+  U7-4         X2-20 Top 1.27/24.13  lead 4 of U7 Bottom 9.85/16.88  below 1 ohm
+- U7-4: no clip lead. Touch the lead of the part lightly, not its land: pressure closes
+  an open joint.
+- An open joint reads 120 kohm or more at R113 and 102 kohm or more at R115; a solder
+  bridge reads near 0. Below 55 kohm, or from 95 kohm on, look at the resistor and the
+  parts beside it and tell us the value.
+
+FIRST BOARD
+- Build one board, send us the results and wait for our approval before the next one.
+  Every board has its own panel, so this costs no extra reflow.
+- Photos of both sides, and of X3 on the board before the Top reflow.
+- X-ray pictures of U1, U2 and U8. The measured profiles of both passes, from the
+  profile board.
+- Resistance of each supply to GND (X2-17) without power, red lead on the supply, after
+  5 s; then with the leads swapped. Same meter and same range on every board. Chips
+  conduct too, so a good board reads less than its resistors.
+  supply    point   side    X      Y      resistors alone
+  VCC3V3    X2-18   Top     6.35   24.13  426 kohm
+  VCC1V8    X2-19   Top     3.81   24.13  270 kohm
+  VCC1V0    X2-20   Top     1.27   24.13  no path
+  VU        X2-22   Top     57.15  1.27   no path
+  VBATT     X4-1    Top     30.39  7.75   no path
+  USB5V0    C150-2  Bottom  5.55   7.47   no path
+  FT-VCORE  C139-2  Bottom  34.45  20.45  no path
+- Stop and tell us: a supply below 5 ohm, or two boards more than 20 % apart.
+
+REWORK
+- No third reflow pass: X1 has no reflow left after the Top pass.
+- Ask us before any hot-air rework of U1, U2 or X3, and before any rework that preheats
+  the whole board.
+- X3 contact joints: iron only, 350 C, 3 s, at most two touches.
+
+CHANGES AGAINST REV 4 (the last release)
+- New bare board: new copper, stencils, placement data and drawings. Nothing of Rev 4
+  can be used again.
+- Parts: C165 GRM0335C1H331JE01D (the old number was wrong); C169 GRM033R61A104KE15D
+  (new); LD5 LTST-C191TBKT-5A (was LTST-C191KFKT); R135 RC0201FR-07140RL (was
+  RC0201FR-071KL); R137 RC0201FR-074K7L (new); R138 RC0201FR-074K7L (new); X3
+  503398-1892 (was 2908-05WB-MG); X5 SM04B-SRSS-TB(LF)(SN) (new).
+- Placement: 18 parts changed, 4 new. From Bottom to Top: C40, C41, C152, C153, C154.
+  Turned by 180 degrees: C4, C133. Moved: C38, C119, C121, C122, C137, C138, C139, R24,
+  R29, R33, X3.

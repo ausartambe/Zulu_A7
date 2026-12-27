@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+raise SystemExit("tools/fab_notes.py belongs to Rev 4 and writes Rev 4's notes. Rev 7's fabrication notes are written by "
+                 "tools/package_fabrication_release.py, with the limits of tools/release_constants.py")
 """Write the Zulu A7 Fab B Rev 4 PCBWay FAB NOTES from tools/fab_facts.json (Rev 2 history below; Rev 4 copy 2026-12-11).
 
     python tools/fab_facts.py      # measure the saved PcbDoc and the exported drill files first

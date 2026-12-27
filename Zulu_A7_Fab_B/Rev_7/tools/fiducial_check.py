@@ -1,26 +1,29 @@
 """fiducial_check.py [PcbDoc] [--before OLD.PcbDoc]   -- the six fiducials in the saved board, read from the file (read-only).
 Each: free round pad 1.0 mm, no hole, no net, solder mask opening 2.0 mm, no paste. Around it: no copper of any kind (tracks, vias, pads, arcs, fills,
 poured areas, teardrops) nearer than 0.55 mm to the dot, no other mask opening nearer than 0.10 mm to its opening, no print nearer than 0.10 mm.
+Places and sizes stand in release_constants.py. Without an argument the board must be the pinned one.
 With --before: everything else on the board (parts, pads, vias, tracks, texts, rules) is the same but the name C7. Exit 1 on a failure."""
 import argparse, collections, math, os, struct, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/route/expert', HERE + '/route/expert/silk']
-import olefile, regions, fab_facts as ff
+import olefile, regions, fab_facts as ff, release_constants as RC
 U = 2.54e-6
-FID = {'FD1': ('Top', 17.2, 7.65), 'FD2': ('Top', 62.1, 1.5), 'FD3': ('Top', 37.55, 22.3), 'FD4': ('Bottom', 2.05, 3.2), 'FD5': ('Bottom', 62.15, 1.5), 'FD6': ('Bottom', 66.4, 23.0)}
-GAP, RULE = 0.55, 'Clearance_FIDUCIAL'
+FID, GAP, RULE = RC.FIDUCIALS, RC.FIDUCIAL_GAP, 'Clearance_FIDUCIAL'
+DOT, RIM = RC.FIDUCIAL_DOT, (RC.FIDUCIAL_MASK - RC.FIDUCIAL_DOT) / 2     # diameter of the dot, mask opening past its edge
 LAY = {1: 'Top', 32: 'Bottom', 74: 'Multi'}
 
 
 def pads(o):
+    """Every pad of the board. raw: its main record; tail: its size-and-shape record (rounded corners, slotted holes), empty for a plain pad."""
     d = o.openstream('Pads6/Data').read(); i = 0; comps = [regions.props(r).get('SOURCEDESIGNATOR', '') for r in regions.recs(o.openstream('Components6/Data').read())]
     while i < len(d):
         n = struct.unpack_from('<I', d, i + 1)[0]; name = d[i + 6:i + 6 + d[i + 5]].decode('latin1'); i += 5 + n; b = None
         for k in range(5):
             n = struct.unpack_from('<I', d, i)[0]; q = d[i + 4:i + 4 + n]; i += 4 + n
             if k == 3: b = q
+            if k == 4: tail = bytes(q)
         I = lambda z: struct.unpack_from('<i', b, z)[0] * U; c = struct.unpack_from('<H', b, 7)[0]
-        yield dict(name=name, ref=None if c == 0xFFFF else comps[c], layer=LAY.get(b[0], b[0]), net=struct.unpack_from('<H', b, 3)[0], x=I(13), y=I(17), sx=I(21), sy=I(25), hole=I(45), shape=b[49], paste=I(86), mask=I(90), flags=(b[101], b[102]), raw=bytes(b))
+        yield dict(name=name, ref=None if c == 0xFFFF else comps[c], layer=LAY.get(b[0], b[0]), net=struct.unpack_from('<H', b, 3)[0], x=I(13), y=I(17), sx=I(21), sy=I(25), hole=I(45), shape=b[49], paste=I(86), mask=I(90), flags=(b[101], b[102]), raw=bytes(b), tail=tail)
 
 
 def org(o):
@@ -51,7 +54,10 @@ def poly(p, rings):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('pcb', nargs='?', default=ff.PCB); a.add_argument('--before'); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('pcb', nargs='?', default=RC.PCB); a.add_argument('--before'); a = a.parse_args()
+    if os.path.abspath(a.pcb) == os.path.abspath(RC.PCB):
+        try: RC.check_board(a.pcb)
+        except ValueError as e: print('FAIL %s' % e); sys.exit(1)
     o = olefile.OleFileIO(a.pcb); ox, oy = org(o); P = list(pads(o)); bad = []
     def ok(c, t):
         print('%-4s %s' % ('ok' if c else 'FAIL', t)); c or bad.append(t)
@@ -64,13 +70,13 @@ def main():
         p = free.get(n)
         if not p: ok(False, n + ' missing'); continue
         px, py = p['x'] - ox, p['y'] - oy
-        ok(p['layer'] == side and math.hypot(px - x, py - y) < .003 and abs(p['sx'] - 1) < .002 and abs(p['sy'] - 1) < .002 and p['shape'] == 1 and p['hole'] == 0 and p['net'] == 0xFFFF,
+        ok(p['layer'] == side and math.hypot(px - x, py - y) < .003 and abs(p['sx'] - DOT) < .002 and abs(p['sy'] - DOT) < .002 and p['shape'] == 1 and p['hole'] == 0 and p['net'] == 0xFFFF,
            '%s %s at %.3f, %.3f, round %.3f x %.3f, hole %.2f, no net' % (n, p['layer'], px, py, p['sx'], p['sy'], p['hole']))
-        ok(p['flags'] == (2, 2) and abs(p['mask'] - .5) < .002 and p['paste'] <= -.5, '%s mask %+.3f, paste %+.3f (set by hand: %s)' % (n, p['mask'], p['paste'], p['flags'] == (2, 2)))
+        ok(p['flags'] == (2, 2) and abs(p['mask'] - RIM) < .002 and p['paste'] <= -DOT / 2, '%s mask %+.3f, paste %+.3f (set by hand: %s)' % (n, p['mask'], p['paste'], p['flags'] == (2, 2)))
         D = []; M = []; full = {'Top': 'Top Layer', 'Bottom': 'Bottom Layer'}[side]; q = (px, py)
         for v in g['vias']:
             if side in v['span']: D.append((math.hypot(v['x'] - p['x'], v['y'] - p['y']) - v['size'] / 2, 'via', v['net']))
-            if side in v['span']: M.append((D[-1][0] - 1.0, 'via ' + str(v['net'])))     # as if every via were open: the safe side
+            if side in v['span']: M.append((D[-1][0] - RC.FIDUCIAL_MASK / 2, 'via ' + str(v['net'])))     # as if every via were open: the safe side
         for t in g['tracks']:
             if t['layer'] == side: D.append((seg((p['x'], p['y']), (t['x1'], t['y1']), (t['x2'], t['y2'])) - t['width'] / 2, 'track', t['net']))
         for z in P:
@@ -79,7 +85,7 @@ def main():
             dx, dy = p['x'] - z['x'], p['y'] - z['y']; u, w = dx * math.cos(ro) + dy * math.sin(ro), -dx * math.sin(ro) + dy * math.cos(ro)
             if r[51 if z['layer'] == 'Multi' and side == 'Bottom' else 49] == 1: m = min(sx, sy) / 2; e = math.hypot(max(abs(u) - sx / 2 + m, 0), max(abs(w) - sy / 2 + m, 0)) - m     # round or oblong
             else: e = math.hypot(max(abs(u) - sx / 2, 0), max(abs(w) - sy / 2, 0))     # any other shape as a rectangle: the safe side
-            D.append((e, 'pad %s-%s' % (z['ref'], z['name']), '')); M.append((e - z['mask'] - 1.0, D[-1][1]))
+            D.append((e, 'pad %s-%s' % (z['ref'], z['name']), '')); M.append((e - z['mask'] - RC.FIDUCIAL_MASK / 2, D[-1][1]))
         for r in R:
             if r['layer'] == full and not r['keepout']: D.append((poly(q, [r['pts']] + r['holes']), 'area ' + ((PL[r['poly']]['name'] if r['poly'] is not None and r['poly'] < len(PL) else '') or 'teardrop'), r['net']))
         for r in ff.simple_records(o.openstream('Arcs6/Data').read(), 1):
@@ -87,12 +93,10 @@ def main():
         for r in ff.simple_records(o.openstream('Fills6/Data').read(), 6):
             if LAY.get(r[0]) == side: x1, y1, x2, y2 = [v * U for v in struct.unpack_from('<4i', r, 13)]; D.append((math.hypot(max(x1 - p['x'], 0, p['x'] - x2), max(y1 - p['y'], 0, p['y'] - y2)), 'fill', ''))
         D.sort(key=lambda z: z[0]); d = D[0]
-        ok(d[0] - .5 >= GAP - .002, '%s nearest copper %.3f mm from the dot: %s %s' % (n, d[0] - .5, d[1], d[2] or ''))
+        ok(d[0] - DOT / 2 >= GAP - .002, '%s nearest copper %.3f mm from the dot: %s %s' % (n, d[0] - DOT / 2, d[1], d[2] or ''))
         m = min(M); ok(m[0] >= .10, '%s nearest other mask opening %.3f mm: %s' % (n, m[0], m[1]))
-        dot = sk.gl.O('t', '', [q, q], 1.0, None, -1, n); s = min(((sk.gl.gap(dot, z), t) for l, t, z in ink if l == side), default=(9, ''))
+        dot = sk.gl.O('t', '', [q, q], RC.FIDUCIAL_MASK / 2, None, -1, n); s = min(((sk.gl.gap(dot, z), t) for l, t, z in ink if l == side), default=(9, ''))
         ok(s[0] >= .10, '%s nearest print %.3f mm from the opening: %s' % (n, s[0], s[1]))
-    s = open(HERE + '/generate_jlcpcb_assembly.py', encoding='utf8').read()
-    ok(all('X %.2f Y %.2f' % v[1:] in ' '.join(s.split()) for v in FID.values()), 'the assembly text gives the same places')
     Q = rules(o); r = [z for z in Q if z.get('NAME') == RULE]
     c = {z['NAME']: int(z['PRIORITY']) for z in Q if z.get('RULEKIND') == 'Clearance'}
     ok(len(r) == 1 and r[0].get('ENABLED') == 'TRUE', 'rule %s: %s' % (RULE, {k: r[0].get(k) for k in ('SCOPE1EXPRESSION', 'GAP', 'GENERICCLEARANCE', 'PRIORITY')} if r else 'missing'))

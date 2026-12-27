@@ -1,0 +1,238 @@
+ZULU A7 FAB B REV 7 - PCBWAY FABRICATION NOTES
+Board marks: "ZULU A7" on Top, "REV 3.0" on Bottom. Release 2026-12-27.
+Source: zulu_a7_fab_b.PcbDoc, MD5 fee381b0d327c96eb450c58cff0cfc68
+PCB SHA-256: FEFC05A208F343093AAFF857A12CD7F5F10A368EB3198D927483234BEF0C1FE8
+
+HOLD: do not start production before we have approved your stack-up, your panel drawing and
+your answers to the questions below.
+
+KEY POINTS
+- Six layers, two-step HDI. 68.58 x 25.40 mm, 1.60 mm +/-0.16, ENIG, green mask.
+- Stack: as on our earlier Zulu A7 HDI board, 3313 / 1080 / core / 1080 / 3313, S1000-2M.
+- USB pair on Top: 90 ohm differential +/-10 %. Trim only the line width of this pair.
+- Via holes are DRILL sizes, no larger bits. Component holes and slots are FINISHED sizes.
+- 611 laser vias of 0.15 mm: all copper-filled by plating, no paste, no resin.
+- 127 of them are in or at SMD pads: flat, dimple 15 um or less.
+- 97 buried vias of 0.15 mm: resin-filled, copper-capped where a laser via lands on them.
+- 376 through vias: plug with solder-mask ink, cover both sides (IPC-4761 type IV-b).
+- No through via is in an SMD pad. There is no L2-L5 drill: do not merge the stacked drills.
+- Solder mask: keep the 0.10 mm bridges. No global enlargement. U1 stays 1:1.
+- Copper webs under 0.10 mm in L2 and L5 may be removed. Do not make antipads smaller.
+- All edges routed, no V-cut. One board per panel, for the bare boards too.
+- IPC-6012 Class 2, 100 % electrical test, bow and twist 0.5 % maximum.
+- This is a new layout. Do not reuse CAM data or panels of any earlier Zulu A7 board.
+
+QUESTIONS (please answer each one before production)
+Q1  Stack-up: can you build section 2 as listed? Please send your stack drawing with the
+    pressed thicknesses.
+Q2  USB pair: please send the impedance calculation and the line width you will etch.
+Q3  Drill bits: on our earlier Zulu A7 HDI board you used 0.25 mm bits for most 0.20 mm
+    through vias, 0.20 mm bits for most 0.15 mm buried vias, and larger lands. Here please
+    use 0.20 and 0.15 mm bits. A bit 0.05 mm larger leaves a ring of only 0.050 mm (through)
+    or 0.035 mm (buried), and the hole comes within 0.140 or 0.126 mm of a line of another
+    net. If you cannot do this, tell us before you prepare the CAM data.
+Q4  Through vias: do you plug them with solder-mask ink (type IV-b)? Resin (type VI) is also
+    fine if it costs nothing extra. If you can only cover them, tell us first: see section
+    5.
+Q5  Laser vias: do you confirm copper filling by plating for all 611, with a dimple of 15 um
+    or less in the pads?
+Q6  Solder mask: can you keep the 0.10 mm bridges on both sides in green mask (section 7)?
+    If not, tell us which ones you would lose.
+Q7  Panel: please send the panel drawing (section 9).
+
+1. FILES
+- Gerber RS-274X and Excellon, metric 4:4, one common origin at the lower left board corner.
+  All coordinates here are in mm from that corner, seen from the Top, also for Bottom.
+- The L2 and L5 Gerbers are positive plots, not negative plane files.
+  zulu_a7_fab_b.GTL                 L1 Top copper
+  zulu_a7_fab_b.G1                  L2 GND plane
+  zulu_a7_fab_b.G2                  L3 signal copper
+  zulu_a7_fab_b.G3                  L4 signal copper
+  zulu_a7_fab_b.G4                  L5 VCC3V3 plane
+  zulu_a7_fab_b.GBL                 L6 Bottom copper
+  zulu_a7_fab_b.GTS                 Top solder mask
+  zulu_a7_fab_b.GBS                 Bottom solder mask
+  zulu_a7_fab_b.GTO                 Top legend
+  zulu_a7_fab_b.GBO                 Bottom legend
+  zulu_a7_fab_b.GTP                 Top paste
+  zulu_a7_fab_b.GBP                 Bottom paste
+  zulu_a7_fab_b.GM                  Board outline
+  zulu_a7_fab_b-RoundHoles.TXT      Top to Bottom: 376 x 0.20, 2 x 0.85, 58 x 1.016
+  zulu_a7_fab_b-RoundHoles.TX3      L3-SIG to L4-SIG: 97 x 0.15
+  zulu_a7_fab_b-RoundHoles.TX6      Top to L2-GND: 197 x 0.15
+  zulu_a7_fab_b-RoundHoles.TX7      L2-GND to L3-SIG: 136 x 0.15
+  zulu_a7_fab_b-RoundHoles.TX9      L4-SIG to L5-VCC3V3: 124 x 0.15
+  zulu_a7_fab_b-RoundHoles.TX10     L5-VCC3V3 to Bottom: 154 x 0.15
+  zulu_a7_fab_b-SlotHoles.TXT       Top to Bottom: plated slots
+  zulu_a7_fab_b.LDP                 layer pair of each drill file
+  zulu_a7_fab_b.DRR                 drill report
+  Zulu_A7_Fab_B_Rev_7_PCBWay_VIA_IN_PAD.csv
+                                    the 127 laser vias in or at SMD pads
+- Every hole in the drill files was matched one to one with the board. Altium's design rule
+  check of this board: 40 rules, no violation, none waived.
+- This ZIP holds fabrication data only. Assembly files are separate.
+
+2. STACK-UP AND IMPEDANCE
+  Top                   0.035 mm      1/3 oz foil plated to 1 oz
+    prepreg L1-L2       0.1015 mm     3313
+  L2-GND                0.018 mm      1/3 oz foil plated to 0.5 oz
+    prepreg L2-L3       0.0713 mm     1080
+  L3-SIG                0.015 mm      0.5 oz, core copper
+    core L3-L4          1.065 mm      S1000-2M
+  L4-SIG                0.015 mm      0.5 oz, core copper
+    prepreg L4-L5       0.0711 mm     1080
+  L5-VCC3V3             0.018 mm      1/3 oz foil plated to 0.5 oz
+    prepreg L5-L6       0.1015 mm     3313
+  Bottom                0.035 mm      1/3 oz foil plated to 1 oz
+- Material: Shengyi S1000-2M core and S1000-2MB prepreg, Tg 180. Finished thickness 1.60 mm
+  +/-0.16, with solder mask.
+- This is your stack-up file of 2026-10-27 for our earlier Zulu A7 HDI board (data package
+  Zulu_A7_HDI_Optimized_PCBWay_Fabrication_2026-10-07), the version without an L2-L5 drill.
+  If anything must change, ask first.
+- Impedance: only USB_D_P / USB_D_N, on Top over the L2 GND plane. 90 ohm differential
+  +/-10 %.
+- Drawn: 0.15 mm lines, 0.15 mm gap. The nets are 12.33 and 12.09 mm long, without a via.
+  9.2 mm run at this gap.
+- To reach 90 ohm you may trim the lines of this pair by up to 0.005 mm in width, centre
+  lines unchanged. On our earlier board you used 5.78 mil lines with a 6.032 mil gap. Send
+  us the values. Change no other line for impedance.
+
+3. COPPER
+- Smallest line 0.0762 mm, on Top, L3-SIG, L4-SIG and Bottom. Smallest gap between nets
+  0.09 mm.
+- Top and Bottom have a GND fill and supply areas. 770 teardrops at vias and pads. Keep
+  them.
+- Supply pads and the exposed pad of U2 are joined to their copper area without a thermal
+  gap, on purpose. The exposed pad of U8 is not joined to the Bottom fill: its 5 laser vias
+  and U8 pins 3, 10, 13, 16 and 27 connect it. GND pads in the fill have spokes, as drawn.
+  Do not add or remove thermal reliefs.
+- Planes L2 and L5: 0.250 mm from all four board edges.
+- Outer fill: 0.400 mm from the edges. Nearest other copper: lands X4-MP1 and X4-MP2
+  0.300 mm and lines 0.327 mm at the south edge, C78 0.390 mm at the west edge. This copper
+  stays.
+- L2 and L5: the copper webs between antipads go down to 0.003 mm. CAM may remove webs under
+  0.10 mm and the small islands this leaves. No via and no pin loses its plane (checked). Do
+  not make antipads smaller.
+- Gaps under 0.10 mm between copper of the same net may be filled, in pours and between
+  lands and lines.
+- Apart from this, the USB pair (section 2) and your etch compensation: do not resize
+  copper.
+
+4. VIAS
+  Drill file       From - to                Count   Drill   Land    Ring    Kind
+  RoundHoles.TXT   Top - Bottom             376     0.20    0.35    0.075   through
+  RoundHoles.TX3   L3-SIG - L4-SIG          97      0.15    0.27    0.060   buried
+  RoundHoles.TX6   Top - L2-GND             197     0.15    0.30    0.075   laser
+  RoundHoles.TX7   L2-GND - L3-SIG          136     0.15    0.30    0.075   laser
+  RoundHoles.TX9   L4-SIG - L5-VCC3V3       124     0.15    0.30    0.075   laser
+  RoundHoles.TX10  L5-VCC3V3 - Bottom       154     0.15    0.30    0.075   laser
+- These are bit sizes. Do not use a larger bit, enlarge a land beyond your etch
+  compensation, or move a via without asking. Laser vias may be drilled at 0.127 mm, as on
+  our earlier board.
+- Laser vias (611): fill with copper by plating, no paste and no resin. This includes the
+  ones that carry no other via.
+- 127 laser vias are in or at 104 SMD pads of 54 parts (58 Top, 69 Bottom). They must be
+  flat: dimple 15 um or less. The list is in Zulu_A7_Fab_B_Rev_7_PCBWay_VIA_IN_PAD.csv.
+- Buried vias (97): fill all with resin, not copper, and planarize. Cap them with plated
+  copper where a laser via lands: 50 on the L3 side, 66 on the L4 side.
+- Stacked: 111 laser vias Top-L2 on L2-L3 and 114 L5-Bottom on L4-L5.
+- At 40 sites L2-L3, L3-L4 and L4-L5 stand in one column; 8 of these are full columns of
+  five drills from Top to Bottom. They are separate drills on filled vias. There is no L2-L5
+  drill: do not merge them.
+- At 4 places drills of different laminations and nets are closer than 0.24 mm in plan view,
+  or overlap. This is intended. They share no copper layer. Do not move or merge them:
+  CHAN-CLK Top-L2 at 51.507 / 11.043        GND L4-L5 at 51.525 / 10.925
+  LED0_G Top-L2 at 40.650 / 6.079           CHAN20 L5-Bot at 40.614 / 6.221
+  VCC3V3 L5-Bot at 27.950 / 3.800           TDI Top-L2 at 27.686 / 3.971
+  VU Top-L2 at 9.400 / 7.020                PWR_FB2 L5-Bot at 9.750 / 7.050
+
+5. THROUGH VIAS
+- All 376 through vias (0.20 mm drill, 0.35 mm land): plug them with solder-mask ink and
+  cover them on both sides, IPC-4761 type IV-b. No open hole may stay.
+- Resin filling (type VI) is also accepted. No copper cap is needed: none of these vias is
+  in a pad.
+- If you can only cover the vias, tell us before production. Then the mask opening of the
+  pads below must also go back to the pad edge on the side of the via: these 5 vias touch a
+  pad of their own net, and as drawn the opening ends 0.025 to 0.040 mm from the hole.
+  EE-CLK at 27.625 / 18.425     Top       opening of U2-62
+  LD4_A at 3.700 / 13.825       Bottom    opening of R108-2
+  GND at 4.750 / 4.600          Bottom    opening of R102-2
+  GND at 6.775 / 5.950          Bottom    opening of R114-2
+  VCC3V3 at 58.200 / 3.500      Bottom    opening of R1-3 and R1-4
+
+6. COMPONENT HOLES AND SLOTS
+- Finished sizes. All are plated; there is no non-plated hole.
+  0.85 mm       2 holes     X1 (2)
+  1.016 mm      58 holes    J1 (12), JP3 (3), JP4 (3), X2 (40)
+  0.60 x 1.30   2 slots     X1-MS1 and X1-MS2, vertical, at 26.980 / 23.959 and 33.980 / 23.959
+- Slots: plated, GND, land 1.11 x 1.81 mm on Top and Bottom and 0.90 x 1.60 mm inside. Do
+  not make them round or non-plated.
+- Smallest ring: 0.142 mm on the Bottom lands of JP3 and JP4 (1.016 mm hole, 1.30 mm land).
+  Accept as drawn, do not enlarge the land. No part is soldered there.
+
+7. SOLDER MASK AND FINISH
+- Green mask on both sides, finish ENIG. Openings as drawn: no global enlargement.
+- U1: openings 1:1 with the 0.225 mm lands. Larger than the pad per side: U2 0.035 mm, X3
+  0.040 mm; all other parts 0.050 mm.
+- Keep all bridges. The smallest are drawn: 8 of 0.100 mm on Bottom, and 0.1035 mm on Top
+  between R132-1 and R131-1.
+- Where an opening is nearer than 0.035 mm to copper of another net, CAM may reduce this
+  opening, to not less than 0.02 mm per side. There are 15 such places; the nearest is
+  X4-MP2 to TDI, 0.022 mm.
+- Openings that meet, both GND, as drawn: X1-MP1 with X1-MS1 and X1-MP4 with X1-MS2.
+- All through vias and all other laser vias on Top and Bottom are covered by mask. The 127
+  laser vias of section 4 lie in or at the pad openings: they are copper-filled and get no
+  mask inside the opening. No separate opening is drawn for any via.
+
+8. LEGEND AND MARKS
+- White, both sides, as drawn. Smallest text 0.80 mm high, smallest line 0.15 mm.
+- Exception: 5 lines of 0.12 mm at X4. You may print them at 0.15 mm.
+- Clip legend at mask openings. Do not move the round polarity dots.
+- Print no mark of your own on the board (order code, UL, date): on the rails only.
+- The 6 fiducials on the board (1.0 mm copper, 2.0 mm opening) have no mask, no legend and
+  no paste on them.
+
+9. OUTLINE AND PANEL
+- Outline 68.58 x 25.40 mm, rectangle, +/-0.10 mm (file .GM, line centre).
+- Every edge of the board is ROUTED. No V-cut and no V-score anywhere.
+- One board per panel, for the bare boards too: one of them is the profile board.
+- Rails along the two long edges (north and south), each behind a routed slot of at least
+  2 mm.
+- Connector X1 stands 0.72 mm past the north edge: keep rail, tabs and tooling clear of it.
+- Global fiducials on the rails, top and bottom. Your marks go on the rails only, never on
+  the board.
+- Mouse-bite tabs with all perforations fully OUTSIDE the board outline. Tabs only in these
+  windows (mm from the lower left board corner, seen from the Top):
+- South edge x 2.0 to 14.0 and 61.0 to 67.0: at least one tab in each window.
+- North edge x 2.0 to 24.0 and 37.0 to 61.0: at least one tab in each window.
+- East edge y 2.0 to 16.0: free for one more tab if you want it.
+- West edge: no tab (X3, C78 and C13 are too close).
+- Measured from these windows: nearest part 1.74 mm, nearest capacitor across the edge
+  3.03 mm, nearest outer copper of a net other than GND 0.51 mm.
+- Depanel with a router and a support fixture, never by hand. Sand or mill the tab rests
+  flush with the outline (+/-0.10 mm): pin header housings will sit flush with the long
+  edges.
+- Before routing and sanding, cover the openings of X3 and X1 with tape. Remove dust with
+  vacuum or dry air, no washing. Remove the tape afterwards.
+- Send the panel drawing for our approval before production.
+
+10. ACCEPTANCE
+- IPC-6012 Class 2.
+- 100 % electrical test against the netlist from these files. Please send the test report.
+- Bow and twist 0.5 % maximum: the card socket and the 0.5 mm BGA need a flat board.
+- Please send microsection photos of a coupon with a column of five stacked drills (Top to
+  Bottom), like the one at 9.20 / 5.75, and of a plugged through via, and the impedance test
+  report of your coupon.
+
+11. CHANGES AGAINST REV 4
+- Reference: Rev 4 of 2026-12-11 (REV 2.7). Rev 5 and Rev 6 were never released.
+- Same: outline, stack-up, via sizes, slots of X1.
+- All routing is new. GND fill and supply areas on Top and Bottom are new, and so are the
+  teardrops.
+- Vias: laser 1,328 -> 611, buried 406 -> 97, through 321 -> 376.
+- New: C169, R137, R138 and X5, and the fiducials FD1 to FD6.
+- X3 is another part with other lands: 503398-1892, was 2908-05WB-MG.
+- Moved: C4, C38, C40, C41, C119, C121, C122, C133, C137, C138, C139, C152, C153, C154, J1,
+  R24, R29 and R33.
+- 0603 capacitors: lands 1.10 x 0.85 mm, were 1.10 x 1.00 mm.
+- All copper, mask, paste and legend plots and all round-hole files differ from Rev 4.

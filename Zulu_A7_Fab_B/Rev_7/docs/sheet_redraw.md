@@ -23,7 +23,8 @@ board file was not touched (md5 e47da770; the six fiducials came later the same 
 | 6 | `zulu_a7_5` | FPGA SIGNALS AND CONFIGURATION | 53433a6e | 4ad8f607 |
 | 7 | `zulu_a7_6` | FPGA POWER | 04a620f2 | 1bcbfcb3 |
 
-Schematic PDF: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b_schematic.pdf`, md5 07b0ef7f, seven pages of 11 x 17 in (before: 904f10b7, Letter).
+Schematic PDF: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b_schematic.pdf`, md5 59f90144, seven pages of 11 x 17 in (before: 904f10b7, Letter). On 2026-12-27
+the part number of C165 was corrected: sheet 2 is e1715ccd now, and the PDF was 07b0ef7f before. The drawing is the same.
 
 ## Changed beside the drawing
 
@@ -63,8 +64,10 @@ Undo: `backups/pre-sheet-redraw_2026-12-24/` (not in git) holds the old sheets, 
 
 ## Found while drawing (nothing changed)
 
-- VCC1V0 carries about 165 uF, its regulator U7 advises 30 uF at most. Measure start-up on the first board; if it fails, remove C141 to C143 first.
-- VCC3V3 carries about 167 uF beyond the 22 uF for which the U8 compensation was worked out. Do a load-step test.
+- VCC1V0 carries about 165 uF, its regulator U7 advises 30 uF at most. Measure start-up on the first board; if it stalls, see the
+  operating limits in `docs/ltc3556.md` (removing C141 to C143 alone does not cure it).
+- VCC3V3 carries about 167 uF in all, the 22 uF of C80 included; the U8 compensation was worked out for 22 uF. The extra capacitance
+  raises the phase margin. A load-step test on the first board is enough.
 - LD3 shows VCC1V8 and VCC3V3 only, not VCC1V0.
 - There is no ESD or surge part on the USB port, and U2 cannot sense whether USB is plugged in.
 - U3 pins 43 and 49 have no capacitor of their own and U3 has no bulk capacitor near it. C11 is about 46 mm from U4, C38 about 19 mm from Q1, C133 about 13 mm from U10.

@@ -80,7 +80,7 @@ COMPS = os.path.join(HERE, 'route', 'illustration', 'comps.json')
 PCB = os.path.join(ROOT, 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc')
 OUT = os.path.join(ROOT, 'docs', 'board_illustration_top.png')
 OUT_BOTTOM = os.path.join(ROOT, 'docs', 'board_illustration_bottom.png')
-RELEASED_MD5 = '15fb8c95e6c7bf5d7244968d5c76f2e7'    # Fab B Rev 7 2026-12-24 with fiducials, not released (Rev 6: 5109fff4 2026-12-18 LD5 blue; Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
+RELEASED_MD5 = 'fee381b0d327c96eb450c58cff0cfc68'    # Fab B Rev 7 released 2026-12-27, C165 part number only (2026-12-24 with fiducials: 15fb8c95; Rev 6: 5109fff4 2026-12-18 LD5 blue; Rev 4: 4ab7ce28 2026-12-11; Rev 2: e7c1957d 2026-12-07 J1 pin-1 dot, silk only (2026-12-07 Pmod order: 2e0c3b63; 2026-12-03: 4731c5d2; 2026-11-28: f3a2a8a8; 2026-11-24: 0fafba3d; 2026-11-20: 14a06f6d))
 
 # colours as the Asar picture
 BOARD, COPPER, PAD, SILK, DRILL = '#14361f', '#2c6b3e', '#c9a94a', '#ffffff', '#0a0a0a'

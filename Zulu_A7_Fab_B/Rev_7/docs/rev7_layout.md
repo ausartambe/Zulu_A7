@@ -1,7 +1,7 @@
 # Zulu A7 Fab B Rev 7: the routing redrawn on a clean 45-degree grid (2026-12-23) and the finishing pass (2026-12-24)
 
-**Status: applied in Altium and saved, DRC 0 violations / 0 warnings with all rules (`docs/drc_rev7.drc`). Not released:** Gerbers,
-drills, BOM, CPL and notes are still to be made, and nothing has been tried on hardware.
+**Status: files for PCBWay made on 2026-12-27 (`docs/release_2026-12-27.md`), DRC 0 violations / 0 warnings with all rules. Not ordered
+yet, and nothing has been tried on hardware.**
 
 Rev 7 is the Rev 6 board (PcbDoc md5 5109fff4) with new tracks and vias, and since 2026-12-24 with ground fill, supply areas, 15 moved
 small parts, more printed names and six fiducials. Outline, connectors, nets and FPGA pins are the same (the schematic sheets were redrawn on 2026-12-24 with the
@@ -10,8 +10,10 @@ same netlist, `docs/sheet_redraw.md`), so the pin file
 before the finishing pass; pictures in `docs/rev7_compare/`).
 
 Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
-- md5 15fb8c95e6c7bf5d7244968d5c76f2e7, 5997056 bytes, saved 2026-12-24 13:42
-- SHA-256 1CBD1F8983FAD684163AC785D1E30187265C0BBAF244093E397A5B3B3DD4AC66
+- md5 fee381b0d327c96eb450c58cff0cfc68, 5997056 bytes, 2026-12-27 02:44
+- SHA-256 FEFC05A208F343093AAFF857A12CD7F5F10A368EB3198D927483234BEF0C1FE8
+- Only the part number of C165 was corrected on 2026-12-27 (`tools/route/c165_mpn/`). The board before that, saved 2026-12-24 13:42, is
+  15fb8c95; the copper is the same.
 - Earlier saves: 8ed499fe (re-route), ba1105bc (dimensions), 7d0f58e7 (Bottom label REV 3.0), all 2026-12-23;
   286c6e34 (finishing pass before the corrections of the review), 2026-12-24 08:16; e47da770 (finishing pass), 2026-12-24 09:02.
 - Library `zulu_a7.PcbLib`: made from the board of the finishing pass; the fiducials are free pads and not in it, md5 bb4101724def0175d7c58ab669c2a9f6.
