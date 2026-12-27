@@ -11,13 +11,14 @@ module zulu_sdram_model #(
     output integer refreshes
 );
     logic [15:0] model_dq = 0;
-    logic model_oe = 0;
+    logic [1:0] model_oe = 0;
     logic [15:0] memory [0:8191];
     logic [12:0] row [0:3];
     integer active_cycle [0:3], available_cycle [0:3];
     integer cycle = 0, refresh_cycle = 0, last_refresh = -100;
     integer index, due, bank;
-    assign dq = model_oe ? model_dq : 16'hzzzz;
+    assign dq[7:0] = model_oe[0] ? model_dq[7:0] : 8'hzz;
+    assign dq[15:8] = model_oe[1] ? model_dq[15:8] : 8'hzz;
     initial begin
         refreshes = 0;
         for (integer i = 0; i < 8192; i = i + 1) memory[i] = 0;
@@ -48,9 +49,14 @@ module zulu_sdram_model #(
                         if (!dqm[1]) memory[index][15:8] = dq[15:8];
                         due = cycle + 2;
                     end else begin
-                        model_dq <= #(3 * CLOCK_PERIOD_NS + 5.4) memory[index];
-                        model_oe <= #(3 * CLOCK_PERIOD_NS + 5.4) 1'b1;
-                        model_oe <= #(4 * CLOCK_PERIOD_NS + 2.5) 1'b0;
+                        // CAS 3, burst length 1: the data window starts at
+                        // the second SDRAM edge after READ. Do not assume
+                        // tOH guarantees data after the output starts disabling.
+                        model_dq <= #(2 * CLOCK_PERIOD_NS) 16'hxxxx;
+                        model_oe <= #(2 * CLOCK_PERIOD_NS) ~dqm;
+                        model_dq <= #(2 * CLOCK_PERIOD_NS + 5.4) memory[index];
+                        model_dq <= #(3 * CLOCK_PERIOD_NS) 16'hxxxx;
+                        model_oe <= #(3 * CLOCK_PERIOD_NS + 5.4) 2'b00;
                         due = cycle + 1;
                     end
                     if (due < active_cycle[bank] + 5) due = active_cycle[bank] + 5;

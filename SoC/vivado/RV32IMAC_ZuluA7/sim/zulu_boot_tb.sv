@@ -162,14 +162,14 @@ module sdhc_card (
     output reg miso,
     output integer command_count
 );
-    reg [7:0] sector [0:7][0:511];
+    reg [7:0] sector [0:31][0:511];
     reg [7:0] payload [0:511];
-    reg [7:0] linux_payload [0:1023];
+    reg [7:0] linux_payload [0:4095];
     reg [4095:0] linux_image;
     reg [7:0] transmit [0:519];
     reg [47:0] command_shift, next_shift;
     integer command_bits, command_started, transmit_count, transmit_byte, transmit_bit;
-    integer card_ready, application_command, index, fd, payload_size, linux_size;
+    integer card_ready, application_command, index, fd, payload_size, linux_size, sector_count;
 
     initial begin
         miso = 1;
@@ -177,10 +177,8 @@ module sdhc_card (
         transmit_byte = 0; transmit_bit = 0; card_ready = 0;
         application_command = 0; command_count = 0;
         for (index = 0; index < 512; index = index + 1) begin
-            sector[0][index] = 0; sector[1][index] = 0;
-            sector[2][index] = 0; sector[3][index] = 0; sector[4][index] = 0;
-            sector[5][index] = 0; sector[6][index] = 0; sector[7][index] = 0;
-            linux_payload[index] = 0; linux_payload[index + 512] = 0;
+            for (integer s = 0; s < 32; s = s + 1) sector[s][index] = 0;
+            for (integer s = 0; s < 8; s = s + 1) linux_payload[index + s * 512] = 0;
             payload[index] = 0;
         end
         fd = $fopen("firmware/blink_sd.bin", "rb");
@@ -220,13 +218,21 @@ module sdhc_card (
             if (!fd) $fatal(1, "Cannot open Linux stub");
             linux_size = $fread(linux_payload, fd);
             $fclose(fd);
-            if (linux_size <= 512 || linux_size > 1024) $fatal(1, "Linux stub must span two sectors");
+            if (linux_size <= 512 || linux_size > 4096) $fatal(1, "Linux stub size is invalid");
             for (index = 0; index < linux_size; index = index + 1)
-                if (index < 512) sector[5][index] = linux_payload[index];
-                else sector[7][index - 512] = linux_payload[index];
+                sector[5 + 2 * (index / 512)][index % 512] = linux_payload[index];
             if (!$test$plusargs("truncated_linux")) begin
-                sector[2][16] = 6; sector[2][17] = 0;
-                sector[2][18] = 0; sector[2][19] = 0;
+                sector_count = (linux_size + 511) / 512;
+                for (index = 0; index < sector_count - 1; index = index + 1) begin
+                    sector[2][4 * (4 + 2 * index)] = 6 + 2 * index;
+                    sector[2][4 * (4 + 2 * index) + 1] = 0;
+                    sector[2][4 * (4 + 2 * index) + 2] = 0;
+                    sector[2][4 * (4 + 2 * index) + 3] = 0;
+                end
+                sector[2][4 * (4 + 2 * (sector_count - 1))] = 8'hff;
+                sector[2][4 * (4 + 2 * (sector_count - 1)) + 1] = 8'hff;
+                sector[2][4 * (4 + 2 * (sector_count - 1)) + 2] = 8'hff;
+                sector[2][4 * (4 + 2 * (sector_count - 1)) + 3] = 8'h0f;
             end
             sector[3][32] = "L"; sector[3][33] = "I"; sector[3][34] = "N";
             sector[3][35] = "U"; sector[3][36] = "X"; sector[3][37] = " ";
@@ -239,6 +245,50 @@ module sdhc_card (
             sector[3][61] = (linux_size >> 8) & 255;
             sector[3][62] = (linux_size >> 16) & 255;
             sector[3][63] = (linux_size >> 24) & 255;
+        end
+        if ($test$plusargs("sparse_file")) begin
+            if (!$value$plusargs("sparse_image=%s", linux_image))
+                $fatal(1, "Missing sparse image path");
+            fd = $fopen(linux_image, "rb");
+            if (!fd) $fatal(1, "Cannot open sparse image");
+            linux_size = $fread(linux_payload, fd);
+            $fclose(fd);
+            if (linux_size < 512 || linux_size > 4096 || linux_size % 512)
+                $fatal(1, "Sparse test image size is invalid");
+            sector_count = linux_size / 512;
+            for (index = 0; index < linux_size; index = index + 1)
+                sector[5 + 2 * (index / 512)][index % 512] = linux_payload[index];
+            for (index = 0; index < sector_count - 1; index = index + 1) begin
+                sector[2][4 * (4 + 2 * index)] = 6 + 2 * index;
+                sector[2][4 * (4 + 2 * index) + 1] = 0;
+                sector[2][4 * (4 + 2 * index) + 2] = 0;
+                sector[2][4 * (4 + 2 * index) + 3] = 0;
+            end
+            sector[2][4 * (4 + 2 * (sector_count - 1))] = 8'hff;
+            sector[2][4 * (4 + 2 * (sector_count - 1)) + 1] = 8'hff;
+            sector[2][4 * (4 + 2 * (sector_count - 1)) + 2] = 8'hff;
+            sector[2][4 * (4 + 2 * (sector_count - 1)) + 3] = 8'h0f;
+            sector[3][32] = "L"; sector[3][33] = "I"; sector[3][34] = "N";
+            sector[3][35] = "U"; sector[3][36] = "X"; sector[3][37] = "S";
+            sector[3][38] = "P"; sector[3][39] = " "; sector[3][40] = "B";
+            sector[3][41] = "I"; sector[3][42] = "N"; sector[3][43] = 8'h20;
+            sector[3][58] = 4;
+            sector[3][60] = linux_size & 255;
+            sector[3][61] = (linux_size >> 8) & 255;
+            sector[3][62] = (linux_size >> 16) & 255;
+            sector[3][63] = (linux_size >> 24) & 255;
+            sector[3][64] = "L"; sector[3][65] = "I"; sector[3][66] = "N";
+            sector[3][67] = "U"; sector[3][68] = "X"; sector[3][69] = " ";
+            sector[3][70] = " "; sector[3][71] = " "; sector[3][72] = "B";
+            sector[3][73] = "I"; sector[3][74] = "N"; sector[3][75] = 8'h20;
+            sector[3][90] = 3; sector[3][92] = payload_size & 255;
+            sector[3][93] = (payload_size >> 8) & 255;
+            if ($test$plusargs("sparse_bad_header")) sector[5][0] ^= 8'h01;
+            if ($test$plusargs("sparse_bad_data")) sector[9][40] ^= 8'h01;
+            if ($test$plusargs("sparse_truncated")) begin
+                sector[2][24] = 8'hff; sector[2][25] = 8'hff;
+                sector[2][26] = 8'hff; sector[2][27] = 8'h0f;
+            end
         end
     end
 
@@ -266,7 +316,7 @@ module sdhc_card (
                 55: begin application_command = 1; queue_byte(card_ready ? 0 : 1); end
                 41: begin if (application_command) card_ready = 1; application_command = 0; queue_byte(0); end
                 58: begin queue_byte(0); queue_byte(bad_card ? 8'h80 : 8'hc0); queue_byte(8'hff); queue_byte(8'h80); queue_byte(0); end
-                17: begin queue_byte(0); if (argument < 8) queue_sector(argument); end
+                17: begin queue_byte(0); if (argument < 32) queue_sector(argument); end
                 default: queue_byte(8'h04);
             endcase
         end

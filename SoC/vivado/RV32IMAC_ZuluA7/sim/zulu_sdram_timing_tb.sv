@@ -14,7 +14,8 @@ module zulu_sdram_timing_tb;
     tri [15:0] sdram_dq;
     wire [31:0] refreshes;
     logic [31:0] value;
-    time reset_released_at;
+    logic [31:0] masked_expected, test_address, test_pattern;
+    time reset_released_at, continuous_started;
     integer read_min = 99999, read_max = 0, read_count = 0;
     integer write_min = 99999, write_max = 0, write_count = 0;
 
@@ -88,6 +89,19 @@ module zulu_sdram_timing_tb;
         request(0, 32'h81000000, 0, 0);
         if (value !== 32'h55667788) $fatal(1, "SDRAM bank read: %h", value);
 
+        for (integer mask = 0; mask < 16; mask = mask + 1) begin
+            request(1, 32'h80000180, 32'h11223344, 4'hf);
+            request(1, 32'h80000180, 32'ha1b2c3d4, mask[3:0]);
+            masked_expected = 32'h11223344;
+            for (integer byte_index = 0; byte_index < 4; byte_index = byte_index + 1)
+                if (mask & (1 << byte_index))
+                    masked_expected[byte_index * 8 +: 8] =
+                        (32'ha1b2c3d4 >> (byte_index * 8));
+            request(0, 32'h80000180, 0, 0);
+            if (value !== masked_expected)
+                $fatal(1, "SDRAM mask %h read %h expected %h", mask[3:0], value, masked_expected);
+        end
+
         for (integer i = 0; i < 64; i = i + 1) begin
             request(1, 32'h80000400 + (i * 4), i ^ 32'h5a5a1234, 4'hf);
             request(0, 32'h80000400 + (i * 4), 0, 0);
@@ -95,8 +109,22 @@ module zulu_sdram_timing_tb;
                 $fatal(1, "SDRAM latency sample read: %h", value);
         end
 
+        for (integer bank = 0; bank < 4; bank = bank + 1)
+            for (integer row = 0; row < 2; row = row + 1)
+                for (integer last = 0; last < 2; last = last + 1) begin
+                    test_address = 32'h80000000 + (bank << 24) + (row << 11) +
+                                   (last ? 2044 : 0);
+                    test_pattern = 32'hc0010000 ^ (bank << 16) ^ (row << 8) ^ last;
+                    request(1, test_address, test_pattern, 4'hf);
+                    request(0, test_address, 0, 0);
+                    if (value !== test_pattern)
+                        $fatal(1, "SDRAM bank/row boundary %h read %h",
+                               test_address, value);
+                end
+
         @(negedge clk);
         wb_cyc = 1; wb_stb = 1; wb_we = 1; wb_sel = 4'hf;
+        continuous_started = $time;
         for (integer i = 0; i < 120; i = i + 1) begin
             wb_adr = 32'h80000200 + (i * 4);
             wb_dat_w = i;
@@ -104,17 +132,40 @@ module zulu_sdram_timing_tb;
             @(posedge clk); #1;
         end
         wb_cyc = 0; wb_stb = 0;
+        if (($time - continuous_started) > 120 * 27 * 20)
+            $fatal(1, "Continuous SDRAM writes exceeded baseline throughput");
         repeat (800) @(negedge clk);
         if (refreshes < 3) $fatal(1, "Periodic SDRAM refresh did not run");
         request(0, 32'h800003dc, 0, 0);
         if (value !== 119) $fatal(1, "Back-to-back SDRAM request lost: %h", value);
+        if (read_min > 25 || read_max > 33 || write_min > 25 || write_max > 33)
+            $fatal(1, "SDRAM request latency regressed: reads=%0d..%0d writes=%0d..%0d",
+                   read_min, read_max, write_min, write_max);
+
+        @(negedge clk);
+        wb_cyc = 1; wb_stb = 1; wb_we = 1; wb_sel = 4'hf;
+        wb_adr = 32'h80000100; wb_dat_w = 32'h12345678;
+        wait (dut.dq_tristate == 16'h0000);
+        #1 reset = 1;
+        #1;
+        if (sdram_cke !== 0 || sdram_cs_n !== 1 || sdram_dq !== 16'hzzzz)
+            $fatal(1, "SDRAM pins were not parked on reset during a write");
+        @(negedge clk);
+        wb_cyc = 0; wb_stb = 0;
+        repeat (3) @(negedge clk);
+        reset = 0;
+        reset_released_at = $time;
+        wait (init_done);
+        request(1, 32'h80000100, 32'hcafebabe, 4'hf);
+        request(0, 32'h80000100, 0, 0);
+        if (value !== 32'hcafebabe) $fatal(1, "SDRAM access after reset: %h", value);
         $display("SDRAM model request-to-ack cycles: reads=%0d min=%0d max=%0d writes=%0d min=%0d max=%0d",
                  read_count, read_min, read_max, write_count, write_min, write_max);
         $display("PASS: SDRAM power-up, forwarded-clock timing, masked access, continuous requests and refresh");
         $finish;
     end
     initial begin
-        #600000;
+        #650000;
         $fatal(1, "SDRAM timing test timeout");
     end
 endmodule

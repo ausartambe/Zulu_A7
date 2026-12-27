@@ -9,6 +9,12 @@ generated build outputs are not copied. Some reference platform files have
 local corrections and device-tree updates; the active SDRAM controller is
 `rtl\zulu_sdram_controller.sv`.
 
+The Vivado projects were relocated to `D:\Documents\Electronics\Zulu_A7`.
+Previously generated `.runs` scripts and reports still record the former
+`C:` location; do not run those archived scripts directly. For a fresh build,
+regenerate the run scripts from the relocated project. Back up any existing
+run outputs first: resetting or rerunning a Vivado run can replace them.
+
 ![RV32IMAC processor system block diagram](docs/architecture.svg)
 
 ## Status and important limits
@@ -44,9 +50,93 @@ board has been run for bench bring-up only, with the SDRAM undershoot risk
 described below still open. The Rev 4 build has not been verified on hardware.
 Before any use beyond bench bring-up, validate each board's SDRAM signal integrity and establish complete
 input/output timing constraints for the forwarded SDRAM clock, command, write,
-and read paths. The XDCs have pin locations and drive settings but no
-board-specific SDRAM I/O delay constraints for either board. Simulation and internal FPGA
-timing are not substitutes for these checks.
+and read paths. The original `zulu_linux.xpr` and `zulu_linux_rev4.xpr` have
+pin locations and drive settings but no board-specific SDRAM I/O delay
+constraints. Simulation and internal FPGA timing are not substitutes for
+these checks.
+
+**Older bitstreams contain the previous SDRAM controller.** The existing
+bitstreams of `zulu_linux.xpr`, `zulu_linux_fast.xpr`, `build\linux_icache_hw`
+and `build\linux_sparse_sd` predate the read-timing correction described
+below. They capture read data one clock (20 ns) late, after the data window
+the SDRAM data sheet guarantees. The original board has booted Linux with this
+controller, probably because the undriven bus held its last level; that has
+not been measured. Rebuilding picks up the corrected controller, but
+`zulu_linux.xpr`, `zulu_linux_fast.xpr` and `zulu_linux_rev4.xpr` have no SDRAM
+timing constraints, so a rebuild does not check this timing.
+
+### Registered SDRAM output experiment
+
+The shared controller now registers SDRAM command, address, data and
+tri-state outputs. This moves the READ command by one cycle relative to the
+unchanged capture point. The simulation model now places the CAS-3 read
+window one clock earlier and models masked bytes and the uncertain output
+enable/disable intervals. With that model, the previous controller returned
+high-impedance data; the corrected controller passed the SDRAM regression,
+including all byte masks, refresh, continuous writes and reset during a write.
+Measured request-to-ack latency in this simulation was 25 to 33 cycles for
+both reads and writes at 50 MHz; this does not establish full Linux boot time.
+
+The separate original-HDI experimental projects include the assumption-based
+SDRAM constraints below and retain the instruction cache:
+
+- `build\linux_sdram_io_fast`: speed grade -2 and the existing fast
+  `LINUX.BIN` firmware.
+- `build\linux_sdram_io`: speed grade -2 and the experimental sparse-image
+  firmware, which also supports raw-image fallback.
+- `build\linux_sdram_io_grade1`: speed grade -1 comparison using the sparse
+  firmware; this is not the original board's -2 target.
+
+For a fresh project, `scripts\create_linux_icache_project.tcl` and
+`scripts\build_linux_icache_project.tcl` accept `sdram_fast`, `sdram` or
+`sdram1` as their respective mode. They refuse to overwrite existing project
+directories or bitstreams.
+
+Post-route slack in nanoseconds using the exploratory constraints:
+
+| Project | SDRAM read setup/hold | SDRAM output setup/hold | Overall setup/hold |
+| --- | ---: | ---: | ---: |
+| -2 fast loader | +2.221/+5.828 | +5.256/+6.253 | +2.221/+0.079 |
+| -2 sparse loader | +2.221/+5.828 | +5.256/+6.253 | +2.221/+0.067 |
+| -1 sparse comparison | +1.827/+5.828 | +5.245/+6.156 | +1.056/+0.048 |
+
+Each route placed 16 read, 16 tri-state and 38 output registers in I/O logic,
+and its default DRC reported zero checks. Other I/O delays remain unconstrained;
+these figures are not complete board timing sign-off.
+
+Experimental bitstreams and SHA-256:
+
+- `build\linux_sdram_io_fast\zulu_linux_sdram_io_fast_experimental.bit`:
+  `54835B9B0BC48C0869A8E97AF544824D29FB9A12E7F861BC71E29B43A2E2812D`
+- `build\linux_sdram_io\zulu_linux_sdram_io_experimental.bit`:
+  `FE8C704D9D1B7E6E0E2C9A7495897F13CAF7D2DAC511C97EA516B6C2BC209D6C`
+- `build\linux_sdram_io_grade1\zulu_linux_sdram_io_grade1_experimental.bit`:
+  `94A254126BFFC3F39F355F8910CB36E96596F4019F0551CBC8B4BDC734A01201`
+
+Small raw-loader/cache and sparse-loader/cache tests completed in 24.40612 ms
+and 56.67179 ms of simulated time respectively, with both the previous and
+corrected controller. The previous-controller runs used the previous timing
+model; the corrected runs used the corrected model. These are not full Linux
+loading or boot measurements. The board GPIO startup simulation timed out
+with both the previous and corrected controller; its cause has not been
+diagnosed.
+
+These are not electrical or timing sign-off. The exploratory constraints are
+not validated board timing bounds, and the original board's modeled SDRAM
+undershoot remains unresolved. None of these images has been run on hardware.
+Until the board's electrical and timing behavior has been validated, the only
+permitted use is this bench test on the original HDI board:
+
+- Load `zulu_linux_sdram_io_fast_experimental.bit` over JTAG only. Do not
+  write it to the configuration flash; a power cycle then removes it.
+- Use a `LINUX.BIN` that has already reached the login prompt on that board.
+- If it fails, `build\linux_icache_hw` may be loaded the same way for
+  comparison: it has the instruction cache with the previous controller.
+- Do not load `linux_sdram_io_grade1`. It is built for a -1 part, and Vivado
+  does not prevent loading it into the board's -2 part.
+
+A successful boot does not prove timing margin: images with the previous
+controller also booted. Follow it with a long memory test under Linux.
 
 The timing and electrical studies below describe the **original HDI board**,
 not the no-Pmod Rev 4 board. At the previous 100 MHz setting, a Vivado route had worst internal
@@ -95,6 +185,89 @@ physical rework is not planned. This read-only model does not verify a
 practical rework, the write path, or timing with actual resistor placement.
 Treat the Linux SDRAM design as bench-only until the electrical and timing
 behavior is validated by measurement.
+
+### Original HDI SDRAM exploratory timing and SI (2026-12-24)
+
+The original-board U3 is `AS4C32M16SB-7TCN`, commercial temperature range
+0--70 C; this analysis is not applicable to Rev 4. The separately applied
+`constraints\zulu_hdi_sdram_exploratory.xdc` was **not part of either
+original Linux project** and is not a hardware-release constraint. It was
+applied to the existing routed checkpoints without changing those projects or
+bitstreams; the separate registered-output projects now include it.
+
+The SDRAM data sheet (Rev. 1.2, tables 16--17) specifies, at CAS latency 3,
+`tAC` maximum 5.4 ns, `tLZ` minimum 0 ns, `tIS` minimum 1.5 ns and `tIH`
+minimum 0.8 ns. Its AC values have specified load, threshold and 1 ns
+transition conditions. The controller's forwarded clock rises at 10 ns,
+and its read capture clock rises at 5 ns, in a 20 ns cycle.
+
+The independently checked PCB extraction has 39 connected SDRAM nets, two
+vias per net, and nominal calculated copper flight times of 0.060--0.193 ns.
+For this exploration only, each board path is assigned an **unverified**
+0--0.5 ns envelope and an additional **unverified** 1 ns is reserved for
+slew, threshold and loading effects. The resulting delays relative to the
+FPGA's forwarded-clock pin are:
+
+| Path | Minimum | Maximum |
+| --- | ---: | ---: |
+| SDRAM read DQ | 0 ns | `5.4 + 0.5 + 0.5 + 1.0 = 7.4 ns` |
+| FPGA output | `-0.8 - 0.5 - 1.0 = -2.3 ns` | `1.5 + 0.5 + 1.0 = 3.0 ns` |
+
+Zero read minimum also covers the earliest output-enable transition from
+high impedance; the SDRAM's `tOH` must not be used as a guarantee for that
+transition. The 0.5 ns envelope and 1 ns reserve are analysis assumptions,
+not measured worst-case bounds or a substitute for the data-sheet test
+conditions and receiver-threshold analysis.
+
+Vivado 2026.1 analyzed all 16 DQ inputs and 38 SDRAM outputs, including
+DQ output-enable paths, on both existing 50 MHz routes:
+
+| Check | Previous instruction-cache route | Sparse-loader route |
+| --- | ---: | ---: |
+| Worst read setup / hold | +2.221 / +5.828 ns | +2.221 / +5.828 ns |
+| Worst output setup / hold | **-2.625** / +8.140 ns | **-1.848** / +8.232 ns |
+| Outputs with setup violations | 7 | 2 |
+
+The sparse route's worst setup path is the DQ15 output-enable path; DQ14
+also violates. The previous cache route's worst is DQ14. These results depend
+on the stated assumptions. As a sensitivity check, removing the extra 1 ns
+reserve while retaining the assumed 0--0.5 ns board delays still gives
+-0.848 ns on the sparse route's DQ15 path. These are not measured timing, and they do not
+establish that every protocol-dependent enable/turnaround case is covered.
+Other interfaces remain unconstrained. Do not waive these paths or infer
+hardware sign-off from the positive internal-only slack.
+
+An IBIS/ngspice rerun exercised all 39 nets in the FPGA-to-SDRAM direction
+and the 16 DQ nets in the SDRAM-to-FPGA direction, at three model corners:
+165 isolated-net cases. The modeled worst read-side FPGA-ball voltage was
+-0.896 V on D3; 12 of 16 DQ nets exceeded the existing conservative
+ball-side DS181 AC-undershoot screening budget at the max model corner.
+That D3 waveform also rang approximately 0.283 V back into the assumed
+receiver threshold band; this does not establish a sampling-time failure.
+The FPGA-to-SDRAM simulations reached -0.571 V at the SDRAM clock pin and
+3.678 V at A4. These are simulated peaks, not measurements or definitive
+device-limit violations. The model omits crosstalk, simultaneous switching
+noise and nonideal return planes, does not span all supply tolerances, and
+does not validate the data-sheet load or actual PCB threshold-crossing
+delays. Physical probing and a qualified timing budget remain required.
+
+The routing extract, `signal-integrity-thresholds.json`, detailed timing
+reports and per-port coverage are in `build\sdram_hdi_analysis`. The extraction was
+checked against PCB SHA-256
+`F97D0F4D6FB9439ADDF64BD6DA2620E2BF3D35228E0CC4B053859F38BDB5E64B`.
+On this computer, rerun with new output paths from the project directory:
+
+```powershell
+$root = (Get-Location).Path
+$model = Join-Path $root 'build\sdram_hdi_analysis\board-routing-model.json'
+python scripts\analyze_hdi_sdram_si.py $model (Join-Path $root 'build\sdram_hdi_si_repeat.json')
+$checkpoint = Join-Path $root 'build\linux_sparse_sd\vivado\zulu_linux_icache_sparse.runs\impl_1\zulu_a7_linux_top_routed.dcp'
+& 'C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat' -mode batch -nojournal -nolog -source scripts\analyze_hdi_sdram_timing.tcl -tclargs $checkpoint (Join-Path $root 'build\sdram_hdi_timing_repeat')
+```
+
+The SI runner requires Python with NumPy and SciPy, the existing
+`Zulu_A7_no_pmod\Rev_4\si` engine and KiCad 10 `ngspice.dll`. Both runners
+refuse to overwrite their outputs. No physical measurement was performed.
 
 The original board has booted Linux to a login prompt in several runs,
 including one with the faster SPI mode. These are functional smoke tests: they
@@ -148,7 +321,7 @@ Use PowerShell with GNU Make, the xPack RISC-V compiler and Vivado 2026.1
 installed. For the tool locations on this computer:
 
 ```powershell
-cd C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7
+cd D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7
 $env:PATH = 'C:\Users\tambe\xPacks\xpack-riscv-none-elf-gcc-15.2.0-1\bin;' + $env:PATH
 make -C firmware
 vivado -mode batch -nojournal -nolog -source scripts\build.tcl
@@ -285,7 +458,7 @@ existing bitstream predates this change and must be rebuilt.
 For a fresh Linux image build using this computer's WSL distribution:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 
@@ -323,7 +496,7 @@ OpenSBI's DBCN console. A missing marker can also mean its output path failed.
 On this computer, build it from the previously completed Buildroot output:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_diagnostics_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_diagnostics_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 
@@ -395,7 +568,7 @@ test it with the existing bitstream.
 To reproduce the experimental build on this computer:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_full_speed_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_full_speed_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 
@@ -429,7 +602,7 @@ wait is not necessarily its full runtime. Profiling itself affects timing.
 To reproduce the profiling image after the full-module image has been built:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_boot_profile_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_boot_profile_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 
@@ -465,7 +638,7 @@ and the single runs do not establish repeatability.
 To reproduce the experimental build on this computer:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_speed_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_speed_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 
@@ -577,7 +750,7 @@ first verify the card's drive letter and change `$card` below if necessary:
 ```powershell
 $ErrorActionPreference = 'Stop'
 $card = 'E:\' # Confirm this is the SD card.
-$source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_diagnostics_trace_format\fw_payload.bin'
+$source = 'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_diagnostics_trace_format\fw_payload.bin'
 $target = Join-Path $card 'LINUX.BIN'
 $backup = Join-Path $env:USERPROFILE 'Desktop\Zulu-LINUX-before-trace-format.bin'
 if (-not (Test-Path -LiteralPath $target)) { throw 'Existing card image not found' }
@@ -608,7 +781,7 @@ Keep the backup and the known-working trace-detail image for recovery.
 To reproduce the build on this computer:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_format_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_format_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 
@@ -682,7 +855,7 @@ card drive letter and change `$card` as necessary:
 ```powershell
 $ErrorActionPreference = 'Stop'
 $card = 'E:\' # Confirm this is the SD card.
-$source = 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_diagnostics_trace_all\fw_payload.bin'
+$source = 'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\build\linux_diagnostics_trace_all\fw_payload.bin'
 $target = Join-Path $card 'LINUX.BIN'
 $backup = Join-Path $env:USERPROFILE 'Desktop\Zulu-LINUX-before-trace-all.bin'
 if (-not (Test-Path -LiteralPath $target)) { throw 'Existing card image not found' }
@@ -766,7 +939,7 @@ On this computer, run the focused cache test and all three CPU RTL fixtures
 from PowerShell with:
 
 ```powershell
-& 'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\test_icache_prototype.ps1'
+& 'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\test_icache_prototype.ps1'
 ```
 
 The test uses OSS CAD Suite at `C:\oss-cad-suite`, Ubuntu-24.04, the
@@ -786,16 +959,90 @@ accelerated. DMA and external-master coherence have not been verified.
 
 Even when the experimental bitstream meets its constrained internal timing,
 the XDC lacks board-specific SDRAM input and output delays. SDRAM electrical
-behavior and signal integrity are also not signed off. Do not treat this
+behavior and signal integrity are also not signed off. Apart from the JTAG-only
+comparison described under "Registered SDRAM output experiment", do not treat this
 experimental build as hardware-ready or program the board until those
 requirements are validated.
+
+#### Experimental sparse SD loader
+
+The separate `build\linux_sparse_sd\vivado\zulu_linux_icache_sparse.xpr`
+project combines the instruction cache with an experimental boot ROM. It
+searches the FAT32 root for `LINUXSP.BIN` first, then `LINUX.BIN`, and finally
+`BOOT.BIN`. A present but invalid, corrupted or truncated sparse file is a
+boot error, not a reason to fall back. The previous loader ignores
+`LINUXSP.BIN`; the previous project, ROM, image and bitstream are not replaced.
+
+The sparse format stores sector-aligned literal and zero extents. The loader
+reads the literals, recreates the zero regions in SDRAM, and uses 32-bit writes
+with byte writes only for a final partial word. It supports fragmented files,
+limits both packed and expanded sizes to 62 MiB, and checks CRC-32 of the
+header and complete packed stream before handoff. This detects accidental
+stream corruption but is not authentication, an SD block CRC check, or an
+SDRAM readback test.
+
+The generated `build\linux_sparse_sd\LINUXSP.BIN` contains the unchanged
+all-window Linux payload, including tracing and modules. Its 39,422,232 bytes
+expand from a 20,865,536-byte file; 18,569,216 zero bytes are omitted. The
+packed file's SHA-256 is
+`2B6FA50E0A2437588BCD880E02F796087EBC80BE84327E2931AEF86B4DA8DE29`.
+Packing a different payload requires a new output path; the packer refuses to
+overwrite files:
+
+```powershell
+python scripts\pack_linux_sparse.py build\linux_diagnostics_trace_all\fw_payload.bin C:\path\to\new\LINUXSP.BIN
+```
+
+On this computer, run the focused host and integrated boot tests with:
+
+```powershell
+& .\scripts\test_linux_sparse.ps1
+```
+
+The tests require OSS CAD Suite, Ubuntu-24.04, GCC and the existing Buildroot
+cross-toolchain. They check exact reconstruction, fragmented FAT chains,
+corruption and truncation rejection, word writes, and both fallback paths.
+Use `-HostOnly` for the decoder tests alone. They do not establish board SDRAM
+timing or actual SD loading speed.
+
+In accelerated RTL simulation, adding 1,024 literal bytes to a small
+fragmented fixture increased elapsed time by 16.349 ms with sparse loading,
+versus 15.554 ms with the raw fallback. This includes the sparse checksum and
+word writes; the simulated UART is accelerated. The sparse file is smaller,
+but these small-fixture results do not establish the full-image load time or
+guarantee a board-level speedup.
+
+To build a new sparse project in a separate project copy where
+`build\linux_sparse_sd\vivado` does not already exist:
+
+```powershell
+$root = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'$((Get-Location).Path)'").Trim()
+$wslHome = (wsl.exe -d Ubuntu-24.04 -- printenv HOME).Trim()
+$cross = "$wslHome/build/zulu-a7-rv32imac-zulu-vivado/host/bin/riscv32-buildroot-linux-musl-"
+wsl.exe -d Ubuntu-24.04 --cd $root -- make -C firmware ../build/linux_sparse_sd/linux_sparse_firmware.hex "RISCV_PREFIX=$cross"
+& 'C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat' -mode batch -nojournal -nolog -source scripts\create_linux_icache_project.tcl -tclargs sparse
+& 'C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat' -mode batch -nojournal -nolog -source scripts\build_linux_icache_project.tcl -tclargs sparse
+```
+
+The project creation and bitstream generation scripts refuse to overwrite
+their existing outputs. The resulting bitstream is
+`build\linux_sparse_sd\vivado\zulu_linux_icache_sparse_experimental.bit`,
+SHA-256 `E1EF76B3BCBB02FCD46E5B4F8AABF10EC9087B549B10CE8A44F8B9C4D9BFB1CD`.
+Vivado reported +5.533 ns worst constrained setup slack, +0.072 ns worst
+constrained hold slack, and no DRC findings. The timing report also lists
+52 input and 80 output ports without delay constraints; the SDRAM I/O delays
+and electrical behavior remain unsigned-off.
+**Do not program this experimental design until SDRAM timing and electrical
+validation are complete.** After sign-off, retain the previous bitstream and
+`LINUX.BIN` as recovery options; removing `LINUXSP.BIN` selects the raw
+fallback. The full-size loading improvement has not been measured on hardware.
 
 ### Trace-detail rebuild and memory locality
 
 To reproduce the diagnostic image on this computer:
 
 ```powershell
-$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'C:\Users\tambe\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_detail_wsl.sh'").Trim()
+$script = (wsl.exe -d Ubuntu-24.04 -- wslpath -a -u "'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\build_linux_trace_detail_wsl.sh'").Trim()
 wsl.exe -d Ubuntu-24.04 -- bash $script
 ```
 

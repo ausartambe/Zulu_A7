@@ -8,7 +8,13 @@ module zulu_linux_boot_tb;
 `else
     localparam integer TEST_ICACHE = 0;
 `endif
-`ifdef FAST_SD_TEST
+`ifdef SPARSE_SD_TEST
+    localparam FIRMWARE_FILE = "build/linux_sparse_sd/linux_sparse_firmware.hex";
+    localparam integer INITIAL_SPI_HALF_PERIOD = 63;
+    integer slow_periods = 0, fast_periods = 0;
+    reg fast_clock_seen = 0;
+    realtime previous_rising_edge;
+`elsif FAST_SD_TEST
     localparam FIRMWARE_FILE = "firmware/linux_fast_firmware.hex";
     localparam integer INITIAL_SPI_HALF_PERIOD = 63;
     integer slow_periods = 0, fast_periods = 0;
@@ -31,6 +37,34 @@ module zulu_linux_boot_tb;
     integer uart_length = 0;
     reg [7:0] uart_byte;
     wire bad_card = $test$plusargs("bad_card");
+
+`ifdef SPARSE_SD_TEST
+    reg [7:0] expected_image [0:4095];
+    reg [4095:0] expected_path;
+    integer expected_fd, expected_size, checked_image = 0;
+    initial if ($test$plusargs("sparse_file")) begin
+        if (!$value$plusargs("expected_image=%s", expected_path))
+            $fatal(1, "Missing sparse expected image");
+        expected_fd = $fopen(expected_path, "rb");
+        if (!expected_fd) $fatal(1, "Cannot open sparse expected image");
+        expected_size = $fread(expected_image, expected_fd);
+        $fclose(expected_fd);
+        #1;
+        for (integer i = 0; i < 8192; i = i + 1) memory.memory[i] = 16'ha5a5;
+    end
+    always @(posedge clk) if (!reset && $test$plusargs("sparse_file")) begin
+        if (dut.sdram_ack && dut.wb_we && dut.cpu.core.pc < 32'h4000 &&
+            dut.wb_sel !== 4'hf)
+            $fatal(1, "Sparse loader used a partial SDRAM write");
+        if (!checked_image && dut.cpu.core.pc == 32'h80000000) begin
+            for (integer i = 0; i < expected_size; i = i + 1)
+                if ((i % 2 ? memory.memory[i / 2][15:8] : memory.memory[i / 2][7:0])
+                    !== expected_image[i])
+                    $fatal(1, "Sparse reconstruction mismatch at byte %0d", i);
+            checked_image = 1;
+        end
+    end
+`endif
 
 `ifdef FAST_SD_TEST
     always @(posedge sck) if (!reset) begin
@@ -207,6 +241,23 @@ module zulu_linux_boot_tb;
             if (dut.cpu.core.pc >= 32'h4000 && dut.cpu.core.pc < 32'hb000)
                 $fatal(1, "Invalid LINUX.BIN fell back to BOOT.BIN");
             $display("PASS: invalid LINUX.BIN reported over UART without fallback");
+`ifdef SPARSE_SD_TEST
+        end else if ($test$plusargs("sparse_file")) begin
+            if ($test$plusargs("sparse_bad_header") || $test$plusargs("sparse_bad_data") ||
+                $test$plusargs("sparse_truncated")) begin
+                wait_uart("Boot error 7: invalid or corrupt sparse Linux image");
+                if (checked_image || uart_find("Loading complete; starting OpenSBI") >= 0)
+                    $fatal(1, "Invalid sparse image reached Linux");
+                $display("PASS: corrupt or truncated sparse image rejected without fallback");
+            end else begin
+                wait_uart("Loading complete; starting OpenSBI...");
+                wait (led == 7);
+                if (!checked_image || uart_find("Loading LINUXSP.BIN") < 0 ||
+                    uart_find("Loading LINUXSP.BIN [####################] 100%") < 0)
+                    $fatal(1, "Sparse load, verification, or progress failed");
+                $display("PASS: fragmented sparse image reconstructed exactly with word writes");
+            end
+`endif
         end else if ($test$plusargs("linux_file")) begin
             wait (led == 7);
             if (dut.cpu.core.pc < 32'h80000000 || dut.cpu.core.pc >= 32'h80000200)
@@ -246,11 +297,15 @@ module zulu_linux_boot_tb;
                 uart_find("microSD: fast SPI enabled.") < 0)
                 $fatal(1, "Fast SPI transition or status message missing");
             if ($test$plusargs("linux_file") && !$test$plusargs("invalid_linux") &&
-                !$test$plusargs("empty_linux") && !$test$plusargs("truncated_linux"))
+                !$test$plusargs("empty_linux") && !$test$plusargs("truncated_linux") &&
+                !$test$plusargs("skip_forced_bus_checks")) begin
                 check_fast_spi_bus();
-            $display("PASS: slow initialization, fast SD reads, and clock-mode safety");
+                $display("PASS: slow initialization, fast SD reads, and clock-mode safety");
+            end else
+                $display("PASS: slow initialization and fast SD reads; forced bus checks not run");
         end
 `endif
+        $display("Simulated elapsed time: %0t ps", $time);
         $finish;
     end
     initial begin

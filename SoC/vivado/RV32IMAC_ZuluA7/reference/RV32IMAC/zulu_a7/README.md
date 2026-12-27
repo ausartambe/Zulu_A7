@@ -66,7 +66,7 @@ From Ubuntu WSL:
 
 ```bash
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-export EXTERNAL=/mnt/c/Users/tambe/Documents/Electronics/Zulu_A7/SoC/vivado/RV32IMAC_ZuluA7/reference/RV32IMAC/zulu_a7/buildroot
+export EXTERNAL=/mnt/d/Documents/Electronics/Zulu_A7/SoC/vivado/RV32IMAC_ZuluA7/reference/RV32IMAC/zulu_a7/buildroot
 make -C ~/buildroot O=~/build/zulu-a7-rv32imac \
     BR2_EXTERNAL="$EXTERNAL" zulu_a7_rv32imac_defconfig
 make -C ~/buildroot O=~/build/zulu-a7-rv32imac

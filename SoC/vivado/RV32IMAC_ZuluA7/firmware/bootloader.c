@@ -2,6 +2,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
+#ifdef SPARSE_LINUX_BOOT
+#include "sparse_image.h"
+#if !defined(LINUX_BOOT) || !defined(FAST_SD_SPI)
+#error SPARSE_LINUX_BOOT requires the fast Linux loader
+#endif
+#endif
+
 #define GPIO       (*(volatile u32 *)0xf0000000u)
 #define SPI_CS     (*(volatile u8  *)0xf0000100u)
 #define SPI_DATA   (*(volatile u8  *)0xf0000104u)
@@ -61,6 +68,9 @@ static void fail(u32 color) {
         case 4: uart_text(": SDHC initialization failed"); break;
         case 5: uart_text(": SPI or SD data timeout"); break;
         case 6: uart_text(": invalid FAT32 volume or boot file"); break;
+#ifdef SPARSE_LINUX_BOOT
+        case 7: uart_text(": invalid or corrupt sparse Linux image"); break;
+#endif
     }
     uart_text("\r\n");
     uart_wait();
@@ -146,6 +156,41 @@ static u32 next_cluster(u32 cluster, u32 fat_lba) {
     return le32(SECTOR + (offset & 511u)) & 0x0fffffffu;
 }
 
+#ifdef SPARSE_LINUX_BOOT
+struct sparse_stream {
+    u32 cluster, sector, sectors_per_cluster, first_data, fat_lba;
+};
+
+static int sparse_next_sector(void *context) {
+    struct sparse_stream *stream = context;
+    if (stream->sector == stream->sectors_per_cluster) {
+        stream->cluster = next_cluster(stream->cluster, stream->fat_lba);
+        stream->sector = 0;
+    }
+    if (stream->cluster < 2 || stream->cluster >= 0x0ffffff8u) return 0;
+    u32 cluster_lba = stream->first_data +
+                      multiply(stream->cluster - 2, stream->sectors_per_cluster);
+    read_sector(cluster_lba + stream->sector);
+    ++stream->sector;
+    return 1;
+}
+
+static void sparse_progress(u32 loaded, u32 total) {
+    static u32 displayed;
+    u32 filled = (loaded * 20u) / total;
+    if (!loaded) {
+        displayed = 0;
+        progress("LINUXSP.BIN", 0);
+    } else {
+        if (filled > 19) filled = 19;
+        if (filled > displayed) {
+            displayed = filled;
+            progress("LINUXSP.BIN", displayed);
+        }
+    }
+}
+#endif
+
 static int find_file(const char *name, u32 root_cluster, u32 sectors_per_cluster,
                      u32 first_data, u32 fat_lba, u32 *file_cluster, u32 *file_size) {
     u32 cluster = root_cluster;
@@ -176,6 +221,9 @@ void boot_main(void) {
     u32 cluster, file_cluster = 0, file_size = 0;
     u32 load_address = 0x00004000u, max_size = 0x7000u;
     int found;
+#ifdef SPARSE_LINUX_BOOT
+    int sparse = 0;
+#endif
 #ifdef LINUX_BOOT
     uart_text("\r\nZulu boot: initializing microSD...\r\n");
 #endif
@@ -204,6 +252,12 @@ void boot_main(void) {
     first_data = volume_lba + reserved + multiply(fats, fat_sectors);
 
 #ifdef LINUX_BOOT
+#ifdef SPARSE_LINUX_BOOT
+    found = find_file("LINUXSP BIN", root_cluster, sectors_per_cluster, first_data,
+                      volume_lba + reserved, &file_cluster, &file_size);
+    sparse = found;
+    if (!found)
+#endif
     found = find_file("LINUX   BIN", root_cluster, sectors_per_cluster, first_data,
                       volume_lba + reserved, &file_cluster, &file_size);
     if (found) {
@@ -216,9 +270,31 @@ void boot_main(void) {
     if (!found || file_cluster < 2 || !file_size || file_size > max_size) fail(6);
 
 #ifdef LINUX_BOOT
+#ifdef SPARSE_LINUX_BOOT
+    const char *filename = sparse ? "LINUXSP.BIN" :
+                           (load_address == 0x80000000u ? "LINUX.BIN" : "BOOT.BIN");
+#else
     const char *filename = load_address == 0x80000000u ? "LINUX.BIN" : "BOOT.BIN";
+#endif
+#ifndef SPARSE_LINUX_BOOT
     u32 displayed = 0;
+#endif
+#ifdef SPARSE_LINUX_BOOT
+    u32 displayed = 0;
+    if (!sparse)
+#endif
     progress(filename, displayed);
+#endif
+#ifdef SPARSE_LINUX_BOOT
+    if (sparse) {
+        struct sparse_stream stream = {
+            file_cluster, 0, sectors_per_cluster, first_data, volume_lba + reserved
+        };
+        if (!sparse_image_load(&stream, sparse_next_sector, SECTOR, file_size,
+                               (volatile u8 *)load_address, max_size, sparse_progress))
+            fail(7);
+        progress(filename, 20);
+    } else {
 #endif
     u32 loaded = 0;
     volatile u8 *destination = (volatile u8 *)load_address;
@@ -240,6 +316,9 @@ void boot_main(void) {
         if (loaded < file_size) cluster = next_cluster(cluster, volume_lba + reserved);
     }
     if (loaded != file_size) fail(2);
+#ifdef SPARSE_LINUX_BOOT
+    }
+#endif
     GPIO = 0;
 #ifdef LINUX_BOOT
     uart_text(load_address == 0x80000000u ?

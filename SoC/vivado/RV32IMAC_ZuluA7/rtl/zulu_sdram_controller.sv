@@ -73,15 +73,60 @@ module zulu_sdram_controller #(
     logic request_write;
     logic half_select;
     logic [31:0] read_data;
-    logic [15:0] dq_output;
+    logic next_cke, next_cs_n, next_ras_n, next_cas_n, next_we_n;
+    logic [1:0] next_ba, next_dqm;
+    logic [12:0] next_addr;
+    logic [15:0] next_dq;
+    logic next_dq_enable;
+    (* IOB = "TRUE" *) logic cke_out, cs_n_out, ras_n_out, cas_n_out, we_n_out;
+    (* IOB = "TRUE" *) logic [1:0] ba_out, dqm_out;
+    (* IOB = "TRUE" *) logic [12:0] addr_out;
+    (* IOB = "TRUE" *) logic [15:0] dq_out;
+    // Each DQ pin requires its own I/O-cell tri-state register.
+    (* IOB = "TRUE", DONT_TOUCH = "TRUE" *) logic [15:0] dq_tristate;
     (* IOB = "TRUE" *) logic [15:0] dq_capture;
-    logic dq_output_enable;
     logic [24:0] halfword_address;
     logic [1:0] selected_bank;
     logic [12:0] selected_row;
     logic [9:0] selected_column;
 
-    assign sdram_dq = dq_output_enable ? dq_output : 16'hzzzz;
+    assign sdram_cke = cke_out;
+    assign sdram_cs_n = cs_n_out;
+    assign sdram_ras_n = ras_n_out;
+    assign sdram_cas_n = cas_n_out;
+    assign sdram_we_n = we_n_out;
+    assign sdram_ba = ba_out;
+    assign sdram_dqm = dqm_out;
+    assign sdram_addr = addr_out;
+    for (genvar i = 0; i < 16; i = i + 1) begin : dq_pins
+        assign sdram_dq[i] = dq_tristate[i] ? 1'bz : dq_out[i];
+    end
+
+    always_ff @(posedge clk or posedge reset) begin
+        if (reset) begin
+            cke_out <= 1'b0;
+            cs_n_out <= 1'b1;
+            ras_n_out <= 1'b1;
+            cas_n_out <= 1'b1;
+            we_n_out <= 1'b1;
+            ba_out <= 2'b00;
+            dqm_out <= 2'b11;
+            addr_out <= 13'd0;
+            dq_out <= 16'd0;
+            dq_tristate <= 16'hffff;
+        end else begin
+            cke_out <= next_cke;
+            cs_n_out <= next_cs_n;
+            ras_n_out <= next_ras_n;
+            cas_n_out <= next_cas_n;
+            we_n_out <= next_we_n;
+            ba_out <= next_ba;
+            dqm_out <= next_dqm;
+            addr_out <= next_addr;
+            dq_out <= next_dq;
+            dq_tristate <= {16{!next_dq_enable}};
+        end
+    end
 
     always_ff @(posedge capture_clk)
         dq_capture <= sdram_dq;
@@ -96,55 +141,55 @@ module zulu_sdram_controller #(
         wb_err = 1'b0;
         wb_dat_r = read_data;
 
-        sdram_cke = state != POWERUP_WAIT;
-        sdram_cs_n = state == POWERUP_WAIT;
-        sdram_ras_n = 1'b1;
-        sdram_cas_n = 1'b1;
-        sdram_we_n = 1'b1;
-        sdram_ba = selected_bank;
-        sdram_addr = 13'd0;
-        sdram_dqm = 2'b11;
-        dq_output = half_select ? request_write_data[31:16] :
-                                  request_write_data[15:0];
-        dq_output_enable = 1'b0;
+        next_cke = state != POWERUP_WAIT;
+        next_cs_n = state == POWERUP_WAIT;
+        next_ras_n = 1'b1;
+        next_cas_n = 1'b1;
+        next_we_n = 1'b1;
+        next_ba = selected_bank;
+        next_addr = 13'd0;
+        next_dqm = 2'b11;
+        next_dq = half_select ? request_write_data[31:16] :
+                                request_write_data[15:0];
+        next_dq_enable = 1'b0;
 
         unique case (state)
             INIT_PRECHARGE: begin
-                sdram_ras_n = 1'b0;
-                sdram_we_n = 1'b0;
-                sdram_addr[10] = 1'b1;
+                next_ras_n = 1'b0;
+                next_we_n = 1'b0;
+                next_addr[10] = 1'b1;
             end
             INIT_REFRESH_1, INIT_REFRESH_2, REFRESH_COMMAND: begin
-                sdram_ras_n = 1'b0;
-                sdram_cas_n = 1'b0;
+                next_ras_n = 1'b0;
+                next_cas_n = 1'b0;
             end
             INIT_MODE: begin
-                sdram_ras_n = 1'b0;
-                sdram_cas_n = 1'b0;
-                sdram_we_n = 1'b0;
-                sdram_ba = 2'b00;
-                sdram_addr = MODE_REGISTER;
+                next_ras_n = 1'b0;
+                next_cas_n = 1'b0;
+                next_we_n = 1'b0;
+                next_ba = 2'b00;
+                next_addr = MODE_REGISTER;
             end
             ACTIVATE_COMMAND: begin
-                sdram_ras_n = 1'b0;
-                sdram_ba = selected_bank;
-                sdram_addr = selected_row;
+                next_ras_n = 1'b0;
+                next_ba = selected_bank;
+                next_addr = selected_row;
             end
             READ_COMMAND: begin
-                sdram_cas_n = 1'b0;
-                sdram_ba = selected_bank;
-                sdram_addr = {2'b00, 1'b1, selected_column};
-                sdram_dqm = 2'b00;
+                next_cas_n = 1'b0;
+                next_ba = selected_bank;
+                next_addr = {2'b00, 1'b1, selected_column};
+                next_dqm = 2'b00;
             end
-            READ_WAIT: sdram_dqm = 2'b00;
+            READ_WAIT: next_dqm = 2'b00;
             WRITE_COMMAND: begin
-                sdram_cas_n = 1'b0;
-                sdram_we_n = 1'b0;
-                sdram_ba = selected_bank;
-                sdram_addr = {2'b00, 1'b1, selected_column};
-                sdram_dqm = half_select ? ~request_select[3:2] :
+                next_cas_n = 1'b0;
+                next_we_n = 1'b0;
+                next_ba = selected_bank;
+                next_addr = {2'b00, 1'b1, selected_column};
+                next_dqm = half_select ? ~request_select[3:2] :
                                           ~request_select[1:0];
-                dq_output_enable = 1'b1;
+                next_dq_enable = 1'b1;
             end
             default: begin end
         endcase
@@ -258,6 +303,8 @@ module zulu_sdram_controller #(
                         wait_counter <= wait_counter - 1'b1;
                     end
                 end
+                // The registered READ command reaches SDRAM one cycle later;
+                // the existing capture now falls inside its CAS-3 data window.
                 READ_COMMAND: begin
                     wait_counter <= CAS_LATENCY;
                     state <= READ_WAIT;

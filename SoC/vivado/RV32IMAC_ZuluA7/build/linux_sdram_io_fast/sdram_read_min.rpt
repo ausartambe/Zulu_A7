@@ -1,0 +1,2161 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 20:11:24 2026
+| Host         : (removed) running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_ports {sdram_dq[*]}] -delay_type min -nworst 2 -max_paths 64 -file D:/Documents/Electronics/Zulu_A7/SoC/vivado/RV32IMAC_ZuluA7/build/linux_sdram_io_fast/sdram_read_min.rpt
+| Design       : zulu_a7_linux_top
+| Device       : 7a35t-cpg236
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             5.828ns  (arrival time - required time)
+  Source:                 sdram_dq[15]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[15]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.216ns  (logic 0.216ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.100ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.728ns = ( 4.272 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    A15                                               0.000    10.928 r  sdram_dq[15]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[15]_inst/IO
+    A15                  IBUF (Prop_ibuf_I_O)         0.216    11.144 r  sdram_dq_IOBUF[15]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.144    soc/linux_platform.sdram/dq_capture_reg[15]_0[15]
+    ILOGIC_X0Y137        FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.943     4.272    soc/linux_platform.sdram/CLK
+    ILOGIC_X0Y137        FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[15]/C
+                         clock pessimism              0.555     4.827    <hidden>
+                         clock uncertainty            0.420     5.248    <hidden>
+    ILOGIC_X0Y137        FDRE (Hold_fdre_C_D)         0.068     5.316    soc/linux_platform.sdram/dq_capture_reg[15]
+  -------------------------------------------------------------------
+                         required time                         -5.316    <hidden>
+                         arrival time                          11.144    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.828    <hidden>
+
+Slack (MET) :             5.828ns  (arrival time - required time)
+  Source:                 sdram_dq[15]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[15]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.216ns  (logic 0.216ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.100ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.728ns = ( 4.272 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    A15                                               0.000    10.928 f  sdram_dq[15]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[15]_inst/IO
+    A15                  IBUF (Prop_ibuf_I_O)         0.216    11.144 f  sdram_dq_IOBUF[15]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.144    soc/linux_platform.sdram/dq_capture_reg[15]_0[15]
+    ILOGIC_X0Y137        FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.943     4.272    soc/linux_platform.sdram/CLK
+    ILOGIC_X0Y137        FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[15]/C
+                         clock pessimism              0.555     4.827    <hidden>
+                         clock uncertainty            0.420     5.248    <hidden>
+    ILOGIC_X0Y137        FDRE (Hold_fdre_C_D)         0.068     5.316    soc/linux_platform.sdram/dq_capture_reg[15]
+  -------------------------------------------------------------------
+                         required time                         -5.316    <hidden>
+                         arrival time                          11.144    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.828    <hidden>
+
+Slack (MET) :             5.845ns  (arrival time - required time)
+  Source:                 sdram_dq[14]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.233ns  (logic 0.233ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.100ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.728ns = ( 4.272 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    A14                                               0.000    10.928 r  sdram_dq[14]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[14]_inst/IO
+    A14                  IBUF (Prop_ibuf_I_O)         0.233    11.161 r  sdram_dq_IOBUF[14]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.161    soc/linux_platform.sdram/dq_capture_reg[15]_0[14]
+    ILOGIC_X0Y138        FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.943     4.272    soc/linux_platform.sdram/CLK
+    ILOGIC_X0Y138        FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[14]/C
+                         clock pessimism              0.555     4.827    <hidden>
+                         clock uncertainty            0.420     5.248    <hidden>
+    ILOGIC_X0Y138        FDRE (Hold_fdre_C_D)         0.068     5.316    soc/linux_platform.sdram/dq_capture_reg[14]
+  -------------------------------------------------------------------
+                         required time                         -5.316    <hidden>
+                         arrival time                          11.161    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.845    <hidden>
+
+Slack (MET) :             5.845ns  (arrival time - required time)
+  Source:                 sdram_dq[14]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.233ns  (logic 0.233ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.100ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.728ns = ( 4.272 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    A14                                               0.000    10.928 f  sdram_dq[14]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[14]_inst/IO
+    A14                  IBUF (Prop_ibuf_I_O)         0.233    11.161 f  sdram_dq_IOBUF[14]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.161    soc/linux_platform.sdram/dq_capture_reg[15]_0[14]
+    ILOGIC_X0Y138        FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.943     4.272    soc/linux_platform.sdram/CLK
+    ILOGIC_X0Y138        FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[14]/C
+                         clock pessimism              0.555     4.827    <hidden>
+                         clock uncertainty            0.420     5.248    <hidden>
+    ILOGIC_X0Y138        FDRE (Hold_fdre_C_D)         0.068     5.316    soc/linux_platform.sdram/dq_capture_reg[14]
+  -------------------------------------------------------------------
+                         required time                         -5.316    <hidden>
+                         arrival time                          11.161    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.845    <hidden>
+
+Slack (MET) :             5.907ns  (arrival time - required time)
+  Source:                 sdram_dq[1]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.211ns  (logic 0.211ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.185ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.812ns = ( 4.188 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    V7                                                0.000    10.928 r  sdram_dq[1]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[1]_inst/IO
+    V7                   IBUF (Prop_ibuf_I_O)         0.211    11.138 r  sdram_dq_IOBUF[1]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.138    soc/linux_platform.sdram/dq_capture_reg[15]_0[1]
+    ILOGIC_X1Y11         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.859     4.188    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y11         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[1]/C
+                         clock pessimism              0.555     4.743    <hidden>
+                         clock uncertainty            0.420     5.163    <hidden>
+    ILOGIC_X1Y11         FDRE (Hold_fdre_C_D)         0.068     5.231    soc/linux_platform.sdram/dq_capture_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -5.231    <hidden>
+                         arrival time                          11.138    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.907    <hidden>
+
+Slack (MET) :             5.907ns  (arrival time - required time)
+  Source:                 sdram_dq[1]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.211ns  (logic 0.211ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.185ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.812ns = ( 4.188 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    V7                                                0.000    10.928 f  sdram_dq[1]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[1]_inst/IO
+    V7                   IBUF (Prop_ibuf_I_O)         0.211    11.138 f  sdram_dq_IOBUF[1]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.138    soc/linux_platform.sdram/dq_capture_reg[15]_0[1]
+    ILOGIC_X1Y11         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.859     4.188    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y11         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[1]/C
+                         clock pessimism              0.555     4.743    <hidden>
+                         clock uncertainty            0.420     5.163    <hidden>
+    ILOGIC_X1Y11         FDRE (Hold_fdre_C_D)         0.068     5.231    soc/linux_platform.sdram/dq_capture_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -5.231    <hidden>
+                         arrival time                          11.138    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.907    <hidden>
+
+Slack (MET) :             5.916ns  (arrival time - required time)
+  Source:                 sdram_dq[13]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.218ns  (logic 0.218ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    H1                                                0.000    10.928 r  sdram_dq[13]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[13]_inst/IO
+    H1                   IBUF (Prop_ibuf_I_O)         0.218    11.145 r  sdram_dq_IOBUF[13]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.145    soc/linux_platform.sdram/dq_capture_reg[15]_0[13]
+    ILOGIC_X1Y94         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y94         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[13]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y94         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.145    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.916    <hidden>
+
+Slack (MET) :             5.916ns  (arrival time - required time)
+  Source:                 sdram_dq[13]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.218ns  (logic 0.218ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    H1                                                0.000    10.928 f  sdram_dq[13]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[13]_inst/IO
+    H1                   IBUF (Prop_ibuf_I_O)         0.218    11.145 f  sdram_dq_IOBUF[13]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.145    soc/linux_platform.sdram/dq_capture_reg[15]_0[13]
+    ILOGIC_X1Y94         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y94         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[13]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y94         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.145    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.916    <hidden>
+
+Slack (MET) :             5.917ns  (arrival time - required time)
+  Source:                 sdram_dq[11]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.218ns  (logic 0.218ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    J1                                                0.000    10.928 r  sdram_dq[11]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[11]_inst/IO
+    J1                   IBUF (Prop_ibuf_I_O)         0.218    11.146 r  sdram_dq_IOBUF[11]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.146    soc/linux_platform.sdram/dq_capture_reg[15]_0[11]
+    ILOGIC_X1Y93         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y93         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[11]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y93         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.146    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.917    <hidden>
+
+Slack (MET) :             5.917ns  (arrival time - required time)
+  Source:                 sdram_dq[11]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.218ns  (logic 0.218ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    J1                                                0.000    10.928 f  sdram_dq[11]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[11]_inst/IO
+    J1                   IBUF (Prop_ibuf_I_O)         0.218    11.146 f  sdram_dq_IOBUF[11]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.146    soc/linux_platform.sdram/dq_capture_reg[15]_0[11]
+    ILOGIC_X1Y93         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y93         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[11]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y93         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.146    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.917    <hidden>
+
+Slack (MET) :             5.917ns  (arrival time - required time)
+  Source:                 sdram_dq[7]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.212ns  (logic 0.212ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.193ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.820ns = ( 4.180 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    U4                                                0.000    10.928 r  sdram_dq[7]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[7]_inst/IO
+    U4                   IBUF (Prop_ibuf_I_O)         0.212    11.140 r  sdram_dq_IOBUF[7]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.140    soc/linux_platform.sdram/dq_capture_reg[15]_0[7]
+    ILOGIC_X1Y28         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.851     4.180    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y28         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[7]/C
+                         clock pessimism              0.555     4.735    <hidden>
+                         clock uncertainty            0.420     5.155    <hidden>
+    ILOGIC_X1Y28         FDRE (Hold_fdre_C_D)         0.068     5.223    soc/linux_platform.sdram/dq_capture_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -5.223    <hidden>
+                         arrival time                          11.140    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.917    <hidden>
+
+Slack (MET) :             5.917ns  (arrival time - required time)
+  Source:                 sdram_dq[7]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.212ns  (logic 0.212ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.193ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.820ns = ( 4.180 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    U4                                                0.000    10.928 f  sdram_dq[7]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[7]_inst/IO
+    U4                   IBUF (Prop_ibuf_I_O)         0.212    11.140 f  sdram_dq_IOBUF[7]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.140    soc/linux_platform.sdram/dq_capture_reg[15]_0[7]
+    ILOGIC_X1Y28         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.851     4.180    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y28         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[7]/C
+                         clock pessimism              0.555     4.735    <hidden>
+                         clock uncertainty            0.420     5.155    <hidden>
+    ILOGIC_X1Y28         FDRE (Hold_fdre_C_D)         0.068     5.223    soc/linux_platform.sdram/dq_capture_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -5.223    <hidden>
+                         arrival time                          11.140    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.917    <hidden>
+
+Slack (MET) :             5.917ns  (arrival time - required time)
+  Source:                 sdram_dq[12]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.217ns  (logic 0.217ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    J3                                                0.000    10.928 r  sdram_dq[12]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[12]_inst/IO
+    J3                   IBUF (Prop_ibuf_I_O)         0.217    11.144 r  sdram_dq_IOBUF[12]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.144    soc/linux_platform.sdram/dq_capture_reg[15]_0[12]
+    ILOGIC_X1Y86         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.854     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y86         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[12]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y86         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.144    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.917    <hidden>
+
+Slack (MET) :             5.917ns  (arrival time - required time)
+  Source:                 sdram_dq[12]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.217ns  (logic 0.217ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    J3                                                0.000    10.928 f  sdram_dq[12]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[12]_inst/IO
+    J3                   IBUF (Prop_ibuf_I_O)         0.217    11.144 f  sdram_dq_IOBUF[12]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.144    soc/linux_platform.sdram/dq_capture_reg[15]_0[12]
+    ILOGIC_X1Y86         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.854     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y86         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[12]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y86         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.144    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.917    <hidden>
+
+Slack (MET) :             5.918ns  (arrival time - required time)
+  Source:                 sdram_dq[6]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.218ns  (logic 0.218ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    V5                                                0.000    10.928 r  sdram_dq[6]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[6]_inst/IO
+    V5                   IBUF (Prop_ibuf_I_O)         0.218    11.145 r  sdram_dq_IOBUF[6]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.145    soc/linux_platform.sdram/dq_capture_reg[15]_0[6]
+    ILOGIC_X1Y17         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.855     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y17         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[6]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y17         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.145    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.918    <hidden>
+
+Slack (MET) :             5.918ns  (arrival time - required time)
+  Source:                 sdram_dq[6]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.218ns  (logic 0.218ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    V5                                                0.000    10.928 f  sdram_dq[6]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[6]_inst/IO
+    V5                   IBUF (Prop_ibuf_I_O)         0.218    11.145 f  sdram_dq_IOBUF[6]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.145    soc/linux_platform.sdram/dq_capture_reg[15]_0[6]
+    ILOGIC_X1Y17         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.855     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y17         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[6]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y17         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.145    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.918    <hidden>
+
+Slack (MET) :             5.918ns  (arrival time - required time)
+  Source:                 sdram_dq[10]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.220ns  (logic 0.220ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    K2                                                0.000    10.928 r  sdram_dq[10]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[10]_inst/IO
+    K2                   IBUF (Prop_ibuf_I_O)         0.220    11.148 r  sdram_dq_IOBUF[10]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.148    soc/linux_platform.sdram/dq_capture_reg[15]_0[10]
+    ILOGIC_X1Y90         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y90         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[10]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y90         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.148    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.918    <hidden>
+
+Slack (MET) :             5.918ns  (arrival time - required time)
+  Source:                 sdram_dq[10]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.220ns  (logic 0.220ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    K2                                                0.000    10.928 f  sdram_dq[10]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[10]_inst/IO
+    K2                   IBUF (Prop_ibuf_I_O)         0.220    11.148 f  sdram_dq_IOBUF[10]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.148    soc/linux_platform.sdram/dq_capture_reg[15]_0[10]
+    ILOGIC_X1Y90         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y90         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[10]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y90         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.148    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.918    <hidden>
+
+Slack (MET) :             5.924ns  (arrival time - required time)
+  Source:                 sdram_dq[9]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.224ns  (logic 0.224ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    K3                                                0.000    10.928 r  sdram_dq[9]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[9]_inst/IO
+    K3                   IBUF (Prop_ibuf_I_O)         0.224    11.151 r  sdram_dq_IOBUF[9]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.151    soc/linux_platform.sdram/dq_capture_reg[15]_0[9]
+    ILOGIC_X1Y85         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.854     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y85         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[9]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y85         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.151    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.924    <hidden>
+
+Slack (MET) :             5.924ns  (arrival time - required time)
+  Source:                 sdram_dq[9]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.224ns  (logic 0.224ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    K3                                                0.000    10.928 f  sdram_dq[9]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[9]_inst/IO
+    K3                   IBUF (Prop_ibuf_I_O)         0.224    11.151 f  sdram_dq_IOBUF[9]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.151    soc/linux_platform.sdram/dq_capture_reg[15]_0[9]
+    ILOGIC_X1Y85         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.854     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y85         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[9]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y85         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[9]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.151    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.924    <hidden>
+
+Slack (MET) :             5.929ns  (arrival time - required time)
+  Source:                 sdram_dq[2]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.224ns  (logic 0.224ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.821ns = ( 4.179 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    W7                                                0.000    10.928 r  sdram_dq[2]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[2]_inst/IO
+    W7                   IBUF (Prop_ibuf_I_O)         0.224    11.152 r  sdram_dq_IOBUF[2]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.152    soc/linux_platform.sdram/dq_capture_reg[15]_0[2]
+    ILOGIC_X1Y24         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.850     4.179    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y24         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[2]/C
+                         clock pessimism              0.555     4.734    <hidden>
+                         clock uncertainty            0.420     5.154    <hidden>
+    ILOGIC_X1Y24         FDRE (Hold_fdre_C_D)         0.068     5.222    soc/linux_platform.sdram/dq_capture_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -5.222    <hidden>
+                         arrival time                          11.152    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.929    <hidden>
+
+Slack (MET) :             5.929ns  (arrival time - required time)
+  Source:                 sdram_dq[2]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.224ns  (logic 0.224ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.821ns = ( 4.179 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    W7                                                0.000    10.928 f  sdram_dq[2]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[2]_inst/IO
+    W7                   IBUF (Prop_ibuf_I_O)         0.224    11.152 f  sdram_dq_IOBUF[2]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.152    soc/linux_platform.sdram/dq_capture_reg[15]_0[2]
+    ILOGIC_X1Y24         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.850     4.179    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y24         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[2]/C
+                         clock pessimism              0.555     4.734    <hidden>
+                         clock uncertainty            0.420     5.154    <hidden>
+    ILOGIC_X1Y24         FDRE (Hold_fdre_C_D)         0.068     5.222    soc/linux_platform.sdram/dq_capture_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -5.222    <hidden>
+                         arrival time                          11.152    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.929    <hidden>
+
+Slack (MET) :             5.932ns  (arrival time - required time)
+  Source:                 sdram_dq[5]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.226ns  (logic 0.226ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.821ns = ( 4.179 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    W5                                                0.000    10.928 r  sdram_dq[5]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[5]_inst/IO
+    W5                   IBUF (Prop_ibuf_I_O)         0.226    11.154 r  sdram_dq_IOBUF[5]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.154    soc/linux_platform.sdram/dq_capture_reg[15]_0[5]
+    ILOGIC_X1Y26         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.850     4.179    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y26         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[5]/C
+                         clock pessimism              0.555     4.734    <hidden>
+                         clock uncertainty            0.420     5.154    <hidden>
+    ILOGIC_X1Y26         FDRE (Hold_fdre_C_D)         0.068     5.222    soc/linux_platform.sdram/dq_capture_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -5.222    <hidden>
+                         arrival time                          11.154    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.932    <hidden>
+
+Slack (MET) :             5.932ns  (arrival time - required time)
+  Source:                 sdram_dq[5]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.226ns  (logic 0.226ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.821ns = ( 4.179 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    W5                                                0.000    10.928 f  sdram_dq[5]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[5]_inst/IO
+    W5                   IBUF (Prop_ibuf_I_O)         0.226    11.154 f  sdram_dq_IOBUF[5]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.154    soc/linux_platform.sdram/dq_capture_reg[15]_0[5]
+    ILOGIC_X1Y26         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.850     4.179    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y26         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[5]/C
+                         clock pessimism              0.555     4.734    <hidden>
+                         clock uncertainty            0.420     5.154    <hidden>
+    ILOGIC_X1Y26         FDRE (Hold_fdre_C_D)         0.068     5.222    soc/linux_platform.sdram/dq_capture_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -5.222    <hidden>
+                         arrival time                          11.154    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.932    <hidden>
+
+Slack (MET) :             5.933ns  (arrival time - required time)
+  Source:                 sdram_dq[8]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.235ns  (logic 0.235ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    L1                                                0.000    10.928 r  sdram_dq[8]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[8]_inst/IO
+    L1                   IBUF (Prop_ibuf_I_O)         0.235    11.162 r  sdram_dq_IOBUF[8]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.162    soc/linux_platform.sdram/dq_capture_reg[15]_0[8]
+    ILOGIC_X1Y87         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y87         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[8]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y87         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.162    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.933    <hidden>
+
+Slack (MET) :             5.933ns  (arrival time - required time)
+  Source:                 sdram_dq[8]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.235ns  (logic 0.235ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.187ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.814ns = ( 4.186 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    L1                                                0.000    10.928 f  sdram_dq[8]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[8]_inst/IO
+    L1                   IBUF (Prop_ibuf_I_O)         0.235    11.162 f  sdram_dq_IOBUF[8]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.162    soc/linux_platform.sdram/dq_capture_reg[15]_0[8]
+    ILOGIC_X1Y87         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.856     4.186    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y87         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[8]/C
+                         clock pessimism              0.555     4.741    <hidden>
+                         clock uncertainty            0.420     5.161    <hidden>
+    ILOGIC_X1Y87         FDRE (Hold_fdre_C_D)         0.068     5.229    soc/linux_platform.sdram/dq_capture_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -5.229    <hidden>
+                         arrival time                          11.162    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.933    <hidden>
+
+Slack (MET) :             5.933ns  (arrival time - required time)
+  Source:                 sdram_dq[4]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.233ns  (logic 0.233ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    U5                                                0.000    10.928 r  sdram_dq[4]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[4]_inst/IO
+    U5                   IBUF (Prop_ibuf_I_O)         0.233    11.161 r  sdram_dq_IOBUF[4]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.161    soc/linux_platform.sdram/dq_capture_reg[15]_0[4]
+    ILOGIC_X1Y18         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.855     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y18         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[4]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y18         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.161    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.933    <hidden>
+
+Slack (MET) :             5.933ns  (arrival time - required time)
+  Source:                 sdram_dq[4]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.233ns  (logic 0.233ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.816ns = ( 4.184 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    U5                                                0.000    10.928 f  sdram_dq[4]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[4]_inst/IO
+    U5                   IBUF (Prop_ibuf_I_O)         0.233    11.161 f  sdram_dq_IOBUF[4]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.161    soc/linux_platform.sdram/dq_capture_reg[15]_0[4]
+    ILOGIC_X1Y18         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.855     4.184    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y18         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[4]/C
+                         clock pessimism              0.555     4.739    <hidden>
+                         clock uncertainty            0.420     5.159    <hidden>
+    ILOGIC_X1Y18         FDRE (Hold_fdre_C_D)         0.068     5.227    soc/linux_platform.sdram/dq_capture_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -5.227    <hidden>
+                         arrival time                          11.161    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.933    <hidden>
+
+Slack (MET) :             5.948ns  (arrival time - required time)
+  Source:                 sdram_dq[3]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.242ns  (logic 0.242ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.821ns = ( 4.179 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    W6                                                0.000    10.928 r  sdram_dq[3]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[3]_inst/IO
+    W6                   IBUF (Prop_ibuf_I_O)         0.242    11.170 r  sdram_dq_IOBUF[3]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.170    soc/linux_platform.sdram/dq_capture_reg[15]_0[3]
+    ILOGIC_X1Y23         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.850     4.179    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y23         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[3]/C
+                         clock pessimism              0.555     4.734    <hidden>
+                         clock uncertainty            0.420     5.154    <hidden>
+    ILOGIC_X1Y23         FDRE (Hold_fdre_C_D)         0.068     5.222    soc/linux_platform.sdram/dq_capture_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -5.222    <hidden>
+                         arrival time                          11.170    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.948    <hidden>
+
+Slack (MET) :             5.948ns  (arrival time - required time)
+  Source:                 sdram_dq[3]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.242ns  (logic 0.242ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.194ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.821ns = ( 4.179 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    W6                                                0.000    10.928 f  sdram_dq[3]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[3]_inst/IO
+    W6                   IBUF (Prop_ibuf_I_O)         0.242    11.170 f  sdram_dq_IOBUF[3]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.170    soc/linux_platform.sdram/dq_capture_reg[15]_0[3]
+    ILOGIC_X1Y23         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.850     4.179    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y23         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[3]/C
+                         clock pessimism              0.555     4.734    <hidden>
+                         clock uncertainty            0.420     5.154    <hidden>
+    ILOGIC_X1Y23         FDRE (Hold_fdre_C_D)         0.068     5.222    soc/linux_platform.sdram/dq_capture_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -5.222    <hidden>
+                         arrival time                          11.170    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.948    <hidden>
+
+Slack (MET) :             5.953ns  (arrival time - required time)
+  Source:                 sdram_dq[0]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.249ns  (logic 0.249ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.193ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.820ns = ( 4.180 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    V8                                                0.000    10.928 r  sdram_dq[0]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[0]_inst/IO
+    V8                   IBUF (Prop_ibuf_I_O)         0.249    11.176 r  sdram_dq_IOBUF[0]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.176    soc/linux_platform.sdram/dq_capture_reg[15]_0[0]
+    ILOGIC_X1Y21         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.851     4.180    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y21         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[0]/C
+                         clock pessimism              0.555     4.735    <hidden>
+                         clock uncertainty            0.420     5.155    <hidden>
+    ILOGIC_X1Y21         FDRE (Hold_fdre_C_D)         0.068     5.223    soc/linux_platform.sdram/dq_capture_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -5.223    <hidden>
+                         arrival time                          11.176    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.953    <hidden>
+
+Slack (MET) :             5.953ns  (arrival time - required time)
+  Source:                 sdram_dq[0]
+                            (input port clocked by sdram_forwarded  {rise@10.000ns fall@20.000ns period=20.000ns})
+  Destination:            soc/linux_platform.sdram/dq_capture_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by capture_raw  {rise@5.000ns fall@15.000ns period=20.000ns})
+  Path Group:             capture_raw
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            -5.000ns  (capture_raw rise@5.000ns - sdram_forwarded rise@10.000ns)
+  Data Path Delay:        0.249ns  (logic 0.249ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            0.000ns
+  Clock Path Skew:        -1.193ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.820ns = ( 4.180 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.928ns = ( 10.928 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    -0.555ns
+  Clock Uncertainty:      0.420ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.597ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdram_forwarded rise edge)
+                                                     10.000    10.000 r  <hidden>
+    L17                                               0.000    10.000 r  clk_12m
+                         net (fo=0)                   0.000    10.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.244    10.244 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.440    10.684    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.362     8.322 r  clock_manager/CLKOUT0
+                         net (fo=1, routed)           0.489     8.811    clock_50_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     8.837 r  clock_buffer/O
+                         net (fo=5139, routed)        0.582     9.418    clk
+    OLOGIC_X1Y81         ODDR (Prop_oddr_C_Q)         0.177     9.595 r  sdram_clock_output/Q
+                         net (fo=1, routed)           0.001     9.596    sdram_clk_OBUF
+    M1                   OBUF (Prop_obuf_I_O)         1.331    10.928 r  sdram_clk_OBUF_inst/O
+                         net (fo=0)                   0.000    10.928    sdram_clk
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.000    10.928    <hidden>
+    V8                                                0.000    10.928 f  sdram_dq[0]
+                         net (fo=1, unset)            0.000    10.928    sdram_dq_IOBUF[0]_inst/IO
+    V8                   IBUF (Prop_ibuf_I_O)         0.249    11.176 f  sdram_dq_IOBUF[0]_inst/IBUF/O
+                         net (fo=1, routed)           0.000    11.176    soc/linux_platform.sdram/dq_capture_reg[15]_0[0]
+    ILOGIC_X1Y21         FDRE                                         f  soc/linux_platform.sdram/dq_capture_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock capture_raw rise edge)
+                                                      5.000     5.000 r  <hidden>
+    L17                                               0.000     5.000 r  clk_12m
+                         net (fo=0)                   0.000     5.000    clk_12m
+    L17                  IBUF (Prop_ibuf_I_O)         0.432     5.432 r  clk_12m_IBUF_inst/O
+                         net (fo=1, routed)           0.480     5.912    clk_12m_IBUF
+    MMCME2_ADV_X0Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.145     2.767 r  clock_manager/CLKOUT1
+                         net (fo=1, routed)           0.534     3.300    capture_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029     3.329 r  capture_buffer/O
+                         net (fo=16, routed)          0.851     4.180    soc/linux_platform.sdram/CLK
+    ILOGIC_X1Y21         FDRE                                         r  soc/linux_platform.sdram/dq_capture_reg[0]/C
+                         clock pessimism              0.555     4.735    <hidden>
+                         clock uncertainty            0.420     5.155    <hidden>
+    ILOGIC_X1Y21         FDRE (Hold_fdre_C_D)         0.068     5.223    soc/linux_platform.sdram/dq_capture_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -5.223    <hidden>
+                         arrival time                          11.176    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  5.953    <hidden>
+
+
+
+
