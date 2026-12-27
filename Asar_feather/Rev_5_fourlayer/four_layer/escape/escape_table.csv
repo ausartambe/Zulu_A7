@@ -1,0 +1,106 @@
+net,ring,side,i,j,x,y,rev4_vip,rev4_exit,A4,C4,nonHDI
+D13,1,E,18,7,28.9,10.43,,Top,Top own column,Top own column,Top own column
+D11,1,E,18,8,28.9,10.93,,Top,Top own column,Top own column,Top own column
+D8,1,E,18,10,28.9,11.93,,Top,Top own column,Top own column,Top own column
+SDRAM-CLK,1,E,18,11,28.9,12.43,,Top,Top own column,Top own column,Top own column
+A11,1,E,18,12,28.9,12.93,,Top,Top own column,Top own column,Top own column
+CAS#,1,E,18,13,28.9,13.43,,Top,Top own column,Top own column,Top own column
+A3,1,E,18,15,28.9,14.43,,Top,Top own column,Top own column,Top own column
+D1,1,E,18,16,28.9,14.93,,Top,Top own column,Top own column,Top own column
+SD-DAT0,1,N,1,18,20.4,15.93,,Top,Top own column,Top own column,Top own column
+SD-DAT3,1,N,3,18,21.4,15.93,,Top,Top own column,Top own column,Top own column
+CHAN18,1,N,4,18,21.9,15.93,,Top,Top own column,Top own column,Top own column
+CHAN16,1,N,5,18,22.4,15.93,,L4-,Top own column,Top own column,Top own column
+CFG-M1,1,N,8,18,23.9,15.93,,Top,Top own column,Top own column,Top own column
+FPGA-TDI,1,N,9,18,24.4,15.93,,L4-,Top own column,Top own column,Top own column
+FPGA-TMS,1,N,10,18,24.9,15.93,,Bot,Top own column,Top own column,Top own column
+FPGA-TDO,1,N,11,18,25.4,15.93,,L4-,Top own column,Top own column,Top own column
+A10,1,N,14,18,26.9,15.93,,Top,Top own column,Top own column,Top own column
+SDRAM-CS#,1,N,15,18,27.4,15.93,,Top,Top own column,Top own column,Top own column
+D5,1,N,16,18,27.9,15.93,,Top,Top own column,Top own column,Top own column
+D3,1,N,17,18,28.4,15.93,,Top,Top own column,Top own column,Top own column
+CHAN0,1,S,1,0,20.4,6.93,,Top,Top own column,Top own column,Top own column
+D15,1,S,4,0,21.9,6.93,,Top,Top own column,Top own column,Top own column
+D14,1,S,5,0,22.4,6.93,,Top,Top own column,Top own column,Top own column
+GNDADC,1,S,6,0,22.9,6.93,Top>L2-+L2->L3-+L3->L4-,L4-,Top own column,Top own column,Top own column
+GNDADC,1,S,7,0,23.4,6.93,,L4-,Top own column,Top own column,Top own column
+FLASH-D01,1,W,0,3,19.9,8.43,,Top,Top own column,Top own column,Top own column
+UART_FT_RXD,1,W,0,6,19.9,9.93,,Top,Top own column,Top own column,Top own column
+SD-DAT1,1,W,0,7,19.9,10.43,,Bot,Top own column,Top own column,Top own column
+CHAN14,1,W,0,8,19.9,10.93,,L3-,Top own column,Top own column,Top own column
+FLASH-CS#,1,W,0,9,19.9,11.43,,Bot,Top own column,Top own column,Top own column
+LED2,1,W,0,11,19.9,12.43,,L4-,Top own column,Top own column,Top own column
+BTN,1,W,0,12,19.9,12.93,,L4-,Top own column,Top own column,Top own column
+FT-PWREN#,1,W,0,13,19.9,13.43,,Top,Top own column,Top own column,Top own column
+CHAN15,1,W,0,14,19.9,13.93,,L3-,Top own column,Top own column,Top own column
+AIN15_N,2,E,17,6,28.4,9.93,,Bot,Top channel E5.5,"L3 laser+buried, own column",Top channel E5.5
+AIN16_P,2,E,17,7,28.4,10.43,Top>L2-+L2->L3-,L3-,Top channel E6.5,"L3 laser+buried, own column",Top channel E6.5
+AIN16_N,2,E,17,8,28.4,10.93,,Bot,Top channel E7.5,"L3 laser+buried, own column",Top channel E7.5
+D10,2,E,17,9,28.4,11.43,,Top,Top channel E8.5,"L3 laser+buried, own column",Top channel E8.5
+UDQM,2,E,17,10,28.4,11.93,L2->L3-+Top>L2-,L3-,"Bottom full stack, ok lane +0.00","L3 laser+buried, own column",Top channel E9.5
+CKE,2,E,17,11,28.4,12.43,,Top,Top channel E11.5,"L3 laser+buried, own column",Top channel E10.5
+A9,2,E,17,12,28.4,12.93,L2->L3-+Top>L2-,L3-,Top channel E12.5,"L3 laser+buried, own column",Top channel E11.5
+A5,2,E,17,14,28.4,13.93,,L4-,Top channel E14.5,"L3 laser+buried, own column",Top channel E13.5
+A0,2,E,17,15,28.4,14.43,L2->L3-+Top>L2-,L3-,Top channel E15.5,"L3 laser+buried, own column",Top channel E14.5
+A2,2,E,17,16,28.4,14.93,Top>L2-+L2->L3-,L3-,Top channel E16.5,"L3 laser+buried, own column",Top channel E15.5
+SD-CLK,2,N,2,17,20.9,15.43,Top>L2-+L2->L3-,L3-,Top channel N1.5,"L3 laser+buried, own column",Top channel N1.5
+SD-CMD,2,N,3,17,21.4,15.43,,L4-,Top channel N3.5,"L3 laser+buried, own column",Top channel N2.5
+CHAN19,2,N,5,17,22.4,15.43,Top>L2-+L2->L3-,L3-,Top channel N5.5,"L3 laser+buried, own column",Top channel N4.5
+CHAN20,2,N,6,17,22.9,15.43,L2->L3-+Top>L2-,L3-,"Bottom full stack, ok lane +0.00","L3 laser+buried, own column",Top channel N5.5
+CFG-M0,2,N,7,17,23.4,15.43,,Top,Top channel N7.5,"L3 laser+buried, own column",Top channel N6.5
+RST#,2,N,9,17,24.4,15.43,Top>L2-+L2->L3-,Bot,Top channel N9.5,"L3 laser+buried, own column",Top channel N8.5
+BS1,2,N,11,17,25.4,15.43,Top>L2-+L2->L3-,L3-,"Bottom full stack, ok lane +0.00","L3 laser+buried, own column",Top channel N10.5
+BS0,2,N,12,17,25.9,15.43,Top>L2-+L2->L3-,Bot,Top channel N12.5,"L3 laser+buried, own column",Top channel N11.5
+WE#,2,N,14,17,26.9,15.43,,Top,"Bottom full stack, ok lane +0.00","L3 laser+buried, own column",Top channel N13.5
+RAS#,2,N,15,17,27.4,15.43,L2->L3-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","L3 laser+buried, own column",Top channel N14.5
+D6,2,N,16,17,27.9,15.43,,L3-,Top channel N16.5,"L3 laser+buried, own column",Top channel N15.5
+D0,2,N,17,17,28.4,15.43,,Top,Top channel N17.5,"L3 laser+buried, own column",Top channel N16.5
+CHAN1,2,S,1,1,20.4,7.43,,Top,Top channel S0.5,"L3 laser+buried, own column",Top channel S0.5
+CHAN3,2,S,2,1,20.9,7.43,Top>L2-+L2->L3-,L3-,Top channel S2.5,"L3 laser+buried, own column",Top channel S1.5
+UART_FT_CTS#,2,S,3,1,21.4,7.43,Top>L2-+L2->L3-,L3-,Top channel S3.5,"L3 laser+buried, own column",Top channel S2.5
+GNDADC,2,S,6,1,22.9,7.43,,L4-,Top channel S6.5,"L3 laser+buried, own column",Top channel S5.5
+GNDADC,2,S,7,1,23.4,7.43,,L4-,Top channel S7.5,"L3 laser+buried, own column",Top channel S6.5
+FLASH-D00,2,W,1,3,20.4,8.43,,Top,Top channel W3.5,"L3 laser+buried, own column",Top channel W2.5
+PUDC_B,2,W,1,4,20.4,8.93,Top>L2-+L2->L3-,L3-,Top channel W4.5,"L3 laser+buried, own column",Top channel W3.5
+FLASH-D03,2,W,1,5,20.4,9.43,,Bot,Top channel W5.5,"L3 laser+buried, own column",Top channel W4.5
+FLASH-D02,2,W,1,6,20.4,9.93,L2->L3-+Top>L2-,Bot+L3-,Top channel W6.5,"L3 laser+buried, own column",Top channel W5.5
+UART_FT_RTS#,2,W,1,10,20.4,11.93,,Top,Top channel W10.5,"L3 laser+buried, own column",Top channel W9.5
+UART_FT_DTR#,2,W,1,11,20.4,12.43,,Top,Top channel W11.5,"L3 laser+buried, own column",Top channel W10.5
+LED1,2,W,1,12,20.4,12.93,,L3-,Top channel W12.5,"L3 laser+buried, own column",Top channel W11.5
+CHAN-CLK,2,W,1,13,20.4,13.43,,L4-,Top channel W13.5,"L3 laser+buried, own column",Top channel W12.5
+LED0_G,2,W,1,14,20.4,13.93,L2->L3-+Top>L2-,L4-,Top channel W14.5,"L3 laser+buried, own column",Top channel W13.5
+AIN15_P,3,E,16,6,27.9,9.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (15,5) -> Bottom ok"
+D12,3,E,16,8,27.9,10.93,L2->L3-+L3->L4-+Top>L2-,L3-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (15,7) -> Bottom ok"
+D9,3,E,16,9,27.9,11.43,,Top,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (15,8) -> Bottom ok"
+A12,3,E,16,10,27.9,11.93,Top>L2-+L2->L3-+L3->L4-,L4-,Top channel E9.5,Top channel E9.5,"moat via (15,9) -> Bottom ok"
+A8,3,E,16,11,27.9,12.43,L2->L3-+L3->L4-+Top>L2-,L4-,Top channel E10.5,Top channel E10.5,"moat via (15,10) -> Bottom ok"
+A7,3,E,16,12,27.9,12.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (15,11) -> Bottom BLOCKED C108"
+A6,3,E,16,13,27.9,13.43,Top>L2-+L2->L3-,L3-,Top channel E13.5,"Bottom full stack, ok lane +0.00","moat via (15,12) -> Bottom ok"
+A4,3,E,16,14,27.9,13.93,,L3-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (15,13) -> Bottom ok"
+A1,3,E,16,15,27.9,14.43,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (15,14) -> Bottom ok"
+LED0_R,3,N,2,16,20.9,14.93,,L3-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (3,15) -> Bottom BLOCKED C110"
+CHAN17,3,N,3,16,21.4,14.93,Top>L2-+L2->L3-,L3-,Top channel N2.5,Top channel N2.5,"moat via (4,15) -> Bottom BLOCKED C110"
+CHAN21,3,N,4,16,21.9,14.93,L2->L3-+L3->L4-+Top>L2-,Bot,Top channel N4.5,Top channel N3.5,"moat via (5,15) -> Bottom ok"
+CHAN22,3,N,5,16,22.4,14.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (6,15) -> Bottom ok"
+FPGA-DONE,3,N,7,16,23.4,14.93,L3->L4-+Top>L2-+L2->L3-,L4-,"Bottom full stack, ok lane +0.25","Bottom full stack, ok lane +0.25","moat via (8,15) -> Bottom ok"
+FPGA-INIT#,3,N,8,16,23.9,14.93,Top>L2-+L2->L3-+L3->L4-,Bot,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (9,15) -> Bottom BLOCKED C107"
+CFG-M2,3,N,9,16,24.4,14.93,,L4-,"Bottom full stack, ok lane -0.25","Bottom full stack, ok lane -0.25","moat via (10,15) -> Bottom ok"
+LDQM,3,N,11,16,25.4,14.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.25","Bottom full stack, ok lane +0.00","moat via (12,15) -> Bottom BLOCKED C109"
+D7,3,N,12,16,25.9,14.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane -0.25","Bottom full stack, ok lane -0.25","moat via (11,15) -> Bottom ok"
+D4,3,N,14,16,26.9,14.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane -0.25","Bottom full stack, ok lane +0.00","moat via (13,15) -> Bottom BLOCKED C109"
+D2,3,N,15,16,27.4,14.93,,Top,"Bottom full stack, ok lane -0.25","Bottom full stack, ok lane +0.00","moat via (14,15) -> Bottom ok"
+CHAN2,3,S,2,2,20.9,7.93,L2->L3-+L3->L4-+Top>L2-,L4-,Top channel S1.5,"Bottom full stack, ok lane +0.00","moat via (3,3) -> Bottom ok"
+CHAN5,3,S,3,2,21.4,7.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (4,3) -> Bottom ok"
+CHAN4,3,S,4,2,21.9,7.93,Top>L2-+L2->L3-,L3-,Top channel S4.5,"Bottom full stack, ok lane +0.00","moat via (5,3) -> Bottom ok"
+VCCADC,3,S,6,2,22.9,7.93,Top>L2-+L2->L3-+L3->L4-,Bot,Top channel S5.5,"Bottom full stack, ok lane +0.00","moat via (7,3) -> Bottom ok"
+GNDADC,3,S,7,2,23.4,7.93,L2->L3-+L3->L4-+Top>L2-,L4-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (8,3) -> Bottom ok"
+FPGA-CCLK,3,S,8,2,23.9,7.93,Top>L2-+L2->L3-,L3-,Top channel S8.5,"Bottom full stack, ok lane +0.00","moat via (9,3) -> Bottom ok"
+VCC1V8,3,S,10,2,24.9,7.93,L3->L4-+Top>L2-+L2->L3-,Bot+L3-,Top channel S9.5,"Bottom full stack, ok lane +0.00","moat via (11,3) -> Bottom ok"
+FPGA-TCK,3,S,11,2,25.4,7.93,,Top,Top channel S10.5,"Bottom full stack, ok lane +0.00","moat via (10,3) -> Bottom ok"
+CHAN6,3,W,2,3,20.9,8.43,Top>L2-+L2->L3-,L3-,Top channel W2.5,"Bottom full stack, ok lane +0.00","moat via (3,4) -> Bottom BLOCKED C95"
+CHAN7,3,W,2,6,20.9,9.93,Top>L2-+L2->L3-,L3-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (3,7) -> Bottom ok"
+CHAN8,3,W,2,7,20.9,10.43,L2->L3-+L3->L4-+Top>L2-,L4-,Top channel W7.5,"Bottom full stack, ok lane +0.00","moat via (3,6) -> Bottom ok"
+UART_FT_TXD,3,W,2,9,20.9,11.43,L2->L3-+L3->L4-+Top>L2-,L4-,Top channel W8.5,"Bottom full stack, ok lane +0.00","moat via (3,8) -> Bottom ok"
+CLK-12M-FPGA,3,W,2,10,20.9,11.93,,L4-,Top channel W9.5,"Bottom full stack, ok lane +0.00","moat via (3,9) -> Bottom ok"
+LED0_B,3,W,2,12,20.9,12.93,Top>L2-+L2->L3-,L3-,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (3,11) -> Bottom BLOCKED C91"
+SD-DAT2,3,W,2,13,20.9,13.43,Top>L2-+L2->L3-+L3->L4-,Bot,"Bottom full stack, ok lane +0.00","Bottom full stack, ok lane +0.00","moat via (3,12) -> Bottom ok"

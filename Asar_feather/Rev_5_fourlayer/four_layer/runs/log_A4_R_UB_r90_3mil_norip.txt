@@ -1,0 +1,397 @@
+base model replace\UB_r90.json md5 019e24a5
+A4_R_UB_r90: base UB_r90.json; stack ['Top Layer', 'L2-GND', 'L3-PWR', 'Bottom Layer'], planes {'L2-GND': 'GND', 'L3-PWR': 'VCC3V3'}; stripped 122 nets; open connections at start 567
+rules: clearance 0.0762, SDRAM rules on
+GND            
+VCC3V3         
+A0             
+A1             
+A10            
+A11            
+A12            
+A2             
+A3             
+A4             
+A5             
+A6             
+A7             
+A8             
+A9             
+AIN15_N        
+AIN15_P        
+AIN16_N        
+AIN16_P        
+ANALOG-IO0     
+ANALOG-IO1     
+BS0            
+BS1            
+BTN            
+CAS#           
+CFG-M1         
+CFG-M2         
+CHAN-CLK       
+CHAN14         
+CHAN15         
+CHAN16         
+CHAN17         
+CHAN18         
+CHAN19         
+CHAN2          
+CHAN20         
+CHAN21         
+CHAN22         
+CHAN3          
+CHAN4          
+CHAN5          
+CHAN6          
+CHAN7          
+CHAN8          
+CKE            
+CLK-12M-FPGA   
+CLK-12M-FT     
+CLK-12M-SHARED 
+D0             
+D1             
+D10            
+D11            
+D12            
+D13            
+D14            
+D15            
+D2             
+D3             
+D4             
+D5             
+D6             
+D7             
+D8             
+D9             
+DONE           
+EE-CLK         
+EE-CS          
+EE-DATA        
+EE-DATA-DO     
+EN             
+FLASH-CS#      
+FLASH-D00      
+FLASH-D01      
+FLASH-D02      
+FLASH-D03      
+FPGA-CCLK      
+FPGA-DONE      
+FPGA-INIT#     
+FPGA-TCK       
+FPGA-TDI       
+FPGA-TDO       
+FPGA-TMS       
+FT-REF         
+FT-RESETN      
+FT-RXTX-LED    
+FT-VCORE       
+FT-VPHY        
+FT-VPLL        
+GNDADC         
+LD4_A          
+LDQM           
+LED0_B         
+LED0_G         
+LED0_R         
+LED1           
+LED2           
+N$BTN          
+N$LD0B         
+N$LD0G         
+N$LD0R         
+NODE_P0        
+NODE_P1        
+PROG#          
+PUDC_B         
+PWR_CHRG       
+PWR_CLPROG     
+PWR_FB2        
+PWR_FB3        
+PWR_PGOODALL   
+PWR_PROG       
+PWR_VC3        
+RAS#           
+RST#           
+SD-CLK         
+SD-CMD         
+SD-DAT0        
+SD-DAT1        
+SD-DAT2        
+SD-DAT3        
+SDRAM-CLK      
+SDRAM-CS#      
+SDRAM-D0       
+SDRAM-D1       
+SDRAM-D10      
+SDRAM-D11      
+SDRAM-D12      
+SDRAM-D13      
+SDRAM-D14      
+SDRAM-D15      
+SDRAM-D2       
+SDRAM-D3       
+SDRAM-D4       
+SDRAM-D5       
+SDRAM-D6       
+SDRAM-D7       
+SDRAM-D8       
+SDRAM-D9       
+TCK            
+TDI            
+TDO            
+TMS            
+UART_FT_CTS#   
+UART_FT_RXD    
+UART_FT_TXD    
+UDQM           
+USB5V0         
+VBATT          
+VCC1V0         
+VCC1V8         
+VCCADC         
+VU             
+WE#            
+routed 412 connections, failed 155; 892 vias, 2093 tracks -> runs/plan_A4_R_UB_r90_3mil_norip.json
+OPEN A5 1
+OPEN A9 1
+OPEN AIN16_P 2
+OPEN ANALOG-IO0 1
+OPEN ANALOG-IO1 1
+OPEN BS0 1
+OPEN BS1 1
+OPEN CAS# 1
+OPEN CHAN-CLK 1
+OPEN CHAN16 1
+OPEN CHAN18 1
+OPEN CHAN19 1
+OPEN CHAN20 1
+OPEN CHAN21 1
+OPEN CHAN22 1
+OPEN CKE 1
+OPEN D0 1
+OPEN D10 1
+OPEN D12 1
+OPEN D2 1
+OPEN D3 1
+OPEN D4 1
+OPEN D5 1
+OPEN D6 1
+OPEN D7 1
+OPEN D8 1
+OPEN D9 1
+OPEN FLASH-CS# 1
+OPEN FLASH-D01 1
+OPEN FLASH-D02 2
+OPEN FLASH-D03 1
+OPEN FPGA-CCLK 1
+OPEN FPGA-DONE 1
+OPEN FPGA-INIT# 1
+OPEN FPGA-TCK 2
+OPEN FPGA-TDI 1
+OPEN FPGA-TDO 1
+OPEN FPGA-TMS 1
+OPEN FT-RXTX-LED 2
+OPEN FT-VCORE 6
+OPEN FT-VPHY 1
+OPEN FT-VPLL 2
+OPEN GNDADC 1
+OPEN LD4_A 1
+OPEN LDQM 1
+OPEN LED0_G 1
+OPEN LED0_R 1
+OPEN LED1 1
+OPEN LED2 1
+OPEN N$BTN 1
+OPEN NODE_P0 2
+OPEN NODE_P1 2
+OPEN PROG# 2
+OPEN PUDC_B 1
+OPEN PWR_FB2 3
+OPEN PWR_PGOODALL 2
+OPEN PWR_PROG 1
+OPEN RAS# 1
+OPEN RST# 5
+OPEN SD-CLK 1
+OPEN SD-CMD 2
+OPEN SD-DAT0 2
+OPEN SD-DAT1 1
+OPEN SD-DAT2 2
+OPEN SD-DAT3 2
+OPEN SDRAM-CLK 1
+OPEN SDRAM-CS# 1
+OPEN SDRAM-D1 1
+OPEN SDRAM-D14 1
+OPEN SDRAM-D15 1
+OPEN SDRAM-D4 1
+OPEN TCK 2
+OPEN TDI 3
+OPEN TDO 3
+OPEN TMS 1
+OPEN UART_FT_CTS# 2
+OPEN UART_FT_RXD 1
+OPEN UART_FT_TXD 1
+OPEN UDQM 1
+OPEN USB5V0 3
+OPEN VCC1V0 20
+OPEN VCC1V8 7
+OPEN VCCADC 3
+OPEN VU 12
+OPEN WE# 1
+FAIL A5 (budget)
+FAIL A9 (budget)
+FAIL AIN16_P (nopath)
+FAIL AIN16_P (nopath)
+FAIL ANALOG-IO0 (budget)
+FAIL ANALOG-IO1 (budget)
+FAIL BS0 (budget)
+FAIL BS1 (nopath)
+FAIL CAS# (budget)
+FAIL CHAN-CLK (budget)
+FAIL CHAN16 (budget)
+FAIL CHAN18 (budget)
+FAIL CHAN19 (budget)
+FAIL CHAN20 (budget)
+FAIL CHAN21 (budget)
+FAIL CHAN22 (budget)
+FAIL CKE (budget)
+FAIL D0 (budget)
+FAIL D10 (budget)
+FAIL D12 (budget)
+FAIL D2 (budget)
+FAIL D3 (nopath)
+FAIL D4 (budget)
+FAIL D5 (nopath)
+FAIL D6 (nopath)
+FAIL D7 (nopath)
+FAIL D8 (budget)
+FAIL D9 (budget)
+FAIL FLASH-CS# (budget)
+FAIL FLASH-D01 (budget)
+FAIL FLASH-D02 (budget)
+FAIL FLASH-D02 (budget)
+FAIL FLASH-D03 (budget)
+FAIL FPGA-CCLK (budget)
+FAIL FPGA-DONE (budget)
+FAIL FPGA-INIT# (nopath)
+FAIL FPGA-TCK (budget)
+FAIL FPGA-TCK (budget)
+FAIL FPGA-TDI (nopath)
+FAIL FPGA-TDO (nopath)
+FAIL FPGA-TMS (nopath)
+FAIL FT-RXTX-LED (budget)
+FAIL FT-RXTX-LED (budget)
+FAIL FT-VCORE (budget)
+FAIL FT-VCORE (budget)
+FAIL FT-VCORE (budget)
+FAIL FT-VCORE (budget)
+FAIL FT-VCORE (budget)
+FAIL FT-VCORE (budget)
+FAIL FT-VPHY (budget)
+FAIL FT-VPLL (nopath)
+FAIL FT-VPLL (nopath)
+FAIL GNDADC (budget)
+FAIL LD4_A (nopath)
+FAIL LDQM (nopath)
+FAIL LED0_G (nopath)
+FAIL LED0_R (nopath)
+FAIL LED1 (nopath)
+FAIL LED2 (budget)
+FAIL N$BTN (budget)
+FAIL NODE_P0 (nopath)
+FAIL NODE_P0 (nopath)
+FAIL NODE_P1 (nopath)
+FAIL NODE_P1 (nopath)
+FAIL PROG# (nopath)
+FAIL PROG# (nopath)
+FAIL PUDC_B (nopath)
+FAIL PWR_FB2 (nopath)
+FAIL PWR_FB2 (nopath)
+FAIL PWR_FB2 (nopath)
+FAIL PWR_PGOODALL (nopath)
+FAIL PWR_PGOODALL (nopath)
+FAIL PWR_PROG (nopath)
+FAIL RAS# (nopath)
+FAIL RST# (nopath)
+FAIL RST# (nopath)
+FAIL RST# (nopath)
+FAIL RST# (nopath)
+FAIL RST# (nopath)
+FAIL SD-CLK (budget)
+FAIL SD-CMD (budget)
+FAIL SD-CMD (budget)
+FAIL SD-DAT0 (budget)
+FAIL SD-DAT0 (budget)
+FAIL SD-DAT1 (budget)
+FAIL SD-DAT2 (budget)
+FAIL SD-DAT2 (budget)
+FAIL SD-DAT3 (budget)
+FAIL SD-DAT3 (budget)
+FAIL SDRAM-CLK (nopath)
+FAIL SDRAM-CS# (nopath)
+FAIL SDRAM-D1 (budget)
+FAIL SDRAM-D14 (nopath)
+FAIL SDRAM-D15 (budget)
+FAIL SDRAM-D4 (budget)
+FAIL TCK (nopath)
+FAIL TCK (nopath)
+FAIL TDI (nopath)
+FAIL TDI (nopath)
+FAIL TDI (nopath)
+FAIL TDO (nopath)
+FAIL TDO (nopath)
+FAIL TDO (nopath)
+FAIL TMS (nopath)
+FAIL UART_FT_CTS# (nopath)
+FAIL UART_FT_CTS# (nopath)
+FAIL UART_FT_RXD (nopath)
+FAIL UART_FT_TXD (nopath)
+FAIL UDQM (nopath)
+FAIL USB5V0 (nopath)
+FAIL USB5V0 (nopath)
+FAIL USB5V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V0 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCC1V8 (nopath)
+FAIL VCCADC (nopath)
+FAIL VCCADC (nopath)
+FAIL VCCADC (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL VU (nopath)
+FAIL WE# (nopath)
+exit 0

@@ -1,0 +1,162 @@
+====================================================================================================
+1. FOUR-LAYER 1+2+1 STACKS (thicknesses in mm)
+  S16 (1.6 mm)                     core 1.300  pressed 1.548 (+mask 1.588)  buried drill >= 0.183 -> 0.20 / land 0.35  AR 6.50:1 (6.68 with Cu)
+                                   U1 0.5 mm field: L3 gap between lands 0.150 -> 0 track(s) at 3 mil, 0 at 0.09; L2 antipad 0.504 (hole+2x0.152) / 0.502 (land+2x3 mil): web -0.004 / -0.002 mm, diagonal web 0.203
+  S16-alt (PCBWay std core 1.43)   core 1.430  pressed 1.678 (+mask 1.718)  buried drill >= 0.201 -> 0.25 / land 0.40  AR 5.72:1 (5.86 with Cu)
+                                   U1 0.5 mm field: L3 gap between lands 0.100 -> 0 track(s) at 3 mil, 0 at 0.09; L2 antipad 0.554 (hole+2x0.152) / 0.552 (land+2x3 mil): web -0.054 / -0.052 mm, diagonal web 0.153
+  S12 (1.2 mm)                     core 1.000  pressed 1.248 (+mask 1.288)  buried drill >= 0.141 -> 0.15 / land 0.27  AR 6.67:1 (6.91 with Cu)
+                                   U1 0.5 mm field: L3 gap between lands 0.230 -> 1 track(s) at 3 mil, 0 at 0.09; L2 antipad 0.454 (hole+2x0.152) / 0.422 (land+2x3 mil): web 0.046 / 0.078 mm, diagonal web 0.253
+  S12-alt (PCBWay std core 0.93)   core 0.930  pressed 1.178 (+mask 1.218)  buried drill >= 0.131 -> 0.15 / land 0.27  AR 6.20:1 (6.44 with Cu)
+                                   U1 0.5 mm field: L3 gap between lands 0.230 -> 1 track(s) at 3 mil, 0 at 0.09; L2 antipad 0.454 (hole+2x0.152) / 0.422 (land+2x3 mil): web 0.046 / 0.078 mm, diagonal web 0.253
+  S13 (Rev 4 core 1.065)           core 1.065  pressed 1.313 (+mask 1.353)  buried drill >= 0.150 -> 0.15 / land 0.27  AR 7.10:1 (7.34 with Cu)
+                                   U1 0.5 mm field: L3 gap between lands 0.230 -> 1 track(s) at 3 mil, 0 at 0.09; L2 antipad 0.454 (hole+2x0.152) / 0.422 (land+2x3 mil): web 0.046 / 0.078 mm, diagonal web 0.253
+  Rev 4 reference: L3-L4 buried 0.15/0.27 through the 1.065 core (AR 7.1, PCBWay accepted 2026-11-30); in Rev 4 the buried via never touches a plane (it lands on L3/L4), in 1+2+1 it passes through L2 (and L3 = the A4 VCC3V3 plane).
+====================================================================================================
+2. IMPEDANCE. Formulas:
+   IPC-2141 microstrip   Z0 = 87/sqrt(er+1.41) * ln(5.98h/(0.8w+t))           (valid 0.1<w/h<2)
+   Hammerstad-Jensen     Z0 = Z01(ur)/sqrt(ee(ur)), Z01(u) = eta0/2pi ln(f(u)/u + sqrt(1+4/u^2)), Wheeler dw for t (Wadell 3.1)
+   IPC-2141 offset strip Z0 = 80/sqrt(er) * ln(1.9(2h1+t)/(0.8w+t)) * (1 - h1/(4h2))
+   IPC-2141 diff pair    Zdiff = 2 Z0 (1 - 0.48 exp(-0.96 s/h))
+   FD = 2D field solve (fs2d.py), solder mask 20 um Dk 3.8 as a planar slab, 1080 Dk 4.10, core Dk 4.6
+   Top/Bottom w 0.0762 over adjacent plane, 1080 0.071            IPC   55.1  HJ   61.7  FD   54.3 ohm   6.21 ps/mm  (no mask: FD 61.1)
+   Top/Bottom w 0.1000 over adjacent plane, 1080 0.071            IPC   48.4  HJ   54.7  FD   48.9 ohm   6.22 ps/mm  (no mask: FD 54.3)
+   Top/Bottom w 0.0762 over adjacent plane, 1080 0.080 max        IPC   59.5  HJ   65.5  FD   57.6 ohm   6.19 ps/mm  (no mask: FD 64.8)
+   Top/Bottom w 0.1000 over adjacent plane, 1080 0.080 max        IPC   52.8  HJ   58.3  FD   52.1 ohm   6.20 ps/mm  (no mask: FD 57.8)
+   Top/Bottom w 0.0762 over adjacent plane, 106 0.050             IPC   42.8  HJ   52.1  FD   45.9 ohm   6.18 ps/mm  (no mask: FD 51.7)
+   Top/Bottom w 0.1000 over adjacent plane, 106 0.050             IPC   36.0  HJ   45.5  FD   40.7 ohm   6.19 ps/mm  (no mask: FD 45.2)
+   Top/Bottom w 0.0762, 1080 0.071, copper 45 um (fill plating)   IPC   51.4  HJ   60.3  FD   52.6 ohm   6.22 ps/mm  
+   C4 L3 w 0.0762, S16 (1.6 mm), NOTHING on Bottom above (ref L2 1.30 mm) IPC      -  HJ  161.8  FD  142.0 ohm   6.33 ps/mm  HJ = bare microstrip on the core
+   C4 L3 w 0.0762, S16 (1.6 mm), solid Bottom GND fill above      IPC   51.0  HJ      -  FD   52.2 ohm   6.87 ps/mm  IPC offset stripline
+   C4 L3 w 0.0762, S16 (1.6 mm), Bottom fill with 0.20 mm clearance slot IPC      -  HJ      -  FD   85.8 ohm   6.58 ps/mm  fill pulled back like Rev 4 GND fill
+   C4 L3 w 0.1000, S16 (1.6 mm), NOTHING on Bottom above (ref L2 1.30 mm) IPC      -  HJ  153.6  FD  135.8 ohm   6.31 ps/mm  HJ = bare microstrip on the core
+   C4 L3 w 0.1000, S16 (1.6 mm), solid Bottom GND fill above      IPC   42.8  HJ      -  FD   46.7 ohm   6.86 ps/mm  IPC offset stripline
+   C4 L3 w 0.1000, S16 (1.6 mm), Bottom fill with 0.20 mm clearance slot IPC      -  HJ      -  FD   81.1 ohm   6.54 ps/mm  fill pulled back like Rev 4 GND fill
+   C4 Bottom w 0.0762, S16 (1.6 mm), nothing on L3 below (ref L2) IPC      -  HJ      -  FD  148.8 ohm   5.87 ps/mm  
+   C4 Bottom w 0.0762, S16 (1.6 mm), over an L3 pour              IPC   55.1  HJ      -  FD   54.3 ohm   6.21 ps/mm  
+   C4 L3 w 0.0762, S12 (1.2 mm), NOTHING on Bottom above (ref L2 1.00 mm) IPC      -  HJ  152.4  FD  133.3 ohm   6.39 ps/mm  HJ = bare microstrip on the core
+   C4 L3 w 0.0762, S12 (1.2 mm), solid Bottom GND fill above      IPC   50.8  HJ      -  FD   52.1 ohm   6.87 ps/mm  IPC offset stripline
+   C4 L3 w 0.0762, S12 (1.2 mm), Bottom fill with 0.20 mm clearance slot IPC      -  HJ      -  FD   85.4 ohm   6.58 ps/mm  fill pulled back like Rev 4 GND fill
+   C4 L3 w 0.1000, S12 (1.2 mm), NOTHING on Bottom above (ref L2 1.00 mm) IPC      -  HJ  144.3  FD  127.3 ohm   6.37 ps/mm  HJ = bare microstrip on the core
+   C4 L3 w 0.1000, S12 (1.2 mm), solid Bottom GND fill above      IPC   42.7  HJ      -  FD   46.6 ohm   6.86 ps/mm  IPC offset stripline
+   C4 L3 w 0.1000, S12 (1.2 mm), Bottom fill with 0.20 mm clearance slot IPC      -  HJ      -  FD   80.6 ohm   6.55 ps/mm  fill pulled back like Rev 4 GND fill
+   C4 Bottom w 0.0762, S12 (1.2 mm), nothing on L3 below (ref L2) IPC      -  HJ      -  FD  140.8 ohm   5.90 ps/mm  
+   C4 Bottom w 0.0762, S12 (1.2 mm), over an L3 pour              IPC   55.1  HJ      -  FD   54.3 ohm   6.21 ps/mm  
+   Rev 4 L3/L4 (the 2026-11-28 SI study, same field method): 43.4 ohm at the fab stack; L3 over L2 at 0.071 with L4 1.065 away.
+   USB HS pair (Rev 4: Top only, w 0.10, gap 0.20, 6.35 mm coupled, no vias; unchanged by A4/C4 because L1-L2 is unchanged)
+     Zdiff FD 90.1 ohm (Zodd 45.0, Zcommon 26.3), IPC 93.7 ohm; at 0.080 prepreg 94.8, on 106 77.1. USB 2.0 HS: 90 ohm +-15 % (76.5-103.5).
+====================================================================================================
+4. CROSSTALK, two 0.0762 mm lines at 0.09 mm edge gap (Rev 4 routing clearance)
+   case                                                 Z0     Kb     kL     kC | NEXT and FEXT (mV, 3.3 V aggressor) for L mm, tr ns
+                                                                                | L10/tr0.5  L10/tr1.0  L20/tr0.5  L 5/tr0.3
+   Top (A4/C4/Rev 4) over L2 at 0.071                 52.4  0.109  0.231  0.203 |   91/   6    46/   3   182/  12    76/   5
+   Top over L2 at 0.071, 3 mil gap                    51.6  0.126  0.265  0.241 |  107/   5    53/   3   214/  10    89/   4
+   C4 L3, solid Bottom fill above (S16)               50.7  0.099  0.194  0.202 |   92/   2    46/   1   183/   4    76/   2
+   C4 L3, nothing above, L2 at 1.30 (S16)            105.5  0.318  0.611  0.660 |  354/  14   177/   7   707/  27   295/  11
+   C4 L3, nothing above, L2 at 1.00 (S12)            101.9  0.306  0.589  0.635 |  334/  12   167/   6   669/  25   279/  10
+   C4 Bottom, nothing on L3 below (S16)              110.7  0.325  0.644  0.655 |  334/   3   167/   1   667/   6   278/   2
+   C4 Bottom over an L3 pour (S16)                    52.4  0.109  0.231  0.203 |   91/   6    46/   3   182/  12    76/   5
+   C4 L3, nothing above, gap 0.20 (S16)              119.3  0.257  0.489  0.537 |  255/  12   127/   6   509/  24   212/  10
+   C4 L3, nothing above, gap 0.30 (S16)              125.8  0.220  0.419  0.461 |  207/  10   104/   5   415/  19   173/   8
+   C4 L3, nothing above, gap 0.50 (S16)              132.8  0.170  0.327  0.353 |  152/   6    76/   3   304/  12   126/   5
+   C4 L3, nothing above, gap 1.00 (S16)              139.1  0.100  0.200  0.199 |   85/   0    43/   0   170/   0    71/   0
+   C4 broadside L3 under Bottom, offset 0.00 (S16)    90.9  0.359  0.715  0.720 |  463/   2   231/   1   926/   3   386/   1
+   C4 broadside L3 under Bottom, offset 0.10 (S16)   100.5  0.327  0.649  0.658 |  382/   2   191/   1   763/   5   318/   2
+   C4 broadside L3 under Bottom, offset 0.20 (S16)   114.2  0.274  0.544  0.552 |  283/   2   142/   1   566/   4   236/   2
+   C4 broadside L3 under Bottom, offset 0.40 (S16)   128.1  0.202  0.406  0.402 |  187/   1    93/   1   374/   2   156/   1
+   NEXT = Kb * min(1, 2*L*td/tr) * V; FEXT = |kf| * L*td/tr * V, kf = (kC - kL)/2 (lossless weak-coupling forms).
+   Broadside mutual C (L3 directly under Bottom, 0.0762 both): 77 fF/mm of parallel run; an orthogonal crossing is about 3.0 fF parallel-plate (x2-3 with fringe).
+====================================================================================================
+5. FPGA CORE VCC1V0 WITHOUT AN INNER PLANE
+   path: C84 (U7 output cap) -> U1 VCC1V0 balls, Rev 4 routed 19.2-20.5 mm, straight 17.7, Manhattan 19.6 (measure.py). Use 20 mm.
+   t 0.035 1 oz finished (0.5 oz + plating), outer  w 0.15: R  65.5 mOhm (70 C  78.4): drop at 0.2/0.4/0.6/1.0 A =  13.1 /  26.2 /  39.3 /  65.5 mV (70 C:  15.7 /  31.4 /  47.0 /  78.4)
+   t 0.035 1 oz finished (0.5 oz + plating), outer  w 0.25: R  39.3 mOhm (70 C  47.0): drop at 0.2/0.4/0.6/1.0 A =   7.9 /  15.7 /  23.6 /  39.3 mV (70 C:   9.4 /  18.8 /  28.2 /  47.0)
+   t 0.035 1 oz finished (0.5 oz + plating), outer  w 0.50: R  19.7 mOhm (70 C  23.5): drop at 0.2/0.4/0.6/1.0 A =   3.9 /   7.9 /  11.8 /  19.7 mV (70 C:   4.7 /   9.4 /  14.1 /  23.5)
+   t 0.035 1 oz finished (0.5 oz + plating), outer  w 1.00: R   9.8 mOhm (70 C  11.8): drop at 0.2/0.4/0.6/1.0 A =   2.0 /   3.9 /   5.9 /   9.8 mV (70 C:   2.4 /   4.7 /   7.1 /  11.8)
+   t 0.035 1 oz finished (0.5 oz + plating), outer  w 2.00: R   4.9 mOhm (70 C   5.9): drop at 0.2/0.4/0.6/1.0 A =   1.0 /   2.0 /   2.9 /   4.9 mV (70 C:   1.2 /   2.4 /   3.5 /   5.9)
+   t 0.018 0.5 oz, C4 L3 inner                      w 0.15: R 127.4 mOhm (70 C 152.4): drop at 0.2/0.4/0.6/1.0 A =  25.5 /  51.0 /  76.4 / 127.4 mV (70 C:  30.5 /  61.0 /  91.5 / 152.4)
+   t 0.018 0.5 oz, C4 L3 inner                      w 0.25: R  76.4 mOhm (70 C  91.5): drop at 0.2/0.4/0.6/1.0 A =  15.3 /  30.6 /  45.9 /  76.4 mV (70 C:  18.3 /  36.6 /  54.9 /  91.5)
+   t 0.018 0.5 oz, C4 L3 inner                      w 0.50: R  38.2 mOhm (70 C  45.7): drop at 0.2/0.4/0.6/1.0 A =   7.6 /  15.3 /  22.9 /  38.2 mV (70 C:   9.1 /  18.3 /  27.4 /  45.7)
+   t 0.018 0.5 oz, C4 L3 inner                      w 1.00: R  19.1 mOhm (70 C  22.9): drop at 0.2/0.4/0.6/1.0 A =   3.8 /   7.6 /  11.5 /  19.1 mV (70 C:   4.6 /   9.1 /  13.7 /  22.9)
+   t 0.018 0.5 oz, C4 L3 inner                      w 2.00: R   9.6 mOhm (70 C  11.4): drop at 0.2/0.4/0.6/1.0 A =   1.9 /   3.8 /   5.7 /   9.6 mV (70 C:   2.3 /   4.6 /   6.9 /  11.4)
+   t 0.045 45 um heavy plating, outer               w 0.15: R  51.0 mOhm (70 C  61.0): drop at 0.2/0.4/0.6/1.0 A =  10.2 /  20.4 /  30.6 /  51.0 mV (70 C:  12.2 /  24.4 /  36.6 /  61.0)
+   t 0.045 45 um heavy plating, outer               w 0.25: R  30.6 mOhm (70 C  36.6): drop at 0.2/0.4/0.6/1.0 A =   6.1 /  12.2 /  18.3 /  30.6 mV (70 C:   7.3 /  14.6 /  22.0 /  36.6)
+   t 0.045 45 um heavy plating, outer               w 0.50: R  15.3 mOhm (70 C  18.3): drop at 0.2/0.4/0.6/1.0 A =   3.1 /   6.1 /   9.2 /  15.3 mV (70 C:   3.7 /   7.3 /  11.0 /  18.3)
+   t 0.045 45 um heavy plating, outer               w 1.00: R   7.6 mOhm (70 C   9.1): drop at 0.2/0.4/0.6/1.0 A =   1.5 /   3.1 /   4.6 /   7.6 mV (70 C:   1.8 /   3.7 /   5.5 /   9.1)
+   t 0.045 45 um heavy plating, outer               w 2.00: R   3.8 mOhm (70 C   4.6): drop at 0.2/0.4/0.6/1.0 A =   0.8 /   1.5 /   2.3 /   3.8 mV (70 C:   0.9 /   1.8 /   2.7 /   4.6)
+   via resistance: filled 0.10 laser 0.16 mOhm; buried 0.15 x 1.00 mm 1.82 mOhm, 0.20 x 1.30 mm 1.78 mOhm (20 um wall). 8 balls in parallel: a laser-buried-laser stack per ball adds about 0.26 mOhm.
+   Budget: DS181 VCCINT 0.95-1.05 V. Rev 4 finishing pass: SC189A worst setpoint 0.965 V -> 15 mV for copper; Rev 4 measured 17-19 mV/A (U7 sense pin -> balls, with the 13.8 mm2 V1_MID Bottom area and a 0.6 mm L4 jumper). The task budget +-30 mV is also shown.
+   0.4 A, 15 mV of copper (70 C, 20 mm): minimum equivalent width 0.31 mm at 1 oz, 0.61 mm at 0.5 oz
+   0.4 A, 30 mV of copper (70 C, 20 mm): minimum equivalent width 0.16 mm at 1 oz, 0.30 mm at 0.5 oz
+   0.6 A, 15 mV of copper (70 C, 20 mm): minimum equivalent width 0.47 mm at 1 oz, 0.91 mm at 0.5 oz
+   0.6 A, 30 mV of copper (70 C, 20 mm): minimum equivalent width 0.24 mm at 1 oz, 0.46 mm at 0.5 oz
+   1.0 A, 15 mV of copper (70 C, 20 mm): minimum equivalent width 0.78 mm at 1 oz, 1.52 mm at 0.5 oz
+   1.0 A, 30 mV of copper (70 C, 20 mm): minimum equivalent width 0.39 mm at 1 oz, 0.76 mm at 0.5 oz
+====================================================================================================
+6. RETURN CURRENT AT A GND <-> VCC3V3 REFERENCE CHANGE (A4: Top refs L2 GND, Bottom refs L3 VCC3V3)
+   A4 S16, L2-L3 core 1.30                          d 1.300 mm: plane capacitance 36 pF (3.13 pF/cm2); cavity TM10 1.38 GHz, TM01 3.06 GHz
+   A4 S12, L2-L3 core 1.00                          d 1.000 mm: plane capacitance 47 pF (4.07 pF/cm2); cavity TM10 1.38 GHz, TM01 3.06 GHz
+   Rev 4, L2-L5 (1.065 core + 2x0.071 + inner Cu)   d 1.243 mm: plane capacitance 37 pF (3.21 pF/cm2); cavity TM10 1.39 GHz, TM01 3.09 GHz
+   Return-path inductance through the cavity: L ~ (mu0 d / pi) ln(D / r) (via pair in a parallel-plate cavity), + capacitor ESL + mounting
+   cavity d 1.30, signal via to stitching cap D 0.50 mm: 0.84 nH cavity, 1.44 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.30, signal via to stitching cap D 1.00 mm: 1.20 nH cavity, 1.80 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.30, signal via to stitching cap D 1.57 mm: 1.43 nH cavity, 2.03 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.30, signal via to stitching cap D 2.85 mm: 1.74 nH cavity, 2.34 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.30, signal via to stitching cap D 5.00 mm: 2.03 nH cavity, 2.63 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.00, signal via to stitching cap D 0.50 mm: 0.64 nH cavity, 1.24 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.00, signal via to stitching cap D 1.00 mm: 0.92 nH cavity, 1.52 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.00, signal via to stitching cap D 1.57 mm: 1.10 nH cavity, 1.70 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.00, signal via to stitching cap D 2.85 mm: 1.34 nH cavity, 1.94 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   cavity d 1.00, signal via to stitching cap D 5.00 mm: 1.56 nH cavity, 2.16 nH with a 0201/0402 cap (ESL 0.35 + mounting 0.25)
+   Ground-bounce across a transition, V = n L I/tr, I = 3.3/(50+22+18) = 37 mA per DQ:
+     tr 0.30 ns, 1 DQ sharing one return, 1.5 nH: 183 mV
+     tr 0.30 ns, 1 DQ sharing one return, 2.3 nH: 281 mV
+     tr 0.30 ns, 8 DQ sharing one return, 1.5 nH: 1467 mV
+     tr 0.30 ns, 8 DQ sharing one return, 2.3 nH: 2249 mV
+     tr 0.55 ns, 1 DQ sharing one return, 1.5 nH: 100 mV
+     tr 0.55 ns, 1 DQ sharing one return, 2.3 nH: 153 mV
+     tr 0.55 ns, 8 DQ sharing one return, 1.5 nH: 800 mV
+     tr 0.55 ns, 8 DQ sharing one return, 2.3 nH: 1227 mV
+     tr 1.00 ns, 1 DQ sharing one return, 1.5 nH: 55 mV
+     tr 1.00 ns, 1 DQ sharing one return, 2.3 nH: 84 mV
+     tr 1.00 ns, 8 DQ sharing one return, 1.5 nH: 440 mV
+     tr 1.00 ns, 8 DQ sharing one return, 2.3 nH: 675 mV
+   Reflection from a series return inductance L on a 50 ohm line ~ L/(2 Z0 tr): 1.5 nH/0.30 ns -> 5.0 %, 1.5 nH/0.55 ns -> 2.7 %, 2.3 nH/0.30 ns -> 7.7 %, 2.3 nH/0.55 ns -> 4.2 %
+====================================================================================================
+7. LTC3556 / SC189A SWITCH NODES (all on Bottom) AND HOT LOOPS
+   PWR_SW    4.53 mm2 -> 2.32 pF to the layer beneath (A4: VCC3V3 plane; C4: whatever is on L3); 4.5 V in 2 ns injects 5.2 mA peaks
+   PWR_SW1   2.73 mm2 -> 1.40 pF to the layer beneath (A4: VCC3V3 plane; C4: whatever is on L3); 4.5 V in 2 ns injects 3.1 mA peaks
+   PWR_SW2   2.79 mm2 -> 1.43 pF to the layer beneath (A4: VCC3V3 plane; C4: whatever is on L3); 4.5 V in 2 ns injects 3.2 mA peaks
+   PWR_SWAB3 2.72 mm2 -> 1.39 pF to the layer beneath (A4: VCC3V3 plane; C4: whatever is on L3); 4.5 V in 2 ns injects 3.1 mA peaks
+   PWR_SWCD3 2.72 mm2 -> 1.39 pF to the layer beneath (A4: VCC3V3 plane; C4: whatever is on L3); 4.5 V in 2 ns injects 3.1 mA peaks
+   NetL3_1   3.75 mm2 -> 1.92 pF to the layer beneath (A4: VCC3V3 plane; C4: whatever is on L3); 4.5 V in 2 ns injects 4.3 mA peaks
+   parallel-plate 0.51 pF/mm2 at 0.071 mm 1080. Rev 4 has the same SW copper over its L5 VCC3V3 plane at the same 0.071 mm.
+   a 0.0762 L3 trace under SW copper: 78 fF/mm (plate 39 + fringe; broadside solve 77 fF/mm)
+   C4: PWR_FB2 (R113/R114 150k/120k, C163 10 pF)     under a SW node for 0.5 mm: 39 fF -> 17 mV step per edge (vs 0.8 V / 1.0 V servo)
+   C4: PWR_FB2 (R113/R114 150k/120k, C163 10 pF)     under a SW node for 2.0 mm: 156 fF -> 69 mV step per edge (vs 0.8 V / 1.0 V servo)
+   C4: PWR_PROG (no capacitor, pad + track ~1 pF)    under a SW node for 0.5 mm: 39 fF -> 169 mV step per edge (vs 0.8 V / 1.0 V servo)
+   C4: PWR_PROG (no capacitor, pad + track ~1 pF)    under a SW node for 2.0 mm: 156 fF -> 607 mV step per edge (vs 0.8 V / 1.0 V servo)
+   power strip w 0.5 over A4 (L3 plane at 0.071) / Rev 4 (L5)   : 0.121 nH/mm -> 4 mm hot loop path 0.49 nH
+   power strip w 0.5 over C4 S16, no L3 pour: L2 at 1.39        : 0.579 nH/mm -> 4 mm hot loop path 2.32 nH
+   power strip w 0.5 over C4 S12, no L3 pour: L2 at 1.09        : 0.537 nH/mm -> 4 mm hot loop path 2.15 nH
+   power strip w 1.0 over A4 (L3 plane at 0.071) / Rev 4 (L5)   : 0.071 nH/mm -> 4 mm hot loop path 0.28 nH
+   power strip w 1.0 over C4 S16, no L3 pour: L2 at 1.39        : 0.455 nH/mm -> 4 mm hot loop path 1.82 nH
+   power strip w 1.0 over C4 S12, no L3 pour: L2 at 1.09        : 0.414 nH/mm -> 4 mm hot loop path 1.66 nH
+   switch-edge spike V = L dI/dt (3 ns edges): 0.3 nH/1 A -> 0.10 V, 0.3 nH/2 A -> 0.20 V, 1.0 nH/1 A -> 0.33 V, 1.0 nH/2 A -> 0.67 V, 3.0 nH/1 A -> 1.00 V, 3.0 nH/2 A -> 2.00 V
+====================================================================================================
+8. EMI: differential-mode radiation scales with loop area (trace length x height over its return)
+   signal referenced at 1.39 mm instead of 0.071 mm: +25.8 dB radiated field for the same current
+   signal referenced at 1.09 mm instead of 0.071 mm: +23.7 dB radiated field for the same current
+====================================================================================================
+9. SDRAM DQ READ: what an unreferenced C4 L3 segment does to the 22 ohm fix (lumped 2nd-order estimate, RELATIVE only)
+   Rev 4 L3/L4 (43 ohm)                      5 mm: line L  1.5 nH, total  8.0 nH, C 4.8 pF, zeta 0.49, ring 17.1 % of the swing
+   Rev 4 L3/L4 (43 ohm)                     10 mm: line L  3.0 nH, total  9.5 nH, C 5.6 pF, zeta 0.49, ring 17.5 % of the swing
+   Rev 4 L3/L4 (43 ohm)                     20 mm: line L  6.0 nH, total 12.5 nH, C 7.2 pF, zeta 0.48, ring 18.0 % of the swing
+   outer / C4 L3 under GND fill (52 ohm)     5 mm: line L  1.8 nH, total  8.3 nH, C 4.7 pF, zeta 0.47, ring 18.4 % of the swing
+   outer / C4 L3 under GND fill (52 ohm)    10 mm: line L  3.6 nH, total 10.1 nH, C 5.3 pF, zeta 0.46, ring 19.7 % of the swing
+   outer / C4 L3 under GND fill (52 ohm)    20 mm: line L  7.2 nH, total 13.7 nH, C 6.6 pF, zeta 0.44, ring 21.4 % of the swing
+   C4 L3, nothing above (142 ohm)            5 mm: line L  4.5 nH, total 11.0 nH, C 4.2 pF, zeta 0.39, ring 26.2 % of the swing
+   C4 L3, nothing above (142 ohm)           10 mm: line L  9.0 nH, total 15.5 nH, C 4.4 pF, zeta 0.34, ring 32.3 % of the swing
+   C4 L3, nothing above (142 ohm)           20 mm: line L 18.0 nH, total 24.5 nH, C 4.9 pF, zeta 0.28, ring 39.6 % of the swing
+   (absolute values are not DS181 results; the Rev 2 ngspice engine must be re-run on any 4L DQ route)
+
+wrote sipi_calc.json

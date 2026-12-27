@@ -1,0 +1,147 @@
+== 1. Via sites around U1 (0.25 round lands, 0.5 mm pitch): copper clearance land-edge to pad-edge
+   land  hole  kind                      moat site(0.5)  interstitial(0.354)  gap adj sites  3mil track between adj sites
+   0.25  0.10  laser small               0.250 ok         0.104 ok(0.09)        0.250          yes (0.0869)
+   0.27  0.15  buried (Rev 4)            0.240 ok         0.094 ok(0.09)        0.230          yes (0.0769)
+   0.30  0.15  laser / PCBWay min mech.  0.225 ok         0.079 ok(3mil)        0.200          no (0.0619)
+   0.35  0.20  through 0.20/0.35         0.200 ok         0.054 NO              0.150          no (0.0369)
+   0.50  0.20  through, PCBWay std 6 mil ring  0.125 ok         -0.021 NO              0.000          no (-0.0381)
+   aspect ratio of a through hole: 1.6 mm / 0.20 = 8.0:1, 1.6/0.15 = 10.7:1, 1.2/0.15 = 8.0:1 (PCBWay normal <= 8, 8-10 medium, >12 refused)
+   plane webs between two lands at 0.5 mm with plane clearance pc: web = 0.5 - land - 2 pc
+     land 0.25: pc 0.0762 -> 0.098   pc 0.10 -> 0.050   pc 0.175 -> -0.100   (diagonal 0.707: 0.305 / 0.257 / 0.107)
+     land 0.27: pc 0.0762 -> 0.078   pc 0.10 -> 0.030   pc 0.175 -> -0.120   (diagonal 0.707: 0.285 / 0.237 / 0.087)
+     land 0.35: pc 0.0762 -> -0.002   pc 0.10 -> -0.050   pc 0.175 -> -0.200   (diagonal 0.707: 0.205 / 0.157 / 0.007)
+
+== 2. Top channels: one 0.0762 track between two ring-1 lands has 0.0869 clearance -> open at 3 mil, CLOSED at 0.09
+   18 half-column channels per side; a ring-2 ball at along a may take channel a-0.5 or a+0.5; a ring-3 ball the same,
+   through the ring-2 row as well; each channel carries one track. Maximum matching per side:
+   side  r2 sig  r2 on Top   r3 sig  r2+r3 on Top (r2 first)   ring-2 sig that cannot reach a Top channel
+   N         12         12       11      17 of 23  (5 r3)         -
+   S          5          5        8      11 of 13  (6 r3)         -
+   W          9          9        7      13 of 16  (4 r3)         -
+   E         10         10        9      12 of 19  (2 r3)         -
+
+== 3. Bottom parts within 1 mm of the U1 field (all 0201, 0.30 x 0.30 lands at 0.6 mm):
+   C107  GND/VCC3V3  grid (7.4,17.5) (8.6,17.5)  -> ring 1
+   C108  GND/VCC3V3  grid (16.3,10.7) (17.5,10.7)  -> ring 1,ring 3
+   C109  GND/VCC3V3  grid (11.9,17.5) (13.1,17.5)  -> ring 1
+   C110  GND/VCC3V3  grid (3.0,17.5) (4.2,17.5)  -> ring 1
+   C112  GND/VCC3V3  grid (16.3,3.9) (17.5,3.9)  -> ring 1,ring 3
+   C113  GND/VCC3V3  grid (16.3,17.5) (17.5,17.5)  -> ring 1
+   C123  GNDADC/VCCADC  grid (8.1,3.9) (6.9,3.9)  -> ring 5
+   C89   GND/VCC1V0  grid (7.4,10.7) (8.6,10.7)  -> ring 8
+   C90   GND/VCC1V0  grid (11.9,10.7) (13.1,10.7)  -> ring 6,ring 7
+   C91   GND/VCC1V0  grid (3.0,10.7) (4.2,10.7)  -> ring 4,ring 5
+   C92   GND/VCC1V0  grid (10.6,3.9) (9.4,3.9)  -> ring 5
+   C95   GND/VCC1V8  grid (3.0,3.9) (4.2,3.9)  -> ring 4,ring 5
+   C96   GND/VCC1V8  grid (11.9,3.9) (13.1,3.9)  -> ring 5
+
+== 4. A4 (Top / L2 GND / L3 VCC3V3 / Bottom), 1+2+1: per ball
+   ring 1 sig -> Top, own column.  GND anywhere -> laser Top>L2 in pad.  VCC3V3 -> laser + buried to L3 in pad.
+   ring 2/3 sig -> Top channel (3 mil) or full stack in pad (laser Top>L2 + buried L2>L3 + laser L3>Bot) -> Bottom.
+   A4 at 0.09 (no Top channels, no Bottom half-columns): all 71 ring-2/3 signals to Bottom: 71 balls land on Bottom; 38 leave outward on Bottom, 33 do not
+     CHAN2          ring 3 S (2,2): blocked 
+     CHAN6          ring 3 W (2,3): blocked 
+     CHAN7          ring 3 W (2,6): blocked 
+     CLK-12M-FPGA   ring 3 W (2,10): blocked 
+     LED0_B         ring 3 W (2,12): blocked 
+     SD-DAT2        ring 3 W (2,13): blocked 
+     LED0_R         ring 3 N (2,16): blocked 
+     CHAN5          ring 3 S (3,2): blocked 
+     CHAN17         ring 3 N (3,16): blocked C110
+     SD-CMD         ring 2 N (3,17): land collides C110
+     CHAN21         ring 3 N (4,16): blocked C110
+     CHAN22         ring 3 N (5,16): blocked 
+     VCCADC         ring 3 S (6,2): blocked 
+     FPGA-DONE      ring 3 N (7,16): blocked C107
+     CFG-M0         ring 2 N (7,17): land collides C107
+     CFG-M2         ring 3 N (9,16): blocked C107
+     RST#           ring 2 N (9,17): land collides C107
+     LDQM           ring 3 N (11,16): blocked 
+     D7             ring 3 N (12,16): blocked C109
+     BS0            ring 2 N (12,17): land collides C109
+     D4             ring 3 N (14,16): blocked 
+     D2             ring 3 N (15,16): blocked 
+     AIN15_P        ring 3 E (16,6): blocked 
+     D12            ring 3 E (16,8): blocked 
+     D9             ring 3 E (16,9): blocked 
+     A12            ring 3 E (16,10): land collides C108
+     A8             ring 3 E (16,11): land collides C108
+     A7             ring 3 E (16,12): blocked 
+     A4             ring 3 E (16,14): blocked 
+     A1             ring 3 E (16,15): blocked 
+     D6             ring 2 N (16,17): land collides C113
+     CKE            ring 2 E (17,11): land collides C108
+     D0             ring 2 N (17,17): land collides C113
+   A4, everything to Bottom, at 3 mil: 71 balls land on Bottom; 60 leave outward on Bottom, 11 do not
+     CHAN17         ring 3 N (3,16): blocked C110
+     SD-CMD         ring 2 N (3,17): land collides C110
+     CHAN21         ring 3 N (4,16): blocked C110
+     CFG-M0         ring 2 N (7,17): land collides C107
+     RST#           ring 2 N (9,17): land collides C107
+     BS0            ring 2 N (12,17): land collides C109
+     A12            ring 3 E (16,10): land collides C108
+     A8             ring 3 E (16,11): land collides C108
+     D6             ring 2 N (16,17): land collides C113
+     CKE            ring 2 E (17,11): land collides C108
+     D0             ring 2 N (17,17): land collides C113
+   N: Top tracks leaving the edge = 12 ring-1 + 17 channel = 29
+   S: Top tracks leaving the edge = 5 ring-1 + 11 channel = 16
+   W: Top tracks leaving the edge = 9 ring-1 + 13 channel = 22
+   E: Top tracks leaving the edge = 8 ring-1 + 12 channel = 20
+   A4 at 3 mil: 53 on Top channels, the other 18 to Bottom: 18 balls land on Bottom; 18 leave outward on Bottom, 0 do not
+
+== 5. C4 (Top / L2 GND / L3 SIG / Bottom), 1+2+1
+   ring 2 sig -> laser + buried in pad -> L3, own column under ring 1 (ring 1 has no L3 copper): always free.
+   ring 3 sig on L3 would pass between two ring-2 buried lands 0.27: gap 0.23, clearance 0.0769 (0.7 um over 3 mil): not usable.
+   ring-3 signals whose ring-2 neighbour (same column) has no L3 land (GND / unused) -> could leave on L3 straight: 8 of 35
+   C4: ring-3 signals by full stack to Bottom (ring 2 has no Bottom land): 35 balls land on Bottom; 31 leave outward on Bottom, 4 do not
+     CHAN17         ring 3 N (3,16): blocked C110
+     CHAN21         ring 3 N (4,16): blocked C110
+     A12            ring 3 E (16,10): land collides C108
+     A8             ring 3 E (16,11): land collides C108
+   C4 at 0.09 clearance (own columns only): 35 balls land on Bottom; 31 leave outward on Bottom, 4 do not
+     CHAN17         ring 3 N (3,16): blocked C110
+     CHAN21         ring 3 N (4,16): blocked C110
+     A12            ring 3 E (16,10): land collides C108
+     A8             ring 3 E (16,11): land collides C108
+   (non-HDI variant, ring 2 with plated-over through vias 0.15/0.30): ring-3 signals per side vs ring-2 columns without a via:
+     N: ring-3 signals 11, ring-2 positions with no via needed (GND joined / unused) 2 -> short by 9
+     S: ring-3 signals 8, ring-2 positions with no via needed (GND joined / unused) 12 -> ok
+     W: ring-3 signals 7, ring-2 positions with no via needed (GND joined / unused) 5 -> short by 2
+     E: ring-3 signals 9, ring-2 positions with no via needed (GND joined / unused) 5 -> short by 4
+   VCC3V3 is not a plane on C4: 14 VCC3V3 balls in rings 1-3 and 14 in the core need routed copper
+
+== 6. Core (rings 7-9): same-net clusters (8-connected; a diagonal join passes two foreign lands at 0.19 mm)
+   GND      3 balls, 3 on ring 7 (can dog-bone into the moat): (6,11) (6,12) (7,12)
+   GND      5 balls, 1 on ring 7 (can dog-bone into the moat): (7,7) (7,8) (8,6) (8,7) (8,8)
+   GND      1 balls, 0 on ring 7 (can dog-bone into the moat): (8,10)
+   GND     13 balls, 5 on ring 7 (can dog-bone into the moat): (10,6) (10,7) (10,8) (10,10) (10,11) (10,12) (11,6) (11,7) (11,8) (11,9) (11,10) (12,6) (12,7)
+   VCC1V0   5 balls, 2 on ring 7 (can dog-bone into the moat): (8,11) (8,12) (9,10) (9,11) (9,12)
+   VCC1V0   3 balls, 1 on ring 7 (can dog-bone into the moat): (9,6) (9,7) (9,8)
+   VCC1V8   2 balls, 2 on ring 7 (can dog-bone into the moat): (6,7) (6,8)
+   VCC3V3   2 balls, 2 on ring 7 (can dog-bone into the moat): (6,6) (7,6)
+   VCC3V3   5 balls, 2 on ring 7 (can dog-bone into the moat): (6,9) (6,10) (7,9) (7,10) (7,11)
+   VCC3V3   7 balls, 6 on ring 7 (can dog-bone into the moat): (11,11) (11,12) (12,8) (12,9) (12,10) (12,11) (12,12)
+   empty core sites (via sites, 0.20 mm land-to-pad at 0.35 land): [(8, 9), (9, 9), (10, 9)]
+
+== 7. Non-HDI 4L (through vias only)
+   ring 1 sig -> Top own column; ring 1 GND/PWR -> Top stub outward to a via outside U1.
+   ring 2 -> must use a Top channel (3 mil) or a Top neck inward between ring-3 balls to a moat via.
+   ring 3 -> dog-bone inward (0.5 mm) to a ring-4 moat site via; leaves on Bottom/L3 outward in its own column.
+   ring-2 GND/PWR balls with no same-net neighbour in ring 1 or 3 (each then needs a channel): 7 [('GND', 'W', 1, 7, []), ('GND', 'N', 1, 17, []), ('GND', 'S', 5, 1, []), ('VCC3V3', 'N', 8, 17, []), ('VCC3V3', 'N', 10, 17, []), ('VCC3V3', 'N', 13, 17, []), ('GND', 'E', 17, 13, [])]
+   Top channels for ring 2 on a non-HDI board (ring-2 signals + the lone ring-2 GND/PWR), per side:
+     N: 16 need a channel, 16 get one, left over -; channels free for ring-3 / fan-out: 2
+     S: 6 need a channel, 6 get one, left over -; channels free for ring-3 / fan-out: 12
+     W: 10 need a channel, 10 get one, left over -; channels free for ring-3 / fan-out: 8
+     E: 11 need a channel, 11 get one, left over -; channels free for ring-3 / fan-out: 7
+   ring-3 balls needing their own via (sig + PWR): 41; ring-4 sites: 48; matched straight/diagonal: 41
+   unmatched: []
+   ring-4 sites left for 12 ring-3 GND balls: 7 (GND balls can also join a GND neighbour on Top)
+   moat-via Bottom exits blocked by the Bottom caps (0.35 land / own column, 3 mil): 8 of 35; by part: {'C110': 2, 'C109': 2, 'C108': 1, 'C107': 1, 'C95': 1, 'C91': 1}
+   plane web: moat vias at adjacent 0.5 mm sites with 0.35 lands leave -0.050 (pc 0.10) / -0.200 (Rev 4 thru-via plane rule 0.175) mm; negative = merged antipads
+
+== 8. Top parts within 1.5 mm outside each U1 edge (they sit in the Top fan-out of rings 1-3)
+   N: nearest Top pad centre 0.94 mm beyond the outer ball row; parts ['C36', 'C37', 'R15', 'R16', 'R17', 'R20', 'R6']
+   S: nearest Top pad centre 1.31 mm beyond the outer ball row; parts ['RESET']
+   W: nearest Top pad centre 9.00 mm beyond the outer ball row; parts []
+   E: nearest Top pad centre 0.97 mm beyond the outer ball row; parts ['R119', 'R121', 'R134', 'R6']

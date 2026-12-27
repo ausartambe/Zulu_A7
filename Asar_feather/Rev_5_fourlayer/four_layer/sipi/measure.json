@@ -1,0 +1,1590 @@
+{
+ "u1_centre": [
+  24.4,
+  11.43
+ ],
+ "u1_vcc1v0_balls": [
+  [
+   23.9,
+   12.93
+  ],
+  [
+   24.4,
+   12.93
+  ],
+  [
+   23.9,
+   12.43
+  ],
+  [
+   24.4,
+   12.43
+  ],
+  [
+   24.4,
+   11.93
+  ],
+  [
+   24.4,
+   10.93
+  ],
+  [
+   24.4,
+   10.43
+  ],
+  [
+   24.4,
+   9.93
+  ]
+ ],
+ "vcc1v0_paths_from_C84": [
+  {
+   "ball": "N11",
+   "x": 23.9,
+   "y": 12.93,
+   "path_mm": 19.48,
+   "R_tracks_mohm": 28.55,
+   "by_layer": {
+    "pad": 0.0,
+    "Top Layer": 0.32,
+    "via": 0.0,
+    "L4-SIG": 4.56,
+    "Bottom Layer": 14.6
+   }
+  },
+  {
+   "ball": "N10",
+   "x": 24.3999,
+   "y": 12.93,
+   "path_mm": 20.34,
+   "R_tracks_mohm": 30.07,
+   "by_layer": {
+    "pad": 0.0,
+    "Top Layer": 1.18,
+    "via": 0.0,
+    "L4-SIG": 4.56,
+    "Bottom Layer": 14.6
+   }
+  },
+  {
+   "ball": "M11",
+   "x": 23.9,
+   "y": 12.4301,
+   "path_mm": 19.16,
+   "R_tracks_mohm": 27.49,
+   "by_layer": {
+    "via": 0.0,
+    "L4-SIG": 4.56,
+    "Bottom Layer": 14.6,
+    "pad": 0.0
+   }
+  },
+  {
+   "ball": "M10",
+   "x": 24.3999,
+   "y": 12.4301,
+   "path_mm": 20.01,
+   "R_tracks_mohm": 29.43,
+   "by_layer": {
+    "pad": 0.0,
+    "Top Layer": 0.86,
+    "via": 0.0,
+    "L4-SIG": 4.56,
+    "Bottom Layer": 14.6
+   }
+  },
+  {
+   "ball": "L10",
+   "x": 24.3999,
+   "y": 11.93,
+   "path_mm": 19.69,
+   "R_tracks_mohm": 28.79,
+   "by_layer": {
+    "pad": 0.0,
+    "Top Layer": 0.53,
+    "via": 0.0,
+    "L4-SIG": 4.56,
+    "Bottom Layer": 14.6
+   }
+  },
+  {
+   "ball": "J10",
+   "x": 24.3999,
+   "y": 10.93,
+   "path_mm": 19.65,
+   "R_tracks_mohm": 28.36,
+   "by_layer": {
+    "via": 0.0,
+    "L3-SIG": 0.91,
+    "Bottom Layer": 14.9,
+    "pad": 0.0,
+    "L4-SIG": 3.85
+   }
+  },
+  {
+   "ball": "H10",
+   "x": 24.3999,
+   "y": 10.4301,
+   "path_mm": 19.98,
+   "R_tracks_mohm": 29.0,
+   "by_layer": {
+    "pad": 0.0,
+    "Top Layer": 0.32,
+    "via": 0.0,
+    "L3-SIG": 0.91,
+    "Bottom Layer": 14.9,
+    "L4-SIG": 3.85
+   }
+  },
+  {
+   "ball": "G10",
+   "x": 24.3999,
+   "y": 9.93,
+   "path_mm": 20.48,
+   "R_tracks_mohm": 29.99,
+   "by_layer": {
+    "Top Layer": 0.83,
+    "pad": 0.0,
+    "via": 0.0,
+    "L3-SIG": 0.91,
+    "Bottom Layer": 14.9,
+    "L4-SIG": 3.85
+   }
+  }
+ ],
+ "vcc1v0_straight_C84_to_ballcentroid_mm": 17.72,
+ "vcc1v0_manhattan_C84_to_ballcentroid_mm": 19.62,
+ "vcc1v0_track_len_by_layer": {
+  "Top Layer": 2.33,
+  "L3-SIG": 3.54,
+  "L4-SIG": 9.79,
+  "Bottom Layer": 44.71
+ },
+ "power_nets": {
+  "VCC1V0": {
+   "pads": 23,
+   "len": {
+    "Top Layer": 2.3,
+    "L3-SIG": 3.5,
+    "L4-SIG": 9.8,
+    "Bottom Layer": 44.7
+   }
+  },
+  "VCC1V8": {
+   "pads": 13,
+   "len": {
+    "Top Layer": 1.2,
+    "L3-SIG": 7.3,
+    "L4-SIG": 5.4,
+    "Bottom Layer": 19.4
+   }
+  },
+  "VCCADC": {
+   "pads": 4,
+   "len": {
+    "Top Layer": 5.4,
+    "L3-SIG": 1.6,
+    "L4-SIG": 3.8,
+    "Bottom Layer": 6.8,
+    "L5-VCC3V3": 0.4
+   }
+  },
+  "VU": {
+   "pads": 15,
+   "len": {
+    "Top Layer": 17.3,
+    "L3-SIG": 1.2,
+    "L4-SIG": 5.2,
+    "Bottom Layer": 27.0,
+    "L5-VCC3V3": 1.1
+   }
+  },
+  "VBATT": {
+   "pads": 4,
+   "len": {
+    "Top Layer": 6.4,
+    "L3-SIG": 2.9,
+    "L4-SIG": 1.8,
+    "Bottom Layer": 2.0
+   }
+  },
+  "USB5V0": {
+   "pads": 4,
+   "len": {
+    "Top Layer": 7.8,
+    "L3-SIG": 5.2,
+    "L4-SIG": 12.3,
+    "Bottom Layer": 1.3
+   }
+  },
+  "VCC3V3": {
+   "pads": 134,
+   "len": {
+    "Top Layer": 5.4,
+    "Bottom Layer": 2.7
+   }
+  },
+  "FT-VCORE": {
+   "pads": 8,
+   "len": {
+    "Top Layer": 6.8,
+    "L3-SIG": 11.0,
+    "L4-SIG": 5.6,
+    "Bottom Layer": 1.6
+   }
+  },
+  "FT-VPHY": {
+   "pads": 3,
+   "len": {
+    "L3-SIG": 5.2,
+    "L4-SIG": 6.0,
+    "Bottom Layer": 0.4
+   }
+  },
+  "FT-VPLL": {
+   "pads": 3,
+   "len": {
+    "L3-SIG": 11.7,
+    "L4-SIG": 1.0,
+    "Bottom Layer": 0.4
+   }
+  }
+ },
+ "sdram": [
+  {
+   "net": "A0",
+   "len": {
+    "L3-SIG": 7.8,
+    "L4-SIG": 1.82
+   },
+   "total": 9.61,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 9.61
+  },
+  {
+   "net": "A1",
+   "len": {
+    "Top Layer": 0.35,
+    "L4-SIG": 9.4
+   },
+   "total": 9.75,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 9.4
+  },
+  {
+   "net": "A10",
+   "len": {
+    "Top Layer": 1.94,
+    "L4-SIG": 10.0,
+    "Bottom Layer": 2.58
+   },
+   "total": 14.53,
+   "vias": 10,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 10.0
+  },
+  {
+   "net": "A11",
+   "len": {
+    "Top Layer": 9.6
+   },
+   "total": 9.6,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "A12",
+   "len": {
+    "L3-SIG": 3.52,
+    "L4-SIG": 8.19
+   },
+   "total": 11.71,
+   "vias": 8,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 11.71
+  },
+  {
+   "net": "A2",
+   "len": {
+    "Top Layer": 3.75,
+    "L3-SIG": 6.97
+   },
+   "total": 10.72,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 6.97
+  },
+  {
+   "net": "A3",
+   "len": {
+    "Top Layer": 2.04,
+    "L3-SIG": 8.15
+   },
+   "total": 10.19,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 8.15
+  },
+  {
+   "net": "A4",
+   "len": {
+    "Top Layer": 6.02,
+    "L3-SIG": 10.61,
+    "L4-SIG": 1.21,
+    "Bottom Layer": 2.1
+   },
+   "total": 19.95,
+   "vias": 10,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 11.82
+  },
+  {
+   "net": "A5",
+   "len": {
+    "Top Layer": 4.93,
+    "L3-SIG": 4.27,
+    "L4-SIG": 9.92,
+    "Bottom Layer": 2.46
+   },
+   "total": 21.58,
+   "vias": 14,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 14.19
+  },
+  {
+   "net": "A6",
+   "len": {
+    "Top Layer": 3.11,
+    "L3-SIG": 7.88
+   },
+   "total": 10.99,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 7.88
+  },
+  {
+   "net": "A7",
+   "len": {
+    "Top Layer": 0.22,
+    "L4-SIG": 10.9
+   },
+   "total": 11.12,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 10.9
+  },
+  {
+   "net": "A8",
+   "len": {
+    "Top Layer": 0.27,
+    "L3-SIG": 4.69,
+    "L4-SIG": 6.34
+   },
+   "total": 11.3,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 11.02
+  },
+  {
+   "net": "A9",
+   "len": {
+    "L3-SIG": 9.29
+   },
+   "total": 9.29,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 9.29
+  },
+  {
+   "net": "BS0",
+   "len": {
+    "L3-SIG": 8.96,
+    "L4-SIG": 0.71,
+    "Bottom Layer": 2.42
+   },
+   "total": 12.09,
+   "vias": 8,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 9.66
+  },
+  {
+   "net": "BS1",
+   "len": {
+    "Top Layer": 13.44,
+    "L3-SIG": 1.29
+   },
+   "total": 14.73,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 1.29
+  },
+  {
+   "net": "CAS#",
+   "len": {
+    "Top Layer": 7.93
+   },
+   "total": 7.93,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "CKE",
+   "len": {
+    "Top Layer": 8.68
+   },
+   "total": 8.68,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D0",
+   "len": {
+    "Top Layer": 2.84
+   },
+   "total": 2.84,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D1",
+   "len": {
+    "Top Layer": 9.58,
+    "L3-SIG": 2.92,
+    "L4-SIG": 2.56
+   },
+   "total": 15.06,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 5.48
+  },
+  {
+   "net": "D10",
+   "len": {
+    "Top Layer": 10.46
+   },
+   "total": 10.46,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D11",
+   "len": {
+    "Top Layer": 7.56
+   },
+   "total": 7.56,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D12",
+   "len": {
+    "Top Layer": 2.3,
+    "L3-SIG": 5.63,
+    "L4-SIG": 1.05
+   },
+   "total": 8.98,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 6.68
+  },
+  {
+   "net": "D13",
+   "len": {
+    "Top Layer": 5.59
+   },
+   "total": 5.59,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D14",
+   "len": {
+    "Top Layer": 10.8
+   },
+   "total": 10.8,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D15",
+   "len": {
+    "Top Layer": 6.82,
+    "Bottom Layer": 2.86
+   },
+   "total": 9.69,
+   "vias": 2,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D2",
+   "len": {
+    "Top Layer": 3.57
+   },
+   "total": 3.57,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D3",
+   "len": {
+    "Top Layer": 1.71,
+    "L3-SIG": 2.69
+   },
+   "total": 4.4,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 2.69
+  },
+  {
+   "net": "D4",
+   "len": {
+    "Top Layer": 0.19,
+    "L4-SIG": 6.16
+   },
+   "total": 6.35,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 6.16
+  },
+  {
+   "net": "D5",
+   "len": {
+    "Top Layer": 2.09,
+    "L3-SIG": 5.16
+   },
+   "total": 7.25,
+   "vias": 8,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 5.16
+  },
+  {
+   "net": "D6",
+   "len": {
+    "Top Layer": 0.86,
+    "L3-SIG": 6.66
+   },
+   "total": 7.52,
+   "vias": 4,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 6.66
+  },
+  {
+   "net": "D7",
+   "len": {
+    "L3-SIG": 1.05,
+    "L4-SIG": 9.09
+   },
+   "total": 10.14,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 10.14
+  },
+  {
+   "net": "D8",
+   "len": {
+    "Top Layer": 10.7
+   },
+   "total": 10.7,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "D9",
+   "len": {
+    "Top Layer": 9.96
+   },
+   "total": 9.96,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "LDQM",
+   "len": {
+    "L3-SIG": 0.47,
+    "L4-SIG": 9.89
+   },
+   "total": 10.36,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 10.36
+  },
+  {
+   "net": "RAS#",
+   "len": {
+    "L3-SIG": 1.28,
+    "L4-SIG": 4.86,
+    "Bottom Layer": 3.48
+   },
+   "total": 9.62,
+   "vias": 10,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 6.14
+  },
+  {
+   "net": "SDRAM-CLK",
+   "len": {
+    "Top Layer": 8.59
+   },
+   "total": 8.59,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-CS#",
+   "len": {
+    "Top Layer": 0.74,
+    "L3-SIG": 4.69,
+    "L4-SIG": 3.8,
+    "Bottom Layer": 2.25
+   },
+   "total": 11.47,
+   "vias": 12,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 8.49
+  },
+  {
+   "net": "SDRAM-D0",
+   "len": {
+    "Top Layer": 1.6
+   },
+   "total": 1.6,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D1",
+   "len": {
+    "Top Layer": 1.55
+   },
+   "total": 1.55,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D10",
+   "len": {
+    "Top Layer": 1.29
+   },
+   "total": 1.29,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D11",
+   "len": {
+    "Top Layer": 2.09
+   },
+   "total": 2.09,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D12",
+   "len": {
+    "Top Layer": 2.08
+   },
+   "total": 2.08,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D13",
+   "len": {
+    "Top Layer": 2.08
+   },
+   "total": 2.08,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D14",
+   "len": {
+    "Top Layer": 2.15
+   },
+   "total": 2.15,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D15",
+   "len": {
+    "Top Layer": 1.44
+   },
+   "total": 1.44,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D2",
+   "len": {
+    "Top Layer": 2.67
+   },
+   "total": 2.67,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D3",
+   "len": {
+    "Top Layer": 1.37
+   },
+   "total": 1.37,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D4",
+   "len": {
+    "Top Layer": 2.42
+   },
+   "total": 2.42,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D5",
+   "len": {
+    "Top Layer": 1.15
+   },
+   "total": 1.15,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D6",
+   "len": {
+    "Top Layer": 2.26
+   },
+   "total": 2.26,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D7",
+   "len": {
+    "Top Layer": 1.26
+   },
+   "total": 1.26,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D8",
+   "len": {
+    "Top Layer": 1.25
+   },
+   "total": 1.25,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "SDRAM-D9",
+   "len": {
+    "Top Layer": 2.1
+   },
+   "total": 2.1,
+   "vias": 0,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 0
+  },
+  {
+   "net": "UDQM",
+   "len": {
+    "L3-SIG": 7.24,
+    "L4-SIG": 1.49
+   },
+   "total": 8.74,
+   "vias": 6,
+   "refs": [
+    "GND(L2)",
+    "VCC3V3(L5)"
+   ],
+   "inner_mm": 8.74
+  },
+  {
+   "net": "WE#",
+   "len": {
+    "Top Layer": 6.05,
+    "L3-SIG": 6.48
+   },
+   "total": 12.53,
+   "vias": 8,
+   "refs": [
+    "GND(L2)"
+   ],
+   "inner_mm": 6.48
+  }
+ ],
+ "usb_coupled": {
+  "Top Layer gap 0.200 w 0.100": 6.35,
+  "Top Layer gap 0.400 w 0.100": 0.38
+ },
+ "switch_nodes": {
+  "PWR_SW": {
+   "area_mm2": 4.53,
+   "layers": [
+    "Bottom Layer"
+   ],
+   "vias": 0,
+   "neighbours_within_0.3mm": [
+    "Bottom Layer:VU",
+    "L3-SIG:CLK-12M-SHARED",
+    "L3-SIG:EE-CLK",
+    "L3-SIG:PWR_CHRG",
+    "L3-SIG:PWR_FB2",
+    "L3-SIG:PWR_PGOODALL",
+    "L3-SIG:PWR_PROG",
+    "L4-SIG:CLK-12M-SHARED",
+    "L4-SIG:EN",
+    "L4-SIG:FPGA-DONE",
+    "L4-SIG:FPGA-TDI",
+    "L4-SIG:PWR_FB2",
+    "L4-SIG:PWR_PROG",
+    "L4-SIG:USB5V0",
+    "L4-SIG:VU"
+   ]
+  },
+  "PWR_SW1": {
+   "area_mm2": 2.73,
+   "layers": [
+    "Bottom Layer"
+   ],
+   "vias": 0,
+   "neighbours_within_0.3mm": [
+    "Bottom Layer:PWR_FB1",
+    "L3-SIG:EE-DATA",
+    "L3-SIG:PWR_PGOODALL",
+    "L4-SIG:PWR_FB3",
+    "L4-SIG:VU"
+   ]
+  },
+  "PWR_SW2": {
+   "area_mm2": 2.79,
+   "layers": [
+    "Bottom Layer"
+   ],
+   "vias": 0,
+   "neighbours_within_0.3mm": [
+    "Bottom Layer:PWR_FB2",
+    "Bottom Layer:VU",
+    "L3-SIG:PWR_FB2",
+    "L3-SIG:PWR_PGOODALL",
+    "L3-SIG:PWR_PROG",
+    "L3-SIG:VBATT",
+    "L4-SIG:EN",
+    "L4-SIG:PWR_FB2",
+    "L4-SIG:PWR_PROG",
+    "L4-SIG:USB5V0"
+   ]
+  },
+  "PWR_SWAB3": {
+   "area_mm2": 2.72,
+   "layers": [
+    "Bottom Layer"
+   ],
+   "vias": 0,
+   "neighbours_within_0.3mm": [
+    "L3-SIG:PWR_PGOODALL"
+   ]
+  },
+  "PWR_SWCD3": {
+   "area_mm2": 2.72,
+   "layers": [
+    "Bottom Layer"
+   ],
+   "vias": 0,
+   "neighbours_within_0.3mm": [
+    "L3-SIG:PWR_PGOODALL"
+   ]
+  },
+  "NetL3_1": {
+   "area_mm2": 3.75,
+   "layers": [
+    "Bottom Layer"
+   ],
+   "vias": 0,
+   "neighbours_within_0.3mm": [
+    "Bottom Layer:PWR_FB2",
+    "Bottom Layer:VCC1V0",
+    "Bottom Layer:VU",
+    "L3-SIG:PWR_CHRG",
+    "L3-SIG:PWR_PGOODALL",
+    "L4-SIG:EE-DATA-DO",
+    "L4-SIG:EN",
+    "L4-SIG:USB5V0",
+    "L4-SIG:VCC1V0"
+   ]
+  }
+ },
+ "analog": {
+  "AIN15_N": {
+   "Top Layer": 1.48,
+   "L3-SIG": 16.07,
+   "L4-SIG": 9.8,
+   "Bottom Layer": 5.14
+  },
+  "AIN15_P": {
+   "Top Layer": 8.72,
+   "L3-SIG": 9.7,
+   "L4-SIG": 4.52
+  },
+  "AIN16_N": {
+   "Top Layer": 6.3,
+   "L3-SIG": 1.66,
+   "L4-SIG": 5.63,
+   "Bottom Layer": 6.19
+  },
+  "AIN16_P": {
+   "Top Layer": 5.53,
+   "L3-SIG": 7.39,
+   "L4-SIG": 3.99,
+   "Bottom Layer": 3.12
+  },
+  "ANALOG-IO0": {
+   "Top Layer": 0.82,
+   "L3-SIG": 10.67,
+   "L4-SIG": 12.68,
+   "Bottom Layer": 6.35
+  },
+  "ANALOG-IO1": {
+   "Top Layer": 4.24,
+   "L3-SIG": 5.89,
+   "L4-SIG": 13.32,
+   "Bottom Layer": 7.07
+  },
+  "AREF": {},
+  "FT-REF": {
+   "Top Layer": 0.43,
+   "Bottom Layer": 5.36
+  },
+  "GNDADC": {
+   "Top Layer": 8.6,
+   "L3-SIG": 20.66,
+   "L4-SIG": 9.93,
+   "Bottom Layer": 3.26
+  },
+  "NODE_P0": {
+   "Top Layer": 4.83,
+   "L3-SIG": 0.67
+  },
+  "NODE_P1": {
+   "Top Layer": 16.98,
+   "L3-SIG": 7.29
+  },
+  "PWR_CLPROG": {
+   "L4-SIG": 4.59,
+   "Bottom Layer": 0.56
+  },
+  "PWR_FB1": {
+   "Bottom Layer": 5.74
+  },
+  "PWR_FB2": {
+   "L3-SIG": 9.86,
+   "L4-SIG": 5.82,
+   "Bottom Layer": 3.41
+  },
+  "PWR_FB3": {
+   "L3-SIG": 2.02,
+   "L4-SIG": 11.03,
+   "Bottom Layer": 2.63
+  },
+  "PWR_FB3_FF": {
+   "Bottom Layer": 0.4
+  },
+  "PWR_PROG": {
+   "L3-SIG": 5.58,
+   "L4-SIG": 1.75
+  },
+  "PWR_VC3": {
+   "L4-SIG": 5.23
+  },
+  "PWR_VC3_RC": {
+   "Bottom Layer": 0.35
+  },
+  "VCCADC": {
+   "Top Layer": 5.43,
+   "L3-SIG": 1.63,
+   "L4-SIG": 3.78,
+   "Bottom Layer": 6.76,
+   "L5-VCC3V3": 0.43
+  }
+ },
+ "rev4_gnd_to_vcc_ref_changes": {
+  "all_signal_sites": 213,
+  "sdram_sites": 42
+ },
+ "vcc3v3_gnd_caps": [
+  [
+   "C100",
+   "Bottom Layer",
+   15.88,
+   6.48
+  ],
+  [
+   "C101",
+   "Bottom Layer",
+   31.58,
+   3.08
+  ],
+  [
+   "C102",
+   "Bottom Layer",
+   34.78,
+   3.08
+  ],
+  [
+   "C103",
+   "Bottom Layer",
+   31.58,
+   4.48
+  ],
+  [
+   "C104",
+   "Bottom Layer",
+   34.78,
+   4.48
+  ],
+  [
+   "C105",
+   "Bottom Layer",
+   31.58,
+   5.88
+  ],
+  [
+   "C106",
+   "Bottom Layer",
+   34.78,
+   5.88
+  ],
+  [
+   "C107",
+   "Bottom Layer",
+   23.91,
+   15.68
+  ],
+  [
+   "C108",
+   "Bottom Layer",
+   28.35,
+   12.28
+  ],
+  [
+   "C109",
+   "Bottom Layer",
+   26.13,
+   15.68
+  ],
+  [
+   "C11",
+   "Top Layer",
+   48.6,
+   17.0
+  ],
+  [
+   "C110",
+   "Bottom Layer",
+   21.69,
+   15.68
+  ],
+  [
+   "C111",
+   "Bottom Layer",
+   25.37,
+   17.27
+  ],
+  [
+   "C112",
+   "Bottom Layer",
+   28.35,
+   8.88
+  ],
+  [
+   "C113",
+   "Bottom Layer",
+   28.35,
+   15.68
+  ],
+  [
+   "C114",
+   "Bottom Layer",
+   26.57,
+   17.27
+  ],
+  [
+   "C115",
+   "Bottom Layer",
+   27.77,
+   17.27
+  ],
+  [
+   "C116",
+   "Bottom Layer",
+   28.97,
+   17.27
+  ],
+  [
+   "C117",
+   "Bottom Layer",
+   25.37,
+   17.87
+  ],
+  [
+   "C118",
+   "Bottom Layer",
+   26.57,
+   17.87
+  ],
+  [
+   "C119",
+   "Bottom Layer",
+   27.77,
+   17.87
+  ],
+  [
+   "C12",
+   "Bottom Layer",
+   35.47,
+   7.23
+  ],
+  [
+   "C120",
+   "Bottom Layer",
+   28.97,
+   17.87
+  ],
+  [
+   "C121",
+   "Bottom Layer",
+   25.32,
+   18.47
+  ],
+  [
+   "C122",
+   "Bottom Layer",
+   28.97,
+   18.47
+  ],
+  [
+   "C13",
+   "Bottom Layer",
+   31.58,
+   8.58
+  ],
+  [
+   "C133",
+   "Bottom Layer",
+   25.37,
+   19.07
+  ],
+  [
+   "C134",
+   "Bottom Layer",
+   28.97,
+   19.07
+  ],
+  [
+   "C135",
+   "Bottom Layer",
+   25.37,
+   19.67
+  ],
+  [
+   "C136",
+   "Bottom Layer",
+   28.97,
+   19.67
+  ],
+  [
+   "C137",
+   "Bottom Layer",
+   26.57,
+   19.77
+  ],
+  [
+   "C138",
+   "Bottom Layer",
+   27.77,
+   19.77
+  ],
+  [
+   "C145",
+   "Bottom Layer",
+   31.75,
+   17.9
+  ],
+  [
+   "C146",
+   "Bottom Layer",
+   34.96,
+   17.9
+  ],
+  [
+   "C155",
+   "Bottom Layer",
+   19.77,
+   2.79
+  ],
+  [
+   "C156",
+   "Bottom Layer",
+   20.97,
+   2.79
+  ],
+  [
+   "C157",
+   "Bottom Layer",
+   22.17,
+   2.79
+  ],
+  [
+   "C158",
+   "Bottom Layer",
+   23.37,
+   2.79
+  ],
+  [
+   "C159",
+   "Bottom Layer",
+   24.57,
+   2.79
+  ],
+  [
+   "C3",
+   "Bottom Layer",
+   33.29,
+   7.23
+  ],
+  [
+   "C38",
+   "Top Layer",
+   16.41,
+   16.8
+  ],
+  [
+   "C4",
+   "Bottom Layer",
+   35.8,
+   11.43
+  ],
+  [
+   "C5",
+   "Bottom Layer",
+   34.65,
+   11.43
+  ],
+  [
+   "C6",
+   "Bottom Layer",
+   33.5,
+   11.43
+  ],
+  [
+   "C7",
+   "Bottom Layer",
+   32.35,
+   11.43
+  ],
+  [
+   "C8",
+   "Bottom Layer",
+   31.2,
+   11.43
+  ],
+  [
+   "C80",
+   "Bottom Layer",
+   13.71,
+   20.7
+  ],
+  [
+   "C9",
+   "Bottom Layer",
+   31.11,
+   7.23
+  ],
+  [
+   "C97",
+   "Bottom Layer",
+   18.45,
+   18.6
+  ],
+  [
+   "C98",
+   "Bottom Layer",
+   35.25,
+   15.8
+  ],
+  [
+   "C99",
+   "Bottom Layer",
+   23.98,
+   5.08
+  ]
+ ],
+ "sdram_refchange_to_cap_mm": {
+  "n": 42,
+  "median": 1.57,
+  "max": 2.85
+ },
+ "sdram_by_driver": {
+  "DQ (U3 drives reads, 0.3 ns raw / 0.54-1.06 ns with 22 ohm)": {
+   "nets": 32,
+   "total_mm": 159.6,
+   "inner_mm": 43.0,
+   "vias": 42
+  },
+  "address/control/clock (FPGA drives only)": {
+   "nets": 23,
+   "total_mm": 265.1,
+   "inner_mm": 172.1,
+   "vias": 136
+  }
+ },
+ "stitch_proxy": {
+  "sdram_via_sites": 93,
+  "beyond_2mm_of_a_cap": 24,
+  "clusters_2mm": [
+   [
+    26.27,
+    11.1,
+    [
+     "A4",
+     "A5"
+    ]
+   ],
+   [
+    27.75,
+    6.2,
+    [
+     "D15"
+    ]
+   ],
+   [
+    29.93,
+    14.2,
+    [
+     "D1",
+     "D5",
+     "RAS#",
+     "WE#"
+    ]
+   ],
+   [
+    33.27,
+    16.43,
+    [
+     "D6"
+    ]
+   ],
+   [
+    33.5,
+    13.6,
+    [
+     "LDQM",
+     "RAS#"
+    ]
+   ],
+   [
+    35.73,
+    13.75,
+    [
+     "A0",
+     "A1",
+     "A3",
+     "RAS#"
+    ]
+   ],
+   [
+    37.2,
+    9.07,
+    [
+     "A5",
+     "A7",
+     "A8"
+    ]
+   ],
+   [
+    38.08,
+    15.43,
+    [
+     "A10"
+    ]
+   ]
+  ]
+ },
+ "vcc1v0_island_crossings": {
+  "tracks": 23,
+  "nets": [
+   "BTN",
+   "CLK-12M-SHARED",
+   "EE-DATA-DO",
+   "FPGA-DONE",
+   "FPGA-TDI",
+   "FPGA-TDO",
+   "FPGA-TMS",
+   "FT-RXTX-LED",
+   "PUDC_B",
+   "PWR_FB3",
+   "PWR_SW",
+   "SD-DAT1",
+   "UART_FT_TXD",
+   "USB5V0",
+   "VCC1V8",
+   "VCCADC",
+   "VU"
+  ]
+ }
+}

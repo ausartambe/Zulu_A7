@@ -1,0 +1,127 @@
+U1 centre (24.40, 11.43); VCC1V0 balls: [(23.9, 12.93), (24.4, 12.93), (23.9, 12.43), (24.4, 12.43), (24.4, 11.93), (24.4, 10.93), (24.4, 10.43), (24.4, 9.93)]
+U7 VCC1V0 pad(s) (sense pin): [('4', 7.3499, 14.6499)]  L3 out pad (4.55, 9.35)  C84 (6.67, 9.73)
+
+VCC1V0 copper path C84 -> U1 balls (Rev 4 TRACKS only; the V1_MID Bottom fill is not in the model):
+  ball N11  path  19.48 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  28.55 mOhm  {'pad': 0.0, 'Top Layer': 0.32, 'via': 0.0, 'L4-SIG': 4.56, 'Bottom Layer': 14.6}
+  ball N10  path  20.34 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  30.07 mOhm  {'pad': 0.0, 'Top Layer': 1.18, 'via': 0.0, 'L4-SIG': 4.56, 'Bottom Layer': 14.6}
+  ball M11  path  19.16 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  27.49 mOhm  {'via': 0.0, 'L4-SIG': 4.56, 'Bottom Layer': 14.6, 'pad': 0.0}
+  ball M10  path  20.01 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  29.43 mOhm  {'pad': 0.0, 'Top Layer': 0.86, 'via': 0.0, 'L4-SIG': 4.56, 'Bottom Layer': 14.6}
+  ball L10  path  19.69 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  28.79 mOhm  {'pad': 0.0, 'Top Layer': 0.53, 'via': 0.0, 'L4-SIG': 4.56, 'Bottom Layer': 14.6}
+  ball J10  path  19.65 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  28.36 mOhm  {'via': 0.0, 'L3-SIG': 0.91, 'Bottom Layer': 14.9, 'pad': 0.0, 'L4-SIG': 3.85}
+  ball H10  path  19.98 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  29.00 mOhm  {'pad': 0.0, 'Top Layer': 0.32, 'via': 0.0, 'L3-SIG': 0.91, 'Bottom Layer': 14.9, 'L4-SIG': 3.85}
+  ball G10  path  20.48 mm  R(tracks, 1 oz outer / 0.5 oz inner, 20 C)  29.99 mOhm  {'Top Layer': 0.83, 'pad': 0.0, 'via': 0.0, 'L3-SIG': 0.91, 'Bottom Layer': 14.9, 'L4-SIG': 3.85}
+  straight line C84 -> VCC1V0 ball centroid (24.27, 11.74): 17.72 mm, Manhattan 19.62 mm
+  VCC1V0 track length by layer: {'Top Layer': '2.3 mm, w 0.15-0.25', 'L3-SIG': '3.5 mm, w 0.50-0.50', 'L4-SIG': '9.8 mm, w 0.50-0.80', 'Bottom Layer': '44.7 mm, w 0.15-0.80'}
+  VCC1V0 vias: {'L5-VCC3V3>Bottom Layer': 13, 'L4-SIG>L5-VCC3V3': 13, 'L3-SIG>L4-SIG': 6, 'Top Layer>L2-GND>L3-SIG>L4-SIG>L5-VCC3V3>Bottom Layer': 1, 'L2-GND>L3-SIG': 5, 'Top Layer>L2-GND': 5}
+
+Power nets, track length by layer in Rev 4 (all must move to Top/Bottom in A4, or to L3/Bottom in C4):
+  VCC1V0    pads  23  Bottom 44.7 mm (w 0.15-0.80)  L3-SIG 3.5 mm (w 0.50-0.50)  L4-SIG 9.8 mm (w 0.50-0.80)  Top 2.3 mm (w 0.15-0.25)
+  VCC1V8    pads  13  Bottom 19.4 mm (w 0.15-0.60)  L3-SIG 7.3 mm (w 0.25-0.30)  L4-SIG 5.4 mm (w 0.25-0.50)  Top 1.2 mm (w 0.20-0.40)
+  VCCADC    pads   4  Bottom 6.8 mm (w 0.20-0.30)  L3-SIG 1.6 mm (w 0.20-0.20)  L4-SIG 3.8 mm (w 0.15-0.25)  L5-VCC3V3 0.4 mm (w 0.20-0.20)  Top 5.4 mm (w 0.15-0.15)
+  VU        pads  15  Bottom 27.0 mm (w 0.25-0.80)  L3-SIG 1.2 mm (w 0.25-0.25)  L4-SIG 5.2 mm (w 0.40-0.60)  L5-VCC3V3 1.1 mm (w 0.25-0.25)  Top 17.3 mm (w 0.40-0.80)
+  VBATT     pads   4  Bottom 2.0 mm (w 0.25-0.80)  L3-SIG 2.9 mm (w 0.30-0.30)  L4-SIG 1.8 mm (w 0.35-0.35)  Top 6.4 mm (w 0.40-0.50)
+  USB5V0    pads   4  Bottom 1.3 mm (w 0.25-0.50)  L3-SIG 5.2 mm (w 0.50-0.50)  L4-SIG 12.3 mm (w 0.30-0.50)  Top 7.8 mm (w 0.40-0.60)
+  VCC3V3    pads 134  Bottom 2.7 mm (w 0.20-0.40)  Top 5.4 mm (w 0.28-0.80)
+  FT-VCORE  pads   8  Bottom 1.6 mm (w 0.30-0.30)  L3-SIG 11.0 mm (w 0.15-0.30)  L4-SIG 5.6 mm (w 0.15-0.30)  Top 6.8 mm (w 0.30-0.30)
+  FT-VPHY   pads   3  Bottom 0.4 mm (w 0.30-0.30)  L3-SIG 5.2 mm (w 0.15-0.15)  L4-SIG 6.0 mm (w 0.25-0.30)
+  FT-VPLL   pads   3  Bottom 0.4 mm (w 0.20-0.20)  L3-SIG 11.7 mm (w 0.15-0.25)  L4-SIG 1.0 mm (w 0.25-0.25)
+
+SDRAM nets (55 incl. the U1-side halves of the 22 ohm DQ resistors):
+  nets 55, total 425 mm, of it on L3/L4 215 mm (51 %); nets referenced to BOTH GND(L2) and VCC3V3(L5) in Rev 4: 18
+    D0         total   2.8 mm  vias  0  refs GND(L2)                {'Top Layer': 2.84}
+    D1         total  15.1 mm  vias  6  refs GND(L2)+VCC3V3(L5)     {'Top Layer': 9.58, 'L3-SIG': 2.92, 'L4-SIG': 2.56}
+    D10        total  10.5 mm  vias  0  refs GND(L2)                {'Top Layer': 10.46}
+    D11        total   7.6 mm  vias  0  refs GND(L2)                {'Top Layer': 7.56}
+    D12        total   9.0 mm  vias  6  refs GND(L2)+VCC3V3(L5)     {'Top Layer': 2.3, 'L3-SIG': 5.63, 'L4-SIG': 1.05}
+    D13        total   5.6 mm  vias  0  refs GND(L2)                {'Top Layer': 5.59}
+    D14        total  10.8 mm  vias  0  refs GND(L2)                {'Top Layer': 10.8}
+    D15        total   9.7 mm  vias  2  refs GND(L2)+VCC3V3(L5)     {'Top Layer': 6.82, 'Bottom Layer': 2.86}
+    D2         total   3.6 mm  vias  0  refs GND(L2)                {'Top Layer': 3.57}
+    D3         total   4.4 mm  vias  4  refs GND(L2)                {'Top Layer': 1.71, 'L3-SIG': 2.69}
+    D4         total   6.3 mm  vias  6  refs GND(L2)+VCC3V3(L5)     {'Top Layer': 0.19, 'L4-SIG': 6.16}
+    D5         total   7.2 mm  vias  8  refs GND(L2)                {'Top Layer': 2.09, 'L3-SIG': 5.16}
+    D6         total   7.5 mm  vias  4  refs GND(L2)                {'Top Layer': 0.86, 'L3-SIG': 6.66}
+    D7         total  10.1 mm  vias  6  refs GND(L2)+VCC3V3(L5)     {'L3-SIG': 1.05, 'L4-SIG': 9.09}
+    D8         total  10.7 mm  vias  0  refs GND(L2)                {'Top Layer': 10.7}
+    D9         total  10.0 mm  vias  0  refs GND(L2)                {'Top Layer': 9.96}
+    SDRAM-CLK  total   8.6 mm  vias  0  refs GND(L2)                {'Top Layer': 8.59}
+    SDRAM-D0   total   1.6 mm  vias  0  refs GND(L2)                {'Top Layer': 1.6}
+    SDRAM-D1   total   1.6 mm  vias  0  refs GND(L2)                {'Top Layer': 1.55}
+    SDRAM-D10  total   1.3 mm  vias  0  refs GND(L2)                {'Top Layer': 1.29}
+    SDRAM-D11  total   2.1 mm  vias  0  refs GND(L2)                {'Top Layer': 2.09}
+    SDRAM-D12  total   2.1 mm  vias  0  refs GND(L2)                {'Top Layer': 2.08}
+    SDRAM-D13  total   2.1 mm  vias  0  refs GND(L2)                {'Top Layer': 2.08}
+    SDRAM-D14  total   2.1 mm  vias  0  refs GND(L2)                {'Top Layer': 2.15}
+    SDRAM-D15  total   1.4 mm  vias  0  refs GND(L2)                {'Top Layer': 1.44}
+    SDRAM-D2   total   2.7 mm  vias  0  refs GND(L2)                {'Top Layer': 2.67}
+    SDRAM-D3   total   1.4 mm  vias  0  refs GND(L2)                {'Top Layer': 1.37}
+    SDRAM-D4   total   2.4 mm  vias  0  refs GND(L2)                {'Top Layer': 2.42}
+    SDRAM-D5   total   1.1 mm  vias  0  refs GND(L2)                {'Top Layer': 1.15}
+    SDRAM-D6   total   2.3 mm  vias  0  refs GND(L2)                {'Top Layer': 2.26}
+    SDRAM-D7   total   1.3 mm  vias  0  refs GND(L2)                {'Top Layer': 1.26}
+    SDRAM-D8   total   1.2 mm  vias  0  refs GND(L2)                {'Top Layer': 1.25}
+    SDRAM-D9   total   2.1 mm  vias  0  refs GND(L2)                {'Top Layer': 2.1}
+
+USB pair segments:
+  USB_D_N Top Layer w 0.1000: 5 segments
+  USB_D_P Top Layer w 0.1000: 7 segments
+  USB_D_P length 8.40 mm, vias 0
+  USB_D_N length 8.46 mm, vias 0
+  coupled length by (layer, edge gap, width): {'Top Layer gap 0.200 w 0.100': 6.35, 'Top Layer gap 0.400 w 0.100': 0.38}
+
+Switch nodes (all on Bottom in Rev 4): copper area and neighbours
+  PWR_SW    area  4.53 mm2 layers ['Bottom Layer'] vias 0
+       Rev 4 tracks within 0.3 mm of its outline (L3/L4/Bottom): ['Bottom Layer:VU', 'L3:CLK-12M-SHARED', 'L3:EE-CLK', 'L3:PWR_CHRG', 'L3:PWR_FB2', 'L3:PWR_PGOODALL', 'L3:PWR_PROG', 'L4:CLK-12M-SHARED', 'L4:EN', 'L4:FPGA-DONE', 'L4:FPGA-TDI', 'L4:PWR_FB2', 'L4:PWR_PROG', 'L4:USB5V0', 'L4:VU']
+  PWR_SW1   area  2.73 mm2 layers ['Bottom Layer'] vias 0
+       Rev 4 tracks within 0.3 mm of its outline (L3/L4/Bottom): ['Bottom Layer:PWR_FB1', 'L3:EE-DATA', 'L3:PWR_PGOODALL', 'L4:PWR_FB3', 'L4:VU']
+  PWR_SW2   area  2.79 mm2 layers ['Bottom Layer'] vias 0
+       Rev 4 tracks within 0.3 mm of its outline (L3/L4/Bottom): ['Bottom Layer:PWR_FB2', 'Bottom Layer:VU', 'L3:PWR_FB2', 'L3:PWR_PGOODALL', 'L3:PWR_PROG', 'L3:VBATT', 'L4:EN', 'L4:PWR_FB2', 'L4:PWR_PROG', 'L4:USB5V0']
+  PWR_SWAB3 area  2.72 mm2 layers ['Bottom Layer'] vias 0
+       Rev 4 tracks within 0.3 mm of its outline (L3/L4/Bottom): ['L3:PWR_PGOODALL']
+  PWR_SWCD3 area  2.72 mm2 layers ['Bottom Layer'] vias 0
+       Rev 4 tracks within 0.3 mm of its outline (L3/L4/Bottom): ['L3:PWR_PGOODALL']
+  NetL3_1   area  3.75 mm2 layers ['Bottom Layer'] vias 0
+       Rev 4 tracks within 0.3 mm of its outline (L3/L4/Bottom): ['Bottom Layer:PWR_FB2', 'Bottom Layer:VCC1V0', 'Bottom Layer:VU', 'L3:PWR_CHRG', 'L3:PWR_PGOODALL', 'L4:EE-DATA-DO', 'L4:EN', 'L4:USB5V0', 'L4:VCC1V0']
+
+Sensitive analog nets, track length by layer:
+  AIN15_N      vias 14  {'Top Layer': 1.48, 'L3-SIG': 16.07, 'L4-SIG': 9.8, 'Bottom Layer': 5.14}
+  AIN15_P      vias 10  {'Top Layer': 8.72, 'L3-SIG': 9.7, 'L4-SIG': 4.52}
+  AIN16_N      vias 12  {'Top Layer': 6.3, 'L3-SIG': 1.66, 'L4-SIG': 5.63, 'Bottom Layer': 6.19}
+  AIN16_P      vias 24  {'Top Layer': 5.53, 'L3-SIG': 7.39, 'L4-SIG': 3.99, 'Bottom Layer': 3.12}
+  ANALOG-IO0   vias 14  {'Top Layer': 0.82, 'L3-SIG': 10.67, 'L4-SIG': 12.68, 'Bottom Layer': 6.35}
+  ANALOG-IO1   vias  8  {'Top Layer': 4.24, 'L3-SIG': 5.89, 'L4-SIG': 13.32, 'Bottom Layer': 7.07}
+  AREF         vias  0  {}
+  FT-REF       vias  1  {'Top Layer': 0.43, 'Bottom Layer': 5.36}
+  GNDADC       vias 31  {'Top Layer': 8.6, 'L3-SIG': 20.66, 'L4-SIG': 9.93, 'Bottom Layer': 3.26}
+  NODE_P0      vias  4  {'Top Layer': 4.83, 'L3-SIG': 0.67}
+  NODE_P1      vias  4  {'Top Layer': 16.98, 'L3-SIG': 7.29}
+  PWR_CLPROG   vias  8  {'L4-SIG': 4.59, 'Bottom Layer': 0.56}
+  PWR_FB1      vias  0  {'Bottom Layer': 5.74}
+  PWR_FB2      vias 11  {'L3-SIG': 9.86, 'L4-SIG': 5.82, 'Bottom Layer': 3.41}
+  PWR_FB3      vias 12  {'L3-SIG': 2.02, 'L4-SIG': 11.03, 'Bottom Layer': 2.63}
+  PWR_FB3_FF   vias  0  {'Bottom Layer': 0.4}
+  PWR_PROG     vias  6  {'L3-SIG': 5.58, 'L4-SIG': 1.75}
+  PWR_VC3      vias  6  {'L4-SIG': 5.23}
+  PWR_VC3_RC   vias  0  {'Bottom Layer': 0.35}
+  VCCADC       vias 18  {'Top Layer': 5.43, 'L3-SIG': 1.63, 'L4-SIG': 3.78, 'Bottom Layer': 6.76, 'L5-VCC3V3': 0.43}
+
+Signal-net via spans in Rev 4: {'L2-GND>L3-SIG': 194, 'Top Layer>L2-GND': 194, 'Top Layer>Bottom Layer': 36, 'L3-SIG>L4-SIG': 177, 'L4-SIG>L5-VCC3V3': 142, 'L5-VCC3V3>Bottom Layer': 142}
+Rev 4 via sites where a signal goes from a GND-referenced layer (Top/L3) to a VCC3V3-referenced one (L4/Bottom): 213 (SDRAM 42)
+VCC3V3-GND capacitors: 51 (Top 2, Bottom 49)
+  distance SDRAM ref-change site -> nearest VCC3V3-GND cap: median 1.57 mm, max 2.85 mm (n 42)
+DQ (U3 drives reads, 0.3 ns raw / 0.54-1.06 ns with 22 ohm)    nets 32, 159.6 mm, on L3/L4  43.0 mm (27 %), vias 42
+address/control/clock (FPGA drives only)                       nets 23, 265.1 mm, on L3/L4 172.1 mm (65 %), vias 136
+
+SDRAM via sites in Rev 4: 93; more than 2 mm from any VCC3V3-GND capacitor: 24, in 8 clusters (2 mm):
+   (26.27, 11.10) ['A4', 'A5']
+   (27.75, 6.20) ['D15']
+   (29.93, 14.20) ['D1', 'D5', 'RAS#', 'WE#']
+   (33.27, 16.43) ['D6']
+   (33.50, 13.60) ['LDQM', 'RAS#']
+   (35.73, 13.75) ['A0', 'A1', 'A3', 'RAS#']
+   (37.20, 9.07) ['A5', 'A7', 'A8']
+   (38.08, 15.43) ['A10']
+
+Rev 4 Bottom+L4 tracks crossing the edges of a 2 mm VCC1V0 strip (y 9.7-11.7, x 6.7-21.5): 23 crossings, nets ['BTN', 'CLK-12M-SHARED', 'EE-DATA-DO', 'FPGA-DONE', 'FPGA-TDI', 'FPGA-TDO', 'FPGA-TMS', 'FT-RXTX-LED', 'PUDC_B', 'PWR_FB3', 'PWR_SW', 'SD-DAT1', 'UART_FT_TXD', 'USB5V0', 'VCC1V8', 'VCCADC', 'VU']
+
+wrote measure.json

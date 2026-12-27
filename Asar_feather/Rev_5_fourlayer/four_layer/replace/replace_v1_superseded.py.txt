@@ -1,0 +1,280 @@
+"""A4 re-placement trial (2026-12-26): does moving the parts that block the U1-U3 spine let A4 route?
+
+Builds variant base models from rev4_model_fixed.json (the released Rev 4 board) into replace/<variant>.json:
+
+  UB       upper bound: DELETE the 11 Bottom bulk caps across the U1-U3 spine (C3 C7 C8 C9 C13 C101 C103 C105
+           C141 C143 C145) and the 5 Bottom 0201s under U1's outer rings (C107 C108 C109 C110 C113). No real board
+           can do this (they are decoupling); it bounds what any re-placement of them can buy.
+  MV       realistic: the 5 U1 0201s move into U1's empty moat (rings 4-6, 2.0-3.0 mm from the centre); the 11
+           bulk caps move to the nearest free Bottom spot outside the spine band (x 29.0-33.4 mm),
+           outside a 1.0 mm escape band round U1 and not under X3's housing.
+  UB_r90   UB with U3 (SDRAM) rotated 90 deg about its centre (same 6.4 mm square, so no new collision).
+  UB_r270  UB with U3 rotated 270 deg.
+
+Every net with a pad on a moved / rotated / deleted part loses its kept copper (so the router routes it again), and
+GND / VCC3V3 lose only the kept tracks that touched a moved or deleted pad (as fair as the original runs). Run: python -B replace.py  (writes replace/*.json and replace/summary.json)
+"""
+import json
+import math
+import os
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, 'replace')
+SPINE = ['C3', 'C7', 'C8', 'C9', 'C13', 'C101', 'C103', 'C105', 'C141', 'C143', 'C145']
+U1CAPS = ['C107', 'C108', 'C109', 'C110', 'C113']
+U1C = (24.40, 11.43)                     # U1 centre (pads 19.90-28.90 x 6.93-15.93)
+U1BOX = (19.90 - 0.3, 6.93 - 0.3, 28.90 + 0.3, 15.93 + 0.3)
+SPINE_X = (29.0, 33.4)
+X3BODY = (36.9, 4.7, 50.8, 18.1)          # Bottom microSD housing (pads 37.06-49.60 x 4.95-17.91): no part under it
+ESC = 1.0                                # Bottom escape band kept clear around U1 for the bulk caps (mm)
+MARGIN = 0.20                            # pad-to-pad keep-out between parts (courtyard-like)
+EPS = 1e-6
+
+
+INNER6 = {'L2-GND', 'L3-SIG', 'L4-SIG', 'L5-VCC3V3'}
+GONE = set()                             # nets run4l.strip() removes: their Rev 4 copper does not block a new spot
+
+
+def load():
+    M = json.load(open(os.path.join(HERE, 'rev4_model_fixed.json')))
+    used = defaultdict(set)
+    for t in M['tracks']:
+        used[t['net']].add(t['layer'])
+    for v in M['vias']:
+        used[v['net']].update(v['span'])
+    GONE.clear()
+    tl = defaultdict(set)
+    for t in M['tracks']:
+        tl[t['net']].add(t['layer'])
+    GONE.update({n for n, s in used.items() if s & {'L3-SIG', 'L4-SIG'} or tl[n] & INNER6} - {'GND', 'VCC3V3'})  # = run4l.strip
+    return M
+
+
+def rect(p, m=0.0):
+    return (p['x'] - p['w'] / 2 - m, p['y'] - p['h'] / 2 - m, p['x'] + p['w'] / 2 + m, p['y'] + p['h'] / 2 + m)
+
+
+def overlap(a, b):
+    return a[0] < b[2] - EPS and b[0] < a[2] - EPS and a[1] < b[3] - EPS and b[1] < a[3] - EPS
+
+
+def seg_rect_hit(t, r):
+    """a track (with half width) meets a rectangle: sample the segment"""
+    hw = t['w'] / 2
+    n = max(2, int(math.hypot(t['x2'] - t['x1'], t['y2'] - t['y1']) / 0.05) + 1)
+    for i in range(n + 1):
+        x = t['x1'] + (t['x2'] - t['x1']) * i / n
+        y = t['y1'] + (t['y2'] - t['y1']) * i / n
+        if r[0] - hw < x < r[2] + hw and r[1] - hw < y < r[3] + hw:
+            return True
+    return False
+
+
+def on_bottom(p):
+    return p['layers'] == ['Bottom Layer'] or (len(p['layers']) > 1)
+
+
+U3BOX = (31.80 - 0.3, 8.23 - 0.3, 38.20 + 0.3, 14.63 + 0.3)
+
+
+def free(M, cand, skip):
+    """cand: pad dicts on one side. Free of that side's pads (+MARGIN), through-hole pads, kept tracks of that side."""
+    side = cand[0]['layers'][0]
+    for c in cand:
+        r = rect(c, MARGIN)
+        if side == 'Bottom Layer' and overlap(r, X3BODY):
+            return False
+        if side == 'Top Layer' and (overlap(r, U1BOX) or overlap(r, U3BOX)):
+            return False
+        if r[0] < 0.4 or r[1] < 0.4 or r[2] > M['board']['w'] - 0.4 or r[3] > M['board']['h'] - 0.4:
+            return False
+        for p in M['pads']:
+            if p['ref'] in skip or not (side in p['layers']):
+                continue
+            if overlap(r, rect(p)):
+                return False
+        for t in M['tracks']:
+            if t['layer'] == side and t['net'] not in (c['net'],) and t['net'] not in GONE and \
+                    seg_rect_hit(t, rect(c, 0.09)):
+                return False
+    return True
+
+
+def moved(pads, dx, dy, rot=None, about=None):
+    out = []
+    for p in pads:
+        q = dict(p)
+        x, y = p['x'], p['y']
+        if rot:
+            cx, cy = about
+            a = math.radians(rot)
+            x, y = cx + (x - cx) * math.cos(a) - (y - cy) * math.sin(a), cy + (x - cx) * math.sin(a) + (y - cy) * math.cos(a)
+            if rot % 180:
+                q['w'], q['h'] = p['h'], p['w']
+        q['x'], q['y'] = round(x + dx, 4), round(y + dy, 4)
+        out.append(q)
+    return out
+
+
+def turned(pads):
+    """the same 2-pad part rotated 90 deg about its centre"""
+    cx = sum(p['x'] for p in pads) / len(pads)
+    cy = sum(p['y'] for p in pads) / len(pads)
+    return moved(pads, 0, 0, 90, (cx, cy))
+
+
+def place(M, ref, region_ok, origin, step=0.05, rmax=12.0, sides=('Bottom Layer',)):
+    """nearest free spot (both orientations, each side in turn) for part ref whose centre satisfies region_ok(x, y)"""
+    for side in sides:
+        pads = [dict(p, layers=[side]) for p in M['pads'] if p['ref'] == ref]
+        r = _place(M, ref, pads, region_ok, origin, step, rmax)
+        if r:
+            return r + (side,)
+    return None
+
+
+def _place(M, ref, pads, region_ok, origin, step, rmax):
+    cx = sum(p['x'] for p in pads) / len(pads)
+    cy = sum(p['y'] for p in pads) / len(pads)
+    best = None
+    cands = []
+    n = int(rmax / step)
+    for i in range(-n, n + 1):
+        for j in range(-n, n + 1):
+            x, y = origin[0] + i * step, origin[1] + j * step
+            d = math.hypot(x - origin[0], y - origin[1])
+            if d <= rmax and region_ok(x, y):
+                cands.append((d, x, y))
+    cands.sort()
+    for d, x, y in cands:
+        for var in (pads, turned(pads)):
+            q = moved(var, x - cx, y - cy)
+            if free(M, q, {ref}):
+                best = (d, q)
+                break
+        if best:
+            break
+    return best
+
+
+def drop_dangling(M, nets):
+    """remove kept tracks of nets that no longer touch a pad of the same net or another kept track end"""
+    changed = True
+    while changed:
+        changed = False
+        pads = defaultdict(list)
+        for p in M['pads']:
+            pads[p['net']].append(p)
+        ends = defaultdict(lambda: defaultdict(int))
+        for t in M['tracks']:
+            if t['net'] in nets:
+                for e in ((round(t['x1'], 3), round(t['y1'], 3)), (round(t['x2'], 3), round(t['y2'], 3))):
+                    ends[(t['net'], t['layer'])][e] += 1
+        keep = []
+        for t in M['tracks']:
+            if t['net'] not in nets:
+                keep.append(t)
+                continue
+            ok = True
+            for x, y in ((t['x1'], t['y1']), (t['x2'], t['y2'])):
+                e = (round(x, 3), round(y, 3))
+                on_pad = any(t['layer'] in p['layers'] and abs(p['x'] - x) <= p['w'] / 2 + 1e-3 and
+                             abs(p['y'] - y) <= p['h'] / 2 + 1e-3 for p in pads[t['net']])
+                if not on_pad and ends[(t['net'], t['layer'])][e] < 2:
+                    ok = False
+            if ok:
+                keep.append(t)
+            else:
+                changed = True
+        M['tracks'] = keep
+
+
+def strip_nets_of(M, refs):
+    """every net with a pad on refs loses its kept copper; GND / VCC3V3 only lose the tracks that touch those pads"""
+    nets = {p['net'] for p in M['pads'] if p['ref'] in refs and p['net']}
+    sig = nets - {'GND', 'VCC3V3'}
+    M['tracks'] = [t for t in M['tracks'] if t['net'] not in sig]
+    return nets
+
+
+def detach_plane_tracks(M, old_pads):
+    """drop GND / VCC3V3 tracks that touched pads which moved or vanished"""
+    def touches(t, p):
+        return t['layer'] in p['layers'] and any(
+            abs(p['x'] - x) <= p['w'] / 2 + t['w'] / 2 + 1e-3 and abs(p['y'] - y) <= p['h'] / 2 + t['w'] / 2 + 1e-3
+            for x, y in ((t['x1'], t['y1']), (t['x2'], t['y2'])))
+    M['tracks'] = [t for t in M['tracks'] if not (t['net'] in ('GND', 'VCC3V3') and
+                                                  any(p['net'] == t['net'] and touches(t, p) for p in old_pads))]
+
+
+def variant(name):
+    M = load()
+    log = {'variant': name, 'moves': {}}
+    refs = SPINE + U1CAPS
+    old = [p for p in M['pads'] if p['ref'] in refs]
+    nets = strip_nets_of(M, refs)
+    detach_plane_tracks(M, old)
+    if name.startswith('UB'):
+        M['pads'] = [p for p in M['pads'] if p['ref'] not in refs]
+        log['deleted'] = refs
+    elif name == 'MV':
+        # the 0201s into the moat: centre 2.0-3.0 mm (Chebyshev) from U1's centre, nearest to the old spot
+        for ref in U1CAPS:
+            ps = [p for p in M['pads'] if p['ref'] == ref]
+            ox = sum(p['x'] for p in ps) / 2
+            oy = sum(p['y'] for p in ps) / 2
+
+            def moat(x, y):
+                d = max(abs(x - U1C[0]), abs(y - U1C[1]))
+                return 2.15 <= d <= 2.85
+            r = place(M, ref, moat, (ox, oy), step=0.05, rmax=4.0)
+            assert r, ref
+            M['pads'] = [p for p in M['pads'] if p['ref'] != ref] + r[1]
+            log['moves'][ref] = {'from': [round(ox, 3), round(oy, 3)],
+                                 'to': [round(sum(p['x'] for p in r[1]) / 2, 3), round(sum(p['y'] for p in r[1]) / 2, 3)],
+                                 'dist_mm': round(r[0], 2), 'side': r[2]}
+        # the bulk caps: outside the spine band and outside U1, nearest free Bottom spot
+        for ref in SPINE:
+            ps = [p for p in M['pads'] if p['ref'] == ref]
+            ox = sum(p['x'] for p in ps) / 2
+            oy = sum(p['y'] for p in ps) / 2
+
+            def ok(x, y):
+                return not (SPINE_X[0] <= x <= SPINE_X[1]) and not (U1BOX[0] - ESC <= x <= U1BOX[2] + ESC and
+                                                                    U1BOX[1] - ESC <= y <= U1BOX[3] + ESC)
+            r = place(M, ref, ok, (ox, oy), step=0.1, rmax=22.0, sides=('Bottom Layer', 'Top Layer'))
+            assert r, ref
+            M['pads'] = [p for p in M['pads'] if p['ref'] != ref] + r[1]
+            log['moves'][ref] = {'from': [round(ox, 3), round(oy, 3)],
+                                 'to': [round(sum(p['x'] for p in r[1]) / 2, 3), round(sum(p['y'] for p in r[1]) / 2, 3)],
+                                 'dist_mm': round(r[0], 2), 'side': r[2]}
+    if '_r' in name:
+        rot = int(name.split('_r')[1])
+        u3 = [p for p in M['pads'] if p['ref'] == 'U3']
+        cx = (min(p['x'] for p in u3) + max(p['x'] for p in u3)) / 2
+        cy = (min(p['y'] for p in u3) + max(p['y'] for p in u3)) / 2
+        nets |= strip_nets_of(M, ['U3'])
+        M['pads'] = [p for p in M['pads'] if p['ref'] != 'U3'] + moved(u3, 0, 0, rot, (cx, cy))
+        log['U3_rotation'] = rot
+    # no dangling-track sweep: kept GND / VCC3V3 stubs end on stripped vias in the original runs too (fairness)
+    log['nets_touched'] = sorted(nets)
+    log['tracks'] = len(M['tracks'])
+    log['pads'] = len(M['pads'])
+    return M, log
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    summary = {}
+    for name in ['UB', 'MV', 'UB_r90', 'UB_r270']:
+        M, log = variant(name)
+        json.dump(M, open(os.path.join(OUT, name + '.json'), 'w'))
+        summary[name] = log
+        print(name, 'pads', log['pads'], 'tracks', log['tracks'], 'nets touched', len(log['nets_touched']),
+              ''.join('\n   %s %s -> %s (%.2f mm)' % (k, v['from'], v['to'], v['dist_mm']) for k, v in log['moves'].items()))
+    json.dump(summary, open(os.path.join(OUT, 'summary.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()

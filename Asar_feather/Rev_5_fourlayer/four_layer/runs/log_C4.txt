@@ -1,0 +1,436 @@
+C4: stack ['Top Layer', 'L2-GND', 'L3-SIG', 'Bottom Layer'], planes {'L2-GND': 'GND'}; stripped 122 nets; open connections at start 568
+GND            
+VCC3V3         
+A0             
+A1             
+A10            
+A12            
+A2             
+A3             
+A4             
+A5             ripped A0 A1 A3 A4 VCC3V3
+A6             
+A7             
+A8             
+A9             ripped A5 A6 A7 A8
+AIN15_N        
+AIN15_P        
+AIN16_N        
+AIN16_P        
+ANALOG-IO0     ripped A10 A12 A2 A9 AIN15_N AIN16_N
+ANALOG-IO1     
+BS0            
+BS1            
+BTN            
+CFG-M1         
+CFG-M2         
+CHAN-CLK       
+CHAN14         
+CHAN15         
+CHAN16         
+CHAN17         
+CHAN18         
+CHAN19         
+CHAN2          
+CHAN20         ripped AIN15_P ANALOG-IO0 BS0 BS1 CFG-M2 CHAN18 CHAN19
+CHAN21         
+CHAN22         
+CHAN3          
+CHAN4          
+CHAN5          
+CHAN6          
+CHAN7          
+CHAN8          
+CLK-12M-FPGA   
+CLK-12M-FT     
+CLK-12M-SHARED 
+D1             
+D12            
+D15            
+D3             
+D4             
+D5             
+D6             ripped CHAN20 CHAN21 CLK-12M-SHARED D1 D4 D5
+D7             
+DONE           
+EE-CLK         
+EE-CS          
+EE-DATA        
+EE-DATA-DO     
+EN             
+FLASH-CS#      
+FLASH-D00      
+FLASH-D01      
+FLASH-D02      
+FLASH-D03      
+FPGA-CCLK      
+FPGA-DONE      
+FPGA-INIT#     
+FPGA-TCK       
+FPGA-TDI       ripped CFG-M1 CHAN14 EE-DATA EE-DATA-DO FLASH-CS# FLASH-D02 FPGA-DONE FPGA-INIT#
+FPGA-TDO       
+FPGA-TMS       ripped FPGA-TCK FPGA-TDI FPGA-TDO
+FT-REF         
+FT-RESETN      
+FT-RXTX-LED    
+FT-VCORE       
+FT-VPHY        
+FT-VPLL        
+GNDADC         
+LD4_A          
+LDQM           
+LED0_B         
+LED0_G         
+LED0_R         
+LED1           
+LED2           ripped BTN CHAN5 CHAN6 CHAN7 D12 FPGA-TMS GNDADC LED0_B LED0_G LED0_R LED1
+N$BTN          
+N$LD0B         
+N$LD0G         
+N$LD0R         
+NODE_P0        
+NODE_P1        
+PROG#          
+PUDC_B         
+PWR_CHRG       
+PWR_CLPROG     
+PWR_FB2        
+PWR_FB3        
+PWR_PGOODALL   
+PWR_PROG       
+PWR_VC3        
+RAS#           ripped CLK-12M-FPGA D6 D7 LDQM PUDC_B
+RST#           
+SD-CLK         
+SD-CMD         ripped AIN16_P D3 FLASH-D03 NODE_P1 RST#
+SD-DAT0        
+SD-DAT1        ripped SD-CMD SD-DAT0
+SD-DAT2        
+SD-DAT3        
+SDRAM-CS#      
+TCK            
+TDI            
+TDO            
+TMS            ripped FT-REF FT-RESETN FT-VCORE TCK TDI
+UART_FT_CTS#   
+UART_FT_RXD    
+UART_FT_TXD    
+UDQM           
+USB5V0         
+VBATT          
+VCC1V0         
+VCC1V8         
+VCCADC         
+VU             ripped EN PWR_CHRG PWR_CLPROG PWR_FB2 USB5V0 VCC1V0
+WE#            
+A0             
+A1             
+A3             
+A4             
+VCC3V3         ripped A0
+A5             
+A6             
+A7             
+A8             
+A10            
+A12            ripped A6 A7 A8 UDQM VCC3V3
+A2             ripped A1 RAS# WE#
+A9             
+AIN15_N        
+AIN16_N        
+AIN15_P        
+ANALOG-IO0     ripped A10 A12 A2 A3 A4 A5 A9 AIN15_N AIN16_N CHAN2 CHAN3 CHAN4 D15 FT-VPLL LED2 NODE_P0 VCCADC
+BS0            
+BS1            ripped AIN15_P ANALOG-IO0 BS0
+CFG-M2         
+CHAN18         
+CHAN19         
+CHAN20         ripped BS1 CFG-M2 CHAN19
+CHAN21         
+CLK-12M-SHARED 
+D1             
+D4             
+D5             ripped D1 D4 SDRAM-CS#
+CFG-M1         
+CHAN14         
+EE-DATA        
+EE-DATA-DO     ripped CLK-12M-SHARED EE-CLK EE-CS EE-DATA FT-RXTX-LED PWR_FB3 PWR_PGOODALL PWR_PROG TDO UART_FT_CTS# VU
+FLASH-CS#      
+FLASH-D02      
+FPGA-DONE      
+FPGA-INIT#     
+FPGA-TCK       
+FPGA-TDI       ripped CFG-M1 CHAN14 CHAN18 CHAN20 CHAN21 EE-DATA-DO FLASH-CS# FLASH-D02 FPGA-DONE FPGA-INIT# TMS VCC1V8
+FPGA-TDO       
+BTN            
+CHAN5          
+CHAN6          
+CHAN7          
+D12            
+FPGA-TMS       
+GNDADC         
+LED0_B         
+LED0_G         
+LED0_R         ripped CHAN17 CHAN7 D12 FPGA-TCK FPGA-TDO GNDADC LED0_B
+LED1           ripped BTN CHAN5 CHAN6 FPGA-TDI FPGA-TMS
+CLK-12M-FPGA   
+D6             
+D7             
+LDQM           
+PUDC_B         
+AIN16_P        
+D3             ripped D5 PUDC_B
+FLASH-D03      ripped AIN16_P CLK-12M-FPGA D6 D7 LDQM LED0_R LED1 UART_FT_TXD
+NODE_P1        
+RST#           
+SD-CMD         
+SD-DAT0        ripped SD-DAT1
+FT-REF         
+FT-RESETN      
+FT-VCORE       
+TCK            
+TDI            
+EN             
+PWR_CHRG       
+PWR_CLPROG     
+PWR_FB2        
+USB5V0         
+VCC1V0         
+A0             
+A6             
+A7             
+A8             
+UDQM           
+VCC3V3         ripped CLK-12M-FT FT-REF FT-RESETN FT-VCORE PROG# RST# TCK TDI UART_FT_RXD
+A1             
+RAS#           
+WE#            
+A10            
+A12            
+A2             
+A3             
+A4             
+A5             
+A9             
+AIN15_N        
+AIN16_N        
+CHAN2          
+CHAN3          
+CHAN4          
+D15            
+FT-VPLL        
+LED2           
+NODE_P0        
+VCCADC         
+AIN15_P        
+ANALOG-IO0     
+BS0            
+BS1            
+CFG-M2         
+CHAN19         
+D1             
+D4             
+SDRAM-CS#      
+CLK-12M-SHARED 
+EE-CLK         
+EE-CS          
+EE-DATA        
+FT-RXTX-LED    
+PWR_FB3        
+PWR_PGOODALL   
+PWR_PROG       
+TDO            
+UART_FT_CTS#   
+VU             
+CFG-M1         
+CHAN14         
+CHAN18         
+CHAN20         
+CHAN21         
+EE-DATA-DO     
+FLASH-CS#      
+FLASH-D02      
+FPGA-DONE      
+FPGA-INIT#     
+TMS            
+VCC1V8         
+CHAN17         
+CHAN7          
+D12            
+FPGA-TCK       
+FPGA-TDO       
+GNDADC         
+LED0_B         
+BTN            
+CHAN5          
+CHAN6          
+FPGA-TDI       
+FPGA-TMS       
+D5             ripped D3 FLASH-D03 WE#
+PUDC_B         
+AIN16_P        
+CLK-12M-FPGA   
+D6             
+D7             
+LDQM           
+LED0_R         
+LED1           
+UART_FT_TXD    
+SD-DAT1        
+CLK-12M-FT     
+FT-REF         
+FT-RESETN      
+FT-VCORE       
+PROG#          
+RST#           
+TCK            
+TDI            
+UART_FT_RXD    ripped UART_FT_TXD
+D3             
+FLASH-D03      
+WE#            
+UART_FT_TXD    
+routed 491 connections, failed 77; 888 vias, 2406 tracks -> runs\plan_C4.json
+OPEN A3 1
+OPEN A5 1
+OPEN A9 1
+OPEN AIN16_P 2
+OPEN ANALOG-IO0 1
+OPEN ANALOG-IO1 1
+OPEN BS0 1
+OPEN BS1 1
+OPEN BTN 1
+OPEN CFG-M1 1
+OPEN CHAN-CLK 1
+OPEN CHAN17 1
+OPEN CHAN18 1
+OPEN CHAN20 1
+OPEN CHAN21 1
+OPEN CHAN22 1
+OPEN CHAN6 1
+OPEN CHAN7 1
+OPEN CHAN8 1
+OPEN CLK-12M-FPGA 1
+OPEN D1 1
+OPEN D3 1
+OPEN D4 1
+OPEN D6 1
+OPEN EE-DATA-DO 2
+OPEN FLASH-CS# 2
+OPEN FLASH-D00 1
+OPEN FLASH-D01 1
+OPEN FLASH-D02 2
+OPEN FLASH-D03 2
+OPEN FPGA-CCLK 1
+OPEN FPGA-TCK 1
+OPEN FPGA-TDI 1
+OPEN FPGA-TDO 1
+OPEN FPGA-TMS 1
+OPEN FT-RESETN 1
+OPEN FT-VCORE 1
+OPEN GNDADC 2
+OPEN LDQM 1
+OPEN LED0_B 1
+OPEN LED0_G 1
+OPEN LED0_R 1
+OPEN PROG# 2
+OPEN RST# 2
+OPEN SD-CLK 1
+OPEN SD-CMD 2
+OPEN SD-DAT1 2
+OPEN SD-DAT2 2
+OPEN SD-DAT3 2
+OPEN SDRAM-CS# 1
+OPEN TCK 1
+OPEN TDI 3
+OPEN TMS 1
+OPEN UART_FT_CTS# 1
+OPEN UART_FT_RXD 1
+OPEN VCC1V8 2
+OPEN VCC3V3 2
+OPEN VU 3
+OPEN WE# 1
+FAIL VCC3V3 (budget)
+FAIL VCC3V3 (budget)
+FAIL ANALOG-IO1 (budget)
+FAIL CHAN-CLK (budget)
+FAIL CHAN22 (budget)
+FAIL CHAN8 (budget)
+FAIL FLASH-D00 (budget)
+FAIL FLASH-D01 (budget)
+FAIL FPGA-CCLK (budget)
+FAIL SD-CLK (budget)
+FAIL SD-CMD (budget)
+FAIL SD-DAT2 (budget)
+FAIL SD-DAT2 (budget)
+FAIL SD-DAT3 (budget)
+FAIL SD-DAT3 (budget)
+FAIL VCC3V3 (budget)
+FAIL VCC3V3 (budget)
+FAIL FLASH-D02 (budget)
+FAIL LED0_G (budget)
+FAIL SD-CMD (budget)
+FAIL SD-CMD (budget)
+FAIL VCC3V3 (budget)
+FAIL VCC3V3 (budget)
+FAIL A3 (budget)
+FAIL A5 (budget)
+FAIL A9 (budget)
+FAIL ANALOG-IO0 (budget)
+FAIL BS0 (budget)
+FAIL BS1 (budget)
+FAIL D1 (nopath)
+FAIL D4 (budget)
+FAIL SDRAM-CS# (budget)
+FAIL UART_FT_CTS# (budget)
+FAIL VU (budget)
+FAIL VU (budget)
+FAIL VU (budget)
+FAIL CFG-M1 (nopath)
+FAIL CHAN18 (budget)
+FAIL CHAN20 (budget)
+FAIL CHAN21 (budget)
+FAIL EE-DATA-DO (budget)
+FAIL EE-DATA-DO (budget)
+FAIL FLASH-CS# (budget)
+FAIL FLASH-CS# (budget)
+FAIL FLASH-D02 (budget)
+FAIL FLASH-D02 (budget)
+FAIL TMS (budget)
+FAIL VCC1V8 (budget)
+FAIL VCC1V8 (budget)
+FAIL CHAN17 (budget)
+FAIL CHAN7 (budget)
+FAIL FPGA-TCK (budget)
+FAIL FPGA-TDO (nopath)
+FAIL GNDADC (budget)
+FAIL GNDADC (budget)
+FAIL LED0_B (nopath)
+FAIL BTN (budget)
+FAIL CHAN6 (budget)
+FAIL FPGA-TDI (nopath)
+FAIL FPGA-TMS (nopath)
+FAIL AIN16_P (nopath)
+FAIL AIN16_P (nopath)
+FAIL CLK-12M-FPGA (nopath)
+FAIL D6 (budget)
+FAIL LDQM (budget)
+FAIL LED0_R (nopath)
+FAIL SD-DAT1 (budget)
+FAIL SD-DAT1 (budget)
+FAIL FT-RESETN (nopath)
+FAIL FT-VCORE (budget)
+FAIL PROG# (nopath)
+FAIL PROG# (nopath)
+FAIL RST# (budget)
+FAIL RST# (budget)
+FAIL TCK (budget)
+FAIL TDI (nopath)
+FAIL TDI (nopath)
+FAIL TDI (nopath)
+FAIL UART_FT_RXD (budget)
+FAIL D3 (nopath)
+FAIL FLASH-D03 (budget)
+FAIL FLASH-D03 (budget)
+FAIL WE# (budget)
+C4 exit 0

@@ -1,0 +1,43 @@
+
+== U3 on Top Layer: 54 pads, box x 31.30-38.70 y 7.73-15.13
+   parts on the other side inside the box: ['C13', 'C140', 'C141', 'C142', 'C4', 'C5', 'C6', 'C7', 'X3']
+   pad nets: {'GND': 7, 'sig': 39, 'PWR': 7, 'none': 1}
+   Rev 4, exit layer of the copper leaving the box (per pad): {'none': 14, 'Top': 23, 'L4': 6, 'L3': 9, 'Bot': 1}
+   Rev 4, via in pad: {'Top>L2': 7, 'none': 29, 'L2>L3+L3>L4+L4>L5+Top>L2': 7, 'L2>L3+Top>L2': 8, 'L2>L3+L3>L4+Top>L2': 2}
+   Rev 4, vias inside the box by span: {'Top>L2': 30, 'L2>L3': 23, 'L4>L5': 8, 'L3>L4': 16, 'L5>Bot': 1}
+   columns x: [31.8, 32.6, 33.4, 34.2, 35.0, 35.8, 36.6, 37.4, 38.2]
+   rows y: [8.23, 9.03, 9.83, 13.03, 13.83, 14.63]
+   map (north up; s signal, G GND, P supply, . none):
+     P s s s s s s s P
+     s s s s s s s s s
+     P G P G P s s s s
+     G P G P G s s s s
+     s s s s . s s s s
+     G s s s s s s s G
+   nets of the supply balls: {'GND': 7, 'VCC3V3': 7}
+   gap between lands 0.40: one 0.10 track -> clearance 0.150; two 0.0762 -> 0.0825; two 0.10 -> 0.067
+   interstitial via land 0.35: land-to-pad 0.191; between two interstitial vias (0.8): gap 0.45 -> one 0.10 track at 0.175
+   interstitial via land 0.45: land-to-pad 0.141; between two interstitial vias (0.8): gap 0.35 -> one 0.10 track at 0.125
+   interstitial via land 0.50: land-to-pad 0.116; between two interstitial vias (0.8): gap 0.30 -> one 0.10 track at 0.100
+   U1-U3 gap x 29.20-31.55: Top parts ['R119', 'R120', 'R121', 'R134', 'R6', 'R7']; Bottom parts ['C13', 'C141', 'C143', 'C8', 'C9']
+   U3 signal nets 39, of them on U1 23
+
+== U2 on Top Layer: 65 pads, box x 8.60-18.80 y 2.30-12.50
+   parts on the other side inside the box: ['C100', 'C139', 'C147', 'C152', 'C153', 'C154', 'C167', 'C40', 'C41', 'C85', 'C86', 'JP3', 'JP4', 'L4', 'L5', 'L8', 'R101', 'R102', 'R107', 'R108', 'R114', 'R18', 'R19', 'R24', 'R4', 'R90', 'R91', 'R92', 'R93', 'R94', 'R97', 'R99']
+   pad nets: {'GND': 11, 'PWR': 11, 'none': 21, 'sig': 22}
+   Rev 4, exit layer of the copper leaving the box (per pad): {'none': 31, 'Top': 9, 'L3': 2, 'L4': 2}
+   Rev 4, via in pad: {'Top>L2': 11, 'L2>L3+Top>L2': 9, 'none': 20, 'L2>L3+L3>L4+L4>L5+Top>L2': 4}
+   Rev 4, vias inside the box by span: {'Top>L2': 49, 'L5>Bot': 29, 'L2>L3': 29, 'L3>L4': 28, 'L4>L5': 34, 'Top>L2>L3>L4>L5>Bot': 6}
+   pitch / copper gap between pins: {(0.5, 0.22): 60}
+   exposed pad EP 4.20 x 4.20 net GND; vias in it: {'Top>L2 0.30/0.15': 9, 'L5>Bot 0.30/0.15': 7, 'L4>L5 0.30/0.15': 6, 'L3>L4 0.27/0.15': 5}
+   pin nets: ['', 'CLK-12M-FT', 'DONE', 'EE-CLK', 'EE-CS', 'EE-DATA', 'FT-PWREN#', 'FT-REF', 'FT-RESETN', 'FT-RXTX-LED', 'FT-VCORE', 'FT-VPHY', 'FT-VPLL', 'GND', 'PROG#', 'TCK', 'TDI', 'TDO', 'TMS', 'UART_FT_CTS#', 'UART_FT_DTR#', 'UART_FT_RTS#', 'UART_FT_RXD', 'UART_FT_TXD', 'USB_D_N', 'USB_D_P', 'VCC3V3']
+
+== U8 on Bottom Layer: 29 pads, box x 7.95-13.05 y 14.25-20.35
+   parts on the other side inside the box: ['X4']
+   pad nets: {'PWR': 9, 'sig': 13, 'GND': 6, 'none': 1}
+   Rev 4, exit layer of the copper leaving the box (per pad): {'Bot+Top': 3, 'L4': 4, 'Bot': 13, 'L3+L4': 2, 'none': 3, 'L3': 3}
+   Rev 4, via in pad: {'none': 17, 'L4>L5+L5>Bot': 7, 'L5>Bot': 1, 'L3>L4+L4>L5+L5>Bot': 2, 'L2>L3+L3>L4+L4>L5+L5>Bot+Top>L2': 1}
+   Rev 4, vias inside the box by span: {'Top>L2>L3>L4>L5>Bot': 19, 'L5>Bot': 28, 'L4>L5': 27, 'L3>L4': 22, 'L2>L3': 17, 'Top>L2': 5}
+   pitch / copper gap between pins: {(0.5, 0.25): 24}
+   exposed pad 29 2.65 x 3.65 net GND; vias in it: {'L2>L3 0.30/0.15': 9, 'L3>L4 0.27/0.15': 8, 'L4>L5 0.30/0.15': 8, 'L5>Bot 0.30/0.15': 8, 'Top>L2 0.30/0.15': 3}
+   pin nets: ['', 'EN', 'GND', 'PWR_CHRG', 'PWR_CLPROG', 'PWR_FB1', 'PWR_FB2', 'PWR_FB3', 'PWR_PGOODALL', 'PWR_PROG', 'PWR_SW', 'PWR_SW1', 'PWR_SW2', 'PWR_SWAB3', 'PWR_SWCD3', 'PWR_VC3', 'USB5V0', 'VBATT', 'VCC3V3', 'VU']
