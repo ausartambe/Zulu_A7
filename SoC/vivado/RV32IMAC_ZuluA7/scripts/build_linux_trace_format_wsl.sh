@@ -31,7 +31,7 @@ for target in "$work" "$destination"; do
         exit 1
     fi
 done
-expected=e26c2289f9584f82a772215166dba3cf5b9f2fb24f6d51292a6c0505b9f6f9a4
+expected=593056c636ddbd90259c167ee61cc08473d5071cdf849941d5a9c4b902cd2f34
 if [[ "$(sha256sum "$source_image" | cut -d' ' -f1)" != "$expected" ]]; then
     echo "The trace-detail source image does not match the known working image" >&2
     exit 1

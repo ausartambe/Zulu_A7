@@ -678,8 +678,13 @@ the login prompt and printed all three trace-detail lines; module loading and
 tracing functionality have not been verified on hardware. An accelerated
 functional-memory simulation reached the Linux version message; it bypassed
 the SD loader and SDRAM controller. The source payload and bitstream are not
-changed. Its SHA-256 is
-`E26C2289F9584F82A772215166DBA3CF5B9F2FB24F6D51292A6C0505B9F6F9A4`.
+changed. The published image's SHA-256 is
+`593056C636DDBD90259C167EE61CC08473D5071CDF849941D5A9C4B902CD2F34`.
+It is the hardware-tested image with one change: the builder's user and
+computer name in the kernel version text is replaced with neutral text of the
+same length. The board run above used the original image, SHA-256
+`E26C2289F9584F82A772215166DBA3CF5B9F2FB24F6D51292A6C0505B9F6F9A4`;
+the published copy itself has not been booted.
 
 Back up the card's current image first. Use the copy and SHA-256 procedure
 above, replacing `$source` with the trace-detail payload, and keep the
