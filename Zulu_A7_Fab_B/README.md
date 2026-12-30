@@ -12,10 +12,12 @@ as they were released.
 | `Rev_4` | ZULU A7 / REV 2.7 | Based on Rev 2. JTAG row above the microSD, 2.70 in outline | 2026-12-11 |
 | `Rev_5` | ZULU A7 / REV 2.8 | STEMMA QT connector X5 | none |
 | `Rev_6` | ZULU A7 / REV 2.9 | lower microSD socket (Molex 503398-1892), blue DONE LED | none |
-| `Rev_7` | ZULU A7 / REV 3.0 | routing redrawn on a 45-degree grid, ground fill, wider supply copper, connector names, dimensions on the layout, six fiducials, schematic sheets redrawn | 2026-12-27, not ordered yet |
+| `Rev_7` | ZULU A7 / REV 2.0 | routing redrawn on a 45-degree grid, ground fill, wider supply copper, connector names, dimensions on the layout, six fiducials, schematic sheets redrawn | 2026-12-30, not ordered yet |
 
 The files here hold no test result from a built board of any revision. `docs/revN_layout.md` in Rev 2 and
 later says what changed and what was checked; for Rev 1 see `Rev_1/docs/ltc3556.md`.
+
+The printed revisions are not in order of time. Do not mix up Rev 7 (ZULU A7 on Top, REV 2.0 on the Bottom) and Rev 1 (ZULU A7 2.0 in one line on Top).
 
 **Open point of Rev 2 to Rev 6:** two rows of 0603 capacitors stand 0.10 mm apart with no solder mask between them, a 3.3 V row beside a
 1.0 V row. Ask the assembler to inspect that place, or use Rev 7.
