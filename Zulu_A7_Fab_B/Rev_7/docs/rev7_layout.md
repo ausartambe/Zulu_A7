@@ -1,6 +1,6 @@
 # Zulu A7 Fab B Rev 7: the routing redrawn on a clean 45-degree grid (2026-12-23) and the finishing pass (2026-12-24)
 
-**Status: files for PCBWay made on 2026-12-27 (`docs/release_2026-12-27.md`), DRC 0 violations / 0 warnings with all rules. Not ordered
+**Status: files for PCBWay made on 2026-12-30 (`docs/release_2026-12-30.md`), DRC 0 violations / 0 warnings with all rules. Not ordered
 yet, and nothing has been tried on hardware.**
 
 Rev 7 is the Rev 6 board (PcbDoc md5 5109fff4) with new tracks and vias, and since 2026-12-24 with ground fill, supply areas, 15 moved
@@ -10,8 +10,9 @@ same netlist, `docs/sheet_redraw.md`), so the pin file
 before the finishing pass; pictures in `docs/rev7_compare/`).
 
 Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
-- md5 fee381b0d327c96eb450c58cff0cfc68, 5997056 bytes, 2026-12-27 02:44
-- SHA-256 FEFC05A208F343093AAFF857A12CD7F5F10A368EB3198D927483234BEF0C1FE8
+- md5 09d078eeb815895f5f555b70fc6203a3, 5997056 bytes, 2026-12-30 14:53
+- SHA-256 A3E2DE9FE9709B2EED893E08733D972F1668ED80EE2D93B135136923ACA19CD6
+- Only the Bottom label changed on 2026-12-30, from REV 3.0 to REV 2.0 (`tools/route/rev_label/`); the title blocks of the schematic follow. The board before that, of 2026-12-27, is fee381b0.
 - Only the part number of C165 was corrected on 2026-12-27 (`tools/route/c165_mpn/`). The board before that, saved 2026-12-24 13:42, is
   15fb8c95; the copper is the same.
 - Earlier saves: 8ed499fe (re-route), ba1105bc (dimensions), 7d0f58e7 (Bottom label REV 3.0), all 2026-12-23;
@@ -30,7 +31,7 @@ Board: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc`
 | Track length | 5378 mm | 4553 mm | 4308 mm |
 | Vias: laser / buried / through | 1334 / 408 / 309 | 584 / 98 / 331 | 611 / 97 / 376 |
 | Places where signal nets change layer | 849 | 313 | not counted again |
-| Bottom label | REV 2.9 | **REV 3.0** (`tools/FabB7_Rev30.pas`) | REV 3.0 |
+| Bottom label | REV 2.9 | **REV 3.0** (`tools/FabB7_Rev30.pas`) | **REV 2.0** (`tools/route/rev_label/`) |
 
 - **Supplies:** of 448 checked copper paths the re-route left 153 with more than 10 % less resistance than Rev 6 and none with more than 10 %
   more. With the areas and fill of the finishing pass it is 217 better and 5 worse, all short paths of a few milliohms more: VCC1V8 at R113-1 2.5 -> 4.7 mOhm, VU at U7-3
@@ -162,11 +163,10 @@ After the re-route (2026-12-23):
 - Wider core copper takes some damping away from the U7 loop, which already sees more bulk capacitance than its data sheet advises. Look at start-up
   and at a load step on the first board.
 - R25 stays far from the oscillator.
-- Every drill count changed, so all release documents must be made again before an order. 40 sites have lasers on both sides of a
-  buried via (Rev 6: 55).
-- The release points of `docs/rev6_layout.md` still apply: the assembly texts still describe the 3M socket at X3 and the release names
-  still say Rev 4. When `tools/fab_notes.py` is ported: it reads the six free pads as part None in one reader and '' in the other (lines 736 to 740
-  and 805 to 811) and would stop there.
+- 40 sites have lasers on both sides of a buried via (Rev 6: 55).
+- The release points of `docs/rev6_layout.md` are closed by the release (`docs/release_2026-12-30.md`).
+- The printed revisions are not in order of time: this board says REV 2.0 on the Bottom, Rev 4 to Rev 6 say 2.7 to 2.9, and Rev 1 says
+  ZULU A7 2.0 on Top.
 
 ## How it was applied
 

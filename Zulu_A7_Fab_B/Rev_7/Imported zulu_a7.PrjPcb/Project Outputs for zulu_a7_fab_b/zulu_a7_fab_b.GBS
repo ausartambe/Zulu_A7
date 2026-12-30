@@ -7,7 +7,7 @@ G04 Board_Origin=0|0*
 %MOMM*%
 G71*
 G04*
-G04 #@! TF.SameCoordinates,B0D55707-044A-4821-AE1B-0E5E096E55BB*
+G04 #@! TF.SameCoordinates,5E319175-4E44-488D-9BFB-92DA67FB4C55*
 G04*
 G04*
 G04 #@! TF.FilePolarity,Negative*

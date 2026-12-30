@@ -78,10 +78,10 @@ ROOT = os.path.dirname(HERE)
 FAB_B = os.path.dirname(ROOT)
 
 # ---- names, date, folders ----------------------------------------------------------------------------------------------
-RELEASE_DATE = "2026-12-27"   # of both packages
+RELEASE_DATE = "2026-12-30"   # of both packages
 RELEASE_NAME = "Zulu A7 Fab B Rev 7"
 RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_7"
-BOARD_MARKS = {"Top": "ZULU A7", "Bottom": "REV 3.0"}
+BOARD_MARKS = {"Top": "ZULU A7", "Bottom": "REV 2.0"}
 LAST_RELEASE = "Rev 4 of 2026-12-11 (REV 2.7)"   # Rev 5 and Rev 6 were never released
 
 PROJECT = os.path.join(ROOT, "Imported zulu_a7.PrjPcb")
@@ -105,8 +105,8 @@ ASM_BOTTOM = RELEASE_PREFIX + "_PCBWay_Assembly_Drawing_Bottom.pdf"
 ASM_ENTRIES = (ASM_BOM, ASM_CPL, ASM_NOTES, ASM_TOP, ASM_BOTTOM)   # the assembly ZIP, in this order
 
 # ---- the board ---------------------------------------------------------------------------------------------------------
-BOARD_MD5 = "fee381b0d327c96eb450c58cff0cfc68"      # C165 number corrected 2026-12-27. After a new save paste both from --hash
-BOARD_SHA256 = "FEFC05A208F343093AAFF857A12CD7F5F10A368EB3198D927483234BEF0C1FE8"
+BOARD_MD5 = "09d078eeb815895f5f555b70fc6203a3"      # Bottom label REV 2.0, 2026-12-30. After a new save paste both from --hash
+BOARD_SHA256 = "A3E2DE9FE9709B2EED893E08733D972F1668ED80EE2D93B135136923ACA19CD6"
 OUTLINE = (0.0, 0.0, 68.58, 25.40)   # x0, y0, x1, y1: 2.70 x 1.00 in, a closed rectangle on the .GM plot
 BOARD_WIDTH, BOARD_HEIGHT = OUTLINE[2] - OUTLINE[0], OUTLINE[3] - OUTLINE[1]
 LAYERS = ("Top", "L2-GND", "L3-SIG", "L4-SIG", "L5-VCC3V3", "Bottom")   # as in fab_facts.STACK
@@ -300,7 +300,7 @@ FEEDBACK_PIN = ("U7-4", "VCC1V0", "Bottom", 9.850, 16.875)   # the sense pin of 
 NOTE_REQUIRED = {
     "both": (
         (r"do not start production before we have approved", "the hold: no production before we have approved stack-up, panel and answers"),
-        (r"REV 3\.0", "the board mark REV 3.0"), (r"\bZULU A7\b", "the board mark ZULU A7"),
+        (r"REV 2\.0", "the board mark REV 2.0"), (r"\bZULU A7\b", "the board mark ZULU A7"),
         (r"no V-?(?:cut|score)", "no V-cut anywhere"), (r"\b68\.58 ?x ?25\.40?\b", "the outline 68.58 x 25.40 mm")),
     "fab": (
         (r"3313.{0,60}0\.1015|0\.1015.{0,60}3313", "outer prepreg 3313, 0.1015 mm"),

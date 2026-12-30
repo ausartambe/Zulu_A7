@@ -6,7 +6,7 @@ board file was not touched (md5 e47da770; the six fiducials came later the same 
 ## What a reader will notice
 
 - One house style on all sheets: 11 x 17 in landscape, Arial, black symbols, blue wires and net names, maroon supplies, headings over a thin rule,
-  a title block with name, revision 3.0, date and sheet number. The old pages were portrait, in a small typewriter font.
+  a title block with name, revision (2.0 since 2026-12-30, 3.0 before), date and sheet number. The old pages were portrait, in a small typewriter font.
 - One function per area, power and signals from left to right. Capacitors stand in rows beside the pins they serve.
 - Sheet 1 is a block diagram with all supplies and buses, a table of sheets and a legend. Sheet 2 opens with a table of the supply rails.
 - X2 is drawn as it looks from the top, with X1 and X4 in its gaps. J1 shows both rows of the Pmod.
@@ -15,16 +15,22 @@ board file was not touched (md5 e47da770; the six fiducials came later the same 
 
 | Sheet | File | Title | md5 before | md5 now |
 |---|---|---|---|---|
-| 1 | `zulu_a7_0` | BLOCK DIAGRAM | 9cfe2613 | 66927dd9 |
-| 2 | `zulu_a7_1` | POWER SUPPLIES | ef3c8127 | 4b217e10 |
-| 3 | `zulu_a7_2` | USER I/O | ea41abfc | 150e0fd0 |
-| 4 | `zulu_a7_3` | MEMORY | b417aa5f | 6f811684 |
-| 5 | `zulu_a7_4` | USB, JTAG AND CLOCK | e73a3654 | 3d58fcfb |
-| 6 | `zulu_a7_5` | FPGA SIGNALS AND CONFIGURATION | 53433a6e | 4ad8f607 |
-| 7 | `zulu_a7_6` | FPGA POWER | 04a620f2 | 1bcbfcb3 |
+| 1 | `zulu_a7_0` | BLOCK DIAGRAM | 9cfe2613 | 7dc857fa |
+| 2 | `zulu_a7_1` | POWER SUPPLIES | ef3c8127 | 44351b44 |
+| 3 | `zulu_a7_2` | USER I/O | ea41abfc | e0a9ddf2 |
+| 4 | `zulu_a7_3` | MEMORY | b417aa5f | 17f3bc56 |
+| 5 | `zulu_a7_4` | USB, JTAG AND CLOCK | e73a3654 | 691738f7 |
+| 6 | `zulu_a7_5` | FPGA SIGNALS AND CONFIGURATION | 53433a6e | 7f188946 |
+| 7 | `zulu_a7_6` | FPGA POWER | 04a620f2 | 66227fcf |
 
-Schematic PDF: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b_schematic.pdf`, md5 59f90144, seven pages of 11 x 17 in (before: 904f10b7, Letter). On 2026-12-27
-the part number of C165 was corrected: sheet 2 is e1715ccd now, and the PDF was 07b0ef7f before. The drawing is the same.
+Schematic PDF: `Imported zulu_a7.PrjPcb/zulu_a7_fab_b_schematic.pdf`, md5 fcf5e798, seven pages of 11 x 17 in (before the redraw: 904f10b7, Letter).
+
+Later corrections, one character each; the drawing is the same:
+
+- 2026-12-27: part number of C165 on sheet 2 (`tools/route/c165_mpn/`).
+- 2026-12-30: revision 3.0 became 2.0 in the title block of every sheet, in the PDF and in `symbols.py`, to match the label REV 2.0 on the
+  board (`tools/route/rev_label/title_blocks.py`). The sheets before that: 66927dd9, e1715ccd, 150e0fd0, 6f811684, 3d58fcfb, 4ad8f607, 1bcbfcb3;
+  PDF 59f90144. Netlist and parameters are the same.
 
 ## Changed beside the drawing
 
@@ -58,7 +64,8 @@ Generate content. The PDF title was set afterwards. Close the project without sa
 
 `tools/route/sheet_redraw/`: `sheet0.py` to `sheet6.py` hold the drawing of each sheet, `symbols.py` the symbols, `kit.py` writes the files, `check.py` compares
 the netlist and looks for overlaps, `render.py` makes pictures. `bash build.sh <originals> <work folder>` does all seven; the originals are the sheets of
-commit 6c484b1. Close the project in Altium before copying sheets in.
+commit 6c484b1. The originals hold the old part number of C165: change it to GRM0335C1H331JE01D on sheet 2 afterwards (as
+`tools/route/c165_mpn/` did). Close the project in Altium before copying sheets in.
 
 Undo: `backups/pre-sheet-redraw_2026-12-24/` (not in git) holds the old sheets, the project file and the old PDF; they are also in commit 6c484b1.
 

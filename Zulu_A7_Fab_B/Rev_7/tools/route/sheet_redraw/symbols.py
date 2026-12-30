@@ -227,7 +227,7 @@ def para(s, x0, y0, x1, y1, text, font=TEXT):
 SIZE = 1500, 950                                          # ANSI B, landscape
 MARGIN = 20
 SHEETS = ('BLOCK DIAGRAM', 'POWER SUPPLIES', 'USER I/O', 'MEMORY', 'USB, JTAG AND CLOCK', 'FPGA SIGNALS AND CONFIGURATION', 'FPGA POWER')
-BOARD, REV, DATE, AUTHOR = 'ZULU A7', '3.0', '2026-12-24', 'Christian Tambe'
+BOARD, REV, DATE, AUTHOR = 'ZULU A7', '2.0', '2026-12-24', 'Christian Tambe'
 
 
 def open_sheet(folder, n, keep=()):
