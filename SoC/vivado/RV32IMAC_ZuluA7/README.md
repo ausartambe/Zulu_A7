@@ -99,7 +99,8 @@ output hold time of the SDRAM, and both subtract clock uncertainty. Both
 pictures are simulations, not measurements.
 
 The separate original-HDI experimental projects include the assumption-based
-SDRAM constraints below and retain the instruction cache:
+SDRAM constraints below. Their project settings now enable both the
+instruction cache and the 8 KiB data cache described below:
 
 - `build\linux_sdram_io_fast`: speed grade -2 and the existing fast
   `LINUX.BIN` firmware.
@@ -111,9 +112,34 @@ SDRAM constraints below and retain the instruction cache:
 For a fresh project, `scripts\create_linux_icache_project.tcl` and
 `scripts\build_linux_icache_project.tcl` accept `sdram_fast`, `sdram` or
 `sdram1` as their respective mode. They refuse to overwrite existing project
-directories or bitstreams.
+directories or bitstreams. For these modes, the build script writes a new
+`*_dcache_experimental.bit` and a timestamped `dcache_reports_*` directory
+rather than replacing the earlier exported bitstream and reports. Each
+project selects new `dcache_synth` and `dcache_impl` runs so the old
+`synth_1` and `impl_1` results remain available. The old runs and exported
+bitstreams do not contain the data cache. The new runs in the three projects
+have not yet been started, and no data-cache bitstream has been generated.
 
-Post-route slack in nanoseconds using the exploratory constraints:
+Separate routed validation copies using the projects' sources, parts,
+generics and constraints produced these results with the data cache enabled:
+
+| Project | SDRAM read setup/hold | SDRAM output setup/hold | Overall setup/hold | Slice LUTs |
+| --- | ---: | ---: | ---: | ---: |
+| -2 fast loader | +2.221/+5.828 ns | +5.256/+6.253 ns | +1.830/+0.056 ns | 14,891 (71.59%) |
+| -2 sparse loader | +2.221/+5.828 ns | +5.256/+6.253 ns | +2.029/+0.083 ns | 14,865 (71.47%) |
+| -1 sparse comparison | +1.827/+5.828 ns | +5.245/+6.156 ns | +1.323/+0.074 ns | 14,884 (71.56%) |
+
+All three met their specified constraints, placed 16 read, 16 tri-state and
+38 output registers in I/O logic, and had zero findings in the default DRC.
+The cache data array was inferred as distributed RAM. Reports are in
+`build\dcache_validation_20261230_1117`. These are validation copies, not
+results from the new project runs. The SDRAM delays are assumption-based and
+other I/O delays remain unconstrained; these results are not electrical or
+board timing sign-off.
+
+The following previously reported post-route slack in nanoseconds applies to
+the builds **before** the data cache was added, using the exploratory
+constraints. It does not describe a rebuilt data-cache design:
 
 | Project | SDRAM read setup/hold | SDRAM output setup/hold | Overall setup/hold |
 | --- | ---: | ---: | ---: |
@@ -125,7 +151,8 @@ Each route placed 16 read, 16 tri-state and 38 output registers in I/O logic,
 and its default DRC reported zero checks. Other I/O delays remain unconstrained;
 these figures are not complete board timing sign-off.
 
-Experimental bitstreams and SHA-256:
+Previously built experimental bitstreams and SHA-256; these files do not
+include the new data cache:
 
 - `build\linux_sdram_io_fast\zulu_linux_sdram_io_fast_experimental.bit`:
   `54835B9B0BC48C0869A8E97AF544824D29FB9A12E7F861BC71E29B43A2E2812D`
@@ -144,7 +171,8 @@ diagnosed.
 
 These are not electrical or timing sign-off. The exploratory constraints are
 not validated board timing bounds, and the original board's modeled SDRAM
-undershoot remains unresolved. None of these images has been run on hardware.
+undershoot remains unresolved. The earlier -2 fast- and sparse-loader
+bitstreams have been bench-booted; neither includes the new data cache.
 Until the board's electrical and timing behavior has been validated, the only
 permitted use is this bench test on the original HDI board:
 
@@ -849,13 +877,14 @@ direct-mapped tag counter observed:
 | 615 | 99.990% | 97.516% | 99.546% |
 | 707 | 99.991% | 97.437% | 99.576% |
 
-These are tag hits with 16-byte lines, not implemented caches. The test used
+These locality results are tag hits with 16-byte lines, not measured cache
+behavior. The test used
 bare-metal code and substitute support routines on functional memory: it
 did not boot Linux or model the SDRAM controller, page walks, Linux
 scheduling, cache fills, coherence or `FENCE.I`. The selected NFS samples
 are not representative of the whole boot, and their reuse percentages do
-not predict speedup. They support investigating an instruction-cache
-prototype with correctness and FPGA resource/timing checks before any
+not predict speedup. They support investigating cache prototypes with
+correctness and FPGA resource/timing checks before any
 hardware deployment.
 
 #### Experimental all-window trace image
@@ -989,6 +1018,69 @@ behavior and signal integrity are also not signed off. Apart from the JTAG-only
 comparison described under "Registered SDRAM output experiment", do not treat this
 experimental build as hardware-ready or program the board until those
 requirements are validated.
+
+#### Experimental 8 KiB data cache
+
+`rtl\zulu_dcache.sv` is a direct-mapped data cache, enabled in the three
+SDRAM-I/O projects listed above and disabled by default in other designs.
+Existing bitstreams have not been changed. It holds 8 KiB of data
+in 512 sixteen-byte blocks, with a separate valid bit for each 32-bit word.
+Only the requested word is fetched on a miss. Stores are write-through and
+do not allocate on a miss; successful stores update matching cached bytes.
+Instruction fetches and non-SDRAM addresses bypass the data cache. The
+design places it after the existing instruction cache, whose store
+invalidation and `FENCE.I` behavior are retained.
+
+The unit and integration tests cover conflicts, byte masks, bus errors,
+MMIO bypass, Sv32 page walks and permissions, page-table writes, and
+instruction-cache coherence. A separate real-CPU test exercises partial
+stores, LR/SC, AMO and `FENCE.I` with the corrected SDRAM controller and
+model. The test also exercises the actual SoC and both loader paths using
+small test payloads. These are focused simulations, not a Linux boot or
+proof of general correctness.
+
+With both caches enabled, a separate simulation of the actual all-window
+Linux payload reached the Linux version banner, with 1,726,647 data-cache
+hits and 86,137 misses. It used functional memory and an accelerated UART,
+bypassed SD loading and the SDRAM controller, and did not reach login. On
+this computer it can be repeated with:
+
+```powershell
+& 'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\test_dcache_linux_smoke.ps1'
+```
+
+With the instruction cache enabled in both cases, the selected trace-format
+fixtures yielded the following active cycles:
+
+| Event | Data cache off | Data cache on | Cycle reduction |
+| --- | ---: | ---: | ---: |
+| 625 | 10,041,389 | 6,411,039 | 36.2% |
+| 615 | 5,138,323 | 3,122,898 | 39.2% |
+| 707 | 6,302,379 | 3,950,754 | 37.3% |
+
+Both runs for each event retired the same number of instructions, issued
+the same number of memory writes, and matched the host reference's format
+hash and warning count. The fixtures use the real CPU RTL but a fixed
+25-cycle functional-memory delay and substitute support routines; they do
+not boot Linux or model the SDRAM controller. These selected-workload
+results are not predictions for Linux startup or complete trace processing.
+
+Run the simulations from PowerShell on this computer:
+
+```powershell
+& 'D:\Documents\Electronics\Zulu_A7\SoC\vivado\RV32IMAC_ZuluA7\scripts\test_dcache_prototype.ps1'
+```
+
+The test uses OSS CAD Suite at `C:\oss-cad-suite`, Ubuntu-24.04, the
+existing trace-format kernel and Buildroot cross-toolchain. It generates and
+removes its own temporary files. Add `-Events 707` to run only one trace
+fixture.
+
+The cache data array is intended for distributed RAM. The design assumes the
+current single-master path; DMA and external-master coherence are not
+established. Each new FPGA build still requires resource and timing checks.
+Full Linux testing and SDRAM timing/electrical validation remain necessary
+before hardware use.
 
 #### Experimental sparse SD loader
 

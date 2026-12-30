@@ -8,6 +8,12 @@ module zulu_linux_boot_tb;
 `else
     localparam integer TEST_ICACHE = 0;
 `endif
+`ifdef DCACHE_TEST
+    localparam integer TEST_DCACHE = 1;
+    integer data_hits = 0, data_misses = 0, data_cached_stores = 0;
+`else
+    localparam integer TEST_DCACHE = 0;
+`endif
 `ifdef SPARSE_SD_TEST
     localparam FIRMWARE_FILE = "build/linux_sparse_sd/linux_sparse_firmware.hex";
     localparam integer INITIAL_SPI_HALF_PERIOD = 63;
@@ -167,7 +173,7 @@ module zulu_linux_boot_tb;
     initial begin #5; forever #10 capture_clk = ~capture_clk; end
     zulu_soc #(
         .ENABLE_LINUX(1), .FIRMWARE_HEX(FIRMWARE_FILE),
-        .ENABLE_ICACHE(TEST_ICACHE),
+        .ENABLE_ICACHE(TEST_ICACHE), .ENABLE_DCACHE(TEST_DCACHE),
         .CYCLES_PER_MS(100), .SPI_HALF_PERIOD(INITIAL_SPI_HALF_PERIOD), .CLOCKS_PER_TIME_TICK(50),
         .SDRAM_CLOCK_FREQUENCY_HZ(50_000_000), .SDRAM_POWERUP_DELAY_CYCLES(8),
         .UART_DEFAULT_DIVISOR(16'd1)
@@ -212,6 +218,24 @@ module zulu_linux_boot_tb;
         cache_fences_checked = cache_fences;
     end
 `endif
+`ifdef DCACHE_TEST
+    always @(posedge clk) if (!reset && dut.ic_memory_valid && dut.ic_memory_ready) begin
+        if (!dut.wb_we && !dut.wb_execute) begin
+            if (dut.with_dcache.dcache.cache_hit) data_hits <= data_hits + 1;
+            else data_misses <= data_misses + 1;
+        end else if (dut.wb_we && dut.with_dcache.dcache.same_block &&
+                     dut.with_dcache.dcache.valid[dut.with_dcache.dcache.index]
+                         [dut.with_dcache.dcache.word_index]) begin
+            data_cached_stores <= data_cached_stores + 1;
+        end
+    end
+    task automatic check_data_cache;
+        if (data_hits == 0 || data_misses == 0 || data_cached_stores == 0)
+            $fatal(1, "Missing SoC data-cache activity: hits=%0d misses=%0d stores=%0d",
+                   data_hits, data_misses, data_cached_stores);
+        $display("PASS: SoC data cache hits, misses and cached stores");
+    endtask
+`endif
     initial begin
         repeat (12) @(negedge clk);
         reset = 0;
@@ -255,6 +279,9 @@ module zulu_linux_boot_tb;
                 if (!checked_image || uart_find("Loading LINUXSP.BIN") < 0 ||
                     uart_find("Loading LINUXSP.BIN [####################] 100%") < 0)
                     $fatal(1, "Sparse load, verification, or progress failed");
+`ifdef DCACHE_TEST
+                check_data_cache();
+`endif
                 $display("PASS: fragmented sparse image reconstructed exactly with word writes");
             end
 `endif
@@ -276,6 +303,9 @@ module zulu_linux_boot_tb;
                 $fatal(1, "Cache activity missing: hits=%0d fills=%0d stores=%0d fences=%0d",
                        cache_hits, cache_fills, cache_store_invalidations, cache_fences);
             $display("PASS: SDRAM instruction-cache hits, misses, store invalidation and FENCE.I");
+`endif
+`ifdef DCACHE_TEST
+            check_data_cache();
 `endif
             $display("PASS: fragmented LINUX.BIN loads into SDRAM with UART progress and boot arguments");
         end else begin

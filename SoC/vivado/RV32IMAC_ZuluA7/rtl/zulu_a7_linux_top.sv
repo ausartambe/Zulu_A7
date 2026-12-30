@@ -4,7 +4,8 @@ module zulu_a7_linux_top #(
     parameter FIRMWARE_HEX = "firmware/linux_firmware.hex",
     parameter ENABLE_JA = 1,
     parameter ENABLE_BUTTON_RESET = 1,
-    parameter ENABLE_ICACHE = 0
+    parameter ENABLE_ICACHE = 0,
+    parameter ENABLE_DCACHE = 0
 ) (
     input wire clk_12m, btn,
     output wire led0_r, led0_g, led0_b,
@@ -78,7 +79,7 @@ module zulu_a7_linux_top #(
         .ENABLE_LINUX(1), .FIRMWARE_HEX(FIRMWARE_HEX), .CYCLES_PER_MS(50000),
         .SPI_HALF_PERIOD(63), .CLOCKS_PER_TIME_TICK(50),
         .SDRAM_CLOCK_FREQUENCY_HZ(50_000_000), .UART_DEFAULT_DIVISOR(16'd27),
-        .ENABLE_ICACHE(ENABLE_ICACHE)
+        .ENABLE_ICACHE(ENABLE_ICACHE), .ENABLE_DCACHE(ENABLE_DCACHE)
     ) soc (
         .clk(clk), .capture_clk(capture_clk), .reset(reset), .led_rgb(rgb),
         .spi_sck(sd_clk), .spi_mosi(sd_cmd), .spi_miso(sd_dat0), .spi_cs_n(sd_dat3),

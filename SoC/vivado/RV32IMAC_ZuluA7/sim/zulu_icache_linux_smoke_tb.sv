@@ -7,6 +7,12 @@ module zulu_icache_linux_smoke_tb;
     logic [31:0] fast_data = 0;
     logic [103:0] uart_history = 0;
     logic [63:0] hits = 0, misses = 0, page_walks = 0, fences = 0;
+`ifdef DCACHE_TEST
+    localparam integer TEST_DCACHE = 1;
+    logic [63:0] data_hits = 0, data_misses = 0;
+`else
+    localparam integer TEST_DCACHE = 0;
+`endif
     reg [2047:0] firmware_path;
     integer fd, count, offset;
 
@@ -20,7 +26,7 @@ module zulu_icache_linux_smoke_tb;
     end
 
     zulu_soc #(
-        .ENABLE_LINUX(1), .ENABLE_ICACHE(1),
+        .ENABLE_LINUX(1), .ENABLE_ICACHE(1), .ENABLE_DCACHE(TEST_DCACHE),
         .FIRMWARE_HEX("firmware/linux_fast_firmware.hex"),
         .CYCLES_PER_MS(50000), .CLOCKS_PER_TIME_TICK(50),
         .SDRAM_CLOCK_FREQUENCY_HZ(50_000_000), .SDRAM_POWERUP_DELAY_CYCLES(8),
@@ -49,6 +55,12 @@ module zulu_icache_linux_smoke_tb;
             fast_ack <= 1;
         end
         if (!reset) begin
+`ifdef DCACHE_TEST
+            if (dut.ic_memory_valid && dut.ic_memory_ready && !dut.wb_we && !dut.wb_execute) begin
+                if (dut.with_dcache.dcache.cache_hit) data_hits <= data_hits + 1;
+                else data_misses <= data_misses + 1;
+            end
+`endif
             if (dut.with_icache.icache.cache_hit && dut.sdram_ack)
                 hits <= hits + 1;
             if (dut.sdram_memory_valid && fast_ack && dut.wb_execute)
@@ -69,6 +81,11 @@ module zulu_icache_linux_smoke_tb;
                     if (hits == 0 || misses == 0 || page_walks == 0)
                         $fatal(1, "Incomplete Linux cache test: hits=%0d misses=%0d walks=%0d",
                                hits, misses, page_walks);
+`ifdef DCACHE_TEST
+                    if (data_hits == 0 || data_misses == 0)
+                        $fatal(1, "Missing Linux data-cache activity");
+                    $display("\nDCACHE_SMOKE hits=%0d misses=%0d", data_hits, data_misses);
+`endif
                     $display("\nCACHE_SMOKE hits=%0d misses=%0d page_walks=%0d fences=%0d",
                              hits, misses, page_walks, fences);
                     $display("PASS: cache-enabled OpenSBI and Linux reached the version banner");

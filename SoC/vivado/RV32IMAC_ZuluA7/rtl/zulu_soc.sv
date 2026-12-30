@@ -10,7 +10,8 @@ module zulu_soc #(
     parameter integer SDRAM_CLOCK_FREQUENCY_HZ = 100_000_000,
     parameter integer SDRAM_POWERUP_DELAY_CYCLES = SDRAM_CLOCK_FREQUENCY_HZ / 5_000,
     parameter logic [15:0] UART_DEFAULT_DIVISOR = 16'd54,
-    parameter integer ENABLE_ICACHE = 0
+    parameter integer ENABLE_ICACHE = 0,
+    parameter integer ENABLE_DCACHE = 0
 ) (
     input  wire clk,
     input  wire capture_clk,
@@ -62,6 +63,8 @@ module zulu_soc #(
     wire clint_ack, clint_err, plic_ack, plic_err, uart_linux_ack, uart_linux_err;
     wire sdram_ack, sdram_err, software_irq, timer_irq, machine_irq, supervisor_irq;
     wire [31:0] clint_data, plic_data, uart_linux_data, sdram_data;
+    wire ic_memory_valid, ic_memory_ready, ic_memory_error;
+    wire [31:0] ic_memory_data;
     wire sdram_memory_valid, sdram_memory_ack, sdram_memory_err;
     wire [31:0] sdram_memory_data;
     wire [63:0] time_value;
@@ -167,19 +170,40 @@ module zulu_soc #(
             .cpu_execute(wb_execute), .cpu_address(wb_adr),
             .cpu_write_data(wb_dat_w), .cpu_write_strobe(wb_sel),
             .cpu_ready(cache_ready), .cpu_error(cache_error), .cpu_read_data(sdram_data),
+            .memory_valid(ic_memory_valid), .memory_write(), .memory_address(),
+            .memory_write_data(), .memory_write_strobe(),
+            .memory_ready(ic_memory_ready),
+            .memory_error(ic_memory_error), .memory_read_data(ic_memory_data),
+            .cache_hit()
+        );
+        assign sdram_ack = cache_ready && !cache_error;
+        assign sdram_err = cache_ready && cache_error;
+    end else begin : without_icache
+        assign ic_memory_valid = bus_active && sdram_selected;
+        assign sdram_ack = ic_memory_ready && !ic_memory_error;
+        assign sdram_err = ic_memory_ready && ic_memory_error;
+        assign sdram_data = ic_memory_data;
+    end endgenerate
+
+    generate if (ENABLE_LINUX != 0 && ENABLE_DCACHE != 0) begin : with_dcache
+        zulu_dcache dcache (
+            .clk(clk), .reset(reset), .enable(1'b1),
+            .cpu_valid(ic_memory_valid), .cpu_write(wb_we),
+            .cpu_execute(wb_execute), .cpu_address(wb_adr),
+            .cpu_write_data(wb_dat_w), .cpu_write_strobe(wb_sel),
+            .cpu_ready(ic_memory_ready), .cpu_error(ic_memory_error),
+            .cpu_read_data(ic_memory_data),
             .memory_valid(sdram_memory_valid), .memory_write(), .memory_address(),
             .memory_write_data(), .memory_write_strobe(),
             .memory_ready(sdram_memory_ack || sdram_memory_err),
             .memory_error(sdram_memory_err), .memory_read_data(sdram_memory_data),
             .cache_hit()
         );
-        assign sdram_ack = cache_ready && !cache_error;
-        assign sdram_err = cache_ready && cache_error;
-    end else begin : without_icache
-        assign sdram_memory_valid = bus_active && sdram_selected;
-        assign sdram_ack = sdram_memory_ack;
-        assign sdram_err = sdram_memory_err;
-        assign sdram_data = sdram_memory_data;
+    end else begin : without_dcache
+        assign sdram_memory_valid = ic_memory_valid;
+        assign ic_memory_ready = sdram_memory_ack || sdram_memory_err;
+        assign ic_memory_error = sdram_memory_err;
+        assign ic_memory_data = sdram_memory_data;
     end endgenerate
 
     generate if (ENABLE_LINUX) begin : linux_platform

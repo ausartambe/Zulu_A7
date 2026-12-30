@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1110" viewBox="0 0 1200 1110" role="img" aria-labelledby="title description">
   <title id="title">RV32IMAC Processor System</title>
-  <desc id="description">Zulu A7 Linux system. A multi-cycle RV32IMAC core with an Sv32 MMU is the only master on a 32-bit Wishbone bus. The bus connects a PLIC, a CLINT, a 16550-style UART, a microSD SPI controller, GPIO, a millisecond timer, the boot ROM, 64 KiB of block RAM, and a 64 MiB SDRAM through an optional 4 KiB instruction cache. The UART interrupts the core through the PLIC; the CLINT supplies machine timer and software interrupts. An MMCM makes the 50 MHz system clock and a 90 degree capture clock from the 12 MHz board clock.</desc>
+  <desc id="description">Zulu A7 Linux SDRAM-I/O projects. A multi-cycle RV32IMAC core with an Sv32 MMU is the only master on a 32-bit Wishbone bus. The bus connects a PLIC, a CLINT, a 16550-style UART, a microSD SPI controller, GPIO, a millisecond timer, the boot ROM and 64 KiB of block RAM. The SDRAM path passes through a 4 KiB instruction cache, an 8 KiB data cache and a controller to 64 MiB of SDRAM. Both caches are enabled in the three SDRAM-I/O project configurations. The instruction cache serves SDRAM instruction fetches; the write-through data cache serves SDRAM data and page-table accesses. Non-SDRAM accesses bypass both caches. The UART interrupts the core through the PLIC; the CLINT supplies machine timer and software interrupts. An MMCM makes the 50 MHz system clock and a 90 degree capture clock from the 12 MHz board clock.</desc>
   <style>
     .title { font: 700 30px Arial, sans-serif; fill: #17202a; }
     .subtitle { font: 16px Arial, sans-serif; fill: #65717e; }
@@ -26,9 +26,9 @@
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#7d8385"/></marker>
     <marker id="irqarrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8276d7"/></marker>
   </defs>
-  <rect width="1200" height="1050" fill="#ffffff"/>
+  <rect width="1200" height="1110" fill="#ffffff"/>
   <text x="40" y="56" class="title">RV32IMAC Processor System</text>
-  <text x="40" y="84" class="subtitle">Zulu A7 (XC7A35T) soft processor, Linux build</text>
+  <text x="40" y="84" class="subtitle">Zulu A7 (XC7A35T), cache-enabled Linux SDRAM-I/O projects</text>
 
   <!-- FPGA and SoC boundaries -->
   <rect x="25" y="110" width="1150" height="710" rx="16" class="top-boundary"/>
@@ -78,9 +78,11 @@
   <rect x="545" y="560" width="120" height="90" rx="8" class="peripheral"/><text x="605" y="588" class="head mid">Timer</text><text x="605" y="612" class="label mid">ms counter</text><text x="605" y="635" class="minor mid">0xF0000020</text>
   <rect x="700" y="560" width="120" height="90" rx="8" class="implemented"/><text x="760" y="588" class="head mid">Boot ROM</text><text x="760" y="612" class="label mid">16 KiB</text><text x="760" y="635" class="minor mid">0x00000000</text>
   <rect x="855" y="560" width="120" height="90" rx="8" class="implemented"/><text x="915" y="588" class="head mid">Block RAM</text><text x="915" y="612" class="label mid">64 KiB</text><text x="915" y="635" class="minor mid">0x00004000</text>
-  <rect x="1010" y="560" width="120" height="90" rx="8" class="optional"/><text x="1070" y="588" class="head mid">I-cache</text><text x="1070" y="612" class="label mid">4 KiB</text><text x="1070" y="635" class="minor mid">optional</text>
-  <path d="M1070 650 L1070 695" class="flow"/>
-  <rect x="1010" y="695" width="120" height="90" rx="8" class="peripheral"/><text x="1070" y="723" class="head mid">SDRAM</text><text x="1070" y="747" class="label mid">controller</text><text x="1070" y="770" class="minor mid">0x80000000</text>
+  <rect x="1010" y="560" width="120" height="64" rx="8" class="optional"/><text x="1070" y="580" class="head mid">I-cache</text><text x="1070" y="599" class="label mid">4 KiB</text><text x="1070" y="617" class="minor mid">instructions</text>
+  <path d="M1070 624 L1070 640" class="flow"/>
+  <rect x="1010" y="640" width="120" height="64" rx="8" class="optional"/><text x="1070" y="660" class="head mid">D-cache</text><text x="1070" y="679" class="label mid">8 KiB</text><text x="1070" y="697" class="minor mid">SDRAM data</text>
+  <path d="M1070 704 L1070 720" class="flow"/>
+  <rect x="1010" y="720" width="120" height="65" rx="8" class="peripheral"/><text x="1070" y="740" class="head mid">SDRAM</text><text x="1070" y="759" class="label mid">controller</text><text x="1070" y="777" class="minor mid">0x80000000</text>
 
   <!-- UART interrupt to PLIC -->
   <path d="M80 605 L60 605 L60 345 L80 345" class="irq"/>
@@ -89,7 +91,7 @@
   <!-- Board devices, outside the FPGA -->
   <path d="M140 650 L140 850" class="both"/><path d="M295 650 L295 850" class="both"/><path d="M450 650 L450 850" class="both"/><path d="M1070 785 L1070 850" class="both"/>
   <rect x="75" y="850" width="130" height="100" rx="8" class="external"/><text x="140" y="880" class="head mid">FT2232H</text><text x="140" y="906" class="label mid">USB serial</text><text x="140" y="930" class="minor mid">115200 baud</text>
-  <rect x="230" y="850" width="130" height="100" rx="8" class="external"/><text x="295" y="880" class="head mid">microSD X3</text><text x="295" y="906" class="label mid">LINUX.BIN</text><text x="295" y="930" class="minor mid">or BOOT.BIN</text>
+  <rect x="230" y="850" width="130" height="100" rx="8" class="external"/><text x="295" y="880" class="head mid">microSD X3</text><text x="295" y="906" class="label mid">Boot images</text><text x="295" y="930" class="minor mid">FAT32</text>
   <rect x="385" y="850" width="130" height="100" rx="8" class="external"/><text x="450" y="880" class="head mid">Board I/O</text><text x="450" y="906" class="label mid">LD0, CHAN</text><text x="450" y="930" class="minor mid">JA7-JA10 *</text>
   <rect x="1005" y="850" width="130" height="100" rx="8" class="external"/><text x="1070" y="880" class="head mid">SDRAM</text><text x="1070" y="906" class="label mid">64 MiB, x16</text><text x="1070" y="930" class="minor mid">AS4C32M16SB</text>
 
@@ -98,6 +100,9 @@
   <path d="M560 896 L600 896" class="irq"/><text x="612" y="901" class="minor">Interrupt</text>
   <rect x="780" y="858" width="20" height="20" class="implemented"/><text x="812" y="873" class="minor">Memory</text>
   <rect x="780" y="886" width="20" height="20" class="optional"/><text x="812" y="901" class="minor">Optional block</text>
-  <text x="40" y="985" class="minor">I-cache: SDRAM instruction fetches only; data and page-table walks bypass it. Enabled only in the experimental I-cache builds.</text>
-  <text x="40" y="1007" class="minor">* JA7-JA10 on the original board only; the Rev 4 build has no JA header. The core's debug port is not connected.</text>
+  <text x="40" y="985" class="minor">I-cache: SDRAM instruction fetches; matching stores invalidate a line, and FENCE.I invalidates the entire cache.</text>
+  <text x="40" y="1007" class="minor">D-cache: SDRAM data, including page walks; write-through and no-write-allocate. Instruction fetches bypass it.</text>
+  <text x="40" y="1029" class="minor">MMIO and non-SDRAM memory bypass both caches. The caches are optional in the shared design.</text>
+  <text x="40" y="1051" class="minor">Both caches are enabled in linux_sdram_io, linux_sdram_io_fast and linux_sdram_io_grade1; old bitstreams lack D-cache.</text>
+  <text x="40" y="1073" class="minor">* JA7-JA10 on the original board only; the Rev 4 build has no JA header. The core's debug port is not connected.</text>
 </svg>

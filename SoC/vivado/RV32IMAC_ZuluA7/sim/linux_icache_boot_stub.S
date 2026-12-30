@@ -8,6 +8,12 @@ _start:
     lw t1, 0(t0)
     li t2, 0x1234abcd
     bne t1, t2, fail
+    lw t1, 0(t0)
+    bne t1, t2, fail
+    li t2, 0x76543210
+    sw t2, 0(t0)
+    lw t1, 0(t0)
+    bne t1, t2, fail
 
     li s0, 0x80000100
     jalr ra, 0(s0)

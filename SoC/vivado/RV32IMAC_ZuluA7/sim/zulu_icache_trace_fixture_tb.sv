@@ -7,6 +7,10 @@ module zulu_icache_trace_fixture_tb;
     logic [7:0] memory [0:4194303];
     logic [63:0] active_cycles = 0, fetch_hits = 0, fetch_misses = 0;
     logic [63:0] memory_reads = 0, memory_writes = 0, instret_start = 0, retired = 0;
+`ifdef DCACHE_TEST
+    logic data_cache_enabled;
+    logic [63:0] data_hits = 0, data_misses = 0;
+`endif
     wire [2:0] led;
     wire cpu_valid = dut.bus_active && dut.sdram_selected;
     wire cpu_execute = dut.cpu.core.mmu.state == 3'd1 && dut.cpu.core.mmu.saved_execute;
@@ -16,6 +20,9 @@ module zulu_icache_trace_fixture_tb;
     wire cpu_ready, cpu_error, memory_valid, memory_write, cache_hit;
     wire [31:0] cpu_read_data, memory_address, memory_write_data;
     wire [3:0] memory_write_strobe;
+    wire ic_memory_valid, ic_memory_write, ic_memory_ready, ic_memory_error;
+    wire [31:0] ic_memory_address, ic_memory_write_data, ic_memory_read_data;
+    wire [3:0] ic_memory_write_strobe;
     wire memory_ready = memory_waiting && memory_delay == 0;
     wire [31:0] offset = {10'd0, memory_address[21:2], 2'b00};
     wire [31:0] memory_read_data = {memory[offset + 3], memory[offset + 2],
@@ -49,12 +56,36 @@ module zulu_icache_trace_fixture_tb;
         .cpu_valid(cpu_valid), .cpu_write(dut.wb_we), .cpu_execute(cpu_execute),
         .cpu_address(dut.wb_adr), .cpu_write_data(dut.wb_dat_w),
         .cpu_write_strobe(dut.wb_sel), .cpu_ready(cpu_ready), .cpu_error(cpu_error),
-        .cpu_read_data(cpu_read_data), .memory_valid(memory_valid),
-        .memory_write(memory_write), .memory_address(memory_address),
-        .memory_write_data(memory_write_data), .memory_write_strobe(memory_write_strobe),
-        .memory_ready(memory_ready), .memory_error(1'b0),
-        .memory_read_data(memory_read_data), .cache_hit(cache_hit)
+        .cpu_read_data(cpu_read_data), .memory_valid(ic_memory_valid),
+        .memory_write(ic_memory_write), .memory_address(ic_memory_address),
+        .memory_write_data(ic_memory_write_data), .memory_write_strobe(ic_memory_write_strobe),
+        .memory_ready(ic_memory_ready), .memory_error(ic_memory_error),
+        .memory_read_data(ic_memory_read_data), .cache_hit(cache_hit)
     );
+
+`ifdef DCACHE_TEST
+    wire data_cache_hit;
+    zulu_dcache dcache (
+        .clk(clk), .reset(reset), .enable(data_cache_enabled),
+        .cpu_valid(ic_memory_valid), .cpu_write(ic_memory_write), .cpu_execute(cpu_execute),
+        .cpu_address(ic_memory_address), .cpu_write_data(ic_memory_write_data),
+        .cpu_write_strobe(ic_memory_write_strobe), .cpu_ready(ic_memory_ready),
+        .cpu_error(ic_memory_error), .cpu_read_data(ic_memory_read_data),
+        .memory_valid(memory_valid), .memory_write(memory_write), .memory_address(memory_address),
+        .memory_write_data(memory_write_data), .memory_write_strobe(memory_write_strobe),
+        .memory_ready(memory_ready), .memory_error(1'b0), .memory_read_data(memory_read_data),
+        .cache_hit(data_cache_hit)
+    );
+`else
+    assign memory_valid = ic_memory_valid;
+    assign memory_write = ic_memory_write;
+    assign memory_address = ic_memory_address;
+    assign memory_write_data = ic_memory_write_data;
+    assign memory_write_strobe = ic_memory_write_strobe;
+    assign ic_memory_ready = memory_ready;
+    assign ic_memory_error = 1'b0;
+    assign ic_memory_read_data = memory_read_data;
+`endif
 
     always @(posedge clk) begin
         if (reset) begin
@@ -91,6 +122,12 @@ module zulu_icache_trace_fixture_tb;
                     if (cache_hit) fetch_hits <= fetch_hits + 1;
                     else fetch_misses <= fetch_misses + 1;
                 end
+`ifdef DCACHE_TEST
+                if (ic_memory_valid && ic_memory_ready && !ic_memory_write && !cpu_execute) begin
+                    if (data_cache_hit) data_hits <= data_hits + 1;
+                    else data_misses <= data_misses + 1;
+                end
+`endif
                 if (memory_valid && memory_ready) begin
                     if (memory_write) memory_writes <= memory_writes + 1;
                     else memory_reads <= memory_reads + 1;
@@ -107,6 +144,13 @@ module zulu_icache_trace_fixture_tb;
                          cache_enabled, active_cycles, retired);
                 $display("ICACHE_TRACE fetch_hits=%0d fetch_misses=%0d memory_reads=%0d memory_writes=%0d",
                          fetch_hits, fetch_misses, memory_reads, memory_writes);
+`ifdef DCACHE_TEST
+                if ((data_cache_enabled && data_hits == 0) ||
+                    (!data_cache_enabled && data_hits != 0) || data_misses == 0)
+                    $fatal(1, "Incomplete data-cache sample");
+                $display("DCACHE_TRACE enabled=%b data_hits=%0d data_misses=%0d",
+                         data_cache_enabled, data_hits, data_misses);
+`endif
                 $display("PASS: sample trace format hash and warnings match the host reference");
                 $finish;
             end
@@ -115,6 +159,9 @@ module zulu_icache_trace_fixture_tb;
 
     initial begin
         cache_enabled = !$test$plusargs("disable_cache");
+`ifdef DCACHE_TEST
+        data_cache_enabled = $test$plusargs("dcache");
+`endif
         if (!$value$plusargs("fixture=%s", firmware_path))
             $fatal(1, "Missing +fixture");
         for (integer i = 0; i < 4194304; i++)
