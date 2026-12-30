@@ -1,0 +1,232 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// (c) William Fonkou Tambe
+
+// WishBone Peripheral Interconnect instantiation.
+
+// -1 account for the msb oring ignored bits.
+localparam WBPI_MSBSZIGN = (WBPI_WORDBITSZ-clog2(WBPI_ADDRLIMIT)-1);
+
+wire                                         m_wbpi_stb_w  [WBPI_MDEVCOUNT];
+wire                                         m_wbpi_lock_w [WBPI_MDEVCOUNT];
+wire                                         m_wbpi_we_w   [WBPI_MDEVCOUNT];
+wire [(WBPI_ADDRBITSZ-WBPI_MSBSZIGN) -1 : 0] m_wbpi_addr_w [WBPI_MDEVCOUNT];
+wire [(WBPI_WORDBITSZ/8) -1 : 0]             m_wbpi_sel_w  [WBPI_MDEVCOUNT];
+wire [WBPI_WORDBITSZ -1 : 0]                 m_wbpi_dati_w [WBPI_MDEVCOUNT];
+wire                                         m_wbpi_bsy_w  [WBPI_MDEVCOUNT];
+wire                                         m_wbpi_ack_w  [WBPI_MDEVCOUNT];
+wire [WBPI_WORDBITSZ -1 : 0]                 m_wbpi_dato_w [WBPI_MDEVCOUNT];
+
+wire                                         s_wbpi_stb_w  [WBPI_SDEVCOUNT];
+wire                                         s_wbpi_lock_w [WBPI_SDEVCOUNT];
+wire                                         s_wbpi_we_w   [WBPI_SDEVCOUNT];
+wire [(WBPI_ADDRBITSZ-WBPI_MSBSZIGN) -1 : 0] s_wbpi_addr_w [WBPI_SDEVCOUNT];
+wire [(WBPI_WORDBITSZ/8) -1 : 0]             s_wbpi_sel_w  [WBPI_SDEVCOUNT];
+wire [WBPI_WORDBITSZ -1 : 0]                 s_wbpi_dato_w [WBPI_SDEVCOUNT];
+wire                                         s_wbpi_bsy_w  [WBPI_SDEVCOUNT];
+wire                                         s_wbpi_ack_w  [WBPI_SDEVCOUNT];
+wire [WBPI_WORDBITSZ -1 : 0]                 s_wbpi_dati_w [WBPI_SDEVCOUNT];
+
+wire [(1 * WBPI_MDEVCOUNT) -1 : 0]                              _m_wbpi_stb_w;
+wire [(1 * WBPI_MDEVCOUNT) -1 : 0]                              _m_wbpi_lock_w;
+wire [(1 * WBPI_MDEVCOUNT) -1 : 0]                              _m_wbpi_we_w;
+wire [((WBPI_ADDRBITSZ-WBPI_MSBSZIGN) * WBPI_MDEVCOUNT) -1 : 0] _m_wbpi_addr_w;
+wire [((WBPI_WORDBITSZ/8) * WBPI_MDEVCOUNT) -1 : 0]             _m_wbpi_sel_w;
+wire [(WBPI_WORDBITSZ * WBPI_MDEVCOUNT) -1 : 0]                 _m_wbpi_dati_w;
+wire [(1 * WBPI_MDEVCOUNT) -1 : 0]                              m_wbpi_bsy_w_;
+wire [(1 * WBPI_MDEVCOUNT) -1 : 0]                              m_wbpi_ack_w_;
+wire [(WBPI_WORDBITSZ * WBPI_MDEVCOUNT) -1 : 0]                 m_wbpi_dato_w_;
+
+genvar gen_m_wbpi_idx;
+generate for (
+	gen_m_wbpi_idx = 0;
+	gen_m_wbpi_idx < WBPI_MDEVCOUNT;
+	gen_m_wbpi_idx = gen_m_wbpi_idx + 1) begin :gen_m_wbpi
+
+assign _m_wbpi_stb_w[gen_m_wbpi_idx] = m_wbpi_stb_w[gen_m_wbpi_idx];
+assign _m_wbpi_lock_w[gen_m_wbpi_idx] = m_wbpi_lock_w[gen_m_wbpi_idx];
+assign _m_wbpi_we_w[gen_m_wbpi_idx] = m_wbpi_we_w[gen_m_wbpi_idx];
+assign _m_wbpi_addr_w[(gen_m_wbpi_idx * (WBPI_ADDRBITSZ-WBPI_MSBSZIGN)) +: (WBPI_ADDRBITSZ-WBPI_MSBSZIGN)] = m_wbpi_addr_w[gen_m_wbpi_idx];
+assign _m_wbpi_sel_w[(gen_m_wbpi_idx * (WBPI_WORDBITSZ/8)) +: (WBPI_WORDBITSZ/8)] = m_wbpi_sel_w[gen_m_wbpi_idx];
+assign _m_wbpi_dati_w[(gen_m_wbpi_idx * WBPI_WORDBITSZ) +: WBPI_WORDBITSZ] = m_wbpi_dati_w[gen_m_wbpi_idx];
+assign m_wbpi_bsy_w[gen_m_wbpi_idx] = m_wbpi_bsy_w_[gen_m_wbpi_idx];
+assign m_wbpi_ack_w[gen_m_wbpi_idx] = m_wbpi_ack_w_[gen_m_wbpi_idx];
+assign m_wbpi_dato_w[gen_m_wbpi_idx] = m_wbpi_dato_w_[(gen_m_wbpi_idx * WBPI_WORDBITSZ) +: WBPI_WORDBITSZ];
+
+end endgenerate
+
+wire                                         __m_wbpi_stb_w;
+wire                                         __m_wbpi_lock_w;
+wire                                         __m_wbpi_we_w;
+wire [(WBPI_ADDRBITSZ-WBPI_MSBSZIGN) -1 : 0] __m_wbpi_addr_w;
+wire [(WBPI_WORDBITSZ/8) -1 : 0]             __m_wbpi_sel_w;
+wire [WBPI_WORDBITSZ -1 : 0]                 __m_wbpi_dati_w;
+wire                                         m_wbpi_bsy_w__;
+wire                                         m_wbpi_ack_w__;
+wire [WBPI_WORDBITSZ -1 : 0]                 m_wbpi_dato_w__;
+
+generate if (WBPI_MDEVCOUNT > 1) begin: gen_m_wbpi_arbiter
+
+wb_arbiter #(
+	 .WORDBITSZ     (WBPI_WORDBITSZ)
+	,.ADDRLIMIT     (WBPI_ADDRLIMIT)
+	,.MDEVCOUNT     (WBPI_MDEVCOUNT)
+	,.MAXPENDINGACK (WBPI_MAXPENDINGACK)
+) wb_arbiter (
+
+	 .rst_i (wbpi_rst_w)
+
+	,.clk_i (wbpi_clk_w)
+
+	,.m_wb_stb_i  (_m_wbpi_stb_w)
+	,.m_wb_lock_i (_m_wbpi_lock_w)
+	,.m_wb_we_i   (_m_wbpi_we_w)
+	,.m_wb_addr_i (_m_wbpi_addr_w)
+	,.m_wb_sel_i  (_m_wbpi_sel_w)
+	,.m_wb_dat_i  (_m_wbpi_dati_w)
+	,.m_wb_bsy_o  (m_wbpi_bsy_w_)
+	,.m_wb_ack_o  (m_wbpi_ack_w_)
+	,.m_wb_dat_o  (m_wbpi_dato_w_)
+
+	,.s_wb_stb_o  (__m_wbpi_stb_w)
+	,.s_wb_lock_o (__m_wbpi_lock_w)
+	,.s_wb_we_o   (__m_wbpi_we_w)
+	,.s_wb_addr_o (__m_wbpi_addr_w)
+	,.s_wb_sel_o  (__m_wbpi_sel_w)
+	,.s_wb_dat_o  (__m_wbpi_dati_w)
+	,.s_wb_bsy_i  (m_wbpi_bsy_w__)
+	,.s_wb_ack_i  (m_wbpi_ack_w__)
+	,.s_wb_dat_i  (m_wbpi_dato_w__)
+);
+
+end else begin
+
+assign __m_wbpi_stb_w = _m_wbpi_stb_w;
+assign __m_wbpi_lock_w = _m_wbpi_lock_w;
+assign __m_wbpi_we_w = _m_wbpi_we_w;
+assign __m_wbpi_addr_w = _m_wbpi_addr_w;
+assign __m_wbpi_sel_w = _m_wbpi_sel_w;
+assign __m_wbpi_dati_w = _m_wbpi_dati_w;
+assign m_wbpi_bsy_w_ = m_wbpi_bsy_w__;
+assign m_wbpi_ack_w_ = m_wbpi_ack_w__;
+assign m_wbpi_dato_w_ = m_wbpi_dato_w__;
+
+end endgenerate
+
+wire [(1 * WBPI_SDEVCOUNT) -1 : 0]                              s_wbpi_stb_w__;
+wire [(1 * WBPI_SDEVCOUNT) -1 : 0]                              s_wbpi_lock_w__;
+wire [(1 * WBPI_SDEVCOUNT) -1 : 0]                              s_wbpi_we_w__;
+wire [((WBPI_ADDRBITSZ-WBPI_MSBSZIGN) * WBPI_SDEVCOUNT) -1 : 0] s_wbpi_addr_w__;
+wire [((WBPI_WORDBITSZ/8) * WBPI_SDEVCOUNT) -1 : 0]             s_wbpi_sel_w__;
+wire [(WBPI_WORDBITSZ * WBPI_SDEVCOUNT) -1 : 0]                 s_wbpi_dato_w__;
+wire [(1 * WBPI_SDEVCOUNT) -1 : 0]                              __s_wbpi_bsy_w;
+wire [(1 * WBPI_SDEVCOUNT) -1 : 0]                              __s_wbpi_ack_w;
+wire [(WBPI_WORDBITSZ * WBPI_SDEVCOUNT) -1 : 0]                 __s_wbpi_dati_w;
+
+wb_mux #(
+	 .WORDBITSZ     (WBPI_WORDBITSZ)
+	,.ADDRLIMIT     (WBPI_ADDRLIMIT)
+	,.MAXPENDINGACK (WBPI_MAXPENDINGACK)
+	,.SDEVCOUNT     (WBPI_SDEVCOUNT)
+	,.SDEVS         (WBPI_SDEVS)
+) wb_mux (
+
+	 .rst_i (wbpi_rst_w)
+
+	,.clk_i (wbpi_clk_w)
+
+	,.m_wb_stb_i  (__m_wbpi_stb_w)
+	,.m_wb_lock_i (__m_wbpi_lock_w)
+	,.m_wb_we_i   (__m_wbpi_we_w)
+	,.m_wb_addr_i (__m_wbpi_addr_w)
+	,.m_wb_sel_i  (__m_wbpi_sel_w)
+	,.m_wb_dat_i  (__m_wbpi_dati_w)
+	,.m_wb_bsy_o  (m_wbpi_bsy_w__)
+	,.m_wb_ack_o  (m_wbpi_ack_w__)
+	,.m_wb_dat_o  (m_wbpi_dato_w__)
+
+	,.s_wb_stb_o   (s_wbpi_stb_w__)
+	,.s_wb_lock_o  (s_wbpi_lock_w__)
+	,.s_wb_we_o    (s_wbpi_we_w__)
+	,.s_wb_addr_o  (s_wbpi_addr_w__)
+	,.s_wb_sel_o   (s_wbpi_sel_w__)
+	,.s_wb_dat_o   (s_wbpi_dato_w__)
+	,.s_wb_bsy_i   (__s_wbpi_bsy_w)
+	,.s_wb_ack_i   (__s_wbpi_ack_w)
+	,.s_wb_dat_i   (__s_wbpi_dati_w)
+);
+
+wire                                         s_wbpi_stb_w_  [WBPI_SDEVCOUNT];
+wire                                         s_wbpi_lock_w_ [WBPI_SDEVCOUNT];
+wire                                         s_wbpi_we_w_   [WBPI_SDEVCOUNT];
+wire [(WBPI_ADDRBITSZ-WBPI_MSBSZIGN) -1 : 0] s_wbpi_addr_w_ [WBPI_SDEVCOUNT];
+wire [(WBPI_WORDBITSZ/8) -1 : 0]             s_wbpi_sel_w_  [WBPI_SDEVCOUNT];
+wire [WBPI_WORDBITSZ -1 : 0]                 s_wbpi_dato_w_ [WBPI_SDEVCOUNT];
+wire                                         _s_wbpi_bsy_w  [WBPI_SDEVCOUNT];
+wire                                         _s_wbpi_ack_w  [WBPI_SDEVCOUNT];
+wire [WBPI_WORDBITSZ -1 : 0]                 _s_wbpi_dati_w [WBPI_SDEVCOUNT];
+
+genvar gen_s_wbpi_idx;
+generate for (
+	gen_s_wbpi_idx = 0;
+	gen_s_wbpi_idx < WBPI_SDEVCOUNT;
+	gen_s_wbpi_idx = gen_s_wbpi_idx + 1) begin :gen_s_wbpi
+
+assign s_wbpi_stb_w_[gen_s_wbpi_idx] = s_wbpi_stb_w__[gen_s_wbpi_idx];
+assign s_wbpi_lock_w_[gen_s_wbpi_idx] = s_wbpi_lock_w__[gen_s_wbpi_idx];
+assign s_wbpi_we_w_[gen_s_wbpi_idx] = s_wbpi_we_w__[gen_s_wbpi_idx];
+assign s_wbpi_addr_w_[gen_s_wbpi_idx] = s_wbpi_addr_w__[(gen_s_wbpi_idx * (WBPI_ADDRBITSZ-WBPI_MSBSZIGN)) +: (WBPI_ADDRBITSZ-WBPI_MSBSZIGN)];
+assign s_wbpi_sel_w_[gen_s_wbpi_idx] = s_wbpi_sel_w__[(gen_s_wbpi_idx * (WBPI_WORDBITSZ/8)) +: (WBPI_WORDBITSZ/8)];
+assign s_wbpi_dato_w_[gen_s_wbpi_idx] = s_wbpi_dato_w__[(gen_s_wbpi_idx * WBPI_WORDBITSZ) +: WBPI_WORDBITSZ];
+assign __s_wbpi_bsy_w[gen_s_wbpi_idx] = _s_wbpi_bsy_w[gen_s_wbpi_idx];
+assign __s_wbpi_ack_w[gen_s_wbpi_idx] = _s_wbpi_ack_w[gen_s_wbpi_idx];
+assign __s_wbpi_dati_w[(gen_s_wbpi_idx * WBPI_WORDBITSZ) +: WBPI_WORDBITSZ] = _s_wbpi_dati_w[gen_s_wbpi_idx];
+
+if (WBPI_DNSIZR[gen_s_wbpi_idx] && WBPI_WORDBITSZ > WORDBITSZ) begin :gen_s_wbpi_dnsizr
+
+wb_dnsizr #(
+	 .MWORDBITSZ    (WBPI_WORDBITSZ)
+	,.SWORDBITSZ    (WORDBITSZ)
+	,.ADDRLIMIT     (WBPI_ADDRLIMIT)
+	,.MAXPENDINGACK (WBPI_MAXPENDINGACK)
+) wb_dnsizr (
+
+	 .rst_i (wbpi_rst_w)
+
+	,.clk_i (wbpi_clk_w)
+
+	,.m_wb_stb_i  (s_wbpi_stb_w_[gen_s_wbpi_idx])
+	,.m_wb_lock_i (s_wbpi_lock_w_[gen_s_wbpi_idx])
+	,.m_wb_we_i   (s_wbpi_we_w_[gen_s_wbpi_idx])
+	,.m_wb_addr_i (s_wbpi_addr_w_[gen_s_wbpi_idx])
+	,.m_wb_sel_i  (s_wbpi_sel_w_[gen_s_wbpi_idx])
+	,.m_wb_dat_i  (s_wbpi_dato_w_[gen_s_wbpi_idx])
+	,.m_wb_bsy_o  (_s_wbpi_bsy_w[gen_s_wbpi_idx])
+	,.m_wb_ack_o  (_s_wbpi_ack_w[gen_s_wbpi_idx])
+	,.m_wb_dat_o  (_s_wbpi_dati_w[gen_s_wbpi_idx])
+
+	,.s_wb_stb_o  (s_wbpi_stb_w[gen_s_wbpi_idx])
+	,.s_wb_lock_o (s_wbpi_lock_w[gen_s_wbpi_idx])
+	,.s_wb_we_o   (s_wbpi_we_w[gen_s_wbpi_idx])
+	,.s_wb_addr_o (s_wbpi_addr_w[gen_s_wbpi_idx])
+	,.s_wb_sel_o  (s_wbpi_sel_w[gen_s_wbpi_idx])
+	,.s_wb_dat_o  (s_wbpi_dato_w[gen_s_wbpi_idx])
+	,.s_wb_bsy_i  (s_wbpi_bsy_w[gen_s_wbpi_idx])
+	,.s_wb_ack_i  (s_wbpi_ack_w[gen_s_wbpi_idx])
+	,.s_wb_dat_i  (s_wbpi_dati_w[gen_s_wbpi_idx])
+);
+
+end else begin
+
+assign s_wbpi_stb_w[gen_s_wbpi_idx] = s_wbpi_stb_w_[gen_s_wbpi_idx];
+assign s_wbpi_lock_w[gen_s_wbpi_idx] = s_wbpi_lock_w_[gen_s_wbpi_idx];
+assign s_wbpi_we_w[gen_s_wbpi_idx] = s_wbpi_we_w_[gen_s_wbpi_idx];
+assign s_wbpi_addr_w[gen_s_wbpi_idx] = s_wbpi_addr_w_[gen_s_wbpi_idx];
+assign s_wbpi_sel_w[gen_s_wbpi_idx] = s_wbpi_sel_w_[gen_s_wbpi_idx];
+assign s_wbpi_dato_w[gen_s_wbpi_idx] = s_wbpi_dato_w_[gen_s_wbpi_idx];
+assign _s_wbpi_bsy_w[gen_s_wbpi_idx] = s_wbpi_bsy_w[gen_s_wbpi_idx];
+assign _s_wbpi_ack_w[gen_s_wbpi_idx] = s_wbpi_ack_w[gen_s_wbpi_idx];
+assign _s_wbpi_dati_w[gen_s_wbpi_idx] = s_wbpi_dati_w[gen_s_wbpi_idx];
+
+end
+
+end endgenerate
