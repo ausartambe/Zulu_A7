@@ -4,8 +4,11 @@ FPGA board with a Pmod connector, six layers, HDI. `Rev_1`, `Rev_1_1` and `Rev_1
 Each folder is a complete Altium project: schematics, PCB, library, documents and tools. Work on the newest folder, `Rev_2`; the older ones stay
 as they were released.
 
-**The folders were renamed on 2026-12-30.** Documents, scripts and PCBWay file names inside them still use the old numbers, so "Rev 2" in an
-older text is the folder `Rev_1_1`, and `Zulu_A7_Fab_B_Rev_7_PCBWay_...` are the files of the folder `Rev_2`.
+**The folders were renamed on 2026-12-30.** Documents and scripts inside them still use the old numbers, so "Rev 2" in an older text is the
+folder `Rev_1_1`. The PCBWay files of `Rev_2` are named Rev_2 as well; those of the older folders keep their old number.
+
+**Two sets of PCBWay files are named Rev_2. Look at the date:** `Zulu_A7_Fab_B_Rev_2_PCBWay_..._2026-12-30.zip` in `Rev_2` is the newest board,
+`Zulu_A7_Fab_B_Rev_2_PCBWay_..._2026-12-07.zip` in `Rev_1_1` is an old one (ZULU A7 2.2).
 
 | Folder | Old name | Printed on the board | What is new | PCBWay files |
 |---|---|---|---|---|
