@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Assembly package of the Fab B Rev 7 release for PCBWay (turnkey): BOM, CPL, notes, two drawings and their ZIP.
+"""Assembly package of the Fab B Rev 2 release for PCBWay (turnkey): BOM, CPL, notes, two drawings and their ZIP.
 
     python -B tools/generate_jlcpcb_assembly.py                     # writes ../assembly
     python -B tools/generate_jlcpcb_assembly.py --assembly-dir DIR  # the same release into another folder
@@ -167,7 +167,7 @@ LINE_NOTES = {   # part number: the instruction in its BOM line
     "RC0201FR-07150KL": "R113: check both joints on every board before any power (see notes).",
     "RC0201FR-07324KL": "R115: check both joints on every board before any power (see notes).",
     SERIES_R_MPN: "Series resistors of the SDRAM data bus. No substitute in value or package. Place them exactly as in the CPL.",
-    "GRM0335C1H331JE01D": "The number on the Rev 4 BOM had a wrong suffix. Buy this one.",
+    "GRM0335C1H331JE01D": "The number on the BOM of 2026-12-11 had a wrong suffix. Buy this one.",
 }
 LED_LINE_NOTES = {   # added to the polarity text
     "LTST-C191TBKT-5A": f" Order the -5A version (graded at 5 mA), not the plain LTST-C191TBKT. ESD sensitive ({LD5_ESD} V HBM): "
@@ -178,7 +178,7 @@ LD0_NOTE = ("Water-clear lens. Polarity: cathodes on the {side} side, the column
             f"dot on the board mark that column. A part turned by 180 degrees fits but stays dark. ESD sensitive ({LD0_ESD} V "
             "HBM). LCSC stocks it.")
 EDGE_LINE_NOTES = {   # part number: (designator, text); the edge words come from the mating gate
-    X3_MPN: ("X3", "microSD socket, {side} side, NEW against Rev 4. Card opening to the {edge} ({compass}) board edge, rotation "
+    X3_MPN: ("X3", "microSD socket, {side} side, NEW since the release of 2026-12-11. Card opening to the {edge} ({compass}) board edge, rotation "
                    "{rot}. One reflow, together with U1: "
                    f"{X3_PEAK[0]}-{X3_PEAK[1]} C peak, {X3_ABOVE_220[0]}-{X3_ABOVE_220[1]} s above 220 C at its joints. Do not "
                    "wash. No card in it during soldering."),
@@ -871,6 +871,7 @@ def write_notes(m, rows):
     n.text(f"Release {RC.RELEASE_DATE}. Board marks: {RC.BOARD_MARKS['Top']} on Top, {RC.BOARD_MARKS['Bottom']} on Bottom. "
            f"{RC.BOARD_WIDTH:.2f} x {RC.BOARD_HEIGHT:.2f} mm, {RC.THICKNESS:.2f} mm thick, six-layer HDI.")
     n.append(f"Board file SHA-256: {RC.BOARD_SHA256}")
+    n.append(RC.OLD_NAME)
     n.append("")
     n.text("Please do not start production before we have approved your stack-up, your panel drawing and your answers to the "
            "questions below.")
@@ -937,8 +938,8 @@ def write_notes(m, rows):
              ("Soak, both passes", "", SOAK)])
     n.item(f"Thermocouples: an outer ball of U1, a contact joint of X3, a rear shell pad of X3 ({at('X3', 'G3')} or "
            f"{at('X3', 'G4')}). Measure the profile before the build.")
-    n.item("Profile board: use one of the bare boards of this order, in the same panel as the assembled boards, with a dummy BGA (10 x "
-           "10 mm, 0.5 mm pitch) at U1 and one extra X3. Please quote these parts. Do not fix a thermocouple under U1 of a board that you "
+    n.item("Profile board: an extra board from this production, not one of the ordered boards; a reject is fine. Same panel as the assembled "
+           "boards, with a dummy BGA (10 x 10 mm, 0.5 mm pitch) at U1 and one extra X3. Please quote these parts. Do not fix a thermocouple under U1 of a board that you "
            "assemble for us. Mark the profile board PROFILE and send it with the others.")
     n.item("If you cannot meet both limits, please send us the measured profile and wait. Do not decide it on the line.")
 
@@ -959,7 +960,7 @@ def write_notes(m, rows):
     n.item(f"U8, exposed pad (pad 29, Bottom): the paste layer prints it 1:1. Please make a windowpane of {U8_WINDOWS}.")
 
     n.head(f"X3, MICROSD SOCKET (Molex {X3_MPN}, {g['X3']['layer']})")
-    n.item("New part and new rotation. Do not use a Rev 4 placement program or library rotation, or one of any earlier Zulu A7 board.")
+    n.item("New part and new rotation. Do not use the placement program or library rotation of any earlier Zulu A7 board.")
     n.item(f"The card opening faces the {x3['word']} ({x3['compass']}) board edge, seen from the Top. The housing starts "
            f"{x3['front']:.2f} mm inside that edge.")
     n.item(f"CPL point (centre of the pads): X {g['X3']['x']:.3f}, Y {g['X3']['y']:.3f}, rotation {g['X3']['rotation']}. Centre "
@@ -1107,8 +1108,8 @@ def write_notes(m, rows):
     n.item("Ask us before any hot-air rework of U1, U2 or X3, and before any rework that preheats the whole board.")
     n.item(f"X3 contact joints: iron only, {X3_IRON}.")
 
-    n.head(f"CHANGES AGAINST {RC.LAST_RELEASE.split(' of ')[0].upper()} (the last release)")
-    n.item("New bare board: new copper, stencils, placement data and drawings. Nothing of Rev 4 can be used again.")
+    n.head(f"CHANGES AGAINST THE {RC.LAST_RELEASE.upper()} (board mark REV 2.7)")
+    n.item("New bare board: new copper, stencils, placement data and drawings. Nothing of that release can be used again.")
     text = []
     for ref, (was, now) in m["bom_changes"].items():
         hidden = was and any(re.search(rx, was, re.I) for rx, _ in RC.NOTE_FORBIDDEN["assembly"])

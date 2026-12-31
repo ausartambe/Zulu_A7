@@ -1,7 +1,8 @@
-ZULU A7 FAB B REV 7 - PCBWAY FABRICATION NOTES
+ZULU A7 FAB B REV 2 - PCBWAY FABRICATION NOTES
 Board marks: "ZULU A7" on Top, "REV 2.0" on Bottom. Release 2026-12-30.
 Source: zulu_a7_fab_b.PcbDoc, MD5 09d078eeb815895f5f555b70fc6203a3
 PCB SHA-256: A3E2DE9FE9709B2EED893E08733D972F1668ED80EE2D93B135136923ACA19CD6
+Same board and same data as the files named Rev_7 of 2026-12-30.
 
 HOLD: do not start production before we have approved your stack-up, your panel drawing and
 your answers to the questions below.
@@ -66,7 +67,7 @@ Q7  Panel: please send the panel drawing (section 9).
   zulu_a7_fab_b-SlotHoles.TXT       Top to Bottom: plated slots
   zulu_a7_fab_b.LDP                 layer pair of each drill file
   zulu_a7_fab_b.DRR                 drill report
-  Zulu_A7_Fab_B_Rev_7_PCBWay_VIA_IN_PAD.csv
+  Zulu_A7_Fab_B_Rev_2_PCBWay_VIA_IN_PAD.csv
                                     the 127 laser vias in or at SMD pads
 - Every hole in the drill files was matched one to one with the board. Altium's design rule
   check of this board: 40 rules, no violation, none waived.
@@ -132,7 +133,7 @@ Q7  Panel: please send the panel drawing (section 9).
 - Laser vias (611): fill with copper by plating, no paste and no resin. This includes the
   ones that carry no other via.
 - 127 laser vias are in or at 104 SMD pads of 54 parts (58 Top, 69 Bottom). They must be
-  flat: dimple 15 um or less. The list is in Zulu_A7_Fab_B_Rev_7_PCBWay_VIA_IN_PAD.csv.
+  flat: dimple 15 um or less. The list is in Zulu_A7_Fab_B_Rev_2_PCBWay_VIA_IN_PAD.csv.
 - Buried vias (97): fill all with resin, not copper, and planarize. Cap them with plated
   copper where a laser via lands: 50 on the L3 side, 66 on the L4 side.
 - Stacked: 111 laser vias Top-L2 on L2-L3 and 114 L5-Bottom on L4-L5.
@@ -195,7 +196,7 @@ Q7  Panel: please send the panel drawing (section 9).
 9. OUTLINE AND PANEL
 - Outline 68.58 x 25.40 mm, rectangle, +/-0.10 mm (file .GM, line centre).
 - Every edge of the board is ROUTED. No V-cut and no V-score anywhere.
-- One board per panel, for the bare boards too: one of them is the profile board.
+- One board per panel, for the bare boards and the extra profile board too.
 - Rails along the two long edges (north and south), each behind a routed slot of at least
   2 mm.
 - Connector X1 stands 0.72 mm past the north edge: keep rail, tabs and tooling clear of it.
@@ -224,8 +225,9 @@ Q7  Panel: please send the panel drawing (section 9).
   Bottom), like the one at 9.20 / 5.75, and of a plugged through via, and the impedance test
   report of your coupon.
 
-11. CHANGES AGAINST REV 4
-- Reference: Rev 4 of 2026-12-11 (REV 2.7). Rev 5 and Rev 6 were never released.
+11. CHANGES AGAINST THE RELEASE OF 2026-12-11
+- Reference: release of 2026-12-11, board mark REV 2.7, files named Rev_4. Nothing was
+  released in between.
 - Same: outline, stack-up, via sizes, slots of X1.
 - All routing is new. GND fill and supply areas on Top and Bottom are new, and so are the
   teardrops.
@@ -235,4 +237,4 @@ Q7  Panel: please send the panel drawing (section 9).
 - Moved: C4, C38, C40, C41, C119, C121, C122, C133, C137, C138, C139, C152, C153, C154, J1,
   R24, R29 and R33.
 - 0603 capacitors: lands 1.10 x 0.85 mm, were 1.10 x 1.00 mm.
-- All copper, mask, paste and legend plots and all round-hole files differ from Rev 4.
+- All copper, mask, paste and legend plots and all round-hole files differ from it.

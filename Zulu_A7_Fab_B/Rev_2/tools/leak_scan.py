@@ -2,7 +2,7 @@
 
     LEAK_SCAN_SECRETS=<file> python -B tools/leak_scan.py [more files or folders ...]
 
-Scans everything in Rev 7's fabrication/ and assembly/ and the files and folders named after it. Exit 0 if nothing is found, 1 if
+Scans everything in this board's fabrication/ and assembly/ and the files and folders named after it. Exit 0 if nothing is found, 1 if
 something is found, 2 if the scan could not be done or not completely (no secrets file, a file that cannot be read, nothing to scan).
 
 SECRETS. The words themselves are not in this repository, and their digests are not either: a short word is guessed from its digest in

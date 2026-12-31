@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""fab_facts.py: measure the fabrication facts of the Fab B Rev 7 board from the saved PcbDoc and the exported plots.
+"""fab_facts.py: measure the fabrication facts of the Fab B Rev 2 board from the saved PcbDoc and the exported plots.
 
     python -B tools/fab_facts.py       # the released board and its export: prints a summary, writes tools/fab_facts.json
     python -B tools/fab_facts.py --pcb OTHER.PcbDoc --outputs "OTHER/Project Outputs for zulu_a7_fab_b"

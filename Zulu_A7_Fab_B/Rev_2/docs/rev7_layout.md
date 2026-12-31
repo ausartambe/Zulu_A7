@@ -3,9 +3,8 @@
 **Status: files for PCBWay made on 2026-12-30 (`docs/release_2026-12-30.md`), DRC 0 violations / 0 warnings with all rules. Not ordered
 yet, and nothing has been tried on hardware.**
 
-**Folder names since 2026-12-30:** this board, Rev 7 in all documents and PCBWay file names, is in the folder `Rev_2`. The old folders Rev_2 to
-Rev_6 are now `Rev_1_1` to `Rev_1_5`. The design rule report of 2026-12-30 names the old folder, so `tools/check_export.py` refuses this export until
-the check is run again in Altium; the board file is the same byte for byte.
+**Names since 2026-12-30:** this board, Rev 7 in the documents, is in the folder `Rev_2`, and its PCBWay files are named Rev_2 too
+(`release_2026-12-30.md`). The old folders Rev_2 to Rev_6 are now `Rev_1_1` to `Rev_1_5`.
 
 Rev 7 is the Rev 6 board (PcbDoc md5 5109fff4) with new tracks and vias, and since 2026-12-24 with ground fill, supply areas, 15 moved
 small parts, more printed names and six fiducials. Outline, connectors, nets and FPGA pins are the same (the schematic sheets were redrawn on 2026-12-24 with the

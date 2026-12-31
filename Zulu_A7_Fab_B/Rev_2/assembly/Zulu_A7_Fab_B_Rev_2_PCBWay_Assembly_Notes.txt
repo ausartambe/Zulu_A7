@@ -1,7 +1,8 @@
-ZULU A7 FAB B REV 7 - PCBWAY ASSEMBLY NOTES
+ZULU A7 FAB B REV 2 - PCBWAY ASSEMBLY NOTES
 Release 2026-12-30. Board marks: ZULU A7 on Top, REV 2.0 on Bottom. 68.58 x 25.40 mm,
 1.60 mm thick, six-layer HDI.
 Board file SHA-256: A3E2DE9FE9709B2EED893E08733D972F1668ED80EE2D93B135136923ACA19CD6
+Same board and same data as the files named Rev_7 of 2026-12-30.
 
 Please do not start production before we have approved your stack-up, your panel drawing
 and your answers to the questions below.
@@ -33,13 +34,13 @@ QUESTIONS (please answer before production)
 6. U1 and U2: which part number and which distributor will you use?
 
 FILES
-- Bare board: Zulu_A7_Fab_B_Rev_7_PCBWay_Fabrication_2026-12-30.zip. It holds
-  Zulu_A7_Fab_B_Rev_7_PCBWay_FAB_NOTES.txt and the paste layers GTP and GBP.
-- Zulu_A7_Fab_B_Rev_7_PCBWay_BOM.csv: 74 lines (70 placed, 2 shipped loose, 2 not
+- Bare board: Zulu_A7_Fab_B_Rev_2_PCBWay_Fabrication_2026-12-30.zip. It holds
+  Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt and the paste layers GTP and GBP.
+- Zulu_A7_Fab_B_Rev_2_PCBWay_BOM.csv: 74 lines (70 placed, 2 shipped loose, 2 not
   fitted). The last column holds instructions and approved alternates.
-- Zulu_A7_Fab_B_Rev_7_PCBWay_CPL.csv: 203 rows, both sides in one file.
-- Zulu_A7_Fab_B_Rev_7_PCBWay_Assembly_Drawing_Top.pdf and
-  Zulu_A7_Fab_B_Rev_7_PCBWay_Assembly_Drawing_Bottom.pdf: red dots mark pin 1, red bars
+- Zulu_A7_Fab_B_Rev_2_PCBWay_CPL.csv: 203 rows, both sides in one file.
+- Zulu_A7_Fab_B_Rev_2_PCBWay_Assembly_Drawing_Top.pdf and
+  Zulu_A7_Fab_B_Rev_2_PCBWay_Assembly_Drawing_Bottom.pdf: red dots mark pin 1, red bars
   mark LED cathodes.
 - If two files disagree, please ask.
 
@@ -65,10 +66,11 @@ SOLDERING
   Soak, both passes                                    150-190 C for 60-120 s
 - Thermocouples: an outer ball of U1, a contact joint of X3, a rear shell pad of X3 (G3
   X 13.46 Y 5.10 or G4 X 13.46 Y 18.06). Measure the profile before the build.
-- Profile board: use one of the bare boards of this order, in the same panel as the
-  assembled boards, with a dummy BGA (10 x 10 mm, 0.5 mm pitch) at U1 and one extra X3.
-  Please quote these parts. Do not fix a thermocouple under U1 of a board that you
-  assemble for us. Mark the profile board PROFILE and send it with the others.
+- Profile board: an extra board from this production, not one of the ordered boards; a
+  reject is fine. Same panel as the assembled boards, with a dummy BGA (10 x 10 mm, 0.5
+  mm pitch) at U1 and one extra X3. Please quote these parts. Do not fix a thermocouple
+  under U1 of a board that you assemble for us. Mark the profile board PROFILE and send
+  it with the others.
 - If you cannot meet both limits, please send us the measured profile and wait. Do not
   decide it on the line.
 
@@ -88,8 +90,8 @@ STENCILS
   windowpane of 50-60 %.
 
 X3, MICROSD SOCKET (Molex 503398-1892, Top)
-- New part and new rotation. Do not use a Rev 4 placement program or library rotation,
-  or one of any earlier Zulu A7 board.
+- New part and new rotation. Do not use the placement program or library rotation of any
+  earlier Zulu A7 board.
 - The card opening faces the left (west) board edge, seen from the Top. The housing
   starts 0.80 mm inside that edge.
 - CPL point (centre of the pads): X 8.215, Y 11.580, rotation 270. Centre of the
@@ -148,7 +150,7 @@ FIDUCIALS
 
 PANEL (the same text as in the fabrication notes)
 - Every edge of the board is ROUTED. No V-cut and no V-score anywhere.
-- One board per panel, for the bare boards too: one of them is the profile board.
+- One board per panel, for the bare boards and the extra profile board too.
 - Rails along the two long edges (north and south), each behind a routed slot of at
   least 2 mm.
 - Connector X1 stands 0.72 mm past the north edge: keep rail, tabs and tooling clear of
@@ -258,9 +260,9 @@ REWORK
   the whole board.
 - X3 contact joints: iron only, 350 C, 3 s, at most two touches.
 
-CHANGES AGAINST REV 4 (the last release)
-- New bare board: new copper, stencils, placement data and drawings. Nothing of Rev 4
-  can be used again.
+CHANGES AGAINST THE RELEASE OF 2026-12-11 (board mark REV 2.7)
+- New bare board: new copper, stencils, placement data and drawings. Nothing of that
+  release can be used again.
 - Parts: C165 GRM0335C1H331JE01D (the old number was wrong); C169 GRM033R61A104KE15D
   (new); LD5 LTST-C191TBKT-5A (was LTST-C191KFKT); R135 RC0201FR-07140RL (was
   RC0201FR-071KL); R137 RC0201FR-074K7L (new); R138 RC0201FR-074K7L (new); X3

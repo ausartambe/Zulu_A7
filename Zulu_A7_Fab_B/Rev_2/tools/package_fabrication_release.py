@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""package_fabrication_release.py: check the Fab B Rev 7 export, write FAB_NOTES.txt and VIA_IN_PAD.csv, and pack the PCBWay fabrication ZIP.
+"""package_fabrication_release.py: check the Fab B Rev 2 export, write FAB_NOTES.txt and VIA_IN_PAD.csv, and pack the PCBWay fabrication ZIP.
 
     python -B tools/package_fabrication_release.py            # all checks, then the three files in fabrication/
     python -B tools/package_fabrication_release.py --check    # all checks and texts, but nothing is kept
@@ -582,7 +582,7 @@ def build_notes(m):
 
     N.lines += ["%s - PCBWAY FABRICATION NOTES" % rc.RELEASE_NAME.upper(),
                 "Board marks: \"%s\" on Top, \"%s\" on Bottom. Release %s." % (rc.BOARD_MARKS["Top"], rc.BOARD_MARKS["Bottom"], rc.RELEASE_DATE),
-                "Source: %s, MD5 %s" % (F["source"]["pcb"], F["source"]["md5"]), "PCB SHA-256: %s" % F["source"]["sha256"], ""]
+                "Source: %s, MD5 %s" % (F["source"]["pcb"], F["source"]["md5"]), "PCB SHA-256: %s" % F["source"]["sha256"], rc.OLD_NAME, ""]
     N.add("HOLD: do not start production before we have approved your stack-up, your panel drawing and your answers to the questions below.")
 
     N.head("KEY POINTS")
@@ -753,8 +753,8 @@ def build_notes(m):
     parts, old = m["parts"], m["rev4_vias"]
     counts = [n(v) for k in ("laser", "buried", "through") for v in (old[k], F[k + "_total"])]
     (la, lb), x3 = parts["lands"], rc.BOM_CHANGES["X3"]
-    N.head("11. CHANGES AGAINST REV 4")
-    N.item("Reference: %s. Rev 5 and Rev 6 were never released." % rc.LAST_RELEASE,
+    N.head("11. CHANGES AGAINST THE %s" % rc.LAST_RELEASE.upper())
+    N.item("Reference: %s, board mark REV 2.7, files named Rev_4. Nothing was released in between." % rc.LAST_RELEASE,
            "Same: outline, stack-up, via sizes, slots of X1.",
            "All routing is new. GND fill and supply areas on Top and Bottom are new, and so are the teardrops.",
            "Vias: laser %s -> %s, buried %s -> %s, through %s -> %s." % tuple(counts),
@@ -762,7 +762,7 @@ def build_notes(m):
            "X3 is another part with other lands: %s, was %s." % x3[::-1],
            "Moved: %s." % listed(r for r in parts["moved"] if r != "X3"),
            "0603 capacitors: lands %.2f x %.2f mm, were %.2f x %.2f mm." % (*lb, *la),
-           "All copper, mask, paste and legend plots and all round-hole files differ from Rev 4.")
+           "All copper, mask, paste and legend plots and all round-hole files differ from it.")
     return N.lines
 
 

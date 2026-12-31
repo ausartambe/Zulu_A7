@@ -1,4 +1,4 @@
-"""release_constants.py: the one shared table of the Fab B Rev 7 release (PCBWay fabrication and assembly package).
+"""release_constants.py: the one shared table of the Fab B Rev 2 release (PCBWay fabrication and assembly package).
 
     python -B tools/release_constants.py            # self-check: every table below against the saved PcbDoc and Rev 4's files
     python -B tools/release_constants.py --hash     # MD5 and SHA-256 of the saved PcbDoc, to paste into BOARD_MD5 / BOARD_SHA256
@@ -79,10 +79,13 @@ FAB_B = os.path.dirname(ROOT)
 
 # ---- names, date, folders ----------------------------------------------------------------------------------------------
 RELEASE_DATE = "2026-12-30"   # of both packages
-RELEASE_NAME = "Zulu A7 Fab B Rev 7"
-RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_7"
+# This board is folder Rev_2 and prints REV 2.0. Until 2026-12-30 it was called Rev 7, in its files too. "Rev 4" in the release scripts is
+# the release of 2026-12-11 in folder Rev_1_3, whose files keep the name Rev_4.
+RELEASE_NAME = "Zulu A7 Fab B Rev 2"
+RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_2"
+OLD_NAME = "Same board and same data as the files named Rev_7 of 2026-12-30."   # for the notes: PCBWay has those files
 BOARD_MARKS = {"Top": "ZULU A7", "Bottom": "REV 2.0"}
-LAST_RELEASE = "Rev 4 of 2026-12-11 (REV 2.7)"   # Rev 5 and Rev 6 were never released
+LAST_RELEASE = "release of 2026-12-11"   # board mark REV 2.7; the two boards between were never released
 
 PROJECT = os.path.join(ROOT, "Imported zulu_a7.PrjPcb")
 BASE = "zulu_a7_fab_b"
@@ -321,7 +324,7 @@ NOTE_REQUIRED = {
     "assembly": (
         (r"503398-1892", "X3 = Molex 503398-1892"), (r"\b270\b", "X3's rotation 270"),
         (r"\bleft \(west\)", "X3's card opening faces the LEFT (west) edge"),
-        (r"do not (?:re-?)?use .{0,20}Rev 4 placement", "do not reuse a Rev 4 placement program"),
+        (r"do not (?:re-?)?use .{0,20}placement program .{0,30}earlier", "do not reuse the placement program of an earlier board"),
         (r"\bSAC305\b", "SAC305"), (r"no[- ](?:board )?wash|do not wash", "no washing"), (r"255 ?C\b", "X3 at most 255 C"),
         (r"50 ?s above 220 ?C", "X3 at most 50 s above 220 C"), (r"at least 235 ?C.{0,20}10 ?s", "U1 balls at least 235 C for 10 s"),
         (r"60 ?s above 217 ?C", "60 s above 217 C wanted at U1"), (r"pin-in-paste", "X1's MS1 and MS2 soldered pin-in-paste"),
@@ -786,7 +789,7 @@ def panel_lines(measured):
     must, may = _window_text(w, True), _window_text(w, False)
     return [
         "Every edge of the board is ROUTED. No V-cut and no V-score anywhere.",
-        "One board per panel, for the bare boards too: one of them is the profile board.",
+        "One board per panel, for the bare boards and the extra profile board too.",
         "Rails along the two long edges (north and south), each behind a routed slot of at least %.0f mm." % PANEL_SLOT_MIN,
         "Connector X1 stands %.2f mm past the north edge: keep rail, tabs and tooling clear of it." % measured["x1_past_north"],
         "Global fiducials on the rails, top and bottom. Your marks go on the rails only, never on the board.",
