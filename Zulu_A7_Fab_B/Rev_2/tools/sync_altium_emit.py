@@ -62,8 +62,13 @@ DATA = os.path.join(HERE, 'route', 'sync_altium', 'sync_data.json')
 # every part of the 2026-11-12 Fab B Rev 2 release board (md5 33023787), for tools/fab_notes.py's change list
 RELEASE_COMPONENTS = os.path.join(HERE, 'route', 'sync_altium', 'release_2026-11-11_components.json')
 BS = chr(92)
-GUARD = BS + BS.join(['Zulu_A7_Fab_B', 'Rev_2', 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc'])
+GUARD = BS + BS.join(['Zulu_A7_Fab_B', 'Rev_1_1', 'Imported zulu_a7.PrjPcb', 'zulu_a7_fab_b.PcbDoc'])
 BOARD_FILE = 'zulu_a7_fab_b.PcbDoc'
+# HISTORICAL (Fab B Rev 4 review, 2026-12-11): this emitter wrote the 2026-11-20 sync scripts for the 69.85 x 25.40 mm
+# Rev 2 board that GUARD and TGT_MD5_PRESYNC name; BOARD_W stays 69.85 so a re-run reproduces tools/FabB_Sync*.pas
+# (all but the GENERATED date line, checked 2026-12-11 in memory).
+# Do not re-run the emitted scripts on Fab B Rev 4 (68.58 mm, md5 4ab7ce28): sync_altium_verify.py holds Rev 4's
+# own outline (OUTLINE_W) and no longer reads BOARD_W.
 BOARD_W, BOARD_H = 69.85, 25.40
 
 SWAP = ['U2', 'X4', 'U10']                                     # footprint changed by the ECO, origin kept

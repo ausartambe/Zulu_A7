@@ -21,7 +21,7 @@ Var
     S : String;
 Begin
     S := Chr(92);
-    Result := S + 'Zulu_A7_Fab_B' + S + 'Rev_2' + S + 'Imported zulu_a7.PrjPcb' + S + 'zulu_a7_fab_b.PcbDoc';
+    Result := S + 'Zulu_A7_Fab_B' + S + 'Rev_1_1' + S + 'Imported zulu_a7.PrjPcb' + S + 'zulu_a7_fab_b.PcbDoc';
 End;
 
 Function GuardBoard(Who : String) : IPCB_Board;

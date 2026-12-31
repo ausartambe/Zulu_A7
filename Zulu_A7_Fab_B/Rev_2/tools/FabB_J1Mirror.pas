@@ -3,7 +3,7 @@
   pin 1 moves from (65.13, 6.35) to (65.13, 19.05), pin 6 from 19.05 to 6.35, pin 7 from (67.67, 6.35) to (67.67,
   19.05), and so on. Every pad keeps its name, net and shape (pad 1 stays the square one); only its y changes.
   Run it BEFORE FabBCopper_PmodOrder (which removes the old Pmod copper and places the new).
-  Refuses, changing nothing, unless zulu_a7_fab_b.PcbDoc of Rev_2 is focused and J1 has exactly 12 pads, each at
+  Refuses, changing nothing, unless zulu_a7_fab_b.PcbDoc of Rev_1_1 is focused and J1 has exactly 12 pads, each at
   its pre-change place (x 65.13 for 1-6, 67.67 for 7-12; y 6.35 + 2.54 * ((n - 1) mod 6)). }
 
 Procedure J1Mirror;
@@ -20,8 +20,8 @@ Var
 Begin
     Brd := PCBServer.GetCurrentPCBBoard;
     If Brd = Nil Then Begin ShowMessage('Open zulu_a7_fab_b.PcbDoc first.'); Exit; End;
-    If (Pos('ZULU_A7_FAB_B\REV_2', UpperCase(Brd.FileName)) = 0) Or (Pos('ZULU_A7_FAB_B.PCBDOC', UpperCase(Brd.FileName)) = 0) Then
-    Begin ShowMessage('Refusing: the focused board is not Zulu_A7_Fab_B\Rev_2 zulu_a7_fab_b.PcbDoc: ' + Brd.FileName); Exit; End;
+    If (Pos('ZULU_A7_FAB_B\REV_1_1', UpperCase(Brd.FileName)) = 0) Or (Pos('ZULU_A7_FAB_B.PCBDOC', UpperCase(Brd.FileName)) = 0) Then
+    Begin ShowMessage('Refusing: the focused board is not Zulu_A7_Fab_B\Rev_1_1 zulu_a7_fab_b.PcbDoc: ' + Brd.FileName); Exit; End;
     Cm := Brd.GetPcbComponentByRefDes('J1');
     If Cm = Nil Then Begin ShowMessage('Refusing: J1 not found.'); Exit; End;
     L := TInterfaceList.Create;

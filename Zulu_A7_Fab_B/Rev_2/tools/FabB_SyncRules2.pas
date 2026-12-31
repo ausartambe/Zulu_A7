@@ -24,10 +24,10 @@ Begin
     Ok := False;
     Doc := GetWorkspace.DM_FocusedDocument;
     If Doc <> Nil Then
-        If Pos('\Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) > 0 Then Ok := True;
+        If Pos('\Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) > 0 Then Ok := True;
     If Not Ok Then
     Begin
-        ShowMessage('Refusing (SyncRules): focus Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first; nothing changed.');
+        ShowMessage('Refusing (SyncRules): focus Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first; nothing changed.');
         Exit;
     End;
     Result := PCBServer.GetCurrentPCBBoard;

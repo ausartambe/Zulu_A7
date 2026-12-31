@@ -33,7 +33,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.normpath(os.path.join(HERE, '..', '..'))
-FABB = os.path.normpath(os.path.join(TOOLS, '..', '..', '..', 'Zulu_A7_Fab_B', 'Rev_2', 'tools'))
+FABB = os.path.normpath(os.path.join(TOOLS, '..', '..', '..', 'Zulu_A7_Fab_B', 'Rev_1_1', 'tools'))
 sys.path.insert(0, os.path.join(HERE, '..', 'mount_fix'))
 import pas_check as PC                                                     # noqa: E402
 

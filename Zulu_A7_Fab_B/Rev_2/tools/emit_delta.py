@@ -144,14 +144,14 @@ def main():
         L += ['Procedure AddPart%d;' % (i + 1), 'Var', '    N : IPCB_Net;', 'Begin'] + ln + ['End;', '']
     L += ['Procedure AddAll;', 'Begin'] + ['    AddPart%d;' % (i + 1) for i in range(len(parts))] + ['End;', '']
 
-    guard = "    If (Pos('\\Zulu_A7_Fab_B\\Rev_2\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then"
+    guard = "    If (Pos('\\Zulu_A7_Fab_B\\Rev_1_1\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then"
     L += [
         'Procedure Place%s;' % name, 'Var',
         '    Doc : IDocument;', '    It : IPCB_BoardIterator;', '    K : IPCB_Track;', '    KV : IPCB_Via;', '    N : IPCB_Net;',
         '    i : Integer;', '    Msg : String;', 'Begin',
         '    Doc := GetWorkspace.DM_FocusedDocument;',
         '    If Doc = Nil Then Exit;', guard, '    Begin',
-        "        ShowMessage('Refusing: focus Zulu_A7_Fab_B\\Rev_2\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc first.');",
+        "        ShowMessage('Refusing: focus Zulu_A7_Fab_B\\Rev_1_1\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc first.');",
         '        Exit;', '    End;', '    Brd := PCBServer.GetCurrentPCBBoard;',
         '    RT := TStringList.Create; RV := TStringList.Create; NN := TStringList.Create;',
         '    BN := TStringList.Create; FT := TStringList.Create;',

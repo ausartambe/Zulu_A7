@@ -187,7 +187,7 @@ def klass():
     item('class: IsMember gets the net object, never a string',
          "Cd.IsMember(NetByName('D' + IntToStr(i)))" in src and "Cd.IsMember(NetByName('SDRAM-D' + IntToStr(i)))" in src and
          'Cd.IsMember(N)' in src and not re.search(r"Cd\.IsMember\(\s*'", src))
-    fab = os.path.join(TOOLS, '..', '..', '..', 'Zulu_A7_Fab_B', 'Rev_2', 'tools', 'FabB_SyncRules2.pas')
+    fab = os.path.join(TOOLS, '..', '..', '..', 'Zulu_A7_Fab_B', 'Rev_1_1', 'tools', 'FabB_SyncRules2.pas')
     item('class: proven API (FabB_SyncRules2 IsMember(NetByName)/AddMemberByName)',
          all(k in rd(fab) for k in ("Cls.IsMember(NetByName('SDRAM-D0'))", "Cls.AddMemberByName('SDRAM-D0')")) and
          all(k in rd(os.path.join(TOOLS, 'AsarLtcPlace3.pas')) for k in ('AddMemberByName', 'eClassMemberKind_Net', 'eClassObject')))

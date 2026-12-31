@@ -2,7 +2,7 @@
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" tools/route_model.py        -> tools/route/model.json
 
-Coordinates are board-relative mm (origin at the board's lower-left corner, from the board-edge box centre; the
+Coordinates are board-relative mm (origin at the board's lower-left corner, from the Edge.Cuts line end points; the
 board is 50.8 x 22.86 mm), y up. Layer names are the Altium ones (Top Layer, L2-GND, L3-SIG, L4-SIG, L5-VCC3V3,
 Bottom Layer).
 
@@ -30,10 +30,24 @@ def main():
     wx.Log.SetActiveTarget(wx.LogStderr())
     b = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.ALTIUM_DESIGNER).LoadBoard(BOARD, None)
     mm = pcbnew.ToMM
+    # Origin = the board's lower-left corner, measured from the Edge.Cuts line end points (2026-12-11, Rev 4
+    # 2.70 in cut). The old code used the edge-box centre plus a fixed 34.925 / 12.7, which is right only for a
+    # 69.85 x 25.40 board and shifted every coordinate by +0.635 on the 68.58 board.
+    xs, ys = [], []
+    for d in b.GetDrawings():
+        if d.GetLayer() == pcbnew.Edge_Cuts:
+            for q in (d.GetStart(), d.GetEnd()):
+                xs.append(mm(q.x))
+                ys.append(-mm(q.y))
+    if not xs:
+        raise SystemExit('route_model: no Edge.Cuts outline found')
+    board_w, board_h = round(max(xs) - min(xs), 4), round(max(ys) - min(ys), 4)
+    # Same arithmetic as before (edge-box centre plus half the board), so a 69.85 board reads byte-identical.
     c = b.GetBoardEdgesBoundingBox().GetCenter()
     cx, cy = mm(c.x), -mm(c.y)
+    hw, hh = board_w / 2, board_h / 2
     def rel(x, y):
-        return round(mm(x) - cx + 34.925, 4), round(-mm(y) - cy + 12.7, 4)
+        return round(mm(x) - cx + hw, 4), round(-mm(y) - cy + hh, 4)
     lid = {b.GetLayerName(l): l for l in b.GetEnabledLayers().CuStack()}
     pads = []
     for fp in b.GetFootprints():
@@ -61,8 +75,8 @@ def main():
             (x1, y1), (x2, y2) = rel(t.GetStart().x, t.GetStart().y), rel(t.GetEnd().x, t.GetEnd().y)
             tracks.append({'net': t.GetNetname(), 'layer': b.GetLayerName(t.GetLayer()), 'w': round(mm(t.GetWidth()), 4),
                            'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2})
-    planes = {b.GetLayerName(z.GetLayer()): z.GetNetname() for z in b.Zones() if z.IsOnCopperLayer()}
-    out = {'board': {'w': 69.85, 'h': 25.4}, 'planes': planes, 'pads': pads, 'tracks': tracks, 'vias': vias}
+    planes = {b.GetLayerName(z.GetLayer()): z.GetNetname() for z in b.Zones() if z.IsOnCopperLayer() and b.GetLayerName(z.GetLayer()) in ('L2-GND', 'L5-VCC3V3')}   # Rev 7: not the areas and teardrops of the other layers
+    out = {'board': {'w': board_w, 'h': board_h}, 'planes': planes, 'pads': pads, 'tracks': tracks, 'vias': vias}
     os.makedirs(os.path.join(HERE, 'route'), exist_ok=True)
     json.dump(out, open(os.environ.get('FABB_MODEL', os.path.join(HERE, 'route', 'model.json')), 'w'))
     print('pads %d, tracks %d, vias %d, planes %s' % (len(pads), len(tracks), len(vias), planes))

@@ -1,5 +1,8 @@
 # Fab B Rev 2: DONE LED, UART activity LED, LED colour swap and R4 note (2026-11-28)
 
+**Rev 6, 2026-12-18: the DONE LED LD5 is now blue (LTST-C191TBKT-5A) and R135 is 140R; see `ld5_blue.md`.** The circuit
+below is unchanged otherwise; Rev 1 to Rev 5 keep the orange LED and 1K.
+
 The owner asked: "For fab b Rev_2 as well, make the changes we made on zulu no pmod: done led, uart traffic led,
 swapping LEDs color...". Ported in their final state (as on the Asar Feather, `Asar_feather/Rev_1/docs/led_port.md`),
 plus the R4 SPEC/NOTE correction made on no-PMOD Rev 4 the day before. Not done: the no-PMOD LED silk labels and
@@ -101,5 +104,5 @@ Refuted: LD5-K's in-pad GND microvia (same as LD1-LD3's). Noted, not changed: R4
 
 ## Not done / open
 
-- The schematic PDF `zulu_a7_fab_b_schematic.pdf` predates this change.
+- Schematic PDF: Rev 6's, exported 2026-12-19, shows this circuit.
 - Same pre-existing caution as Asar: with a blank EEPROM, channel A's DTR# (ADBUS4) drives PROGRAM_B through R4-A.

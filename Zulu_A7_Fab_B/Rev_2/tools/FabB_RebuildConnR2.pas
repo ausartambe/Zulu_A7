@@ -1,5 +1,5 @@
 { FabB_RebuildConnR2.pas -- Rev 2 copy (2026-11-11) of FabB_RebuildConn.pas with the guard and the log path pointed at
-  Zulu_A7_Fab_B\Rev_2 (it removed 0 objects there; saving dropped 2 stale ratsnest lines). Original header:
+  Zulu_A7_Fab_B\Rev_1_1 (it removed 0 objects there; saving dropped 2 stale ratsnest lines). Original header:
   FabB_RebuildConn.pas -- 2026-11-08. The board file carried 143 saved connection objects (Connections6; 124 of them GND)
   that Altium shows as ratsnest lines while its DRC finds 0 un-routed nets: the copper was placed by scripts, so the saved
   ratsnest was never recomputed. Same fix as Asar_feather/tools/FeatherRebuildConn.pas + FeatherRebuildGnd.pas in one pass:
@@ -38,9 +38,9 @@ Var
     S     : String;
 Begin
     Doc := GetWorkspace.DM_FocusedDocument;
-    If (Doc = Nil) Or (Pos('\Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then
+    If (Doc = Nil) Or (Pos('\Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then
     Begin
-        ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.');
+        ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.');
         Exit;
     End;
     Brd := PCBServer.GetCurrentPCBBoard;
@@ -80,7 +80,7 @@ Begin
     End;
     Brd.BoardIterator_Destroy(It);
     Log.Insert(0, 'removed ' + IntToStr(Kill.Count) + ' after first re-analysis; ' + IntToStr(Log.Count) + ' after second');
-    Log.SaveToFile('D:\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\Rev_2\tools\connections_after.txt');
+    Log.SaveToFile('D:\Documents\Electronics\Zulu_A7\Zulu_A7_Fab_B\Rev_1_1\tools\connections_after.txt');
     ShowMessage('RebuildConn: removed ' + IntToStr(Kill.Count) + ' connection objects; ' + IntToStr(Log.Count - 1) +
         ' remain after re-analysis.');
     Log.Free;

@@ -5,7 +5,7 @@
   visible with the socket soldered and a module fitted. Measured on the 2026-12-07 Gerbers: 0.59 mm to pad-1 copper,
   0.54 mm to its mask opening, 3.6 mm to other silk.
   RemoveJ1Dot: takes it off again (only an arc of exactly that size at that spot).
-  Run with Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc focused, then DRC and File > Save. }
+  Run with Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc focused, then DRC and File > Save. }
 
 Var
     Brd : IPCB_Board;
@@ -44,9 +44,9 @@ End;
 Function Ready(Doc : IDocument) : Boolean;
 Begin
     Result := False;
-    If (Doc = Nil) Or (Pos('\Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then
+    If (Doc = Nil) Or (Pos('\Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then
     Begin
-        ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.');
+        ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.');
         Exit;
     End;
     Brd := PCBServer.GetCurrentPCBBoard;

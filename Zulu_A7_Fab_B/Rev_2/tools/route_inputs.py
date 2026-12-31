@@ -49,7 +49,7 @@ HDI = os.path.join(HERE, 'hdi.json')
 # The whole board.  2026-09-15: this was x 14..45, y 3.5..21, which silently dropped U1's
 # lands east of x 45 and U4's east pads -- the checker could not see them, and a router
 # (astar) had to synthesise them itself.  Nothing is clipped now.
-REGION = dict(x0=0.0, x1=69.85, y0=0.0, y1=25.40)
+REGION = dict(x0=0.0, x1=68.58, y0=0.0, y1=25.40)   # Fab B Rev 4 (2026-12-11): 68.58 (Rev 2: 69.85)
 
 DATA = ['D%d' % k for k in range(16)]
 ADDR = ['A%d' % k for k in range(13)] + ['BS0', 'BS1']
@@ -74,7 +74,7 @@ CLS.update({n: 'POWER' for n in POWER})
 CHARGER = ['NetLD3_A', 'NetLD3_K', 'NetLD4_A', 'NetLD4_K', 'LD5_K',
            'NetR102_2', 'NetR103_2', 'NetR104_2', 'NetR105_2', 'NetR106_2']
 CLS.update({n: 'CHARGER' for n in CHARGER})
-OUTLINE = dict(x0=0.0, y0=0.0, x1=69.85, y1=25.40)     # Board6 VX/VY: 2750 x 1000 mil
+OUTLINE = dict(x0=0.0, y0=0.0, x1=68.58, y1=25.40)     # Board6 VX/VY: 2700 x 1000 mil (Fab B Rev 4; Rev 2: 69.85, 2750 mil)
 EDGE_CLEARANCE = 0.25                                  # JLC: copper >= 0.2 mm from routed edges
 WLAYER = {'Top': 'TOPLAYER', 'L3-SIG': 'MIDLAYER1', 'L4-SIG': 'MIDLAYER2', 'Bottom': 'BOTTOMLAYER'}
 

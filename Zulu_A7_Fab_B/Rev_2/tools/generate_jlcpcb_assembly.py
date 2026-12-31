@@ -1,609 +1,116 @@
 # -*- coding: utf-8 -*-
-"""Generate and validate a Zulu A7 assembly release.
+"""Assembly package of the Fab B Rev 7 release for PCBWay (turnkey): BOM, CPL, notes, two drawings and their ZIP.
 
-The BOM is read from the current Altium schematics. Component locations,
-rotations, layers, and pad geometry are read from the current PcbDoc.
+    python -B tools/generate_jlcpcb_assembly.py                     # writes ../assembly
+    python -B tools/generate_jlcpcb_assembly.py --assembly-dir DIR  # the same release into another folder
+    python -B tools/generate_jlcpcb_assembly.py --form-out FILE     # where the texts for the order form go
 
-    python tools/generate_jlcpcb_assembly.py                      (PCBWay, the default since 2026-10-07)
-    python tools/generate_jlcpcb_assembly.py --assembler jlcpcb   (the old JLCPCB release files)
-    python tools/generate_jlcpcb_assembly.py --pcb <PcbDoc> \
-        --assembly-dir <output-dir> --release-prefix <filename-prefix> \
-        --release-name <drawing-title> --assembler-neutral
+The file keeps its old name, because other tools and documents name it. There is no JLCPCB mode any more.
 
-PCBWay mode writes <RELEASE_PREFIX>_PCBWay_BOM.csv in PCBWay's BOM template columns (MPN identities, DNS
-rows, X2 as its header-strip part number(s) from X2_STRIPS, J1 and X2 as "Ship loose" lines, per-line
-instructions), <RELEASE_PREFIX>_PCBWay_CPL.csv with the SMT parts only (PCBWay's centroid rule), and
-PCBWay-specific assembly notes.
+SOURCES. The BOM comes from the Altium schematics; places, sides, rotations, pads and nets from the PcbDoc that
+tools/release_constants.py pins; via-in-pad from tools/fab_facts.json; the connector directions from tools/mating_gate.py;
+body sizes from the body gate; the copper that solder can wet from the plots in the fabrication ZIP. Names, dates, limits and
+the comparison with the released Rev 4 are in release_constants.py. A number that can be measured is measured here; typed are
+only data sheet limits, buying rules and what the notes ask for.
 
-FAB B COPY (2026-11-11): copied from Zulu_Altium_VS_Code/tools/generate_jlcpcb_assembly.py and
-retargeted to Zulu_A7_Fab_B (zulu_a7_fab_b.PcbDoc + its zulu_a7_0..6 schematics). Changes from the
-original: the board-specific constants below, the LTC3556 (U8) + SC189A (U7) power block in the
-per-MPN tables and the notes (the bq24232 and the three-SC189 text are gone), the PCBWay panel basis
-(1x4, 5 mm V-cut rails at the short ends), MPN_MANUFACTURER (corrects schematic MANF fields that do
-not match the MPN's maker), STALE_MPNS (parts removed from the design, checked absent) and the
-assembly ZIP. Run it with no arguments:
+ORDER. The fabrication package comes first: this script reads its ZIP, checks that it holds the current FAB_NOTES of this board and
+takes the plots from it. Nothing is written before the body, mating and parameter gates have passed. Everything is written into a
+staging folder beside assembly/, read back and checked by validate(), packed, and only then moved, the ZIP last. A stopped run
+leaves assembly/ as it was. The same inputs give the same bytes.
 
-    python tools/generate_jlcpcb_assembly.py
-
-FAB B REV 2 (2026-11-11): copied from Rev_1/tools (Rev 1's constants) and retargeted to the Rev 2 board,
-Rev_2/Imported zulu_a7.PrjPcb/zulu_a7_fab_b.PcbDoc (md5 33023787, saved 2026-11-12 00:16 with the silkscreen title ZULU A7 2.2; the layout
-change is in docs/rev2_layout.md: X1 and X4 2.54 mm west, X2 pads 10 and 30 to x 36.83, U10/R96/R84/R86
-moved off X1's mounting holes). Changed from Rev 1:
-- the release names (RELEASE_PREFIX, RELEASE_NAME, FAB_ARCHIVE, FAB_NOTES, ASSEMBLY_ARCHIVE): the Rev 2
-  release names; RELEASE_DATE, the board size, panel and thickness are unchanged;
-- X2_STRIPS: Rev 1's 2 x PRPC009SAAN-RC + 2 x PRPC011SAAN-RC became 4 x PRPC010SAAN-RC (Rev 2 schematic
-  X2 MANF# "4x PRPC010SAAN-RC" and SPEC, zulu_a7_2.SchDoc). check_x2() now holds the table to the
-  schematic MANF# AND to the strip runs found in the board's X2 pads (Rev 1 trusted the table), and the
-  notes' X2 text is generated from the table instead of being written out;
-- x2_housing_neighbours() takes the strips from the board's pad runs instead of splitting at x 33.0;
-- source_line() says when the PCB is untracked (Rev_2 was not in git when this release was made).
-Every check Rev 1 made is still made.
-
-FAB B REV 2 SYNC (2026-11-20): the board now carries the no-PMOD Rev 2 changes (docs/sync_altium_steps.md): U2 is
-the FT2232HQ-REEL (QFN-64, exposed pad EP on GND with in-pad laser microvias), X4 the side-entry SMD
-S2B-PH-SM4-TB(LF)(SN), U10 the 93LC46BT-I/MS (MSOP-8), the 16 SDRAM DQ series resistors R119-R134 (Yageo
-RC0201FR-0722RL) were added, and U4, R34, C87, C88, C94, C99, C106 and R1 moved off other parts' bodies. The general
-changes the no-PMOD copy (Zulu_A7_no_pmod/Rev_2/tools/generate_jlcpcb_assembly.py, 427960e) made are brought over:
-- U2 / X4 / U10: LCSC codes, package names, BOM line notes and every notes paragraph that named the LQFP, the B2B or
-  the SOIC; the FT2232HL-REEL, the B2B/S2B-PH-K-S variants and 93LC46BT-I/SN are STALE_MPNS now;
-- R119-R134: a BOM line note, a notes paragraph saying they are SI-critical and must be placed exactly per the CPL,
-  check_series_r() (one Yageo RC0201FR-0722RL line; every part on the board at the no-PMOD pose: side, rotation,
-  pad-extent centre within 5 um) and the same check on the written BOM/CPL in validate(). The poses come from
-  tools/route/sync_altium/sync_data.json (md5-checked; the no-PMOD board at 427960e) instead of the no-PMOD plan;
-  the in-pad via sites on them are MEASURED (tools/fab_facts.json) instead of read from the plan;
-- check_outline() (Board6 outline = BOARD_WIDTH x BOARD_HEIGHT) and check_footprints() (schematic footprint =
-  PcbDoc pattern);
-- board_vippo(): the whole-board via-in-pad paragraph, from tools/fab_facts.json, which must have measured this
-  PcbDoc; Fab B accepts NO through via in an SMD pad (tools/fab_notes.py through_in_pad_problem);
-- the release body gate (tools/release_body_gate.py) runs before anything is written;
-- short_edge_parts() breaks distance ties by designator and the drawings are saved without PyMuPDF's random /ID,
-  so a rerun writes byte-identical files; the drawing detail windows are computed from BOARD_WIDTH (the same
-  36.5 / 33.35 mm on this board).
-Fab B keeps: J1 (Sullins PPTC062LFBN-RC) and R26-R33 (RC0201FR-07200RL) with their LCSC codes and notes, the
-through-hole parts J1 + the four X2 strips, the agreed 1x4 panel (this is the board size PCBWay approved it for),
-JP3/JP4 at the east end. New here: validate() refuses an order number in any output name or in the notes, and
-RELEASE_DATE (2026-11-20; None makes configure() refuse) dates the archives.
-
-HEADERS SHIPPED LOOSE (2026-11-21, the board owner: "let's also have the headers be shipped loose on all boards"; the
-Asar Feather's pattern, Asar_feather/Rev_1/tools/generate_pcbway_assembly.py LOOSE_PARTS): in PCBWay mode the two
-through-hole headers, J1 (Sullins PPTC062LFBN-RC, 2x6 female Pmod socket) and X2 (4 x Sullins PRPC010SAAN-RC), are
-still BOUGHT by PCBWay, same MPNs and quantities per board, but NOT soldered: they are packed loose with each board.
-- LOOSE_PARTS / LOOSE_TYPE / loose_note(): the BOM keeps their two lines in place (same Item #, MPN, maker, Qty,
-  description) with Type "Ship loose", the package marked "(not placed: shipped loose)" and the instruction "SHIP
-  LOOSE - do not solder, pack with each board ..." in place of the old hand/selective-solder notes (X2_NOTE and J1's
-  PCBWAY_LINE_NOTES entry are gone). check_loose() holds LOOSE_PARTS to the schematic MANF#/MANF and to X2_STRIPS,
-  and requires every fitted part without SMD pads to be loose (so the through-hole count stays 0).
-- fitted_refs() / loose_refs() / dns_refs(): "fitted" (placed by PCBWay) no longer includes J1 and X2. The CPL never
-  held them (no SMD pads) and is unchanged; the notes' counts and the scope lines now exclude them; Number of
-  Through-Hole Parts = 0; the only hand soldering left is X1's shell stakes; the X2 housing fit check left the notes
-  (x2_housing_neighbours() is gone; the release body gate still checks the housings for us). Their bare plated holes
-  stay on the board, so the short-edge list still names them, marked LOOSE_EDGE_MARK.
-- Drawings: X2's labels (bottom; red text in a white box, no outline) and J1's (top; the same red text inside a dashed
-  grey outline) read "holes left empty - shipped loose"; neither gets pin-1 dots; the footer (LOOSE_LEGEND) says the
-  dots mark PLACED multi-pin parts, that a dashed grey outline with a red "DNP" label is not placed and that a red
-  "holes left empty" label is a header shipped loose.
-- validate(): the loose lines must be exactly LOOSE_PARTS (designator, MPN, maker, Qty) with the instruction, absent
-  from the CPL, and no placed line may be through-hole; the X2 checks now expect Type "Ship loose"; the notes must name
-  every loose line and say Number of Through-Hole Parts = 0 without any selective soldering; each drawing must label
-  its loose designators' holes as left empty; the fabrication ZIP the notes name must exist in fabrication/, carry
-  the current FAB_NOTES, and that FAB_NOTES must describe this PcbDoc (SHA-256).
-- RELEASE_DATE 2026-11-21 dates this assembly release; FAB_RELEASE_DATE (2026-11-20) keeps naming the unchanged
-  fabrication ZIP, which this change does not touch.
-The JLCPCB and neutral modes are unchanged (loose_refs() is empty there): they still list J1 and X2 as fitted THT.
-
-REVIEW FIXES (2026-11-21, same release day):
-- validate() reads the notes through loose_notes_problems(): no item (bullet or paragraph) outside the SHIPPED LOOSE
-  paragraphs and the "Loose parts" form line may name a loose designator (J1, X2) and contain solder / fit / mount /
-  populate / depanel wording (FIT_WORDS), and inside those controlled items such wording may only be
-  LOOSE_NOTE_PHRASES ("do NOT solder them", "we solder it ourselves", ...). So the old "Then hand-solder J1, X2 and
-  ...", "Depanel before fitting J1 and X2", "leave it unpopulated" and order-review lines cannot come back. The
-  scope, reflow, panel ("V-cut separating tool" for "depanelizer"), legend ("not placed (DNS)") and order-review
-  lines were reworded so that no other item pairs J1/X2 with such a word.
-- The short-edge list names the loose parts again (J1 and X2 keep their plated holes 0.51 / 1.24 mm from the V-cut
-  edges), each marked LOOSE_EDGE_MARK; validate() requires every such entry.
-- Drawing footer and notes legend now say what is drawn (LOOSE_LEGEND); validate() requires it on both drawings and
-  refuses the old "dashed red label" wording in the drawings and the notes.
-
-SILKSCREEN RE-ISSUE (2026-11-24): the board (md5 d75b482a, was 14a06f6d) changed on the top silkscreen only (X2 pin
-names into the pin-number row, pin numbers removed, title 1.23 mm down, free 'U1' / 'U4' labels), so the fabrication
-package was re-issued as ..._Fabrication_2026-11-24.zip: RELEASE_DATE and FAB_RELEASE_DATE are both 2026-11-24. No
-code changed; the BOM and CPL are expected byte-identical to the 2026-11-21 release.
-
-MATING GATE (2026-12-03, docs/x3_3m.md "Mating gate"): the Hirose DM3D-SF at X3 was released with its card mouth
-facing EAST into the board while these notes said "the card opening faces the left board edge" -- the sentence was
-typed, not computed. main() now runs tools/mating_gate.py right after the body gate (FAIL stops the release before
-anything is written) and keeps its per-connector result in MATING; every "opens toward / faces the ... edge" word in
-the notes (X1, X3, X4 in the PCBWay notes; X1, X3 in the JLCPCB/neutral notes) comes from mating_edge(), and the X3
-sentence (part, side, opening, edge) is built whole by x3_card_note(). mating_edge() refuses unless the gate found
-that connector's mating face at a board edge, pointing out of the board. With the computed words equal to the old
-typed ones the notes are byte-identical. Not changed: the X4 BOM line note in PCBWAY_LINE_NOTES still types
-"the plug opening faces the bottom board edge" (the gate checks X4 physically; the notes' X4 word is computed).
-
-X3 SWAP (2026-12-03, docs/x3_3m.md): X3 is the 3M 2908-05WB-MG push-push microSD socket (LCSC C3177012, as no-PMOD
-Rev 4), card opening at the west edge; DM3D-SF joined STALE_MPNS. The BOM line notes of the edge connectors X3 and X4
-moved from PCBWAY_LINE_NOTES to EDGE_LINE_NOTES, whose edge words come from mating_edge() like the notes' (the X4
-line is byte-identical to the typed one). Both packages are re-issued: RELEASE_DATE = FAB_RELEASE_DATE = 2026-12-03.
-
-X3 REVIEW (2026-12-03, docs/x3_3m.md "Review"): REFLOW_LIMITS carries the 3M socket's process rating (peak 250 C, at
-most 40 s above 230 C, TS-2197-02 sheet 1; check_reflow_limits() re-reads it when Datasheet/ is present) into the
-sensitive-parts box, the reflow paragraph, X3's BOM line and REQUIRED ORDER REVIEW. The panel form line names the
-approved route process again (1x4 hybrid panel, 2 mm routed separators between boards, V-cut rails at the short ends;
-X1's overhang past the north edge, from the mating gate, is why), and edge_body_text() lists the BODIES beside the
-short edges (X3's 1.85 mm lock housing 0.80 mm from the left V-cut, C78's MLCC body), not only the pad copper.
-
-PMOD ORDER (2026-12-07, docs/pmod_order.md): J1's footprint was mirrored so pin 1 is at the north end of the inner
-column (Pmod host order, as the schematic); the fabrication data changed, so both packages are re-issued with
-RELEASE_DATE = FAB_RELEASE_DATE = 2026-12-07. J1 ships loose: the BOM and CPL are expected byte-identical.
+ORDER FORM. The texts for PCBWay's form go to a file outside the repository (the temporary folder, or --form-out), never into
+the ZIP. release_constants.form_text() refuses a text that is too long for its box.
 """
-
 import argparse
 import csv
-import hashlib
+import json
+import math
 import os
 import re
 import struct
-import subprocess
 import sys
+import tempfile
 import textwrap
+import zipfile
 from collections import defaultdict
+from itertools import combinations
+
+sys.dont_write_bytecode = True
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"   # the gates start KiCad's python
 
 import olefile
 import pymupdf as fitz
 
-# ---- Fab B Rev 2 board-specific constants (2026-11-11) ----
-# Names: the Rev 2 release names (Rev 1: "Zulu_A7_Fab_B" / "Zulu A7 Fab B" / Zulu_A7_Fab_B_PCBWay_*).
-# FAB_ARCHIVE and FAB_NOTES are the names the Rev 2 fabrication release (tools/package_fabrication_release.py)
-# writes into Rev_2/fabrication/; these notes point PCBWay at them.
-RELEASE_PREFIX = "Zulu_A7_Fab_B_Rev_2"
-RELEASE_NAME = "Zulu A7 Fab B Rev 2"
-# the assembly release day, YYYY-MM-DD; None makes configure() refuse. ASSEMBLY_ARCHIVE is dated from it
-# (2026-11-11 release: ..._2026-11-11.zip). 2026-11-21: the headers-shipped-loose release; the fabrication data did not
-# change, so its date (FAB_RELEASE_DATE, as in tools/fab_notes.py and tools/package_fabrication_release.py) stays.
-# 2026-11-24: the silkscreen re-issue; the fabrication ZIP was re-issued the same day, so both dates are 2026-11-24.
-# 2026-11-28: the LED port (LD5/R135 DONE LED, LD6/R136 UART LED, LD1-LD4 colour swap; docs/led_port.md): new
-# copper, so both packages are re-issued and both dates are 2026-11-28.
-# 2026-12-03: the X3 swap (3M 2908-05WB-MG, card opening at the board edge; docs/x3_3m.md): new copper, both re-issued.
-# 2026-12-07: the Pmod order (J1 2X06 mirrored to the Pmod host pin order, Pmod I/O re-routed; docs/pmod_order.md):
-# new copper, so both are re-issued; J1 ships loose, so the BOM and CPL rows do not change.
-RELEASE_DATE = "2026-12-07"
-FAB_RELEASE_DATE = "2026-12-07"
-BOARD_WIDTH = 69.85            # Board6 VX/VY outline 2750 x 1000 mil; check_outline() holds it to the PcbDoc
-BOARD_HEIGHT = 25.40
-FAB_ARCHIVE = None             # f"{RELEASE_PREFIX}_PCBWay_Fabrication_{FAB_RELEASE_DATE}.zip", set in configure()
-FAB_NOTES = "Zulu_A7_Fab_B_Rev_2_PCBWay_FAB_NOTES.txt"
-ASSEMBLY_ARCHIVE = None        # f"{RELEASE_PREFIX}_PCBWay_Assembly_{RELEASE_DATE}.zip", set in configure()
-FINISHED_THICKNESS = "1.60 +/- 0.16 mm"   # PCBWay's agreed stack (Shengyi S1000-2M), see FAB_NOTES
-PANEL = "1x4"                              # agreed with PCBWay: 5 mm V-cut rails at the two short ends
-RAIL_MM = 5.0
-# The SDRAM DQ series resistors R119-R134 (no-PMOD docs/dq_series_resistors.md): their poses on the no-PMOD board
-# at 427960e, which FabB_SyncPlace reproduces, kept in tools/route/sync_altium/sync_data.json (md5 below).
-SYNC_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "route", "sync_altium", "sync_data.json")
-SYNC_DATA_MD5 = "0a30a65812c6737469ae91a2193479d4"
-SERIES_R_MPN = "RC0201FR-0722RL"
-SERIES_R_REFS = [f"R{i}" for i in range(119, 135)]
-
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-PROJECT = os.path.join(ROOT, "Imported zulu_a7.PrjPcb")
-PCB = os.path.join(PROJECT, "zulu_a7_fab_b.PcbDoc")
-ASSEMBLY = os.path.join(ROOT, "assembly")
-BOM_FILENAME = f"{RELEASE_PREFIX}_PCBWay_BOM.csv"
-CPL_FILENAME = f"{RELEASE_PREFIX}_PCBWay_CPL.csv"
-NOTES_FILENAME = f"{RELEASE_PREFIX}_PCBWay_Assembly_Notes.txt"
-DRAWING_FILENAME = f"{RELEASE_PREFIX}_PCBWay_Assembly_Drawing_{{side}}.pdf"
-ASSEMBLER = "pcbway"
-ASSEMBLER_NEUTRAL = False
-# Connector mating directions (tools/mating_gate.py, 2026-12-03): main() runs the gate on PCB before anything is written
-# and keeps its per-connector result here; the notes take their connector-opening words from it (mating_edge()).
-MATING = {}
-
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(HERE, "route", "expert")]
+import body_check
 import bom_audit
-from route_inputs import LAYER, U, kvs
+import fab_facts
+import mating_gate
+import param_sync_gate
+import release_body_gate
+import release_constants as RC
+import unequal_wetting
+from release_constants import natkey
+from route_inputs import U, kvs
+
+ASSEMBLY = RC.ASSEMBLY         # the staging folder while main() writes
+MATING = {}                    # mating_gate's result per connector, filled by main()
+BODIES = {}                    # body_check's parts by side, filled by main()
 ARTWORK_REFS = {"U$2", "U$3", "U$4", "U$5"}
+SMALL = ("R0201", "C0201")
 NON_PART_LIBS = {"DOCFIELD", "CC_BY", "CC_CC", "CC_SA", "CC_COPYRIGHT"}
-# X2's housings sit on the bottom: its drawing labels go on the bottom drawing (since 2026-11-21 we fit the strips)
-ASSEMBLY_LAYER_OVERRIDES = {"X2": "Bottom"}
+ASSEMBLY_LAYER_OVERRIDES = {"X2": "Bottom"}   # its housings sit on the Bottom: its labels go on that drawing
 
-# Exact MPN-to-LCSC identities recorded in the project's September 2026
-# sourcing audit, plus later additions whose source LCSC_SOURCES names.
-# Stock status is intentionally not asserted here.
-# Fab B: entries for parts no longer on the board (2N7002LT1G, RC0402FR-07100KL, SC189ZSKTRT,
-# SC189LSKTRT, BQ24232RGTR) removed. The LTC3556-block parts have NO verified LCSC code and none is
-# invented here; PCBWay buys by manufacturer + MPN, so the PCBWay release does not need one.
-LCSC_CODES = {
-    "PTS810SJM250SMTR LFS": "C116501",
-    "GRM155R71C104KA88D": "C71629",
-    "GRM188R60J106ME47D": "C77041",
-    "GRM155R71H102KA01D": "C77018",
-    "GRM033R71E103KE14D": "C85930",
-    "MSASJ105BB5475MFNA01": "C7235186",
-    "GRM033R61A104KE15D": "C76934",
-    "CL21A106KPFNNNG": "C307523",
-    "GRM21BR61A226ME44L": "C441864",
-    "CL10A226MP8NUNE": "C86295",
-    "GRM188R61C475KE11D": "C77045",
-    "GRM033R60J474KE90D": "C85926",
-    "PPTC062LFBN-RC": "C3321957",
-    "BLM18KG601SN1D": "C85833",
-    "LTST-C191KRKT": "C125099",
-    "LTST-C191KGKT": "C125098",
-    "LTST-C191KFKT": "C160478",   # LD5 DONE LED, orange 605 nm (as no-PMOD Rev 4)
-    "LTST-C191KSKT": "C125100",   # LD6 UART activity LED, yellow 591 nm (as no-PMOD Rev 4)
-    "ECS-3225SMV-120-FP-TR": "C17218076",
-    "RC0201FR-075K1L": "C274341",
-    "RC0201FR-071KL": "C138165",
-    "RC0201FR-07845RL": "C474846",
-    "RC0402FR-0712KL": "C114760",
-    "RC0201FR-0710KL": "C106225",
-    "RC0402FR-071KL": "C106235",
-    "RC0201FR-0733RL": "C295794",
-    "RC0201FR-07200RL": "C274337",
-    "742C083472JP": "C2961927",
-    "RC0402FR-074K7L": "C105871",
-    "RC0402FR-07680RL": "C137948",
-    "RC0402FR-0733RL": "C138002",
-    "RC0402FR-07330RL": "C105875",
-    "RC0402FR-0710KL": "C60490",
-    "19-337/R6GHBHC-A01/2T": "C264519",
-    "XC7A35T-2CPG236I": "C1552335",
-    "W25Q128JVSIQ": "C97521",
-    "93LC46BT-I/SN": "C16253",
-    "105017-0001": "C136000",
-    "2908-05WB-MG": "C3177012",   # X3 since 2026-12-03 (as no-PMOD Rev 4); was DM3D-SF C719027
-    "S2B-PH-SM4-TB(LF)(SN)": "C295747",
+# ---- process limits the notes, the BOM and the form texts state ----------------------------------------------------------
+# X3: Molex PS-503398-002, as read in Asar_feather/Rev_4/tools/route/x3_molex/drawing_check.md. U1: AMD UG475 table 5-2.
+# X1: Molex 105017-0001 data sheet, page 3 and drawing SD-105017-001. LD5: Lite-On. LD0: Everlight.
+X3_PEAK, X3_ABOVE_220 = (240, 255), (20, 50)       # C, s, at its contact joints
+U1_BALL, U1_BALL_S, U1_BODY = 235, 10, 260         # C at the coldest ball, for s; C at the body
+U1_ABOVE_217 = 60                                  # s wanted at the balls
+SOAK = "150-190 C for 60-120 s"
+X3_IRON = "350 C, 3 s, at most two touches"
+X3_FLATNESS = 0.02                                 # mm of board warpage across the connector
+X3_LEAD_PLANE = 0.10                               # mm its leads may stand out of plane
+X1_LEG = 0.60                                      # mm, length of its shell legs and pegs
+FOIL, FOIL_X3, FOIL_U1 = 0.10, 0.12, 0.08          # mm, Top stencil: general, step-up, step-down
+PASTE_SOLID = 0.5                                  # share of the paste volume that stays as solder
+U8_WINDOWS = "50-60 %"
+LD5_ESD, LD0_ESD, LD5_FLOOR = 300, 150, "within 168 h after the bag is opened, else bake 24 h at 60 C"
+FEEDBACK_LOW = 55e3                                # ohm: a reading below it is a solder bridge
+FEEDBACK_LIMIT = 95e3                              # ohm at R113 and R115 in circuit; feedback_checks() proves it
+WETTING_LARGE = unequal_wetting.LIST_FROM          # pad areas: parts larger than 0201 are named from here on
+
+# ---- buying ----------------------------------------------------------------------------------------------------------------
+MPN_MANUFACTURER = {"GRM": "Murata", "DFE": "Murata", "BLM": "Murata", "CL05": "Samsung", "CL10": "Samsung", "CL21": "Samsung",
+                    "RC0201": "Yageo", "RC0402": "Yageo"}   # the maker each part number prefix belongs to
+FOOTPRINT_MPN = {   # the prefixes of the part numbers, alternates included, that fit each footprint
+    "C0201": ("GRM033",), "C0402": ("GRM155", "CL05", "MSASJ105", "JMK105"), "C0603": ("GRM188", "CL10", "LMK107", "EMK107"),
+    "C0805": ("GRM21", "CL21", "LMK212", "CC0805"), "R0201": ("RC0201", "RMCF0201", "ERJ-1GN"), "R0402": ("RC0402",),
+    "IND2520": ("DFE2520",), "IND0603": ("BLM18",)}
+# part number: approved alternates in this order. Same value, size and tolerance class, same or higher voltage (check_mpns()
+# compares the value); for C165 25 V is ample, the node stays below 6 V
+ALTERNATES = {
+    "GRM21BR61A226ME44L": ("LMK212BJ226MG-T", "CL21A226MPQNNNE"),
+    "CL21A106KPFNNNG": ("CC0805KRX5R6BB106", "LMK212BJ106KD-T"),
+    "CL10A226MP8NUNE": ("LMK107BBJ226MA-T",),
+    "GRM188R61C475KE11D": ("EMK107ABJ475KA-T",),
+    "MSASJ105BB5475MFNA01": ("JMK105BBJ475MV-F",),
+    "GRM155R61A105KE15D": ("CL05A105KA5NQNC",),
+    "GRM0335C1H331JE01D": ("GRM0335C1E331JA01D",),
+    "RC0201FR-07845RL": ("RMCF0201FT845R", "ERJ-1GNF8450C"),
+    "RC0201FR-072K21L": ("RMCF0201FT2K21",),
+    "RC0201FR-0715KL": ("RMCF0201FT15K0",),
 }
-# U2 is the FT2232HQ-REEL: FTDI-authorized distributors only, so no LCSC code is claimed for it (the FT2232HL's
-# C27882 is gone with the LQFP). RC0201FR-0722RL (R119-R134) and 93LC46BT-I/MS (U10) have no verified LCSC code and
-# none is invented here; PCBWay buys by manufacturer + MPN.
+U1_MPN = "XC7A35T-2CPG236I"
+ALTERNATE_REMARKS = {"GRM0335C1E331JA01D": "25 V, approved for this position"}
+U1_ALTERNATES = ("XC7A35T-2CPG236C", "XC7A35T-1CPG236I", "XC7A35T-1CPG236C")
+X3_MPN, X3_PATTERN = "503398-1892", "MOLEX-503398-1892"
+SERIES_R_MPN, SERIES_R_REFS = "RC0201FR-0722RL", [f"R{i}" for i in range(119, 135)]   # SDRAM data lines
 
-# Where an LCSC code was checked, for codes added after the September 2026 audit.
-LCSC_SOURCES = {
-    "2908-05WB-MG": "C3177012 from its JLCPCB/LCSC part pages (no-PMOD Rev 4, search 2026-11-24); LCSC showed it out of stock, Mouser lists 517-2908-05WB-MG",
-    "19-337/R6GHBHC-A01/2T": "checked 2026-10-23 on its LCSC part page",
-    "S2B-PH-SM4-TB(LF)(SN)": "checked 2026-11-19 on its LCSC part page (MPN, 2 mm pitch, SMD right angle)",
-}
-
-# Fab B: the maker each MPN prefix belongs to. The LTC3556-block edit (2026-11-10) wrote MANF=Samsung on
-# Murata GRM parts and MANF=Yageo on the Panasonic ERA part; the BOM takes the maker from the MPN and
-# prints every correction, so the schematic fields can be fixed at the next schematic edit.
-MPN_MANUFACTURER = {
-    "GRM": "Murata",
-    "DFE": "Murata",
-    "BLM": "Murata",
-    "CL05": "Samsung",
-    "CL10": "Samsung",
-    "CL21": "Samsung",
-    "RC0201": "Yageo",
-    "RC0402": "Yageo",
-    "ERA-": "Panasonic",
-}
-MANUFACTURER_FIXES = []        # (refs, schematic MANF, MPN, maker used), filled by make_bom
-
-# Parts removed from the design (bq24232, TPS63802, the three SC189 bucks but U7, their inductors and
-# programming resistors, LD5/R78): validate() fails if any of these MPNs reaches the BOM.
-STALE_MPNS = {
-    "BQ24232RGTR", "TPS63802DLAR", "SC189ZSKTRT", "SC189LSKTRT", "DFE252010F-R47M=P2",
-    "DFE201610E-2R2M=P2", "RC0201FR-07511KL", "RC0201FR-0791KL", "RC0402FR-0756K2L",
-    "RC0402FR-074K32L", "RC0402FR-073K01L", "RC0201FR-07100KL", "RC0201FR-07402KL", "RC0201FR-07105KL",
-    # the no-PMOD sync (2026-11-20): U2 is the FT2232HQ-REEL, X4 the side-entry SMD S2B-PH-SM4-TB, U10 the MSOP-8
-    "FT2232HL-REEL", "B2B-PH-SM4-TB(LF)(SN)", "B2B-PH-K-S(LF)(SN)", "S2B-PH-K-S(LF)(SN)", "93LC46BT-I/SN",
-    # the X3 swap (2026-12-03): the Hirose socket whose card opening faced into the board
-    "DM3D-SF",
-}
-# The designator LD5 was reused on 2026-11-28 for the DONE LED (LTST-C191KFKT, docs/led_port.md), so it left STALE_REFS.
-STALE_REFS = {"U5", "U6", "R78", "R104", "R105", "R106", "R109", "R110", "R111", "R112", "C162"}
-
-# LD0 parts whose datasheet numbers the pins differently from the footprint
-# (anodes 1/3/5, cathodes 2/4/6 on the board).
-LD0_NUMBERING = {
-    "19-337/R6GHBHC-A01/2T": [
-        "  Its datasheet's pin numbers depend on the revision: Rev.4 (DSE-0002657)",
-        "  numbers the cathodes 1-3 and the anodes 4-6, Rev.6 numbers them like the",
-        "  footprint. Follow the cathode mark, not the pad numbers.",
-    ],
-}
-
-
-def ld0_numbering_lines(mpn):
-    return LD0_NUMBERING.get(mpn, [])
-
-
-def clean(value):
-    return " ".join((value or "").split())
-
-
-def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest().upper()
-
-
-def git_commit():
-    result = subprocess.run(
-        ["git", "-C", ROOT, "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return result.stdout.strip()
-
-
-def source_line():
-    """'Source commit: <HEAD>' when the PCB is committed as is, otherwise say it is a working copy after HEAD."""
-    dirty = subprocess.run(
-        ["git", "-C", os.path.dirname(PCB), "status", "--porcelain", "--", os.path.basename(PCB)],
-        check=True, capture_output=True, text=True,
-    ).stdout.strip()
-    if dirty.startswith("??"):    # Rev 2: the PCB is not in git at all, so no commit describes it
-        return "Source: untracked working copy, not yet in git (the PCB SHA-256 below identifies it)"
-    if dirty:
-        return f"Source: working copy after commit {git_commit()[:7]} (the PCB SHA-256 below identifies it)"
-    return f"Source commit: {git_commit()}"
-
-
-def configure():
-    global PCB
-    global ASSEMBLY
-    global BOM_FILENAME
-    global CPL_FILENAME
-    global NOTES_FILENAME
-    global DRAWING_FILENAME
-    global RELEASE_NAME
-    global ASSEMBLER_NEUTRAL
-    global ASSEMBLER
-    global RELEASE_DATE
-    global FAB_ARCHIVE
-    global FAB_NOTES
-    global ASSEMBLY_ARCHIVE
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pcb", default=PCB, help="PcbDoc used for placement data")
-    parser.add_argument(
-        "--assembly-dir", default=ASSEMBLY, help="directory for generated outputs"
-    )
-    parser.add_argument(
-        "--release-prefix",
-        help="filename prefix; omitted to preserve the production release names",
-    )
-    parser.add_argument("--release-name", default=RELEASE_NAME)
-    parser.add_argument("--release-date", default=RELEASE_DATE)
-    parser.add_argument(
-        "--assembler",
-        choices=("pcbway", "jlcpcb", "neutral"),
-        default="pcbway",
-        help="assembler the release is written for (default pcbway)",
-    )
-    parser.add_argument(
-        "--assembler-neutral",
-        action="store_true",
-        help="same as --assembler neutral: a separate HDI-capable assembler",
-    )
-    parser.add_argument("--fab-archive", default=FAB_ARCHIVE,
-                        help="fabrication ZIP the PCBWay notes point to")
-    parser.add_argument("--fab-notes", default=FAB_NOTES,
-                        help="fabrication notes file (inside the ZIP) the PCBWay notes point to")
-    args = parser.parse_args()
-    FAB_NOTES = args.fab_notes
-    if not (isinstance(args.release_date, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", args.release_date)):
-        parser.error("TODO(release): set RELEASE_DATE (YYYY-MM-DD) in this file, or pass --release-date")
-    # the fabrication ZIP keeps its own date (FAB_RELEASE_DATE, the date tools/package_fabrication_release.py wrote
-    # it with): an assembly-only re-issue must not point PCBWay at a fabrication ZIP that does not exist
-    FAB_ARCHIVE = args.fab_archive or f"{RELEASE_PREFIX}_PCBWay_Fabrication_{FAB_RELEASE_DATE}.zip"
-    ASSEMBLY_ARCHIVE = f"{RELEASE_PREFIX}_PCBWay_Assembly_{args.release_date}.zip"
-
-    PCB = os.path.abspath(args.pcb)
-    ASSEMBLY = os.path.abspath(args.assembly_dir)
-    RELEASE_NAME = args.release_name
-    RELEASE_DATE = args.release_date
-    ASSEMBLER = "neutral" if args.assembler_neutral else args.assembler
-    ASSEMBLER_NEUTRAL = ASSEMBLER == "neutral"
-    if ASSEMBLER != "pcbway":
-        BOM_FILENAME = f"{RELEASE_PREFIX}_JLCPCB_BOM.csv"
-        CPL_FILENAME = f"{RELEASE_PREFIX}_JLCPCB_CPL.csv"
-    if args.release_prefix:
-        BOM_FILENAME = f"{args.release_prefix}_BOM.csv"
-        CPL_FILENAME = f"{args.release_prefix}_CPL.csv"
-        NOTES_FILENAME = f"{args.release_prefix}_Assembly_Notes.txt"
-        DRAWING_FILENAME = f"{args.release_prefix}_Assembly_Drawing_{{side}}.pdf"
-    if not os.path.isfile(PCB):
-        parser.error(f"PCB does not exist: {PCB}")
-
-
-def read_board():
-    board_file = olefile.OleFileIO(PCB)
-    indexed_components = {
-        index: record
-        for index, record in kvs(
-            board_file, "Components6/Data", "SOURCEDESIGNATOR="
-        ).items()
-    }
-    components = {
-        record["SOURCEDESIGNATOR"]: record for record in indexed_components.values()
-    }
-
-    data = board_file.openstream("Pads6/Data").read()
-    pads = []
-    offset = 0
-    while offset + 5 <= len(data):
-        record_type = data[offset]
-        record_length = struct.unpack("<I", data[offset + 1 : offset + 5])[0]
-        if record_type != 2:
-            break
-        name = data[offset + 6 : offset + 6 + data[offset + 5]].decode("latin-1")
-        offset += 5 + record_length
-        for _ in range(3):
-            block_length = struct.unpack("<I", data[offset : offset + 4])[0]
-            offset += 4 + block_length
-        block_length = struct.unpack("<I", data[offset : offset + 4])[0]
-        body = data[offset + 4 : offset + 4 + block_length]
-        offset += 4 + block_length
-        block_length = struct.unpack("<I", data[offset : offset + 4])[0]
-        offset += 4 + block_length
-        if len(body) < 60:
-            continue
-
-        component_index = struct.unpack("<h", body[7:9])[0]
-        component = indexed_components.get(component_index, {})
-        ref = component.get("SOURCEDESIGNATOR")
-        if not ref:
-            continue
-        x = struct.unpack("<i", body[13:17])[0] * U
-        y = struct.unpack("<i", body[17:21])[0] * U
-        size_x = struct.unpack("<i", body[21:25])[0] * U
-        size_y = struct.unpack("<i", body[25:29])[0] * U
-        hole = struct.unpack("<i", body[45:49])[0] * U
-        rotation = struct.unpack("<d", body[52:60])[0]
-        if round(rotation) % 180 == 90:
-            size_x, size_y = size_y, size_x
-        round_pad = body[49] == body[50] == body[51] == 1
-        pads.append(
-            {
-                "ref": ref,
-                "pad": name,
-                "layer": LAYER.get(body[0], str(body[0])),
-                "x": x,
-                "y": y,
-                "sx": size_x,
-                "sy": size_y,
-                "hole": hole,
-                "round": round_pad,
-            }
-        )
-    board_file.close()
-    return components, pads
-
-
-def component_geometry(components, pads):
-    grouped = defaultdict(list)
-    for pad in pads:
-        grouped[pad["ref"]].append(pad)
-
-    geometry = {}
-    for ref, component in components.items():
-        if ref in ARTWORK_REFS:
-            continue
-        component_pads = grouped.get(ref, [])
-        if not component_pads:
-            raise ValueError(f"{ref} has no PCB pads")
-        x0 = min(pad["x"] - pad["sx"] / 2 for pad in component_pads)
-        x1 = max(pad["x"] + pad["sx"] / 2 for pad in component_pads)
-        y0 = min(pad["y"] - pad["sy"] / 2 for pad in component_pads)
-        y1 = max(pad["y"] + pad["sy"] / 2 for pad in component_pads)
-        pcb_layer = "Bottom" if component.get("LAYER") == "BOTTOM" else "Top"
-        geometry[ref] = {
-            "ref": ref,
-            "footprint": component.get("PATTERN", ""),
-            "layer": ASSEMBLY_LAYER_OVERRIDES.get(ref, pcb_layer),
-            "pcb_layer": pcb_layer,
-            "rotation": int(round(float(component.get("ROTATION", "0")))) % 360,
-            "x": (x0 + x1) / 2,
-            "y": (y0 + y1) / 2,
-            "bbox": (x0, y0, x1, y1),
-            "pads": component_pads,
-            "has_smd": any(pad["hole"] <= 1e-6 for pad in component_pads),
-            "has_th": any(pad["hole"] > 1e-6 for pad in component_pads),
-        }
-    return geometry
-
-
-def schematic_parts():
-    return {
-        ref: component
-        for ref, component in bom_audit.load_components().items()
-        if component["lib"] not in NON_PART_LIBS
-    }
-
-
-def make_bom(parts, geometry):
-    groups = {}
-    for ref, component in parts.items():
-        params = component["params"]
-        if params.get("DNS") == "Yes":
-            continue
-        mpn = clean(params.get("MANF#")) or clean(params.get("Comment"))
-        manufacturer = clean(params.get("MANF"))
-        maker = next((m for prefix, m in MPN_MANUFACTURER.items() if mpn.startswith(prefix)), None)
-        if maker and maker != manufacturer:
-            MANUFACTURER_FIXES.append((ref, manufacturer, mpn, maker))
-            manufacturer = maker
-        footprint = component["fp"] or geometry[ref]["footprint"]
-        key = (mpn, manufacturer, footprint)
-        groups.setdefault(key, []).append(ref)
-
-    rows = []
-    for (mpn, manufacturer, footprint), refs in groups.items():
-        refs = sorted(refs, key=bom_audit.natkey)
-        comments = sorted(
-            {
-                clean(parts[ref]["params"].get("Comment"))
-                for ref in refs
-                if clean(parts[ref]["params"].get("Comment"))
-            }
-        )
-        assembly_types = {
-            "Mixed"
-            if geometry[ref]["has_smd"] and geometry[ref]["has_th"]
-            else "THT"
-            if geometry[ref]["has_th"]
-            else "SMT"
-            for ref in refs
-        }
-        if len(assembly_types) != 1:
-            raise ValueError(f"mixed assembly types in BOM group {refs}")
-        lcsc = LCSC_CODES.get(mpn, "")
-        physical_quantity = x2_strip_count() if refs == ["X2"] else len(refs)
-        if refs == ["X2"]:
-            sourcing_note = (
-                "MANUAL REVIEW: one PCB designator represents "
-                + " and ".join(f"{NUMBER_WORDS[len(runs)]} {ways}-pin"
-                               for _, ways, _, _, runs in X2_STRIPS)
-                + " underside THT header strips"
-            )
-        elif lcsc:
-            sourcing_note = (
-                f"Exact LCSC identity {LCSC_SOURCES.get(mpn, 'from the 2026-09 sourcing audit')}; "
-                "revalidate identity, stock, and lifecycle before ordering"
-            )
-        else:
-            sourcing_note = (
-                "No exact LCSC code verified; resolve an exact approved part or "
-                "consign before ordering"
-            )
-        rows.append(
-            {
-                "Comment": " / ".join(comments) or mpn,
-                "Designator": ",".join(refs),
-                "Footprint": footprint,
-                "LCSC Part #": lcsc,
-                "Manufacturer": manufacturer,
-                "Manufacturer Part Number": mpn,
-                "Qty per PCB": str(physical_quantity),
-                "Assembly Type": next(iter(assembly_types)),
-                "Sourcing Note": sourcing_note,
-                "_refs": refs,
-            }
-        )
-    rows.sort(key=lambda row: bom_audit.natkey(row["_refs"][0]))
-    return rows
-
-
-PCBWAY_COLUMNS = [
-    "Item #",
-    "Designator",
-    "Qty",
-    "Manufacturer",
-    "Mfg Part #",
-    "Description / Value",
-    "Package/Footprint",
-    "Type",
-    "Your Instructions / Notes",
-]
-
-# Footprint names that are not package names, spelled out for PCBWay's buyers.
-PACKAGE_NAMES = {
+PCBWAY_COLUMNS = ["Item #", "Designator", "Qty", "Manufacturer", "Mfg Part #", "Description / Value", "Package/Footprint",
+                  "Type", "Your Instructions / Notes"]
+PACKAGE_NAMES = {   # footprint names that are not package names, spelled out for the buyer
     "742C043": "CTS 742C043: 2-element concave resistor array, 1.6 x 1.6 mm, 0.8 mm pitch",
     "742C083": "CTS 742C083: 4-element concave resistor array, 3.2 x 1.6 mm, 0.8 mm pitch",
     "742C163": "CTS 742C163: 8-element concave resistor array, 6.4 x 1.6 mm, 0.8 mm pitch",
@@ -616,465 +123,574 @@ PACKAGE_NAMES = {
     "FT2232HQ-QFN64": "QFN-64, 9 x 9 mm body, 0.5 mm pitch, 4.20 mm exposed pad (pad EP)",
     "TSOPII-54": "TSOP-II-54, 400 mil, 0.8 mm pitch",
     "SOIC-8_208MIL": "SOIC-8, 208 mil (5.3 mm) body",
-    "SPI-8_SOIC_150": "SOIC-8, 150 mil (3.9 mm) body",
     "MSOP-8_3X3_P0.65": "MSOP-8, 3 x 3 mm body, 0.65 mm pitch",
     "QFN28-UFD-4X5": "QFN-28 (ADI UFD), 4 x 5 mm, 0.5 mm pitch, exposed pad (pin 29)",
     "SOT23-5": "SOT-23-5",
     "MOLEX-105017-0001": "Molex 105017 micro-USB-B, SMT with plated slots and holes",
+    X3_PATTERN: "Molex 503398 microSD push-push socket, SMT, 13.1 x 14.05 mm, 1.28 mm high",
     "JST-S2B-PH-SM4-TB": "JST PH 2-pin side-entry SMT header, 2.0 mm pitch",
-    "3M-2908-05WB-MG": "3M 2908-05WB-MG microSD push-push socket, SMT, 14.0 x 14.2 x 1.85 mm",
+    "JST-SM04B-SRSS-TB": "JST SH 4-pin side-entry SMT header, 1.0 mm pitch",
     "2X06": "2x6 2.54 mm female header, through-hole",
     "PTS810": "C&K PTS810 SMT tactile switch, 4.2 x 3.2 mm",
 }
-
-# Per-MPN instructions written into the BOM line itself, where PCBWay's buyer reads them.
-PCBWAY_LINE_NOTES = {
-    "XC7A35T-2CPG236I": (
-        "Speed grade -2, industrial temperature: the approved substitute for XC7A35T-1CPG236C "
-        "(same die, package and pinout). Buy only from an AMD-authorized distributor (e.g. Digi-Key, Mouser, Avnet); "
-        "no local, broker or open-market stock. 0.5 mm BGA: X-ray every board. "
-        "Moisture sensitive: follow the MSL label."
-    ),
-    "FT2232HQ-REEL": (
-        "Buy only from an FTDI-authorized distributor (FTDI clones exist); no broker "
-        "stock. QFN-64: exposed pad EP is GND with filled and capped vias (via-in-pad, see notes): "
-        "use a windowpane paste aperture on EP. Moisture sensitive: follow the MSL label."
-    ),
-    "AS4C32M16SB-7TCN": "Moisture sensitive: follow the MSL label.",
-    "W25Q128JVSIQ": "Moisture sensitive: follow the MSL label.",
-    "LTC3556EUFD#PBF": (
-        "Bottom side. Exposed pad (pin 29) is GND: reduced, windowpane paste. The tape-and-reel "
-        "ordering code LTC3556EUFD#TRPBF is the same part. Follow the MSL label."
-    ),
-    "SC189ASKTRT": "U7 = 1.0 V FPGA core (the only SOT-23-5 on the board).",
-    "DFE252012F-2R2M=P2": (
-        "L1, L2, L9 = 2.2 uH. Look-alike 2520 bodies: L3 is 1.5 uH (DFE252010P-1R5M=P2) and L8 "
-        "3.3 uH (DFE252012F-3R3M=P2). Load each position from its own reel."
-    ),
-    "DFE252010P-1R5M=P2": "L3 = 1.5 uH (U7 buck). Look-alike of L1/L2/L8/L9: load from its own reel.",
-    "DFE252012F-3R3M=P2": "L8 = 3.3 uH (U8 PowerPath). Look-alike of L1/L2/L3/L9: load from its own reel.",
-    "19-337/R6GHBHC-A01/2T": (
-        "Water-clear lens. Polarity: cathodes on the WEST side, the cathode-mark column (board footprint "
-        "pads 2, 4, 6; datasheet Rev.4 numbers them 1, 2, 3, Rev.6 like the footprint); anodes on the east "
-        "side (opposite to LD1-LD5; LD6, turned 180 degrees, faces the same way as LD0). "
-        "The drawing's red bar and the silkscreen dot mark the cathode column."
-    ),
-    "105017-0001": (
-        "Rated for ONE reflow: place in the last (top) reflow. Shell stakes in plated "
-        "slots MS1/MS2: hand-solder from the bottom after reflow (see notes)."
-    ),
-    # PPTC062LFBN-RC (J1): no entry since 2026-11-21, J1 is shipped loose and its line carries loose_note()
-    # 2908-05WB-MG (X3) and S2B-PH-SM4-TB(LF)(SN) (X4): see EDGE_LINE_NOTES (edge words from the mating gate)
-    SERIES_R_MPN: (
-        "SI-critical 22 ohm series resistors on the SDRAM data bus (11 bottom, 5 top). Place each exactly at its "
-        "CPL position, side and rotation; no other value, size or position. R127, R129-R132 sit in a tight "
-        "column beside U1 on top. Some pads carry filled and capped vias (see notes)."
-    ),
-}
-
-# Edge connectors (2026-12-03): (designator, BOM line note) whose {edge} / {compass} / {span} / {side} come from the
-# mating gate's result for that designator (mating_edge(); it refuses unless the opening is at a board edge).
-EDGE_LINE_NOTES = {
-    "2908-05WB-MG": ("X3", (
-        "microSD push-push socket, {side} side: the card slot faces the {edge} ({compass}) {span} board edge. "
-        "Lock pads G1/G2 at the slot corners, shell tabs G3/G4 at the rear; all four are GND and soldered."
-    )),
-    "S2B-PH-SM4-TB(LF)(SN)": ("X4", (
-        "Side-entry SMT, {side} side: the plug opening faces the {edge} board edge, no hand soldering. "
-        "Polarity: pin 1 (the WEST contact, red dot on the drawing, silkscreen dot) is battery +, pin 2 is GND."
-    )),
-}
-
-
-def edge_line_note(mpn):
-    """The BOM line note of an edge connector, its edge words from the mating gate; '' for other MPNs."""
-    if mpn not in EDGE_LINE_NOTES:
-        return ""
-    ref, text = EDGE_LINE_NOTES[mpn]
-    word, r = mating_edge(ref)
-    note = text.format(edge=word, compass=r["edge_compass"], span=r["edge_span"], side=r["side"].lower())
-    if mpn in REFLOW_LIMITS:
-        note += f" Reflow: {REFLOW_LIMITS[mpn][1]} (datasheet process rating), one reflow (top side, last)."
-    return note
-
-
-# Reflow limits stricter than the J-STD-020 260 C class (2026-12-03 review): MPN -> (designator, limit, datasheet file in
-# the repository's Datasheet/ folder, regex its page-1 text must match). They go into the sensitive-parts box, the
-# reflow paragraph, the part's BOM line and REQUIRED ORDER REVIEW; check_reflow_limits() re-reads the datasheet.
-DATASHEETS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Datasheet"))
-REFLOW_LIMITS = {
-    "2908-05WB-MG": ("X3", "peak 250 C maximum, at most 40 s above 230 C", "3M_2900_sd_card_socket_ts2197.pdf",
-                     r"Process Rating: Maximum 250\W*C, with 40 seconds over 230\W*C"),
-}
-
-
-def check_reflow_limits(bom_rows, geometry):
-    """Fail unless every REFLOW_LIMITS part is on the BOM under its designator, sits on the top side (the notes say
-    "top side, last" for it), and its datasheet (when the folder is present: Datasheet/ is not in git) still states
-    the limit."""
-    for mpn, (ref, _, pdf, rx) in REFLOW_LIMITS.items():
-        refs = next((row["_refs"] for row in bom_rows if row["Manufacturer Part Number"] == mpn), None)
-        if refs is None or ref not in refs:
-            raise ValueError(f"REFLOW_LIMITS: {mpn} is not on the BOM as {ref} (refs {refs})")
-        if geometry[ref]["layer"] != "Top":
-            raise ValueError(f"REFLOW_LIMITS: {ref} is on the {geometry[ref]['layer']} side; the notes assume the top "
-                             "side (reflowed last) -- rewrite the reflow sentences before releasing")
-        path = os.path.join(DATASHEETS, pdf)
-        if not os.path.exists(path):
-            print(f"WARNING: {path} not found; {mpn}'s reflow limit not re-read from the datasheet")
-            continue
-        with fitz.open(path) as doc:
-            if not re.search(rx, doc[0].get_text()):
-                raise ValueError(f"REFLOW_LIMITS: {pdf} page 1 no longer matches {rx!r}")
-
-
-# Buyer-facing descriptions where the schematic SPEC is mostly design commentary.
-DESCRIPTION_OVERRIDES = {
-    "2908-05WB-MG": "3M microSD card socket, push-push, normal polarization, 8 contacts, SMT, 1.85 mm",
+DESCRIPTION_OVERRIDES = {   # where the schematic's SPEC is mostly design commentary
+    X3_MPN: "microSD card socket, push-push, 8 contacts, SMT, 1.28 mm high",
     "ECS-3225SMV-120-FP-TR": "12 MHz HCMOS SMD oscillator, +-10 ppm, 1.62-3.63 V, 3.2 x 2.5 mm",
-    "LTC3556EUFD#PBF": ("USB power manager with PowerPath, 4.2 V Li-ion charger, two 400 mA buck "
-                        "regulators and a 1 A buck-boost, QFN-28 4 x 5 mm (UFD), exposed pad"),
+    "LTC3556EUFD#PBF": "USB power manager with PowerPath, 4.2 V Li-ion charger, two 400 mA buck regulators and a 1 A buck-boost, "
+                       "QFN-28 4 x 5 mm (UFD), exposed pad",
     "SC189ASKTRT": "1.5 A synchronous buck regulator, fixed 1.0 V output, SOT-23-5",
+    "SM04B-SRSS-TB(LF)(SN)": "JST SH 1.0 mm, 4 circuits, side-entry SMT header with fixing tabs (STEMMA QT / Qwiic)",
     "LTST-C191KGKT": "green 0603 SMD indicator LED",
-    "LTST-C191KFKT": "orange 0603 SMD indicator LED",
-    "LTST-C191KSKT": "yellow 0603 SMD indicator LED",
     "LTST-C191KRKT": "red 0603 SMD indicator LED",
+    "LTST-C191KSKT": "yellow 0603 SMD indicator LED",
+    "LTST-C191TBKT-5A": "blue 0603 SMD indicator LED, 470-475 nm, VF 2.65-3.05 V at 5 mA",
     "742C163101JP": "8 x 100 ohm +-5% isolated concave resistor array, 6.4 x 1.6 mm, 0.8 mm pitch",
     "MSASJ105BB5475MFNA01": "4.7uF X5R 6.3V +-20% 0402 MLCC, 0.65 mm max",
 }
-
-# X2's header strips: (MPN, pins per strip, description, package, the X2 pin runs it fills, one strip each).
-# Rev 2 (2026-11-11): both landings moved one pin west, so each row of X2 splits 10 + 10 and all four strips
-# are one part number. Sources: the Rev 2 schematic's X2 (zulu_a7_2.SchDoc) MANF "Sullins", MANF#
-# "4x PRPC010SAAN-RC", SPEC "PRPC010SAAN-RC 1x10 for pins 1-10, 11-20, 21-30 and 31-40"; the Rev 2 board's
-# X2 pads (pins 1-10 and 21-30 at x 59.69..36.83, pins 11-20 and 31-40 at x 24.13..1.27, rows y 24.13 and
-# 1.27). Rev 1 was 2 x PRPC009SAAN-RC (pins 1-9, 21-29) + 2 x PRPC011SAAN-RC (pins 10-20, 30-40).
-# check_x2() fails the release unless the schematic MANF#/MANF list exactly these (quantity, MPN) pairs and
-# the board's X2 pads split into exactly these pin runs.
-X2_MAKER = "Sullins"
-X2_STRIPS = [
-    ("PRPC010SAAN-RC", 10,
-     "1x10 male breakaway header strip, 2.54 mm pitch, 0.64 mm square pins, gold flash",
-     "1x10 through-hole strip", [(1, 10), (11, 20), (21, 30), (31, 40)]),
-]
-NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four"}
-
-# Parts PCBWay buys but does NOT solder: packed loose with each board (board owner, 2026-11-21: "let's also have the
-# headers be shipped loose on all boards"; the Asar Feather's LOOSE_PARTS pattern). Each entry is one BOM purchase
-# line: (MPN, maker, qty per board). The designator is not placed, not in the CPL and not DNS; its plated holes stay
-# empty. check_loose() holds this table to the schematic MANF#/MANF and X2's line to X2_STRIPS; validate() holds the
-# written BOM, CPL, notes and drawings to it. PCBWay mode only (loose_refs() is empty in the JLCPCB/neutral modes).
-LOOSE_PARTS = {
-    "J1": [("PPTC062LFBN-RC", "Sullins", 1)],     # 2x6 female Pmod socket, top side
-    "X2": [("PRPC010SAAN-RC", "Sullins", 4)],     # four 1x10 strips, housings on the bottom side
+MSL = "Moisture sensitive: follow the MSL label."
+LINE_NOTES = {   # part number: the instruction in its BOM line
+    U1_MPN: f"Buy this number. If it cannot be had, approved in this order: {', '.join(U1_ALTERNATES)}. One part number for the "
+            f"whole order; name it in the quote. AMD-authorized distributors only, no broker stock. X-ray every board. {MSL}",
+    "FT2232HQ-REEL": "FT2232HQ-TRAY is the same part. FTDI-authorized distributors only (clones exist); report any other source "
+                     f"before you buy. Exposed pad EP: the paste layer already has nine windows, do not reduce it further. {MSL}",
+    "AS4C32M16SB-7TCN": MSL,
+    "W25Q128JVSIQ": MSL,
+    "LTC3556EUFD#PBF": "Bottom side. LTC3556EUFD#TRPBF (tape and reel) is the same part. Exposed pad 29: windowpane paste, "
+                       f"{U8_WINDOWS}. {MSL}",
+    "SC189ASKTRT": "U7 = 1.0 V FPGA core supply (the only SOT-23-5 on the board). Check the joint of lead 4 on every board before any "
+                   "power (see notes).",
+    "DFE252012F-2R2M=P2": "L1, L2, L9 = 2.2 uH. Look-alike bodies: L3 is 1.5 uH and L8 3.3 uH. Load each position from its own "
+                          "reel.",
+    "DFE252010P-1R5M=P2": "L3 = 1.5 uH. Look-alike of L1, L2, L8 and L9: load from its own reel.",
+    "DFE252012F-3R3M=P2": "L8 = 3.3 uH. Look-alike of L1, L2, L3 and L9: load from its own reel.",
+    "MSASJ105BB5475MFNA01": "Must stay 4.7 uF: core supply capacitor of the USB chip.",
+    "RC0201FR-07150KL": "R113: check both joints on every board before any power (see notes).",
+    "RC0201FR-07324KL": "R115: check both joints on every board before any power (see notes).",
+    SERIES_R_MPN: "Series resistors of the SDRAM data bus. No substitute in value or package. Place them exactly as in the CPL.",
+    "GRM0335C1H331JE01D": "The number on the Rev 4 BOM had a wrong suffix. Buy this one.",
 }
-LOOSE_TYPE = "Ship loose"          # BOM Type of a loose line: bought, not placed
-LOOSE_INSTRUCTION = "SHIP LOOSE - do not solder, pack with each board."   # validate() requires it on every loose line
-LOOSE_WHAT = {"J1": "header", "X2": "strips"}
-# 2026-11-21 review: the notes must never ask PCBWay to solder (by hand or selectively), fit, mount, populate (or leave
-# unpopulated), or depanel before fitting, a loose designator. FIT_WORDS is that wording; LOOSE_NOTE_PHRASES are the
-# only places it may appear inside the SHIPPED LOOSE paragraphs and the "Loose parts" form line (loose_notes_problems).
-FIT_WORDS = re.compile(r"solder|\bfit|\bmount|populat|depanel|\binstall|\binsert", re.I)
-LOOSE_NOTE_PHRASES = ("do NOT solder them", "do NOT solder it", "do not solder", "NOT soldered", "no solder",
-                      "we fit the strips on the underside and solder them ourselves", "we solder it ourselves")
-# a loose part's plated holes stay on the board: the short-edge list names them with this mark (like JP3/JP4's DNS)
-LOOSE_EDGE_MARK = "(bare plated holes, header shipped loose)"
-# what the drawings draw: DNP = dashed grey outline + red "DNP <ref>" label; a loose header = red "holes left empty"
-# label in a white box (X2: no outline; J1: inside a dashed grey outline). The PCBWay footer says so, word for word.
-LOOSE_LEGEND = ('Dashed grey outline + red "DNP" label = not placed (DNS); red "holes left empty" label = header '
-                'shipped loose.')
+LED_LINE_NOTES = {   # added to the polarity text
+    "LTST-C191TBKT-5A": f" Order the -5A version (graded at 5 mA), not the plain LTST-C191TBKT. ESD sensitive ({LD5_ESD} V HBM): "
+                        f"ground operators and tools. Solder {LD5_FLOOR}.",
+}
+LD0_NOTE = ("Water-clear lens. Polarity: cathodes on the {side} side, the column with the cathode mark (pads 2, 4, 6 of the "
+            "board; some data sheet revisions number them 1, 2, 3: follow the mark). The red bar on the drawing and the white "
+            f"dot on the board mark that column. A part turned by 180 degrees fits but stays dark. ESD sensitive ({LD0_ESD} V "
+            "HBM). LCSC stocks it.")
+EDGE_LINE_NOTES = {   # part number: (designator, text); the edge words come from the mating gate
+    X3_MPN: ("X3", "microSD socket, {side} side, NEW against Rev 4. Card opening to the {edge} ({compass}) board edge, rotation "
+                   "{rot}. One reflow, together with U1: "
+                   f"{X3_PEAK[0]}-{X3_PEAK[1]} C peak, {X3_ABOVE_220[0]}-{X3_ABOVE_220[1]} s above 220 C at its joints. Do not "
+                   "wash. No card in it during soldering."),
+    "105017-0001": ("X1", "Micro-USB, {side} side, opening to the {compass} edge. Rated for ONE reflow: Top side pass only. "
+                          "Shell legs in the slots MS1 and MS2: pin-in-paste, touch-up from the Top only (see notes)."),
+    "S2B-PH-SM4-TB(LF)(SN)": ("X4", "Side-entry SMT, {side} side: plug opening to the {compass} edge. Pin 1 (the {pin1} "
+                                    "contact, red dot on the drawing, white dot on the board) is battery +, pin 2 is GND."),
+    "SM04B-SRSS-TB(LF)(SN)": ("X5", "Side-entry SMT, {side} side: plug opening to the {compass} edge. Pin 1 (the {pin1} "
+                                    "contact, red dot on the drawing, white dot on the board) is GND."),
+}
+
+# ---- parts that are bought but not soldered: one BOM line each, holes stay empty -------------------------------------------
+LOOSE_PARTS = {   # designator: (part number, maker, quantity per board, what, description, package, extra text of the BOM line)
+    "J1": ("PPTC062LFBN-RC", "Sullins", 1, "header", "2x6 female header, 2.54 mm pitch, through-hole, 12 way (Pmod)",
+           "2x6 2.54 mm female header, through-hole", ""),
+    "X2": ("PRPC010SAAN-RC", "Sullins", 4, "strips", "1x10 male breakaway header strip, 2.54 mm pitch, 0.64 mm square pins, "
+                                                     "gold flash",
+           "1x10 through-hole strip", " (one strip each for X2 pins 1-10, 11-20, 21-30 and 31-40)"),
+}
+X2_RUNS = [(1, 10), (11, 20), (21, 30), (31, 40)]   # the pins of the four strips; check_parts() holds them to the pads
+LOOSE_TYPE = "Ship loose"
+LOOSE_NOTE = ("SHIP LOOSE - do not solder. Buy {qty} per assembled board and pack {qty} with each assembled "
+              "board{extra}. {ref}'s {holes} plated holes stay EMPTY: no paste, no solder. We solder the {what} ourselves. Not "
+              "in the CPL.")
+DNS_NOTE = "DNS - do not populate, do not buy. Bare plated holes: no paste, no solder."
+LOOSE_LEGEND = ('Dashed grey outline + red "DNP" label = not placed (DNS); red "holes left empty" label = header shipped loose.')
+FIT_WORDS = re.compile(r"solder|\bfit|\bmount|populat|\binstall|\binsert", re.I)   # never asked for a loose part
 
 
-def loose_note(ref, qty, holes, extra=""):
-    """The BOM instruction of a ship-loose line (Asar's LOOSE_NOTE, with the designator's own hole count)."""
-    return (f"{LOOSE_INSTRUCTION} Buy {qty} per board and pack {qty} with each finished board{extra}; "
-            f"{ref}'s {holes} plated holes stay EMPTY at assembly (no paste, no solder; we fit the "
-            f"{LOOSE_WHAT[ref]} ourselves). Not in the CPL.")
+# ---- small helpers -----------------------------------------------------------------------------------------------------
+def clean(value):
+    return " ".join((value or "").split())
 
 
-def loose_refs(parts):
-    """PCBWay mode: the designators PCBWay buys and ships loose (LOOSE_PARTS, not DNS). None in the other modes."""
-    if ASSEMBLER != "pcbway":
-        return set()
-    return {ref for ref in LOOSE_PARTS if ref in parts and parts[ref]["params"].get("DNS") != "Yes"}
+def join_and(items):
+    items = [str(i) for i in items]
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def by_ref(refs):
+    return sorted(refs, key=natkey)
+
+
+def refuse(faults, what):
+    """ValueError with every fault of the list, if there is one."""
+    if faults:
+        raise ValueError(what + ": " + "; ".join(faults))
+
+
+def configure():
+    """(assembly folder, file for the order form texts) from the command line."""
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--assembly-dir", default=RC.ASSEMBLY, help="folder of the release files")
+    parser.add_argument("--form-out", default=os.path.join(tempfile.gettempdir(), RC.RELEASE_PREFIX + "_order_form.txt"),
+                        help="file for the texts of the order form, outside the repository")
+    args = parser.parse_args()
+    form = os.path.abspath(args.form_out)
+    folder = os.path.dirname(form)
+    while folder != os.path.dirname(folder):
+        if os.path.exists(os.path.join(folder, ".git")) or os.path.normcase(folder) == os.path.normcase(RC.FAB_B):
+            parser.error("--form-out must lie outside the repository")
+        folder = os.path.dirname(folder)
+    return os.path.abspath(args.assembly_dir), form
+
+
+# ---- board and schematics ------------------------------------------------------------------------------------------------
+def read_board():
+    """(component records by designator, pads with a designator, white dots {designator: (x, y)}). Pad sizes turned with the pad."""
+    ole = olefile.OleFileIO(RC.PCB)
+    records = kvs(ole, "Components6/Data", "SOURCEDESIGNATOR=")
+    dots = {}
+    for arc in fab_facts.simple_records(ole.openstream("Arcs6/Data").read(), 1):
+        owner = records.get(struct.unpack_from("<H", arc, 7)[0])
+        x, y, radius = (v * U for v in struct.unpack_from("<3i", arc, 13))
+        if arc[0] in (33, 34) and owner and radius < 0.15:   # the two overlays; the dots are arcs of 0.1 mm radius
+            dots[owner["SOURCEDESIGNATOR"]] = (x, y)
+    outline = next(iter(kvs(ole, "Board6/Data", "VX0=").values()))
+    ole.close()
+    corners = [tuple(float(outline[f"V{a}{k}"].removesuffix("mil")) * 0.0254 for a in "XY")
+               for k in range(sum(1 for key in outline if re.fullmatch(r"VX\d+", key)))]
+    x0, y0, x1, y1 = RC.OUTLINE
+    if {(round(x, 3), round(y, 3)) for x, y in corners} != {(x, y) for x in (x0, x1) for y in (y0, y1)}:
+        raise ValueError(f"the board outline is not the {RC.BOARD_WIDTH:.2f} x {RC.BOARD_HEIGHT:.2f} mm rectangle: {corners}")
+    pads = []
+    for pad in fab_facts.read_board(RC.PCB)["pads"]:
+        if RC.is_free(pad):
+            continue                    # the fiducials
+        turned = round(pad["rot"]) % 180 == 90
+        pads.append({"ref": pad["ref"], "pad": pad["pad"], "layer": pad["layer"], "net": pad["net"], "x": pad["x"], "y": pad["y"],
+                     "sx": pad["sy" if turned else "sx"], "sy": pad["sx" if turned else "sy"], "hole": pad["hole"],
+                     "round": all(size[2] == 1 for size in pad["size"].values())})
+    return {record["SOURCEDESIGNATOR"]: record for record in records.values()}, pads, dots
+
+
+def component_geometry(components, pads):
+    grouped = defaultdict(list)
+    for pad in pads:
+        grouped[pad["ref"]].append(pad)
+    geometry = {}
+    for ref, component in components.items():
+        if ref in ARTWORK_REFS:
+            continue
+        own = grouped.get(ref)
+        if not own:
+            raise ValueError(f"{ref} has no PCB pads")
+        boxes = [pad_box(pad) for pad in own]
+        x0, y0 = (min(box[k] for box in boxes) for k in (0, 1))
+        x1, y1 = (max(box[k] for box in boxes) for k in (2, 3))
+        pcb_layer = "Bottom" if component.get("LAYER") == "BOTTOM" else "Top"
+        geometry[ref] = {
+            "ref": ref, "footprint": component.get("PATTERN", ""), "layer": ASSEMBLY_LAYER_OVERRIDES.get(ref, pcb_layer),
+            "rotation": int(round(float(component.get("ROTATION", "0")))) % 360, "x": (x0 + x1) / 2, "y": (y0 + y1) / 2,
+            "bbox": (x0, y0, x1, y1), "pads": own, "at": {pad["pad"]: pad for pad in own},
+            "has_smd": any(pad["hole"] <= 1e-6 for pad in own)}
+    return geometry
+
+
+def pad_box(pad):
+    return pad["x"] - pad["sx"] / 2, pad["y"] - pad["sy"] / 2, pad["x"] + pad["sx"] / 2, pad["y"] + pad["sy"] / 2
+
+
+def box_gap(a, b):
+    """Distance of two rectangles, 0 if they touch or overlap."""
+    return math.hypot(max(a[0] - b[2], b[0] - a[2], 0.0), max(a[1] - b[3], b[1] - a[3], 0.0))
+
+
+def disc_gap(cx, cy, rect):
+    """Distance from (cx, cy) to the nearest point of a rectangle, 0 inside it."""
+    return box_gap((cx, cy, cx, cy), tuple(rect))
+
+
+def schematic_parts():
+    return {ref: part for ref, part in bom_audit.load_components().items() if part["lib"] not in NON_PART_LIBS}
+
+
+def param(parts, ref, name):
+    return clean(parts[ref]["params"].get(name))
 
 
 def dns_refs(parts):
-    return {ref for ref, component in parts.items() if component["params"].get("DNS") == "Yes"}
+    return {ref for ref in parts if param(parts, ref, "DNS") == "Yes"}
 
 
 def fitted_refs(parts):
-    """Placed (soldered) by the assembler: not DNS and not shipped loose."""
-    return set(parts) - dns_refs(parts) - loose_refs(parts)
+    """Placed and soldered by the assembler: neither DNS nor shipped loose."""
+    return set(parts) - dns_refs(parts) - set(LOOSE_PARTS)
 
 
-def loose_notes_problems(notes, loose):
-    """2026-11-21 review: the items of the PCBWay notes that ask for a loose designator to be soldered, fitted,
-    mounted, populated or depanelled first ([] when there are none). The notes are read as items: a line at column 0
-    (a "- " bullet or a paragraph line) with its indented continuation lines; an unindented line that starts in lower
-    case or with a digit continues the item above. The SHIPPED LOOSE paragraph of each loose designator and the
-    "Loose parts" form line are ours: in them FIT_WORDS may appear only inside LOOSE_NOTE_PHRASES. No other item may
-    name a loose designator and contain FIT_WORDS anywhere (a whole bullet, not a sentence, so "- X2 ... Solder
-    after reflow." with an implied subject is caught too)."""
-    if not loose:
-        return []
-    alternation = "|".join(re.escape(ref) for ref in sorted(loose))
-    names_loose = re.compile(rf"(?<![A-Za-z0-9$])(?:{alternation})(?![A-Za-z0-9])")
-    items = []
-    for line in notes.splitlines():
-        if not line.strip():
-            items.append([])
-        elif items and items[-1] and (line[0] == " " or (not line.startswith("- ") and re.match(r"[a-z0-9(]", line))):
-            items[-1].append(line)
-        else:
-            items.append([line])
-    problems = []
-    for item in filter(None, items):
-        text = " ".join(line.strip() for line in item)
-        if re.match(rf"- (?:{alternation})\b[^.]*SHIPPED LOOSE", text) or text.startswith("- Loose parts ("):
-            rest = text
-            for phrase in LOOSE_NOTE_PHRASES:
-                rest = rest.replace(phrase, " ")
-            if FIT_WORDS.search(rest):
-                problems.append(text)
+# ---- checks on the parts ---------------------------------------------------------------------------------------------------
+def scaled(digits, letter, rest):
+    """'2', 'K', '21' -> 2210: the way Yageo and Stackpole write a resistance."""
+    return float(f"{digits}.{rest or 0}") * (1e3 if letter == "K" else 1)
+
+
+def code3(code):
+    """An EIA value code: '104' -> 100000, '4R7' -> 4.7."""
+    return float(code.replace("R", ".")) if "R" in code else float(code[:2]) * 10 ** int(code[2])
+
+
+MPN_VALUE = (   # pattern of a part number: (kind, value it encodes in ohm, F or H)
+    (r"RC0[24]0[12]FR-07(\d+)([RK])(\d*)L", lambda m: ("R", scaled(*m.groups()))),
+    (r"RMCF0201FT(\d+)([RK])(\d*)", lambda m: ("R", scaled(*m.groups()))),
+    (r"ERJ-1GNF(\d{3})(\d)C", lambda m: ("R", float(m.group(1)) * 10 ** int(m.group(2)))),
+    (r"742C\d{3}(\d{3})JP", lambda m: ("R", code3(m.group(1)))),
+    (r"GRM(?:03|15|18|21)\w{3}\d\w(\d\d[\dR])\w+", lambda m: ("C", code3(m.group(1)) * 1e-12)),
+    (r"CL\d\d\w(\d{3})\w+", lambda m: ("C", code3(m.group(1)) * 1e-12)),
+    (r"MSASJ105\w{3}(\d{3})\w+", lambda m: ("C", code3(m.group(1)) * 1e-12)),
+    (r"[LEJ]MK\d{3}[A-Z]+(\d{3})[KM][\w-]+", lambda m: ("C", code3(m.group(1)) * 1e-12)),
+    (r"CC\d{4}\w+?(\d{3})", lambda m: ("C", code3(m.group(1)) * 1e-12)),
+    (r"DFE\d{6}\w-(\d)R(\d)M=P2", lambda m: ("L", float(f"{m.group(1)}.{m.group(2)}") * 1e-6)),
+)
+
+
+def mpn_value(mpn):
+    """(kind, value) that a part number encodes, None if its series is not in MPN_VALUE."""
+    for pattern, read in MPN_VALUE:
+        m = re.fullmatch(pattern, mpn)
+        if m:
+            return read(m)
+    return None
+
+
+def stated_value(kind, text):
+    """The value in a schematic Comment ('4.7K', '0.1uF', '2.2uH'), None if it is not readable."""
+    m = re.match({"R": r"([\d.]+)([kK]?)", "C": r"([\d.]+)([pnu])F", "L": r"([\d.]+)(u)H"}[kind], text)
+    return m and float(m.group(1)) * {"": 1, "k": 1e3, "p": 1e-12, "n": 1e-9, "u": 1e-6}[m.group(2).lower()]
+
+
+def check_mpns(parts):
+    """Every fitted part has a part number and a maker; the number's series belongs to the maker and the footprint; the value it
+    encodes is the schematic's; every approved alternate has the same value and size."""
+    bad = []
+    for ref in by_ref(fitted_refs(parts)):
+        mpn, maker, fp = param(parts, ref, "MANF#"), param(parts, ref, "MANF"), parts[ref]["fp"]
+        if not mpn or not maker:
+            bad.append(f"{ref} has no MANF# or MANF")
             continue
-        if names_loose.search(text) and FIT_WORDS.search(text):
-            problems.append(text)
-    return problems
+        want = next((m for prefix, m in MPN_MANUFACTURER.items() if mpn.startswith(prefix)), maker)
+        if want != maker:
+            bad.append(f"{ref} {mpn} is made by {want}, the schematic says {maker}")
+        value = mpn_value(mpn)
+        for number in (mpn,) + ALTERNATES.get(mpn, ()):
+            if not number.startswith(FOOTPRINT_MPN.get(fp, "")):
+                bad.append(f"{ref}: {number} is no {fp} part")
+            if mpn in ALTERNATES and mpn_value(number) is None:
+                bad.append(f"{ref}: no value readable in {number}")
+        if value:
+            stated = stated_value(value[0], param(parts, ref, "Comment"))
+            if not stated or abs(stated - value[1]) > 1e-3 * value[1]:
+                bad.append(f"{ref} {mpn} encodes {value[1]:g}, the Comment says '{param(parts, ref, 'Comment')}'")
+            for number, other in ((a, mpn_value(a)) for a in ALTERNATES.get(mpn, ())):
+                if other and (other[0] != value[0] or abs(other[1] / value[1] - 1) > 1e-3):
+                    bad.append(f"{ref}: alternate {number} is not the value of {mpn}")
+    used = {param(parts, ref, "MANF#") for ref in fitted_refs(parts)}
+    bad += [f"{mpn} has a note or an alternate in this script but is on no fitted part"
+            for mpn in sorted(set(ALTERNATES) | set(LINE_NOTES) | set(LED_LINE_NOTES) | set(EDGE_LINE_NOTES)) if mpn not in used]
+    series = {ref for ref in parts if param(parts, ref, "MANF#") == SERIES_R_MPN}
+    if series != set(SERIES_R_REFS):
+        bad.append(f"{SERIES_R_MPN} is on {by_ref(series)}, not on R119 to R134")
+    refuse(bad, "part numbers")
 
 
-def x2_strip_count():
-    return sum(len(runs) for _, _, _, _, runs in X2_STRIPS)
-
-
-def x2_runs_text(runs):
-    """'1-10, 11-20, 21-30 and 31-40'."""
-    spans = [f"{a}-{b}" for a, b in runs]
-    return spans[0] if len(spans) == 1 else ", ".join(spans[:-1]) + " and " + spans[-1]
-
-
-def x2_strip_text():
-    """'4 x Sullins PRPC010SAAN-RC, 1x10 (X2 pins 1-10, 11-20, 21-30 and 31-40)', from X2_STRIPS."""
-    return " + ".join(f"{len(runs)} x {X2_MAKER} {mpn}, 1x{ways} (X2 pins {x2_runs_text(runs)})"
-                      for mpn, ways, _, _, runs in X2_STRIPS)
-
-
-def wrap_x2(text, width):
-    """textwrap.wrap for the X2 paragraphs, never breaking inside '4 x Sullins' (a line ending '4')."""
-    return [line.replace("\0", " ") for line in
-            textwrap.wrap(re.sub(r"(\d) x ", "\\1\0x\0", text), width, subsequent_indent="  ")]
-
-
-def x2_pin_runs(geometry):
-    """X2's strips as the board has them: each row of pads split where a landing interrupts the 2.54 mm
-    pitch. Returns [(first pin, last pin, row y, [pad x ...])], pins consecutive within each run."""
-    rows = defaultdict(list)
+def x2_runs(geometry):
+    """X2's strips as the board has them: [(first pin, last pin)], a row of pads split where the 2.54 mm pitch is interrupted."""
+    rows, runs = defaultdict(list), []
     for pad in geometry["X2"]["pads"]:
         rows[round(pad["y"], 2)].append(pad)
-    runs = []
-    for y, pads in rows.items():
+    for pads in rows.values():
         pads.sort(key=lambda p: p["x"])
         run = [pads[0]]
-        for pad in pads[1:]:
-            if pad["x"] - run[-1]["x"] > 2.54 * 1.5:     # a landing, not the next pin
-                runs.append(run)
+        for pad in pads[1:] + [None]:
+            if pad is None or pad["x"] - run[-1]["x"] > 2.54 * 1.5:
+                pins = sorted(int(p["pad"]) for p in run)
+                if pins != list(range(pins[0], pins[-1] + 1)):
+                    raise ValueError(f"X2 strip pins are not consecutive: {pins}")
+                runs.append((pins[0], pins[-1]))
                 run = []
             run.append(pad)
-        runs.append(run)
+    return sorted(runs)
+
+
+def check_parts(parts, geometry):
+    """Footprints agree between schematic and board; the loose parts are what the schematic buys, through-hole only, and nothing else
+    is left for through-hole assembly; X2's strips fit its pads."""
+    bad = [f"{ref}: footprint {part['fp']} in the schematic, {geometry[ref]['footprint']} on the board"
+           for ref, part in parts.items() if (part["fp"] or "") != geometry[ref]["footprint"]]
+    if set(LOOSE_PARTS) != RC.FITTED_LATER or dns_refs(parts) != RC.NOT_FITTED:
+        bad.append(f"loose {sorted(LOOSE_PARTS)} or DNS {sorted(dns_refs(parts))} is not what release_constants.py says")
+    for ref, (mpn, maker, qty, *_) in LOOSE_PARTS.items():
+        want = mpn if qty == 1 else f"{qty}x {mpn}"
+        got = param(parts, ref, "MANF"), param(parts, ref, "MANF#")
+        if got != (maker, want) or param(parts, ref, "DNS") == "Yes":
+            bad.append(f"{ref} is {got[0]} {got[1]} in the schematic, LOOSE_PARTS says {maker} {want}")
+        if geometry[ref]["has_smd"]:
+            bad.append(f"loose part {ref} has SMD pads")
+    if x2_runs(geometry) != X2_RUNS or len(X2_RUNS) != LOOSE_PARTS["X2"][2]:
+        bad.append(f"X2's pads form the strips {x2_runs(geometry)}, not {X2_RUNS}")
+    bad += [f"{ref} is a through-hole part and would be placed: ship it loose or make it DNS"
+            for ref in by_ref(fitted_refs(parts)) if not geometry[ref]["has_smd"]]
+    if geometry["X3"]["footprint"] != X3_PATTERN or param(parts, "X3", "MANF#") != X3_MPN:
+        bad.append(f"X3 is {param(parts, 'X3', 'MANF#')} on {geometry['X3']['footprint']}; the notes are written for {X3_MPN}")
+    refuse(bad, "parts")
+
+
+# ---- resistor network ------------------------------------------------------------------------------------------------------
+def resistor_network(parts, geometry):
+    """[(designator, net, net, ohm)] of every fitted resistor and array element (pad k to pad n+1-k). Inductors and ferrite beads
+    count as 0.001 ohm. LEDs, capacitors and chips are left out."""
     out = []
-    for run in runs:
-        pins = sorted(int(pad["pad"]) for pad in run)
-        if pins != list(range(pins[0], pins[-1] + 1)):
-            raise ValueError(f"X2 strip pins are not consecutive: {pins}")
-        out.append((pins[0], pins[-1], round(run[0]["y"], 2), [pad["x"] for pad in run]))
-    return sorted(out)
-
-
-def check_x2(parts, geometry):
-    """Fail unless X2_STRIPS matches the schematic (MANF, 'Nx MPN [+ Nx MPN]' MANF#) and the board's pad runs."""
-    params = parts["X2"]["params"]
-    manf = clean(params.get("MANF#"))
-    listed = []
-    for term in manf.split(" + "):
-        match = re.fullmatch(r"(\d+)x (\S+)", term)
-        if not match:
-            raise ValueError(f"X2 MANF# is not 'Nx MPN [+ Nx MPN]': {manf!r}")
-        listed.append((match.group(2), int(match.group(1))))
-    table = [(mpn, len(runs)) for mpn, _, _, _, runs in X2_STRIPS]
-    if sorted(listed) != sorted(table):
-        raise ValueError(f"X2_STRIPS {table} != schematic X2 MANF# {manf!r}")
-    if clean(params.get("MANF")) != X2_MAKER:
-        raise ValueError(f"X2 MANF {params.get('MANF')!r} != {X2_MAKER}")
-    board = [(a, b) for a, b, _, _ in x2_pin_runs(geometry)]
-    declared = sorted(run for _, _, _, _, runs in X2_STRIPS for run in runs)
-    if board != declared:
-        raise ValueError(f"board X2 strip runs {board} != X2_STRIPS runs {declared}")
-    for mpn, ways, _, _, runs in X2_STRIPS:
-        if any(b - a + 1 != ways for a, b in runs):
-            raise ValueError(f"{mpn} is 1x{ways} but fills X2 runs {runs}")
-    pins = sum(b - a + 1 for a, b in board)
-    if pins != len(geometry["X2"]["pads"]) or pins != 40:
-        raise ValueError(f"X2 strips cover {pins} pins, board X2 has {len(geometry['X2']['pads'])} pads")
-
-
-def check_loose(parts, geometry):
-    """PCBWay mode (2026-11-21): LOOSE_PARTS must be what the schematic buys (MANF# 'MPN' or 'Nx MPN [+ Nx MPN]',
-    MANF the maker), X2's line must be X2_STRIPS, every loose part must be through-hole only and not DNS, and every
-    fitted part without SMD pads must be loose, so nothing is left for through-hole assembly."""
-    for ref, lines in LOOSE_PARTS.items():
-        if ref not in parts or parts[ref]["params"].get("DNS") == "Yes":
-            raise ValueError(f"loose part {ref} is not a populated schematic part")
-        params = parts[ref]["params"]
-        manf = clean(params.get("MANF#"))
-        if len(lines) == 1 and lines[0][2] == 1:
-            want = lines[0][0]
-        else:
-            want = " + ".join(f"{qty}x {mpn}" for mpn, _, qty in lines)
-        if manf != want:
-            raise ValueError(f"{ref} schematic MANF# {manf!r} != loose lines {want!r}")
-        makers = {maker for _, maker, _ in lines}
-        if makers != {clean(params.get("MANF"))}:
-            raise ValueError(f"{ref} schematic MANF {params.get('MANF')!r} != loose makers {sorted(makers)}")
-        if geometry[ref]["has_smd"] or not geometry[ref]["has_th"]:
-            raise ValueError(f"loose part {ref} is not a through-hole-only part")
-    x2_table = sorted((mpn, X2_MAKER, len(runs)) for mpn, _, _, _, runs in X2_STRIPS)
-    if sorted(LOOSE_PARTS["X2"]) != x2_table:
-        raise ValueError(f"LOOSE_PARTS X2 {sorted(LOOSE_PARTS['X2'])} != X2_STRIPS {x2_table}")
-    tht_placed = sorted(ref for ref in fitted_refs(parts) if not geometry[ref]["has_smd"])
-    if tht_placed:
-        raise ValueError(f"through-hole parts {tht_placed} would be placed: ship them loose (LOOSE_PARTS) or DNS them")
-
-
-def check_outline():
-    """Fail unless the PcbDoc's Board6 outline is the BOARD_WIDTH x BOARD_HEIGHT rectangle at 0,0 (no-PMOD copy)."""
-    board_file = olefile.OleFileIO(PCB)
-    record = next(iter(kvs(board_file, "Board6/Data", "VX0=").values()))
-    board_file.close()
-    xs, ys, k = [], [], 0
-    while f"VX{k}" in record:
-        xs.append(float(record[f"VX{k}"].removesuffix("mil")) * 0.0254)
-        ys.append(float(record[f"VY{k}"].removesuffix("mil")) * 0.0254)
-        k += 1
-    got = (min(xs), min(ys), max(xs), max(ys))
-    want = (0.0, 0.0, BOARD_WIDTH, BOARD_HEIGHT)
-    if k < 4 or any(abs(a - b) > 0.001 for a, b in zip(got, want)) \
-            or any(round(x, 3) not in (0.0, round(BOARD_WIDTH, 3)) for x in xs) \
-            or any(round(y, 3) not in (0.0, round(BOARD_HEIGHT, 3)) for y in ys):
-        raise ValueError(f"PcbDoc outline {got} ({k} vertices) is not the {BOARD_WIDTH} x {BOARD_HEIGHT} mm rectangle")
-
-
-def check_footprints(parts, geometry):
-    """Every schematic footprint (the BOM's Package/Footprint source) is the PcbDoc component's PATTERN (no-PMOD copy:
-    it caught SI model names standing in for footprints, fixed in bom_audit.load_components)."""
-    bad = [(ref, c["fp"], geometry[ref]["footprint"]) for ref, c in parts.items()
-           if (c["fp"] or "") != geometry[ref]["footprint"]]
-    if bad:
-        raise ValueError(f"schematic footprint != PcbDoc pattern: {bad}")
-
-
-SERIES_R_TOP = {"R127", "R129", "R130", "R131", "R132"}   # named in the BOM line note; check_series_r holds it to the data
-
-
-def series_r_poses():
-    """{ref: dict(side, rot, x, y)} of R119-R134 on the no-PMOD board (pad-extent centre), md5-checked."""
-    import json
-    with open(SYNC_DATA, "rb") as handle:
-        raw = handle.read()
-    if hashlib.md5(raw).hexdigest() != SYNC_DATA_MD5:
-        raise ValueError(f"{SYNC_DATA} md5 {hashlib.md5(raw).hexdigest()} != {SYNC_DATA_MD5}")
-    parts = json.loads(raw)["parts"]
-    out = {}
-    for ref in SERIES_R_REFS:
-        src = parts[ref]["src"]
-        xs0 = min(p[1] - p[4] / 2 for p in src["pads"])
-        xs1 = max(p[1] + p[4] / 2 for p in src["pads"])
-        ys0 = min(p[2] - p[5] / 2 for p in src["pads"])
-        ys1 = max(p[2] + p[5] / 2 for p in src["pads"])
-        out[ref] = dict(side=src["side"], rot=int(round(src["rot"])) % 360, x=(xs0 + xs1) / 2, y=(ys0 + ys1) / 2)
+    for ref in by_ref(fitted_refs(parts)):
+        kind = ref[0]
+        if kind not in "RL" or not ref[1:].isdigit():
+            continue
+        at, value = geometry[ref]["at"], 0.001
+        if kind == "R":
+            value = mpn_value(param(parts, ref, "MANF#"))[1]
+        n = len(at)
+        if set(at) != {str(k + 1) for k in range(n)} or n % 2:
+            raise ValueError(f"{ref} has the pads {sorted(at)}: no resistor network")
+        out += [(ref, at[str(k)]["net"], at[str(n + 1 - k)]["net"], value) for k in range(1, n // 2 + 1)]
     return out
 
 
-def check_series_r(parts, geometry):
-    """R119-R134 are exactly the 16 DQ series resistors, all one RC0201FR-0722RL / Yageo / R0201 group, each on the
-    board on the no-PMOD side and rotation with its pad-extent centre within 5 um of the no-PMOD one."""
-    poses = series_r_poses()
-    refs = {ref for ref, c in parts.items() if clean(c["params"].get("MANF#")) == SERIES_R_MPN}
-    if refs != set(poses) or len(poses) != 16:
-        raise ValueError(f"{SERIES_R_MPN} parts {sorted(refs, key=bom_audit.natkey)} != {SERIES_R_REFS}")
-    for ref, p in poses.items():
-        params, item = parts[ref]["params"], geometry[ref]
-        if clean(params.get("MANF")) != "Yageo" or parts[ref]["fp"] != "R0201" or params.get("DNS") == "Yes":
-            raise ValueError(f"{ref}: MANF {params.get('MANF')!r}, footprint {parts[ref]['fp']!r}, DNS {params.get('DNS')!r}")
-        if item["layer"] != p["side"] or item["rotation"] != p["rot"] \
-                or abs(item["x"] - p["x"]) > 0.005 or abs(item["y"] - p["y"]) > 0.005:
-            raise ValueError(f"{ref} on the board ({item['layer']}, {item['rotation']}, {item['x']:.4f}, "
-                             f"{item['y']:.4f}) != no-PMOD ({p['side']}, {p['rot']}, {p['x']:.4f}, {p['y']:.4f})")
-    top = {ref for ref, p in poses.items() if p["side"] == "Top"}
-    if top != SERIES_R_TOP or len(poses) - len(top) != 11:
-        raise ValueError(f"series R top side {sorted(top)} != SERIES_R_TOP {sorted(SERIES_R_TOP)}")
+def to_ground(net, network, without=()):
+    """Resistance from a net to GND through the network, None without a path. Every other net is eliminated (star-mesh)."""
+    g = defaultdict(lambda: defaultdict(float))
+    for ref, a, b, ohm in network:
+        if ref not in without and a != b and a and b:
+            g[a][b] += 1 / ohm
+            g[b][a] += 1 / ohm
+    for node in [n for n in g if n not in (net, "GND")]:
+        near = g.pop(node)
+        for other in near:
+            del g[other][node]
+        total = sum(near.values())
+        for a, b in combinations(near, 2):
+            g[a][b] += near[a] * near[b] / total
+            g[b][a] += near[a] * near[b] / total
+    return 1 / g[net]["GND"] if "GND" in g[net] else None
 
 
-def board_facts():
-    """tools/fab_facts.json, which must have measured this PcbDoc; Fab B accepts no through via in an SMD pad."""
-    import json
-    import fab_notes
-    facts = json.load(open(os.path.join(HERE, "fab_facts.json"), encoding="utf-8"))
-    md5 = hashlib.md5(open(PCB, "rb").read()).hexdigest()
-    if facts.get("source", {}).get("md5") != md5:
-        raise ValueError(f"fab_facts.json measured {facts.get('source', {}).get('md5')}, the board is {md5}: "
-                         "run tools/fab_facts.py")
-    problem = fab_notes.through_in_pad_problem(facts)
+def probe_table(parts, geometry):
+    """[(net, pad, side, x, y, ohm or None)] of the first article's resistance check: release_constants.PROBES, each held to the
+    board's net and to the value of the resistor network."""
+    network, bad = resistor_network(parts, geometry), []
+    for net, pad, side, x, y, ohm in (RC.PROBE_GND + (0,),) + RC.PROBES:
+        ref, name = pad.split("-")
+        p = geometry[ref]["at"][name]
+        if p["net"] != net or max(abs(p["x"] - x), abs(p["y"] - y)) > 0.006 or p["layer"] not in (side, "Multi"):
+            bad.append(f"{pad} is {p['net']} at {p['x']:.3f} / {p['y']:.3f}, not {net} at {x:.3f} / {y:.3f}")
+        got = 0 if net == "GND" else to_ground(net, network)
+        if (got is None) != (ohm is None) or got and abs(got / ohm - 1) > 0.005:
+            bad.append(f"{net} to GND is {got and round(got)} ohm by the netlist, release_constants.py says {ohm}")
+    refuse(bad, "resistance check")
+    return RC.PROBES
+
+
+def feedback_checks(parts, geometry):
+    """The unpowered check of the two upper feedback resistors, in circuit: [(designator, value, rail, rail point, feedback point,
+    good ohm, least ohm with an open joint)]. The rail is joined to GND for it: otherwise the chips and the bulk capacitors of the rail,
+    which nobody knows, lie in series with the lower resistor. Then good joints read R1 || R2, and an open one leaves R1 or R2 alone.
+    FEEDBACK_LIMIT must lie between them."""
+    network, points, out = resistor_network(parts, geometry), {p[0]: p for p in RC.PROBES}, []
+    for ref, (text, rail, feedback) in RC.FEEDBACK.items():
+        ohm = next(r for name, a, b, r in network if name == ref and {a, b} == {rail, feedback})
+        lower = to_ground(feedback, network, without={ref})
+        if abs(ohm - stated_value("R", text)) > 1 or lower is None:
+            raise ValueError(f"{ref} is {ohm:.0f} ohm from {rail} to {feedback}, release_constants.py says {text}")
+        good, broken = ohm * lower / (ohm + lower), min(ohm, lower)
+        if not FEEDBACK_LOW < good * 0.95 or not good * 1.05 < FEEDBACK_LIMIT < broken * 0.95:
+            raise ValueError(f"{ref}: good joints read {good:.0f} ohm, an open one {broken:.0f} ohm: "
+                             f"{FEEDBACK_LIMIT:.0f} ohm does not tell them apart")
+        below = next(name for name, a, b, _ in network if name != ref and {a, b} == {feedback, "GND"})
+        pad = next(p for p in geometry[below]["pads"] if p["net"] == feedback)
+        out.append((ref, text, rail, points[rail], (f"{below}-{pad['pad']}", geometry[below]["layer"], pad["x"], pad["y"]), good, broken))
+    return out
+
+
+# ---- measured on the board and on the plots ----------------------------------------------------------------------------------
+def load_facts():
+    """tools/fab_facts.json, held to its schema, to the pinned board and to 'no through via in an SMD pad'."""
+    try:
+        with open(RC.FACTS, encoding="utf-8") as handle:
+            facts = json.load(handle)
+    except OSError:
+        raise ValueError("no tools/fab_facts.json: run tools/fab_facts.py") from None
+    return RC.check_facts(facts)
+
+
+def fab_package():
+    """{extension: bytes} of the copper, mask and paste plots in the fabrication ZIP. ValueError unless the ZIP is complete, carries
+    the FAB_NOTES that lie beside it, and those describe the pinned board."""
+    zip_path, notes_path = (os.path.join(RC.FABRICATION, name) for name in (RC.FAB_ZIP, RC.FAB_NOTES))
+    for path in (zip_path, notes_path):
+        if not os.path.isfile(path):
+            raise ValueError(f"no fabrication/{os.path.basename(path)}: build the fabrication package first")
+    with zipfile.ZipFile(zip_path) as archive:
+        names = archive.namelist()
+        if sorted(names) != sorted(RC.FAB_ENTRIES) or archive.testzip() is not None:
+            raise ValueError(f"{RC.FAB_ZIP} is damaged or has other files than the release: missing "
+                             f"{sorted(set(RC.FAB_ENTRIES) - set(names))}, extra {sorted(set(names) - set(RC.FAB_ENTRIES))}")
+        with open(notes_path, "rb") as handle:
+            notes = handle.read()
+        if archive.read(RC.FAB_NOTES) != notes:
+            raise ValueError(f"{RC.FAB_ZIP} does not carry the {RC.FAB_NOTES} that lies beside it")
+        if RC.BOARD_SHA256.encode() not in notes.upper():
+            raise ValueError(f"{RC.FAB_NOTES} describes another board: the SHA-256 of the pinned PcbDoc is not in it")
+        return {ext: archive.read(f"{RC.BASE}.{ext}") for ext in ("GTL", "GBL", "GTS", "GBS", "GTP", "GBP")}
+
+
+def wetting(plots, geometry, fitted, sided):
+    """{designator: difference of the two ends in pad areas} to name in the notes: the 0201 parts of unequal_wetting's list, and from
+    WETTING_LARGE on the larger parts and the 0201 parts that the notes do not name for a one-sided laser via (sided) anyway, the most
+    unequal first."""
+    measured = unequal_wetting.measure(plots["GTL"], plots["GBL"], plots["GTS"], plots["GBS"], RC.PCB)
+    small = {ref for ref in fitted if geometry[ref]["footprint"] in SMALL}
+    if small - set(measured) or any(measured[ref][1] != geometry[ref]["layer"] for ref in small):
+        raise ValueError(f"unequal wetting not measured on {by_ref(small - set(measured)) or 'the right side'}")
+    problem = unequal_wetting.problem(measured)
     if problem:
         raise ValueError(problem)
-    return facts
+    return {ref: measured[ref][0] for ref in unequal_wetting.unequal(measured, WETTING_LARGE)
+            if ref in fitted and (ref not in small or ref not in sided or measured[ref][0] >= unequal_wetting.CUT)}
 
 
-def series_r_vippo():
-    """Pads of R119-R134 that carry a via, MEASURED on the board (fab_facts via_in_pad), e.g. ['R128-1', ...]."""
-    sites = {(e["ref"], e["pad"]) for e in board_facts()["via_in_pad"] if e["ref"] in SERIES_R_REFS}
-    return [f"{ref}-{pad}" for ref, pad in sorted(sites, key=lambda rp: (bom_audit.natkey(rp[0]), rp[1]))]
-
-
-def board_vippo():
-    """Via-in-pad sites of the whole board: (sites, pads, parts, through vias in pads (0 on Fab B), multi-via pads)."""
-    facts = board_facts()
-    parts = sorted({e["ref"] for e in facts["via_in_pad"]},
-                   key=lambda r: (re.sub(r"\d+", "", r), int(re.sub(r"\D", "", r) or 0)))
-    per_pad = defaultdict(int)
+def one_sided(facts, geometry, fitted):
+    """The two-pad 0201 parts with a laser via in one pad only: the via leads the heat of that end into a plane."""
+    ends = defaultdict(set)
     for e in facts["via_in_pad"]:
-        per_pad[(e["ref"], e["pad"])] += 1
-    multi = sorted((ref, pad, n) for (ref, pad), n in per_pad.items() if n > 1)
-    return (facts["via_in_pad_summary"]["via_sites"], len(per_pad), parts,
-            len(facts["through_vias_in_smd_pads"]), multi)
+        ends[e["ref"]].add(e["pad"])
+    return by_ref(ref for ref, pads in ends.items() if ref in fitted and geometry[ref]["footprint"] in SMALL and len(pads) == 1)
 
 
-def led_k_text(leds, refs):
-    """Fab B: 'X 23.00 mm' when the cathodes share one column, else 'LD1 K at X ..., LD2 K at X ...'."""
-    xs = {round(leds[ref][1], 2) for ref in refs}
-    if len(xs) == 1:
-        return f"X {xs.pop():.2f} mm"
-    return ", ".join(f"{ref} K at X {leds[ref][1]:.2f} mm" for ref in refs)
+def paste(plots, geometry):
+    """{'U2': (windows, share of the pad), 'U8': share, 'MP1': mm2} from the paste plots, after proving what the notes say: one
+    opening of the pad's size on every SMD pad, except U2's exposed pad."""
+    read = {side: unequal_wetting.read_gerber(plots[ext], f"{RC.BASE}.{ext}").shapes
+            for side, ext in (("Top", "GTP"), ("Bottom", "GBP"))}
+    bad = []
+    for item in geometry.values():
+        for pad in item["pads"]:
+            if pad["layer"] not in read or (pad["ref"], pad["pad"]) == ("U2", "EP"):
+                continue
+            box = pad_box(pad)
+            if not any(max(abs(a - b) for a, b in zip(shape.box, box)) < 0.005 for shape in read[pad["layer"]]):
+                bad.append(f"{pad['ref']}-{pad['pad']}")
+    refuse(bad and [f"{len(bad)} pads, first {', '.join(bad[:5])}"], "pads without a 1:1 paste opening")
+
+    def share(ref, name):
+        """(openings inside the pad, share of its area they cover)"""
+        pad = geometry[ref]["at"][name]
+        box = pad_box(pad)
+        inside = [s for s in read[pad["layer"]] if disc_gap((s.box[0] + s.box[2]) / 2, (s.box[1] + s.box[3]) / 2, box) == 0]
+        return len(inside), float(unequal_wetting.render(inside, box, 0.005)[0].mean())
+    mp1 = geometry["X1"]["at"]["MP1"]
+    return {"U2": share("U2", "EP"), "U8": share("U8", "29"), "MP1": share("X1", "MP1")[1] * mp1["sx"] * mp1["sy"]}
 
 
-def led_polarity_notes(geometry):
-    """For the two-pad A/K LEDs: (side of pad K, X of K, X of A), from the PCB."""
-    notes = {}
+def nearest_pad(geometry, ref, fitted):
+    """(mm, 'REF-PAD'): the pad of another fitted part nearest to ref's pads, on ref's side."""
+    side = geometry[ref]["layer"]
+    own = [pad_box(p) for p in geometry[ref]["pads"] if p["layer"] == side]
+    return min((min(box_gap(pad_box(p), box) for box in own), f"{p['ref']}-{p['pad']}")
+               for other in fitted if other != ref for p in geometry[other]["pads"] if p["layer"] == side)
+
+
+def tight_pads(facts, geometry):
+    """(mm, [(pad, pad)]): the thinnest mask bridge between two pads of a side, and the pairs of two nets that have it. More than one
+    bridge size, or none between two nets, is refused: the sentence in the notes names one size."""
+    pairs, size = [], set()
+    for bridge in facts["mask_bridges"].values():
+        for pair in bridge["where"]:
+            ends = sorted(pair.split(" / "), key=lambda name: natkey(name.split("-")[0]))
+            nets = {geometry[ref]["at"][pad]["net"] for ref, pad in (name.split("-") for name in ends)}
+            if len(nets) == 2:
+                pairs.append(tuple(ends))
+                size.add(f"{bridge['min']:.2f}")
+    if len(size) != 1:
+        raise ValueError(f"the thinnest mask bridges between two nets measure {by_ref(size) or 'nothing'} mm: change their text")
+    return size.pop(), sorted(pairs, key=lambda pair: [natkey(name.split("-")[0]) for name in pair])
+
+
+def under_body(geometry, ref, fitted):
+    """The fitted parts of the other side with a pad below ref's body."""
+    side = geometry[ref]["layer"]
+    body = BODIES[side][ref]["body"][0]
+    return by_ref({p["ref"] for other in fitted for p in geometry[other]["pads"]
+                   if p["layer"] not in (side, "Multi") and box_gap(pad_box(p), body) == 0})
+
+
+def mating_edge(ref):
+    """(edge word, gate result) of an edge connector, from the mating gate on this board: no opening direction is ever typed."""
+    try:
+        return mating_gate.opening_edge(MATING, ref)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from None
+
+
+def pin_side(geometry, ref, first, last):
+    """'south' if pad `first` lies south of pad `last`, and so on for the longer of the two directions."""
+    a, b = (geometry[ref]["at"][n] for n in (first, last))
+    dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+    return ("west" if dx > 0 else "east") if abs(dx) > abs(dy) else "south" if dy > 0 else "north"
+
+
+def x3_facts(geometry, dots):
+    """X3 at its edge: the words and numbers of its section, from the mating gate, its table, the body gate and the board."""
+    word, result = mating_edge("X3")
+    item, front = geometry["X3"], -max(result["face_out"])
+    x0, y0, x1, y1 = BODIES[item["layer"]]["X3"]["body"][0]
+    card = mating_gate.load_table()["footprints"][X3_PATTERN]["card_out"]
+    if abs(card["ejected"] - front - result["grip_out"]) > 0.002:
+        raise ValueError("X3: the card positions in tools/mating.json do not agree with the mating gate")
+    end = pin_side(geometry, "X3", "1", "8")
+    dot = dots.get("X3")
+    if dot is None or (dot[1] < (y0 + y1) / 2) != (end == "south"):
+        raise ValueError(f"X3's white dot {dot} is not at its {end} end")
+    return {"word": word, "compass": result["edge_compass"], "front": front, "end": end, "dot": dot,
+            "housing": ((x0 + x1) / 2, (y0 + y1) / 2), "card": {state: mm - front for state, mm in card.items()}}
+
+
+def led_sides(geometry):
+    """{designator: (side of pad K, its x)} of the two-pad LEDs."""
+    out = {}
     for ref, item in geometry.items():
-        names = {pad["pad"]: pad for pad in item["pads"]}
-        if set(names) == {"A", "K"}:
-            side = "EAST" if names["K"]["x"] > names["A"]["x"] else "WEST"
-            notes[ref] = (side, names["K"]["x"], names["A"]["x"])
-    return notes
+        if set(item["at"]) == {"A", "K"}:
+            out[ref] = (pin_side(geometry, ref, "K", "A").upper(), item["at"]["K"]["x"])
+    return out
 
 
+def ld0_side(geometry):
+    """Where LD0's cathode column (pads 2, 4, 6) lies from its anodes."""
+    return pin_side(geometry, "LD0", "4", "3").upper()
+
+
+# LEDs with several dies: the drawings bar the cathode column instead of dotting pad 1, an anode
+LED_CATHODE_PADS = {"EVERLIGHT-19-337": ("2", "4", "6")}
+
+
+def pin_one_refs(geometry, fitted):
+    """The placed parts that the drawings mark with a red dot at pad 1 or A1: more than two pads and no cathode column."""
+    return by_ref(ref for ref in fitted if len(geometry[ref]["at"]) > 2 and {"1", "A1"} & set(geometry[ref]["at"])
+                  and geometry[ref]["footprint"] not in LED_CATHODE_PADS)
+
+
+# ---- BOM and CPL -----------------------------------------------------------------------------------------------------------
 def buyer_spec(spec):
-    """The schematic SPEC without the design commentary some parts carry (calculations after ' -- ',
-    sourcing history, datasheet page references), capped near 160 characters at a clause boundary."""
-    spec = clean(spec).split(" -- ")[0]
+    """The schematic SPEC without the design commentary some parts carry (calculations after ' -- ', sourcing history, data sheet page
+    references), cut near 160 characters at a clause."""
     kept = []
-    for clause in spec.split("; "):
-        if re.search(r"replace|flagged|sheet p\d|section \d|DS_|same die|typo|alias|successor|"
-                     r"obsolete|catalog|on 20\d\d-\d\d", clause):
+    for clause in clean(spec).split(" -- ")[0].split("; "):
+        if re.search(r"replace|flagged|sheet p\d|section \d|DS_|same die|typo|alias|successor|obsolete|catalog|on 20\d\d-\d\d", clause):
             continue
         if kept and len("; ".join(kept + [clause])) > 160:
             break
@@ -1082,98 +698,83 @@ def buyer_spec(spec):
     return "; ".join(kept)
 
 
-def pcbway_rows(rows, parts, geometry):
-    leds = led_polarity_notes(geometry)
-    loose = loose_refs(parts)
-    out = []
-    for row in rows:
-        refs = row["_refs"]
-        mpn = row["Manufacturer Part Number"]
-        spec = buyer_spec(parts[refs[0]]["params"].get("SPEC"))
-        comment = row["Comment"]
-        description = DESCRIPTION_OVERRIDES.get(mpn) or (
-            f"{comment}: {spec}" if spec and comment != mpn else (spec or comment))
-        package = PACKAGE_NAMES.get(row["Footprint"], row["Footprint"])
-        kind = {"SMT": "SMD", "THT": "thru-hole", "Mixed": "SMD"}[row["Assembly Type"]]
-        if refs == ["X2"]:
-            # 2026-11-21: shipped loose (check_loose holds X2 in LOOSE_PARTS), the line keeps its MPN, Qty and text
-            for strip, _, desc, pkg, runs in X2_STRIPS:
-                qty = len(runs)
-                pins = f" (one strip each for X2 pins {x2_runs_text(runs)})" if qty > 1 else \
-                    f" (X2 pins {x2_runs_text(runs)})"
-                out.append({
-                    "Designator": "X2", "Qty": str(qty), "Manufacturer": X2_MAKER, "Mfg Part #": strip,
-                    "Description / Value": desc, "Package/Footprint": f"{pkg} (not placed: shipped loose)",
-                    "Type": LOOSE_TYPE, "Your Instructions / Notes":
-                        loose_note("X2", qty, len(geometry["X2"]["pads"]), pins),
-                    "_refs": refs, "_qty": qty,
-                })
-            continue
-        if set(refs) <= loose:
-            # J1 (2026-11-21): bought, shipped loose, its line otherwise as before
-            if len(refs) != 1 or int(row["Qty per PCB"]) != 1:
-                raise ValueError(f"a loose BOM group must be one designator, one part: {refs}")
-            out.append({
-                "Designator": row["Designator"], "Qty": row["Qty per PCB"], "Manufacturer": row["Manufacturer"],
-                "Mfg Part #": mpn, "Description / Value": description,
-                "Package/Footprint": f"{package} (not placed: shipped loose)", "Type": LOOSE_TYPE,
-                "Your Instructions / Notes": loose_note(refs[0], 1, len(geometry[refs[0]]["pads"])),
-                "_refs": refs, "_qty": 1,
-            })
-            continue
-        if set(refs) & loose:
-            raise ValueError(f"a BOM group mixes loose and placed designators: {refs}")
-        note = PCBWAY_LINE_NOTES.get(mpn, "") or edge_line_note(mpn)
-        led = [leds[ref] for ref in refs if ref in leds]
-        if led:
-            sides = {side for side, _, _ in led}
-            assert len(sides) == 1, refs
-            side = sides.pop()
-            where = led_k_text(leds, [ref for ref in refs if ref in leds])
-            uniform = len({s for s, _, _ in leds.values()}) == 1
-            note = (f"Polarity: cathode = pad K on the {side} side ({where}); anode = pad A. "
-                    + ("All LEDs face the same way." if uniform else
-                       "Not all LEDs face the same way (LD6 is turned 180 degrees): follow the drawing per designator."))
-        out.append({
-            "Designator": row["Designator"], "Qty": row["Qty per PCB"], "Manufacturer": row["Manufacturer"],
-            "Mfg Part #": mpn, "Description / Value": description, "Package/Footprint": package, "Type": kind,
-            "Your Instructions / Notes": note, "_refs": refs, "_qty": int(row["Qty per PCB"]),
-        })
-    for ref, component in sorted(parts.items(), key=lambda kv: bom_audit.natkey(kv[0])):
-        if component["params"].get("DNS") != "Yes":
-            continue
-        out.append({
-            "Designator": ref, "Qty": "0", "Manufacturer": "", "Mfg Part #": "none (do not populate)",
-            "Description / Value": buyer_spec(component["params"].get("SPEC")) or clean(component["params"].get("Comment")),
-            "Package/Footprint": component["fp"] or geometry[ref]["footprint"], "Type": "DNS",
-            "Your Instructions / Notes": "DNS - do not populate, do not buy. Bare plated holes: no paste, no solder.",
-            "_refs": [ref], "_qty": 0,
-        })
-    for item, row in enumerate(out, 1):
+def line_note(mpn, refs, geometry):
+    """The instruction of a BOM line: polarity of LEDs, edge connectors, LINE_NOTES, then the approved alternates."""
+    note = LINE_NOTES.get(mpn, "")
+    leds = led_sides(geometry)
+    if refs == ["LD0"]:
+        note = LD0_NOTE.format(side=ld0_side(geometry))
+    elif refs[0] in leds:
+        side, x = leds[refs[0]]
+        if any(leds[ref][0] != side or abs(leds[ref][1] - x) > 0.005 for ref in refs):
+            raise ValueError(f"{refs} do not face the same way on one column: one BOM note does not fit")
+        other = by_ref(ref for ref in leds if leds[ref][0] != side)
+        note = (f"Polarity: cathode = pad K on the {side} side (X {x:.2f} mm), anode = pad A. "
+                + (f"{join_and(other)} {'faces' if len(other) == 1 else 'face'} the opposite way: follow the "
+                   "drawing." if other else "")
+                + LED_LINE_NOTES.get(mpn, ""))
+    elif mpn in EDGE_LINE_NOTES:
+        ref, text = EDGE_LINE_NOTES[mpn]
+        word, result = mating_edge(ref)
+        last = {"X3": "8", "X1": "5", "X4": "2", "X5": "4"}[ref]
+        note = text.format(edge=word, compass=result["edge_compass"], side=result["side"], rot=geometry[ref]["rotation"],
+                           pin1=pin_side(geometry, ref, "1", last))
+    others = ALTERNATES.get(mpn, ())
+    if others:
+        named = [f"{other} ({ALTERNATE_REMARKS[other]})" if other in ALTERNATE_REMARKS else other for other in others]
+        note += f" Approved alternate{'s, in this order' if len(others) > 1 else ''}: {', '.join(named)}."
+    return note.strip()
+
+
+def description(parts, refs, mpn):
+    """What the buyer reads as value: the schematic's Comment, then its SPEC without a second mention of that value. check_mpns() has
+    proven that the Comments of one line state the same value."""
+    if mpn in DESCRIPTION_OVERRIDES:
+        return DESCRIPTION_OVERRIDES[mpn]
+    comment = min((param(parts, ref, "Comment") for ref in refs), key=lambda text: (len(text), text))
+    spec = buyer_spec(param(parts, refs[0], "SPEC"))
+    if not comment or comment == mpn:
+        return spec or mpn
+    spec = re.sub(rf"(?<!x )(?<!\S){re.escape(comment)}(?=[,;]? |[,;]?$)", "", spec)
+    spec = re.sub(r" +([,;])", r"\1", clean(spec)).strip(",; ")
+    return f"{comment}: {spec}" if spec else comment
+
+
+def bom_rows(parts, geometry):
+    """PCBWay's BOM: placed parts by part number, the loose parts, then the DNS lines. '_refs' is not written."""
+    groups = defaultdict(list)
+    for ref in by_ref(set(parts) - dns_refs(parts)):
+        mpn = LOOSE_PARTS[ref][0] if ref in LOOSE_PARTS else param(parts, ref, "MANF#")
+        groups[mpn, param(parts, ref, "MANF"), parts[ref]["fp"]].append(ref)
+    rows = []
+    for (mpn, maker, footprint), refs in groups.items():
+        row = {"Designator": ",".join(refs), "Qty": str(len(refs)), "Manufacturer": maker, "Mfg Part #": mpn, "Type": "SMD",
+               "_refs": refs}
+        if refs[0] in LOOSE_PARTS:
+            if len(refs) != 1:
+                raise ValueError(f"a loose part shares a BOM line: {refs}")
+            _, _, qty, what, text, package, extra = LOOSE_PARTS[refs[0]]
+            row.update({"Qty": str(qty), "Type": LOOSE_TYPE, "Description / Value": text,
+                        "Package/Footprint": f"{package} (not placed: shipped loose)",
+                        "Your Instructions / Notes": LOOSE_NOTE.format(ref=refs[0], qty=qty, what=what, extra=extra,
+                                                                       holes=len(geometry[refs[0]]["pads"]))})
+        else:
+            row.update({"Description / Value": description(parts, refs, mpn),
+                        "Package/Footprint": PACKAGE_NAMES.get(footprint, footprint),
+                        "Your Instructions / Notes": line_note(mpn, refs, geometry)})
+        rows.append(row)
+    rows.sort(key=lambda row: natkey(row["_refs"][0]))
+    rows += [{"Designator": ref, "Qty": "0", "Manufacturer": "", "Mfg Part #": "none (do not populate)", "Type": "DNS",
+              "_refs": [ref],
+              "Description / Value": buyer_spec(param(parts, ref, "SPEC")) or param(parts, ref, "Comment"),
+              "Package/Footprint": parts[ref]["fp"], "Your Instructions / Notes": DNS_NOTE} for ref in by_ref(dns_refs(parts))]
+    for item, row in enumerate(rows, 1):
         row["Item #"] = str(item)
-    return out
+    return rows
 
 
-def write_bom(rows, parts=None, geometry=None):
-    if ASSEMBLER == "pcbway":
-        path = os.path.join(ASSEMBLY, BOM_FILENAME)
-        with open(path, "w", newline="", encoding="utf-8-sig") as handle:
-            writer = csv.DictWriter(handle, fieldnames=PCBWAY_COLUMNS, extrasaction="ignore")
-            writer.writeheader()
-            writer.writerows(pcbway_rows(rows, parts, geometry))
-        return path
-    path = os.path.join(ASSEMBLY, BOM_FILENAME)
-    columns = [
-        "Comment",
-        "Designator",
-        "Footprint",
-        "LCSC Part #",
-        "Manufacturer",
-        "Manufacturer Part Number",
-        "Qty per PCB",
-        "Assembly Type",
-        "Sourcing Note",
-    ]
+def write_csv(name, columns, rows):
+    path = os.path.join(ASSEMBLY, name)
     with open(path, "w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
@@ -1181,1336 +782,902 @@ def write_bom(rows, parts=None, geometry=None):
     return path
 
 
-def write_cpl(parts, geometry):
-    path = os.path.join(ASSEMBLY, CPL_FILENAME)
-    columns = ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]
-    placed = fitted_refs(parts)                                   # 2026-11-21: never a ship-loose part
-    fitted = [
-        ref
-        for ref in parts
-        if ref in placed
-        and (ASSEMBLER != "pcbway" or geometry[ref]["has_smd"])   # PCBWay: SMT parts only
-    ]
-    with open(path, "w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
-        writer.writeheader()
-        for ref in sorted(fitted, key=bom_audit.natkey):
-            item = geometry[ref]
-            writer.writerow(
-                {
-                    "Designator": ref,
-                    "Mid X": f'{item["x"]:.4f}mm',
-                    "Mid Y": f'{item["y"]:.4f}mm',
-                    "Layer": item["layer"],
-                    "Rotation": item["rotation"],
-                }
-            )
-    return path
+def cpl_rows(geometry, fitted):
+    """The placed parts with their pad centre, side and rotation as Altium stores them; Bottom seen through the board."""
+    return [{"Designator": ref, "Mid X": f'{geometry[ref]["x"]:.4f}mm', "Mid Y": f'{geometry[ref]["y"]:.4f}mm',
+             "Layer": geometry[ref]["layer"], "Rotation": geometry[ref]["rotation"]} for ref in by_ref(fitted)]
 
 
-def assembly_counts(parts, geometry):
-    fitted = fitted_refs(parts)
+# ---- notes -----------------------------------------------------------------------------------------------------------------
+NOTE_WIDTH = 88
+
+
+class Notes(list):
+    """The lines of the notes: text() and item() wrap at NOTE_WIDTH and never break a word at its hyphen."""
+
+    def head(self, title):
+        self.extend(["", title])
+
+    def text(self, text, first="", follow=""):
+        self.extend(textwrap.wrap(text, NOTE_WIDTH, initial_indent=first, subsequent_indent=follow, break_on_hyphens=False))
+
+    def item(self, text):
+        self.text(text, "- ", "  ")
+
+    def table(self, rows):
+        """Columns as wide as their longest cell; the first row is the heading."""
+        width = [max(len(row[k]) for row in rows) for k in range(len(rows[0]))]
+        self.extend(("  " + "  ".join(cell.ljust(w) for cell, w in zip(row, width))).rstrip() for row in rows)
+
+
+def ohms(value):
+    return "no path" if value is None else f"{value / 1e3:.0f} kohm"
+
+
+def measure(parts, geometry, dots, facts, plots, changes):
+    """Everything the notes and the form texts state, measured once: a plain dictionary."""
+    fitted, panel = fitted_refs(parts), RC.measure_panel()
+    sided = one_sided(facts, geometry, fitted)
     return {
-        side: sum(geometry[ref]["layer"] == side for ref in fitted)
-        for side in ("Top", "Bottom")
+        "fitted": fitted, "geometry": geometry, "panel": RC.panel_lines(panel), "panel_form": RC.panel_form_text(panel),
+        "x1_past_north": panel["x1_past_north"], "bom_changes": changes[0], "cpl_changes": changes[1],
+        "side": {side: sum(1 for ref in fitted if geometry[ref]["layer"] == side) for side in ("Top", "Bottom")},
+        "wetting": wetting(plots, geometry, fitted, sided), "one_sided": sided, "paste": paste(plots, geometry),
+        "tight": tight_pads(facts, geometry), "under_u1": under_body(geometry, "U1", fitted), "x3": x3_facts(geometry, dots),
+        "dots": dots,
+        "near": {ref: nearest_pad(geometry, ref, fitted) for ref in ("X3", "U1")}, "slot_paste": RC.x1_slot_paste(),
+        "probes": probe_table(parts, geometry), "feedback": feedback_checks(parts, geometry), "vip": facts["via_in_pad_summary"],
+        "tallest": max(body_heights()[geometry[ref]["footprint"]] for ref in fitted if geometry[ref]["layer"] == "Bottom"),
     }
 
 
-def u1_via_census(geometry):
-    """Top-side vias in U1's land field: (through at ball sites, through other, laser interstitial,
-    laser at ball sites, laser other, vias in a land). Read with altium_monkey from the same PcbDoc."""
-    import math
-    from altium_monkey import AltiumPcbDoc
-    lands = [(p["x"], p["y"]) for p in geometry["U1"]["pads"]]
-    land_r = {(p["x"], p["y"]): max(p["sx"], p.get("sy", p["sx"])) / 2 for p in geometry["U1"]["pads"]}
-    pitch = 0.5
-    gx0 = min(x for x, _ in lands); gy0 = min(y for _, y in lands)
-    x0 = gx0 - 0.3; x1 = max(x for x, _ in lands) + 0.3
-    y0 = gy0 - 0.3; y1 = max(y for _, y in lands) + 0.3
-    land_cells = {(round((x - gx0) / pitch), round((y - gy0) / pitch)) for x, y in lands}
-
-    def frac(v):
-        return v - math.floor(v)
-
-    board = AltiumPcbDoc.from_file(PCB)
-    census = defaultdict(int)
-    for via in board.vias:
-        x, y = via.x_mils * 0.0254, via.y_mils * 0.0254
-        if via.layer_start != 1 or not (x0 <= x <= x1 and y0 <= y <= y1):
-            continue
-        fx, fy = (x - gx0) / pitch, (y - gy0) / pitch
-        on_grid = min(frac(fx), 1 - frac(fx)) < 0.04 and min(frac(fy), 1 - frac(fy)) < 0.04
-        half = abs(frac(fx) - 0.5) < 0.04 and abs(frac(fy) - 0.5) < 0.04
-        kind = "through" if via.layer_end == 32 else "laser"
-        via_r = via.diameter_mils * 0.0254 / 2
-        if any(math.hypot(x - lx, y - ly) < r + via_r - 1e-6 for (lx, ly), r in land_r.items()):
-            census[(kind, "land")] += 1   # the via land overlaps a U1 ball land (via-in-pad), whatever the grid
-            continue
-        if on_grid:   # a grid site: a land if U1 has a ball there, otherwise a depopulated ball site
-            where = "land" if (round(fx), round(fy)) in land_cells else "ball site"
-        else:
-            where = "interstitial" if half else "other"
-        census[(kind, where)] += 1
-    return census
+def body_heights():
+    """{footprint: greatest height in mm}"""
+    with open(os.path.join(HERE, "body_heights.json"), encoding="utf-8") as handle:
+        return json.load(handle)["height_max_mm"]
 
 
-def via_phrase(census, kind, noun):
-    """'59 plated 0.20 mm through vias (all at depopulated ball sites)' style text from u1_via_census."""
-    total = sum(v for (k, _), v in census.items() if k == kind)
-    parts = [(census[(kind, w)], label) for w, label in
-             (("ball site", "at depopulated ball sites"), ("interstitial", "interstitial"),
-              ("other", "elsewhere in the field"), ("land", "in lands")) if census[(kind, w)]]
-    if len(parts) == 1:
-        return f"{total} {noun} (all {parts[0][1]})"
-    return f"{total} {noun} (" + ", ".join(f"{n} {label}" for n, label in parts) + ")"
+def x1_text(m):
+    """The X1 section: numbers from the board, the leg length from Molex's drawing."""
+    x1 = m["geometry"]["X1"]["at"]
+    slot = (RC.SLOT_SIZE[0] * (RC.SLOT_SIZE[1] - RC.SLOT_SIZE[0]) + math.pi * RC.SLOT_SIZE[0] ** 2 / 4) * RC.THICKNESS
+    solder = m["paste"]["MP1"] * FOIL * PASTE_SOLID
+    if X1_LEG >= RC.THICKNESS - RC.THICKNESS_TOL or m["slot_paste"] <= 0 or solder >= slot:
+        raise ValueError("X1: the soldering text does not fit this board (leg length, paste over the slots or solder volume)")
+    mh, near = x1["MH2"], []
+    for ref in m["fitted"]:
+        for p in m["geometry"][ref]["pads"]:
+            if p["layer"] == "Bottom":
+                near.append((disc_gap(mh["x"], mh["y"], pad_box(p)) - mh["sx"] / 2, f"{p['ref']}-{p['pad']}", p["net"]))
+    gap, pad, net = min(n for n in near if n[2] == "FT-VCORE")
+    if gap > 1.0:
+        raise ValueError(f"X1: {pad} is {gap:.2f} mm from MH2 now, the warning about it is out of date")
+    return slot, solder, gap, pad
 
 
-# x2_housing_neighbours() (the X2 housing fit check written into the notes) was removed on 2026-11-21: PCBWay no
-# longer fits X2. The release body gate (tools/release_body_gate.py) still checks the four housings against the
-# bottom-side parts for us.
+def write_notes(m, rows):
+    n, g, x3 = Notes(), m["geometry"], m["x3"]
 
+    def at(ref, pad):   # 'G3 at X 13.47 Y 5.10'
+        p = g[ref]["at"][pad]
+        return f"{pad} X {p['x']:.2f} Y {p['y']:.2f}"
 
-def short_edge_parts(geometry, fitted, limit=1.5):
-    """Fab B: the given parts (the notes pass the fitted ones plus the loose headers, whose bare plated holes stay on
-    the board) whose pad copper comes within `limit` mm of the short (V-cut) edges x=0 / x=W, as (ref, edge,
-    distance mm), nearest first."""
-    best = {}
-    for ref in fitted:
-        for pad in geometry[ref]["pads"]:
-            for edge, dist in (("left", pad["x"] - pad["sx"] / 2),
-                               ("right", BOARD_WIDTH - pad["x"] - pad["sx"] / 2)):
-                if dist < limit and dist < best.get((ref, edge), 99.0):
-                    best[(ref, edge)] = dist
-    # ties are broken by designator, so reruns write the same notes (`fitted` is a set, whose order changes
-    # with the string hash seed); from the no-PMOD copy
-    return sorted(((r, e, d) for (r, e), d in best.items()), key=lambda t: (round(t[2], 4), bom_audit.natkey(t[0]), t[1]))
+    placed = [row for row in rows if row["Type"] == "SMD"]
+    _, x1 = mating_edge("X1")
+    slot, solder, vcore_gap, vcore_pad = x1_text(m)
+    rail = {p[0]: p for p in m["probes"]}
+    leds = led_sides(g)
+    n.append(f"{RC.RELEASE_NAME.upper()} - PCBWAY ASSEMBLY NOTES")
+    n.text(f"Release {RC.RELEASE_DATE}. Board marks: {RC.BOARD_MARKS['Top']} on Top, {RC.BOARD_MARKS['Bottom']} on Bottom. "
+           f"{RC.BOARD_WIDTH:.2f} x {RC.BOARD_HEIGHT:.2f} mm, {RC.THICKNESS:.2f} mm thick, six-layer HDI.")
+    n.append(f"Board file SHA-256: {RC.BOARD_SHA256}")
+    n.append("")
+    n.text("Please do not start production before we have approved your stack-up, your panel drawing and your answers to the "
+           "questions below.")
 
+    n.head("KEY POINTS")
+    for line in (
+            f"Turnkey, both sides: {len(m['fitted'])} SMD parts, {m['side']['Top']} on Top, {m['side']['Bottom']} on Bottom. "
+            "Bottom first, Top last.",
+            "Two reflows at most, no third pass. SAC305, no-clean. Do not wash the boards.",
+            f"X3 is new: Molex {X3_MPN}, rotation {g['X3']['rotation']}, card opening to the {x3['word']} ({x3['compass']}) "
+            "edge.",
+            f"Top profile: X3 at most {X3_PEAK[1]} C and {X3_ABOVE_220[1]} s above 220 C, U1 balls at least {U1_BALL} C "
+            f"for {U1_BALL_S} s.",
+            f"Top stencil {FOIL:.2f} mm: {FOIL_X3:.2f} mm at X3 only, {FOIL_U1:.2f} mm at U1 only.",
+            "X1: shell legs pin-in-paste in the Top pass. Touch up from the Top only.",
+            f"U1 is {U1_MPN}, AMD-authorized source. X-ray U1 and U8 on every board.",
+            "J1 and X2: buy, pack loose, do not solder. JP3 and JP4: do not populate.",
+            "One board per panel. All edges routed, no V-cut. Depanel with a router.",
+            f"Every board, before any power: check {join_and([*RC.FEEDBACK, RC.FEEDBACK_PIN[0]])}. Do not power the boards.",
+            "First board: photos, X-rays, profiles, resistances. Then wait for our approval.",
+            "Ask us before any hot-air rework of U1, U2 or X3."):
+        if len(line) > NOTE_WIDTH - 2:
+            raise ValueError(f"key point longer than a line: {line}")
+        n.append("- " + line)
 
-# LEDs with several dies whose cathodes share one column: the drawings bar the column instead of dotting pad 1 (an
-# anode), matching the silkscreen dot (tools/route/pin1_dots, 2026-11-20).
-LED_CATHODE_PADS = {"EVERLIGHT-19-337": ("2", "4", "6")}
+    n.head("QUESTIONS (please answer before production)")
+    for k, line in enumerate((
+            f"X3: please confirm in your CAM: Top side, rotation {g['X3']['rotation']}, card opening to the {x3['word']} "
+            f"({x3['compass']}) board edge, contact 1 at the {x3['end']} end.",
+            f"Top profile: can one pass keep X3 inside its limits (max {X3_PEAK[1]} C, max {X3_ABOVE_220[1]} s above 220 C) while the "
+            f"balls of U1 reach at least {U1_BALL} C for {U1_BALL_S} s? Please also tell us the time above 217 C you can reach at U1 "
+            f"(wanted: {U1_ABOVE_217} s).",
+            "Top stencil: can you make both steps? If not, what do you propose at X3 and at U1?",
+            "X1: which paste apertures do you propose at MP1 and MP4 for the slots MS1 and MS2? Please send us your paste plan of "
+            "X1, X3, U1 and U8 before you order the stencils.",
+            "Bottom side: please confirm your rotation convention against the Bottom drawing.",
+            "U1 and U2: which part number and which distributor will you use?"), 1):
+        n.text(line, f"{k}. ", "   ")
 
+    n.head("FILES")
+    n.item(f"Bare board: {RC.FAB_ZIP}. It holds {RC.FAB_NOTES} and the paste layers GTP and GBP.")
+    n.item(f"{RC.ASM_BOM}: {len(rows)} lines ({len(placed)} placed, {len(LOOSE_PARTS)} shipped loose, {len(RC.NOT_FITTED)} not "
+           "fitted). The last column holds instructions and approved alternates.")
+    n.item(f"{RC.ASM_CPL}: {len(m['fitted'])} rows, both sides in one file.")
+    n.item(f"{RC.ASM_TOP} and {RC.ASM_BOTTOM}: red dots mark pin 1, red bars mark LED cathodes.")
+    n.item("If two files disagree, please ask.")
 
-def pin_one_parts(parts, geometry, fitted):
-    """Fab B: the polarised multi-pin parts the drawings mark with a red dot (pad 1 / A1): ICs, Q1, X4."""
-    return [ref for ref in sorted(fitted, key=bom_audit.natkey)
-            if re.match(r"(U|Q)[0-9]", ref) or ref == "X4"]
+    n.head("SOLDERING")
+    n.item("Order: Bottom side first, Top side last. Two reflows at most for any part, no third pass. No Bottom part needs glue.")
+    n.item("Solder: SAC305. Paste, wire and flux no-clean (ROL0 or ROL1) on both sides. No water-soluble flux.")
+    n.item("Do not wash the boards: no immersion, spray or ultrasonic cleaning. X3 is open, and residue stays in its contacts "
+           "and its eject mechanism. If a joint must be cleaned, clean only that joint.")
+    n.item("No card in X3 and no plug in any connector during soldering and depanelling.")
+    n.item(f"Support for the Top print and placement: {m['side']['Bottom']} parts are on the Bottom by then, up to "
+           f"{m['tallest']:.2f} mm tall. Use a gel support or a machined block, no pins on parts. Under U1 lie "
+           f"{len(m['under_u1'])} parts of size 0201 ({', '.join(m['under_u1'])}): full support there.")
+    n.append("- Limits of the Top pass, which U1 and X3 see together:")
+    n.table([("", "limit", "wanted"),
+             ("X3, contact joints", f"max {X3_PEAK[1]} C, max {X3_ABOVE_220[1]} s above 220 C",
+              f"{X3_PEAK[0]}-{X3_PEAK[1]} C, {X3_ABOVE_220[0]}-{X3_ABOVE_220[1]} s above 220 C"),
+             ("U1, coldest ball", f"min {U1_BALL} C for {U1_BALL_S} s", f"{U1_ABOVE_217} s above 217 C"),
+             ("U1, body", f"max {U1_BODY} C", ""),
+             ("X1", "one reflow, max 260 C for 10 s", ""),
+             ("Soak, both passes", "", SOAK)])
+    n.item(f"Thermocouples: an outer ball of U1, a contact joint of X3, a rear shell pad of X3 ({at('X3', 'G3')} or "
+           f"{at('X3', 'G4')}). Measure the profile before the build.")
+    n.item("Profile board: use one of the bare boards of this order, in the same panel as the assembled boards, with a dummy BGA (10 x "
+           "10 mm, 0.5 mm pitch) at U1 and one extra X3. Please quote these parts. Do not fix a thermocouple under U1 of a board that you "
+           "assemble for us. Mark the profile board PROFILE and send it with the others.")
+    n.item("If you cannot meet both limits, please send us the measured profile and wait. Do not decide it on the line.")
 
+    n.head("STENCILS")
+    n.item(f"Paste layers: every aperture is 1:1 with its land, except the exposed pad of U2. Bottom: your thickness for 0201.")
+    n.item(f"Top: {FOIL:.2f} mm foil. Step UP to {FOIL_X3:.2f} mm at X3 only, all {len(g['X3']['pads'])} pads, apertures 100 %: "
+           f"its leads may stand {X3_LEAD_PLANE:.2f} mm out of plane. No overprint at X3: paste must not reach the contacts.")
+    land = g["U1"]["pads"][0]["sx"]
+    n.item(f"Step DOWN to {FOIL_U1:.2f} mm at U1 only, or use your proven aperture for its {land:.3f} mm round lands. Never "
+           f"{FOIL_X3:.2f} mm over the whole Top: the area ratio at U1 would be {land / 4 / FOIL_X3:.2f} "
+           f"({land / 4 / FOIL_U1:.2f} at {FOIL_U1:.2f} mm).")
+    n.item(f"Room for the steps: next pad beside X3 {m['near']['X3'][0]:.2f} mm away ({m['near']['X3'][1]}), beside U1 "
+           f"{m['near']['U1'][0]:.2f} mm ({m['near']['U1'][1]}).")
+    n.item(f"U2, exposed pad: the paste layer already has {m['paste']['U2'][0]} windows, {100 * m['paste']['U2'][1]:.0f} % of "
+           "the pad. Do not reduce it further.")
+    if m["paste"]["U8"][0] != 1 or m["paste"]["U8"][1] < 0.99:
+        raise ValueError(f"U8's exposed pad is not printed 1:1 any more ({m['paste']['U8']}): change its text")
+    n.item(f"U8, exposed pad (pad 29, Bottom): the paste layer prints it 1:1. Please make a windowpane of {U8_WINDOWS}.")
 
-def mating_edge(ref):
-    """(edge word, gate result) for an edge connector, from tools/mating_gate.py's result on this PcbDoc (MATING,
-    filled by main()). Refuses (ValueError) unless the gate found ref's mating face at a board edge, pointing out of
-    the board: no connector-opening sentence is ever typed."""
-    import mating_gate
-    try:
-        return mating_gate.opening_edge(MATING, ref)
-    except RuntimeError as exc:
-        raise ValueError(str(exc)) from None
+    n.head(f"X3, MICROSD SOCKET (Molex {X3_MPN}, {g['X3']['layer']})")
+    n.item("New part and new rotation. Do not use a Rev 4 placement program or library rotation, or one of any earlier Zulu A7 board.")
+    n.item(f"The card opening faces the {x3['word']} ({x3['compass']}) board edge, seen from the Top. The housing starts "
+           f"{x3['front']:.2f} mm inside that edge.")
+    n.item(f"CPL point (centre of the pads): X {g['X3']['x']:.3f}, Y {g['X3']['y']:.3f}, rotation {g['X3']['rotation']}. Centre "
+           f"of the housing: X {x3['housing'][0]:.3f}, Y {x3['housing'][1]:.3f}.")
+    c1, c8 = (g["X3"]["at"][k] for k in ("1", "8"))
+    n.item(f"Contact 1 is at the {x3['end']} end (X {c1['x']:.2f}, Y {c1['y']:.2f}), contact 8 at X {c8['x']:.2f}, Y "
+           f"{c8['y']:.2f}. The white dot at X {x3['dot'][0]:.2f}, Y {x3['dot'][1]:.2f} marks the {x3['end']} end.")
+    xs, ys = ([p[k] for p in g["X3"]["pads"]] for k in "xy")
+    n.item(f"X3 needs a flat seat (Molex: {X3_FLATNESS:.2f} mm across the socket). Use the flattest boards for assembly. Before the Top "
+           f"print, lay a straightedge across the pads of X3 (X {min(xs) - 1:.0f} to {max(xs):.0f}, Y {min(ys):.0f} to {max(ys):.0f}). If "
+           "you see a gap, send us a photo before you go on. After reflow, look at all "
+           f"{len(g['X3']['pads'])} joints of X3 under the microscope.")
+    n.item("After depanelling, first board: insert, lock and eject a microSD card once. The ejected card stands "
+           f"{x3['card']['ejected']:.1f} mm past the edge.")
 
+    n.head(f"X1, MICRO-USB (Molex 105017-0001, {g['X1']['layer']})")
+    n.item(f"The opening faces the {x1['edge_compass']} edge and stands {m['x1_past_north']:.2f} mm past it. Rated for one "
+           "reflow: Top pass only.")
+    n.item(f"Its shell legs and pegs are {X1_LEG:.2f} mm long and end inside the {RC.THICKNESS:.2f} mm board. An iron on the "
+           "Bottom cannot reach them.")
+    n.item(f"Slots MS1 and MS2: pin-in-paste in the Top pass. The paste on MP1 and MP4 covers them fully, "
+           f"but brings only about {solder:.2f} mm3 of solder for a slot of {slot:.1f} mm3. So please plan a touch-up "
+           "with iron and wire from the Top.")
+    n.item(f"No iron and no solder at MH1 and MH2 from the Bottom: {vcore_pad} (net FT-VCORE) is {vcore_gap:.2f} mm from the "
+           "land of MH2. A bridge there disables USB and JTAG.")
+    n.item(f"Pads of X1: {at('X1', 'MP1')}, {at('X1', 'MP4')}, slots {at('X1', 'MS1')} and {at('X1', 'MS2')}, holes "
+           f"{at('X1', 'MH1')} and {at('X1', 'MH2')}. {vcore_pad} (Bottom): {at(*vcore_pad.split('-')).split(' ', 1)[1]}.")
 
-def edge_body_text(parts, geometry, fitted, limit=1.0):
-    """(text, connector refs, chip refs). 2026-12-03 review: what a V-cut wheel or support fixture meets at the short
-    edges is the part BODIES, which the pad-copper list does not show. Edge connectors on a short edge come from the
-    mating gate's result (face distance) and tools/mating.json (body heights, each body's set-back from the face);
-    two-pad chip parts whose body comes within `limit` mm of a short edge come from tools/body_heights.json (body
-    across the pad axis, maximum height)."""
-    import json
-    table = json.load(open(os.path.join(HERE, "mating.json"), encoding="utf-8"))["footprints"]
-    items, connectors, chips = [], [], []
-    for _, r in sorted(MATING.items(), key=lambda t: bom_audit.natkey(t[0])):   # dict by designator
-        if r["kind"] != "edge" or r["edge_span"] != "short":
-            continue
-        fp = table[r["pattern"]]
-        dist = -max(r["face_out"])
-        if dist > limit:
-            continue
-        if dist < 0:   # fix check 2026-12-03: an overhang is the worst case for the V-cut wheel, never drop it
-            items.append(f"{r['ref']} ({r['side'].lower()}): face {-dist:.2f} mm PAST the {r['edge_word']} V-cut -- "
-                         "the wheel would hit it")
-            connectors.append(r["ref"])
-            continue
-        axis = 0 if abs(fp["dir"][0]) > 0.5 else 1
-        sign = 1 if fp["dir"][axis] > 0 else -1
-        ext = [(sign * b[axis], sign * b[axis + 2]) for b in fp["body"]]
-        front = max(max(e) for e in ext)
-        span_axis = 1 if r["edge_compass"] in ("west", "east") else 0
-        lo, hi = sorted(p[span_axis] for p in r["face"])
-        what = fp.get("body_what", ["body"] * len(fp["body"]))
-        bodies = []
-        for name, e, b in sorted(zip(what, ext, fp["body"]), key=lambda t: front - max(t[1])):
-            back = front - max(e)
-            bodies.append(f"{name} {b[5]:.2f} mm tall " + (f"with its face {dist:.2f} mm from the {r['edge_word']} "
-                                                          f"V-cut ({'Y' if span_axis else 'X'} {lo:.2f}-{hi:.2f} mm)"
-                                                          if back < 1e-6 else f"from {dist + back:.2f} mm"))
-        items.append(f"{r['ref']} ({r['side'].lower()}): " + ", ".join(bodies))
-        connectors.append(r["ref"])
-    bh = json.load(open(os.path.join(HERE, "body_heights.json"), encoding="utf-8"))
-    heights, fp_height = bh["parts"], bh["height_max_mm"]
-    for ref in sorted(fitted, key=bom_audit.natkey):
-        g = geometry[ref]
-        if len(g["pads"]) != 2 or not g["has_smd"]:
-            continue
-        mpn = clean(parts[ref]["params"].get("MANF#"))
-        entry = next((p for p in heights if p["pattern"] == g["footprint"] and mpn and p["mpn"].endswith(mpn)), None)
-        a, b = g["pads"]
-        along_x = abs(a["x"] - b["x"]) > abs(a["y"] - b["y"])
-        if entry is not None:
-            # fix check 2026-12-03: the MAXIMUM body size (nominal + tolerance), to sit beside the maximum height
-            size = (entry.get("body_length_max_mm", entry["body_length_mm"]) if along_x
-                    else entry.get("body_width_max_mm", entry["body_width_mm"]))
-            half, height, basis = size / 2, entry["height_max_mm"], "body"
-        else:   # no researched body: the pad extent and the footprint's tallest part (body_heights.json)
-            x0, _, x1, _ = g["bbox"]
-            if min(x0, BOARD_WIDTH - x1) > limit:
-                continue
-            if g["footprint"] not in fp_height:
-                raise ValueError(f"edge_body_text: {ref} ({g['footprint']}) is within {limit} mm of a V-cut and has no "
-                                 "height in body_heights.json")
-            half, height, basis = (x1 - x0) / 2, fp_height[g["footprint"]], "pads"
-        for edge, dist in (("left", g["x"] - half), ("right", BOARD_WIDTH - g["x"] - half)):
-            if dist <= limit:
-                items.append(f"{ref} ({g['layer'].lower()}, {g['footprint']} {mpn}): {basis} up to {height:.2f} "
-                             f"mm tall, {dist:.2f} mm from the {edge} V-cut, its "
-                             f"{'short' if along_x else 'long'} side facing it")
-                chips.append(ref)
-    return "; ".join(items), connectors, chips
+    n.head("ORIENTATION OF THE OTHER PARTS")
+    for ref, last, text in (("X4", "2", "battery +, the other contact GND"), ("X5", "4", "GND")):
+        n.item(f"{ref} ({g[ref]['footprint'].split('-')[0]}, {g[ref]['layer']}): the plug opening faces the "
+               f"{mating_edge(ref)[1]['edge_compass']} edge. Pin 1 is the {pin_side(g, ref, '1', last)} contact: {text}. All its "
+               "pads are soldered in the reflow.")
+    groups = [(side, by_ref(ref for ref in leds if leds[ref][0] == side)) for side in ("EAST", "WEST", "NORTH", "SOUTH")]
+    text = [f"{', '.join(refs)} on the {side} side (X {', '.join(sorted({f'{leds[ref][1]:.2f}' for ref in refs}))})"
+            for side, refs in groups if refs]
+    n.item("0603 LEDs, pad K = cathode: " + "; ".join(text) + (". The two groups face opposite ways." if len(text) == 2 else "."))
+    n.item(f"LD0 (RGB): the cathode column is on the {ld0_side(g)} side (pads 2, 4, 6). A part turned by 180 degrees fits but "
+           "stays dark.")
+    pin1 = pin_one_refs(g, m["fitted"])
+    dotted = [ref for ref in pin1 if ref in m["dots"] and ref != "X3"]
+    n.item(f"Please check pin 1 against the drawings: {', '.join(ref for ref in pin1 if ref[0] != 'R')}. The board has a white "
+           f"dot at pin 1 of {', '.join(dotted)}, a white line beside pin 1 of U10 and a white dot at each LED cathode.")
+    n.item("L1, L2, L9 (2.2 uH), L3 (1.5 uH) and L8 (3.3 uH) look the same: load each from its own reel and check them on the "
+           "first board.")
 
+    n.head("PLACEMENT FILE (CPL)")
+    n.item("Millimetres, origin at the lower left board corner. Both sides as seen from the Top: Bottom X values are not "
+           "mirrored.")
+    n.item("Mid X and Mid Y are the centre of the pads, not of the body. For X1, X3, X4 and X5 align the part to its pads.")
+    n.item("Rotations are Altium's values, not converted for the Bottom side.")
 
-def x3_card_note(width):
-    """The X3 sentence of the notes, built from the mating gate's result: part (tools/mating.json), side and edge."""
-    word, r = mating_edge("X3")
-    return textwrap.wrap(f"- X3 ({r['part']}, {r['side'].lower()} side): the {r['opening']} faces the {word} "
-                         "board edge.", width, subsequent_indent="  ")
+    n.head("FIDUCIALS")
+    n.item(f"Three per side on the board: {RC.FIDUCIAL_DOT:.1f} mm copper dot, {RC.FIDUCIAL_MASK:.1f} mm mask opening, no paste.")
+    for side in ("Top", "Bottom"):
+        places = [(name, x, y) for name, (s, x, y) in RC.FIDUCIALS.items() if s == side]
+        n.append(f"  {side + ':':8}" + "   ".join(f"{name} X {x:.2f} Y {y:.2f}" for name, x, y in places))
+    # places is the Bottom's now: the pair that a board turned by 180 degrees fits best
+    off, a, b = min((math.hypot(RC.BOARD_WIDTH - ax - bx, RC.BOARD_HEIGHT - ay - by), a, b)
+                    for (a, ax, ay), (b, bx, by) in combinations(places, 2))
+    n.item(f"Bottom: use all three. {a} and {b} alone almost fit a board turned by 180 degrees ({off:.1f} mm off).")
 
+    n.head("PANEL (the same text as in the fabrication notes)")
+    for line in m["panel"]:
+        n.item(line)
 
-def write_notes_pcbway(parts, geometry, bom_rows):
-    fitted = fitted_refs(parts)
-    dnp = sorted(dns_refs(parts), key=bom_audit.natkey)
-    counts = assembly_counts(parts, geometry)
-    rows = pcbway_rows(bom_rows, parts, geometry)
-    buy_rows = [row for row in rows if row["Type"] != "DNS"]
-    placed_rows = [row for row in buy_rows if row["Type"] != LOOSE_TYPE]
-    loose_rows = [row for row in buy_rows if row["Type"] == LOOSE_TYPE]
-    loose_text = ", ".join(f"{row['Designator']} = {row['Mfg Part #']} x{row['Qty']}" for row in loose_rows)
-    smd = sorted((ref for ref in fitted if geometry[ref]["has_smd"]), key=bom_audit.natkey)
-    tht_parts = sum(row["_qty"] for row in placed_rows if row["Type"] == "thru-hole")
-    # 2026-11-21: J1 and X2's strips, the only through-hole parts (X4 is the SMD S2B-PH-SM4-TB since the sync), are
-    # shipped loose, so nothing is through-hole assembled; the notes below are written for exactly that
-    loose_refs_seen = {ref for row in loose_rows for ref in row["_refs"]}
-    if tht_parts or loose_refs_seen != {"J1", "X2"}:
-        raise ValueError(f"{tht_parts} through-hole parts placed, loose {sorted(loose_refs_seen)}: "
-                         "the notes are written for 0 placed and J1 + X2 shipped loose")
-    tht_text = f"J1 and the {NUMBER_WORDS[x2_strip_count()]} X2 strips"
-    j1_mpn, j1_maker, _ = LOOSE_PARTS["J1"][0]
-    series_refs = next(row["_refs"] for row in bom_rows if row["Manufacturer Part Number"] == SERIES_R_MPN)
-    series_top = [ref for ref in series_refs if geometry[ref]["layer"] == "Top"]
-    series_bottom = [ref for ref in series_refs if geometry[ref]["layer"] == "Bottom"]
-    vippo = series_r_vippo()
-    vip_sites, vip_pads, vip_parts, vip_thru, vip_multi = board_vippo()
-    if vip_thru:
-        raise ValueError(f"{vip_thru} through vias in SMD pads")
-    n0201 = sum(len(row["_refs"]) for row in bom_rows if row["Footprint"] in ("C0201", "R0201"))
-    top0201 = sum(1 for row in bom_rows if row["Footprint"] in ("C0201", "R0201")
-                  for ref in row["_refs"] if geometry[ref]["layer"] == "Top")
-    u1 = geometry["U1"]["pads"]
-    u1_land = max(pad["sx"] for pad in u1)
-    u1_mpn = parts["U1"]["params"].get("MANF#")
-    ld0_mpn = parts["LD0"]["params"].get("MANF#")
-    ld0_manf = parts["LD0"]["params"].get("MANF")
-    vias = u1_via_census(geometry)
-    leds = led_polarity_notes(geometry)
-    led_refs = ", ".join(sorted(leds, key=bom_audit.natkey))
-    # 2026-11-28 LED port: LD6 sits rotated 180 (cathode WEST) while LD1-LD5 face EAST, so the note lists one line per
-    # facing (as the Asar Feather generator does) instead of asserting that all 0603 LEDs face the same way.
-    led_groups = []
-    for side in ("EAST", "WEST"):
-        refs = sorted((r for r in leds if leds[r][0] == side), key=bom_audit.natkey)
-        if refs:
-            led_groups.append(f"{', '.join(refs)}: pad K on the {side} side ({led_k_text(leds, refs)})")
-    assert led_groups
-    # 2026-11-21 review: the loose headers' plated holes stay on the board, so they stay in the short-edge list, marked
-    loose = loose_refs(parts)
-    edge_parts = short_edge_parts(geometry, fitted | loose)
-    edge_text = "; ".join(f"{ref} {dist:.2f} mm from the {edge} edge" + (f" {LOOSE_EDGE_MARK}" if ref in loose else "")
-                          for ref, edge, dist in edge_parts) or "none"
-    pin1 = pin_one_parts(parts, geometry, fitted)
-    # 2026-12-03: the connector-opening words come from tools/mating_gate.py (mating_edge refuses a non-edge result)
-    x1_edge, x1_mating = mating_edge("X1")
-    # X1's overhanging face span along its edge (fix check 2026-12-03: the order review asks for no tab under it)
-    x1_axis = 0 if x1_mating["edge_compass"] in ("north", "south") else 1
-    x1_face_lo, x1_face_hi = sorted(p[x1_axis] for p in x1_mating["face"])
-    x4_edge, x4_mating = mating_edge("X4")
-    pin1_text = ", ".join(pin1[:-1]) + " and " + pin1[-1]
-    x1 = geometry["X1"]["bbox"]
-    x4 = geometry["X4"]["bbox"]
-    u8_mpn = parts["U8"]["params"].get("MANF#")
-    edge_bodies, edge_connectors, edge_chips = edge_body_text(parts, geometry, fitted)
+    n.head("LOOSE PARTS AND EMPTY HOLES")
+    for ref, (mpn, maker, qty, what, *_) in LOOSE_PARTS.items():
+        n.item(f"{ref}: buy {qty} x {maker} {mpn} for each assembled board and pack {'them' if qty > 1 else 'it'} loose with that board. Do not "
+               f"solder. Leave its {len(g[ref]['pads'])} plated holes empty: we solder the {what} ourselves.")
+    n.item(f"{join_and(by_ref(RC.NOT_FITTED))}: nothing to buy, bare plated holes, no paste, no solder.")
 
-    lines = [
-        f"{RELEASE_NAME.upper()} - PCBWAY ASSEMBLY NOTES",
-        f"Release date: {RELEASE_DATE}",
-        source_line(),
-        f"PCB SHA-256: {sha256(PCB)}",
-        "",
-        "UPLOAD SET",
-        "PCBWay fabricates the HDI board and assembles it, Turnkey: PCBWay buys every part.",
-        f"- PCB: {FAB_ARCHIVE}",
-        f"  (Gerbers incl. the GTP/GBP paste layers, drill files and {FAB_NOTES}),",
-        f"  ordered as \"HDI (Buried/blind vias)\" per {FAB_NOTES}.",
-        f"- BOM: {BOM_FILENAME} (PCBWay's BOM template columns). Centroid:",
-        f"  {CPL_FILENAME} (SMT parts only, both sides in one file).",
-        f"- Drawings: {DRAWING_FILENAME.format(side='Top')},",
-        f"  {DRAWING_FILENAME.format(side='Bottom')}. These notes.",
-        "- Preferred: tick Assembly Service on the HDI quote, so it is one order.",
-        "  Alternative: once the HDI PCB order exists and before it ships, open a",
-        "  separate assembly quote and link it with \"Select PCBWay's PCB Order#\".",
-        "Copy every critical item below into \"Detailed information of assembly\" and",
-        "email this file to Service@pcbway.com with the order number.",
-        "",
-        "RECOMMENDED FORM SETTINGS (adjust if you decide otherwise)",
-        "- Assembly: Service = Turnkey; Assembly side(s) = Both sides.",
-        f"- Number of Unique Parts = {len({row['Mfg Part #'] for row in buy_rows})}; "
-        f"Number of SMD Parts = {len(smd)};",
-        f"  Number of BGA/QFP Parts = 3 (U1 BGA, U2 QFN-64, U8 QFN-28); Number of Through-Hole",
-        f"  Parts = {tht_parts} (no through-hole part is placed: the headers are shipped loose, see",
-        "  the next line; X1's two shell stakes in plated slots are hand-soldered, see below).",
-        f"- Loose parts (bought, NOT soldered, packed with each board): {len(loose_rows)} BOM lines, "
-        f"{loose_text}. Put \"J1 and X2 headers ({loose_text}): buy, do not solder, pack one set with each "
-        "board\" in \"Detailed information of assembly\"; they are counted in Number of Unique Parts above.",
-        "- Contains sensitive components/parts = Yes. Paste into its box:",
-        f"  \"{u1_mpn}, FT2232HQ-REEL, AS4C32M16SB-7TCN, W25Q128JVSIQ,",
-        f"  {u8_mpn}: moisture sensitive, follow the MSL label, bake if floor life",
-        f"  is exceeded. {u1_mpn}: 0.5 mm BGA, X-ray every board. 105017-0001:",
-        "  one reflow cycle maximum." + "".join(f" {mpn} ({ref}): {limit}." for mpn, (ref, limit, _, _)
-                                                in REFLOW_LIMITS.items()) + "\"",
-        "- Do you accept alternatives/substitutes made in China = No.",
-        "- Number of X-ray test = the number of boards ordered (one X-ray of U1 per",
-        "  board); please confirm what this field counts.",
-        f"- PCB: surface finish ENIG recommended ({u1_land:.3f} mm BGA lands, 0201 pads).",
-        f"- Panel (the board is only {BOARD_WIDTH:.2f} x {BOARD_HEIGHT:.2f} mm): PCB Board type = Panel by",
-        f"  Supplier; Break-away rail = Yes; Route Process = PCBWay {PANEL} hybrid panel with",
-        f"  2 mm routed separators between boards and {RAIL_MM:.0f} mm V-cut rails at the two short",
-        "  ends, the panel already approved for this board family;",
-        "  X-out Allowance = Accept (as on the previous build; mark every X-out and",
-        "  skip its placement). Assembly Board type = Panelized PCBs;",
-        "  Depanel the boards to delivery = Yes.",
-        "",
-        "ASSEMBLY SCOPE",
-        f"Fitted PCB designators: {len(fitted)}",
-        f"Top-side fitted designators: {counts['Top']}",
-        f"Bottom-side fitted designators: {counts['Bottom']}",
-        f"Physical parts placed per board: {sum(row['_qty'] for row in placed_rows)}; plus "
-        f"{sum(row['_qty'] for row in loose_rows)} shipped loose ({tht_text})",
-        f"BOM purchase lines: {len(buy_rows)} ({len(placed_rows)} placed + {len(loose_rows)} ship-loose); "
-        f"DNS lines: {len(rows) - len(buy_rows)} ({', '.join(dnp)})",
-        "Assembly is required on both sides: SMT bottom, SMT top, then hand soldering of X1's shell stakes.",
-        f"BGA: U1 only, {u1_mpn}, 0.5 mm pitch, {len(u1)} round lands of",
-        f"{u1_land:.3f} mm. Other 0.5 mm pitch: U2 QFN-64 (top, 4.20 mm exposed pad), U8 {u8_mpn}",
-        "QFN-28 4 x 5 mm with exposed pad (bottom).",
-        f"Smallest package 0201: {n0201} parts ({top0201} on top).",
-        f"Board: {BOARD_WIDTH:.2f} x {BOARD_HEIGHT:.2f} mm, six-layer two-step sequential HDI,",
-        f"finished {FINISHED_THICKNESS} on your agreed stack ({FAB_NOTES}).",
-        "",
-        "HDI AND U1 ORDER GATE",
-        "The bare board is a 1+1+N+1+1 HDI build with stacked, copper-filled laser",
-        "microvias and an L3-L4 buried-via stage, quoted manually after engineering",
-        f"review ({FAB_NOTES}). Before payment, please confirm in writing:",
-        "- turnkey assembly is accepted on this HDI build within the same order;",
-        f"- U1's {u1_land:.3f} mm round lands (0.5 mm pitch) are within your fabrication",
-        "  line and the assembly process you quote;",
-        "- U1's top-side land field holds "
-        + via_phrase(vias, "through", "plated 0.20 mm through vias")
-        + " and " + via_phrase(vias, "laser", "Top-L2 laser microvias") + ". "
-        + ("No via is in a land." if vias[('through', 'land')] + vias[('laser', 'land')] == 0
-           else f"{vias[('laser', 'land')]} of the laser microvias overlap a U1 land (filled and capped "
-                "via-in-pad, see the VIA-IN-PAD table in the fabrication notes); "
-                + ("no through via is in a land." if vias[('through', 'land')] == 0
-                   else f"{vias[('through', 'land')]} through vias are in lands.")),
-        "  The fabrication notes ask for ALL through vias to be plugged (IPC-4761",
-        "  type VI or VII); please confirm the method covers the vias in U1's field.",
-        "PANEL: please send the panel drawing for approval before production.",
-        f"- {PANEL} panel: 2 mm routed separators between the boards and {RAIL_MM:.0f} mm V-cut rails at the two "
-        f"short ends (left and right). Do not V-score between boards: X1 stands {max(x1_mating['face_out']):.2f} mm "
-        f"past the {x1_mating['edge_compass']} edge and would hit the next board.",
-        f"  Parts nearest the short edges (pad copper): {edge_text}.",
-        f"  Bodies beside the short edges: {edge_bodies or 'none within 1 mm'}.",
-        "  Confirm the V-cut separating tool and support fixture cannot touch them"
-        + (f"; if the wheel cannot clear {' / '.join(edge_connectors)} at full height, separate that rail by routing "
-           "instead" if edge_connectors else "")
-        + (f". Do not flex the board near {', '.join(edge_chips)} (a ceramic capacitor cracks when the board bends)"
-           if any(ref.startswith("C") for ref in edge_chips) else "") + ".",
-        f"- X1 sits at the top long edge (X {x1[0]:.1f}-{x1[2]:.1f} mm) and X4 near the bottom",
-        f"  long edge (X {x4[0]:.1f}-{x4[2]:.1f} mm; its pad copper is {x4[1]:.2f} mm from the edge and its plug",
-        "  opening faces it, so the battery cable leaves the board there). X2's holes run along both long "
-        "edges and we seat its housings there later: no separation residue where a housing seats.",
-        "- Depanel with a supported cutter, not by hand-snapping.",
-        "- The board has no fiducials. Please put global fiducials on the rails",
-        "  (top and bottom) and confirm that they suffice for U1 and the 0201s,",
-        "  or propose another alignment method.",
-        "",
-        "CPL AND ORIENTATION",
-        f"{CPL_FILENAME}: Designator, Mid X, Mid Y, Layer (Top/Bottom), Rotation.",
-        "It lists the SMT parts only (X4 included); J1 and X2 are shipped loose, not placed, and are not in it.",
-        "If your line needs one file per side, please split it by the Layer column.",
-        "- Units are millimetres (\"mm\" suffix). Origin: the board's lower-left",
-        f"  corner; the outline runs from 0,0 to {BOARD_WIDTH:.2f},{BOARD_HEIGHT:.2f}.",
-        "- Coordinates on both sides are as viewed from the top. Bottom-side X",
-        "  values are NOT mirrored.",
-        "- Mid X/Y is the centre of each part's pad extents, not the footprint",
-        "  origin. For connectors (X1, X3, X4) align the part to its pads in CAM.",
-        "- Rotations are the values stored in the final Altium PCB, in degrees",
-        "  (0/90/180/270), not converted for bottom-side parts. Please confirm your",
-        "  bottom-side convention against the bottom drawing before programming.",
-        "- The top drawing is viewed from the top; the bottom drawing is mirrored,",
-        "  viewed from the bottom. Red dots = pin 1/A1 of every placed multi-pin part",
-        "  (one on the pad, a larger one just outside the outline beside it; 2-pin",
-        "  R/C/L carry none); red bar = LED cathode (K, LD0's cathode column);",
-        "  dashed grey outline + red \"DNP\" label = not placed (DNS); red \"holes left",
-        "  empty\" label = header shipped loose. X2's label is in a white box with no",
-        "  outline, J1's inside a dashed grey outline.",
-        "  The silkscreen also marks polarity: a dot beside pin 1 (A1 on U1) of U1,",
-        "  U2, U3, U4, U7, U8, Q1, BTN and X4, a dot beside each LED's cathode, and",
-        "  U10's tick beside pin 1 (X1 and X3 are keyed; J1 and X2 are shipped",
-        "  loose). The drawings and this file remain the orientation reference.",
-        "If the CPL and a drawing disagree, please send an engineering query.",
-        "",
-        "SPECIAL COMPONENT INSTRUCTIONS",
-        "- Reflow order: bottom side FIRST, top side LAST. X1 is rated for one",
-        "  reflow cycle and U1 should see only one. Then hand-solder X1's shell",
-        "  stakes; nothing else is soldered by hand.",
-        *[f"- {ref} ({mpn}) is rated {limit} (datasheet process rating). It is on the top side: set the top-side "
-          f"profile for it as well as for U1, measured at {ref}." for mpn, (ref, limit, _, _) in REFLOW_LIMITS.items()],
-        *wrap_x2(
-            f"- X2 is SHIPPED LOOSE: {NUMBER_WORDS[x2_strip_count()]} single-row 2.54 mm header strips, "
-            f"{x2_strip_text()}. "
-            + ("The BOM has one line for them (designator X2, Qty "
-               f"{x2_strip_count()}, Type {LOOSE_TYPE}): " if len(X2_STRIPS) == 1 else
-               f"The BOM has one {LOOSE_TYPE} line per strip part number with designator X2 on each: ")
-            + f"buy them, do NOT solder them, and pack one set of {NUMBER_WORDS[x2_strip_count()]} with each "
-            f"finished board. Leave X2's {len(geometry['X2']['pads'])} plated holes empty (no paste, no solder, "
-            "no masking residue in the holes): we fit the strips on the underside and solder them ourselves.",
-            78),
-        *wrap_x2(
-            f"- J1 ({j1_maker} {j1_mpn}, vertical 2x6 female Pmod header, top side) is SHIPPED LOOSE: buy one "
-            "per board per the BOM, do NOT solder it, and pack one with each finished board. Leave J1's "
-            f"{len(geometry['J1']['pads'])} plated holes empty: we solder it ourselves.",
-            78),
-        "- JP3 and JP4 are intentional DNS flying-lead/pogo positions (DNS rows in",
-        "  the BOM): bare plated holes, no paste, leave empty.",
-        *textwrap.wrap(
-            f"- {series_refs[0]}-{series_refs[-1]} "
-            f"({SERIES_R_MPN}, 22 ohm 0201, {len(series_bottom)} bottom: {', '.join(series_bottom)}; "
-            f"{len(series_top)} top: {', '.join(series_top)}) are SI-critical series resistors on the "
-            "SDRAM data lines. Place each one exactly per the CPL (position, side and rotation); do not "
-            f"move, substitute or omit any of them. The {len(series_top)} top ones sit in a tight column beside U1 "
-            "(0.10-0.16 mm solder-mask webs). "
-            + (f"Pads {', '.join(vippo)} carry vias that the fabrication notes ask to be filled and capped "
-               "(via-in-pad): if they are not, please tell us before assembly (solder wicking and "
-               "tombstoning risk)." if vippo else "None of their pads carries a via."),
-            78, subsequent_indent="  "),
-        *textwrap.wrap(
-            f"- Via-in-pad, whole board: {vip_sites} sites on {vip_pads} pads of {len(vip_parts)} parts, all "
-            "laser microvias (no through via is in any pad); pads with more than one: "
-            f"{', '.join(f'{ref} pad {pad} x{n}' for ref, pad, n in vip_multi) or 'none'} "
-            f"({', '.join(vip_parts)}); the fabrication notes (VIA-IN-PAD table) ask for every one to be "
-            "copper-filled and capped flat. If any arrive unfilled, please tell us before assembly.",
-            78, subsequent_indent="  "),
-        f"- X1 (Molex 105017-0001 micro-USB-B, {x1_mating['side'].lower()} side) opens toward the {x1_edge}",
-        "  board edge. Its shell stakes go into the plated 0.60 x 1.30 mm slots",
-        "  MS1/MS2 at the mating-face end, beside the board edge. The MP1/MP4",
-        "  paste only tacks them: please hand-solder MS1/MS2 from the bottom side",
-        "  after reflow to",
-        "  full barrel fill. Please confirm from the Molex drawing whether the",
-        "  MH1/MH2 locating pegs are to be soldered.",
-        *x3_card_note(78),
-        "- X4 (JST S2B-PH-SM4-TB, side-entry SMT, top side, in the CPL and reflowed with",
-        f"  the top side): its plug opening faces the {x4_edge} {x4_mating['edge_span']} edge and the housing",
-        "  stays inside the board outline. Pin 1 (the WEST contact, red dot) is battery",
-        "  positive, pin 2 is GND. Nothing is hand-soldered; the mounting pads MP1/MP2 are",
-        "  paste lands too.",
-        f"- U8 ({u8_mpn}, Analog Devices, bottom side): QFN-28 4 x 5 mm, 0.5 mm",
-        "  pitch, exposed pad (pin 29) to GND. Pin 1 per the drawing's red dot and",
-        "  the silkscreen dot.",
-        "- U7 (Semtech SC189ASKTRT, SOT-23-5, bottom side): 1.0 V FPGA core buck.",
-        "- Inductors L1, L2, L3, L8, L9 (bottom side) share one 2.5 x 2.0 mm body and",
-        "  are usually unmarked: L1, L2, L9 = DFE252012F-2R2M=P2 (2.2 uH), L3 =",
-        "  DFE252010P-1R5M=P2 (1.5 uH), L8 = DFE252012F-3R3M=P2 (3.3 uH). Load each",
-        "  position from its own reel and check the reels on the first article.",
-        f"- 0603 LEDs {led_refs} (cathode = pad K, anode = pad A):",
-        *[f"  {g};" for g in led_groups[:-1]], f"  {led_groups[-1]}.",
-        ("  The two groups face opposite ways. " if len(led_groups) > 1 else "  All face the same way. ")
-        + "The drawings mark each cathode",
-        "  with a red bar, the silkscreen with a dot beside pad K.",
-        f"- LD0 ({ld0_manf} {ld0_mpn}, 1.6 x 1.6 mm): cathodes are on the WEST side,",
-        "  the cathode-mark column (board footprint pads 2, 4, 6), anodes on the east",
-        "  side (pads 1, 3, 5). The drawing's red bar and",
-        "  the silkscreen dot mark that cathode column. The land is symmetric, so a",
-        "  part turned 180 degrees fits but stays dark.",
-        *ld0_numbering_lines(ld0_mpn),
-        f"- Verify pin 1/A1 against the drawings on {pin1_text}.",
-        "- Stencil from the GTP/GBP layers. Their apertures are 1:1 with copper",
-        "  EXCEPT U2's 4.20 mm exposed pad EP, which already carries a 3 x 3",
-        "  windowpane in GTP (nine 1.0 mm windows on a 1.25 mm pitch, 51 % of the",
-        "  pad; its vias are filled and capped): do not reduce it further.",
-        "  Please apply your house reductions elsewhere, in particular: U2 QFN-64",
-        "  0.5 mm pitch perimeter pads; U8 exposed pad (about 85 % area,",
-        "  windowpane);",
-        f"  U1 {u1_land:.3f} mm round",
-        "  apertures need a thin stencil (0.08 mm or thinner suggested) and a",
-        "  paste that releases them reliably.",
-        "",
-        "SOURCING",
-        "Please buy by the Manufacturer and Mfg Part # columns; every purchase line",
-        "carries an exact manufacturer part number. Nothing is consigned.",
-        "- Make no substitution without our written approval. Report any line with",
-        "  no stock, a lifecycle problem or an ambiguous MPN as an engineering query.",
-        f"- U1 {u1_mpn}: AMD-authorized distributors only (e.g. Digi-Key,",
-        "  Mouser, Avnet); no local, broker or open-market stock. Ask us first if",
-        "  none can supply it.",
-        "- U2 FT2232HQ-REEL: FTDI-authorized distributors only (FTDI clones exist).",
-        "- The BOM's last column carries per-line instructions; please follow them.",
-        "",
-        "QUALITY AND TEST",
-        "- Lead-free (SAC) solder process.",
-        "- Moisture-sensitive parts: U1, U2, U3, U4 and U8. Follow their MSL labels",
-        "  for storage, floor life and bake.",
-        "- X-ray U1 on every board and include it in the quotation.",
-        "- AOI on both sides; workmanship to IPC-A-610 Class 2.",
-        "- No firmware programming or functional test is included unless separately",
-        "  quoted and supplied with a test procedure and programming image.",
-        "- First article: please send photos of BOTH sides and the U1 X-ray images,",
-        "  and wait for our approval before building the rest.",
-        "",
-        "REQUIRED ORDER REVIEW",
-        "Before releasing the order, please confirm in writing:",
-        "- the HDI fabrication quote, with turnkey assembly on the same order;",
-        "- U1 land acceptance, and the plugging or filling of the vias near U1;",
-        *textwrap.wrap(
-            f"- the panel drawing ({PANEL} hybrid: 2 mm routed separators between the boards, V-cut rails at the "
-            f"short ends), the break-away tab positions (no tab within 1 mm of X1, which overhangs the "
-            f"{x1_mating['edge_compass']} edge at X {min(x1_face_lo, x1[0]):.1f}-{max(x1_face_hi, x1[2]):.1f} mm, "
-            "and no tab residue where "
-            "X2's housings seat along the long edges) and rail fiducials (and that rail fiducials alone suffice);",
-            78, subsequent_indent="  "),
-        "- your bottom-side CPL rotation convention;",
-        "- authorized sourcing for U1 and U2, and any lines with no stock;",
-        "- hand soldering of X1's stakes;",
-        *[f"- that the top-side reflow profile, measured at {ref}, stays within {ref}'s rating ({limit});"
-          for mpn, (ref, limit, _, _) in REFLOW_LIMITS.items()],
-        "- J1 and X2's four strips bought, not placed, packed loose with each board,",
-        "  their holes left empty;",
-        f"- placement of {series_refs[0]}-{series_refs[-1]} exactly per the CPL, and that all {vip_sites}",
-        "  via-in-pad sites (FAB NOTES table) arrive filled and capped;",
-        "- the stencil apertures for U1, U2 and U8, and X-ray of U1 (and what the",
-        "  Number of X-ray test field counts);",
-        "- polarity and pin 1 against both drawings, then first-article approval.",
-    ]
-    wrapped = []
-    for line in lines:                       # computed lines can run long: wrap them, keeping the indent
-        if len(line) <= 86:
-            wrapped.append(line)
-            continue
-        lead = len(line) - len(line.lstrip(" "))
-        follow = " " * (lead + 2 if line.lstrip().startswith("- ") else lead)
-        wrapped += textwrap.wrap(line, 86, initial_indent="", subsequent_indent=follow,
-                                 break_on_hyphens=False)
-    lines = wrapped
-    path = os.path.join(ASSEMBLY, NOTES_FILENAME)
+    n.head("MOISTURE AND ESD")
+    n.item("U1, U2, U3, U4 and U8: follow the MSL label, bake if the floor life is exceeded.")
+    n.item(f"LD5 (LTST-C191TBKT-5A): ESD {LD5_ESD} V HBM. Solder {LD5_FLOOR}.")
+    n.item(f"LD0: ESD {LD0_ESD} V HBM. Ground operators and tools for both LEDs.")
+
+    n.head("SOURCING")
+    n.item("Buy by Manufacturer and Mfg Part #. The last BOM column names the alternates we have approved. For anything else "
+           "ask first. Never a lower voltage, never Y5V.")
+    n.item(f"U1: {U1_MPN}. If it cannot be had, in this order: {', '.join(U1_ALTERNATES)}. One part number for the whole order, "
+           "named in the quote. AMD-authorized distributors only.")
+    n.item("U2: FT2232HQ-REEL or FT2232HQ-TRAY, the same part. FTDI-authorized distributors only. Report any other source "
+           "before you buy.")
+    n.item("Passive parts and LD0 may come from LCSC.")
+    n.item(f"{SERIES_R_REFS[0]} to {SERIES_R_REFS[-1]} ({SERIES_R_MPN}): no substitute in value or package.")
+
+    n.head("INSPECTION")
+    n.item("IPC-A-610 Class 2. AOI of all parts on both sides.")
+    n.item(f"X-ray: U1 and U8 on every board, U1 straight and oblique ({len(m['under_u1'])} small parts lie under it). U2 on the first "
+           "board. Voids in the exposed pads of U2 and U8 about 30 % or less.")
+    pins = sorted((p["pad"] for p in g["U8"]["pads"] if p["net"] in {net for _, _, net in RC.FEEDBACK.values()}), key=int)
+    if pins != ["7", "17"]:
+        raise ValueError(f"the feedback pins of U8 are {pins}, not 7 and 17")
+    n.item(f"U8, pins {join_and(pins)}: check both joints under the microscope on every board. An open joint there can also drive a "
+           "supply too high, and the ohmmeter does not show it.")
+    n.item("Tombstoning, lands with unequal copper (difference in pad areas): "
+           + ", ".join(f"{ref} ({d:.2f})" for ref, d in m["wetting"].items()) + ".")
+    n.item(f"Tombstoning, {len(m['one_sided'])} parts of size 0201 with a filled laser via in one pad only: "
+           f"{', '.join(m['one_sided'])}.")
+    n.item(f"Solder bridges, lands of two nets with only {m['tight'][0]} mm of solder mask between them: "
+           + ", ".join(f"{a} / {b}" for a, b in m["tight"][1]) + ".")
+    n.item(f"{m['vip']['via_sites']} laser vias lie in or at {m['vip']['pads']} pads of {m['vip']['parts']} parts. They must arrive "
+           f"filled with copper and flat (dimple {RC.LASER_DIMPLE_MAX_UM} um or less). If not, tell us before you print paste. "
+           "No through via lies in an SMD pad.")
+
+    n.head("CHECK BEFORE ANY POWER, EVERY BOARD")
+    n.item("PCBWay does not power the boards. An open joint at one of these three points drives a supply too high on the first "
+           "power-up: at R115 VCC3V3 goes to about 5.6 V and destroys the 3.3 V parts.")
+    gnd = RC.PROBE_GND
+    n.item("AOI, then an ohmmeter without power.")
+    n.item(f"{join_and(RC.FEEDBACK)}: join point 1 to GND ({gnd[1]}, X {gnd[3]:.2f} Y {gnd[4]:.2f}) with a clip lead. Without it "
+           "the chips and capacitors on the supply falsify the reading. Black lead on point 1, red lead on point 2. Do not touch the "
+           "resistor itself. Take the clip lead off afterwards.")
+    table = [("joints of", "point 1", "point 2", "good")]
+    for ref, text, net, p, (pad, side, x, y), good, _ in m["feedback"]:
+        table.append((f"{ref} ({text})", f"{p[1]} {p[2]} {p[3]:.2f}/{p[4]:.2f}", f"{pad} {side} {x:.2f}/{y:.2f}",
+                      ohms(good)))
+    pin, net, side, x, y = RC.FEEDBACK_PIN
+    ref, num = pin.split("-")
+    if g[ref]["at"][num]["net"] != net:
+        raise ValueError(f"{pin} is not {net}")
+    p = rail[net]
+    table.append((pin, f"{p[1]} {p[2]} {p[3]:.2f}/{p[4]:.2f}", f"lead {num} of {ref} {side} {x:.2f}/{y:.2f}", "below 1 ohm"))
+    n.table(table)
+    n.item(f"{pin}: no clip lead. Touch the lead of the part lightly, not its land: pressure closes an open joint.")
+    n.item(f"An open joint reads {join_and(f'{ohms(f[6])} or more at {f[0]}' for f in m['feedback'])}; a solder "
+           f"bridge reads near 0. Below {FEEDBACK_LOW / 1e3:.0f} kohm, or from {FEEDBACK_LIMIT / 1e3:.0f} kohm on, look at the resistor and "
+           "the parts beside it and tell us the value.")
+
+    n.head("FIRST BOARD")
+    n.item("Build one board, send us the results and wait for our approval before the next one. Every board has its own panel, "
+           "so this costs no extra reflow.")
+    n.item("Photos of both sides, and of X3 on the board before the Top reflow.")
+    n.item("X-ray pictures of U1, U2 and U8. The measured profiles of both passes, from the profile board.")
+    n.item(f"Resistance of each supply to GND ({gnd[1]}) without power, red lead on the supply, after 5 s; then with the leads "
+           "swapped. Same meter and same range on every board. Chips conduct too, so a good board reads less than its resistors.")
+    n.table([("supply", "point", "side", "X", "Y", "resistors alone")]
+            + [(net, pad, side, f"{x:.2f}", f"{y:.2f}", ohms(ohm)) for net, pad, side, x, y, ohm in m["probes"]])
+    n.item(f"Stop and tell us: a supply below {RC.PROBE_SHORT_OHM} ohm, or two boards more than {RC.PROBE_SPREAD_PERCENT} % "
+           "apart.")
+
+    n.head("REWORK")
+    n.item("No third reflow pass: X1 has no reflow left after the Top pass.")
+    n.item("Ask us before any hot-air rework of U1, U2 or X3, and before any rework that preheats the whole board.")
+    n.item(f"X3 contact joints: iron only, {X3_IRON}.")
+
+    n.head(f"CHANGES AGAINST {RC.LAST_RELEASE.split(' of ')[0].upper()} (the last release)")
+    n.item("New bare board: new copper, stencils, placement data and drawings. Nothing of Rev 4 can be used again.")
+    text = []
+    for ref, (was, now) in m["bom_changes"].items():
+        hidden = was and any(re.search(rx, was, re.I) for rx, _ in RC.NOTE_FORBIDDEN["assembly"])
+        text.append(f"{ref} {now} ({'new' if was is None else 'the old number was wrong' if hidden else 'was ' + was})")
+    n.item("Parts: " + "; ".join(text) + ".")
+    moved = {ref: v for ref, v in m["cpl_changes"].items() if v[0]}
+    flipped = [ref for ref, (was, now) in moved.items() if was[2] != now[2]]
+    turned = [ref for ref, (was, now) in moved.items() if ref not in flipped and math.dist(was[:2], now[:2]) <= RC.CPL_TOL]
+    n.item(f"Placement: {len(moved)} parts changed, {len(m['cpl_changes']) - len(moved)} new. From Bottom to Top: "
+           f"{', '.join(by_ref(flipped))}. Turned by 180 degrees: {', '.join(by_ref(turned))}. Moved: "
+           f"{', '.join(by_ref(set(moved) - set(flipped) - set(turned)))}.")
+    path = os.path.join(ASSEMBLY, RC.ASM_NOTES)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write("\n".join(lines) + "\n")
+        handle.write("\n".join(n) + "\n")
     return path
 
 
-def write_notes(parts, geometry, bom_rows):
-    if ASSEMBLER == "pcbway":
-        return write_notes_pcbway(parts, geometry, bom_rows)
-    fitted = {
-        ref
-        for ref, component in parts.items()
-        if component["params"].get("DNS") != "Yes"
-    }
-    dnp = sorted(
-        (
-            ref
-            for ref, component in parts.items()
-            if component["params"].get("DNS") == "Yes"
-        ),
-        key=bom_audit.natkey,
-    )
-    counts = assembly_counts(parts, geometry)
-    unresolved = [
-        row
-        for row in bom_rows
-        if not row["LCSC Part #"]
-    ]
-    if ASSEMBLER_NEUTRAL:
-        title = f"{RELEASE_NAME.upper()} - ASSEMBLY NOTES"
-        upload_lines = [
-            "Provide the fabrication ZIP to the PCB fabricator and provide this BOM,",
-            "CPL, both drawings, and these notes separately to the assembly provider.",
-            "Copy all critical instructions into the quotation/order remarks.",
-        ]
-        gate_lines = [
-            "ASSEMBLER QUALIFICATION",
-            "JLCPCB does not support assembly of this HDI board. Use a separate",
-            "assembler qualified for six-layer two-step sequential HDI, stacked",
-            "laser microvias, an L3-L4 buried-via stage, 0201 parts, two-sided SMT,",
-            "mixed SMT/THT assembly, and X-ray inspection of the CPG236 BGA.",
-        ]
-        placement_preview = "the assembly provider's placement preview"
-        x2_provider = "the assembler"
-        sourcing_lines = [
-            "manufacturer, MPN, package, lifecycle, authenticity, and stock using",
-            "the selected supplier's live parts system. Do not make substitutions",
-            "without written approval.",
-        ]
-        review_lines = [
-            "Confirm HDI-capable two-sided SMT/THT assembly, BGA X-ray inspection,",
-            "X2's four-piece manual installation, unresolved/consigned parts,",
-            "polarity, and placement preview before releasing the order.",
-        ]
-    else:
-        title = "ZULU A7 - JLCPCB ASSEMBLY NOTES"
-        upload_lines = [
-            "Upload the fabrication ZIP, BOM CSV, and CPL CSV in their separate",
-            "JLCPCB order fields. Copy all critical instructions from this file into",
-            "the online order remarks; do not rely on this file being read automatically.",
-        ]
-        gate_lines = [
-            "HDI ORDER GATE",
-            "This is a six-layer, two-step sequential HDI board with stacked laser",
-            "microvias and an L3-L4 buried-via stage. Obtain written confirmation that",
-            "JLCPCB PCBA can be attached to the manually reviewed HDI fabrication quote",
-            "before relying on turnkey assembly.",
-        ]
-        placement_preview = "JLCPCB's placement preview"
-        x2_provider = "JLCPCB"
-        sourcing_lines = [
-            "manufacturer, MPN, package, lifecycle, authenticity, and stock in the live",
-            "JLCPCB parts selector. Do not make substitutions without written approval.",
-        ]
-        review_lines = [
-            "Confirm HDI fabrication plus two-sided SMT/THT assembly, X2's four-piece",
-            "manual installation, unresolved/consigned parts, polarity, and placement",
-            "preview before releasing the order.",
-        ]
-    lines = [
-        title,
-        f"Release date: {RELEASE_DATE}",
-        source_line(),
-        f"PCB SHA-256: {sha256(PCB)}",
-        "",
-        "UPLOAD SET",
-        *upload_lines,
-        "",
-        "ASSEMBLY SCOPE",
-        f"Fitted PCB designators: {len(fitted)}",
-        f"Top-side fitted designators: {counts['Top']}",
-        f"Bottom-side fitted designators: {counts['Bottom']}",
-        f"Do not populate: {', '.join(dnp)}",
-        "Assembly is required on both sides.",
-        "",
-        *gate_lines,
-        "",
-        "CPL AND ORIENTATION",
-        "CPL units are millimetres from the board lower-left origin. The top drawing",
-        "is viewed from the top; the bottom drawing is mirrored and viewed from the",
-        "bottom. CPL rotations are the rotations stored in the final Altium PCB.",
-        f"Review every polarized part and all rotations in {placement_preview}.",
-        "Do not approve the order if the preview disagrees with either assembly drawing.",
-        "",
-        "SPECIAL COMPONENT INSTRUCTIONS",
-        *wrap_x2(
-            f"- X2 is not one 40-pin component. It is {NUMBER_WORDS[x2_strip_count()]} underside-mounted "
-            f"THT strips: {x2_strip_text()}. The BOM therefore reports physical quantity "
-            f"{x2_strip_count()} for the single PCB designator X2.",
-            76),
-        f"  Quote this as manual THT work. If {x2_provider} cannot process that exception,",
-        "  leave X2 unpopulated for post-assembly installation.",
-        "- J1 is a vertical 2x6 female through-hole Pmod header on the top side.",
-        "- JP3 and JP4 are intentional DNP flying-lead/pogo positions.",
-        f"- R119-R134 ({SERIES_R_MPN}) are SI-critical SDRAM series resistors: place",
-        "  each exactly per the CPL.",
-        "- X4 pin 1 is battery positive.",
-        f"- X3's microSD card opening faces the {mating_edge('X3')[0]} board edge.",
-        f"- X1's micro-USB opening faces the {mating_edge('X1')[0]} board edge.",
-        "- X1-MS1/MS2 are plated 0.60 x 1.30 mm front shell-stake slots. Confirm",
-        "  that both connector shell stakes seat fully before soldering.",
-        "- Verify pin 1/A1 on U1, U2, U3, U4, U8, U10, Q1, and every polarized LED.",
-        "- LD0 cathodes are pads 2, 4, and 6, on the WEST side under the part's",
-        "  cathode mark; its anodes are pads 1, 3, and 5. The drawings' red bar and",
-        "  the silkscreen dot mark the cathode column.",
-        *ld0_numbering_lines(parts["LD0"]["params"].get("MANF#")),
-        "",
-        "SOURCING",
-        "The LCSC codes in the BOM are exact identities captured by the project's",
-        "September 2026 sourcing audit (the BOM's sourcing column dates any later",
-        "addition), not a claim of current stock. Revalidate",
-        *sourcing_lines,
-        f"BOM lines without a verified exact LCSC code: {len(unresolved)}",
-    ]
-    for row in unresolved:
-        lines.append(
-            f"  {row['Designator']}: {row['Manufacturer Part Number']} "
-            f"({row['Footprint']})"
-        )
-    lines.extend(
-        [
-            "",
-            "QUALITY AND TEST",
-            "- Inspect all BGA joints for U1 with the process controls appropriate to",
-            "  an Artix-7 CPG236 package; follow MSL storage/bake requirements.",
-            "- No firmware programming or functional test is included unless separately",
-            "  quoted and supplied with a test procedure and programming image.",
-            "- Request first-article inspection and placement-photo approval before the",
-            "  remainder of the build.",
-            "",
-            "REQUIRED ORDER REVIEW",
-            *review_lines,
-        ]
-    )
-    path = os.path.join(ASSEMBLY, NOTES_FILENAME)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write("\n".join(lines) + "\n")
-    return path
+# ---- drawings ----------------------------------------------------------------------------------------------------------------
+INK, GREY = (0.08, 0.10, 0.14), (0.25, 0.28, 0.32)
+RED_TEXT, LABEL_TEXT = (0.55, 0.12, 0.10), (0.05, 0.07, 0.09)
+PLACED_GREEN, NOT_PLACED = (0.10, 0.40, 0.24), (0.60, 0.60, 0.60)
+OUTLINE_STROKES = {PLACED_GREEN, NOT_PLACED}
+PAD_STROKE = (0.22, 0.30, 0.38)
+RED_MARK_FILL, PAD_DOT_STROKE, OUTER_DOT_STROKE = (0.92, 0.15, 0.12), (0.78, 0.08, 0.08), (0.55, 0.04, 0.04)
+FIDUCIAL_VIOLET, X3_ORANGE = (0.45, 0.15, 0.62), (0.72, 0.36, 0.02)
+DOT_CLEARANCE = 1.0            # pt, an outer pin-1 dot to anything of another part
+LABEL_CLEARANCE = (2.0, 0.5)   # pt (sideways, up/down), an X2 label to any pad, outline or label
+X2_LABEL_STEP = 0.25           # mm, the X2 labels' search step along their hole row
+X2_LABELS = (("X2 holes left empty - upper strips shipped loose", 23.1),
+             ("X2 holes left empty - lower strips shipped loose", 2.3))
+WORD_OVERLAP = 0.05            # pt, word boxes sharing less than this in x or y only touch
+HELV = fitz.Font("helv")
+PLOT = fitz.Rect(52, 78, 1190.55 - 42, 841.89 - 58)   # pt, where the board is drawn on the A3 page
 
 
 def board_to_page(x, y, region, plot, side):
     x0, y0, x1, y1 = region
     scale = min(plot.width / (x1 - x0), plot.height / (y1 - y0))
-    drawn_width = (x1 - x0) * scale
-    drawn_height = (y1 - y0) * scale
-    left = plot.x0 + (plot.width - drawn_width) / 2
-    top = plot.y0 + (plot.height - drawn_height) / 2
+    left = plot.x0 + (plot.width - (x1 - x0) * scale) / 2
+    top = plot.y0 + (plot.height - (y1 - y0) * scale) / 2
     source_x = x1 - (x - x0) if side == "Bottom" else x
-    page_x = left + (source_x - x0) * scale
-    page_y = top + (y1 - y) * scale
-    return page_x, page_y, scale
+    return left + (source_x - x0) * scale, top + (y1 - y) * scale, scale
+
+
+def inside(box, region):
+    """True if a rectangle lies in the region a page shows."""
+    return all(a >= b - 0.01 for a, b in zip(box[:2], region[:2])) and all(a <= b + 0.01 for a, b in zip(box[2:], region[2:]))
+
+
+def label_box(centre_x, centre_y, text, size):
+    """The white box behind a label centred on (centre_x, centre_y)."""
+    half = fitz.get_text_length(text, fontname="helv", fontsize=size) / 2 + 1.2
+    return fitz.Rect(centre_x - half, centre_y - size * 0.75, centre_x + half, centre_y + size * 0.55)
+
+
+def text_keep_out(centre_x, centre_y, text, size):
+    """The page area a label covers: its white box and its words as text extraction boxes them, so that placement and validate()
+    measure the same thing."""
+    box, baseline = label_box(centre_x, centre_y, text, size), centre_y + size * 0.30
+    return fitz.Rect(box.x0, min(box.y0, baseline - HELV.ascender * size), box.x1, max(box.y1, baseline - HELV.descender * size))
+
+
+def put_label(page, centre_x, centre_y, text, size, colour):
+    page.draw_rect(label_box(centre_x, centre_y, text, size), color=None, fill=(1, 1, 1), fill_opacity=0.86)
+    width = fitz.get_text_length(text, fontname="helv", fontsize=size)
+    page.insert_text((centre_x - width / 2, centre_y + size * 0.30), text, fontsize=size, fontname="helv", color=colour)
+
+
+def outer_dot_spot(ref, marker, box, space, radii, keep_out):
+    """Where ref's larger pin-1 dot goes, as (spot, radius): `space` outside its outline `box`, level with pad 1 (`marker`), on one of the
+    two sides nearest to pin 1, where it is DOT_CLEARANCE from everything of another part in keep_out ((owner, page rect)). The first of
+    `radii` that fits is taken. None when neither side is clear: the far sides would point at another pin."""
+    x, y = marker
+    for radius in radii:
+        gap = radius + space
+        spots = sorted((round(d, 3), k, spot) for d, k, spot in (
+            (x - box.x0, "west", (box.x0 - gap, y)), (box.x1 - x, "east", (box.x1 + gap, y)),
+            (y - box.y0, "north", (x, box.y0 - gap)), (box.y1 - y, "south", (x, box.y1 + gap))))
+        for _, _, spot in spots[:2]:
+            if all(owner == ref or disc_gap(*spot, rect) >= radius + DOT_CLEARANCE for owner, rect in keep_out):
+                return spot, radius
+    return None
+
+
+def x2_label_spot(item, text, label_y, size, region, plot, side, board_rect, keep_out):
+    """The page point an X2 label is centred on: at X2's centre when that is clear, else the nearest clear point X2_LABEL_STEP steps
+    east or west along the row. Clear = on the board and LABEL_CLEARANCE from everything in keep_out."""
+    cx, cy = LABEL_CLEARANCE
+    for k in [0] + [s * n for n in range(1, int(RC.BOARD_WIDTH / X2_LABEL_STEP) + 1) for s in (1, -1)]:
+        x = item["x"] + k * X2_LABEL_STEP
+        if not region[0] <= x <= region[2]:
+            continue
+        px, py, _ = board_to_page(x, label_y, region, plot, side)
+        area = text_keep_out(px, py, text, size) + (-cx, -cy, cx, cy)
+        if board_rect.contains(area) and not any(area.intersects(rect) for _, rect in keep_out):
+            return px, py
+    return None
+
+
+def draw_fiducials(page, side, region, plot, size, keep_out):
+    """The fiducials of this side in violet: the copper dot, a dashed ring for the mask opening, the name on the first clear side."""
+    r = RC.FIDUCIAL_MASK / 2
+    for name, (where, x, y) in RC.FIDUCIALS.items():
+        if where != side or not inside((x - r, y - r, x + r, y + r), region):
+            continue
+        px, py, scale = board_to_page(x, y, region, plot, side)
+        ring, half = r * scale, fitz.get_text_length(name, fontname="helv", fontsize=size) / 2 + 3
+        page.draw_circle((px, py), RC.FIDUCIAL_DOT / 2 * scale, color=FIDUCIAL_VIOLET, fill=FIDUCIAL_VIOLET, width=0.3)
+        page.draw_circle((px, py), ring, color=FIDUCIAL_VIOLET, width=0.6, dashes="[2 2]")
+        spots = ((px, py + ring + size * 0.9), (px, py - ring - size * 0.9), (px + ring + half, py), (px - ring - half, py))
+        spot = next((s for s in spots if not any(text_keep_out(*s, name, size).intersects(rect) for _, rect in keep_out)), None)
+        if spot is None:
+            raise ValueError(f"{side} drawing: no clear place for the label of {name}")
+        put_label(page, *spot, name, size, FIDUCIAL_VIOLET)
+        keep_out += [(name, fitz.Rect(px - ring, py - ring, px + ring, py + ring)), (name, text_keep_out(*spot, name, size))]
+
+
+def draw_x3_housing(page, region, plot, size, geometry, keep_out):
+    """X3's housing as a dashed orange outline, an arrow through its card opening and the words 'card opening'. Its green outline is
+    only the box round its pads."""
+    word, result = mating_edge("X3")
+    if word != "left":
+        raise ValueError(f"X3 opens to the {word}: draw_x3_housing() draws an opening to the left")
+    bx0, by0, bx1, by1 = BODIES["Top"]["X3"]["body"][0]
+    if not inside(geometry["X3"]["bbox"], region):
+        return
+    a, b = board_to_page(bx0, by1, region, plot, "Top"), board_to_page(bx1, by0, region, plot, "Top")
+    page.draw_rect(fitz.Rect(a[0], a[1], b[0], b[1]), color=X3_ORANGE, width=0.9, dashes="[4 2]")
+    at = geometry["X3"]["at"]
+    x, y = (bx0 + bx1) / 2 - 1.0, (at["4"]["y"] + at["5"]["y"]) / 2   # between contacts 4 and 5, where no pad lies
+    tail, head = board_to_page(x - 1.0, y, region, plot, "Top"), board_to_page(bx0 + 0.25, y, region, plot, "Top")
+    page.draw_line(tail[:2], head[:2], color=X3_ORANGE, width=1.2)
+    for s in (-1, 1):
+        page.draw_line(head[:2], (head[0] + 5, head[1] + s * 2.8), color=X3_ORANGE, width=1.2)
+    text = "card opening"
+    half = fitz.get_text_length(text, fontname="helv", fontsize=size) / 2
+    centre = tail[0] + half + 4
+    put_label(page, centre, tail[1], text, size, X3_ORANGE)
+    keep_out.append(("X3", text_keep_out(centre, tail[1], text, size)))
 
 
 def draw_assembly_page(doc, side, region, label, parts, geometry):
+    """One page: the parts of `side` that lie wholly in the region. Returns their designators."""
     page = doc.new_page(width=1190.55, height=841.89)
-    page.insert_text(
-        (42, 37),
-        f"{RELEASE_NAME} - {side} Assembly Drawing - {label}",
-        fontsize=18,
-        fontname="hebo",
-        color=(0.08, 0.10, 0.14),
-    )
-    view_note = (
-        "MIRRORED - viewed from bottom"
-        if side == "Bottom"
-        else "Viewed from top"
-    )
-    page.insert_text(
-        (42, 57),
-        f"{view_note}; dimensions and coordinate grid in millimetres",
-        fontsize=9,
-        color=(0.25, 0.28, 0.32),
-    )
-    plot = fitz.Rect(52, 78, page.rect.width - 42, page.rect.height - 58)
     x0, y0, x1, y1 = region
+    fiducials = ", ".join(name for name, v in RC.FIDUCIALS.items() if v[0] == side)
+    page.insert_text((42, 37), f"{RC.RELEASE_NAME} - {side} Assembly Drawing - {label}", fontsize=18, fontname="hebo", color=INK)
+    view = "MIRRORED - viewed from bottom" if side == "Bottom" else "Viewed from top"
+    note = f"{view}; dimensions and coordinate grid in millimetres. Violet: fiducials {fiducials} (dashed ring = mask opening)."
+    if side == "Top":
+        note += " Dashed orange: housing of X3, the arrow points out of its card opening."
+    page.insert_text((42, 57), note, fontsize=9, color=GREY)
+    plot = PLOT
+    p0, p1 = (board_to_page(x, y, region, plot, side) for x, y in ((x0, y0), (x1, y1)))
+    board_rect = fitz.Rect(min(p0[0], p1[0]), min(p0[1], p1[1]), max(p0[0], p1[0]), max(p0[1], p1[1]))
+    page.draw_rect(board_rect, color=INK, fill=(0.97, 0.98, 0.98), width=1.2)
+    for axis, first, last in (("x", x0, x1), ("y", y0, y1)):
+        for mm in range(math.ceil(first / 5) * 5, int(last) + 1, 5):
+            a = board_to_page(*((mm, y0) if axis == "x" else (x0, mm)), region, plot, side)
+            b = board_to_page(*((mm, y1) if axis == "x" else (x1, mm)), region, plot, side)
+            page.draw_line(a[:2], b[:2], color=(0.87, 0.88, 0.89), width=0.35)
+            at = (a[0] - 7, board_rect.y1 + 13) if axis == "x" else (board_rect.x0 - 23, a[1] + 2)
+            page.insert_text(at, str(mm), fontsize=6.5)
 
-    p0 = board_to_page(x0, y0, region, plot, side)
-    p1 = board_to_page(x1, y1, region, plot, side)
-    board_rect = fitz.Rect(
-        min(p0[0], p1[0]), min(p0[1], p1[1]), max(p0[0], p1[0]), max(p0[1], p1[1])
-    )
-    page.draw_rect(
-        board_rect,
-        color=(0.08, 0.10, 0.14),
-        fill=(0.97, 0.98, 0.98),
-        width=1.2,
-    )
-
-    for grid_x in range(int(x0 // 5) * 5, int(x1) + 1, 5):
-        if grid_x < x0:
-            continue
-        a = board_to_page(grid_x, y0, region, plot, side)
-        b = board_to_page(grid_x, y1, region, plot, side)
-        page.draw_line((a[0], a[1]), (b[0], b[1]), color=(0.87, 0.88, 0.89), width=0.35)
-        page.insert_text((a[0] - 7, board_rect.y1 + 13), str(grid_x), fontsize=6.5)
-    for grid_y in range(int(y0 // 5) * 5, int(y1) + 1, 5):
-        if grid_y < y0:
-            continue
-        a = board_to_page(x0, grid_y, region, plot, side)
-        b = board_to_page(x1, grid_y, region, plot, side)
-        page.draw_line((a[0], a[1]), (b[0], b[1]), color=(0.87, 0.88, 0.89), width=0.35)
-        page.insert_text((board_rect.x0 - 23, a[1] + 2), str(grid_y), fontsize=6.5)
-
-    side_refs = [
-        ref
-        for ref, component in parts.items()
-        if geometry[ref]["layer"] == side
-        and x0 <= geometry[ref]["x"] <= x1
-        and y0 <= geometry[ref]["y"] <= y1
-    ]
-    side_ref_set = set(side_refs)
-
+    side_refs = [ref for ref in by_ref(parts)
+                 if geometry[ref]["layer"] == side and (ref == "X2" or inside(geometry[ref]["bbox"], region))]
+    keep_out = []   # (owner, page rect) of every pad, outline and label: the X2 labels and the outer pin-1 dots stay clear of them
     for item in geometry.values():
         for pad in item["pads"]:
-            through_hole = pad["hole"] > 1e-6
-            if not through_hole and item["ref"] not in side_ref_set:
+            hole = pad["hole"] > 1e-6
+            if not hole and (item["ref"] not in side_refs or pad["layer"] != side) or not inside(pad_box(pad), region):
                 continue
-            if not through_hole and pad["layer"] != side:
-                continue
-            if not (x0 <= pad["x"] <= x1 and y0 <= pad["y"] <= y1):
-                continue
-            center = board_to_page(pad["x"], pad["y"], region, plot, side)
-            scale = center[2]
-            width = max(pad["sx"] * scale, 0.8)
-            height = max(pad["sy"] * scale, 0.8)
-            pad_rect = fitz.Rect(
-                center[0] - width / 2,
-                center[1] - height / 2,
-                center[0] + width / 2,
-                center[1] + height / 2,
-            )
-            fill = (0.72, 0.77, 0.82) if through_hole else (0.42, 0.62, 0.78)
+            cx, cy, scale = board_to_page(pad["x"], pad["y"], region, plot, side)
+            width, height = max(pad["sx"] * scale, 0.8), max(pad["sy"] * scale, 0.8)
+            rect = fitz.Rect(cx - width / 2, cy - height / 2, cx + width / 2, cy + height / 2)
+            keep_out.append((item["ref"], rect))
+            style = {"color": PAD_STROKE, "fill": (0.72, 0.77, 0.82) if hole else (0.42, 0.62, 0.78), "width": 0.35}
             if pad["round"] and abs(width - height) < 0.25:
-                page.draw_circle(
-                    (center[0], center[1]),
-                    width / 2,
-                    color=(0.22, 0.30, 0.38),
-                    fill=fill,
-                    width=0.35,
-                )
+                page.draw_circle((cx, cy), width / 2, **style)
             else:
-                page.draw_rect(
-                    pad_rect,
-                    color=(0.22, 0.30, 0.38),
-                    fill=fill,
-                    width=0.35,
-                )
-            if through_hole:
-                page.draw_circle(
-                    (center[0], center[1]),
-                    max(pad["hole"] * scale / 2, 0.45),
-                    color=(0.2, 0.2, 0.2),
-                    fill=(1, 1, 1),
-                    width=0.3,
-                )
+                page.draw_rect(rect, **style)
+            empty = {"color": (0.2, 0.2, 0.2), "fill": (1, 1, 1), "width": 0.3}
+            if item["ref"] == "X1" and pad["pad"] in RC.SLOTS:
+                w, h = (v / 2 * scale for v in RC.SLOT_SIZE)
+                page.draw_rect(fitz.Rect(cx - w, cy - h, cx + w, cy + h), radius=0.5, **empty)
+            elif hole:
+                page.draw_circle((cx, cy), max(pad["hole"] * scale / 2, 0.45), **empty)
 
-    detail = (x1 - x0) < BOARD_WIDTH - 1
-    font_size = 7.0 if detail else 4.6
-    loose = loose_refs(parts)
-    # polarity marks are collected here and drawn after every part, so no later outline or label box covers them
-    marks = []
-    for ref in sorted(side_refs, key=bom_audit.natkey):
+    detail = (x1 - x0) < RC.BOARD_WIDTH - 1
+    size = 7.0 if detail else 4.6
+    marks = []   # polarity marks, drawn after every part, so that no later outline or label covers them
+    for ref in side_refs:
         item = geometry[ref]
-        bx0, by0, bx1, by1 = item["bbox"]
-        c0 = board_to_page(bx0, by0, region, plot, side)
-        c1 = board_to_page(bx1, by1, region, plot, side)
-        box = fitz.Rect(
-            min(c0[0], c1[0]), min(c0[1], c1[1]), max(c0[0], c1[0]), max(c0[1], c1[1])
-        )
-        dnp = parts[ref]["params"].get("DNS") == "Yes"
-        if ref in loose and ref != "X2":
-            # 2026-11-21: a header shipped loose (J1): dashed outline, its holes labelled as left empty, no pin-1 marks
-            page.draw_rect(box, color=(0.60, 0.60, 0.60), width=0.55, dashes="[2 2]")
-            centre_x = (box.x0 + box.x1) / 2
-            centre_y = (box.y0 + box.y1) / 2
-            for k, label_text in enumerate((f"{ref} holes left empty", "header shipped loose")):
-                text_width = fitz.get_text_length(label_text, fontname="helv", fontsize=font_size)
-                line_y = centre_y + (k - 0.5) * font_size * 1.45
-                page.draw_rect(
-                    fitz.Rect(centre_x - text_width / 2 - 1.2, line_y - font_size * 0.75,
-                              centre_x + text_width / 2 + 1.2, line_y + font_size * 0.55),
-                    color=None, fill=(1, 1, 1), fill_opacity=0.86,
-                )
-                page.insert_text((centre_x - text_width / 2, line_y + font_size * 0.30), label_text,
-                                 fontsize=font_size, fontname="helv", color=(0.55, 0.12, 0.10))
-            continue
+        c0, c1 = (board_to_page(*corner, region, plot, side) for corner in (item["bbox"][:2], item["bbox"][2:]))
+        box = fitz.Rect(min(c0[0], c1[0]), min(c0[1], c1[1]), max(c0[0], c1[0]), max(c0[1], c1[1]))
+        centre = (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2
+        dnp = ref in RC.NOT_FITTED
         if ref == "X2":
-            x2_loose = ref in loose     # PCBWay mode since 2026-11-21: the strips are shipped loose
-            for label_text, label_y in (
-                ("X2 holes left empty - upper strips shipped loose" if x2_loose
-                 else "X2 - two upper-row header strips", 23.1),
-                ("X2 holes left empty - lower strips shipped loose" if x2_loose
-                 else "X2 - two lower-row header strips", 2.3),
-            ):
-                label = board_to_page(item["x"], label_y, region, plot, side)
-                text_width = fitz.get_text_length(
-                    label_text, fontname="helv", fontsize=font_size
-                )
-                text_box = fitz.Rect(
-                    label[0] - text_width / 2 - 1.2,
-                    label[1] - font_size * 0.75,
-                    label[0] + text_width / 2 + 1.2,
-                    label[1] + font_size * 0.55,
-                )
-                page.draw_rect(
-                    text_box,
-                    color=None,
-                    fill=(1, 1, 1),
-                    fill_opacity=0.86,
-                )
-                page.insert_text(
-                    (label[0] - text_width / 2, label[1] + font_size * 0.30),
-                    label_text,
-                    fontsize=font_size,
-                    fontname="helv",
-                    color=(0.55, 0.12, 0.10) if x2_loose else (0.05, 0.07, 0.09),
-                )
-            if x2_loose:
-                continue          # not placed: no pin-1 dot on its holes
+            continue          # its labels come after all other parts
+        if ref in LOOSE_PARTS or dnp:
+            page.draw_rect(box, color=NOT_PLACED, width=0.55, dashes="[2 2]")
         else:
-            page.draw_rect(
-                box,
-                color=(0.60, 0.60, 0.60) if dnp else (0.10, 0.40, 0.24),
-                width=0.55,
-                dashes="[2 2]" if dnp else None,
-            )
-            label_text = f"DNP {ref}" if dnp else ref
-            text_width = fitz.get_text_length(
-                label_text, fontname="helv", fontsize=font_size
-            )
-            center_x = (box.x0 + box.x1) / 2
-            center_y = (box.y0 + box.y1) / 2
-            text_box = fitz.Rect(
-                center_x - text_width / 2 - 1.2,
-                center_y - font_size * 0.75,
-                center_x + text_width / 2 + 1.2,
-                center_y + font_size * 0.55,
-            )
-            page.draw_rect(
-                text_box,
-                color=None,
-                fill=(1, 1, 1),
-                fill_opacity=0.82,
-            )
-            page.insert_text(
-                (center_x - text_width / 2, center_y + font_size * 0.30),
-                label_text,
-                fontsize=font_size,
-                fontname="helv",
-                color=(0.55, 0.12, 0.10) if dnp else (0.05, 0.07, 0.09),
-            )
-
-        cathode_column = [pad for pad in item["pads"] if pad["pad"] in LED_CATHODE_PADS.get(item["footprint"], ())]
-        if cathode_column:
-            # multi-die LED (LD0): a red bar over the cathode column, where the silkscreen dot is (2026-11-20),
-            # instead of the pin-1 dots (its pad 1 is an anode)
-            corners = [board_to_page(pad["x"] + sx * pad["sx"] / 2, pad["y"] + sy * pad["sy"] / 2, region, plot, side)
-                       for pad in cathode_column for sx in (-1, 1) for sy in (-1, 1)]
-            xs, ys = [c[0] for c in corners], [c[1] for c in corners]
-            marks.append(("bar", sum(xs) / len(xs), (min(ys) + max(ys)) / 2,
-                          (1.0 if detail else 0.7, (max(ys) - min(ys)) / 2)))
+            page.draw_rect(box, color=PLACED_GREEN, width=0.55)
+        keep_out.append((ref, box))
+        lines = (f"{ref} holes left empty", "header shipped loose") if ref in LOOSE_PARTS else (f"DNP {ref}" if dnp else ref,)
+        for k, text in enumerate(lines):
+            line_y = centre[1] + (k - (len(lines) - 1) / 2) * size * 1.45
+            keep_out.append((ref, text_keep_out(centre[0], line_y, text, size)))
+            put_label(page, centre[0], line_y, text, size, LABEL_TEXT if ref not in LOOSE_PARTS and not dnp else RED_TEXT)
+        if ref in LOOSE_PARTS or dnp:
             continue
-        pin_one = next(
-            (pad for pad in item["pads"] if pad["pad"] == "1"),
-            next((pad for pad in item["pads"] if pad["pad"] == "A1"), None),
-        )
-        # 2026-11-20: pin 1 is marked only on multi-pin parts (ICs, Q1, connectors, arrays, BTN, J1, JP3/JP4; LD0 has the bar above);
-        # a dot on one end of a 2-pin resistor, capacitor or inductor implied a polarity it does not have and
-        # buried the marks that matter. Each multi-pin part gets the dot on pad 1/A1 AND a larger dot just
-        # outside its outline beside that pad, so the orientation reads at a glance on the overview pages.
-        multi_pin = len({pad["pad"] for pad in item["pads"]}) > 2
-        if pin_one is not None and multi_pin:
-            marker = board_to_page(pin_one["x"], pin_one["y"], region, plot, side)
-            marks.append(("pad", marker[0], marker[1], 2.1 if detail else 1.35))
-            if ref != "X2":   # X2's outline is the whole header field; its strips are hand-placed, pin 1 is the pad dot
-                radius = 3.8 if detail else 2.9
-                gap = radius + (1.0 if detail else 0.7)
-                to_edge = {"west": marker[0] - box.x0, "east": box.x1 - marker[0],
-                           "north": marker[1] - box.y0, "south": box.y1 - marker[1]}
-                edge = min(to_edge, key=lambda k: (round(to_edge[k], 3), k))
-                outside = {"west": (box.x0 - gap, marker[1]), "east": (box.x1 + gap, marker[1]),
-                           "north": (marker[0], box.y0 - gap), "south": (marker[0], box.y1 + gap)}[edge]
-                marks.append(("body", outside[0], outside[1], radius))
-        cathode = next((pad for pad in item["pads"] if pad["pad"] == "K"), None)
-        if pin_one is None and cathode is not None:
-            # two-pad LEDs (pads A/K): a red bar across the cathode pad
-            marker = board_to_page(cathode["x"], cathode["y"], region, plot, side)
-            half_w = (1.0 if detail else 0.7)
-            half_h = max(cathode["sy"] * marker[2] / 2, 2.0 if detail else 1.3)
-            marks.append(("bar", marker[0], marker[1], (half_w, half_h)))
+        bar = LED_CATHODE_PADS.get(item["footprint"], ()) or (("K",) if set(item["at"]) == {"A", "K"} else ())
+        if bar:               # a red bar over the cathode column of LD0, across pad K of the others
+            corners = [board_to_page(p["x"] + sx * p["sx"] / 2, p["y"] + sy * p["sy"] / 2, region, plot, side)
+                       for p in (item["at"][name] for name in bar) for sx in (-1, 1) for sy in (-1, 1)]
+            xs, ys = [c[0] for c in corners], [c[1] for c in corners]
+            half = (1.0 if detail else 0.7, max((max(ys) - min(ys)) / 2, 2.0 if detail else 1.3))
+            marks.append(("bar", sum(xs) / len(xs), (min(ys) + max(ys)) / 2, half, ref))
+        elif len(item["at"]) > 2:   # a 2-pin R, C or L carries no mark: it has no polarity
+            pin = item["at"].get("1") or item["at"].get("A1")
+            if pin:
+                marker = board_to_page(pin["x"], pin["y"], region, plot, side)
+                marks.append(("pad", marker[0], marker[1], 2.1 if detail else 1.35, ref))
+                marks.append(("body", marker[:2], (box, 1.0 if detail else 0.7), (3.8,) if detail else (2.9, 2.0), ref))
+    draw_fiducials(page, side, region, plot, size, keep_out)
+    if side == "Top":
+        draw_x3_housing(page, region, plot, size, geometry, keep_out)
+    for text, label_y in X2_LABELS if side == geometry["X2"]["layer"] else ():
+        spot = x2_label_spot(geometry["X2"], text, label_y, size, region, plot, side, board_rect, keep_out)
+        if spot is None:
+            raise ValueError(f"{side} drawing, {label}: no clear place on its row for '{text}'")
+        keep_out.append(("X2", text_keep_out(*spot, text, size)))
+        put_label(page, *spot, text, size, RED_TEXT)
 
-    for kind, mx, my, size in marks:
-        if kind == "bar":
-            half_w, half_h = size
-            page.draw_rect(
-                fitz.Rect(mx - half_w, my - half_h, mx + half_w, my + half_h),
-                color=(0.78, 0.08, 0.08),
-                fill=(0.92, 0.15, 0.12),
-                width=0.3,
-            )
+    placed = [(ref, fitz.Rect(mx - sx, my - sy, mx + sx, my + sy)) for kind, mx, my, half, ref in marks if kind != "body"
+              for sx, sy in [half if kind == "bar" else (half, half)]]
+    no_room = []
+    for kind, *mark, ref in marks:
+        if kind == "body":
+            marker, (box, space), radii = mark
+            found = outer_dot_spot(ref, marker, box, space, radii, keep_out + placed)
+            if found is None and detail:
+                raise ValueError(f"{side} drawing, {label}: no room for the pin-1 dot beside pin 1 of {ref}")
+            if found is None:     # on the overview the dot on the pad is enough; a detail page shows both
+                no_room.append(ref)
+                continue
+            spot, radius = found
+            page.draw_circle(spot, radius, color=OUTER_DOT_STROKE, fill=RED_MARK_FILL, width=0.6)
+            placed.append((ref, fitz.Rect(spot[0] - radius, spot[1] - radius, spot[0] + radius, spot[1] + radius)))
+        elif kind == "bar":
+            mx, my, (half_w, half_h) = mark
+            box = fitz.Rect(mx - half_w, my - half_h, mx + half_w, my + half_h)
+            page.draw_rect(box, color=PAD_DOT_STROKE, fill=RED_MARK_FILL, width=0.3)
         else:
-            page.draw_circle(
-                (mx, my),
-                size,
-                color=(0.78, 0.08, 0.08) if kind == "pad" else (0.55, 0.04, 0.04),
-                fill=(0.92, 0.15, 0.12),
-                width=0.4 if kind == "pad" else 0.6,
-            )
+            page.draw_circle(tuple(mark[:2]), mark[2], color=PAD_DOT_STROKE, fill=RED_MARK_FILL, width=0.4)
 
-    preview_text = {
-        "neutral": "the assembler's placement preview",
-        "pcbway": "PCBWay's engineering review",
-    }.get(ASSEMBLER, "JLCPCB's placement preview")
-    if loose:
-        # 2026-11-21 review: the footer says what is drawn (LOOSE_LEGEND); it no longer fits on one line, so it takes
-        # a second line below the first
-        footer = [("Red dots = pin 1/A1 of every placed multi-pin part: one on the pad, a larger one just outside the "
-                   "outline beside it (2-pin R/C/L carry none). Red bar = LED cathode (pad K; LD0's cathode column).",
-                   page.rect.height - 28),
-                  (f"{LOOSE_LEGEND} Verify every rotation and polarity in {preview_text}.", page.rect.height - 17)]
-    else:
-        footer = [("Red dots = pin 1/A1 of every multi-pin part: one on the pad, a larger one just outside the outline "
-                   "beside it (2-pin R/C/L carry none). Red bar = LED cathode (pad K; LD0's cathode column). Dashed red "
-                   f"label = DNP. Verify every rotation and polarity in {preview_text}.", page.rect.height - 28)]
-    for footer_text, footer_y in footer:
-        page.insert_text(
-            (52, footer_y),
-            footer_text,
-            fontsize=8,
-            color=(0.24, 0.27, 0.31),
-        )
+    for k, text in enumerate((
+            "Red dots = pin 1/A1 of every placed multi-pin part: one on the pad, a larger one just outside the outline beside "
+            f"it{f' (no room at {join_and(no_room)}: see the detail page)' if no_room else ''}. 2-pin R/C/L carry none. Red bar = LED cathode "
+            "(pad K; LD0's cathode column).",
+            f"{LOOSE_LEGEND} Verify every rotation and polarity in PCBWay's engineering review.")):
+        page.insert_text((52, page.rect.height - 28 + 11 * k), text, fontsize=8, color=GREY)
     return set(side_refs)
 
 
 def write_drawing(side, parts, geometry):
-    output = os.path.join(ASSEMBLY, DRAWING_FILENAME.format(side=side))
+    """(path, designators) of the drawing of one side: the whole board, then its west and its east part, each as wide as the page
+    allows at full height. Counted are the parts that one of the two shows whole."""
+    width, height, part = RC.BOARD_WIDTH, RC.BOARD_HEIGHT, math.floor(RC.BOARD_HEIGHT * PLOT.width / PLOT.height * 100) / 100
     document = fitz.open()
-    # the detail windows are the two halves with 1.575 mm overlap each side of the centre line (36.5 / 33.35 mm on
-    # this 69.85 mm board, as before; the no-PMOD copy computed them)
-    half = BOARD_WIDTH / 2
-    regions = [
-        ((0.0, 0.0, BOARD_WIDTH, BOARD_HEIGHT), "Overview"),
-        ((0.0, 0.0, round(half + 1.575, 2), BOARD_HEIGHT), "West Detail"),
-        ((round(half - 1.575, 2), 0.0, BOARD_WIDTH, BOARD_HEIGHT), "East Detail"),
-    ]
-    shown = set()
-    for region, label in regions:
-        shown.update(draw_assembly_page(document, side, region, label, parts, geometry))
-    document.set_metadata(
-        {
-            "title": f"{RELEASE_NAME} {side} Assembly Drawing",
-            "author": "Zulu A7 project",
-            "subject": {
-                "neutral": "assembly reference",
-                "pcbway": "PCBWay assembly reference",
-            }.get(ASSEMBLER, "JLCPCB assembly reference"),
-            "keywords": {
-                "neutral": "Zulu A7, assembly, pick and place",
-                "pcbway": "Zulu A7, PCBWay, assembly, pick and place",
-            }.get(ASSEMBLER, "Zulu A7, JLCPCB, assembly, pick and place"),
-            "creator": ("tools/generate_jlcpcb_assembly.py" if ASSEMBLER == "jlcpcb"
-                        else "Zulu A7 assembly generator"),
-            "producer": "PyMuPDF",
-            "creationDate": f"D:{RELEASE_DATE.replace('-', '')}000000-07'00'",
-        }
-    )
-    document.save(output, garbage=4, deflate=True, no_new_id=True)   # no random /ID: reruns give the same bytes
+    draw_assembly_page(document, side, (0.0, 0.0, width, height), "Overview", parts, geometry)
+    shown = draw_assembly_page(document, side, (0.0, 0.0, part, height), "West Detail", parts, geometry)
+    shown |= draw_assembly_page(document, side, (width - part, 0.0, width, height), "East Detail", parts, geometry)
+    document.set_metadata({"title": f"{RC.RELEASE_NAME} {side} Assembly Drawing", "author": "Zulu A7 project",
+                           "subject": "PCBWay assembly reference", "keywords": "Zulu A7, PCBWay, assembly, pick and place",
+                           "creator": "Zulu A7 assembly generator", "producer": "PyMuPDF",
+                           "creationDate": f"D:{RC.RELEASE_DATE.replace('-', '')}000000-07'00'"})
+    path = os.path.join(ASSEMBLY, RC.ASM_TOP if side == "Top" else RC.ASM_BOTTOM)
+    document.save(path, garbage=4, deflate=True, no_new_id=True)   # no random /ID: the same bytes on every run
     document.close()
-    return output, shown
+    return path, shown
 
 
-def read_csv(path):
-    with open(path, newline="", encoding="utf-8-sig") as handle:
-        return list(csv.DictReader(handle))
+def drawing_clash_problems(path):
+    """Read a drawing back and list what is drawn over something else, per page: two words whose boxes overlap; a red pin-1 dot on
+    another part's outline or on a cathode bar. The dot on pad 1 may touch only the outline it sits in; the larger outer dot may touch
+    no outline, bar, pad, word or other dot. An outline is named by the word nearest its centre."""
+    def colour(value):
+        return tuple(round(c, 2) for c in value or ())
+
+    problems = []
+    with fitz.open(path) as document:
+        for number, page in enumerate(document, 1):
+            where = f"{os.path.basename(path)} page {number}"
+            words = [(fitz.Rect(w[:4]), w[4]) for w in page.get_text("words")]
+            for (a, one), (b, two) in combinations(words, 2):
+                if min(a.x1, b.x1) - max(a.x0, b.x0) > WORD_OVERLAP and min(a.y1, b.y1) - max(a.y0, b.y0) > WORD_OVERLAP:
+                    problems.append(f"{where}: the words '{one}' and '{two}' overlap at ({a.x0:.1f}, {a.y0:.1f}) pt")
+
+            def name(rect):
+                inside = [(abs(b.x0 + b.x1 - rect.x0 - rect.x1) + abs(b.y0 + b.y1 - rect.y0 - rect.y1), w) for b, w in words
+                          if rect.contains(fitz.Point((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2))]
+                return min(inside)[1] if inside else "?"
+
+            outlines, bars, pads, dots = [], [], [], []
+            for drawing in page.get_drawings():
+                kinds, half = {item[0] for item in drawing["items"]}, (drawing.get("width") or 0) / 2
+                rect, stroke = drawing["rect"] + (-half, -half, half, half), colour(drawing.get("color"))
+                if colour(drawing.get("fill")) == RED_MARK_FILL:
+                    if kinds == {"re"}:
+                        bars.append(rect)
+                    elif "c" in kinds:
+                        dots.append((stroke != PAD_DOT_STROKE, (rect.x0 + rect.x1) / 2, (rect.y0 + rect.y1) / 2, rect.width / 2))
+                elif drawing["type"] == "s" and kinds == {"re"} and stroke in OUTLINE_STROKES:
+                    outlines.append(rect)
+                elif stroke == PAD_STROKE:
+                    pads.append(rect)
+            for k, (outer, cx, cy, r) in enumerate(dots):
+                around = sorted((o for o in outlines if o.contains(fitz.Point(cx, cy))), key=lambda o: o.width * o.height)
+                own = None if outer or not around else around[0]
+                clear = [o for o in outlines if disc_gap(cx, cy, o) >= r]
+                owner = own or (min(clear, key=lambda o: disc_gap(cx, cy, o)) if clear else None)
+                hits = [f"{name(o)}'s outline" for o in outlines if o is not own and disc_gap(cx, cy, o) < r]
+                hits += ["a cathode bar" for b in bars if disc_gap(cx, cy, b) < r]
+                if outer:
+                    hits += ["a pad" for p in pads if disc_gap(cx, cy, p) < r]
+                    hits += [f"the text '{w}'" for b, w in words if disc_gap(cx, cy, b) < r]
+                    others = [(x, y, q) for n, (_, x, y, q) in enumerate(dots) if n != k]
+                    hits += ["another dot" for x, y, q in others if math.hypot(cx - x, cy - y) < r + q]
+                whose = f"the {'outer ' if outer else ''}pin-1 dot of {name(owner) if owner else '?'}"
+                problems += [f"{where}: {whose} touches {hit}" for hit in hits]
+    return problems
 
 
-def validate(outputs, parts, geometry, bom_rows, drawing_refs):
-    fitted = fitted_refs(parts)        # placed by the assembler: 2026-11-21, ship-loose parts are not fitted
-    loose = loose_refs(parts)          # empty outside PCBWay mode
-    dnp = dns_refs(parts)
-    if fitted & loose or dnp & loose or fitted & dnp or fitted | loose | dnp != set(parts):
-        raise ValueError("fitted / loose / DNS sets overlap or miss a part")
-    bom_csv = read_csv(outputs["bom"])
-    if ASSEMBLER == "pcbway":
-        if list(bom_csv[0].keys()) != PCBWAY_COLUMNS:
-            raise ValueError(f"PCBWay BOM columns changed: {list(bom_csv[0].keys())}")
-        buy = [row for row in bom_csv if row["Type"] not in ("DNS", LOOSE_TYPE)]   # placed purchase lines
-        loose_rows = [row for row in bom_csv if row["Type"] == LOOSE_TYPE]
-        dns_refs_seen = {row["Designator"] for row in bom_csv if row["Type"] == "DNS"}
-        if dns_refs_seen != dnp:
-            raise ValueError(f"BOM DNS rows {sorted(dns_refs_seen)} != DNP parts {sorted(dnp)}")
-        # 2026-11-21: the ship-loose lines are exactly LOOSE_PARTS (designator, MPN, maker, Qty), bought with the
-        # instruction, and cover exactly the loose designators
-        want_loose = sorted((ref, mpn, maker, str(qty)) for ref, lines in LOOSE_PARTS.items() if ref in loose
-                            for mpn, maker, qty in lines)
-        got_loose = sorted((row["Designator"], row["Mfg Part #"], row["Manufacturer"], row["Qty"])
-                           for row in loose_rows)
-        if got_loose != want_loose or {row["Designator"] for row in loose_rows} != loose:
-            raise ValueError(f"ship-loose BOM lines {got_loose} != LOOSE_PARTS {want_loose}")
-        for row in loose_rows:
-            note = row["Your Instructions / Notes"]
-            if int(row["Qty"]) < 1 or not note.startswith(LOOSE_INSTRUCTION) or "Not in the CPL." not in note \
-                    or "holes stay EMPTY" not in note or "shipped loose" not in row["Package/Footprint"]:
-                raise ValueError(f"ship-loose line without quantity or instruction: {row}")
-        for row in buy:
-            refs = row["Designator"].split(",")
-            if not row["Mfg Part #"] or not row["Manufacturer"]:
-                raise ValueError(f"PCBWay BOM line without manufacturer or MPN: {row}")
-            if row["Type"] not in ("SMD", "thru-hole"):
-                raise ValueError(f"invalid PCBWay Type: {row}")
-            if row["Type"] == "thru-hole":   # 2026-11-21: Number of Through-Hole Parts = 0 in the notes
-                raise ValueError(f"a through-hole part is placed (the notes say none is): {row}")
-            if refs != ["X2"] and int(row["Qty"]) != len(refs):
-                raise ValueError(f"PCBWay BOM quantity != designator count: {row}")
-            if set(refs) & loose:
-                raise ValueError(f"a ship-loose designator is on a placed line: {row}")
-        if sum(int(row["Qty"]) for row in bom_csv if row["Designator"] == "X2") != 4:
-            raise ValueError("X2 must be four strips in the PCBWay BOM")
-        # Rev 2: the X2 lines must be exactly X2_STRIPS (held to the schematic and board by check_x2); since
-        # 2026-11-21 bought as Ship loose lines, not placed
-        x2_lines = sorted((row["Mfg Part #"], int(row["Qty"]), row["Manufacturer"], row["Type"])
-                          for row in bom_csv if row["Designator"] == "X2")
-        x2_table = sorted((mpn, len(runs), X2_MAKER, LOOSE_TYPE) for mpn, _, _, _, runs in X2_STRIPS)
-        if x2_lines != x2_table:
-            raise ValueError(f"PCBWay BOM X2 lines {x2_lines} != X2_STRIPS {x2_table}")
-        bom_csv = buy
-        cpl_expected = {ref for ref in fitted if geometry[ref]["has_smd"]}
-    else:
-        cpl_expected = fitted
-    bom_refs = {
-        ref
-        for row in bom_csv
-        for ref in row["Designator"].split(",")
-        if ref
+# ---- texts for the order form --------------------------------------------------------------------------------------------------
+def write_form(path, m, rows):
+    """The settings and the four box texts of PCBWay's form. Every text goes through the length check of release_constants.py."""
+    x3, placed = m["x3"], [row for row in rows if row["Type"] == "SMD"]
+    large = by_ref(ref for ref in m["fitted"] if ref in ("U1", "U2", "U8"))
+    texts = {
+        "Panel": m["panel_form"],
+        "Detailed information of assembly":
+            f"Top reflow (the last of two) holds X3 (Molex {X3_MPN}: {X3_PEAK[0]}-{X3_PEAK[1]} C peak, "
+            f"{X3_ABOVE_220[0]}-{X3_ABOVE_220[1]} s above 220 C) and U1 (balls at least {U1_BALL} C for {U1_BALL_S} s): tell us if one "
+            f"profile cannot meet both. SAC305 no-clean, NO WASHING. Top stencil {FOIL:.2f} mm, {FOIL_X3:.2f} at X3, "
+            f"{FOIL_U1:.2f} at U1. All edges routed, see Panel. X3 opens to the {x3['word']} board edge, rotation "
+            f"{m['geometry']['X3']['rotation']}, not as on earlier boards. J1 and X2: buy, pack loose, do not solder. JP3, JP4: not fitted. "
+            f"X-ray U1 and U8 on every board. Check {join_and([*RC.FEEDBACK, RC.FEEDBACK_PIN[0]])} on every board, no power. First "
+            "board: photos, X-ray, profiles, then wait for our approval. Details: Assembly_Notes.txt.",
+        "Sensitive parts":
+            f"U1 BGA and U2, U3, U4, U8: moisture sensitive, follow the MSL label. X3 (Molex {X3_MPN}): no washing, max "
+            f"{X3_PEAK[1]} C and max {X3_ABOVE_220[1]} s above 220 C. X1 (micro-USB): one reflow only, Top pass. LD5: ESD "
+            f"{LD5_ESD} V HBM, solder {LD5_FLOOR}. LD0: ESD {LD0_ESD} V HBM. U1, U2: authorized distributors only, name part "
+            "number and source in the quote.",
+        "Other special request":
+            f"Two-step HDI, 2+2+2, six layers, stack-up as in {RC.FAB_NOTES}. Laser vias: copper-filled by plating (no paste, no "
+            f"resin); in pads flat, dimple {RC.LASER_DIMPLE_MAX_UM} um or less. Buried vias: resin-filled, copper-capped under laser vias. "
+            f"Through vias: plugged with solder-mask ink, covered on both sides. {RC.USB_PAIR['ohm']} ohm differential pair. Green mask: "
+            f"keep the {RC.MASK_BRIDGE:.2f} mm bridges. No marks "
+            "of yours on the board, rails only. All edges routed, no V-cut. Do not start before we have approved your stack-up, "
+            "your panel drawing and your answers to the questions in the notes.",
     }
-    cpl_rows = read_csv(outputs["cpl"])
-    cpl_refs = {row["Designator"] for row in cpl_rows}
-    if bom_refs != fitted:
-        raise ValueError(
-            f"BOM designator mismatch: missing={sorted(fitted - bom_refs)} "
-            f"extra={sorted(bom_refs - fitted)}"
-        )
-    if cpl_refs != cpl_expected:
-        raise ValueError(
-            f"CPL designator mismatch: missing={sorted(cpl_expected - cpl_refs)} "
-            f"extra={sorted(cpl_refs - cpl_expected)}"
-        )
-    if dnp & bom_refs or dnp & cpl_refs:
-        raise ValueError("DNP designators leaked into BOM or CPL")
-    if loose & bom_refs or loose & cpl_refs:
-        raise ValueError("ship-loose designators leaked into a placed BOM line or the CPL")
-    if len(cpl_rows) != len(cpl_refs):
-        raise ValueError("duplicate CPL designators")
-    for row in cpl_rows:
-        x = float(row["Mid X"].removesuffix("mm"))
-        y = float(row["Mid Y"].removesuffix("mm"))
-        if not (0 <= x <= BOARD_WIDTH and 0 <= y <= BOARD_HEIGHT):
-            raise ValueError(f"CPL coordinate is outside the board: {row}")
-        if row["Layer"] not in {"Top", "Bottom"}:
-            raise ValueError(f"invalid CPL layer: {row}")
-        if int(row["Rotation"]) not in {0, 90, 180, 270}:
-            raise ValueError(f"invalid CPL rotation: {row}")
+    out = [f"{RC.RELEASE_NAME}: texts for PCBWay's order form ({RC.RELEASE_DATE}). Do not commit this file.", "",
+           "FILES", f"  Bare board: {RC.FAB_ZIP}", f"  Assembly:   {RC.ASM_ZIP}", "",
+           "SETTINGS", "  Assembly service: turnkey. Sides: both.",
+           f"  Unique parts: {len(placed) + len(LOOSE_PARTS)} ({len(placed)} placed, {len(LOOSE_PARTS)} shipped loose).",
+           f"  SMD parts: {len(m['fitted'])} ({m['side']['Top']} Top, {m['side']['Bottom']} Bottom). BGA/QFN parts: {len(large)} "
+           f"({', '.join(large)}). Through-hole parts: 0.",
+           "  Panel: tab route. Assembly board type: panelized PCBs. Depanel the boards to delivery: yes.",
+           "  Alternatives made in China: no (only the alternates named in the BOM remarks).",
+           "  Number of X-ray test: 2 (U1 and U8 on both assembled boards, U2 on the first). Function test, firmware loading: no.", ""]
+    for box in RC.FORM_LIMITS:
+        text = RC.form_text(box, texts[box])
+        out += [f"{box.upper()} ({len(text)} of {RC.FORM_LIMITS[box]} characters)", text, ""]
+    text = "\n".join(out)
+    refuse(RC.leak_problems("order form texts", text), "order form")
+    with open(path, "w", encoding="ascii", newline="\n") as handle:
+        handle.write(text)
+    return {box: len(texts[box]) for box in RC.FORM_LIMITS}
 
-    expected_by_side = {
-        side: {ref for ref in parts if geometry[ref]["layer"] == side}
-        for side in ("Top", "Bottom")
-    }
-    for side in ("Top", "Bottom"):
-        if drawing_refs[side] != expected_by_side[side]:
-            raise ValueError(
-                f"{side} drawing coverage mismatch: "
-                f"missing={sorted(expected_by_side[side] - drawing_refs[side])}"
-            )
-        document = fitz.open(outputs[side.lower()])
-        if document.page_count != 3:
-            raise ValueError(f"{side} drawing has {document.page_count} pages, expected 3")
-        text = "\n".join(page.get_text() for page in document)
-        document.close()
-        for ref in expected_by_side[side]:
-            if re.search(rf"(?<![A-Za-z0-9$]){re.escape(ref)}(?![A-Za-z0-9])", text) is None:
-                raise ValueError(f"{ref} is missing from {side} drawing text")
-        # 2026-11-21: every ship-loose designator on this side is labelled as holes left empty, on every page
-        # that shows its label, and the footer says what is drawn (LOOSE_LEGEND, not the old "dashed red label")
-        for ref in loose & expected_by_side[side]:
-            if f"{ref} holes left empty" not in text or "shipped loose" not in text:
-                raise ValueError(f"{side} drawing does not label {ref}'s holes as left empty / shipped loose")
-        flat_text = " ".join(text.split())
-        if loose and (flat_text.count(LOOSE_LEGEND) != 3 or "dashed red label" in flat_text.lower()):
-            raise ValueError(f"{side} drawing footer does not explain the DNP and ship-loose labels as drawn")
 
-    # Fab B: no removed part may come back, and BOM line quantities must equal their CPL rows.
-    stale = {row["Mfg Part #"] if ASSEMBLER == "pcbway" else row["Manufacturer Part Number"]
-             for row in read_csv(outputs["bom"])} & STALE_MPNS
-    if stale or STALE_REFS & set(parts):
-        raise ValueError(f"removed parts reached the release: {sorted(stale)} {sorted(STALE_REFS & set(parts))}")
-    if ASSEMBLER == "pcbway":
-        cpl_count = {row["Designator"] for row in cpl_rows}
-        for row in bom_csv:
-            refs = row["Designator"].split(",")
-            if row["Type"] == "SMD" and (len(refs) != int(row["Qty"]) or not set(refs) <= cpl_count):
-                raise ValueError(f"BOM line does not match its CPL rows: {row}")
-            if row["Type"] == "thru-hole" and set(refs) & cpl_count:
-                raise ValueError(f"through-hole part in the CPL: {row}")
-        for row in cpl_rows:
-            ref = row["Designator"]
-            if row["Layer"] != geometry[ref]["layer"] or int(row["Rotation"]) != geometry[ref]["rotation"]:
-                raise ValueError(f"CPL row differs from the PcbDoc: {row}")
-        # R119-R134 are one BOM line and their CPL rows are the no-PMOD poses (side, rotation, centre)
-        poses = series_r_poses()
-        lines = [row for row in bom_csv if row["Mfg Part #"] == SERIES_R_MPN]
-        if len(lines) != 1 or set(lines[0]["Designator"].split(",")) != set(poses) or int(lines[0]["Qty"]) != 16 \
-                or lines[0]["Manufacturer"] != "Yageo":
-            raise ValueError(f"{SERIES_R_MPN} BOM lines {lines} != one Yageo line for {sorted(poses)}")
-        rows = {row["Designator"]: row for row in cpl_rows if row["Designator"] in poses}
-        for ref, p in poses.items():
-            row = rows.get(ref)
-            if row is None or row["Layer"] != p["side"] or int(row["Rotation"]) != p["rot"] \
-                    or abs(float(row["Mid X"].removesuffix("mm")) - p["x"]) > 0.005 \
-                    or abs(float(row["Mid Y"].removesuffix("mm")) - p["y"]) > 0.005:
-                raise ValueError(f"CPL row for {ref} {row} != no-PMOD {p['side']} {p['rot']} ({p['x']:.4f}, {p['y']:.4f})")
+# ---- validation of the written files -----------------------------------------------------------------------------------------
+def loose_notes_problems(notes):
+    """Sentences of the notes that ask to solder or fit a loose part, other than in the words of its own rule."""
+    allowed = re.compile(r"do not solder|soldering|not placed|we solder", re.I)
+    flat = re.sub(r"\s*\n\s*", " ", notes)
+    return [s for s in re.split(r"(?<=[.:;])\s+", flat)
+            if re.search(r"\b(?:J1|X2)\b(?!-)", s) and FIT_WORDS.search(s) and not allowed.search(s)]
 
-    expected_rows = len(pcbway_rows(bom_rows, parts, geometry)) if ASSEMBLER == "pcbway" else len(bom_rows)
-    if expected_rows != len(read_csv(outputs["bom"])):
-        raise ValueError("BOM row count changed during serialization")
-    with open(outputs["notes"], encoding="utf-8") as handle:
+
+def pdf_leaks(path):
+    """leak_problems() on a drawing: its bytes, its text and its metadata."""
+    name = os.path.basename(path)
+    with open(path, "rb") as handle:
+        out = RC.leak_problems(name, handle.read(), text=False)
+    with fitz.open(path) as document:
+        text = "\n".join(page.get_text() for page in document) + "\n".join(str(v) for v in document.metadata.values() if v)
+    return out + RC.leak_problems(name, text)
+
+
+def validate(paths, parts, geometry, drawn, panel):
+    """Read every written file back and refuse the release on any fault. paths: file name -> path; drawn: designators per side; panel:
+    the lines of the shared panel text."""
+    bad = [f"{name} is missing or empty" for name, path in paths.items() if not os.path.isfile(path) or not os.path.getsize(path)]
+    refuse(bad, "assembly package")
+    fitted, dns = fitted_refs(parts), dns_refs(parts)
+    with open(paths[RC.ASM_BOM], "rb") as handle:
+        rows = RC.read_csv(handle.read())
+    with open(paths[RC.ASM_CPL], "rb") as handle:
+        cpl = RC.read_csv(handle.read())
+    if list(rows[0]) != PCBWAY_COLUMNS or list(cpl[0]) != ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]:
+        bad.append("the columns of the BOM or the CPL changed")
+    by_type = {kind: [row for row in rows if row["Type"] == kind] for kind in ("SMD", LOOSE_TYPE, "DNS")}
+    if sum(map(len, by_type.values())) != len(rows):
+        bad.append(f"BOM line with an unknown Type: {[row['Type'] for row in rows if row['Type'] not in by_type]}")
+    refs = {kind: [ref for row in lines for ref in row["Designator"].split(",")] for kind, lines in by_type.items()}
+    for kind, want in (("SMD", fitted), (LOOSE_TYPE, set(LOOSE_PARTS)), ("DNS", dns)):
+        if sorted(refs[kind]) != sorted(want):
+            bad.append(f"BOM lines of type {kind}: missing {by_ref(want - set(refs[kind]))}, extra or double "
+                       f"{by_ref(set(refs[kind]) - want) or by_ref({r for r in refs[kind] if refs[kind].count(r) > 1})}")
+    for row in by_type["SMD"]:
+        count = len(row["Designator"].split(","))
+        if row["Qty"] != str(count) or not row["Mfg Part #"] or not row["Manufacturer"]:
+            bad.append(f"BOM line {row['Item #']}: quantity {row['Qty']} for {count} designators, or no maker or part number")
+    for row in by_type[LOOSE_TYPE]:
+        mpn, maker, qty, *_ = LOOSE_PARTS[row["Designator"]]
+        note = row["Your Instructions / Notes"]
+        if (row["Mfg Part #"], row["Manufacturer"], row["Qty"]) != (mpn, maker, str(qty)) \
+                or any(words not in note for words in ("SHIP LOOSE - do not solder", "stay EMPTY", "Not in the CPL.")):
+            bad.append(f"the loose line of {row['Designator']} lacks its part, quantity or instruction")
+    if sorted(row["Designator"] for row in cpl) != sorted(fitted):
+        bad.append("the CPL does not list exactly the placed parts")
+    for row in cpl:
+        item = geometry.get(row["Designator"])
+        if not item or not RC.same_place((float(row["Mid "
+                                                    "X"][:-2]), float(row["Mid Y"][:-2]), row["Layer"], float(row["Rotation"])),
+                                         (item["x"], item["y"], item["layer"], float(item["rotation"]))):
+            bad.append(f"CPL row {row['Designator']} is not the place on the board")
+    for check in (lambda: RC.check_bom(rows), lambda: RC.check_cpl(cpl)):
+        try:
+            check()
+        except ValueError as exc:
+            bad.append(str(exc))
+    with open(paths[RC.ASM_NOTES], encoding="utf-8") as handle:
         notes = handle.read()
-    if ASSEMBLER == "pcbway" and ("JLCPCB" in notes or "LCSC" in notes or max(map(len, notes.splitlines())) > 88):
-        raise ValueError("PCBWay notes mention JLCPCB/LCSC or have a line over 88 characters")
-    if ASSEMBLER == "pcbway":
-        # 2026-11-21: the notes ask for no through-hole assembly, name every ship-loose line, say each loose
-        # designator is SHIPPED LOOSE, and no longer ask for selective soldering
-        flat = " ".join(notes.split())
-        if "Number of Through-Hole Parts = 0 (" not in flat:
-            raise ValueError("the PCBWay notes do not say Number of Through-Hole Parts = 0")
-        for ref, lines in LOOSE_PARTS.items():
-            for mpn, _, qty in lines:
-                if f"{ref} = {mpn} x{qty}" not in flat:
-                    raise ValueError(f"the PCBWay notes do not name the ship-loose line {ref} = {mpn} x{qty}")
-            if not re.search(rf"- {re.escape(ref)}\b[^.]*SHIPPED LOOSE", flat):
-                raise ValueError(f"the PCBWay notes have no SHIPPED LOOSE paragraph for {ref}")
-        if re.search(r"selective", flat, re.I):
-            raise ValueError("the PCBWay notes still ask for selective soldering")
-        # 2026-11-21 review: nothing asks PCBWay to solder, fit, mount, populate or depanel-before-fitting a loose
-        # designator (outside the controlled SHIPPED LOOSE / Loose parts wording), the Loose parts line is there, the
-        # loose headers' plated holes are in the short-edge list, and the legend says what the drawings draw
-        problems = loose_notes_problems(notes, loose)
-        if problems:
-            raise ValueError(f"the PCBWay notes ask for a ship-loose part to be fitted: {problems[0][:160]!r}")
-        if loose and "- Loose parts (" not in notes:
-            raise ValueError("the PCBWay notes have no Loose parts line")
-        for ref, edge, dist in short_edge_parts(geometry, loose):
-            if f"{ref} {dist:.2f} mm from the {edge} edge {LOOSE_EDGE_MARK}" not in flat:
-                raise ValueError(f"the short-edge list does not name {ref} {dist:.2f} mm from the {edge} edge "
-                                 f"{LOOSE_EDGE_MARK}")
-        if loose and ('dashed grey outline + red "DNP" label = not placed (DNS)' not in flat
-                      or "dashed red label" in flat.lower()):
-            raise ValueError("the PCBWay notes' drawing legend does not say what the drawings draw")
-        # the fabrication ZIP the notes name: it must exist, carry the current FAB_NOTES, and FAB_NOTES must describe
-        # this PcbDoc (the assembly release is re-dated, the fabrication release is not)
-        import zipfile
-        fab_dir = os.path.join(ROOT, "fabrication")
-        fab_zip, fab_txt = os.path.join(fab_dir, FAB_ARCHIVE), os.path.join(fab_dir, FAB_NOTES)
-        if f"- PCB: {FAB_ARCHIVE}" not in notes:
-            raise ValueError(f"the notes do not name {FAB_ARCHIVE}")
-        if not os.path.isfile(fab_zip) or not os.path.isfile(fab_txt):
-            raise ValueError(f"the notes name {FAB_ARCHIVE} / {FAB_NOTES}, which are not in {fab_dir}")
-        with zipfile.ZipFile(fab_zip) as archive, open(fab_txt, "rb") as handle:
-            if archive.read(FAB_NOTES) != handle.read():
-                raise ValueError(f"{FAB_ARCHIVE} does not carry the current {FAB_NOTES}")
-        with open(fab_txt, encoding="ascii") as handle:
-            m = re.search(r"PCB SHA-256: ([0-9A-F]{64})", handle.read())
-        if not m or m.group(1) != sha256(PCB):
-            raise ValueError(f"{FAB_NOTES} describes a different PcbDoc")
-    for path in outputs.values():
-        if not os.path.isfile(path) or os.path.getsize(path) == 0:
-            raise ValueError(f"missing or empty output: {path}")
-    # order numbers never go into a release file name or the notes (public repository)
-    import fab_notes
-    if fab_notes.names_order(notes) or any(fab_notes.names_order(os.path.basename(p)) for p in outputs.values()) \
-            or fab_notes.names_order(FAB_ARCHIVE) or fab_notes.names_order(ASSEMBLY_ARCHIVE):
-        raise ValueError("an output name or the notes name an order number")
+    bad += RC.note_problems(notes, "assembly", panel)
+    bad += [f"the notes have a line over {NOTE_WIDTH} characters: {line[:40]}..."
+            for line in notes.splitlines() if len(line) > NOTE_WIDTH]
+    bad += [f"the notes ask to fit a loose part: {s}" for s in loose_notes_problems(notes)]
+    for name in (RC.FAB_ZIP, RC.FAB_NOTES) + RC.ASM_ENTRIES[:2] + RC.ASM_ENTRIES[3:]:
+        if name not in RC.fold(notes) and name not in notes:
+            bad.append(f"the notes do not name {name}")
+    for name in (RC.ASM_BOM, RC.ASM_CPL):
+        with open(paths[name], "rb") as handle:
+            bad += RC.leak_problems(name, handle.read())
+    for side, name in (("Top", RC.ASM_TOP), ("Bottom", RC.ASM_BOTTOM)):
+        want = {ref for ref in parts if geometry[ref]["layer"] == side}
+        if drawn[side] != want:
+            bad.append(f"{side} drawing shows {by_ref(want - drawn[side])} on no detail page whole")
+        with fitz.open(paths[name]) as document:
+            pages = [page.get_text() for page in document]
+        words = " ".join(" ".join(pages).split())
+        missing = [ref for ref in by_ref(want) if not re.search(rf"(?<![A-Za-z0-9$]){re.escape(ref)}(?![A-Za-z0-9])", words)]
+        # the line under the title names the fiducials too, so a drawn label is the second mention
+        missing += [mark for mark, v in RC.FIDUCIALS.items() if v[0] == side and len(re.findall(rf"\b{mark}\b", pages[0])) < 2]
+        if missing:
+            bad.append(f"{side} drawing without the label of {', '.join(missing)}")
+        if len(pages) != 3 or words.count(LOOSE_LEGEND) != 3 or side == "Top" and pages[0].count("card opening") != 2:
+            bad.append(f"{side} drawing: not three pages, or without the legend or the card opening of X3")
+        for ref in set(LOOSE_PARTS) & want:
+            if f"{ref} holes left empty" not in words:
+                bad.append(f"{side} drawing does not say that {ref}'s holes stay empty")
+        clashes = drawing_clash_problems(paths[name])
+        if clashes:
+            bad.append(f"{side} drawing has {len(clashes)} overlaps: " + "; ".join(clashes[:6]))
+        bad += pdf_leaks(paths[name])
+    refuse(bad, "assembly package")
 
 
-def write_zip(outputs):
-    """Fab B: the five release files in one ZIP, fixed timestamps so a rerun gives the same bytes."""
-    import zipfile
-    path = os.path.join(ASSEMBLY, ASSEMBLY_ARCHIVE)
-    stamp = tuple(int(v) for v in RELEASE_DATE.split("-")) + (0, 0, 0)
+def write_zip(paths):
+    """The five release files in the order of ASM_ENTRIES with a fixed time stamp."""
+    path = os.path.join(ASSEMBLY, RC.ASM_ZIP)
+    stamp = tuple(int(v) for v in RC.RELEASE_DATE.split("-")) + (0, 0, 0)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
-        for key in ("bom", "cpl", "notes", "top", "bottom"):
-            info = zipfile.ZipInfo(os.path.basename(outputs[key]), date_time=stamp)
+        for name in RC.ASM_ENTRIES:
+            info = zipfile.ZipInfo(name, date_time=stamp)
             info.compress_type = zipfile.ZIP_DEFLATED
-            with open(outputs[key], "rb") as handle:
+            info.create_system = 0
+            info.external_attr = 0
+            with open(paths[name], "rb") as handle:
                 archive.writestr(info, handle.read())
     with zipfile.ZipFile(path) as archive:
-        if archive.testzip() is not None or len(archive.namelist()) != 5:
-            raise ValueError(f"bad assembly ZIP: {path}")
+        if archive.testzip() is not None or tuple(archive.namelist()) != RC.ASM_ENTRIES:
+            raise ValueError(f"{RC.ASM_ZIP} is damaged")
     return path
 
 
-def main():
-    configure()
-    # release gate: no component body may sit on another part or its pads; the DRC does not check this
-    import release_body_gate
+# ---- main ----------------------------------------------------------------------------------------------------------------------
+def gate(call):
+    """call() with a RuntimeError of a gate turned into a ValueError, so that main() reports it."""
     try:
-        release_body_gate.gate(PCB)
+        return call()
     except RuntimeError as exc:
         raise ValueError(str(exc)) from None
-    # release gate (2026-12-03): every connector mates out of the board at an edge (or straight up/down) and its
-    # card/plug envelope is clear of other parts; the notes take the connector-opening words from this result
-    import mating_gate
-    try:
+
+
+def build(target, form):
+    """The whole release into `target` (moved there only after validation) and the order form texts into `form`."""
+    global ASSEMBLY
+    RC.check_board()
+    with tempfile.TemporaryDirectory(prefix="fab_b_gates_") as scratch:   # the gates write models there, not into the repository
+        gate(lambda: release_body_gate.gate(RC.PCB, out=scratch))
         MATING.clear()
-        MATING.update(mating_gate.gate(PCB))
-    except RuntimeError as exc:
-        raise ValueError(str(exc)) from None
-    os.makedirs(ASSEMBLY, exist_ok=True)
-    board_components, pads = read_board()
-    board_refs = set(board_components) - ARTWORK_REFS
+        MATING.update(gate(lambda: mating_gate.gate(RC.PCB, out=scratch)))
+        model = []
+        for name in ("model.json", "comps.json"):
+            with open(os.path.join(scratch, name), encoding="utf-8") as handle:
+                model.append(json.load(handle))
+        BODIES.clear()
+        BODIES.update(body_check.build(*model))
+    unsynced = param_sync_gate.refusal(RC.PROJECT, RC.PCB)
+    if unsynced:
+        raise ValueError(unsynced)
+    components, pads, dots = read_board()
     parts = schematic_parts()
-    if board_refs != set(parts):
-        raise ValueError(
-            f"schematic/PCB mismatch: missing PCB={sorted(set(parts) - board_refs)}, "
-            f"extra PCB={sorted(board_refs - set(parts))}"
-        )
-    geometry = component_geometry(board_components, pads)
-    check_outline()
-    check_footprints(parts, geometry)
-    check_x2(parts, geometry)
-    check_series_r(parts, geometry)
-    if ASSEMBLER == "pcbway":
-        check_loose(parts, geometry)     # 2026-11-21: J1 and X2 are bought and shipped loose
-    bom_rows = make_bom(parts, geometry)
-    check_reflow_limits(bom_rows, geometry)
+    refs = set(components) - ARTWORK_REFS
+    if refs != set(parts):
+        raise ValueError(f"schematic and board disagree: only in the schematic {by_ref(set(parts) - refs)}, only on the board "
+                         f"{by_ref(refs - set(parts))}")
+    geometry = component_geometry(components, pads)
+    check_parts(parts, geometry)
+    check_mpns(parts)
+    facts, plots = load_facts(), fab_package()
+    rows, cpl = bom_rows(parts, geometry), cpl_rows(geometry, fitted_refs(parts))
+    changes = RC.check_bom([{k: v for k, v in row.items() if k != "_refs"} for row in rows]), RC.check_cpl(cpl)
+    measured = measure(parts, geometry, dots, facts, plots, changes)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".assembly_staging_", dir=os.path.dirname(target)) as staging:
+        ASSEMBLY = staging
+        paths = {RC.ASM_BOM: write_csv(RC.ASM_BOM, PCBWAY_COLUMNS, rows),
+                 RC.ASM_CPL: write_csv(RC.ASM_CPL, ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"], cpl),
+                 RC.ASM_NOTES: write_notes(measured, rows)}
+        drawn = {}
+        for side, name in (("Top", RC.ASM_TOP), ("Bottom", RC.ASM_BOTTOM)):
+            paths[name], drawn[side] = write_drawing(side, parts, geometry)
+        validate(paths, parts, geometry, drawn, measured["panel"])
+        paths[RC.ASM_ZIP] = write_zip(paths)
+        lengths = write_form(form, measured, rows)
+        RC.check_board()                         # the board did not change while this ran
+        os.makedirs(target, exist_ok=True)
+        for name in RC.ASM_ENTRIES + (RC.ASM_ZIP,):
+            os.replace(paths[name], os.path.join(target, name))
+    return rows, cpl, lengths
 
-    outputs = {
-        "bom": write_bom(bom_rows, parts, geometry),
-        "cpl": write_cpl(parts, geometry),
-        "notes": write_notes(parts, geometry, bom_rows),
-    }
-    outputs["top"], top_refs = write_drawing("Top", parts, geometry)
-    outputs["bottom"], bottom_refs = write_drawing("Bottom", parts, geometry)
-    drawing_refs = {"Top": top_refs, "Bottom": bottom_refs}
-    validate(outputs, parts, geometry, bom_rows, drawing_refs)
-    if ASSEMBLER == "pcbway":
-        outputs["zip"] = write_zip(outputs)
 
-    fitted = len(fitted_refs(parts))
-    counts = assembly_counts(parts, geometry)
-    unresolved = sum(not row["LCSC Part #"] for row in bom_rows)
+def main():
+    target, form = configure()
+    try:
+        rows, cpl, lengths = build(target, form)
+    except ValueError as exc:
+        print(f"ASSEMBLY_RELEASE REFUSED: {exc}")
+        return 1
     print("ASSEMBLY_RELEASE PASS")
-    if ASSEMBLER == "pcbway":
-        written = read_csv(outputs["bom"])
-        loose = [r for r in written if r["Type"] == LOOSE_TYPE]
-        buy = [r for r in written if r["Type"] != "DNS"]
-        print(f"{len(buy)} BOM purchase lines ({len(buy) - len(loose)} placed + {len(loose)} ship-loose: "
-              f"{', '.join(r['Designator'] + ' ' + r['Mfg Part #'] + ' x' + r['Qty'] for r in loose)}), "
-              f"{len(written) - len(buy)} DNS, {fitted} fitted designators "
-              f"({counts['Top']} top / {counts['Bottom']} bottom), {len(read_csv(outputs['cpl']))} CPL rows, "
-              "PCBWay buys by MPN")
-    else:
-        print(
-            f"{len(bom_rows)} BOM lines, {fitted} fitted designators "
-            f"({counts['Top']} top / {counts['Bottom']} bottom), "
-            + f"{unresolved} BOM lines need sourcing resolution"
-        )
-    for refs, was, mpn, maker in sorted(MANUFACTURER_FIXES, key=lambda t: bom_audit.natkey(t[0])):
-        print(f"MANF corrected from the MPN: {refs} {mpn}: schematic '{was}' -> '{maker}'")
-    for key in ("bom", "cpl", "notes", "top", "bottom", "zip"):
-        if key not in outputs:
-            continue
-        path = outputs[key]
-        print(
-            f"{os.path.basename(path)} | {os.path.getsize(path)} bytes | "
-            f"SHA256 {sha256(path)}"
-        )
+    print(f"{len(rows)} BOM lines, {len(cpl)} CPL rows")
+    print("order form file "
+          f"{os.path.basename(form)}: " + ", ".join(f"{box} {n}/{RC.FORM_LIMITS[box]}" for box, n in lengths.items()))
+    for name in RC.ASM_ENTRIES + (RC.ASM_ZIP,):
+        path = os.path.join(target, name)
+        print(f"{name} | {os.path.getsize(path)} bytes | SHA-256 {RC.digests(path)[1]}")
     return 0
 
 

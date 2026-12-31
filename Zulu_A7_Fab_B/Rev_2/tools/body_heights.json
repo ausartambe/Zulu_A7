@@ -1,5 +1,5 @@
 {
-  "_note": "Maximum seated height above the board per footprint, the tallest BOM part on that footprint (datasheet maximum, or nominal + tolerance). Researched 2026-11-19 by four agents and cross-checked by four more against the manufacturer documents; per-part sources in parts[]. Used by tools/emit_bodies.py. FAB B REV 2 COPY (2026-11-20): copied from Zulu_A7_no_pmod/Rev_2/tools/body_heights.json at 427960e unchanged, plus the Fab B-only Pmod header J1 (footprint 2X06, Sullins PPTC062LFBN-RC, MPN from the Fab B BOM and schematic sheet 2). No Sullins PPTC drawing is in the repository (Datasheet/ and docs/ hold none), so its 8.51 mm (0.335 in) is DigiKey's parametric Insulation Height for PPTC062LFBN-RC (2026-11-20, confidence medium; the Sullins PDF drawing could not be read), the same as the insulator height Sullins catalogues for its standard 0.100 in PPTC female headers. It is no longer listed as provisional. R26-R33 (RC0201FR-07200RL) are Yageo RC0201 like every other R0201 on the board, covered by the R0201 row. X3 SWAP (2026-12-03): '3M-2908-05WB-MG' 1.85 mm and its parts[] entry copied verbatim from no-PMOD Rev 4 tools/body_heights.json (TS-2197-02); DM3D-SF kept for the record, as on Rev 4.",
+  "_note": "Maximum seated height above the board per footprint, the tallest BOM part on that footprint (datasheet maximum, or nominal + tolerance). Researched 2026-11-19 by four agents and cross-checked by four more against the manufacturer documents; per-part sources in parts[]. Used by tools/emit_bodies.py. FAB B REV 2 COPY (2026-11-20): copied from Zulu_A7_no_pmod/Rev_2/tools/body_heights.json at 427960e unchanged, plus the Fab B-only Pmod header J1 (footprint 2X06, Sullins PPTC062LFBN-RC, MPN from the Fab B BOM and schematic sheet 2). No Sullins PPTC drawing is in the repository (Datasheet/ and docs/ hold none), so its 8.51 mm (0.335 in) is DigiKey's parametric Insulation Height for PPTC062LFBN-RC (2026-11-20, confidence medium; the Sullins PDF drawing could not be read), the same as the insulator height Sullins catalogues for its standard 0.100 in PPTC female headers. It is no longer listed as provisional. R26-R33 (RC0201FR-07200RL) are Yageo RC0201 like every other R0201 on the board, covered by the R0201 row. X3 SWAP (2026-12-03): '3M-2908-05WB-MG' 1.85 mm and its parts[] entry copied verbatim from no-PMOD Rev 4 tools/body_heights.json (TS-2197-02); DM3D-SF kept for the record, as on Rev 4. X3 SWAP (FAB B REV 6, 2026-12-16): 'MOLEX-503398-1892' 1.40 mm maximum and its parts[] entry from Asar Feather Rev 3 (SD-503398-003); 3M-2908-05WB-MG and DM3D-SF kept for the record.",
   "height_max_mm": {
     "2X06": 8.51,
     "32X25": 1.2,
@@ -28,7 +28,9 @@
     "TSOPII-54": 1.2,
     "XC7A35T-CPG236": 1.38,
     "ZULU-DIP37": 2.7,
-    "3M-2908-05WB-MG": 1.85
+    "3M-2908-05WB-MG": 1.85,
+    "JST-SM04B-SRSS-TB": 2.95,
+    "MOLEX-503398-1892": 1.4
   },
   "parts": [
     {
@@ -93,7 +95,7 @@
     },
     {
       "pattern": "C0201",
-      "mpn": "Murata GRM0335C1H331JA01D",
+      "mpn": "Murata GRM0335C1H331JE01D",
       "body_length_mm": 0.6,
       "body_width_mm": 0.3,
       "height_nominal_mm": 0.3,
@@ -101,7 +103,7 @@
       "source_url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM0335C1H331JE01-01A-EN_PDF_CERAMICCAPACITORSMD",
       "source_quote_or_table": "Siblings GRM0335C1H331JE01 (330 pF 50 V) and GRM0335C1E331JA01 (330 pF 25 V), Reference Sheet p.2: L 0.6+/-0.03, W 0.3+/-0.03, T 0.3+/-0.03",
       "confidence": "medium",
-      "note": "Values confirmed through siblings; the exact part could not be checked. Murata has no reference sheet for GRM0335C1H331JA01 (asset URL 403, nothing in the Wayback Machine). Murata's 2021 MLCC catalog lists only GRM0335C1H331GE01, GRM0335C1H331JE01 and GRM0335C1E331JA01 for this value, so the BOM MPN is probably not a real catalog part; check it. The likely intended parts are GRM0335C1H331JE01D (50 V) or GRM0335C1E331JA01D (25 V). I opened the Murata PDFs for both and each gives 0.6x0.3x0.3 +/-0.03, the same as every other GRM0335 part, so a 0.33 max is safe."
+      "note": "C165. The number of the earlier revisions, GRM0335C1H331JA01D, is in neither Digi-Key's nor Murata's catalogue; GRM0335C1H331JE01D is the 330 pF C0G 50 V part. Its Murata sheet gives 0.6x0.3x0.3 +/-0.03, the same as every other GRM0335 part, so the maximum is 0.33."
     },
     {
       "pattern": "C0402",
@@ -424,7 +426,7 @@
       "body_width_mm": 10,
       "height_nominal_mm": 1.28,
       "height_max_mm": 1.38,
-      "source_url": "https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout (checked against local copy C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/ug475_7Series_Pkg_Pinout.pdf, UG475 v1.20 March 13 2024)",
+      "source_url": "https://docs.amd.com/v/u/en-US/ug475_7Series_Pkg_Pinout (checked against local copy Datasheet/ug475_7Series_Pkg_Pinout.pdf, UG475 v1.20 March 13 2024)",
       "source_quote_or_table": "UG475 Figure 4-7 (page 261), CP236 and CPG236 Wire-Bond Chip-Scale BGA Package Specifications: A 1.18/1.28/1.38, A1 0.17/0.22/0.27, A2 1.01/1.06/1.11, D/E 9.90/10.00/10.10",
       "confidence": "high",
       "note": "Confirmed against the rendered drawing on page 261: all numbers match. A is the overall height including the unreflowed balls, so 1.38 is conservative for the seated height. Body D/E is 10.10 max. Figure 4-7 is titled for Artix 7 FPGAs in CP236/CPG236. CPG236 uses SAC105 balls (Sn/1.0Ag/0.5Cu). It conforms to JEDEC MO-275 and has 238 actual balls."
@@ -436,7 +438,7 @@
       "body_width_mm": 9,
       "height_nominal_mm": 0.85,
       "height_max_mm": 0.9,
-      "source_url": "FTDI DS_FT2232H datasheet Version 2.10, Document FT_000061 (local copy C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/DS_FT2232H.pdf)",
+      "source_url": "FTDI DS_FT2232H datasheet Version 2.10, Document FT_000061 (local copy Datasheet/DS_FT2232H.pdf)",
       "source_quote_or_table": "Section 8.1 FT2232HQ, QFN-64 Package Dimensions, Figure 8.1 64 pin QFN Package Details (page 57): A 0.80/0.85/0.90, A1 0.00/0.02/0.05, D 9.00 BSC, E 9.00 BSC, JEDEC MO-220 VQFN",
       "confidence": "high",
       "note": "Confirmed against the rendered page 57: all numbers match. The exposed pad D2/E2 is 4.30/4.35/4.40. The REEL and TRAY codes are the same package. I did not re-download from ftdichip.com; the local copy is FTDI's own datasheet."
@@ -448,7 +450,7 @@
       "body_width_mm": 10.16,
       "height_nominal_mm": 1.1,
       "height_max_mm": 1.2,
-      "source_url": "Alliance Memory AS4C32M16SB datasheet Rev 1.2 March 2020 (local copy C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/AllianceMemory_512M_SDRAM_Bdie_AS4C32M16SB-7TXN-6TIN-7BIN_Rev1.2_March2020.pdf)",
+      "source_url": "Alliance Memory AS4C32M16SB datasheet Rev 1.2 March 2020 (local copy Datasheet/AllianceMemory_512M_SDRAM_Bdie_AS4C32M16SB-7TXN-6TIN-7BIN_Rev1.2_March2020.pdf)",
       "source_quote_or_table": "Figure 43, 54 Pin TSOP II Package Outline Drawing Information (page 55): A max 1.2, A1 0.05-0.2, A2 0.9/1.0/1.1, D 22.09/22.22/22.35, E 10.03/10.16/10.29, HE 11.56/11.76/11.96",
       "confidence": "high",
       "note": "Confirmed: every number matches the page 55 table. The table gives no nominal for A, so the 1.1 nominal (A2 nom 1.0 plus about 0.1 standoff) is an estimate. Use 1.2 max. The body is 22.22 x 10.16 nominal (22.35 x 10.29 max), and the lead span HE is 11.76. Page 1 lists the TSOP II parts on this drawing: AS4C32M16SB-7TCN, -7TIN and -6TIN, all 1.2 max. Page 1 also labels them 'Dual Die Package (DDP)'; that does not change the outline."
@@ -460,7 +462,7 @@
       "body_width_mm": 5.28,
       "height_nominal_mm": 1.95,
       "height_max_mm": 2.16,
-      "source_url": "Winbond W25Q128JV datasheet Revision M, Dec 24 2024 (local copy C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/256_W25Q128JV_SPI_Flash.pdf)",
+      "source_url": "Winbond W25Q128JV datasheet Revision M, Dec 24 2024 (local copy Datasheet/256_W25Q128JV_SPI_Flash.pdf)",
       "source_quote_or_table": "Section 10.1 8-Pin SOIC 208-mil (Package Code S), page 68: A 1.75/1.95/2.16, A1 0.05/0.15/0.25, A2 1.70/1.80/1.91, D 5.18/5.28/5.38, D1 5.13/5.23/5.33, E 5.18/5.28/5.38, E1 5.13/5.23/5.33, H 7.70/7.90/8.10",
       "confidence": "high",
       "note": "CHANGED body_width from 5.23 to 5.28. The table has four body dimensions. In the drawing, D1/E1 (5.23) are the narrower top-of-mould dimensions and D/E (5.28 nominal, 5.38 max) are the full body, so the widest outline is 5.28 x 5.28 nominal (5.38 x 5.38 max). The earlier entry mixed D with E1. Heights confirmed: 1.95 nominal, 2.16 max. The note says length and width exclude mould flash. The lead span H is 7.90. The ordering table (pages 77-78) lists W25Q128JVSIQ, JVSIN and JVSIM as package S, SOIC-8 208-mil, all on this drawing."
@@ -472,7 +474,7 @@
       "body_width_mm": 1.6,
       "height_nominal_mm": 1.2,
       "height_max_mm": 1.45,
-      "source_url": "Semtech SC189 datasheet (c) 2009, 'SC189-datasheet 08 27 10' (local copy C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/SC189-datasheet 08 27 10.pdf)",
+      "source_url": "Semtech SC189 datasheet (c) 2009, 'SC189-datasheet 08 27 10' (local copy Datasheet/SC189-datasheet 08 27 10.pdf)",
       "source_quote_or_table": "Outline Drawing - SOT23-5 (page 23): A 0.90/-/1.45, A1 0.00/-/0.15, A2 0.90/1.15/1.30, D 2.80/-/3.10, E1 1.50/1.60/1.75, E 2.80 BSC",
       "confidence": "high",
       "note": "Confirmed against the rendered page 23. The table gives no nominal for A or D, so the 1.2 nominal height and the 2.95 length (midpoint of D) are estimates. Use A 1.45, D 3.10 and E1 1.75 max for a conservative body. Note 3 says E1 and D exclude mould flash. The page 2 ordering table lists SC189xSKTRT as SOT23-5, so SC189ASKTRT is this package."
@@ -496,7 +498,7 @@
       "body_width_mm": 3,
       "height_nominal_mm": 0.95,
       "height_max_mm": 1.1,
-      "source_url": "Microchip DS20001749L 93AA46A/B/C, 93LC46A/B/C, 93C46A/B/C (local copy C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/AA46A-B-C-93LC46A-B-C-93C46A-B-C-1-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet-DS20001749.pdf)",
+      "source_url": "Microchip DS20001749L 93AA46A/B/C, 93LC46A/B/C, 93C46A/B/C (local copy Datasheet/AA46A-B-C-93LC46A-B-C-93C46A-B-C-1-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet-DS20001749.pdf)",
       "source_quote_or_table": "8-Lead Plastic Micro Small Outline Package (MS) - 3x3 mm Body [MSOP], Microchip drawing C04-111-MS Rev D sheet 2 (DS20001749L page 17): Overall Height A max 1.10, A1 0.00-0.15, A2 0.75/0.85/0.95, D 3.00 BSC, E1 3.00 BSC, E 4.90 BSC",
       "confidence": "high",
       "note": "Confirmed against the rendered page 17. The table gives no nominal for A, so the 0.95 nominal is an estimate. Use 1.10 max. D and E1 exclude mould flash of up to 0.15 per side, so the body can be up to 3.30 x 3.30. The lead span E is 4.90. The page 38 product identification table says T = tape and reel and MS = 8-lead MSOP, so 93LC46BT-I/MS is the reeled 93LC46B on this drawing. Every MS-package 93AA46/93LC46/93C46 part is 1.10 max."
@@ -592,10 +594,41 @@
       "body_width_mm": 14.0,
       "height_nominal_mm": 1.85,
       "height_max_mm": 1.85,
-      "source_url": "C:/Users/tambe/Documents/Electronics/Zulu_A7/Datasheet/3M_2900_sd_card_socket_ts2197.pdf",
+      "source_url": "Datasheet/3M_2900_sd_card_socket_ts2197.pdf",
       "source_quote_or_table": "3M TS-2197-02 sheet 1: '1.85 mm low profile height', 'Small size of 14.0 mm x 14.2 mm footprint'; sheet 2 side view '1.85', top view '14.00' (across the slot) and '14.20' (along insertion), tolerance .00 = +-0.15.",
       "confidence": "high",
       "note": "Rev 4 (2026-11-24). A locked card stands 1.60 mm out of the mouth, a fully ejected one 5.40 mm (sheet 2)."
+    },
+    {
+      "pattern": "JST-SM04B-SRSS-TB",
+      "mpn": "SM04B-SRSS-TB(LF)(SN)",
+      "body_length_mm": 6,
+      "body_width_mm": 4.25,
+      "body_length_max_mm": 6,
+      "body_width_max_mm": 4.25,
+      "height_nominal_mm": 2.95,
+      "height_max_mm": 2.95,
+      "source": "JST SH connector catalog eSH.pdf, https://www.jst-mfg.com/product/pdf/eng/eSH.pdf (4 pages, read in full with the Read tool). Page 3 'Header' gives the side-entry drawing and the A/B table; page 1 'PC board layout and Assembly layout - Side entry type' gives the land pattern and assembly view. The local Datasheet folder has no SH document; it only has the JST PH B2B datasheet. (local copy md5 74762b75)",
+      "source_quote_or_table": "Page 3, Header table (No. of circuits | Top entry | Side entry | A | B | Q'ty top/side): '4 | BM04B-SRSS-TB | SM04B-SRSS-TB | 3.0 | 6.0 | 1,500 | 3,000'. Page 3, side entry type side view: height '2.9' with '0.05' below it (the housing underside sits 0.05 above the lead/tab bottom), depth '4.25', then '0.7' (contact tails past the housing rear). No tolerances are printed on the header drawing. Page 1, side entry layout: 'A\u00b10.1', '0.6\u00b10.05', '1.0\u00b10.05', '0.7\u00b10.1', '1.2\u00b10.1', '1.8\u00b10.1', '4.0\u00b10.1', '5.55\u00b10.1', '(0.4)', '(0.2)', 'Connector outline'. Page 1 assembly view: '(6.25)' and '(2.95)'. Page 1 Note 4: 'The above dimensions are reference values. Please contact JST for details.' Page 1 Note 3: 'Tolerance for the PCB pattern pitch shall be \u00b1 0.05, and shall not accumulate more than \u00b1 0.1.'",
+      "notes": "body_length = B = 6.0 mm along the pin row (the long side). body_width = 4.25 mm, the housing depth from the mating face to the back; the contact tails add 0.7 behind that, so the overall depth is 4.95 (Arrow lists 6 x 2.9 x 4.95). Height: the housing is 2.9 thick and sits 0.05 up, so the top is 2.95 above the board. That matches JST's '(2.95)' assembly dimension and Farnell's 2.95 mm mounting height. JST prints no tolerance on the housing dimensions and calls the page-1 figures reference values, so each max is set equal to nominal; nothing was added. The only toleranced numbers are the land pattern: +-0.1 for A, 0.7, 1.2, 1.8, 4.0 and 5.55, and +-0.05 for pad width and pitch. If the body gate needs margin, the +-0.1 land tolerance is the only figure JST gives.\n\nFITTING TABS: the tab lands are 1.2 +-0.1 wide along B and 1.8 +-0.1 deep. Each inner edge is 0.7 +-0.1 beyond the end-pin centreline, so the tab centres are at +-2.8 and the outer edges at +-3.4. That puts each land 0.4 outside the 6.0 housing, which is JST's '(0.4)'. The tabs sit at the front (mating-face) end and the signal pads at the rear. Pads and tabs together span 5.55 +-0.1 front to back; the signal pads run from 4.0 to 5.55, i.e. 1.55 long.\n\nThe '(0.2)' is the tab land's front edge 0.2 beyond the housing front face. The drawing is too small to read this direction for certain. It is the reading consistent with KiCad's footprint for this part (C:/Program Files/KiCad/10.0/share/kicad/footprints/Connector_JST.pretty/JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.kicad_mod): body y -1.675..2.575 (4.25 deep, x +-3.0), MP lands ending at 2.775 (0.2 past), signal pads ending 1.1 behind the body, which is 0.7 of tail plus a 0.4 toe. It also matches the repo footprint. KiCad's STEP model measures x +-3.0, z 0..2.96 and a total depth of 4.95, so the metal tabs are drawn inside the 6.0 width.\n\nIN THIS BOARD'S FOOTPRINT COORDINATES (Asar_feather/Rev_1/tools/footprints.py sm04b(): mouth at -Y, pads at +Y, tab lands at y -2.38..-0.58, signal pads at y 1.62..3.17), the housing is x -3.0..+3.0, y -2.18 (front face; the existing silk line is already at -2.18) to +2.07 (rear), z 0.05..2.95. The tails run on to y 2.77. The housing centre is therefore (0, -0.055), not exactly the origin.\n\nMATED STATE: JST gives '(6.25)' mated depth, reference only. The SHR-04V-S plug is 2.8 thick, so it does not raise the 2.95 height, and it is 5 long and 5.0 wide (7.0 with protrusions; page 2 table).",
+      "confidence": "high",
+      "cross_check": "I checked this against JST's own document and every number in the submitted data matches.\n\nSource: the local Datasheet folder (Datasheet) has no SH document; it only has the JST PH B2B datasheet. I downloaded https://www.jst-mfg.com/product/pdf/eng/eSH.pdf again. It is the same file as the scratchpad copy (md5 74762b75cbe2896638a6be6d6dc8cd20 for both, 84427 bytes, 4 pages). I read all 4 pages. Then I rendered the side-entry drawings at 500-1600 dpi and pulled the vector geometry out with PyMuPDF. My working files are in (scratch copy) (p1_side.png, p3_side.png, p3_standoff.png).\n\nConfirmed:\n- Page 3 Header table, 4-circuit row: 'BM04B-SRSS-TB | SM04B-SRSS-TB | 3.0 | 6.0 | 1,500 | 3,000'. So A = 3.0 and B = 6.0 = body_length.\n- Page 3 side-entry side view: 4.25 (housing depth), 0.7 (tails), 2.9 and 0.05. In the 1600 dpi zoom, the 2.9 dimension ends on an extension line drawn from the housing underside. The 0.05 dimension ends on a lower line drawn from the bottom of the tail lead. So the housing is 2.9 thick and sits 0.05 above the board, which puts its top at 2.95. That agrees with page 1's assembly figure '(2.95)', which runs from the board surface to the top of the header. height_max = height_nominal = 2.95 is correct.\n- Page 1 side-entry land pattern: A\u00b10.1, 0.6\u00b10.05, 1.0\u00b10.05, 0.7\u00b10.1, 1.2\u00b10.1, 1.8\u00b10.1, 4.0\u00b10.1, 5.55\u00b10.1, (0.4), (0.2), (6.25), (2.95). Note 3 (pitch \u00b10.05, not accumulating beyond \u00b10.1) and Note 4 (dimensions are reference values) are worded as quoted. JST prints no tolerance on the housing dimensions, so setting each max equal to its nominal is right.\n- The (0.2) direction is settled by the vector geometry on page 1. The drawn example is 7 circuits at about 58 px/mm. The dash-dot 'Connector outline' rectangle spans x 164..691 and y 730..980 px, which is 9.0 x 4.3 mm (B = 9.0 for 7 circuits). The tab lands span y 886..994. Their front edge (994) is 14 px, about 0.2 mm, beyond the outline (980), so the tab land does stick out past the housing front face. The tab's outer edge (713) is 22 px, about 0.4 mm, outside the outline (691). The signal pads (y 664..759) cross the outline's rear edge (730): their inner edge is about 0.45-0.5 inside it and their outer end about 1.1 beyond it.\n- This board's footprint, Asar_feather/Rev_1/tools/footprints.py sm04b(): signal pads at y 2.395 with length 1.55, so 1.62..3.17; MP pads at y -1.48 with length 1.8, so -2.38..-0.58, at x \u00b12.8 with width 1.2. Overall span 5.55 and the 4.0 dimension both check. That gives a housing of x \u00b13.0, y -2.18 (front, which is the existing silk line) to +2.07 (rear), with the tails ending at 2.77, the pads' inner edges 0.45 inside the rear face, and the pads ending 1.1 beyond it. The housing centre is (0, -0.055), z 0.05..2.95, all as stated.\n- KiCad's JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.kicad_mod says the same. Its Fab body is y -1.675..2.575 at x \u00b13, its MP pads end at 2.775 (0.2 past the body front), and its signal pads end at -2.775 (1.1 behind the body rear).\n- Page 2 SHR-04V-S plug: drawn 2.8 thick and 5 long, B 5.0 without protrusions and 7.0 with them, A 3.0. In the page-1 assembly view the mated plug top is level with the top of the header, so the plug does not add height.\n\nNot checked: the KiCad STEP measurements and the Arrow and Farnell figures. They are not manufacturer sources, and nothing in the submission depends on them.",
+      "origin": "Fab B Rev 5 (2026-12-15; moved to the north-east corner 2026-12-16): entry of Zulu_A7_no_pmod/Rev_3/tools/body_heights.json, unchanged apart from a local file path; X5 at (65.80, 21.60) rot 90, mouth east"
+    },
+    {
+      "pattern": "MOLEX-503398-1892",
+      "mpn": "Molex 503398-1892",
+      "body_length_mm": 14.05,
+      "body_width_mm": 13.1,
+      "body_length_max_mm": 14.35,
+      "body_width_max_mm": 13.5,
+      "height_nominal_mm": 1.28,
+      "height_max_mm": 1.4,
+      "source": "Molex drawing SD-503398-003, sheet 1 (housing) and sheet 2 (recommended pattern)",
+      "source_quote_or_table": "Housing 13.1 (+0.4/-0.2) wide, 14.05 (+-0.3) deep, 1.28 (+0.12/-0.1) high above the board; standoff 0.",
+      "confidence": "medium",
+      "note": "Fab B Rev 6 X3 (2026-12-16), part and reading from Asar Rev 3. Height 1.28 + 0.12 = 1.40 maximum. 14.05 runs along the insertion axis. The second source GCT MEM2080-00-128-00-A shares the pads, its height must be checked against GCT's drawing before it is approved.",
+      "origin": "Asar_feather/Rev_3/tools/body_heights.json (2026-12-16)"
     }
   ]
 }

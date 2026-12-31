@@ -36,8 +36,8 @@ Var
 Begin
     Brd := PCBServer.GetCurrentPCBBoard;
     If Brd = Nil Then Begin ShowMessage('Refusing: no PCB is focused.'); Exit; End;
-    If Pos('\Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Brd.FileName) = 0 Then
-    Begin ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.'); Exit; End;
+    If Pos('\Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Brd.FileName) = 0 Then
+    Begin ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.'); Exit; End;
     n := 0;
     It := Brd.BoardIterator_Create;
     It.AddFilter_ObjectSet(MkSet(eTextObject));

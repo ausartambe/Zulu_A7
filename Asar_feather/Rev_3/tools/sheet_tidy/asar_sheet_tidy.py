@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.normpath(os.path.join(ROOT, '..', '..', 'Zulu_A7_Fab_B', 'Rev_6', 'tools', 'route', 'sheet_tidy')))
+sys.path.insert(0, os.path.normpath(os.path.join(ROOT, '..', '..', 'Zulu_A7_Fab_B', 'Rev_1_5', 'tools', 'route', 'sheet_tidy')))
 import sheet_tidy  # noqa: E402
 
 sheet_tidy.PROJECT = os.path.join(ROOT, 'Asar_feather.PrjPcb')

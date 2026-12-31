@@ -62,9 +62,9 @@ Var
     Cm : IPCB_Component;
 Begin
     Doc := GetWorkspace.DM_FocusedDocument;
-    If (Doc = Nil) Or (Pos('\Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then
+    If (Doc = Nil) Or (Pos('\Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Doc.DM_FullPath) = 0) Then
     Begin
-        ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.');
+        ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.');
         Exit;
     End;
     Brd := PCBServer.GetCurrentPCBBoard;

@@ -68,6 +68,11 @@ corrected too); CAT16 / EXB-V8V are concave; supply-table quantities summed per 
 worst-case rails in 5.1/5.2 computed from the LTC3556 dividers (with the VCC3V3 top corner over VCCO max stated in
 5.3); signal-to-rail resistors taken over 0 V..VCC3V3; the LD0 blue/green VF of the 19-337/R6GHBHC-A01/2T; the BTN
 check computed; the header says exactly what is read, computed and typed; load_packages() is no longer called.
+
+FAB B REV 7 (2026-12-26): X3 is the Molex 503398-1892 and X5 the JST SM04B-SRSS-TB in the land-pattern, supply, second-source and 5.3
+tables, and C165 is GRM0335C1H331JE01D. C169, R137 and R138 need no row of their own: section 1 and the derating read them from the
+sheets. The Protel netlist was exported on 2026-12-27; main() stops only if it is missing (Design > Netlist For Project > Protel).
+docs/component_validation.md was brought up to date by hand on 2026-12-26.
 """
 import sys, re, json, os
 import xml.etree.ElementTree as ET
@@ -125,6 +130,8 @@ def load_components():
     return comps
 
 def load_netlist():
+    if not os.path.isfile(NET):
+        sys.exit('no Protel netlist %s: make it in Altium (Design > Netlist For Project > Protel) before the report' % os.path.basename(NET))
     txt = open(NET, encoding='utf-8', errors='replace').read()
     padnet = {}
     for block in re.findall(r'^\($(.*?)^\)$', txt, re.S | re.M):
@@ -191,6 +198,8 @@ GEOM = [
     ('SOT23-3', '2N7002LT1G SOT-23: 1 G, 2 S, 3 D (standard 2N7002 pinout, datasheet not on disk)', 'pads G(-0.95,-0.7) S(0.95,-0.7) D(0,0.7), 0.95 pitch OK', 'ok'),
     ('SOT23-5', 'SC189xSKTRT SOT23-5, datasheet p23 land: 0.95 pitch, pads 0.60 x 1.10, inner gap 1.40, outer span 3.60', 'drawn 2026-09-10 into Imported zulu_a7.PrjPcb/zulu_a7.PcbLib (tools/make_fp_source.py + fp_emit.py, land patterns in docs/footprint_lands.md). Semtech land p23: C (2.50) row centreline, G 1.40, P 0.95, X 0.60, Y 1.10, Z 3.60, all mutually consistent. NOTE pin 4 is DIRECTLY opposite pin 3, not diagonally -- 1/2/3 along one side, 5 opposite 1 and 4 opposite 3', 'ok'),
     ('DM3D-SF', 'DM3 catalog p9: 8 x 0.55 pads on 1.1 pitch, 4 cover pads, 2 switch pads, 2 keep-outs', 'drawn 2026-09-10 into Imported zulu_a7.PrjPcb/zulu_a7.PcbLib (tools/make_fp_source.py + fp_emit.py, land patterns in docs/footprint_lands.md). Taken from the DM3D-SF recommended pattern on catalog p9, not the DM3AT page: eight 0.70 x 1.75 contacts on 1.1 mm pitch, switch A and B, four shell pads G1-G4. The pad-width hint of 0.55 on file was the contact, not the land', 'ok'),
+    ('MOLEX-503398-1892', 'Molex drawing SD-503398-003 sheet 2: 8 contacts on 1.1 mm pitch, four shell pads G1-G4, detect switch pads A and B', 'all 14 pads compared with the drawing on 2026-12-16, not mirrored (docs/rev6_layout.md); on this board: contacts 0.70 x 1.10 on 1.10 pitch, G1 1.14 x 1.83, G2 0.86 x 2.80, G3 and G4 0.70 x 3.33, A 1.05 x 0.78, B 0.90 x 0.93', 'ok'),
+    ('JST-SM04B-SRSS-TB', 'JST eSH.pdf p1, side entry, 4 circuits: contact lands 0.6 wide on 1.0 mm pitch, tab lands 1.2 x 1.8 with the inner edge 0.7 beyond the centre of the outer contacts, 5.55 over all (reference values), 4.0 from the tab front to the contact lands', 'on this board: contacts 0.60 x 1.55 on 1.00 pitch, tabs 1.20 x 1.80 at +-2.80, 5.55 over all: equal to the JST pattern', 'ok'),
     ('ZULU-DIP37', 'Sullins PRPC drawing: 0.64 mm square pins on 2.54 mm, recommended hole 1.02 mm', 'redrawn 2026-09-10: 44 pads -> 40, the four bottom-row pads at x 36.83/34.29/31.75/29.21 deleted to open the LiPo landing and 34-44 renumbered 30-40, so both rows now read 9 + landing + 11. Verified in the PcbLib: 40 pads named 1-40, two rows of 20, every pad on the intended 2.54 grid, 1.524 mm pads on the Sullins 1.016 mm drill', 'ok'),
     ('VQFN16-3X3-RGT', 'bq24232 SLUS821J RGT package: 16-pin VQFN 3.0 x 3.0 mm, 0.5 mm pitch, 1.68 mm thermal pad', 'drawn 2026-09-10 into Imported zulu_a7.PrjPcb/zulu_a7.PcbLib (tools/make_fp_source.py + fp_emit.py, land patterns in docs/footprint_lands.md). TI land pattern p44 (RGT0016C): 16 lands 0.6 x 0.24 on 0.5 mm pitch at a 1.40 mm row centre, 1.68 mm thermal land as pad 17. Two Altium-side settings still to make: pad 17 paste shrunk to 1.55 (TI ask ~85 % coverage) and 0.07 mm mask expansion on 1-16 so the 0.24 mm lands are not mask-defined', 'ok'),
     ('JST-B2B-PH-SM4-TB', 'JST PH SM4 top-entry SMT: two contact pads on 2.0 mm pitch plus two 1.6 x 3.0 mm fixing pads (catalog page 1)', 'drawn 2026-09-10 into Imported zulu_a7.PrjPcb/zulu_a7.PcbLib (tools/make_fp_source.py + fp_emit.py, land patterns in docs/footprint_lands.md). JST SM4 top-entry land, p1: contacts 1.0 x 5.5 on the 2.0 mm pitch, fixing pads MP1/MP2 1.6 x 3.0 at +-3.4. The lands run 2.5 mm past the body on the lead side -- keep that strip clear', 'ok'),
@@ -226,9 +235,9 @@ GEOM_UNCHECKED = {
 # the U8 bq resistors, 2N7002LT1G, ...) are kept here as history and never printed.
 SUPPLY = {
     'XC7A35T-1CPG236C': ('Active', '72', '$57.06', 'XC7A35T-1CPG236I / -2CPG236C / XC7A50T-1CPG236I also listed'),
-    # 2026-10-23 substitutes (PCBWay quotation, approved by the user); not a Digi-Key lookup
-    'XC7A35T-2CPG236I': ('Active', 'LCSC 56 (C1552335, 2026-09 audit)', '$129.03 (PCBWay quote 2026-10-21)', 'U1 since 2026-10-23: -2 speed, industrial grade of the same die and pinout; authorized channel only'),
-    '19-337/R6GHBHC-A01/2T': ('Active', 'LCSC C264519, not checked', '$0.48 (PCBWay quote 2026-10-21)', 'LD0 since 2026-10-23: the water-clear EAST1616RGBA4, same pads; datasheet Rev.4 numbers the pins differently, follow the cathode mark'),
+    # 2026-10-23 substitutes, approved; not a Digi-Key lookup
+    'XC7A35T-2CPG236I': ('Active', 'LCSC 56 (C1552335, 2026-09 audit)', '-', 'U1 since 2026-10-23: -2 speed, industrial grade of the same die and pinout; authorized channel only'),
+    '19-337/R6GHBHC-A01/2T': ('Active', 'LCSC C264519, not checked', '-', 'LD0 since 2026-10-23: the water-clear EAST1616RGBA4, same pads; datasheet Rev.4 numbers the pins differently, follow the cathode mark'),
     'FT2232HQ-REEL': ('Active', '0, 4,000 due 2027-04-19', '$5.30', 'U2 on this board since the 2026-11-20 sync from the no-PMOD board, together with the side-entry X4 (QFN-64, the same device as the Cmod; the no-PMOD board took it on 2026-11-19 so its side-entry X4 fits without a PCB notch); the figures are the Digi-Key snapshot of 2026-09-09, and on 2026-11-16 no FTDI-authorized distributor (Digi-Key, Mouser) had stock before about Mar-Apr 2027; buy only from an FTDI-authorized distributor, never a broker (FTDI clones exist), and re-check lead time before ordering'),
     'FT2232HL-REEL': ('Active', '0, 1,000 due 2027-02-19', '$5.30', 'Not on this BOM since the 2026-11-20 sync (U2 is the FT2232HQ-REEL); LQFP-64 of the same die, 50-week lead (Digi-Key 2026-09-09); LCSC C27882 4,767 at $11.45, not an FTDI-authorized channel; FT2232HL-TRAY 0, 160 due 2027-01-18, LCSC 21'),    'AS4C32M16SB-6TIN': ('Active', '0', '$31.12', 'replaced by the -7TCN on 2026-09-08; 108 expected 06-Oct-2026 at Digi-Key, 16-week factory lead'),
     'AS4C32M16SB-7TCN': ('Active', '1,478', '$23.85', 'commercial 0..70 C grade of the same B die (Digi-Key 2026-09-08); -7TCNTR 455 cut tape at $23.05; industrial -7TIN 47 tray / -7TINTR 160 cut tape; -6TIN 0 until Oct 2026; LCSC lists only the -7TIN (15 at $63.93)'),
@@ -237,6 +246,10 @@ SUPPLY = {
     '93LC46BT-I/SN': ('Active', '5,497', '$0.32', '8-SOIC 3.90 mm: confirms the narrow body'),
     '105017-0001': ('Active', '53,846', '$1.00', ''),
     'DM3D-SF': ('Active', 'in stock', '$2.32', ''),
+    # Rev 7: looked up on 2026-12-26; prices were not noted
+    '503398-1892': ('Active', '97,267', '-', 'X3 since 2026-12-16, push-push microSD (Digi-Key 2026-12-26)'),
+    'SM04B-SRSS-TB(LF)(SN)': ('Active', '223,009', '-', 'X5, STEMMA QT connector, JST SH 1.0 mm side entry (Digi-Key 2026-12-26)'),
+    'GRM0335C1H331JE01D': ('Active', '123,648', '-', 'C165, 330 pF C0G 50 V 0201 (Digi-Key 2026-12-26); LCSC C3899460 11,500. The number ...1H331JA01D of the earlier revisions is neither in Digi-Key\'s nor in Murata\'s catalogue'),
     'BQ24232RGTR': ('Active', '541', '$1.93', 'TI single-cell Li-ion charger + power path, 16-VQFN 3x3, 9-week lead; $1.15 at 100, 3,000-reel $0.97; the 250-piece reel BQ24232RGTT has 1,764 at $1.53; LCSC C528622 766 at $1.18 (Digi-Key and LCSC 2026-09-09); added as U8 in place of D1 on 2026-09-09'),
     'B2B-PH-SM4-TB(LF)(SN)': ('Active', '57,541', '$0.47', 'JST PH 2.0 mm 2-pin top-entry SMT header, 16-week lead, $0.339 at 100, 2,000-reel $0.288; LCSC C160352 49,145 at $0.22 (MOQ 5), TBT variant with auxiliary solder pins C265003 4,654 (Digi-Key and LCSC 2026-09-09); battery input X4, added 2026-09-09'),
     'RC0402FR-073K57L': ('Active', 'not checked', '$0.10', 'Yageo RC0402 E96 value, ISET on U8; verify stock at order time'),
@@ -300,7 +313,9 @@ SECOND_SOURCE = [
     (('U10',), '93LC46BT-I/MS', 'U10 93LC46BT-I/MS (2026-11-20)', "Microchip 93LC46B-I/MS (the same part not on tape and reel) and 93AA46BT-I/MS (the 1.8-5.5 V, 64x16 grade), both in DS20001749; other vendors' 93C46 parts must be ordered in MSOP-8 (the onsemi CAT93C46VI-GT3, ST M93C46-WMN6TP and Atmel AT93C46EN-SH-T of the 2026-09 audit were picked for the SOIC-8 -I/SN, and their MSOP-8 order codes are not verified here)", "DS20001749 Table 3-1 gives the MSOP the same pins 1-8 as the SOIC; the 93C46B is a 4.5-5.5 V part and does not run on 3.3 V. MSOP-8 because the SOIC body collided with X2's header housing (docs/sync_schematics.md)"),
     (('Q1',), 'ECS-3225SMV-120-FP-TR', 'Q1 ECS-3225SMV-120-FP-TR (2026-11-20)', 'the 2026-09 list, written for the ASEM1-12.000MHZ-LC-T that Q1 replaced on 2026-09-08: SiTime SiT8008BI-xx-33E-12.000000, ECS ECS-2520MV-120-CN-TR, Abracon ASDMB-12.000MHZ; finding 5 adds the 3.2 x 2.5 mm Abracon ASEMB-12.000MHZ-LY-T, ECS-3225SMVQ-120-DS-TR and SiTime SIT1602BI-22-33E-12.000000', '1 ST 2 GND 3 OUT 4 VDD on the 32X25 land; pick a +-25/30 ppm grade and check each package against that land'),
     (('X1',), '105017-0001', 'X1 105017-0001', 'Amphenol 10118194-0001LF, Hirose ZX62D-B-5P8', 'micro-B receptacles with near-identical 0.65 mm pad rows; shell pads differ, check at layout'),
-    (('X3',), 'DM3D-SF', 'X3 DM3D-SF', 'none footprint-compatible', 'Molex 104031-0811 and GCT MEM2075 need their own patterns'),
+    (('X3',), '503398-1892', 'X3 503398-1892 (2026-12-16)', 'GCT MEM2080-00-128-00-A: same pads, not approved (5,000 cycles against 10,000)', 'push-push; the 3M 2908-05WB-MG of Rev 2 to Rev 5 and the Hirose DM3D-SF need their own patterns'),
+    (('X5',), 'SM04B-SRSS-TB(LF)(SN)', 'X5 SM04B-SRSS-TB(LF)(SN) (2026-12-15)', 'none looked for', 'JST SH 1.0 mm, 4 circuits, side entry with fixing tabs; plug SHR-04V-S (STEMMA QT / Qwiic cables). The top-entry BM04B-SRSS-TB needs its own pattern'),
+    (('C165',), 'GRM0335C1H331JE01D', 'C165 GRM0335C1H331JE01D (2026-12-26)', 'GRM0335C1E331JA01D (the same value, C0G, 5 %, 0201, 25 V)', '330 pF in the compensation of the VCC3V3 converter: only C0G'),
     # Rev 2 (2026-11-11): four 1x10 strips (docs/rev2_layout.md) instead of 2x PRPC009 + 2x PRPC011.
     (('X2',), '4x PRPC010SAAN-RC', 'X2 Sullins 4x PRPC010SAAN-RC (2026-11-20)', 'any 2.54 mm 1x40 breakaway strip cut into 1x10 pieces (LCSC Boomele C2337, 81,690 in the 2026-09 audit); Wurth 6130xx11121 series', '0.64 mm square pins in 1.016 mm holes; four 1x10 strips per board since Rev 2 (2026-11-11, docs/rev2_layout.md), one each side of the USB landing and one each side of the LiPo landing directly opposite it'),
     # X4 is the side-entry S2B since 2026-11-20 (docs/sync_schematics.md); the top-entry B2B is the alternate, on another land.
@@ -605,6 +620,7 @@ def main():
         (('L8',), 'DFE252012F-3R3M=P2', 'L8 DFE252012F-3R3M, LTC3556 PowerPath (2026-11-20)', 'Isat 2.5 A, Itemp 1.8 A, DCR 0.135 ohm max (the lower of two distributor listings, docs/ltc3556.md)', 'about 0.71 A peak at the USB input limit; the PowerPath switch limit is 2 A typical, with no maximum given (docs/ltc3556.md)', 'OK, Isat above the 2 A typical switch limit'),
         (('U8',), 'LTC3556EUFD#PBF', 'U8 LTC3556EUFD#PBF (2026-11-20)', 'VBUS 4.35-5.5 V (7 V transient abs max); VOUT 3.4 V min, BAT + 0.3 V, 4.7 V max; Buck1 400 mA; buck-boost about 1 A (switch-A limit 2 A min); 110 C die thermal regulation; thetaJA 37 C/W (docs/ltc3556.md)', f'USB 5.25 V max; input limit {USB_LIM} (R103 576 ohm, the 7 mA IVBUSQ included); charge 248 mA (R102 4.12k); VCC3V3 about 340 mA typical, 650 mA worst case; VCC1V8 49-77 mA; Buck1 unloaded (VCC1V0 is on U7); IC loss 0.6 W maximum = 22 C rise, estimated while Buck1 still carried VCC1V0 (docs/ltc3556.md)', 'OK; measure VBUS hot-plug ringing against the 7 V transient abs max at bring-up (docs/ltc3556.md)'),
         (('X4',), 'S2B-PH-SM4-TB(LF)(SN)', 'X4 JST PH S2B-PH-SM4-TB (2026-11-20)', '2 A per contact (AWG #24), 100 V (JST PH datasheet)', 'charge 248 mA (R102); battery discharge about 1.0 A at a 3.0 V cell, about 1.2 A for a heavy FPGA design on battery (docs/ltc3556.md)', 'OK, 60 % of the contact rating at 1.2 A'),
+        (('X5',), 'SM04B-SRSS-TB(LF)(SN)', 'X5 JST SH SM04B-SRSS-TB (2026-12-15)', '1 A per contact, 50 V, -25..85 C (JST SH catalogue)', 'VCC3V3 on pin 2, about 100 mA in all for X5, J1 and X2-18 on USB power (estimate in X5\'s schematic note); I2C at 3.3 V', 'OK, 10 % of the contact rating; no fuse, 3.3 V modules only'),
         (('Q2',), '2N7002LT1G', 'Q2 2N7002', '60 V, 115 mA (onsemi), VGS +-20 V', '3.3 V, 1.8 mA LED current, 3.3 V gate', 'OK'),
         (('U1',), 'XC7A35T-2CPG236I', 'U1 XC7A35T-2CPG236I (2026-11-20)', 'VCCINT 0.95-1.05, VCCAUX 1.71-1.89, VCCO 3.135-3.465 V, Tj -40-100 C (DS181 Table 2)',
          f'VCC1V0 from U7 SC189A, +-2.5 % plus +-1 % load: 0.965-1.035 V; VCC1V8 from the LTC3556 Buck2: {v18[3]:.3f}-{v18[4]:.3f} V; VCC3V3 from the LTC3556 buck-boost: {v33[0]:.2f} V nominal (R115 324k, R116 102k), {v33[1]:.3f}-{v33[2]:.3f} V over the 0.78-0.82 V feedback band with 1 % resistors, {v33[3]:.3f}-{v33[4]:.3f} V adding a +-50 nA FB bias current (docs/ltc3556.md); Tj rise 10-15 C',

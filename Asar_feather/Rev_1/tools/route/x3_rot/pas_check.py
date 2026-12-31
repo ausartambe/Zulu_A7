@@ -29,7 +29,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.normpath(os.path.join(HERE, '..', '..'))
-FABB = os.path.normpath(os.path.join(TOOLS, '..', '..', '..', 'Zulu_A7_Fab_B', 'Rev_2', 'tools'))
+FABB = os.path.normpath(os.path.join(TOOLS, '..', '..', '..', 'Zulu_A7_Fab_B', 'Rev_1_1', 'tools'))
 GEN = {'AsarX3Place_R1.pas': 'X3PlaceR1', 'FeatherCopper_X3Rot_R1.pas': 'PlaceX3Rot_R1',
        'AsarX3Keepout_R1.pas': 'X3KeepoutR1'}
 CORPUS = [os.path.join(TOOLS, f + '.pas') for f in (

@@ -9,7 +9,8 @@ tools/route/sync_altium/sync_data.json (the no-PMOD board at 427960e) and tools/
 
   place   U2 X4 U10 R119-R134 U4 R34 C87 C88 C94 C99 C106 R1: footprint, side, rotation, origin (0.001 mm), every pad
           position (0.001 mm) and net; NAMEON / COMMENTON and the designator position (0.005 mm) of those parts and U1;
-          U3's 16 DQ pads on SDRAM-D0..D15; the outline still 69.85 x 25.40 mm. SOURCELIBREFERENCE /
+          U3's 16 DQ pads on SDRAM-D0..D15; the outline OUTLINE_W x OUTLINE_H below (68.58 x 25.40 mm on Fab B Rev 4;
+          the sync was applied on the 69.85 mm Rev 2 board, sync_altium_emit.BOARD_W). SOURCELIBREFERENCE /
           FOOTPRINTDESCRIPTION that differ from the no-PMOD board are WARN (the ECO's design-item changes set them).
   rules   ComponentClearance_X2 / _R131R132 and SolderMaskExpansion_U2 with the no-PMOD scope, gap, vertical gap,
           expansion, collision mode and PRIORITY; the no-PMOD priorities of ComponentClearance and the other
@@ -31,6 +32,9 @@ import sync_altium_read as R  # noqa: E402
 import sync_altium_emit as E  # noqa: E402
 
 BODIES = os.path.join(HERE, 'route', 'sync_altium', 'bodies.json')
+# the outline of THIS folder's board: Fab B Rev 4 after the 2026-12-11 J1 step (Rev 2, where the sync was applied:
+# 69.85 x 25.40, kept in sync_altium_emit.BOARD_W for the historical emitter)
+OUTLINE_W, OUTLINE_H = 68.58, 25.40
 
 
 def body_boxes(path, comps):
@@ -102,8 +106,8 @@ def check_place(B, D, fail, warn):
             fail('U3-%s net %r, expected %s' % (pad, None if p is None else p['net'], net))
     box = (min(v[0] for v in B['outline']), min(v[1] for v in B['outline']), max(v[0] for v in B['outline']),
            max(v[1] for v in B['outline']))
-    if any(abs(a - b) > 0.0005 for a, b in zip(box, (0, 0, E.BOARD_W, E.BOARD_H))):
-        fail('board outline %s is not 0,0 - %g,%g' % (box, E.BOARD_W, E.BOARD_H))
+    if any(abs(a - b) > 0.0005 for a, b in zip(box, (0, 0, OUTLINE_W, OUTLINE_H))):
+        fail('board outline %s is not 0,0 - %g,%g' % (box, OUTLINE_W, OUTLINE_H))
 
 
 def check_rules(B, D, fail, warn):

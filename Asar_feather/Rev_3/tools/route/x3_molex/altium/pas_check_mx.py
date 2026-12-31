@@ -39,8 +39,8 @@ CORPUS = [os.path.join(R2, f) for f in PC.CORPUS + [
     'AsarMountPlace.pas', 'FeatherCopper_MountFix.pas', 'AsarMountSilk.pas', 'AsarSeriesRBodies.pas', 'AsarX3Place_R3.pas',
     'FeatherCopper_X3Rot_R3.pas', 'AsarX3Keepout_R3.pas', 'AsarTapeoutFix.pas', 'AsarBodies3D.pas', 'AsarPin1Dots.pas',
     'AsarLibU2Pin1.pas', 'AsarX4Morph.pas']] + [
-    os.path.join(ROOT, 'Zulu_A7_Fab_B', 'Rev_2', 'tools', f) for f in ('FabB_X3Place.pas', 'FabB_X3Body.pas', 'FabB_X3Keepout2.pas')] + [
-    os.path.join(ROOT, 'Zulu_A7_Fab_B', 'Rev_5', 'tools', 'FabB5_Title.pas'),
+    os.path.join(ROOT, 'Zulu_A7_Fab_B', 'Rev_1_1', 'tools', f) for f in ('FabB_X3Place.pas', 'FabB_X3Body.pas', 'FabB_X3Keepout2.pas')] + [
+    os.path.join(ROOT, 'Zulu_A7_Fab_B', 'Rev_1_4', 'tools', 'FabB5_Title.pas'),
     os.path.join(ROOT, 'Zulu_A7_no_pmod', 'Rev_4', 'tools', 'NoPmodX3_3M.pas')]
 KW = PC.KEYWORDS | {'nil', 'result'}
 BLT = {'real', 'char', 'variant', 'cardinal'}

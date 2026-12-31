@@ -1,73 +1,62 @@
 # -*- coding: utf-8 -*-
-"""Measure the fabrication facts of the Zulu A7 Fab B Rev 2 board straight from the
-saved PcbDoc and the exported NC drill files, for the PCBWay fab notes.  Read-only.
+"""fab_facts.py: measure the fabrication facts of the Fab B Rev 7 board from the saved PcbDoc and the exported plots.
 
-    python tools/fab_facts.py            # prints a report, writes tools/fab_facts.json
-    python tools/fab_facts.py --pcb OTHER.PcbDoc --outputs "OTHER/Project Outputs for zulu_a7_fab_b"
-                                         # cross-check another board; prints only, writes nothing
+    python -B tools/fab_facts.py       # the released board and its export: prints a summary, writes tools/fab_facts.json
+    python -B tools/fab_facts.py --pcb OTHER.PcbDoc --outputs "OTHER/Project Outputs for zulu_a7_fab_b"
+                                       # another pair of files: prints the whole report, writes nothing
 
-FAB B REV 2 SYNC (2026-11-20): this is the no-PMOD Rev 2 version of this module
-(Zulu_A7_no_pmod/Rev_2/tools/fab_facts.py at 427960e) brought back to Fab B, with only
-the board names changed (PCB, OUTPUTS, BASE, this docstring). Every measurement the no-PMOD
-copy added runs here too; the 2026-11-11 Fab B Rev 2 report is kept, byte for byte, as
-tools/fab_facts_rev2_2026-11-11.json (tools/fab_notes.py compares against it). The no-PMOD
-history of the module follows.
+READ-ONLY on the board and the export. tools/fab_facts.json is written only for the pinned board (release_constants.check_board)
+with its own output folder, and only after release_constants.check_facts() has accepted the report. The schema is frozen; it
+stands in the docstring of release_constants.py. Keys added to it here:
+    outline                    the box of the GM plot (x0, y0, x1, y1)
+    gap_between_nets           {gap, where, by_layer}: all copper of the PcbDoc, pours and teardrops included
+    hole_wall_to_plane         {laser, through_via, pin: {gap, where}}: smallest distance from a hole wall to a plane of another net
+    plane_webs                 {layer: {min, where, under_limit, cut_off}}: copper webs between the clearances on the G1 and G4 plots.
+                               under_limit counts the webs that may be removed (PLANE_WEB_MAY_OPEN), cut_off lists the plane's own
+                               vias and pins that would lose the plane with all of them gone: it must stay empty
+    mask_bridges               {side: {min, at_min, where, touching}}: mask left between the openings of two pads; touching lists the
+                               pairs whose openings meet, min is the smallest bridge apart from them
+    mask_expansion             {side: {"REF or *": mm}}: opening minus pad, per side of the pad
+    stacked.depth_sites        {number of drills in one column: sites}
+    buried_aspect, laser_aspect   depth over drill, from the pinned stack
 
-NO-PMOD REV 2 (2026-11-13): copied from Zulu_A7_Fab_B/Rev_2 (whose report is kept,
-byte for byte, as tools/fab_facts_fabb_rev2.json).  No measurement changed; the
-module had no Fab B board size or count hard-coded.  Added keys only, so the Fab B
-file still diffs against this one:
-  source                     MD5 / SHA-256 / size of the PcbDoc measured, so a
-                             packager can refuse a report taken from another board
-  board_outline              the Board6 outline vertices (mm) and their bounding box,
-                             compared with the exported GM profile's bounding box
-  through_vias_in_smd_pads   every Top-Bottom via whose land overlaps an SMD pad
-                             (the 2026-11-11 Fab B release rule allows none)
+Gerber and drill readers: gerber() and excellon() are strict. A command, header or word they do not know raises ValueError, so a
+plot that this module would misread stops the release. tools/package_fabrication_release.py uses the same readers.
 
-Rev 2 (2026-11-11) added, so that every board-derived number in the fab notes comes
-from this report: via_stacks (microvias stacked on buried vias), via_in_pad_columns
-(spans present at each via-in-pad XY), x1_hole_pads (X1 hole/slot lands per layer),
-mask_rules, and mask_over_through_vias (solder-mask openings from the exported
-GTS/GBS flashes measured against every through-via land and hole).  The keys Rev 1
-wrote are unchanged, so tools/fab_facts_rev1.json diffs against this file directly.
-
-Record offsets (as tools/route_inputs.py in Zulu_Altium_VS_Code):
-  Pads6   body: layer@0 net@3 comp@7 x@13 y@17 sx@21 sy@25 hole@45 shape@49..51 rot(double)@52
+Record offsets in the PcbDoc (units 1/10000 mil = 2.54e-6 mm, origin at the lower left board corner, y up):
+  Pads6   body: layer@0 net@3 comp@7 x@13 y@17 sx@21 sy@25 hole@45 shape@49..51 rot(double)@52; last block: corner radius % @564..595
   Vias6   body: net@3 x@13 y@17 size@21 hole@25 start-layer@29 end-layer@30
   Tracks6 body: layer@0 net@3 polygon@5 comp@7 x1@13 y1@17 x2@21 y2@25 width@29
   Arcs6   body: layer@0 net@3 polygon@5 x@13 y@17 r@21 a0(double)@25 a1@33 width@41
-Units 1/10000 mil (2.54e-6 mm), board origin, y up.
 """
-import hashlib
 import json
 import math
 import os
 import re
 import struct
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, namedtuple
 
 import olefile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-PROJECT = os.path.join(ROOT, "Imported zulu_a7.PrjPcb")
-PCB = os.path.join(PROJECT, "zulu_a7_fab_b.PcbDoc")
-OUTPUTS = os.path.join(PROJECT, "Project Outputs for zulu_a7_fab_b")
-BASE = "zulu_a7_fab_b"
+sys.path.insert(0, HERE)
+import release_constants as rc  # noqa: E402
+
+ROOT, PROJECT, PCB, OUTPUTS, BASE = rc.ROOT, rc.PROJECT, rc.PCB, rc.OUTPUTS, rc.BASE
 U = 2.54e-6
 LAYER = {1: "Top", 4: "L2-GND", 2: "L3-SIG", 3: "L4-SIG", 5: "L5-VCC3V3", 32: "Bottom", 74: "Multi"}
-STACK = ["Top", "L2-GND", "L3-SIG", "L4-SIG", "L5-VCC3V3", "Bottom"]
+STACK = list(rc.LAYERS)
 COPPER_IDS = (1, 4, 2, 3, 5, 32)
-DRILL_FILE_SPAN = {
-    "TX3": ("L3-SIG", "L4-SIG"),
-    "TX6": ("Top", "L2-GND"),
-    "TX7": ("L2-GND", "L3-SIG"),
-    "TX9": ("L4-SIG", "L5-VCC3V3"),
-    "TX10": ("L5-VCC3V3", "Bottom"),
-}
+SPAN_SHORT = {(s[0], s[1]): k for k, s in rc.SPANS.items()}
+THRU, BURIED = ("Top", "Bottom"), ("L3-SIG", "L4-SIG")
+LASERS = [(s[0], s[1]) for s in rc.SPANS.values() if s[6] == "laser"]
+PLANES = {"L2-GND": ("G1", "GND"), "L5-VCC3V3": ("G4", "VCC3V3")}   # layer: plot, net of the plane
+AREA_LAYER = {"Top": "Top Layer", "Bottom": "Bottom Layer"}         # names regions.py gives the outer layers
+CENTRE_TOL = 0.005   # mm: a via this close to a pad centre is centred
 
 
+# ---- the PcbDoc ----------------------------------------------------------------------------------------------------------
 def i32(b, o):
     return struct.unpack("<i", b[o:o + 4])[0]
 
@@ -115,7 +104,9 @@ def read_board(path=PCB):
         l2 = struct.unpack("<I", d[i:i + 4])[0]
         b = d[i + 4:i + 4 + l2]
         i += 4 + l2
-        i += 4 + struct.unpack("<I", d[i:i + 4])[0]
+        l3 = struct.unpack("<I", d[i:i + 4])[0]
+        full = d[i + 4:i + 4 + l3]
+        i += 4 + l3
         if len(b) < 60:
             continue
         net = struct.unpack("<h", b[3:5])[0]
@@ -126,7 +117,8 @@ def read_board(path=PCB):
             x=i32(b, 13) * U, y=i32(b, 17) * U, sx=i32(b, 21) * U, sy=i32(b, 25) * U,
             size={"Top": (i32(b, 21) * U, i32(b, 25) * U, b[49]), "Mid": (i32(b, 29) * U, i32(b, 33) * U, b[50]),
                   "Bottom": (i32(b, 37) * U, i32(b, 41) * U, b[51])},
-            hole=i32(b, 45) * U, shape=b[49], rot=struct.unpack("<d", b[52:60])[0]))
+            hole=i32(b, 45) * U, shape=b[49], rot=struct.unpack("<d", b[52:60])[0],
+            corner=full[564] if len(full) >= 596 and full[532] == 9 else None))   # a rounded rectangle: radius in % of half the width
 
     vias = []
     for b in simple_records(f.openstream("Vias6/Data").read(), 3):
@@ -158,7 +150,35 @@ def read_board(path=PCB):
     return dict(pads=pads, vias=vias, tracks=tracks, arcs=arcs, rules=rules, board=board)
 
 
-# ---- geometry ---------------------------------------------------------------
+def read_areas(path=PCB):
+    """Copper regions of the PcbDoc (pours, teardrops), each with 'name' (its polygon's, None for a teardrop); layers as in STACK. The
+    file holds every region twice; ShapeBasedRegions6 is the one with the true arcs."""
+    sys.path.insert(0, os.path.join(HERE, "route", "expert"))
+    import regions
+    areas, polygons, _ = regions.load(path)
+    back = {v: k for k, v in AREA_LAYER.items()}
+    out = []
+    for a in areas:
+        layer = back.get(a["layer"], a["layer"])
+        if layer in STACK and not a["keepout"] and a["stream"] == "ShapeBasedRegions6":
+            named = a["poly"] is not None and a["poly"] < len(polygons)
+            out.append(dict(a, layer=layer, name=polygons[a["poly"]]["name"] if named else None))
+    return out
+
+
+def read_keepouts(path=PCB):
+    """[(layer, (x0, y0, x1, y1))] of the keep-out fills on the copper layers: areas for the pour to avoid, never copper."""
+    f = olefile.OleFileIO(path)
+    out = []
+    for b in simple_records(f.openstream("Fills6/Data").read(), 6):
+        if b[0] in COPPER_IDS and b[2] == 2:   # layer, keep-out flag
+            x1, y1, x2, y2 = (i32(b, o) * U for o in (13, 17, 21, 25))
+            out.append((LAYER[b[0]], (min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))))
+    f.close()
+    return out
+
+
+# ---- geometry ------------------------------------------------------------------------------------------------------------
 def pad_frame(p, x, y):
     """Point (x, y) in the pad's own frame (pad centred, unrotated)."""
     a = math.radians(-p["rot"])
@@ -168,10 +188,10 @@ def pad_frame(p, x, y):
 
 def pad_core(p):
     """Pad as (core half-x, core half-y, radius): a rect inflated by radius.
-    Round (1) -> obround/circle; rect (2), octagon (3), others -> rect (conservative)."""
+    Round (1) -> obround, circle or rounded rectangle; rect (2), octagon (3), others -> rect (conservative)."""
     hx, hy = p["sx"] / 2, p["sy"] / 2
     if p["shape"] == 1:
-        r = min(hx, hy)
+        r = min(hx, hy) * (p.get("corner") or 100) / 100
         return hx - r, hy - r, r
     return hx, hy, 0.0
 
@@ -248,131 +268,361 @@ def pad_view(p, layer):
     return q
 
 
-# ---- Excellon ---------------------------------------------------------------
-def excellon_hits(path):
-    """{tool: [(x, y), ...]} for a METRIC,LZ 4:4 file; modal X/Y kept."""
-    hits = defaultdict(list)
-    tool = None
-    x = y = None
-    in_header = True
-    with open(path, encoding="ascii") as handle:
-        for raw in handle:
-            line = raw.strip()
-            if line == "%":
-                in_header = False
-                continue
-            if in_header:
-                continue
-            m = re.fullmatch(r"T(\d+)", line)
-            if m:
-                tool = m.group(1)
-                continue
-            m = re.fullmatch(r"(?:X(-?\d+))?(?:Y(-?\d+))?(G85.*)?", line)
-            if m and (m.group(1) or m.group(2)):
-                if m.group(1):
-                    x = coord(m.group(1))
-                if m.group(2):
-                    y = coord(m.group(2))
-                hits[tool].append((x, y))
-    return dict(hits)
+def span_has(span, layer):
+    return STACK.index(span[0]) <= STACK.index(layer) <= STACK.index(span[1])
 
 
+# A convex shape is (points, r): the hull of the points inflated by r. One point is a circle, two are a track or an oblong.
+def turned(points, degrees, x=0.0, y=0.0):
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return tuple((x + px * c - py * s, y + px * s + py * c) for px, py in points)
+
+
+def box_points(hx, hy):
+    """Corners of a rectangle of half sizes hx, hy; a side of zero length collapses, so an oblong has two points, a circle one."""
+    xs, ys = (-hx, hx) if hx > 1e-9 else (0.0,), (-hy, hy) if hy > 1e-9 else (0.0,)
+    if len(xs) == 2 and len(ys) == 2:
+        return (-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)
+    return tuple((x, y) for x in xs for y in ys)
+
+
+def pad_convex(p, layer):
+    """A pad's copper on a layer as a convex shape."""
+    q = pad_view(p, layer)
+    hx, hy, r = pad_core(q)
+    if q["shape"] == 3:   # octagon: a quarter of the size cut from each corner
+        return turned([(a * hx, b * hy) for a, b in ((-.5, -1), (.5, -1), (1, -.5), (1, .5), (.5, 1), (-.5, 1), (-1, .5), (-1, -.5))],
+                      q["rot"], q["x"], q["y"]), 0.0
+    return turned(box_points(hx, hy), q["rot"], q["x"], q["y"]), r
+
+
+def shape_edges(points):
+    if len(points) < 3:
+        return [(*points[0], *points[-1])]
+    return [(*a, *b) for a, b in zip(points, points[1:] + points[:1])]
+
+
+def in_polygon(points, x, y):
+    hit = False
+    for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            hit = not hit
+    return hit
+
+
+def shape_gap(a, b):
+    """Distance between two convex shapes; zero or less when they touch or overlap."""
+    (pa, ra), (pb, rb) = a, b
+    if (len(pa) > 2 and in_polygon(pa, *pb[0])) or (len(pb) > 2 and in_polygon(pb, *pa[0])):
+        return -ra - rb
+    return min(seg_seg_dist(e, g) for e in shape_edges(pa) for g in shape_edges(pb)) - ra - rb
+
+
+def shape_box(shape, grow=0.0):
+    pts, r = shape
+    return (min(p[0] for p in pts) - r - grow, min(p[1] for p in pts) - r - grow,
+            max(p[0] for p in pts) + r + grow, max(p[1] for p in pts) + r + grow)
+
+
+class Grid:
+    """Boxes in 1 mm cells: near(box) gives the items whose box touches it."""
+
+    def __init__(self):
+        self.cells, self.items = defaultdict(list), []
+
+    @staticmethod
+    def _cells(b):
+        return ((x, y) for x in range(math.floor(b[0]), math.floor(b[2]) + 1) for y in range(math.floor(b[1]), math.floor(b[3]) + 1))
+
+    def add(self, box, item):
+        for c in self._cells(box):
+            self.cells[c].append(len(self.items))
+        self.items.append((box, item))
+
+    def near(self, box):
+        seen = {n for c in self._cells(box) for n in self.cells.get(c, ())}
+        for n in sorted(seen):
+            b, item = self.items[n]
+            if b[0] <= box[2] and b[2] >= box[0] and b[1] <= box[3] and b[3] >= box[1]:
+                yield n, item
+
+
+def layer_copper(B, areas, layer):
+    """[(net, what, convex shape)] of one copper layer: tracks, via lands, pads, and every edge of the pours and teardrops."""
+    out = [(t["net"], "track", (((t["x1"], t["y1"]), (t["x2"], t["y2"])), t["width"] / 2)) for t in B["tracks"] if t["layer"] == layer]
+    out += [(v["net"], "via", (((v["x"], v["y"]),), v["size"] / 2)) for v in B["vias"] if span_has(v["span"], layer)]
+    out += [(p["net"], "pad %s-%s" % (p["ref"], p["pad"]), pad_convex(p, layer)) for p in B["pads"]
+            if pad_on_layer(p, layer) and pad_view(p, layer)["sx"] > 0]
+    for a in areas:
+        if a["layer"] == layer:
+            for ring in [a["pts"]] + a["holes"]:
+                out += [(a["net"], a["name"] or "teardrop", ((p, q), 0.0)) for p, q in zip(ring, ring[1:] + ring[:1])]
+    return out
+
+
+# ---- Excellon ------------------------------------------------------------------------------------------------------------
 def coord(s):
     neg = s.startswith("-")
-    s = s.lstrip("-")
+    s = s.lstrip("+-")
     v = int(s.ljust(8, "0")) / 10000.0
     return -v if neg else v
 
 
-# ---- Gerber solder-mask openings ----------------------------------------------
-def gerber_flashes(path):
-    """[(x, y, (hx, hy, r), exact)] for every D03 flash of a metric 4.4 RS-274X file.
-
-    Each opening is modelled as a rectangle of half-sizes hx, hy inflated by r
-    (circle: 0, 0, r; obround and rounded rectangle: core + corner radius).  An
-    octagon, or a macro at a rotation other than 0/90/180/270, is taken as its
-    bounding box (exact=False), which can only over-state the opening.  The
-    file must hold flashes only: a draw (D01) or a region (G36) would be an
-    opening this model cannot see, so it is refused rather than ignored."""
-    with open(path, encoding="ascii") as handle:
-        text = handle.read()
-    if "%MOMM*%" not in text or "%FSLAX44Y44*%" not in text:
-        raise ValueError("%s is not metric 4.4 RS-274X" % os.path.basename(path))
-    if "G36" in text or re.search(r"D0?1\*", text) or "%LP" in text:
-        raise ValueError("%s has draws, regions or polarity changes" % os.path.basename(path))
-    macro = {}
-    for m in re.finditer(r"G04:AMPARAMS\|DCode=(\d+)\|XSize=([\d.]+)mm\|YSize=([\d.]+)mm\|"
-                         r"CornerRadius=([\d.]+)mm\|.*?Rotation=([\d.]+)\|.*?Shape=(\w+)\|", text):
-        macro[int(m.group(1))] = (float(m.group(2)), float(m.group(3)), float(m.group(4)),
-                                  float(m.group(5)), m.group(6))
-    shapes = {}
-    for m in re.finditer(r"%ADD(\d+)([A-Z][A-Z0-9_]*?)(?:,([\d.X]+))?\*%", text):
-        code, kind = int(m.group(1)), m.group(2)
-        par = [float(v) for v in (m.group(3) or "").split("X") if v]
-        if kind == "C":
-            shapes[code] = ((0.0, 0.0, par[0] / 2), True)
-        elif kind == "R":
-            shapes[code] = ((par[0] / 2, par[1] / 2, 0.0), True)
-        elif kind == "O":
-            r = min(par[0], par[1]) / 2
-            shapes[code] = ((par[0] / 2 - r, par[1] / 2 - r, r), True)
-        elif code in macro:
-            xs, ys, cr, rot, shape = macro[code]
-            square = abs(rot % 90) < 1e-6
-            if square and round(rot) % 180 == 90:
-                xs, ys = ys, xs
-            if shape == "RoundedRectangle" and square:
-                shapes[code] = ((xs / 2 - cr, ys / 2 - cr, cr), True)
-            else:
-                h = max(xs, ys) / 2 if not square else None
-                shapes[code] = (((h, h, 0.0) if h else (xs / 2, ys / 2, 0.0)), False)
-        else:
-            raise ValueError("%s: aperture D%d (%s) is not modelled" % (os.path.basename(path), code, kind))
-    flashes = []
-    x = y = 0
-    cur = None
-    for line in text.splitlines():
-        line = line.strip()
-        sel = re.fullmatch(r"(?:G54)?D(\d+)\*", line)
-        if sel and int(sel.group(1)) >= 10:
-            cur = int(sel.group(1))
+def excellon_text(text, name="drill file"):
+    """({tool: diameter}, {tool: hits}) of an Altium drill file, METRIC,LZ 4:4, plated; tool "T02"; a hit is (x, y), a slot
+    (x1, y1, x2, y2). Any other header or word is refused."""
+    lines = [line.strip() for line in text.splitlines()]
+    for header in (";FILE_FORMAT=4:4", "METRIC,LZ", ";TYPE=PLATED"):
+        if header not in lines:
+            raise ValueError("%s lacks the header %s" % (name, header))
+    tools, hits, tool, x, y, in_header = {}, {}, None, None, None, True
+    for line in lines:
+        if in_header:
+            m = re.fullmatch(r"(T\d{2})F\d+S\d+C(\d+\.\d+)", line)
+            if m:
+                tools[m.group(1)] = float(m.group(2))
+            elif line == "%":
+                in_header = False
+            elif line not in ("M48", "METRIC,LZ", "") and not line.startswith(";"):
+                raise ValueError("%s: unknown header line %r" % (name, line))
             continue
-        op = re.fullmatch(r"(?:X(-?\d+))?(?:Y(-?\d+))?D0?([23])\*", line)
-        if op:
-            if op.group(1):
-                x = int(op.group(1)) / 10000.0
-            if op.group(2):
-                y = int(op.group(2)) / 10000.0
-            if op.group(3) == "3":
-                if cur not in shapes:
-                    raise ValueError("%s: flash with undefined aperture D%s" % (os.path.basename(path), cur))
-                flashes.append((x, y) + shapes[cur])
-    return flashes
+        if re.fullmatch(r"T\d{2}", line):
+            tool = line
+            if tool not in tools:
+                raise ValueError("%s selects the undefined tool %s" % (name, tool))
+            hits.setdefault(tool, [])
+            continue
+        m = re.fullmatch(r"(?:X([-+]?\d+))?(?:Y([-+]?\d+))?(G85(?:X([-+]?\d+))?(?:Y([-+]?\d+))?)?", line)
+        if m and (m.group(1) or m.group(2)):
+            x = coord(m.group(1)) if m.group(1) else x
+            y = coord(m.group(2)) if m.group(2) else y
+            if tool is None or x is None or y is None:
+                raise ValueError("%s: a hit before a tool or a full coordinate: %r" % (name, line))
+            if m.group(3):
+                x1, y1 = x, y
+                x, y = coord(m.group(4)) if m.group(4) else x, coord(m.group(5)) if m.group(5) else y
+                hits[tool].append((x1, y1, x, y))
+            else:
+                hits[tool].append((x, y))
+        elif line not in ("G90", "G05", "M30", "") and not line.startswith(";"):
+            raise ValueError("%s: unknown line %r" % (name, line))
+    if in_header or "M30" not in lines or not any(hits.values()):
+        raise ValueError("%s is not complete" % name)
+    return tools, hits
 
 
-def opening_dist(flash, x, y):
-    """Distance from (x, y) to the opening's edge, 0 when the point is inside it."""
-    fx, fy, (hx, hy, r), _ = flash
-    return max(point_rect_dist(x - fx, y - fy, hx, hy) - r, 0.0)
-
-
-def gm_bbox(path):
-    """Bounding box (mm) of every D01/D02 point of the metric 4.4 GM profile."""
+def excellon(path):
     with open(path, encoding="ascii") as handle:
-        text = handle.read()
+        return excellon_text(handle.read(), os.path.basename(path))
+
+
+# ---- Gerber --------------------------------------------------------------------------------------------------------------
+# kind 'F' flash: at (x, y); 'D' draw: at (mode, x0, y0, x1, y1, i, j); 'R' one region contour: at (segment, ...) like a draw.
+# block counts the runs of one polarity: what is dark or clear is decided in that order. aperture = (template, parameters, macro body)
+Prim = namedtuple("Prim", "kind block dark aperture at")
+Plot = namedtuple("Plot", "name prims shapes text")   # shapes {aperture: convex shape at the origin}
+
+
+def _macro_shape(info, body):
+    """Convex shape of one of the two macros Altium writes; info from its AMPARAMS comment, checked against the macro body."""
+    kind, xs, ys, cr, rot = info
+    if kind == "RoundedRectangle":
+        want = [("21", xs, ys - 2 * cr), ("21", xs - 2 * cr, ys)]
+        got = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(21),1,([-\d.]+),([-\d.]+),0,0,[-\d.]+\*", body)]
+        dots = [float(d) for d in re.findall(r"\*1,1,([\d.]+),", "*" + body)]
+        if len(got) != 2 or len(dots) != 4 or any(abs(g[k] - w[k]) > 0.0002 for g, w in zip(got, want) for k in (1, 2)) \
+                or any(abs(d - 2 * cr) > 0.0002 for d in dots):
+            raise ValueError("a rounded rectangle differs from its comment")
+        return turned(box_points(xs / 2 - cr, ys / 2 - cr), rot), cr
+    if kind == "Octagon":
+        m = re.fullmatch(r"4,1,8,((?:[-\d.]+,){18})([-\d.]+)\*", body)
+        if not m:
+            raise ValueError("an octagon without its eight corners")
+        v = [float(t) for t in m.group(1).rstrip(",").split(",")]
+        return turned(tuple(zip(v[0:16:2], v[1:16:2])), float(m.group(2))), 0.0
+    raise ValueError("unknown macro shape %s" % kind)
+
+
+def gerber_text(text, name="plot"):
+    """The Plot of an Altium RS-274X file (metric, 4.4, absolute, leading zeros left out). Only what Altium writes is read: every other
+    command, aperture or word raises ValueError. A copper draw must use a round aperture."""
     if "%MOMM*%" not in text or "%FSLAX44Y44*%" not in text:
-        raise ValueError("%s is not metric 4.4 RS-274X" % os.path.basename(path))
-    x = y = 0
-    pts = []
-    for xs, ys in re.findall(r"(?:X(-?\d+))?(?:Y(-?\d+))?D0[12]\*", text):
-        if xs:
-            x = int(xs)
-        if ys:
-            y = int(ys)
-        pts.append((x / 10000.0, y / 10000.0))
-    return [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)]
+        raise ValueError("%s is not metric 4.4 RS-274X" % name)
+    info = {int(m[0]): (m[5], float(m[1]), float(m[2]), float(m[3]), float(m[4])) for m in re.findall(
+        r"G04:AMPARAMS\|DCode=(\d+)\|XSize=([\d.]+)mm\|YSize=([\d.]+)mm\|CornerRadius=([\d.]+)mm\|.*?Rotation=([\d.]+)\|.*?Shape=(\w+)\|", text)}
+    macros = {m[0]: re.sub(r"\s+", "", m[1]) for m in re.findall(r"%AM([^*%]+)\*(.*?)%", text, re.S)}
+    codes, shapes = {}, {}
+    for d, kind, par in re.findall(r"%ADD(\d+)([^,*%]+)(?:,([^*%]*))?\*%", text):
+        p = tuple(float(v) for v in par.split("X")) if par else ()
+        ap = (kind if kind not in macros else "AM", p, macros.get(kind))
+        try:
+            if kind == "C" and len(p) == 1:
+                shape = ((0.0, 0.0),), p[0] / 2
+            elif kind == "R" and len(p) == 2:
+                shape = box_points(p[0] / 2, p[1] / 2), 0.0
+            elif kind == "O" and len(p) == 2:
+                r = min(p) / 2
+                shape = box_points(p[0] / 2 - r, p[1] / 2 - r), r
+            elif kind in macros and int(d) in info and not p:
+                shape = _macro_shape(info[int(d)], macros[kind])
+            else:
+                raise ValueError("it is not modelled")
+        except ValueError as exc:
+            raise ValueError("%s: aperture D%s (%s): %s" % (name, d, kind, exc)) from None
+        codes[int(d)], shapes[ap] = ap, shape
+    prims, contour = [], []
+    dark, block, ap, mode, region, last, x, y, ended = True, 0, None, "G01", False, None, 0.0, 0.0, False
+
+    def close():
+        if contour:
+            if contour[0][1:3] != contour[-1][3:5]:
+                raise ValueError("%s: an open region contour at X%.4f Y%.4f" % ((name,) + contour[0][1:3]))
+            prims.append(Prim("R", block, dark, None, tuple(contour)))
+            contour.clear()
+
+    for tok in re.findall(r"%[^%]*%|[^%*]+\*", text):
+        if tok.startswith("%"):
+            body = tok[1:-1].strip()
+            if body in ("LPD*", "LPC*"):
+                if (body == "LPD*") != dark:
+                    dark, block = not dark, block + 1
+            elif not body.startswith(("FSLAX44Y44*", "MOMM*", "ADD", "AM")):
+                raise ValueError("%s: unknown Gerber command %%%s" % (name, body[:12]))
+            continue
+        w = re.sub(r"\s+", "", tok[:-1])
+        if not w or w.startswith("G04"):
+            continue
+        m = re.fullmatch(r"(?:G54)?D(\d+)", w)
+        if m and int(m.group(1)) >= 10:
+            if int(m.group(1)) not in codes:
+                raise ValueError("%s: undefined aperture %s" % (name, w))
+            ap = codes[int(m.group(1))]
+            continue
+        if w in ("G36", "G37"):
+            close()
+            region = w == "G36"
+            continue
+        if w in ("G75", "G71", "G90", "M02"):
+            ended = ended or w == "M02"
+            continue
+        m = re.fullmatch(r"(G0?[123])?(?:X(-?\d+))?(?:Y(-?\d+))?(?:I(-?\d+))?(?:J(-?\d+))?(D0?[123])?", w)
+        if not m or not any(m.groups()):
+            raise ValueError("%s: unknown Gerber word %r" % (name, w))
+        if m.group(1):
+            mode = "G0" + m.group(1)[-1]
+        if not any(m.group(k) for k in (2, 3, 4, 5, 6)):
+            continue   # a bare G01, G02 or G03
+        last = m.group(6)[-1] if m.group(6) else last
+        nx, ny = int(m.group(2)) / 1e4 if m.group(2) else x, int(m.group(3)) / 1e4 if m.group(3) else y
+        ij = (int(m.group(4) or 0) / 1e4, int(m.group(5) or 0) / 1e4) if mode != "G01" else (None, None)
+        if last is None or (ap is None and not region and last != "2"):
+            raise ValueError("%s: a coordinate without an operation or aperture: %r" % (name, w))
+        if last == "1" and region:
+            contour.append((mode, x, y, nx, ny) + ij)
+        elif last == "1":
+            if len(shapes[ap][0]) != 1:
+                raise ValueError("%s: a draw with an aperture that is not round" % name)
+            prims.append(Prim("D", block, dark, ap, (mode, x, y, nx, ny) + ij))
+        elif last == "2":
+            close()
+        elif region:
+            raise ValueError("%s: a flash inside a region" % name)
+        else:
+            prims.append(Prim("F", block, dark, ap, (nx, ny)))
+        x, y = nx, ny
+    close()
+    if not ended or not prims:
+        raise ValueError("%s is not complete" % name)
+    return Plot(name, prims, shapes, text)
 
 
+def gerber(path):
+    with open(path, encoding="ascii") as handle:
+        return gerber_text(handle.read(), os.path.basename(path))
+
+
+def segment_points(seg):
+    """End points of a line, or points along an arc (chord error at most 0.5 um), the start left out."""
+    mode, x0, y0, x1, y1, i, j = seg
+    if mode == "G01":
+        return [(x1, y1)]
+    cx, cy = x0 + i, y0 + j
+    r = math.hypot(i, j)
+    if abs(math.hypot(x1 - cx, y1 - cy) - r) > 0.0005 or r == 0:
+        raise ValueError("an arc at X%.4f Y%.4f is not circular" % (x0, y0))
+    a, b = math.atan2(y0 - cy, x0 - cx), math.atan2(y1 - cy, x1 - cx)
+    turn = (b - a) % (2 * math.pi) if mode == "G03" else -((a - b) % (2 * math.pi))
+    if abs(turn) < 1e-9:
+        turn = 2 * math.pi
+    n = max(1, math.ceil(abs(turn) / (2 * math.acos(max(0.0, 1 - 0.0005 / r)))))
+    return [(cx + r * math.cos(a + turn * k / n), cy + r * math.sin(a + turn * k / n)) for k in range(1, n)] + [(x1, y1)]
+
+
+def contour_points(prim):
+    return [p for seg in prim.at for p in segment_points(seg)]
+
+
+def pieces(plot, prim):
+    """The convex shapes a flash or a draw paints."""
+    pts, r = plot.shapes[prim.aperture]
+    if prim.kind == "F":
+        return [(tuple((px + prim.at[0], py + prim.at[1]) for px, py in pts), r)]
+    line = [prim.at[1:3]] + segment_points(prim.at)
+    return [((a, b), r) for a, b in zip(line, line[1:])]
+
+
+def dark_box(plot):
+    """Bounding box of everything dark; what is cleared again only makes the copper smaller."""
+    boxes = []
+    for p in plot.prims:
+        if p.dark:
+            boxes += [shape_box((contour_points(p), 0.0))] if p.kind == "R" else [shape_box(s) for s in pieces(plot, p)]
+    return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
+
+
+def flashes(plot):
+    """[(x, y, convex shape)] of a mask or paste plot, which must hold dark flashes only."""
+    if any(p.kind != "F" or not p.dark for p in plot.prims):
+        raise ValueError("%s has draws, regions or clear objects" % plot.name)
+    return [(p.at[0], p.at[1], pieces(plot, p)[0]) for p in plot.prims]
+
+
+def paint(plot, box, scale):
+    """The plot inside box as a picture (numpy, True = dark, first row = lowest y), scale pixels per mm, painted in file order."""
+    import numpy
+    from PIL import Image, ImageDraw
+    x0, y0, x1, y1 = box
+    im = Image.new("1", (round((x1 - x0) * scale) + 1, round((y1 - y0) * scale) + 1), 0)
+    draw = ImageDraw.Draw(im)
+
+    def px(p):
+        return (p[0] - x0) * scale, (p[1] - y0) * scale
+    for p in plot.prims:
+        if p.kind == "R":
+            pts = contour_points(p)
+            b = shape_box((pts, 0.0))
+            if b[0] < x1 and b[2] > x0 and b[1] < y1 and b[3] > y0:
+                draw.polygon([px(q) for q in pts], fill=p.dark)
+            continue
+        for pts, r in pieces(plot, p):
+            b = shape_box((pts, r))
+            if not (b[0] < x1 and b[2] > x0 and b[1] < y1 and b[3] > y0):
+                continue
+            if len(pts) > 2:
+                draw.polygon([px(q) for q in pts], fill=p.dark)
+            if r:
+                for q in pts:
+                    u, v = px(q)
+                    draw.ellipse([u - r * scale, v - r * scale, u + r * scale, v + r * scale], fill=p.dark)
+                for (ax, ay), (bx, by) in (((e[0], e[1]), (e[2], e[3])) for e in shape_edges(pts)):
+                    n = math.hypot(bx - ax, by - ay)
+                    if n > 0:
+                        u, v = -(by - ay) / n * r, (bx - ax) / n * r
+                        draw.polygon([px(q) for q in ((ax + u, ay + v), (bx + u, by + v), (bx - u, by - v), (ax - u, ay - v))], fill=p.dark)
+    return numpy.asarray(im, dtype=bool)
+
+
+# ---- measurements ----------------------------------------------------------------------------------------------------------
 def tol_diff(a, b, tol=0.002):
     """Points of list a with no partner in list b within tol (one-to-one)."""
     left = list(b)
@@ -387,559 +637,391 @@ def tol_diff(a, b, tol=0.002):
     return miss
 
 
+def site(v):
+    return round(v["x"], 3), round(v["y"], 3)
+
+
+def layer_names(board):
+    """Copper layer names of the PcbDoc in stack order."""
+    order, lid = [], 1
+    while lid:
+        order.append(re.search(r"\|LAYER%dNAME=([^|]*)" % lid, board).group(1))
+        m = re.search(r"\|LAYER%dNEXT=(\d+)" % lid, board)
+        lid = int(m.group(1)) if m else 0
+    return order
+
+
+def measure_vias(B, rep):
+    pads, vias = B["pads"], B["vias"]
+    geo = Counter((v["span"], round(v["size"], 4), round(v["hole"], 4)) for v in vias)
+    rep["via_total"] = len(vias)
+    rep["laser_total"] = sum(v["span"] in LASERS for v in vias)
+    rep["buried_total"] = sum(v["span"] == BURIED for v in vias)
+    rep["through_total"] = sum(v["span"] == THRU for v in vias)
+    rep["via_geometry"] = [dict(span=SPAN_SHORT[k[0]], land=k[1], hole=k[2], count=c) for k, c in
+                           sorted(geo.items(), key=lambda kv: (list(SPAN_SHORT).index(kv[0][0]), kv[0]))]
+    at = defaultdict(set)
+    for v in vias:
+        at[v["span"]].add(site(v))
+    s12, s23, s45, s56 = (at[s] for s in LASERS)
+    s34 = at[BURIED]
+    l2l5 = s23 & s34 & s45
+    hdi = s12 | s23 | s34 | s45 | s56
+    rep["stacked"] = dict(
+        L2_L5_sites=len(l2l5), L2_L5_full_top_bottom=len(l2l5 & s12 & s56), top_l2_on_l2_l3=len(s12 & s23),
+        l2_l3_on_buried=len(s23 & s34), l4_l5_on_buried=len(s45 & s34), l5_bot_on_l4_l5=len(s56 & s45), hdi_sites=len(hdi),
+        hdi_sites_on_through=len(hdi & at[THRU]),
+        depth_sites={str(k): c for k, c in sorted(Counter(sum(k in s for s in (s12, s23, s34, s45, s56)) for k in hdi).items())})
+    rep["full_columns"] = []
+    for k in sorted(l2l5 & s12 & s56):
+        col = [v for v in vias if site(v) == k]
+        rep["full_columns"].append(dict(x=k[0], y=k[1], net=col[0]["net"], holes={SPAN_SHORT[v["span"]]: round(v["hole"], 2) for v in col}))
+    if any(len({v["net"] for v in vias if site(v) == (c["x"], c["y"])}) != 1 for c in rep["full_columns"]):
+        raise ValueError("a via column holds two nets")
+    thick = {name: t for _, name, t, _, _ in rc.STACK}
+    rep["laser_aspect"] = {s: round(thick[n] / rc.SPANS[s][3], 2) for s, n in
+                           (("Top-L2", "L1-L2"), ("L2-L3", "L2-L3"), ("L4-L5", "L4-L5"), ("L5-Bot", "L5-L6"))}
+    rep["buried_aspect"] = round((thick["L3-L4"] + thick["L3-SIG"] + thick["L4-SIG"]) / rc.SPANS["L3-L4"][3], 1)
+
+    vip, abut = [], []
+    smd = [p for p in pads if p["hole"] == 0 and p["sx"] > 0 and p["layer"] in ("Top", "Bottom")]
+    for v in vias:
+        r = v["size"] / 2
+        for p in smd:
+            if p["layer"] not in (v["span"][0], v["span"][1]) or abs(p["x"] - v["x"]) > 3 or abs(p["y"] - v["y"]) > 3:
+                continue
+            q = pad_view(p, p["layer"])
+            d, depth = pad_point_dist(q, v["x"], v["y"]), pad_inner_depth(q, v["x"], v["y"])
+            if d < r - 1e-4:
+                centred = math.hypot(p["x"] - v["x"], p["y"] - v["y"]) <= CENTRE_TOL
+                vip.append(dict(
+                    ref=p["ref"], pad=p["pad"], pad_net=p["net"], via_net=v["net"], side=p["layer"], span=SPAN_SHORT[v["span"]],
+                    via_x=round(v["x"], 4), via_y=round(v["y"], 4), land=round(v["size"], 4), hole=round(v["hole"], 4),
+                    position=("centred" if centred else "hole in pad" if depth >= v["hole"] / 2 - 1e-4
+                              else "hole on pad edge" if d < v["hole"] / 2 - 1e-4 else "land only"),
+                    pad_shape={1: "round", 2: "rect", 3: "octagon"}.get(q["shape"], str(q["shape"])),
+                    pad_size="%.3f x %.3f" % (q["sx"], q["sy"]), overlap=round(r - d, 4)))
+            if v["span"] == THRU:
+                gap = (d if depth <= 0 else -depth) - r
+                if gap < 0.005:
+                    abut.append(dict(x=round(v["x"], 4), y=round(v["y"], 4), via_net=v["net"], pad="%s-%s" % (p["ref"], p["pad"]),
+                                     pad_net=p["net"], side=p["layer"], land_to_pad_gap=round(gap, 4) + 0.0,
+                                     hole_to_pad_gap=round(gap + r - v["hole"] / 2, 4)))
+    vip.sort(key=lambda e: (rc.natkey(e["ref"] or ""), rc.padkey(e["pad"]), e["side"], e["span"], e["via_x"], e["via_y"]))
+    rep["via_in_pad"] = [e for e in vip if e["span"] != "Top-Bot"]
+    rep["through_vias_in_smd_pads"] = [dict(pad="%s-%s" % (e["ref"], e["pad"]), side=e["side"], net=e["via_net"], via_x=e["via_x"],
+                                            via_y=e["via_y"]) for e in vip if e["span"] == "Top-Bot"]
+    V = rep["via_in_pad"]
+    rep["via_in_pad_summary"] = dict(
+        entries=len(V), via_sites=len({(e["via_x"], e["via_y"], e["side"]) for e in V}),
+        pads=len({(e["ref"], e["pad"], e["side"]) for e in V}), parts=len({e["ref"] for e in V}),
+        by_side=dict(Counter(e["side"] for e in V)), by_span=dict(Counter(e["span"] for e in V)),
+        by_position=dict(Counter(e["position"] for e in V)))
+    rep["through_via_lands_abutting_smd_pads"] = sorted(abut, key=lambda e: (e["x"], e["y"], e["pad"]))
+
+
+def measure_drills(B, outputs, rep):
+    pads, vias = B["pads"], B["vias"]
+    slot_pads = [p for p in pads if p["ref"] == "X1" and p["pad"] in rc.SLOTS]
+    round_pads = [p for p in pads if p["hole"] > 0 and p not in slot_pads]
+    rep["drill_hits_per_tool"], rep["drill_vs_board"], rep["plated_slots"] = {}, {}, []
+    for suffix in rc.DRILL_SUFFIXES:
+        tools, hits = excellon(os.path.join(outputs, "%s-%s" % (BASE, suffix)))
+        rep["drill_hits_per_tool"][suffix] = {t: dict(size=tools[t], hits=len(h)) for t, h in sorted(hits.items())}
+        rows = rep["drill_vs_board"][suffix] = {}
+        spans = [(s[0], s[1]) for s in rc.SPANS.values() if s[5] == suffix]
+        for t, h in sorted(hits.items()):
+            if suffix == "SlotHoles.TXT":
+                if any(len(p) != 4 for p in h):
+                    raise ValueError("%s %s has a hit that is not a slot" % (suffix, t))
+                got, want = [((a + c) / 2, (b + d) / 2) for a, b, c, d in h], [(p["x"], p["y"]) for p in slot_pads]
+                for a, b, c, d in h:
+                    p = min(slot_pads, key=lambda q: math.hypot(q["x"] - (a + c) / 2, q["y"] - (b + d) / 2))
+                    route = math.hypot(c - a, d - b)
+                    land = [sorted((q["sx"], q["sy"])) for q in (pad_view(p, "Top"), pad_view(p, "L3-SIG"))]
+                    rep["plated_slots"].append(dict(
+                        ref=p["ref"], pad=p["pad"], net=p["net"], x=round((a + c) / 2, 4), y=round((b + d) / 2, 4), tool=tools[t],
+                        route=round(route, 4), length=round(route + tools[t], 4),
+                        orientation="horizontal" if abs(b - d) < 1e-4 else "vertical" if abs(a - c) < 1e-4 else "oblique",
+                        land_top="%.2f x %.2f" % tuple(land[0]), land_inner="%.2f x %.2f" % tuple(land[1])))
+            else:
+                if any(len(p) != 2 for p in h):
+                    raise ValueError("%s %s has a slot among the round holes" % (suffix, t))
+                got = h
+                want = [(v["x"], v["y"]) for v in vias if v["span"] in spans and abs(v["hole"] - tools[t]) < 0.002]
+                want += [(p["x"], p["y"]) for p in round_pads if suffix == "RoundHoles.TXT" and abs(p["hole"] - tools[t]) < 0.002]
+            rows[t] = dict(size=tools[t], file=len(got), board=len(want), board_not_in_file=len(tol_diff(want, got)),
+                           file_not_on_board=len(tol_diff(got, want)))
+    rep["plated_slots"].sort(key=lambda s: s["pad"])
+    rep["pad_holes"] = [dict(hole=k[0], ref=k[1], land=k[2], count=c) for k, c in sorted(Counter(
+        (round(p["hole"], 4), p["ref"], round(min(q["sx"], q["sy"]), 3)) for p in round_pads for q in (pad_view(p, "Top"),)).items())]
+
+
+def measure_copper(B, areas, rep):
+    pads, vias, tracks = B["pads"], B["vias"], [t for t in B["tracks"] if t["poly"] == -1]
+    if B["arcs"]:
+        raise ValueError("%d copper arcs on the board: the width and spacing measurements do not read arcs" % len(B["arcs"]))
+    rep["track_min_width_by_layer"] = {L: round(min((t["width"] for t in tracks if t["layer"] == L), default=0), 4) for L in STACK}
+    rep["track_min_width_routed"] = round(min(t["width"] for t in tracks), 4)
+    line, every, edges = {}, {}, {}   # layer: (gap, where) for tracks, lands and pads; for all copper; layer: Grid of the copper
+    for L in STACK:
+        grid = edges[L] = Grid()
+        for item in layer_copper(B, areas, L):
+            grid.add(shape_box(item[2]), item)
+        line[L] = every[L] = (9.0, None)
+        for n, (box, (net, what, shape)) in enumerate(grid.items):
+            for m, (net2, what2, shape2) in grid.near((box[0] - 0.3, box[1] - 0.3, box[2] + 0.3, box[3] + 0.3)):
+                if m <= n or net is not None and net == net2:
+                    continue
+                g = shape_gap(shape, shape2)
+                if g < every[L][0]:
+                    every[L] = (g, dict(layer=L, a=net, a_what=what, b=net2, b_what=what2, x=round(shape[0][0][0], 3), y=round(shape[0][0][1], 3)))
+                poured = [w for w in (what, what2) if not (w in ("track", "via") or w.startswith("pad "))]
+                if not poured and "track" in (what, what2) and g < line[L][0]:
+                    line[L] = (g, dict(layer=L, a=net, a_what=what, b=net2, b_what=what2))
+    for key, best in (("min_spacing_track_to_other_copper", line), ("gap_between_nets", every)):
+        g, where = min(best.values(), key=lambda b: b[0])
+        rep[key] = dict(gap=round(g, 4), where=where, by_layer={L: round(b[0], 4) if b[1] else None for L, b in best.items()})
+
+    # holes: every via and round pad hole as a circle, the slots as two-point shapes
+    holes = [(SPAN_SHORT[v["span"]], v["net"], v["span"], (((v["x"], v["y"]),), v["hole"] / 2)) for v in vias]
+    holes += [("pad hole", p["net"], THRU, (((p["x"], p["y"]),), p["hole"] / 2)) for p in pads if p["hole"] > 0 and p["pad"] not in rc.SLOTS]
+    holes += [("slot", s["net"], THRU, (tuple((s["x"], s["y"] + k * s["route"] / 2) for k in (-1, 1)), s["tool"] / 2)) for s in rep["plated_slots"]]
+    grid, pair, best = Grid(), {}, (9.0, None)
+    for h in holes:
+        grid.add(shape_box(h[3]), h)
+    projected = []
+    for n, (box, (kind, net, span, shape)) in enumerate(grid.items):
+        for m, (kind2, net2, span2, shape2) in grid.near((box[0] - 0.8, box[1] - 0.8, box[2] + 0.8, box[3] + 0.8)):
+            if m <= n:
+                continue
+            g = shape_gap(shape, shape2)
+            shared = any(span_has(span, L) and span_has(span2, L) for L in STACK)
+            if shape[0][0] == shape2[0][0] or math.dist(shape[0][0], shape2[0][0]) < 0.001:
+                continue   # one column
+            if not shared:
+                if g < rc.DRILL_SPACING_INTENDED:
+                    projected.append((g, (net, kind, shape), (net2, kind2, shape2)))
+                continue
+            key = " / ".join(sorted((kind, kind2)))
+            pair[key] = min(pair.get(key, 9.0), round(g, 4))
+            if g < best[0]:
+                best = (g, dict(a=kind, b=kind2, a_xy=[round(c, 3) for c in shape[0][0]], b_xy=[round(c, 3) for c in shape2[0][0]]))
+    rep["min_hole_to_hole"] = dict(gap=round(best[0], 4), where=best[1], by_pair=dict(sorted(pair.items())))
+    rep["different_net_projected_hole_overlaps"], seen = [], set()
+    for g, a, b in sorted(projected, key=lambda e: (round(e[0], 6), e[1][2][0], e[2][2][0])):
+        (ax, ay), (bx, by) = a[2][0][0], b[2][0][0]
+        key = frozenset((round(ax, 3), round(ay, 3), round(bx, 3), round(by, 3)))
+        if a[0] != b[0] and key not in seen:   # one row per place: a stack meets its neighbour with several drills
+            seen.add(key)
+            rep["different_net_projected_hole_overlaps"].append(dict(
+                a_net=a[0], a_span=a[1], a_xy=[round(ax, 3), round(ay, 3)], b_net=b[0], b_span=b[1], b_xy=[round(bx, 3), round(by, 3)],
+                centre_distance=round(math.hypot(ax - bx, ay - by), 4), hole_overlap=round(-g, 4)))
+
+    # hole walls to other-net copper on every layer the hole passes
+    wall = {k: (9.0, None) for k in ("laser", "buried", "through_via", ("plane", "laser"), ("plane", "through_via"), ("plane", "pin"))}
+    for kind, net, span, shape in holes:
+        group = rc.SPANS[kind][6].replace("through", "through_via") if kind in rc.SPANS else "pin"
+        for L in STACK:
+            if not span_has(span, L):
+                continue
+            for _, (net2, what2, shape2) in edges[L].near(shape_box(shape, 0.5)):
+                key = group if what2 == "track" else ("plane", group) if L in PLANES and what2.endswith("_PLANE") else None
+                if key not in wall or net2 == net:
+                    continue
+                g = shape_gap(shape, shape2)
+                if g < wall[key][0]:
+                    wall[key] = (g, dict(layer=L, hole=kind, hole_net=net, net=net2, x=round(shape[0][0][0], 3), y=round(shape[0][0][1], 3)))
+    if any(w is None for _, w in wall.values()):
+        raise ValueError("no other-net copper found near one kind of hole: %s" % wall)
+    rep["hole_wall_to_other_net_track"] = {k: dict(gap=round(g, 4), where=w) for k, (g, w) in wall.items() if isinstance(k, str)}
+    rep["hole_wall_to_plane"] = {k[1]: dict(gap=round(g, 4), where=w) for k, (g, w) in wall.items() if not isinstance(k, str)}
+
+    usb = [t for t in tracks if t["net"] in rc.USB_PAIR["nets"]]
+    rep["usb_widths"] = {L: sorted({round(t["width"], 4) for t in usb if t["layer"] == L}) for L in STACK if any(t["layer"] == L for t in usb)}
+    rep["usb_track_length"] = {n: round(sum(math.hypot(t["x2"] - t["x1"], t["y2"] - t["y1"]) for t in usb if t["net"] == n), 3)
+                               for n in rc.USB_PAIR["nets"]}
+    rep["usb_vias"] = [dict(net=v["net"], span=SPAN_SHORT[v["span"]], x=round(v["x"], 3), y=round(v["y"], 3)) for v in vias
+                       if v["net"] in rc.USB_PAIR["nets"]]
+    along = defaultdict(float)
+    for a in usb:
+        for b in usb:
+            if a["net"] != rc.USB_PAIR["nets"][0] or b["net"] != rc.USB_PAIR["nets"][1] or a["layer"] != b["layer"]:
+                continue
+            la, lb = math.hypot(a["x2"] - a["x1"], a["y2"] - a["y1"]), math.hypot(b["x2"] - b["x1"], b["y2"] - b["y1"])
+            if min(la, lb) < 1e-6:
+                continue
+            ux, uy = (a["x2"] - a["x1"]) / la, (a["y2"] - a["y1"]) / la
+            if abs(ux * (b["y2"] - b["y1"]) - uy * (b["x2"] - b["x1"])) / lb > 0.01:
+                continue
+            t1, t2 = (((b["x" + k] - a["x1"]) * ux + (b["y" + k] - a["y1"]) * uy) for k in "12")
+            run = min(la, max(t1, t2)) - max(0.0, min(t1, t2))
+            gap = abs((b["y1"] - a["y1"]) * ux - (b["x1"] - a["x1"]) * uy) - a["width"] / 2 - b["width"] / 2
+            if run > 0 and gap < 1.0:
+                along["%s %.4f" % (a["layer"], round(gap, 4))] += run
+    rep["usb_coupled_length_by_gap"] = {k: round(v, 3) for k, v in sorted(along.items(), key=lambda kv: -kv[1])}
+
+
+def measure_mask(B, areas, outputs, rep):
+    rep["openings"] = {}
+    rep["mask_over_through_vias"], rep["mask_bridges"], rep["mask_expansion"], cover = {}, {}, {}, []
+    for ext in rc.OPENINGS:
+        rep["openings"][ext] = len(flashes(gerber(os.path.join(outputs, "%s.%s" % (BASE, ext)))))
+    for side, ext in (("Top", "GTS"), ("Bottom", "GBS")):
+        pads = [p for p in B["pads"] if pad_on_layer(p, side) and pad_view(p, side)["sx"] > 0]
+        spots = defaultdict(list)
+        for p in pads:
+            spots[(round(p["x"], 2), round(p["y"], 2))].append(p)
+        grid, grown = Grid(), defaultdict(Counter)
+        for x, y, shape in flashes(gerber(os.path.join(outputs, "%s.%s" % (BASE, ext)))):
+            own = [p for i in (-1, 0, 1) for j in (-1, 0, 1)
+                   for p in spots.get((round(round(x, 2) + i / 100, 2), round(round(y, 2) + j / 100, 2)), ())
+                   if abs(p["x"] - x) < 0.002 and abs(p["y"] - y) < 0.002]
+            if len(own) != 1:
+                raise ValueError("%s: the opening at %.4f / %.4f lies on %d pads" % (ext, x, y, len(own)))
+            box, pad = shape_box(shape), shape_box(pad_convex(own[0], side))
+            grow = {round((box[k + 2] - box[k] - pad[k + 2] + pad[k]) / 2, 3) + 0.0 for k in (0, 1)}
+            if max(grow) - min(grow) > 0.0015:
+                raise ValueError("%s: the opening of %s-%s does not follow its pad: %s" % (ext, own[0]["ref"], own[0]["pad"], sorted(grow)))
+            grown[own[0]["ref"] or "fiducial"][round(max(grow), 2 if max(grow) > 0.045 else 3)] += 1
+            grid.add(box, (own[0], shape))
+        usual = Counter(k for c in grown.values() for k in c).most_common(1)[0][0]
+        rep["mask_expansion"][side] = {"*": usual, **{r: sorted(c)[0] if len(c) == 1 else sorted(c)
+                                                      for r, c in sorted(grown.items()) if set(c) != {usual}}}
+        gaps = []
+        for n, (box, (p, shape)) in enumerate(grid.items):
+            for m, (q, shape2) in grid.near((box[0] - 0.2, box[1] - 0.2, box[2] + 0.2, box[3] + 0.2)):
+                if m > n:
+                    gaps.append((shape_gap(shape, shape2), "%s-%s" % (p["ref"], p["pad"]), "%s-%s" % (q["ref"], q["pad"])))
+        gaps.sort()
+        apart = [g for g in gaps if g[0] >= 0.001]
+        least = [g for g in apart if g[0] < apart[0][0] + 0.0005]
+        rep["mask_bridges"][side] = dict(min=round(apart[0][0], 4), at_min=len(least), where=["%s / %s" % g[1:] for g in least],
+                                         touching=["%s / %s" % g[1:] for g in gaps if g[0] < 0.001])
+        reached = []
+        for v in B["vias"]:
+            if v["span"] == THRU:
+                dot = (((v["x"], v["y"]),), v["size"] / 2)
+                for _, (p, shape) in grid.near(shape_box(dot, 0.01)):
+                    g = shape_gap(dot, shape)
+                    if g <= 1e-4:
+                        reached.append(dict(x=round(v["x"], 4), y=round(v["y"], 4), via_net=v["net"], opening_pad="%s-%s" % (p["ref"], p["pad"]),
+                                            hole_margin=round(g + (v["size"] - v["hole"]) / 2, 4)))
+        rep["mask_over_through_vias"][side] = dict(openings=len(grid.items), through_via_lands_reached=sorted(
+            reached, key=lambda e: (e["hole_margin"], e["x"], e["opening_pad"])))
+        near = {}
+        for net, what, shape in layer_copper(B, areas, side):
+            for n, (p, opening) in grid.near(shape_box(shape, 0.05)):
+                if net is not None and net == p["net"] or what == "pad %s-%s" % (p["ref"], p["pad"]):
+                    continue
+                g = shape_gap(shape, opening)
+                key = (net, "%s-%s" % (p["ref"], p["pad"]))
+                if g < 0.05 and (key not in near or g < near[key]["cover"]):
+                    near[key] = dict(side=side, track_net=net, opening_pad=key[1], opening_net=p["net"], cover=round(g, 4), what=what)
+        cover += near.values()
+    cover.sort(key=lambda c: (c["cover"], c["opening_pad"]))
+    rep["mask_cover_different_net"] = dict(min=cover[0]["cover"], worst=cover)
+
+
+def plane_webs(plot, B, layer, net):
+    """Copper left between the clearances of a plane plot, and what the plane keeps when every web below the limit is removed."""
+    import numpy as np
+    from scipy import ndimage
+    clear = []
+    for p in plot.prims:
+        if p.kind == "R" and not p.dark:
+            pts = np.array(contour_points(p))
+            clear.append((pts, np.roll(pts, -1, axis=0), (*pts.min(axis=0), *pts.max(axis=0))))
+
+    def reach(points, a, b):
+        ab = b - a
+        t = np.clip(((points[:, None] - a) * ab).sum(2) / np.maximum((ab * ab).sum(1), 1e-18), 0, 1)
+        return np.sqrt(((a + t[..., None] * ab - points[:, None]) ** 2).sum(2)).min()
+    grid, webs = Grid(), []
+    for c in clear:
+        grid.add(c[2], c)
+    for n, (box, (pts, nxt, _)) in enumerate(grid.items):
+        for m, (pts2, nxt2, _) in grid.near((box[0] - 0.2, box[1] - 0.2, box[2] + 0.2, box[3] + 0.2)):
+            if m > n:
+                webs.append((float(min(reach(pts, pts2, nxt2), reach(pts2, pts, nxt))), [round(float(v), 2) for v in pts.mean(axis=0)]))
+    webs = sorted(w for w in webs if w[0] > 1e-6)
+    scale = 100
+    copper = paint(plot, (0, 0, rc.BOARD_WIDTH, rc.BOARD_HEIGHT), scale)
+    kept = ndimage.distance_transform_edt(copper) > rc.PLANE_WEB_MAY_OPEN / 2 * scale
+    kept = ndimage.distance_transform_edt(~kept) <= rc.PLANE_WEB_MAY_OPEN / 2 * scale
+    label, _ = ndimage.label(kept)
+    main = np.bincount(label.ravel())[1:].argmax() + 1
+    cut = []
+    joined = [(v["x"], v["y"], v["size"] / 2) for v in B["vias"] if v["net"] == net and span_has(v["span"], layer)]
+    joined += [(p["x"], p["y"], min(pad_view(p, layer)["sx"], pad_view(p, layer)["sy"]) / 2)
+               for p in B["pads"] if p["net"] == net and p["layer"] == "Multi"]
+    for x, y, r in joined:
+        n = int((r + 0.02) * scale)
+        u, v = round(x * scale), round(y * scale)
+        if not (label[max(v - n, 0):v + n + 1, max(u - n, 0):u + n + 1] == main).any():
+            cut.append([round(x, 3), round(y, 3)])
+    return dict(min=round(webs[0][0], 4), where=webs[0][1], under_limit=sum(w[0] < rc.PLANE_WEB_MAY_OPEN for w in webs), cut_off=cut)
+
+
+def measure(pcb=PCB, outputs=OUTPUTS):
+    """The whole report of one board and its export; see the docstring and release_constants.py."""
+    md5, sha256 = rc.digests(pcb)
+    rep = {"source": dict(pcb=os.path.basename(pcb), md5=md5, sha256=sha256, size=os.path.getsize(pcb))}
+    B, areas = read_board(pcb), read_areas(pcb)
+    rep["layer_order"] = layer_names(B["board"])
+    measure_vias(B, rep)
+    measure_drills(B, outputs, rep)
+    measure_copper(B, areas, rep)
+    measure_mask(B, areas, outputs, rep)
+    x0, y0, x1, y1 = rep["outline"] = gm_box(os.path.join(outputs, BASE + ".GM"))
+    rep["copper_to_edge"], rep["plane_webs"] = {}, {}
+    for ext, layer in rc.COPPER_PLOTS.items():
+        plot = gerber(os.path.join(outputs, "%s.%s" % (BASE, ext)))
+        b = dark_box(plot)
+        rep["copper_to_edge"][layer] = dict(zip(rc.EDGES, (round(v, 4) for v in (b[0] - x0, b[1] - y0, x1 - b[2], y1 - b[3]))))
+        if layer in PLANES:
+            rep["plane_webs"][layer] = plane_webs(plot, B, layer, PLANES[layer][1])
+    return rep
+
+
+def gm_box(path):
+    """The box the outline plot draws, measured on the line centres."""
+    pts = [q for p in gerber(path).prims if p.kind == "D" for q in (p.at[1:3], p.at[3:5])]
+    return [min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)]
+
+
 def main():
     pcb = sys.argv[sys.argv.index("--pcb") + 1] if "--pcb" in sys.argv else PCB
     outputs = sys.argv[sys.argv.index("--outputs") + 1] if "--outputs" in sys.argv else OUTPUTS
-    B = read_board(pcb)
-    pads, vias, tracks, arcs = B["pads"], B["vias"], B["tracks"], B["arcs"]
-    rep = {}
-
-    # NO-PMOD REV 2: which board this report measured
-    with open(pcb, "rb") as handle:
-        raw = handle.read()
-    rep["source"] = dict(pcb=os.path.basename(pcb), md5=hashlib.md5(raw).hexdigest(),
-                         sha256=hashlib.sha256(raw).hexdigest().upper(), size=len(raw))
-
-    # NO-PMOD REV 2: board outline from the PcbDoc vertices vs the exported GM profile
-    verts = []
-    k = 0
-    while True:
-        mx = re.search(r"\|VX%d=([-\d.]+)mil" % k, B["board"])
-        my = re.search(r"\|VY%d=([-\d.]+)mil" % k, B["board"])
-        kind = re.search(r"\|KIND%d=(\d+)" % k, B["board"])
-        if not (mx and my):
-            break
-        if kind and kind.group(1) != "0":
-            raise ValueError("board outline vertex %d is an arc; the bounding box would be wrong" % k)
-        verts.append((round(float(mx.group(1)) * 0.0254, 4), round(float(my.group(1)) * 0.0254, 4)))
-        k += 1
-    box = [min(v[0] for v in verts), min(v[1] for v in verts), max(v[0] for v in verts), max(v[1] for v in verts)]
-    rep["board_outline"] = dict(vertices_mm=verts, bbox_mm=box, size_mm=[round(box[2] - box[0], 4), round(box[3] - box[1], 4)],
-                                gm_bbox_mm=gm_bbox(os.path.join(outputs, "%s.GM" % BASE)))
-    rep["board_outline"]["gm_matches_pcb"] = all(abs(a - b) < 0.0002 for a, b in zip(box, rep["board_outline"]["gm_bbox_mm"]))
-
-    # layer names in stack order
-    names = {}
-    for lid in COPPER_IDS:
-        m = re.search(r"\|LAYER%dNAME=([^|]*)" % lid, B["board"])
-        names[LAYER[lid]] = m.group(1) if m else None
-    order = []
-    lid = 1
-    while lid:
-        order.append(names[LAYER[lid]])
-        m = re.search(r"\|LAYER%dNEXT=(\d+)" % lid, B["board"])
-        lid = int(m.group(1)) if m else 0
-    rep["layer_order"] = order
-
-    # vias by span/geometry
-    geo = Counter((v["span"], round(v["size"], 4), round(v["hole"], 4)) for v in vias)
-    rep["via_geometry"] = [dict(span="%s-%s" % k[0], size=k[1], hole=k[2], count=c) for k, c in sorted(geo.items(), key=lambda kv: STACK.index(kv[0][0][0]))]
-    rep["via_total"] = len(vias)
-
-    # stacked sites
-    def key(v):
-        return (round(v["x"], 3), round(v["y"], 3))
-    by_span = defaultdict(set)
-    for v in vias:
-        by_span[v["span"]].add(key(v))
-    s23 = by_span[("L2-GND", "L3-SIG")]
-    s34 = by_span[("L3-SIG", "L4-SIG")]
-    s45 = by_span[("L4-SIG", "L5-VCC3V3")]
-    s12 = by_span[("Top", "L2-GND")]
-    s56 = by_span[("L5-VCC3V3", "Bottom")]
-    l2l5 = s23 & s34 & s45
-    rep["stacked_L2_L5_sites"] = len(l2l5)
-    rep["stacked_L2_L5_full_top_bottom"] = len(l2l5 & s12 & s56)
-    hdi_sites = set()
-    for v in vias:
-        if v["span"] != ("Top", "Bottom"):
-            hdi_sites.add(key(v))
-    rep["physical_hdi_sites"] = len(hdi_sites)
-    # any exact coincidence with a through via?
-    rep["hdi_sites_on_through_vias"] = len(hdi_sites & by_span[("Top", "Bottom")])
-
-    # drill files vs board
-    drills = {}
-    for ext in ["TXT", "TX3", "TX6", "TX7", "TX9", "TX10"]:
-        hits = excellon_hits(os.path.join(outputs, "%s-RoundHoles.%s" % (BASE, ext)))
-        drills[ext] = {t: len(h) for t, h in hits.items()}
-        if ext in DRILL_FILE_SPAN:
-            span = DRILL_FILE_SPAN[ext]
-            board_xy = [(v["x"], v["y"]) for v in vias if v["span"] == span]
-            file_xy = [xy for h in hits.values() for xy in h]
-            rep.setdefault("drill_vs_board", {})[ext] = dict(file=len(file_xy), board=len(board_xy),
-                                                             board_not_in_file=len(tol_diff(board_xy, file_xy)),
-                                                             file_not_on_board=len(tol_diff(file_xy, board_xy)))
-        else:
-            thru = [(v["x"], v["y"]) for v in vias if v["span"] == ("Top", "Bottom")]
-            slot_xy = [(p["x"], p["y"]) for p in pads if p["hole"] > 0 and p["ref"] == "X1" and p["pad"].startswith("MS")]
-            ph = [(p["x"], p["y"]) for p in pads if p["hole"] > 0 and (p["x"], p["y"]) not in slot_xy]
-            file_xy = [xy for h in hits.values() for xy in h]
-            rep.setdefault("drill_vs_board", {})[ext] = dict(file=len(file_xy), board_vias=len(thru), board_round_pad_holes=len(ph),
-                                                             board_not_in_file=len(tol_diff(thru + ph, file_xy)),
-                                                             file_not_on_board=len(tol_diff(file_xy, thru + ph)))
-    rep["drill_hits_per_tool"] = drills
-
-    # plated pad holes
-    holes = Counter((round(p["hole"], 4), p["ref"]) for p in pads if p["hole"] > 0)
-    rep["pad_holes"] = [dict(hole=k[0], ref=k[1], count=c) for k, c in sorted(holes.items(), key=lambda kv: (kv[0][0], str(kv[0][1])))]
-
-    # widths
-    routed = [t for t in tracks if t["poly"] == -1]
-    rep["track_min_width_routed"] = round(min(t["width"] for t in routed), 4)
-    rep["track_width_hist"] = {str(round(k, 4)): c for k, c in sorted(Counter(round(t["width"], 4) for t in routed).items())[:8]}
-    rep["track_min_width_by_layer"] = {L: round(min((t["width"] for t in routed if t["layer"] == L), default=0), 4) for L in STACK}
-    rep["polygon_tracks"] = sum(1 for t in tracks if t["poly"] != -1)
-    rep["arc_min_width"] = round(min((a["width"] for a in arcs if a["poly"] == -1), default=0), 4)
-
-    # spacing: routed tracks vs other-net tracks / vias / pads on the same layer
-    grid = 1.0
-    def cells(xa, ya, xb, yb, pad):
-        for gx in range(int((min(xa, xb) - pad) // grid), int((max(xa, xb) + pad) // grid) + 1):
-            for gy in range(int((min(ya, yb) - pad) // grid), int((max(ya, yb) + pad) // grid) + 1):
-                yield gx, gy
-    best = (9.0, None)
-    for L in STACK:
-        objs = []
-        for t in routed:
-            if t["layer"] == L:
-                objs.append(("track", t))
-        for v in vias:
-            i0, i1 = STACK.index(v["span"][0]), STACK.index(v["span"][1])
-            if i0 <= STACK.index(L) <= i1:
-                objs.append(("via", v))
-        for p in pads:
-            if pad_on_layer(p, L):
-                q = pad_view(p, L)
-                if q["sx"] > 0:
-                    objs.append(("pad", q))
-        idx = defaultdict(list)
-        for n, (kind, o) in enumerate(objs):
-            if kind == "track":
-                bb = (o["x1"], o["y1"], o["x2"], o["y2"], o["width"] / 2 + 0.3)
-            elif kind == "via":
-                bb = (o["x"], o["y"], o["x"], o["y"], o["size"] / 2 + 0.3)
-            else:
-                rr = max(o["sx"], o["sy"]) / 2 + 0.3
-                bb = (o["x"], o["y"], o["x"], o["y"], rr)
-            for c in cells(*bb):
-                idx[c].append(n)
-        for n, (kind, t) in enumerate(objs):
-            if kind != "track":
-                continue
-            seen = set()
-            for c in cells(t["x1"], t["y1"], t["x2"], t["y2"], t["width"] / 2 + 0.3):
-                for m in idx[c]:
-                    if m == n or m in seen:
-                        continue
-                    seen.add(m)
-                    k2, o = objs[m]
-                    if o["net"] is not None and o["net"] == t["net"]:
-                        continue
-                    if k2 == "track":
-                        if m < n:
-                            continue
-                        d = seg_seg_dist((t["x1"], t["y1"], t["x2"], t["y2"]), (o["x1"], o["y1"], o["x2"], o["y2"])) - t["width"] / 2 - o["width"] / 2
-                    elif k2 == "via":
-                        d = seg_point_dist(t["x1"], t["y1"], t["x2"], t["y2"], o["x"], o["y"]) - t["width"] / 2 - o["size"] / 2
-                    else:
-                        d = seg_pad_dist(t, o) - t["width"] / 2
-                    if d < best[0]:
-                        best = (d, dict(layer=L, a=t["net"], b=o["net"], kind=k2, ref=o.get("ref"), pad=o.get("pad")))
-    rep["min_spacing_track_to_other_copper"] = dict(gap=round(best[0], 4), where=best[1])
-    clear = [dict(name=r.get("NAME"), gap=r.get("GAP"), scope1=r.get("SCOPE1EXPRESSION"), scope2=r.get("SCOPE2EXPRESSION"), enabled=r.get("ENABLED"))
-             for r in B["rules"] if r.get("RULEKIND") == "Clearance"]
-    rep["clearance_rules"] = clear
-
-    # USB pair
-    usb = [t for t in routed if t["net"] in ("USB_D_P", "USB_D_N")]
-    rep["usb_widths"] = {L: sorted({round(t["width"], 4) for t in usb if t["layer"] == L}) for L in STACK if any(t["layer"] == L for t in usb)}
-    gaps = []
-    for a in usb:
-        if a["net"] != "USB_D_P":
-            continue
-        for b in usb:
-            if b["net"] != "USB_D_N" or b["layer"] != a["layer"]:
-                continue
-            va = (a["x2"] - a["x1"], a["y2"] - a["y1"])
-            vb = (b["x2"] - b["x1"], b["y2"] - b["y1"])
-            la, lb = math.hypot(*va), math.hypot(*vb)
-            if la < 0.2 or lb < 0.2:
-                continue
-            if abs(va[0] * vb[1] - va[1] * vb[0]) / (la * lb) > 0.01:
-                continue
-            d = seg_seg_dist((a["x1"], a["y1"], a["x2"], a["y2"]), (b["x1"], b["y1"], b["x2"], b["y2"]))
-            if d < 1.0:
-                gaps.append(dict(layer=a["layer"], gap=round(d - a["width"] / 2 - b["width"] / 2, 4), len=round(min(la, lb), 3)))
-    rep["usb_parallel_gaps"] = sorted({(g["layer"], g["gap"]) for g in gaps})
-    rep["usb_coupled_length_by_gap"] = {"%s %.4f" % k: round(sum(g["len"] for g in gaps if (g["layer"], g["gap"]) == k), 3) for k in {(g["layer"], g["gap"]) for g in gaps}}
-    rep["usb_track_length"] = {n: round(sum(math.hypot(t["x2"] - t["x1"], t["y2"] - t["y1"]) for t in usb if t["net"] == n), 3) for n in ("USB_D_P", "USB_D_N")}
-    rep["usb_vias"] = [dict(net=v["net"], span="%s-%s" % v["span"]) for v in vias if v["net"] in ("USB_D_P", "USB_D_N")]
-
-    # via-in-pad
-    vip = []
-    vip_vias = {}       # id(via) -> via, for every via whose land overlaps an SMD pad
-    vip_site_of = {}    # (side, ref, pad, x, y) -> stacking key of that via
-    for v in vias:
-        r = v["size"] / 2
-        for L in (v["span"][0], v["span"][1]):
-            if L not in ("Top", "Bottom"):
-                continue
-            for p in pads:
-                if p["layer"] != L or p["hole"] > 0 or p["sx"] <= 0:
-                    continue
-                p = pad_view(p, L)
-                if abs(p["x"] - v["x"]) > 3 or abs(p["y"] - v["y"]) > 3:
-                    continue
-                d = pad_point_dist(p, v["x"], v["y"])
-                if d < r - 1e-4:
-                    depth = pad_inner_depth(p, v["x"], v["y"])
-                    vip_vias[id(v)] = v
-                    vip_site_of[(L, p["ref"], p["pad"], round(v["x"], 4), round(v["y"], 4))] = key(v)
-                    vip.append(dict(ref=p["ref"], pad=p["pad"], pad_net=p["net"], via_net=v["net"], layer=L,
-                                    span="%s-%s" % v["span"], via_x=round(v["x"], 4), via_y=round(v["y"], 4),
-                                    via_land=round(v["size"], 4), hole=round(v["hole"], 4),
-                                    pad_shape={1: "round", 2: "rect", 3: "octagon"}.get(p["shape"], str(p["shape"])),
-                                    pad_size="%.3f x %.3f" % (p["sx"], p["sy"]),
-                                    hole_centre_in_pad=depth > 0,
-                                    land_inside_pad=depth >= r - 1e-4,
-                                    hole_inside_pad=depth >= v["hole"] / 2 - 1e-4,
-                                    hole_touches_pad=d < v["hole"] / 2 - 1e-4,
-                                    overlap=round(r - d, 4)))
-    rep["via_in_pad"] = sorted(vip, key=lambda e: (str(e["ref"]), e["pad"], e["span"]))
-    # NO-PMOD REV 2: the 2026-11-11 Fab B release rule is "no through via in an SMD pad"
-    rep["through_vias_in_smd_pads"] = [
-        dict(pad="%s-%s" % (e["ref"], e["pad"]), side=e["layer"], net=e["via_net"], via_x=e["via_x"], via_y=e["via_y"],
-             hole_centre_in_pad=e["hole_centre_in_pad"], hole_inside_pad=e["hole_inside_pad"])
-        for e in rep["via_in_pad"] if e["span"] == "Top-Bottom"]
-
-    # pad shape census for SMD pads that carry vias (non rect/round would be measured as rect)
-    rep["smd_pad_shapes"] = dict(Counter(p["shape"] for p in pads if p["hole"] == 0))
-
-    rep["via_in_pad_summary"] = dict(
-        entries=len(vip),
-        via_sites=len({(e["via_x"], e["via_y"]) for e in vip}),
-        hole_touches_pad=len({(e["via_x"], e["via_y"]) for e in vip if e["hole_touches_pad"]}),
-        land_only=len({(e["via_x"], e["via_y"]) for e in vip} - {(e["via_x"], e["via_y"]) for e in vip if e["hole_touches_pad"]}),
-        by_span=dict(Counter(e["span"] for e in {(e["via_x"], e["via_y"]): e for e in vip}.values())),
-        by_side=dict(Counter(e["layer"] for e in vip)))
-    # ---- Rev 2 additions (see the module docstring) ------------------------------
-    # adjacent spans sharing an XY: a microvia sitting on (or carrying) the next drill
-    rep["via_stacks"] = dict(
-        top_l2_on_l2_l3=len(s12 & s23),
-        l2_l3_on_l3_l4_buried=len(s23 & s34),
-        l3_l4_buried_with_l4_l5=len(s34 & s45),
-        l4_l5_under_l5_bottom=len(s45 & s56))
-
-    # every span present at each via-in-pad XY: a stacked column under the in-pad microvia
-    span_order = [("Top", "L2-GND"), ("L2-GND", "L3-SIG"), ("L3-SIG", "L4-SIG"),
-                  ("L4-SIG", "L5-VCC3V3"), ("L5-VCC3V3", "Bottom"), ("Top", "Bottom")]
-    full = l2l5 & s12 & s56
-    columns = []
-    for e in rep["via_in_pad"]:
-        k = vip_site_of[(e["layer"], e["ref"], e["pad"], e["via_x"], e["via_y"])]
-        columns.append(dict(ref=e["ref"], pad=e["pad"], via_net=e["via_net"], layer=e["layer"], span=e["span"],
-                            via_x=e["via_x"], via_y=e["via_y"],
-                            spans_at_xy=["%s-%s" % s for s in span_order if k in by_span[s]],
-                            l2_l5_column=k in l2l5, full_top_bottom=k in full))
-    rep["via_in_pad_columns"] = columns
-    rep["via_in_pad_columns_summary"] = dict(
-        l2_l5_column_sites=sum(1 for c in columns if c["l2_l5_column"]),
-        full_top_bottom_sites=sum(1 for c in columns if c["full_top_bottom"]),
-        through_vias_in_pads=sum(1 for c in columns if c["span"] == "Top-Bottom"))
-
-    # X1's plated holes and slots: lands per layer, straight from the pad records
-    shape_name = {1: "round", 2: "rect", 3: "octagon"}
-    rep["x1_hole_pads"] = [
-        dict(pad=p["pad"], x=round(p["x"], 4), y=round(p["y"], 4), hole=round(p["hole"], 4),
-             **{L.lower(): "%.3f x %.3f %s" % (p["size"][L][0], p["size"][L][1], shape_name.get(p["size"][L][2], p["size"][L][2]))
-                for L in ("Top", "Mid", "Bottom")})
-        for p in sorted(pads, key=lambda p: p["pad"]) if p["ref"] == "X1" and p["hole"] > 0]
-
-    # drill and mask rules the notes quote
-    rep["drill_mask_rules"] = [
-        {k.lower(): r.get(k) for k in ("NAME", "RULEKIND", "SCOPE1EXPRESSION", "GAP", "EXPANSION", "MINIMUMRING",
-                                       "ISTENTINGTOP", "ISTENTINGBOTTOM", "ALLOWSTACKEDMICROVIAS", "ENABLED") if r.get(k) is not None}
-        for r in B["rules"]
-        if r.get("RULEKIND") in ("SolderMaskExpansion", "MinimumSolderMaskSliver", "HoleToHoleClearance", "MinimumAnnularRing")]
-
-    # solder-mask openings (exported GTS/GBS) against vias.  A through via whose land an
-    # opening overlaps or touches (tangent within 0.1 um) is listed with the opening's owner
-    # pad, the hole margin (opening edge to drilled hole edge) and the copper gap from the
-    # land to the nearest SMD pad.
-    tent = {}
-    smd = [p for p in pads if p["hole"] == 0 and p["sx"] > 0 and p["layer"] in ("Top", "Bottom")]
-    for side, ext in (("Top", "GTS"), ("Bottom", "GBS")):
-        fl = gerber_flashes(os.path.join(outputs, "%s.%s" % (BASE, ext)))
-        centred = Counter()
-        for v in vias:
-            if side not in v["span"] or id(v) in vip_vias:
-                continue
-            if any(abs(f[0] - v["x"]) < 0.005 and abs(f[1] - v["y"]) < 0.005 for f in fl):
-                centred["%s-%s" % v["span"]] += 1
-        over, hole_reached = [], 0
-        for v in vias:
-            if v["span"] != ("Top", "Bottom"):
-                continue
-            near = [f for f in fl if abs(f[0] - v["x"]) < 3 and abs(f[1] - v["y"]) < 3]
-            if not near:
-                continue
-            # second pass (2026-11-13): EVERY opening that reaches the land, not only the nearest, and the copper gap
-            # to that opening's own pad (an independent review found two vias reached by two openings each)
-            if min(opening_dist(f, v["x"], v["y"]) for f in near) < v["hole"] / 2 - 1e-4:
-                hole_reached += 1
-            for f in sorted(near, key=lambda f: opening_dist(f, v["x"], v["y"])):
-                d = opening_dist(f, v["x"], v["y"])
-                if d > v["size"] / 2 + 1e-4:
-                    continue
-                owner = [p for p in pads if pad_on_layer(p, side) and abs(p["x"] - f[0]) < 0.005 and abs(p["y"] - f[1]) < 0.005]
-                gap = (pad_point_dist(pad_view(owner[0], side), v["x"], v["y"]) - v["size"] / 2) if owner else None
-                over.append(dict(x=round(v["x"], 4), y=round(v["y"], 4), via_net=v["net"],
-                                 opening_pad="%s-%s" % (owner[0]["ref"], owner[0]["pad"]) if owner else None,
-                                 opening_pad_net=owner[0]["net"] if owner else None,
-                                 contact="tangent" if abs(d - v["size"] / 2) <= 1e-4 else "overlap",
-                                 opening_edge_to_centre=round(d, 4), hole_margin=round(d - v["hole"] / 2, 4),
-                                 nearest_smd_pad="%s-%s" % (owner[0]["ref"], owner[0]["pad"]) if owner else None,
-                                 copper_gap=round(max(gap, 0.0), 4) if gap is not None else None,
-                                 opening_modelled_exactly=f[3]))
-        tent[side] = dict(openings=len(fl), openings_not_exact=sum(1 for f in fl if not f[3]),
-                          openings_centred_on_non_vip_vias=dict(centred),
-                          through_via_holes_reached=hole_reached,
-                          through_via_lands_reached=sorted(over, key=lambda e: (e["hole_margin"], e["x"], e["y"])))
-    reached = [e for s in ("Top", "Bottom") for e in tent[s]["through_via_lands_reached"]]
-    tent["through_vias_with_land_reached"] = len({(e["x"], e["y"]) for e in reached})
-    tent["through_vias_with_land_overlapped"] = len({(e["x"], e["y"]) for e in reached if e["contact"] == "overlap"})
-    tent["all_same_net"] = all(e["opening_pad_net"] == e["via_net"] for s in ("Top", "Bottom")
-                               for e in tent[s]["through_via_lands_reached"])
-    rep["mask_over_through_vias"] = tent
-
-    # ---- NO-PMOD REV 2, second pass (2026-11-13, after an independent review of the first note) ----------------
-    # Through-via lands that END ON an SMD pad edge: signed land-to-pad gap < 0.005 mm (pads modelled as above:
-    # a rounded rectangle as its rectangle, so a gap can only be under-stated). via_in_pad ignores contacts within
-    # 0.1 um, so a land that is numerically tangent (or overlaps by nanometres) shows up here and not there.
-    abut = []
-    for v in vias:
-        if v["span"] != ("Top", "Bottom"):
-            continue
-        r = v["size"] / 2
-        for p0 in smd:
-            if abs(p0["x"] - v["x"]) > 3 or abs(p0["y"] - v["y"]) > 3:
-                continue
-            p = pad_view(p0, p0["layer"])
-            hx, hy, pr = pad_core(p)
-            px, py = pad_frame(p, v["x"], v["y"])
-            depth = pad_inner_depth(p, v["x"], v["y"])
-            signed = (point_rect_dist(px, py, hx, hy) - pr) if depth <= 0 else -depth
-            gap = signed - r
-            if gap < 0.005:
-                abut.append(dict(x=round(v["x"], 4), y=round(v["y"], 4), via_net=v["net"], pad="%s-%s" % (p["ref"], p["pad"]),
-                                 pad_net=p["net"], side=p["layer"], land_to_pad_gap=round(gap, 5),
-                                 hole_to_pad_gap=round(signed - v["hole"] / 2, 4)))
-    rep["through_via_lands_abutting_smd_pads"] = sorted(abut, key=lambda e: (e["land_to_pad_gap"], e["x"], e["y"]))
-
-    # Microvias NOT in a pad whose land a same-net SMD pad's mask opening reaches (the through-via list above
-    # covers Top-Bottom vias only), and microvias that sit on nothing (no adjacent drill at their XY).
-    mtent = {}
-    for side, ext, span, below in (("Top", "GTS", ("Top", "L2-GND"), s23), ("Bottom", "GBS", ("L5-VCC3V3", "Bottom"), s45)):
-        fl = gerber_flashes(os.path.join(outputs, "%s.%s" % (BASE, ext)))
-        rows = []
-        for v in vias:
-            if v["span"] != span or id(v) in vip_vias:
-                continue
-            near = [f for f in fl if abs(f[0] - v["x"]) < 3 and abs(f[1] - v["y"]) < 3]
-            if not near:
-                continue
-            for f in sorted(near, key=lambda f: opening_dist(f, v["x"], v["y"])):
-                d = opening_dist(f, v["x"], v["y"])
-                if d > v["size"] / 2 + 1e-4:
-                    continue
-                owner = [p for p in pads if pad_on_layer(p, side) and abs(p["x"] - f[0]) < 0.005 and abs(p["y"] - f[1]) < 0.005]
-                rows.append(dict(x=round(v["x"], 4), y=round(v["y"], 4), via_net=v["net"], span="%s-%s" % span,
-                                 opening_pad="%s-%s" % (owner[0]["ref"], owner[0]["pad"]) if owner else None,
-                                 opening_pad_net=owner[0]["net"] if owner else None,
-                                 hole_margin=round(d - v["hole"] / 2, 4), hole_reached=d < v["hole"] / 2 - 1e-4,
-                                 copper_gap=round(max(pad_point_dist(pad_view(owner[0], side), v["x"], v["y"]) - v["size"] / 2, 0.0), 4)
-                                 if owner else None,
-                                 stacked=key(v) in below))
-        mtent[side] = sorted(rows, key=lambda e: (e["hole_margin"], e["x"], e["y"]))
-    mtent["all_same_net"] = all(e["opening_pad_net"] == e["via_net"] for s in ("Top", "Bottom") for e in mtent[s])
-    rep["mask_over_microvias"] = mtent
-    unstacked_t2 = [v for v in vias if v["span"] == ("Top", "L2-GND") and key(v) not in s23]
-    unstacked_5b = [v for v in vias if v["span"] == ("L5-VCC3V3", "Bottom") and key(v) not in s45]
-    unstacked_23 = [v for v in vias if v["span"] == ("L2-GND", "L3-SIG") and key(v) not in s12 and key(v) not in s34]
-    unstacked_45 = [v for v in vias if v["span"] == ("L4-SIG", "L5-VCC3V3") and key(v) not in s34 and key(v) not in s56]
-    rep["unstacked_outer_microvias"] = dict(
-        top_l2=len(unstacked_t2), l5_bottom=len(unstacked_5b), l2_l3=len(unstacked_23), l4_l5=len(unstacked_45),
-        inner_xy=[[v["net"], "%s-%s" % v["span"], round(v["x"], 4), round(v["y"], 4)] for v in unstacked_23 + unstacked_45],
-        not_in_pads=sum(1 for v in unstacked_t2 + unstacked_5b + unstacked_23 + unstacked_45 if id(v) not in vip_vias))
-
-    # Different-net vias that share no copper layer but whose holes overlap in plan view (separate laminations).
-    proj = []
-    hv = sorted(vias, key=lambda v: v["x"])
-    for i, a in enumerate(hv):
-        for b in hv[i + 1:]:
-            if b["x"] - a["x"] > 0.5:
-                break
-            if a["net"] == b["net"] or abs(b["y"] - a["y"]) > 0.5:
-                continue
-            ia = (STACK.index(a["span"][0]), STACK.index(a["span"][1]))
-            ib = (STACK.index(b["span"][0]), STACK.index(b["span"][1]))
-            if ia[0] <= ib[1] and ib[0] <= ia[1]:
-                continue          # they share a layer: an ordinary clearance case, DRC's job
-            d = math.hypot(a["x"] - b["x"], a["y"] - b["y"])
-            ov = (a["hole"] + b["hole"]) / 2 - d
-            if ov > 0:
-                proj.append(dict(a_net=a["net"], a_span="%s-%s" % a["span"], a_xy=[round(a["x"], 4), round(a["y"], 4)],
-                                 b_net=b["net"], b_span="%s-%s" % b["span"], b_xy=[round(b["x"], 4), round(b["y"], 4)],
-                                 centre_distance=round(d, 4), hole_overlap=round(ov, 4)))
-    # one row per pair of nets at one place (a stack contributes several vias)
-    seen, rows = set(), []
-    for e in sorted(proj, key=lambda e: -e["hole_overlap"]):
-        k = (tuple(sorted((e["a_net"], e["b_net"]))), round((e["a_xy"][0] + e["b_xy"][0]) / 2, 1), round((e["a_xy"][1] + e["b_xy"][1]) / 2, 1))
-        if k not in seen:
-            seen.add(k)
-            rows.append(e)
-    rep["different_net_projected_hole_overlaps"] = rows
-
-    # Solder-mask cover between a track and a DIFFERENT net's mask opening (Top/GTS, Bottom/GBS): the distance from
-    # the track's copper edge to the opening's edge. Registration eats into it; the note asks PCBWay about the minimum.
-    cover = []
-    for side, ext in (("Top", "GTS"), ("Bottom", "GBS")):
-        fl = gerber_flashes(os.path.join(outputs, "%s.%s" % (BASE, ext)))
-        own = {}
-        for f in fl:
-            o = [p for p in pads if pad_on_layer(p, side) and abs(p["x"] - f[0]) < 0.005 and abs(p["y"] - f[1]) < 0.005]
-            own[(f[0], f[1])] = o[0] if o else None
-        for t in routed:
-            if t["layer"] != side:
-                continue
-            L = math.hypot(t["x2"] - t["x1"], t["y2"] - t["y1"])
-            n = max(2, int(L / 0.005) + 1)
-            for f in fl:
-                p = own[(f[0], f[1])]
-                if p is None or p["net"] == t["net"]:
-                    continue
-                hx, hy, r = f[2]
-                reach = math.hypot(hx, hy) + r + t["width"] / 2 + 0.06      # the opening's corner, not its half-size
-                if seg_point_dist(t["x1"], t["y1"], t["x2"], t["y2"], f[0], f[1]) > reach:
-                    continue
-                d = min(opening_dist(f, t["x1"] + (t["x2"] - t["x1"]) * k / (n - 1), t["y1"] + (t["y2"] - t["y1"]) * k / (n - 1))
-                        for k in range(n)) - t["width"] / 2
-                if d < 0.05:
-                    cover.append(dict(side=side, track_net=t["net"], opening_pad="%s-%s" % (p["ref"], p["pad"]),
-                                      opening_net=p["net"], cover=round(d, 4)))
-    best = {}
-    for c in cover:
-        k = (c["side"], c["track_net"], c["opening_pad"])
-        if k not in best or c["cover"] < best[k]["cover"]:
-            best[k] = c
-    cover = sorted(best.values(), key=lambda c: c["cover"])
-    rep["mask_cover_different_net"] = dict(min=cover[0]["cover"] if cover else None,
-                                           under_0p044=sum(1 for c in cover if c["cover"] < 0.044),
-                                           under_0p05=len(cover), worst=cover[:12],
-                                           u2_48=[c for c in cover if c["opening_pad"] == "U2-48"])
-
-    # USB: true parallel overlap per gap (the projection of one segment on the other), next to the older
-    # min-length sum in usb_coupled_length_by_gap, which over-states partly offset segments.
-    ov = defaultdict(float)
-    for a in usb:
-        if a["net"] != "USB_D_P":
-            continue
-        for b in usb:
-            if b["net"] != "USB_D_N" or b["layer"] != a["layer"]:
-                continue
-            va = (a["x2"] - a["x1"], a["y2"] - a["y1"])
-            la = math.hypot(*va)
-            lb = math.hypot(b["x2"] - b["x1"], b["y2"] - b["y1"])
-            if la < 1e-6 or lb < 1e-6:
-                continue
-            ux, uy = va[0] / la, va[1] / la
-            if abs(ux * (b["y2"] - b["y1"]) - uy * (b["x2"] - b["x1"])) / lb > 0.01:
-                continue
-            t1 = (b["x1"] - a["x1"]) * ux + (b["y1"] - a["y1"]) * uy
-            t2 = (b["x2"] - a["x1"]) * ux + (b["y2"] - a["y1"]) * uy
-            lo, hi = max(0.0, min(t1, t2)), min(la, max(t1, t2))
-            if hi <= lo:
-                continue
-            gap = abs(-(b["x1"] - a["x1"]) * uy + (b["y1"] - a["y1"]) * ux) - a["width"] / 2 - b["width"] / 2
-            if gap < 1.0:
-                ov["%s %.4f" % (a["layer"], round(gap, 4))] += hi - lo
-    rep["usb_coupled_overlap_by_gap"] = {k: round(v, 3) for k, v in sorted(ov.items())}
-
-    # Copper to the board edges, per exported copper Gerber (what the fab receives): the extent of every draw
-    # and flash (aperture radius / half-size added) and every region vertex.
-    def copper_extent(path):
-        text = open(path, encoding="ascii").read()
-        if "%MOMM*%" not in text or "%FSLAX44Y44*%" not in text:
-            raise ValueError("%s is not metric 4.4 RS-274X" % os.path.basename(path))
-        macro = {}
-        for m in re.finditer(r"G04:AMPARAMS\|DCode=(\d+)\|XSize=([\d.]+)mm\|YSize=([\d.]+)mm\|", text):
-            macro[int(m.group(1))] = (float(m.group(2)) / 2, float(m.group(3)) / 2)
-        half = {}
-        for m in re.finditer(r"%ADD(\d+)([A-Z][A-Z0-9_]*?)(?:,([\d.X]+))?\*%", text):
-            code, kind = int(m.group(1)), m.group(2)
-            par = [float(v) for v in (m.group(3) or "").split("X") if v]
-            if kind == "C":
-                half[code] = (par[0] / 2, par[0] / 2)
-            elif kind in ("R", "O"):
-                half[code] = (par[0] / 2, par[1] / 2)
-            elif code in macro:
-                h = max(macro[code])
-                half[code] = (h, h)       # any rotation: the larger half-size both ways (conservative)
-            else:
-                raise ValueError("%s: aperture D%d (%s) is not modelled" % (os.path.basename(path), code, kind))
-        x = y = 0.0
-        cur, region = None, False
-        ext = [9e9, 9e9, -9e9, -9e9]
-        prev = None
-        for line in text.splitlines():
-            line = line.strip()
-            if line.startswith("G36"):
-                region = True
-                continue
-            if line.startswith("G37"):
-                region = False
-                continue
-            sel = re.fullmatch(r"(?:G54)?D(\d+)\*", line)
-            if sel and int(sel.group(1)) >= 10:
-                cur = int(sel.group(1))
-                continue
-            op = re.fullmatch(r"(?:G0?[123])?(?:X(-?\d+))?(?:Y(-?\d+))?(?:I-?\d+)?(?:J-?\d+)?D0?([123])\*", line)
-            if not op:
-                continue
-            prev = (x, y)
-            if op.group(1):
-                x = int(op.group(1)) / 10000.0
-            if op.group(2):
-                y = int(op.group(2)) / 10000.0
-            d = op.group(3)
-            if region:
-                pts = [(x, y, 0.0, 0.0)]
-            elif d == "2":
-                continue
-            else:
-                hx, hy = half[cur]
-                pts = [(x, y, hx, hy)] + ([(prev[0], prev[1], hx, hy)] if d == "1" else [])
-            for px, py, hx, hy in pts:
-                ext = [min(ext[0], px - hx), min(ext[1], py - hy), max(ext[2], px + hx), max(ext[3], py + hy)]
-        return ext
-    bx0, by0, bx1, by1 = box
-    cte = {}
-    for ext_name, layer in (("GTL", "Top"), ("G1", "L2-GND"), ("G2", "L3-SIG"), ("G3", "L4-SIG"), ("G4", "L5-VCC3V3"), ("GBL", "Bottom")):
-        e = copper_extent(os.path.join(outputs, "%s.%s" % (BASE, ext_name)))
-        cte[layer] = dict(west=round(e[0] - bx0, 4), south=round(e[1] - by0, 4), east=round(bx1 - e[2], 4), north=round(by1 - e[3], 4))
-    rep["copper_to_edge"] = cte
-
-    write = pcb == PCB and outputs == OUTPUTS
-    out = os.path.join(HERE, "fab_facts.json") if write else os.devnull
-    json.dump(rep, open(out, "w", encoding="utf-8"), indent=1, default=str)
+    release = (os.path.abspath(pcb), os.path.abspath(outputs)) == (os.path.abspath(PCB), os.path.abspath(OUTPUTS))
+    try:
+        if release:
+            rc.check_board(pcb)
+            lost = [f for f in rc.CAM_FILES if not os.path.isfile(os.path.join(outputs, f))]
+            if lost:
+                raise ValueError("%d plot or drill files are missing, %s first: export the board" % (len(lost), lost[0]))
+            old = [f for f in rc.CAM_FILES if os.path.getmtime(os.path.join(outputs, f)) < os.path.getmtime(pcb)]
+            if old:
+                raise ValueError("%d plots are older than the board, %s first: export again" % (len(old), old[0]))
+        rep = measure(pcb, outputs)
+        if release:
+            rc.check_facts(rep)
+            wrong = ["%s %s" % (s, tool) for s, tools in rep["drill_vs_board"].items() for tool, r in tools.items()
+                     if r["board_not_in_file"] or r["file_not_on_board"] or r["file"] != r["board"]]
+            if wrong:
+                raise ValueError("drill files that do not match the board hole by hole: %s" % ", ".join(wrong))
+    except (ValueError, OSError) as exc:
+        print("FAB FACTS REFUSED: %s" % exc)
+        return 1
     for k, v in rep.items():
-        if k in ("via_in_pad",):
-            print(k)
-            for e in v:
-                print("  ", e)
-        else:
-            print(k, "=", json.dumps(v, default=str))
+        long = isinstance(v, list) and len(v) > 12 and release
+        print(k, "=", "%d entries" % len(v) if long else json.dumps(v))
+    if release:
+        with open(rc.FACTS + ".new", "w", encoding="ascii", newline="\n") as handle:
+            json.dump(rep, handle, indent=1)
+            handle.write("\n")
+        os.replace(rc.FACTS + ".new", rc.FACTS)
+        print("FAB FACTS written: tools/%s, SHA-256 %s" % (os.path.basename(rc.FACTS), rc.digests(rc.FACTS)[1][:16]))
     return 0
 
 

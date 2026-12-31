@@ -1,5 +1,5 @@
 {
- "pcb": "C:\\Users\\tambe\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_2\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc",
+ "pcb": "D:\\Documents\\Electronics\\Zulu_A7\\Zulu_A7_Fab_B\\Rev_7\\Imported zulu_a7.PrjPcb\\zulu_a7_fab_b.PcbDoc",
  "results": {
   "J1": {
    "ref": "J1",
@@ -20,9 +20,9 @@
     {
      "what": "Pmod module on the header (above the 8.51 mm insulator)",
      "z0": 8.51,
-     "tallest": "R4",
-     "height": 0.7,
-     "margin": 7.81
+     "tallest": "X5",
+     "height": 2.95,
+     "margin": 5.56
     }
    ],
    "ok": true
@@ -37,7 +37,7 @@
    "problems": [],
    "hits": [],
    "side": "Top",
-   "fit_residual": 0.0002,
+   "fit_residual": 0.0001,
    "angle": 0.0,
    "dir": [
     -0.0,
@@ -95,8 +95,8 @@
   },
   "X3": {
    "ref": "X3",
-   "pattern": "3M-2908-05WB-MG",
-   "part": "3M 2908-05WB-MG microSD, push-push",
+   "pattern": "MOLEX-503398-1892",
+   "part": "Molex 503398-1892 microSD, push-push",
    "kind": "edge",
    "what": "microSD card",
    "opening": "card opening",
@@ -104,20 +104,20 @@
    "hits": [],
    "side": "Top",
    "fit_residual": 0.0,
-   "angle": 90.0,
+   "angle": 270.0,
    "dir": [
     -1.0,
-    0.0
+    -0.0
    ],
    "dir_compass": "west",
    "face": [
     [
      0.8,
-     5.7
+     18.13
     ],
     [
      0.8,
-     10.1
+     5.03
     ]
    ],
    "face_out": [
@@ -129,7 +129,7 @@
    "edge_word": "left",
    "edge_span": "short",
    "nearest_edge": "west",
-   "grip_out": 4.6,
+   "grip_out": 5.4,
    "grip_what": "an ejected card end",
    "env_side": "Top",
    "clearance": [],
@@ -172,6 +172,48 @@
    "edge_span": "long",
    "nearest_edge": "south",
    "grip_out": 1.5,
+   "grip_what": "the plug's wire end",
+   "env_side": "Top",
+   "clearance": [],
+   "ok": true
+  },
+  "X5": {
+   "ref": "X5",
+   "pattern": "JST-SM04B-SRSS-TB",
+   "part": "JST SM04B-SRSS-TB side-entry (STEMMA QT / Qwiic)",
+   "kind": "edge",
+   "what": "SHR-04V-S plug",
+   "opening": "cable opening",
+   "problems": [],
+   "hits": [],
+   "side": "Top",
+   "fit_residual": 0.0,
+   "angle": 90.0,
+   "dir": [
+    1.0,
+    -0.0
+   ],
+   "dir_compass": "east",
+   "face": [
+    [
+     67.98,
+     18.6
+    ],
+    [
+     67.98,
+     24.6
+    ]
+   ],
+   "face_out": [
+    -0.6,
+    -0.6
+   ],
+   "edge": "E",
+   "edge_compass": "east",
+   "edge_word": "right",
+   "edge_span": "short",
+   "nearest_edge": "east",
+   "grip_out": 1.4,
    "grip_what": "the plug's wire end",
    "env_side": "Top",
    "clearance": [],

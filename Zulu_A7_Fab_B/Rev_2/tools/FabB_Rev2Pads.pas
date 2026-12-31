@@ -16,8 +16,8 @@ Var
 Begin
     Brd := PCBServer.GetCurrentPCBBoard;
     If Brd = Nil Then Begin ShowMessage('Open zulu_a7_fab_b.PcbDoc first.'); Exit; End;
-    If Pos('REV_2', UpperCase(Brd.FileName)) = 0 Then
-    Begin ShowMessage('Refusing: the focused board is not the Rev_2 copy: ' + Brd.FileName); Exit; End;
+    If Pos('REV_1_1', UpperCase(Brd.FileName)) = 0 Then
+    Begin ShowMessage('Refusing: the focused board is not the Rev_1_1 copy: ' + Brd.FileName); Exit; End;
     D := MMsToCoord(10.16);
     Cm := Brd.GetPcbComponentByRefDes('X2');
     If Cm = Nil Then Begin ShowMessage('Refusing: X2 not found.'); Exit; End;

@@ -134,8 +134,8 @@ Procedure FabBLedPlace;
 Begin
     Brd := PCBServer.GetCurrentPCBBoard;
     If Brd = Nil Then Begin ShowMessage('Refusing: no PCB is focused.'); Exit; End;
-    If Pos('\Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Brd.FileName) = 0 Then
-    Begin ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_2\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.'); Exit; End;
+    If Pos('\Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc', Brd.FileName) = 0 Then
+    Begin ShowMessage('Refusing: focus Zulu_A7_Fab_B\Rev_1_1\Imported zulu_a7.PrjPcb\zulu_a7_fab_b.PcbDoc first.'); Exit; End;
     If (Brd.GetPcbComponentByRefDes('LD5') = Nil) Or (Brd.GetPcbComponentByRefDes('LD6') = Nil) Or
        (Brd.GetPcbComponentByRefDes('R135') = Nil) Or (Brd.GetPcbComponentByRefDes('R136') = Nil) Then
     Begin ShowMessage('Refusing: run the ECO first (LD5, LD6, R135, R136 must be on the board).'); Exit; End;
